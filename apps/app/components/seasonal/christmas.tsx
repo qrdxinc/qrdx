@@ -19,6 +19,7 @@ import {
   hangingColumn,
   headerOf,
   SIDE_GAP,
+  type Side,
   standingPlacer,
   usePageGrid,
 } from "./anchors";
@@ -27,7 +28,13 @@ import { CHARACTER_BUTTON, seasonalCue } from "./cue";
 import { HangingCharacter } from "./rope";
 import styles from "./seasonal.module.css";
 import { ClearOfHeader, HeaderStage, SeasonStage } from "./site-characters";
-import { CHRISTMAS_RED, Sprite, spriteHeight, spriteRatio } from "./sprite";
+import {
+  CHRISTMAS_RED,
+  SnowLedge,
+  Sprite,
+  spriteHeight,
+  spriteRatio,
+} from "./sprite";
 import { addTick, prefersReducedMotion } from "./ticker";
 
 // Widths at twice the sprites' grids (sprite.tsx), so every pixel is 2×2.
@@ -268,21 +275,30 @@ export function Gift({ left, top }: { left: number; top: number }) {
   );
 }
 
-/** Snow settled on the rule a piece stands on, a little wider than the piece. */
+/**
+ * Snow settled on the rule a piece stands on, in the season bar's pixels:
+ * under the piece and a little either side, lying on the line. Toward the
+ * column (`side`: the piece's gutter) it stops short of the corner mark; the
+ * other way it reaches as far as the window's edge gap.
+ */
 export function RuleSnow({
   x,
   y,
   width,
+  side,
 }: {
   x: number;
   y: number;
   width: number;
+  side?: Side;
 }) {
+  const before = side === "right" ? SIDE_GAP - 5 : side ? EDGE_GAP : 5;
+  const after = side === "left" ? SIDE_GAP - 5 : side ? EDGE_GAP : 5;
   return (
-    <span
-      aria-hidden
-      className={styles.ruleSnow}
-      style={{ left: x - 5, top: y - 3, width: width + 10 }}
+    <SnowLedge
+      width={width + before + after}
+      className="absolute"
+      style={{ left: x - before, top: y - 3 }}
     />
   );
 }
@@ -439,19 +455,34 @@ function ChristmasPage({ stage }: { stage: HTMLDivElement }) {
     <>
       {tree && (
         <ClearOfHeader stage={stage} grid={grid} columns={columns}>
-          <RuleSnow x={tree.x} y={tree.rule} width={TREE_WIDTH} />
+          <RuleSnow
+            x={tree.x}
+            y={tree.rule}
+            width={TREE_WIDTH}
+            side={tree.side}
+          />
           <ChristmasTree left={tree.x} top={tree.y} />
         </ClearOfHeader>
       )}
       {snowman && (
         <ClearOfHeader stage={stage} grid={grid} columns={columns}>
-          <RuleSnow x={snowman.x} y={snowman.rule} width={SNOWMAN_WIDTH} />
+          <RuleSnow
+            x={snowman.x}
+            y={snowman.rule}
+            width={SNOWMAN_WIDTH}
+            side={snowman.side}
+          />
           <Snowman style={{ left: snowman.x, top: snowman.y }} />
         </ClearOfHeader>
       )}
       {gift && (
         <ClearOfHeader stage={stage} grid={grid} columns={columns}>
-          <RuleSnow x={gift.x} y={gift.rule} width={GIFT_WIDTH} />
+          <RuleSnow
+            x={gift.x}
+            y={gift.rule}
+            width={GIFT_WIDTH}
+            side={gift.side}
+          />
           <Gift left={gift.x} top={gift.y} />
         </ClearOfHeader>
       )}

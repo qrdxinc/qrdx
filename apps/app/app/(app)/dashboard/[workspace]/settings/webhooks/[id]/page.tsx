@@ -1,16 +1,19 @@
 import { Badge } from "@repo/design-system/components/ui/badge";
-import { Button } from "@repo/design-system/components/ui/button";
-import { cn } from "@repo/design-system/lib/utils";
-import { ArrowLeft } from "iconsax-reactjs";
+import { ArrowLeft2 } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ListPagination } from "@/app/(app)/dashboard/_components/list-pagination";
 import { PageHeader } from "@/app/(app)/dashboard/_components/page-header";
 import { takePage } from "@/app/(app)/dashboard/_lib/list-paging";
+import {
+  SettingsStack,
+  StatusMark,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { DeliveriesTable } from "@/app/(app)/dashboard/webhooks/[id]/_components/deliveries-table";
 import { EndpointSecret } from "@/app/(app)/dashboard/webhooks/[id]/_components/endpoint-secret";
+import { PageSection } from "@/components/app-shell/page-section";
 import { ConfirmIdentityProvider } from "@/components/confirm-identity/provider";
 import { HttpError } from "@/lib/error-response";
 import {
@@ -101,88 +104,78 @@ export default async function WebhookDeliveriesPage({
   if (page > 1 && deliveries.length === 0) redirect(href(1));
 
   return (
-    <div className="space-y-6">
-      <Button asChild className="-ms-2" size="sm" variant="ghost">
-        <Link href={list}>
-          <ArrowLeft className="rtl:-scale-x-100" />
-          {t("webhooks")}
-        </Link>
-      </Button>
+    <>
+      <Link
+        className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-1 text-sm transition-colors"
+        href={list}
+      >
+        <ArrowLeft2 aria-hidden className="size-3.5 rtl:-scale-x-100" />
+        {t("webhooks")}
+      </Link>
 
       <PageHeader
-        description={
-          <span className="font-mono text-sm break-all">{endpoint.url}</span>
-        }
+        description={<span className="qs-mono break-all">{endpoint.url}</span>}
         title={t("endpointDeliveries")}
       >
-        <Badge variant={endpoint.active ? "secondary" : "outline"}>
+        <StatusMark tone={endpoint.active ? "ok" : "off"}>
           {endpoint.active ? t("active") : t("disabled")}
-        </Badge>
+        </StatusMark>
       </PageHeader>
 
-      <div className="flex flex-wrap gap-1">
-        {endpoint.events.map((event) => (
-          <Badge key={event} title={event} variant="secondary">
-            {EVENT_INFO[event]?.label ?? event}
-          </Badge>
-        ))}
-      </div>
-
-      {canManage && (
-        // Showing or rotating the secret asks "Confirm it's you".
-        <ConfirmIdentityProvider>
-          <EndpointSecret
-            endpointId={endpoint.id}
-            secretPreview={endpoint.secretPreview}
-          />
-        </ConfirmIdentityProvider>
-      )}
-
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="space-y-1">
-            <h2 className="text-base font-semibold">{t("recentDeliveries")}</h2>
-            <p className="text-muted-foreground text-sm">
-              {t("keptFor30Days", { MAX_DELIVERY_ATTEMPTS })}
-            </p>
-          </div>
-          <nav
-            aria-label={t("filterDeliveries")}
-            className="flex flex-wrap gap-1"
-          >
-            {FILTERS.map((filter) => (
-              <Link
-                aria-current={filter === status ? "page" : undefined}
-                className={cn(
-                  "rounded-full border px-3 py-1 text-xs",
-                  filter === status
-                    ? "bg-primary text-primary-foreground border-transparent"
-                    : "hover:bg-muted",
-                )}
-                href={filter === "all" ? base : `${base}?status=${filter}`}
-                scroll={false}
-                key={filter}
-              >
-                {filter === "all" ? t("all") : statusLabel(filter)}
-              </Link>
-            ))}
-          </nav>
+      <SettingsStack>
+        <div className="qs-block flex flex-wrap gap-1">
+          {endpoint.events.map((event) => (
+            <Badge key={event} title={event} variant="secondary">
+              {EVENT_INFO[event]?.label ?? event}
+            </Badge>
+          ))}
         </div>
-        <DeliveriesTable
-          canRetry={canManage && allowed}
-          deliveries={deliveries}
-        />
-        <ListPagination
-          labels={{
-            navigation: tp("navigation"),
-            previous: tp("newer"),
-            next: tp("older"),
-          }}
-          nextHref={hasMore ? href(page + 1) : null}
-          previousHref={page > 1 ? href(page - 1) : null}
-          summary={tp("page", { page })}
-        />
-      </section>
-    </div>
+
+        {canManage && (
+          // Showing or rotating the secret asks "Confirm it's you".
+          <ConfirmIdentityProvider>
+            <EndpointSecret
+              endpointId={endpoint.id}
+              secretPreview={endpoint.secretPreview}
+            />
+          </ConfirmIdentityProvider>
+        )}
+
+        <PageSection
+          action={
+            <nav aria-label={t("filterDeliveries")} className="qs-seg">
+              {FILTERS.map((filter) => (
+                <Link
+                  aria-current={filter === status ? "page" : undefined}
+                  href={filter === "all" ? base : `${base}?status=${filter}`}
+                  key={filter}
+                  scroll={false}
+                >
+                  {filter === "all" ? t("all") : statusLabel(filter)}
+                </Link>
+              ))}
+            </nav>
+          }
+          description={t("keptFor30Days", { MAX_DELIVERY_ATTEMPTS })}
+          id="deliveries"
+          title={t("recentDeliveries")}
+        >
+          <DeliveriesTable
+            canRetry={canManage && allowed}
+            deliveries={deliveries}
+          />
+          <ListPagination
+            labels={{
+              navigation: tp("navigation"),
+              previous: tp("newer"),
+              next: tp("older"),
+            }}
+            nextHref={hasMore ? href(page + 1) : null}
+            previousHref={page > 1 ? href(page - 1) : null}
+            summary={tp("page", { page })}
+          />
+        </PageSection>
+      </SettingsStack>
+    </>
   );
 }

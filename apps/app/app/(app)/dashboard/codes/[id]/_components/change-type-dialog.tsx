@@ -13,7 +13,6 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from "@repo/design-system/components/ui/revola";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { ArrowLeft, ArrowRotateLeft, Global } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -33,6 +32,7 @@ import {
 } from "@/actions/code-kind";
 import { displayUrl } from "@/app/(app)/dashboard/codes/_components/format";
 import {
+  samplePageTypes,
   TemplateGallery,
   TypeCard,
   useDemoContent,
@@ -46,6 +46,7 @@ import {
 import { codeOptionCopy } from "@/app/(app)/dashboard/codes/_lib/code-options";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { useAvailability } from "@/components/availability-provider";
+import { Skeleton, SkeletonBox } from "@/components/clean/skeleton";
 import { useBlockCopy } from "@/components/landing/editor/block-copy";
 import { InlineLimit } from "@/components/limits/inline-limit";
 import { useShowLimit } from "@/components/limits/limit-dialog";
@@ -369,9 +370,13 @@ export function ChangeTypeDialog({
           {atPageLimit && (
             <InlineLimit meterId="landingPages" used={usage?.used} />
           )}
-          {pageTypes && options ? (
+          {/* Until the page types and this code's options load, a card per type drawn as bars. */}
+          <Skeleton loading={!(pageTypes && options)}>
             <div className="grid gap-2 sm:grid-cols-2">
-              {pageTypes.map((item) => (
+              {(pageTypes && options
+                ? pageTypes
+                : samplePageTypes(fileStorage)
+              ).map((item) => (
                 <TypeCard
                   description={item.description}
                   icon={item.icon}
@@ -382,13 +387,7 @@ export function ChangeTypeDialog({
                 />
               ))}
             </div>
-          ) : (
-            <div className="grid gap-2 sm:grid-cols-2">
-              {Array.from({ length: 6 }, (_, index) => (
-                <Skeleton className="h-[66px] rounded-lg" key={index} />
-              ))}
-            </div>
-          )}
+          </Skeleton>
         </div>
       </div>
     );
@@ -434,7 +433,9 @@ export function ChangeTypeDialog({
             type={template.type}
           />
         ) : (
-          <Skeleton className="h-64 rounded-lg" />
+          // The gallery's room while its type loads (cards above only show
+          // once the types are in, so this is rarely seen).
+          <SkeletonBox height={256} width="100%" />
         )}
       </div>
     );

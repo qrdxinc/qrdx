@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "플레이트(흰색에 필요)",
         "plate": "플레이트",
         "n1Brand": "브랜드 1개",
-        "valueBrands": "브랜드 {value}개"
+        "valueBrands": "브랜드 {value}개",
+        "loadingBrandLogos": "브랜드 로고 불러오는 중…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "더 보기",
         "searchDriveFilesAndFolders": "Drive 파일 및 폴더 검색",
         "failedToConnectGoogleDrive": "Google Drive 연결에 실패했어요",
-        "couldntLoadFiles": "Google Drive 파일을 불러오지 못했어요. 다시 시도해 주세요."
+        "couldntLoadFiles": "Google Drive 파일을 불러오지 못했어요. 다시 시도해 주세요.",
+        "loadingFiles": "파일 불러오는 중…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "디자인",
       "art": "아트",
       "style": "스타일",
+      "export": "내보내기",
+      "panes": "코드 구성 요소",
       "downloadYourCode": "코드 다운로드하기",
       "steps": {
         "content": "1단계 · 코드가 여는 내용",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "로딩 중…",
       "general": {
         "language": {
           "title": "언어",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "프로필, 로그인 방법, 로그인된 기기, 내 데이터를 관리해요.",
-          "profileSecurity": "프로필 및 보안"
+          "profileSecurity": "프로필 및 보안",
+          "onThisPage": "이 페이지의 내용"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "새 바코드",
           "new": "새로 만들기",
           "barcode": "바코드",
-          "barcodes2": "바코드"
+          "barcodes2": "바코드",
+          "trash": "휴지통"
         },
         "barcodesList": {
           "move": "이동",
@@ -7287,7 +7294,9 @@
             "addAForm": "양식 추가",
             "openThePageEditor": "페이지 편집기 열기",
             "allForms": "모든 양식",
-            "removedForm": "삭제된 양식"
+            "removedForm": "삭제된 양식",
+            "answersSentFromTheForms": "\"{title}\"의 양식에서 전송된 답변입니다.",
+            "answersSentFromThisPage": "이 페이지의 양식에서 전송된 답변입니다."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "이번 달 전체 페이지에서 받은 응답 {value}개 · {value2} 플랜",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "다른 이메일 사용",
       "emailAddress": "이메일 주소",
       "emailMeACode": "이메일로 코드 받기",
+      "continue": "계속",
+      "tryAnotherWay": "다른 방법으로 시도",
       "lastUsed": "마지막 사용",
       "signInCode": "로그인 코드",
       "youExampleCom": "you@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "도움말 및 약관",
       "twoStepVerification": "2단계 인증",
       "checkYourEmail": "이메일을 확인하세요",
+      "signingInAs": "<strong>{email}</strong>(으)로 로그인 중이에요",
+      "chooseHowToSignIn": "로그인 방법을 선택하세요",
       "signInWithSso": "SSO로 로그인",
       "signInToQrdx": "QRdx에 로그인",
       "createYourQrdxAccount": "QRdx 계정 만들기",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "분석 보기",
       "back": "뒤로",
       "loadingThisCode": "코드를 불러오는 중…",
+      "loadingPageTypes": "페이지 유형을 불러오는 중…",
       "whatDoesItOpen": "무엇을 여나요?",
       "websiteLink": "웹사이트 링크",
       "hostedPage": "호스팅 페이지",

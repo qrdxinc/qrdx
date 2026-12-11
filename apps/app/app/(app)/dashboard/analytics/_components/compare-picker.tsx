@@ -128,7 +128,7 @@ export function ComparePicker({
           <Button
             aria-expanded={open}
             aria-label={t("addACodeToCompare")}
-            className="w-64 justify-between font-normal"
+            className="qd-combo w-64 justify-between font-normal"
             disabled={isPending || full}
             role="combobox"
             size="sm"

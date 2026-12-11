@@ -1,64 +1,87 @@
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
+import { LoadingRegion } from "@/app/(app)/dashboard/_components/loading-skeletons";
+import type { FileRow } from "@/app/(app)/dashboard/files/_components/files-manager";
 import {
-  LoadingRegion,
-  PageHeaderSkeleton,
-} from "@/app/(app)/dashboard/_components/loading-skeletons";
-
-const ROWS = [0, 1, 2, 3];
+  type FilesData,
+  FilesView,
+} from "@/app/(app)/dashboard/files/_components/files-view";
+import type { AllowedMime, FileKind } from "@/lib/files/types";
+import { getPlanLimits } from "@/lib/plans";
+import { PLAN_NAMES } from "@/lib/pricing";
 
 /**
- * The files page's skeleton (files/_components/files-manager.tsx): the
- * header with the plan badge, the storage section, the drop zone, the
- * kind tabs and the file rows.
+ * The Files skeleton: the page's own view (files-view.tsx) from a sample
+ * shaped like the docs' Harbor Lane Coffee files (menus, banners, an audio
+ * tour, a video, most of them used by a page), drawn as bars by
+ * LoadingRegion's skeleton. Images point at a blank picture in the page
+ * (a thumbnail's box is fixed), so the sample requests nothing; there's no
+ * next page, so nothing loads more.
  */
+
+/** A blank picture: the thumbnail's box has its own size. */
+const BLANK =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'/%3E";
+
+const file = (
+  index: number,
+  filename: string,
+  kind: FileKind,
+  mime: AllowedMime,
+  size: number,
+  pages: number,
+): FileRow => ({
+  id: `sample-${index}`,
+  filename,
+  mime,
+  kind,
+  size,
+  status: "ready",
+  createdAt: "2026-12-03T10:00:00.000Z",
+  url: BLANK,
+  mine: true,
+  pages: Array.from({ length: pages }, (_, page) => ({
+    id: `sample-page-${page}`,
+    title: "Harbor Lane menu",
+  })),
+  codeCount: 0,
+});
+
+const limits = getPlanLimits("pro");
+
+const SAMPLE: FilesData = {
+  overview: {
+    configured: true,
+    plan: "pro",
+    planName: PLAN_NAMES.pro,
+    usedBytes: 276_000_000,
+    storageBytes: Number.isFinite(limits.storageBytes)
+      ? limits.storageBytes
+      : null,
+    maxFileBytes: limits.maxFileBytes,
+  },
+  counts: { pdf: 3, image: 3, audio: 1, video: 1 },
+  first: {
+    items: [
+      file(1, "winter-menu-2026.pdf", "pdf", "application/pdf", 1_468_006, 1),
+      file(2, "coffee-bar.webp", "image", "image/webp", 356_000, 2),
+      file(3, "cafe-tables.webp", "image", "image/webp", 412_000, 1),
+      file(4, "allergens-2026-11.pdf", "pdf", "application/pdf", 319_488, 1),
+      file(5, "espresso-basics.mp4", "video", "video/mp4", 252_706_816, 1),
+      file(6, "roastery-tour-guide.m4a", "audio", "audio/mp4", 18_874_368, 0),
+      file(7, "flatlay.webp", "image", "image/webp", 290_000, 1),
+    ],
+    nextCursor: null,
+  },
+  kind: null,
+  // A team workspace, as Harbor Lane is: Upgrade shows only in your own.
+  canUpgrade: false,
+  canManageAll: true,
+  isTeam: true,
+};
+
 export default function FilesLoading() {
   return (
-    <LoadingRegion>
-      <PageHeaderSkeleton>
-        <Skeleton className="h-5 w-12 rounded-full" />
-      </PageHeaderSkeleton>
-
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="space-y-1">
-            <div className="flex h-6 items-center">
-              <Skeleton className="h-4 w-20" />
-            </div>
-            <div className="flex h-5 items-center">
-              <Skeleton className="h-4 w-80 max-w-full" />
-            </div>
-          </div>
-          <Skeleton className="h-8 w-32" />
-        </div>
-        <Skeleton className="h-2 w-full rounded-full" />
-      </div>
-
-      <div className="flex flex-col items-center gap-3 rounded-lg border-2 border-dashed p-6">
-        <Skeleton className="size-6 rounded-md" />
-        <div className="flex flex-col items-center space-y-1">
-          <div className="flex h-5 items-center">
-            <Skeleton className="h-4 w-56 max-w-full" />
-          </div>
-          <Skeleton className="h-4 w-72 max-w-full" />
-        </div>
-        <Skeleton className="h-8 w-28" />
-      </div>
-
-      <div className="space-y-3">
-        <Skeleton className="h-9 w-64 max-w-full rounded-lg" />
-        <div className="divide-y rounded-lg border">
-          {ROWS.map((row) => (
-            <div className="flex items-center gap-3 p-3" key={row}>
-              <Skeleton className="size-12 shrink-0 rounded-md" />
-              <div className="min-w-0 flex-1 space-y-1.5 py-0.5">
-                <Skeleton className="h-4 w-1/3 max-w-56" />
-                <Skeleton className="h-3 w-2/3 max-w-80" />
-              </div>
-              <Skeleton className="size-8 shrink-0 rounded-full" />
-            </div>
-          ))}
-        </div>
-      </div>
+    <LoadingRegion className="space-y-0">
+      <FilesView data={SAMPLE} />
     </LoadingRegion>
   );
 }

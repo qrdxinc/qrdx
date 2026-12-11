@@ -21,6 +21,8 @@
     "./passkey": "./passkey.ts",
     "./passkey-check": "./passkey-check.ts",
     "./passkey-client": "./passkey-client.ts",
+    "./passkey-for-email": "./passkey-for-email.ts",
+    "./passkey-for-email-rules": "./passkey-for-email-rules.ts",
     "./passkey-rp": "./passkey-rp.ts",
     "./plan-limits": "./plan-limits.ts",
     "./pro-preview": "./pro-preview.ts",

@@ -1,11 +1,27 @@
 import { SUPPORT_EMAIL } from "@repo/config";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { useTranslations } from "next-intl";
 import type { QrCodeStatus } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import type { EndedState } from "@/lib/redirect/lifecycle";
 
+/** A status in the app's clean look (styles/clean-app.css .qa-status): a small square and the word. */
+function Mark({
+  tone,
+  title,
+  children,
+}: {
+  tone: "ok" | "warn" | "bad" | "blue" | "dim";
+  title?: string;
+  children: string;
+}) {
+  return (
+    <span className="qa-status" data-tone={tone} title={title}>
+      {children}
+    </span>
+  );
+}
+
 /**
- * A code's state in a word or two. An active code can be several things at
+ * A code's state in a word or two, each a small square and the word. An active code can be several things at
  * once (frozen over a Free limit, paused, expired), and each is said, since
  * each means something different to the person: frozen is about editing,
  * the others about redirecting.
@@ -36,21 +52,21 @@ export function StatusBadge({
   const t = useTranslations("app.dashboard.codes.statusBadge");
   if (held && status === "disabled") {
     return (
-      <Badge title={t("heldTitle", { email: SUPPORT_EMAIL })} variant="outline">
+      <Mark title={t("heldTitle", { email: SUPPORT_EMAIL })} tone="warn">
         {t("held")}
-      </Badge>
+      </Mark>
     );
   }
   if (status !== "active") {
     return (
-      <Badge
+      <Mark
         title={
           status === "disabled" ? t("turnedOffByQrdxModeration") : undefined
         }
-        variant={status === "disabled" ? "destructive" : "outline"}
+        tone={status === "disabled" ? "bad" : "dim"}
       >
         {t(status)}
-      </Badge>
+      </Mark>
     );
   }
   const states: {
@@ -66,14 +82,17 @@ export function StatusBadge({
   } else if (ended === "not-started") {
     states.push({ key: "notStarted", title: t("notStartedTitle") });
   }
-  if (states.length === 0)
-    return <Badge variant="secondary">{t("active")}</Badge>;
+  if (states.length === 0) return <Mark tone="ok">{t("active")}</Mark>;
   return (
     <>
       {states.map((state) => (
-        <Badge key={state.key} title={state.title} variant="outline">
+        <Mark
+          key={state.key}
+          title={state.title}
+          tone={state.key === "frozen" ? "blue" : "warn"}
+        >
           {t(state.key)}
-        </Badge>
+        </Mark>
       ))}
     </>
   );

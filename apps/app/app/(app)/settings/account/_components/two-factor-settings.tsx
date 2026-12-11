@@ -58,7 +58,7 @@ import {
 } from "../_lib/two-factor-actions";
 import { BackupCodesList } from "./backup-codes";
 import { RenamePasskeyDialog } from "./rename-passkey-dialog";
-import { SettingsSection } from "./settings-section";
+import { SettingsSection, StatusMark } from "./settings-section";
 import { TwoFactorResetNotice } from "./two-factor-reset-notice";
 import {
   type SetupStart,
@@ -87,9 +87,7 @@ function MethodRow({
     // On phones the buttons sit under the text, so it keeps its width.
     <div className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-4">
       <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
-        <span className="bg-muted/60 flex size-9 shrink-0 items-center justify-center rounded-full">
-          {icon}
-        </span>
+        <span className="qs-tile">{icon}</span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-medium">{title}</p>
@@ -341,9 +339,9 @@ export function TwoFactorSettings({
           )
         }
         badge={
-          <Badge variant={methods.on ? "secondary" : "outline"}>
+          <StatusMark tone={methods.on ? "ok" : undefined}>
             {methods.on ? t("on") : t("off")}
-          </Badge>
+          </StatusMark>
         }
         details={statusDetails(methods, ready, t)}
         icon={<ShieldTick aria-hidden className="size-4" />}
@@ -393,11 +391,11 @@ export function TwoFactorSettings({
             title={t("passkeys")}
           />
           {passkeys.length === 0 ? (
-            <p className="text-muted-foreground -mt-1 pb-4 text-xs sm:ps-[3.25rem]">
+            <p className="text-muted-foreground -mt-1 pb-4 text-xs sm:ps-14">
               {t("noPasskeysYet")}
             </p>
           ) : (
-            <ul className="mb-4 divide-y rounded-lg border sm:ms-[3.25rem]">
+            <ul className="mb-4 divide-y rounded-lg border sm:ms-14">
               {passkeys.map((passkey) => {
                 const details = [passkey.added, passkey.provider].filter(
                   Boolean,

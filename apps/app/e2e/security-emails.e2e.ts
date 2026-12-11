@@ -189,14 +189,14 @@ async function deviceCookie(page: Page) {
 /** /sign-in → email → code, through the page like a person. */
 async function emailCodeSignIn(page: Page, next = "/dashboard", email = EMAIL) {
   await page.goto(`${BASE_URL}/sign-in?next=${encodeURIComponent(next)}`);
-  await waitForText(page, "Email me a code");
+  await waitForText(page, "Pick up where you left off");
   await page.evaluate(() => {
     const button = window.__e2e.byRole("button", "Reject all", { exact: true });
     if (button) window.__e2e.click(button);
   });
   const since = logSize();
   await fill(page, "Email address", email);
-  await clickButton(page, "Email me a code");
+  await clickButton(page, "Continue");
   const [, code] = await waitForLogLine(
     new RegExp(`sign-in code for ${escapeRegExp(email)}: (\\d{6})`),
     since,

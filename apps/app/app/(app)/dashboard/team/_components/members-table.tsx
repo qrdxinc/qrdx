@@ -12,7 +12,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Table,
@@ -22,10 +21,15 @@ import {
   TableHeader,
   TableRow,
 } from "@repo/design-system/components/ui/table";
+import { UserRemove } from "iconsax-reactjs";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { removeMember, updateMemberRole } from "@/actions/organizations";
+import {
+  SettingsTag,
+  StatusMark,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { useConfirmation } from "@/components/confirm-identity/provider";
 import { assignableRoles, can } from "@/lib/permissions";
 import { formatUtcDate, TEAM_ROLE_LABELS, type TeamRole } from "../_lib/team";
@@ -42,13 +46,11 @@ export interface MemberRow {
   twoFactor?: boolean;
 }
 
-/** "On" / "Off" for the members list (owners and admins see it). */
+/** "On" / "Off" for the members list (owners and admins see it): a square and the word. */
 function TwoFactorBadge({ on }: { on: boolean }) {
   const t = useTranslations("app.dashboard.team.membersTable");
   return (
-    <Badge variant={on ? "secondary" : "outline"}>
-      {on ? t("on") : t("off")}
-    </Badge>
+    <StatusMark tone={on ? "ok" : "off"}>{on ? t("on") : t("off")}</StatusMark>
   );
 }
 
@@ -169,7 +171,7 @@ export function MembersTable({
                 <div className="truncate font-medium">
                   {member.name || member.email}
                   {member.userId === currentUserId && (
-                    <span className="text-muted-foreground font-normal">
+                    <span className="text-muted-foreground ms-1 font-normal">
                       {t("you")}
                     </span>
                   )}
@@ -187,7 +189,7 @@ export function MembersTable({
               <TableCell>
                 {canChangeRole(member) ? (
                   <RoleSelect
-                    className="h-8"
+                    className="h-8 max-sm:w-28"
                     disabled={isPending}
                     label={t("roleForEmail", { email: member.email })}
                     onChange={(role) => changeRole(member, role)}
@@ -195,11 +197,11 @@ export function MembersTable({
                     value={member.role}
                   />
                 ) : (
-                  <Badge
-                    variant={member.role === "owner" ? "default" : "outline"}
+                  <SettingsTag
+                    tone={member.role === "owner" ? "blue" : undefined}
                   >
                     {TEAM_ROLE_LABELS[member.role]}
-                  </Badge>
+                  </SettingsTag>
                 )}
               </TableCell>
               {showTwoFactor && (
@@ -215,13 +217,16 @@ export function MembersTable({
               {canManage && (
                 <TableCell className="text-end">
                   {canRemove(member) && (
+                    // Phones: the icon alone, so name, role and the action fit.
                     <Button
+                      className="max-sm:size-9 max-sm:px-0"
                       disabled={isPending}
                       onClick={() => setRemoving(member)}
                       size="sm"
                       variant="ghost"
                     >
-                      {t("remove")}
+                      <UserRemove aria-hidden className="sm:hidden" />
+                      <span className="max-sm:sr-only">{t("remove")}</span>
                     </Button>
                   )}
                 </TableCell>

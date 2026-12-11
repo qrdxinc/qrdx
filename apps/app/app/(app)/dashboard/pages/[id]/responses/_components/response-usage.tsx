@@ -50,8 +50,8 @@ export function ResponseUsage({
 
   const full = used >= limit;
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-      <div className="flex-1 space-y-2">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-6">
+      <div className="flex-1 space-y-2.5">
         <div className="flex items-center justify-between gap-2 text-sm">
           <span className="font-medium">
             {t("valueValue2ResponsesThisMonth", {
@@ -66,6 +66,7 @@ export function ResponseUsage({
         </div>
         <Progress
           aria-label={t("formResponsesUsedThisMonth")}
+          className="qd-meter"
           value={Math.min(100, (used / Math.max(1, limit)) * 100)}
         />
         <p className="text-muted-foreground text-xs">

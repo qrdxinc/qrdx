@@ -1,10 +1,8 @@
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@repo/design-system/components/ui/alert";
-import { Warning2 } from "iconsax-reactjs";
 import type { Metadata } from "next";
+import {
+  SettingsNotice,
+  SettingsStack,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { formatDate } from "@/app/(app)/dashboard/codes/_components/format";
 import { FrozenNotice } from "@/app/(app)/dashboard/codes/_components/frozen-notice";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
@@ -136,7 +134,7 @@ export default async function UsagePage({
           : t("staticFree");
 
   return (
-    <div className="space-y-6">
+    <>
       <SettingsHeader
         description={t("limitsAndBillingForName", {
           name: usage.workspace.name,
@@ -144,114 +142,122 @@ export default async function UsagePage({
         title={t("planUsage")}
       />
 
-      {portalUnavailable && (
-        <Alert>
-          <Warning2 aria-hidden />
-          <AlertTitle>{t("billingPortalIsUnavailableRight")}</AlertTitle>
-          <AlertDescription>{t("yourPlanIsUnchangedTry")}</AlertDescription>
-        </Alert>
-      )}
-
-      {/* The plan: a labelled section with its buttons on the right, no card. */}
-      <PageSection
-        action={
-          (usage.hasBillingHistory || upgrade || offerPreview) && (
-            <PlanActions
-              manageBilling={
-                usage.hasBillingHistory
-                  ? {
-                      label: t("manageBilling"),
-                      primary: subscription !== null && !upgrade,
-                    }
-                  : null
-              }
-              preview={
-                offerPreview
-                  ? {
-                      source: previewSource,
-                      // Under its button, not in the plan line across the section.
-                      note: tPreview("note"),
-                      whenItEnds: tPreview("whenItEnds", {
-                        freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
-                      }),
-                    }
-                  : null
-              }
-              upgrade={
-                upgrade
-                  ? {
-                      label: intl.t("upgradeTo", {
-                        plan: PLAN_NAMES[upgrade.plan],
-                      }),
-                      // Checkouts from it are recorded as Plan & usage's.
-                      href: withSurface(upgrade.href, "plan_usage"),
-                      primary: subscription === null,
-                    }
-                  : null
-              }
-            />
-          )
-        }
-        description={planLine}
-        id="plan"
-        title={
-          previewEnds ? t("proPreview.title") : t("plannamePlan", { planName })
-        }
-      >
-        {previewEnds && (
-          <div className="space-y-3 text-sm">
-            <p className="text-muted-foreground text-pretty">
-              {t("proPreview.whenItEnds", {
-                freezeFromDate: PRODUCT_FACTS.freezeFromDate,
-              })}
-            </p>
-            {usage.checkoutOpen.pro && (
-              <>
-                <p>{t("proPreview.buyToKeep")}</p>
-                <div className="max-w-md">
-                  <CheckoutButtons plan="pro" surface="pro_preview" />
-                </div>
-              </>
-            )}
-          </div>
+      <SettingsStack>
+        {portalUnavailable && (
+          <SettingsNotice tone="bad">
+            <strong className="text-foreground font-medium">
+              {t("billingPortalIsUnavailableRight")}
+            </strong>{" "}
+            {t("yourPlanIsUnchangedTry")}
+          </SettingsNotice>
         )}
-        <p className="text-muted-foreground text-sm">
-          {t.rich("limitsOnlyStopNewThings", {
-            link: (chunks) => (
-              <Link
-                className="text-foreground underline underline-offset-4"
-                href="/guarantee"
-              >
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
-      </PageSection>
 
-      <FrozenNotice
-        chooseHref={workspaceHref(workspace, "/codes/keep")}
-        freeze={freeze}
-        role={scope.role}
-        upgradeHref={workspaceHref(workspace, "/settings/usage")}
-      />
+        {/* The plan: its name large, the line under it, its buttons on the right. */}
+        <PageSection
+          className="qs-plan"
+          action={
+            (usage.hasBillingHistory || upgrade || offerPreview) && (
+              <PlanActions
+                manageBilling={
+                  usage.hasBillingHistory
+                    ? {
+                        label: t("manageBilling"),
+                        primary: subscription !== null && !upgrade,
+                      }
+                    : null
+                }
+                preview={
+                  offerPreview
+                    ? {
+                        source: previewSource,
+                        // Under its button, not in the plan line across the section.
+                        note: tPreview("note"),
+                        whenItEnds: tPreview("whenItEnds", {
+                          freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
+                        }),
+                      }
+                    : null
+                }
+                upgrade={
+                  upgrade
+                    ? {
+                        label: intl.t("upgradeTo", {
+                          plan: PLAN_NAMES[upgrade.plan],
+                        }),
+                        // Checkouts from it are recorded as Plan & usage's.
+                        href: withSurface(upgrade.href, "plan_usage"),
+                        primary: subscription === null,
+                      }
+                    : null
+                }
+              />
+            )
+          }
+          description={planLine}
+          id="plan"
+          title={
+            previewEnds
+              ? t("proPreview.title")
+              : t("plannamePlan", { planName })
+          }
+        >
+          {previewEnds && (
+            <div className="space-y-3 text-sm">
+              <p className="text-muted-foreground text-pretty">
+                {t("proPreview.whenItEnds", {
+                  freezeFromDate: PRODUCT_FACTS.freezeFromDate,
+                })}
+              </p>
+              {usage.checkoutOpen.pro && (
+                <>
+                  <p>{t("proPreview.buyToKeep")}</p>
+                  <div className="max-w-md">
+                    <CheckoutButtons plan="pro" surface="pro_preview" />
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+          <p className="text-muted-foreground text-sm">
+            {t.rich("limitsOnlyStopNewThings", {
+              link: (chunks) => (
+                <Link
+                  className="text-foreground underline underline-offset-4"
+                  href="/guarantee"
+                >
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
+        </PageSection>
 
-      <PageSection
-        className="space-y-0"
-        description={t("countedForName", { name: usage.workspace.name })}
-        id="usage"
-        title={t("usage")}
-      >
-        <UsageMeters
-          context={{
-            plan: usage.plan,
-            canUpgrade: usage.canChangePlan,
-            checkoutOpen: usage.checkoutOpen,
-            caps: usage.caps,
-          }}
-          meters={meters}
-        />
-      </PageSection>
-    </div>
+        {/* Nothing while no code is frozen (the block then hides). */}
+        <div className="qs-block">
+          <FrozenNotice
+            chooseHref={workspaceHref(workspace, "/codes/keep")}
+            freeze={freeze}
+            role={scope.role}
+            upgradeHref={workspaceHref(workspace, "/settings/usage")}
+          />
+        </div>
+
+        <PageSection
+          description={t("countedForName", { name: usage.workspace.name })}
+          id="usage"
+          title={t("usage")}
+        >
+          <UsageMeters
+            context={{
+              plan: usage.plan,
+              canUpgrade: usage.canChangePlan,
+              checkoutOpen: usage.checkoutOpen,
+              caps: usage.caps,
+            }}
+            meters={meters}
+          />
+        </PageSection>
+      </SettingsStack>
+    </>
   );
 }

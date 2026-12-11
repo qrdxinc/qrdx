@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "プレート(白には必須)",
         "plate": "プレート",
         "n1Brand": "1ブランド",
-        "valueBrands": "{value}ブランド"
+        "valueBrands": "{value}ブランド",
+        "loadingBrandLogos": "ブランドロゴを読み込み中…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "さらに読み込む",
         "searchDriveFilesAndFolders": "Driveのファイルとフォルダを検索",
         "failedToConnectGoogleDrive": "Google ドライブに接続できませんでした",
-        "couldntLoadFiles": "Google Driveのファイルを読み込めませんでした。もう一度お試しください。"
+        "couldntLoadFiles": "Google Driveのファイルを読み込めませんでした。もう一度お試しください。",
+        "loadingFiles": "ファイルを読み込み中…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google プレイスID *",
@@ -3781,6 +3783,8 @@
       "design": "デザイン",
       "art": "アート",
       "style": "スタイル",
+      "export": "エクスポート",
+      "panes": "コードの各パーツ",
       "downloadYourCode": "コードをダウンロード",
       "steps": {
         "content": "ステップ1 · コードで開く内容",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "読み込み中…",
       "general": {
         "language": {
           "title": "言語",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "プロフィール、サインイン方法、サインイン中の場所、そしてデータの設定です。",
-          "profileSecurity": "プロフィールとセキュリティ"
+          "profileSecurity": "プロフィールとセキュリティ",
+          "onThisPage": "このページの内容"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "新規バーコード",
           "new": "新規",
           "barcode": "バーコード",
-          "barcodes2": "バーコード"
+          "barcodes2": "バーコード",
+          "trash": "ゴミ箱"
         },
         "barcodesList": {
           "move": "移動",
@@ -7287,7 +7294,9 @@
             "addAForm": "フォームを追加",
             "openThePageEditor": "ページエディターを開く",
             "allForms": "すべてのフォーム",
-            "removedForm": "削除されたフォーム"
+            "removedForm": "削除されたフォーム",
+            "answersSentFromTheForms": "「{title}」のフォームから送信された回答です。",
+            "answersSentFromThisPage": "このページのフォームから送信された回答です。"
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "今月のページ全体の回答数は{value}件です · {value2}プラン",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "別のメールアドレスを使う",
       "emailAddress": "メールアドレス",
       "emailMeACode": "コードをメールで送る",
+      "continue": "続ける",
+      "tryAnotherWay": "別の方法を試す",
       "lastUsed": "前回の利用",
       "signInCode": "ログインコード",
       "youExampleCom": "you@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "ヘルプと法的情報",
       "twoStepVerification": "2段階認証",
       "checkYourEmail": "メールをご確認ください",
+      "signingInAs": "<strong>{email}</strong>でサインインしています",
+      "chooseHowToSignIn": "サインイン方法を選択してください",
       "signInWithSso": "SSOでサインイン",
       "signInToQrdx": "QRdxにサインイン",
       "createYourQrdxAccount": "QRdxアカウントを作成",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "分析を見る",
       "back": "戻る",
       "loadingThisCode": "コードを読み込んでいます…",
+      "loadingPageTypes": "ページタイプを読み込み中…",
       "whatDoesItOpen": "何を開きますか？",
       "websiteLink": "ウェブサイトのリンク",
       "hostedPage": "ホスト型ページ",

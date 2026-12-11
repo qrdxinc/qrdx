@@ -72,7 +72,7 @@ export function ApiKeyConnect({
   };
 
   return (
-    <form className="space-y-4 rounded-xl border bg-card p-6" onSubmit={submit}>
+    <form className="space-y-4 qs-box" onSubmit={submit}>
       <div className="space-y-1">
         <h2 className="text-base font-semibold">
           {asAlternative

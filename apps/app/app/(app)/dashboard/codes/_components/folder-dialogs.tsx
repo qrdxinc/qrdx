@@ -48,7 +48,28 @@ import {
   flattenFolderTree,
   MAX_FOLDER_NAME,
 } from "@/app/(app)/dashboard/codes/_lib/organize-shared";
+import { Skeleton } from "@/components/clean/skeleton";
 import { useOrganizeAction } from "./use-organize-action";
+
+/** Two folders with typical names, for the folder list's skeleton. Never shown. */
+const SAMPLE_NODES = flattenFolderTree(
+  buildFolderTree([
+    {
+      id: "sample-1",
+      name: "Spring menu",
+      parentId: null,
+      position: 0,
+      codeCount: 4,
+    },
+    {
+      id: "sample-2",
+      name: "Events",
+      parentId: null,
+      position: 1,
+      codeCount: 2,
+    },
+  ]),
+);
 
 /** Folders from props, or loaded when a dialog opens outside the list. */
 export function useFolders(open: boolean, initial?: FolderRow[]) {
@@ -298,12 +319,13 @@ export function MoveToFolderDialog({
               () => move(null, null),
               { current: currentFolderId === null },
             )}
-            {folders === null ? (
-              <p className="text-muted-foreground px-2 py-3 text-sm">
-                {t("loadingFolders")}
-              </p>
-            ) : (
-              nodes.map((node) =>
+            {/* Until the folders load, two sample ones drawn as bars. */}
+            <Skeleton
+              className="space-y-0.5"
+              label={t("loadingFolders")}
+              loading={folders === null}
+            >
+              {(folders === null ? SAMPLE_NODES : nodes).map((node) =>
                 option(
                   node.id,
                   node.name,
@@ -315,8 +337,8 @@ export function MoveToFolderDialog({
                   () => move(node.id, node.name),
                   { depth: node.depth, current: node.id === currentFolderId },
                 ),
-              )
-            )}
+              )}
+            </Skeleton>
           </div>
           <DialogFooter className="sm:justify-between">
             <Button

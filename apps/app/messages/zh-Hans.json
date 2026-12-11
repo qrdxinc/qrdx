@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "底板（白色需要）",
         "plate": "底板",
         "n1Brand": "1 个品牌",
-        "valueBrands": "{value} 个品牌"
+        "valueBrands": "{value} 个品牌",
+        "loadingBrandLogos": "正在加载品牌标志…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "加载更多",
         "searchDriveFilesAndFolders": "搜索 Drive 文件和文件夹",
         "failedToConnectGoogleDrive": "无法连接 Google Drive",
-        "couldntLoadFiles": "无法加载您的 Google Drive 文件，请重试。"
+        "couldntLoadFiles": "无法加载您的 Google Drive 文件，请重试。",
+        "loadingFiles": "正在加载文件…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "设计",
       "art": "艺术",
       "style": "样式",
+      "export": "导出",
+      "panes": "二维码的组成部分",
       "downloadYourCode": "下载你的二维码",
       "steps": {
         "content": "第 1 步 · 二维码打开的内容",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "加载中…",
       "general": {
         "language": {
           "title": "语言",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "你的个人资料、登录方式、登录位置和数据。",
-          "profileSecurity": "个人资料与安全"
+          "profileSecurity": "个人资料与安全",
+          "onThisPage": "本页内容"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "新建条形码",
           "new": "新建",
           "barcode": "条形码",
-          "barcodes2": "条形码"
+          "barcodes2": "条形码",
+          "trash": "回收站"
         },
         "barcodesList": {
           "move": "移动",
@@ -7287,7 +7294,9 @@
             "addAForm": "添加表单",
             "openThePageEditor": "打开页面编辑器",
             "allForms": "全部表单",
-            "removedForm": "已移除的表单"
+            "removedForm": "已移除的表单",
+            "answersSentFromTheForms": "通过“{title}”中的表单提交的答复。",
+            "answersSentFromThisPage": "通过本页面中的表单提交的答复。"
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "你的页面本月共收到 {value} 条回复 · {value2} 套餐",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "使用其他邮箱",
       "emailAddress": "邮箱地址",
       "emailMeACode": "发送验证码到邮箱",
+      "continue": "继续",
+      "tryAnotherWay": "尝试其他方式",
       "lastUsed": "上次使用",
       "signInCode": "登录验证码",
       "youExampleCom": "you@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "帮助与法律信息",
       "twoStepVerification": "两步验证",
       "checkYourEmail": "请查收邮件",
+      "signingInAs": "正在以 <strong>{email}</strong> 登录",
+      "chooseHowToSignIn": "选择登录方式",
       "signInWithSso": "使用 SSO 登录",
       "signInToQrdx": "登录 QRdx",
       "createYourQrdxAccount": "创建您的 QRdx 账户",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "查看分析",
       "back": "返回",
       "loadingThisCode": "正在加载此二维码…",
+      "loadingPageTypes": "正在加载页面类型…",
       "whatDoesItOpen": "它会打开什么？",
       "websiteLink": "网站链接",
       "hostedPage": "托管页面",

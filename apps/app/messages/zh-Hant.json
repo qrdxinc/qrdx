@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "底板（白色需要）",
         "plate": "底板",
         "n1Brand": "1 個品牌",
-        "valueBrands": "{value} 個品牌"
+        "valueBrands": "{value} 個品牌",
+        "loadingBrandLogos": "正在載入品牌標誌…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "載入更多",
         "searchDriveFilesAndFolders": "搜尋 Drive 檔案和資料夾",
         "failedToConnectGoogleDrive": "無法連結 Google Drive",
-        "couldntLoadFiles": "無法載入您的 Google Drive 檔案。請再試一次。"
+        "couldntLoadFiles": "無法載入您的 Google Drive 檔案。請再試一次。",
+        "loadingFiles": "正在載入檔案…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "設計",
       "art": "藝術",
       "style": "樣式",
+      "export": "匯出",
+      "panes": "QR 碼的各個部分",
       "downloadYourCode": "下載你的 QR 碼",
       "steps": {
         "content": "步驟 1 · QR 碼開啟的內容",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "載入中…",
       "general": {
         "language": {
           "title": "語言",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "你的個人檔案、登入方式、登入的裝置，以及你的資料。",
-          "profileSecurity": "個人檔案與安全性"
+          "profileSecurity": "個人檔案與安全性",
+          "onThisPage": "本頁內容"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "新增條碼",
           "new": "新增",
           "barcode": "條碼",
-          "barcodes2": "條碼"
+          "barcodes2": "條碼",
+          "trash": "垃圾桶"
         },
         "barcodesList": {
           "move": "移動",
@@ -7287,7 +7294,9 @@
             "addAForm": "新增表單",
             "openThePageEditor": "開啟頁面編輯器",
             "allForms": "所有表單",
-            "removedForm": "已移除的表單"
+            "removedForm": "已移除的表單",
+            "answersSentFromTheForms": "「{title}」上表單所送出的回覆。",
+            "answersSentFromThisPage": "此頁面上表單所送出的回覆。"
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "你的頁面本月共有 {value} 則回覆 · {value2} 方案",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "使用其他電子郵件",
       "emailAddress": "電子郵件地址",
       "emailMeACode": "寄送驗證碼給我",
+      "continue": "繼續",
+      "tryAnotherWay": "改用其他方式",
       "lastUsed": "上次使用",
       "signInCode": "登入驗證碼",
       "youExampleCom": "you@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "說明與法律資訊",
       "twoStepVerification": "兩步驟驗證",
       "checkYourEmail": "請查看你的電子郵件",
+      "signingInAs": "以 <strong>{email}</strong> 登入",
+      "chooseHowToSignIn": "選擇登入方式",
       "signInWithSso": "使用 SSO 登入",
       "signInToQrdx": "登入 QRdx",
       "createYourQrdxAccount": "建立你的 QRdx 帳號",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "檢視分析",
       "back": "返回",
       "loadingThisCode": "正在載入此 QR 碼…",
+      "loadingPageTypes": "正在載入頁面類型…",
       "whatDoesItOpen": "要開啟什麼內容？",
       "websiteLink": "網站連結",
       "hostedPage": "託管頁面",

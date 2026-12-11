@@ -22,6 +22,12 @@ vi.mock("next/font/google", () => {
   };
 });
 
+// The clean faces (the sign-in dialog the page's tree imports).
+vi.mock(
+  "@repo/design-system/lib/clean-fonts",
+  () => import("../support/clean-fonts"),
+);
+
 import { generateMetadata } from "@/app/(app)/templates/[type]/[template]/page";
 import { listTemplateDemos } from "@/lib/landing/demo";
 import { baseUrl } from "@/lib/metadata";

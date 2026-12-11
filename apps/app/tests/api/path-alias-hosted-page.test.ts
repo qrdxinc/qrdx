@@ -37,6 +37,9 @@ vi.mock("@/components/landing/page-footer", () => ({
   LandingPageFooter: () => null,
 }));
 vi.mock("@/components/landing/pixels", () => ({ Pixels: () => null }));
+vi.mock("@/app/(app)/p/_components/scan-notice", () => ({
+  ScanNotice: () => null,
+}));
 vi.mock("@/components/landing/precise-location", () => ({
   PreciseLocationPrompt: () => null,
 }));

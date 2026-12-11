@@ -7,7 +7,7 @@ import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
 import { Add as Plus } from "iconsax-reactjs";
 import { useLocale, useTranslations } from "next-intl";
-import { Suspense, useId, useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import {
   type CodeMarketingSettings,
   saveCodeUtm,
@@ -20,7 +20,7 @@ import {
   type MarketingSettingsPromise,
   PanelCard,
   PanelError,
-  PanelFallback,
+  PanelSuspense,
   PlanLock,
 } from "./routing-panel";
 import { UtmTemplatesMenu } from "./utm-templates";
@@ -320,10 +320,10 @@ export function UtmPanel({
 }) {
   const t = useTranslations("app.dashboard.codes.utmPanel");
   return (
-    <Suspense fallback={<PanelFallback />}>
+    <PanelSuspense title={t("utmParameters")}>
       <MarketingSettingsGate settings={settings} title={t("utmParameters")}>
         {(data) => <UtmEditor initial={data} plan={plan} />}
       </MarketingSettingsGate>
-    </Suspense>
+    </PanelSuspense>
   );
 }

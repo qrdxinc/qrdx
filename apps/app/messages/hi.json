@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "प्लेट (सफ़ेद के लिए ज़रूरी)",
         "plate": "प्लेट",
         "n1Brand": "1 ब्रांड",
-        "valueBrands": "{value} ब्रांड"
+        "valueBrands": "{value} ब्रांड",
+        "loadingBrandLogos": "ब्रांड लोगो लोड हो रहे हैं…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "और दिखाएँ",
         "searchDriveFilesAndFolders": "Drive की फ़ाइलें और फ़ोल्डर खोजें",
         "failedToConnectGoogleDrive": "Google Drive कनेक्ट नहीं हो सका",
-        "couldntLoadFiles": "आपकी Google Drive फ़ाइलें लोड नहीं हो सकीं। फिर से कोशिश करें।"
+        "couldntLoadFiles": "आपकी Google Drive फ़ाइलें लोड नहीं हो सकीं। फिर से कोशिश करें।",
+        "loadingFiles": "फ़ाइलें लोड हो रही हैं…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "डिज़ाइन",
       "art": "आर्ट",
       "style": "स्टाइल",
+      "export": "एक्सपोर्ट",
+      "panes": "आपके कोड के हिस्से",
       "downloadYourCode": "अपना कोड डाउनलोड करें",
       "steps": {
         "content": "स्टेप 1 · कोड क्या खोलता है",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "लोड हो रहा है…",
       "general": {
         "language": {
           "title": "भाषा",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "आपकी प्रोफ़ाइल, आप कैसे साइन इन करते हैं, आप कहाँ साइन इन हैं और आपका डेटा।",
-          "profileSecurity": "प्रोफ़ाइल और सिक्योरिटी"
+          "profileSecurity": "प्रोफ़ाइल और सिक्योरिटी",
+          "onThisPage": "इस पेज पर"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "नया बारकोड",
           "new": "नया",
           "barcode": "बारकोड",
-          "barcodes2": "बारकोड"
+          "barcodes2": "बारकोड",
+          "trash": "ट्रैश"
         },
         "barcodesList": {
           "move": "मूव करें",
@@ -7287,7 +7294,9 @@
             "addAForm": "फ़ॉर्म जोड़ें",
             "openThePageEditor": "पेज एडिटर खोलें",
             "allForms": "सभी फ़ॉर्म",
-            "removedForm": "हटाया गया फ़ॉर्म"
+            "removedForm": "हटाया गया फ़ॉर्म",
+            "answersSentFromTheForms": "\"{title}\" के फ़ॉर्म से भेजे गए जवाब।",
+            "answersSentFromThisPage": "इस पेज के फ़ॉर्म से भेजे गए जवाब।"
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "आपके पेजों पर इस महीने {value} जवाब · {value2} प्लान",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "दूसरा ईमेल इस्तेमाल करें",
       "emailAddress": "ईमेल पता",
       "emailMeACode": "मुझे कोड ईमेल करें",
+      "continue": "जारी रखें",
+      "tryAnotherWay": "कोई और तरीका आज़माएँ",
       "lastUsed": "पिछली बार इस्तेमाल किया",
       "signInCode": "साइन-इन कोड",
       "youExampleCom": "you@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "मदद और कानूनी जानकारी",
       "twoStepVerification": "टू-स्टेप वेरिफ़िकेशन",
       "checkYourEmail": "अपना ईमेल देखें",
+      "signingInAs": "<strong>{email}</strong> के रूप में साइन इन कर रहे हैं",
+      "chooseHowToSignIn": "साइन इन करने का तरीका चुनें",
       "signInWithSso": "SSO से साइन इन करें",
       "signInToQrdx": "QRdx में साइन इन करें",
       "createYourQrdxAccount": "अपना QRdx अकाउंट बनाएं",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "एनालिटिक्स देखें",
       "back": "वापस",
       "loadingThisCode": "यह कोड लोड हो रहा है…",
+      "loadingPageTypes": "पेज टाइप लोड हो रहे हैं…",
       "whatDoesItOpen": "यह क्या खोलेगा?",
       "websiteLink": "वेबसाइट लिंक",
       "hostedPage": "होस्टेड पेज",

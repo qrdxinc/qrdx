@@ -28,6 +28,9 @@ const SEAM: Record<string, string[]> = {
   "actions/code-marketing.ts": ["conversions/access"],
   "app/(app)/dashboard/[workspace]/analytics/page.tsx": [
     "conversions/access",
+    "conversions/queries",
+  ],
+  "app/(app)/dashboard/analytics/_components/analytics-view.tsx": [
     "conversions/analytics-cards",
     "conversions/queries",
   ],
@@ -44,6 +47,10 @@ const SEAM: Record<string, string[]> = {
   "lib/openapi/document.ts": ["conversions/schemas"],
   // Client portal and client reports
   "app/(app)/dashboard/[workspace]/settings/clients/page.tsx": [
+    "client-portal/settings-page",
+  ],
+  // The page's skeleton: its own parts from sample data, from the same module
+  "app/(app)/dashboard/[workspace]/settings/clients/loading.tsx": [
     "client-portal/settings-page",
   ],
   "app/(app)/dashboard/codes/_components/share-stats-dialog.tsx": [
@@ -63,7 +70,9 @@ const SEAM: Record<string, string[]> = {
   "app/(app)/p/_lib/public-page.ts": ["white-label/access"],
   "app/(app)/p/[slug]/page.tsx": ["white-label/access"],
   "app/(app)/dashboard/pages/_lib/landing-pages.ts": ["white-label/access"],
-  "app/(app)/dashboard/[workspace]/pages/[id]/page.tsx": ["white-label/access"],
+  "app/(app)/dashboard/[workspace]/pages/[id]/(editor)/page.tsx": [
+    "white-label/access",
+  ],
   "app/(app)/dashboard/[workspace]/codes/[id]/change-type/page.tsx": [
     "white-label/access",
   ],

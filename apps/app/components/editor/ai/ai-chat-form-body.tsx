@@ -7,6 +7,7 @@ import { cn } from "@repo/design-system/lib/utils";
 import type { JSONContent } from "@tiptap/react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
+import { SkeletonBox } from "@/components/clean/skeleton";
 import { HorizontalScrollArea } from "@/components/horizontal-scroll-area";
 import { DragAndDropImageUploader } from "./drag-and-drop-image-uploader";
 import { UploadedImagePreview } from "./uploaded-image-preview";
@@ -15,10 +16,15 @@ const CustomTextarea = dynamic(
   () => import("@/components/editor/custom-textarea"),
   {
     ssr: false,
+    // The empty field's room, its placeholder line as a bar
     loading: () => (
-      <div className="flex min-h-[50px] w-full flex-col gap-1 p-1">
-        <div className="bg-muted h-3 w-full animate-pulse rounded-md text-sm" />
-        <div className="bg-muted h-3 w-full animate-pulse rounded-md text-sm" />
+      <div className="min-h-[50px] w-full p-1">
+        <SkeletonBox
+          height={14}
+          radius={0}
+          style={{ marginBlock: 3 }}
+          width="70%"
+        />
       </div>
     ),
   },

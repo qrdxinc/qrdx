@@ -4,7 +4,7 @@ import { toast } from "@repo/design-system";
 import { Label } from "@repo/design-system/components/ui/label";
 import { Switch } from "@repo/design-system/components/ui/switch";
 import { useTranslations } from "next-intl";
-import { Suspense, useId, useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import {
   type CodeMarketingSettings,
   saveCodePreciseLocation,
@@ -16,7 +16,7 @@ import {
   type MarketingSettingsPromise,
   PanelCard,
   PanelError,
-  PanelFallback,
+  PanelSuspense,
   PlanLock,
 } from "./routing-panel";
 
@@ -122,10 +122,10 @@ export function PreciseLocationPanel({
 }) {
   const t = useTranslations("app.dashboard.codes.preciseLocationPanel");
   return (
-    <Suspense fallback={<PanelFallback />}>
+    <PanelSuspense title={t("preciseLocation")}>
       <MarketingSettingsGate settings={settings} title={t("preciseLocation")}>
         {(data) => <PreciseLocationEditor initial={data} plan={plan} />}
       </MarketingSettingsGate>
-    </Suspense>
+    </PanelSuspense>
   );
 }

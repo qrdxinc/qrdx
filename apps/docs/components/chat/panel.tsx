@@ -443,7 +443,9 @@ export function DocsChatPanel() {
                   <span className="sr-only">{t("assistant")}: </span>
                   {text.length > 0 ? (
                     <Streamdown
-                      className="prose prose-sm max-w-none text-fd-foreground/90 [&_figure]:my-3 [&_pre]:text-xs"
+                      // The docs pages' own text (styles/clean-docs.css .dx-prose: square
+                      // markers, hairline mono code) at the panel's size (.dx-answer).
+                      className="dx-prose dx-answer max-w-none [&_figure]:my-3 [&_pre]:text-xs"
                       codeBlockMaxHeight={320}
                       components={answerComponents}
                       controls={{

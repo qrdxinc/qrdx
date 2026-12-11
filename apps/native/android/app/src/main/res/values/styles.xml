@@ -20,7 +20,7 @@
         <item name="android:background">@drawable/splash</item>
         <item name="windowSplashScreenBackground">#0F0F12</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
-        <item name="windowSplashScreenIconBackgroundColor">#0051FF</item>
+        <item name="windowSplashScreenIconBackgroundColor">#155DFC</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>

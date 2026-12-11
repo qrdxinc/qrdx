@@ -2,7 +2,6 @@
 
 import { toast } from "@repo/design-system";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Dialog,
@@ -26,6 +25,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
+import { StatusMark } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import type { WebhookDeliveryView } from "@/lib/events/endpoints";
 import { MAX_DELIVERY_ATTEMPTS } from "@/lib/events/types";
 import type { Translator } from "@/lib/i18n/translator";
@@ -36,17 +36,13 @@ import { formatDeliveryTime } from "../../_lib/format";
 function StatusBadge({ status }: { status: WebhookDeliveryView["status"] }) {
   const t = useTranslations("app.dashboard.webhooks.deliveryStatus");
   return (
-    <Badge
-      variant={
-        status === "succeeded"
-          ? "secondary"
-          : status === "failed"
-            ? "destructive"
-            : "outline"
+    <StatusMark
+      tone={
+        status === "succeeded" ? "ok" : status === "failed" ? "bad" : "warn"
       }
     >
       {t(status)}
-    </Badge>
+    </StatusMark>
   );
 }
 
@@ -118,7 +114,7 @@ export function DeliveriesTable({
 
   return (
     <>
-      <div className="overflow-x-auto rounded-lg border">
+      <div className="overflow-x-auto">
         <Table>
           <TableHeader>
             <TableRow>
@@ -210,7 +206,7 @@ export function DeliveriesTable({
             </DialogDescription>
           </DialogHeader>
           <div className="relative">
-            <pre className="bg-muted max-h-[60vh] overflow-auto rounded-md p-4 font-mono text-xs">
+            <pre className="bg-muted max-h-[60vh] overflow-auto border p-4 font-mono text-xs">
               {json}
             </pre>
             <CopyButton

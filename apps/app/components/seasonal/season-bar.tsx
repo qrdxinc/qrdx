@@ -6,7 +6,6 @@ import { ArrowRight } from "iconsax-reactjs";
 import {
   type ReactNode,
   useEffect,
-  useId,
   useLayoutEffect,
   useState,
   useSyncExternalStore,
@@ -17,7 +16,7 @@ import { MIDNIGHT_EVENT } from "./events";
 import { HalloweenPresetLink as PresetLink } from "./halloween-preset-link";
 import { SEASON_BAR_PRE_PAINT_SCRIPT } from "./pre-paint-script";
 import styles from "./seasonal.module.css";
-import { Sprite, type SpriteName, spriteGrid } from "./sprite";
+import { SnowLedge, Sprite, type SpriteName, spriteGrid } from "./sprite";
 
 const noopSubscribe = () => () => {};
 
@@ -147,46 +146,6 @@ const MESSAGES: Record<BarSeason, () => ReactNode> = {
   "new-year": () => <NewYearMessage />,
 };
 
-// The settled snow's pixels, one 48 px tile (x, y, width) on a 3 px row.
-const LEDGE = [
-  [0, 2, 48],
-  [2, 1, 9],
-  [4, 0, 4],
-  [17, 1, 5],
-  [27, 1, 12],
-  [30, 0, 3],
-  [35, 0, 2],
-  [44, 1, 3],
-] as const;
-
-/** A thin cap of settled snow along the bar's bottom edge, in the snow's pixels. */
-function SnowLedge() {
-  const id = useId();
-  return (
-    <svg
-      aria-hidden
-      shapeRendering="crispEdges"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] w-full text-[rgb(21_93_252/0.24)] dark:text-white/40"
-    >
-      <defs>
-        <pattern id={id} width="48" height="3" patternUnits="userSpaceOnUse">
-          {LEDGE.map(([x, y, w]) => (
-            <rect
-              key={`${x}-${y}`}
-              x={x}
-              y={y}
-              width={w}
-              height="1"
-              fill="currentColor"
-            />
-          ))}
-        </pattern>
-      </defs>
-      <rect width="100%" height="3" fill={`url(#${id})`} />
-    </svg>
-  );
-}
-
 /**
  * Slim, seasonal announcement for the marketing layout (Halloween, Christmas,
  * New Year): a row of the clean kit above the header with the season's pixel
@@ -226,7 +185,9 @@ export function SeasonBar({
           className={cn(styles.bar, "[html[data-season-bar=off]_&]:hidden")}
         >
           <div className={styles.barIn}>{MESSAGES[season]()}</div>
-          {season === "christmas" && <SnowLedge />}
+          {season === "christmas" && (
+            <SnowLedge className="absolute inset-x-0 bottom-0 w-full" />
+          )}
         </aside>
       )}
     </>

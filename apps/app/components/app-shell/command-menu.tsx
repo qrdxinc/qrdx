@@ -301,31 +301,28 @@ export function CommandMenu({ docsSearch }: { docsSearch: boolean }) {
 
   return (
     <>
-      {/* Compact field from lg; an icon button below. Both open the palette. */}
+      {/* A field from lg; an icon button below. Both open the palette
+          (styles/clean-app.css .qa-search, .qa-ib). */}
       <button
         aria-keyshortcuts="Meta+K Control+K"
         aria-label={t("searchOrJumpTo2")}
-        className="text-muted-foreground hover:text-foreground hover:bg-foreground/[0.04] focus-visible:ring-ring/50 hidden h-8 w-60 items-center gap-2 rounded-md border px-2.5 text-[13px] outline-none transition-colors focus-visible:ring-[3px] lg:flex"
+        className="qa-search"
         onClick={() => setOpen(true)}
         type="button"
       >
-        <SearchNormal1 aria-hidden className="size-3.5 shrink-0" />
-        <span className="flex-1 truncate text-start">
-          {t("searchOrJumpTo")}
-        </span>
-        <kbd className="text-muted-foreground/70 font-sans text-[11px]">
-          {shortcut}
-        </kbd>
+        <SearchNormal1 aria-hidden />
+        <span>{t("searchOrJumpTo")}</span>
+        <kbd>{shortcut}</kbd>
       </button>
       <Button
         aria-keyshortcuts="Meta+K Control+K"
         aria-label={t("searchOrJumpTo2")}
-        className="size-8 lg:hidden"
+        className="qa-ib qa-ib-search"
         onClick={() => setOpen(true)}
         size="icon"
         variant="ghost"
       >
-        <SearchNormal1 aria-hidden className="size-4" />
+        <SearchNormal1 aria-hidden />
       </Button>
 
       <Dialog onOpenChange={onOpenChange} open={open}>

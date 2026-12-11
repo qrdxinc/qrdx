@@ -1,0 +1,556 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: ordered by part, as clean-app.css is; no two of these rules style the same element */
+/*
+ * Account settings in the clean look (/settings: Profile & security,
+ * Preferences, Notifications, Integrations, Authorized apps, Invite friends,
+ * Affiliate program). Each page's root carries .qs; this builds on the app
+ * frame (styles/clean-app.css: the tokens, .qa-head, .qa-sec, .qa-status,
+ * the design system's parts under .qx-app) and adds the settings' own parts
+ * (qs- prefix):
+ *
+ * - every section (.qa-sec) is a hairline panel: its label row on top, its
+ *   content in ruled rows (.qs-rows) or on the panel's padding;
+ * - a row (.qs-row): label and help on the left, the control at the right;
+ * - method rows start with a square hairline tile (.qs-tile);
+ * - big counts sit in cells that share borders (.qs-stats, Doto figures);
+ * - Profile & security has an "On this page" index (.qs-toc) from 1400 px.
+ *
+ * Both themes through the clean tokens; nothing here reaches a page without
+ * .qs.
+ */
+
+/* =================== the page =================== */
+
+.qs {
+  /* A containing block for what's absolutely positioned inside (hidden inputs of
+     switches and checkboxes, sr-only labels): without one they sit at their place
+     in the long page and make the document itself scroll behind the frame. */
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+}
+
+/* =================== a section as a panel =================== */
+
+.qs .qa-sec {
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+.qs .qa-sec > .qa-sec-h {
+  padding: 18px 24px 16px;
+}
+.qs .qa-sec > :not(.qa-sec-h) {
+  padding-inline: 24px;
+}
+/* Content that isn't ruled rows keeps the panel's padding at the bottom. */
+.qs .qa-sec > :last-child:not(.qa-sec-h, .qs-rows, .qs-flush) {
+  padding-bottom: 24px;
+}
+/* Cells and bands that run edge to edge inside a panel. */
+.qs .qa-sec > .qs-flush {
+  padding-inline: 0;
+}
+/* Right under the label row, a flush part starts on its hairline: no gap. */
+.qs .qa-sec > .qa-sec-h:has(+ .qs-flush) {
+  margin-bottom: 0;
+}
+.qs .qa-sec > .qa-sec-h + .qs-flush {
+  margin-top: 0;
+}
+@media (max-width: 639px) {
+  .qs .qa-sec > .qa-sec-h {
+    padding: 16px 16px 14px;
+  }
+  .qs .qa-sec > :not(.qa-sec-h, .qs-flush) {
+    padding-inline: 16px;
+  }
+  .qs .qa-sec > :last-child:not(.qa-sec-h, .qs-rows, .qs-flush) {
+    padding-bottom: 16px;
+  }
+}
+
+/* A muted band at the foot of a panel: where a setting is kept, a footnote. */
+.qs .qs-foot {
+  border-top: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+  padding-block: 14px;
+  font: 400 13px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qs .qa-sec > .qs-foot:last-child {
+  padding-bottom: 14px;
+}
+
+/* =================== rows =================== */
+
+.qs .qs-row-l {
+  font: 500 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qs .qs-row-d {
+  font: 400 13px / 19.5px var(--hc-sans);
+  color: var(--hc-mute);
+}
+/* A link-styled button inside a sentence: the sentence's face, underlined, not a mono button. */
+.qs [data-slot="button"][data-variant="link"] {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--hc-ink);
+}
+/* Small print under a control. */
+.qs .qs-help {
+  font: 400 12.5px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+
+/* A method row's icon: a 40 px square with a hairline (round fills before). */
+.qs-tile {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+  color: var(--hc-ink2);
+}
+.qs-tile svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* A list of points: a small blue square before each (how it works, consequences). */
+.qs-points {
+  display: grid;
+  gap: 10px;
+  font: 400 14px / 21px var(--hc-sans);
+  color: var(--hc-ink2);
+}
+.qs-points > li {
+  position: relative;
+  padding-inline-start: 20px;
+  text-wrap: pretty;
+}
+.qs-points > li::before {
+  position: absolute;
+  top: 7px;
+  inset-inline-start: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--hc-blue);
+  content: "";
+}
+.qs-points[data-tone="dim"] > li::before {
+  background: var(--hc-dim);
+}
+
+/* =================== numbers =================== */
+
+/* Cells that share borders: the label over the count in Doto. */
+.qs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border-top: 1px solid var(--hc-line);
+}
+/* Among ruled rows the strip's own top hairline (edge to edge) replaces the row's above it. */
+.qs .qs-rows > :has(+ .qs-stats) {
+  border-bottom-width: 0;
+}
+.qs-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px 22px;
+  box-shadow: -1px 0 0 var(--hc-line);
+}
+.qs-stat:first-child {
+  box-shadow: none;
+}
+.qs-stat dt {
+  font: 400 13px / 18px var(--hc-sans);
+  color: var(--hc-mute);
+}
+.qs-stat dd {
+  font: 700 34px / 1 var(--hc-dot);
+  color: var(--hc-ink);
+  font-variant-numeric: tabular-nums;
+}
+/* A count with words in it ("3 of 10"): the figure in Doto, the words in Funnel Sans. */
+.qs-stat dd small {
+  font: 500 15px / 1 var(--hc-sans);
+  color: var(--hc-mute);
+}
+/* Money and values with words ("3 of 10"): Funnel Display, tabular (Doto is for counts). */
+.qs-stat[data-kind="words"] dd {
+  font: 500 24px / 30px var(--hc-disp);
+  letter-spacing: -0.3px;
+}
+@media (max-width: 639px) {
+  .qs-stats {
+    grid-template-columns: 1fr;
+  }
+  .qs-stat {
+    padding: 16px;
+    box-shadow: 0 -1px 0 var(--hc-line);
+  }
+  .qs-stat:first-child {
+    box-shadow: none;
+  }
+}
+
+/* =================== Profile & security: "On this page" =================== */
+
+.qs-split {
+  display: block;
+}
+.qs-toc {
+  display: none;
+}
+@media (min-width: 1400px) {
+  .qs-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 184px;
+    gap: 40px;
+    align-items: start;
+  }
+  .qs-toc {
+    position: sticky;
+    top: 24px;
+    display: block;
+  }
+}
+.qs-toc p {
+  margin-bottom: 10px;
+  font: 400 11.5px / 16px var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qs-toc ol {
+  border-inline-start: 1px solid var(--hc-line);
+}
+.qs-toc a {
+  display: block;
+  margin-inline-start: -1px;
+  padding-block: 6px;
+  padding-inline: 14px 0;
+  border-inline-start: 1px solid transparent;
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+  transition: color var(--t-colour) ease;
+}
+.qs-toc a[aria-current="true"] {
+  border-inline-start-color: var(--hc-ink);
+  color: var(--hc-ink);
+}
+.qs-toc a:focus-visible {
+  outline: 1.5px solid var(--qa-blue2);
+  outline-offset: -1.5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-toc a:hover {
+    color: var(--hc-ink);
+  }
+}
+/* The bigger tile a dialog's passkey step shows. */
+.qs-tile[data-size="lg"] {
+  width: 44px;
+  height: 44px;
+}
+.qs-tile[data-size="lg"] svg {
+  width: 20px;
+  height: 20px;
+}
+@media (min-width: 1400px) {
+  .qs[data-toc] {
+    max-width: none;
+  }
+}
+
+/* =================== Preferences: the theme choices =================== */
+
+/* Three cells sharing their borders, each a drawing of the app over its name. */
+.qs-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.qs-theme {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 24px 22px;
+  outline: none;
+  text-align: start;
+  box-shadow: -1px 0 0 var(--hc-line);
+  transition:
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.qs-theme:first-child {
+  box-shadow: none;
+}
+.qs-theme:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.qs-theme[data-on] {
+  background: var(--qa-sel);
+}
+.qs-theme:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-theme:not([data-on], :disabled):hover {
+    background: var(--qa-hov);
+  }
+}
+.qs-theme-pic {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  margin-bottom: 12px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--hc-line);
+  transition: border-color var(--t-colour) ease;
+}
+.qs-theme[data-on] .qs-theme-pic {
+  border-color: var(--hc-blue);
+  box-shadow: 0 0 0 1px var(--hc-blue);
+}
+.qs-theme-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qs-theme[data-on] .qs-theme-name {
+  color: var(--qa-blue2);
+}
+/* The chosen one's mark: a blue square with a tick in the drawing's top corner. */
+.qs-theme-tick {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  background: var(--hc-blue);
+  color: #fff;
+}
+.qs-theme-tick svg {
+  width: 11px;
+  height: 11px;
+}
+.qs-theme-desc {
+  font: 400 13px / 19px var(--hc-sans);
+  color: var(--hc-mute);
+}
+@media (max-width: 639px) {
+  .qs-theme {
+    padding: 12px;
+  }
+  .qs-theme-pic {
+    margin-bottom: 8px;
+  }
+  .qs-theme-tick {
+    top: 4px;
+    inset-inline-end: 4px;
+    width: 14px;
+    height: 14px;
+  }
+  .qs-theme-tick svg {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+/* =================== notices and edge-to-edge parts =================== */
+
+/* A notice inside a page or a panel: a hairline box on the raised grey. */
+.qs .qs-note {
+  padding: 12px 16px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-ink2);
+  text-wrap: pretty;
+}
+/* A hairline that crosses the panel's padding to both edges. */
+.qs .qa-sec .qs-bleed {
+  width: auto;
+  margin-inline: -24px;
+}
+@media (max-width: 639px) {
+  .qs .qa-sec .qs-bleed {
+    margin-inline: -16px;
+  }
+}
+
+/* =================== Integrations: ruled links and cells =================== */
+
+/* Rows that open a page: the logo, the name over a line, an arrow at the end. */
+.qs-links > a + a {
+  border-top: 1px solid var(--hc-line);
+}
+.qs-link {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px;
+  outline: none;
+  transition: background-color var(--t-colour) ease;
+}
+.qs-link:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-link:hover {
+    background: var(--qa-hov);
+  }
+}
+
+/* Cells sharing their borders: 1 column on phones, 2 from 640 px, 3 from 1280 px. */
+.qs-cells {
+  display: grid;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .qs-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .qs-cells {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Each cell draws its right and bottom hairlines; the grid hides the ones on the panel's edge. */
+.qs-cells > * {
+  margin: 0 -1px -1px 0;
+  border-inline-end: 1px solid var(--hc-line);
+  border-bottom: 1px solid var(--hc-line);
+}
+.qs-cell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  gap: 14px;
+  padding: 20px 24px 22px;
+  outline: none;
+  transition:
+    background-color var(--t-colour) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.qs-cell:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--qa-blue2);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.qs-cell:hover {
+    background: var(--qa-hov);
+  }
+}
+.qs-cell-t {
+  font: 500 15px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qs-cell-d {
+  font: 400 13.5px / 20px var(--hc-sans);
+  color: var(--hc-mute);
+}
+@media (max-width: 639px) {
+  .qs-link,
+  .qs-cell {
+    padding-inline: 16px;
+  }
+}
+
+/* =================== boxed panels (blocks that aren't a PageSection) =================== */
+
+.qs .qs-box {
+  padding: 24px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+}
+.qs .qs-box.qs-box-sm {
+  padding: 16px;
+}
+.qs .qs-box h2 {
+  font: 500 16px / 24px var(--hc-sans);
+  letter-spacing: -0.1px;
+  color: var(--hc-ink);
+}
+.qs .qs-box h3 {
+  font: 500 14px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+@media (max-width: 639px) {
+  .qs .qs-box {
+    padding: 16px;
+  }
+}
+/* An integration's head: its name in Funnel Display, as a page title. */
+.qs .qs-dhead h1 {
+  font: 500 26px / 32px var(--hc-disp);
+  letter-spacing: -0.5px;
+  color: var(--hc-ink);
+}
+/* A numbered step: the number in a small hairline square. */
+.qs-step {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hc-line2);
+  font: 400 12px / 1 var(--hc-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--hc-ink2);
+}
+
+/* =================== tables =================== */
+
+/* Ruled rows with mono uppercase heads (the design system's table, restyled in place). */
+.qs [data-slot="table-head"] {
+  height: 36px;
+  font: 400 11.5px / 16px var(--hc-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--hc-dim);
+}
+.qs [data-slot="table-cell"] {
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.qs [data-slot="table-row"] {
+  border-color: var(--hc-line);
+}
+
+/* =================== dialogs (portaled, so not under .qs) =================== */
+
+/* A choice in a dialog (two-step setup's passkey or app): hairline, blue once chosen. */
+.qs-option {
+  border-color: var(--hc-line);
+}
+.qs-option:has([data-state="checked"]) {
+  border-color: var(--hc-blue);
+  background: var(--qa-sel);
+  box-shadow: inset 0 0 0 1px var(--hc-blue);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-option:not(:has([data-state="checked"])):hover {
+    background: var(--qa-hov);
+  }
+}

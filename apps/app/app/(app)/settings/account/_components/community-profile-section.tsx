@@ -95,7 +95,7 @@ export function CommunityProfileSection({
       id="community"
       title={t("communityProfile")}
     >
-      <form onSubmit={submit}>
+      <form className="divide-y" onSubmit={submit}>
         <SettingsRow
           description={t("givesYouAPublicPage")}
           htmlFor="community-handle"

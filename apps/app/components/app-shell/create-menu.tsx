@@ -27,7 +27,7 @@ import { useCreate } from "./create-actions";
  * The app's one "make something" entry point, on every app page: a split
  * button. The main half starts a dynamic code; the arrow lists the rest.
  *
- * It is an outlined pill, never filled: Home, Codes and Pages put their own
+ * It is outlined, never filled: Home, Codes and Pages put their own
  * filled "New …" button in the page header, and one filled button a screen
  * is enough. Both halves stay `ghost` inside the bordered wrapper
  * (tests/app-shell/create-menu.test.tsx pins it).
@@ -41,25 +41,20 @@ export function CreateMenu() {
   if (!canWrite) return null;
 
   return (
-    <div className="bg-background flex h-8 items-center rounded-full border shadow-xs">
+    // styles/clean-app.css .qa-split: one hairline round both halves.
+    <div className="qa-split">
       <Button
         aria-label={t("newDynamicQrCode")}
-        className="h-full gap-1.5 rounded-s-full rounded-e-none border-0 pe-1.5 ps-2.5 shadow-none sm:pe-2 sm:ps-3"
         onClick={() => create("code")}
         variant="ghost"
       >
-        <Add aria-hidden className="size-4" />
+        <Add aria-hidden />
         <span className="hidden sm:inline">{t("newCode")}</span>
       </Button>
-      <span aria-hidden className="bg-border h-4 w-px" />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button
-            aria-label={t("moreToCreate")}
-            className="h-full w-7 rounded-s-none rounded-e-full border-0 px-0 shadow-none sm:w-8"
-            variant="ghost"
-          >
-            <ArrowDown2 aria-hidden className="size-3.5 opacity-70" />
+          <Button aria-label={t("moreToCreate")} variant="ghost">
+            <ArrowDown2 aria-hidden />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">

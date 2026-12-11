@@ -47,7 +47,7 @@ export type LinkOutcome =
 function MethodIcon({ kind }: { kind: SignInMethodView["kind"] }) {
   const Icon = kind === "email" ? null : PROVIDER_ICONS[kind];
   return (
-    <span className="bg-muted/60 flex size-9 shrink-0 items-center justify-center rounded-full">
+    <span className="qs-tile">
       {Icon ? (
         <Icon className="size-4" />
       ) : (

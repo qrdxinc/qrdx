@@ -45,7 +45,7 @@ export async function WorkspaceTwoFactorNotice({
 
   return (
     <div
-      className="flex scroll-mt-24 flex-col gap-3 rounded-lg border p-4 text-sm sm:flex-row sm:items-center sm:justify-between"
+      className="qs-note flex scroll-mt-24 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
       id={WORKSPACE_NOTICE_ID}
       role="status"
     >

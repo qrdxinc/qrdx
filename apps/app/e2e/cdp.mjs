@@ -4,7 +4,7 @@
 // .claude/build/tools/shot.mjs.
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -107,7 +107,6 @@ export async function launch({
 } = {}) {
   const chromePath = findChrome();
   if (!chromePath) throw new Error("Chrome not found (set CHROME_PATH)");
-  const port = 9333 + Math.floor(Math.random() * 500);
   const profile = mkdtempSync(
     join(process.env.TMPDIR || tmpdir(), "qrdx-e2e-"),
   );
@@ -117,7 +116,10 @@ export async function launch({
       "--headless=new",
       // Never make a sound on the machine running the suites.
       "--mute-audio",
-      `--remote-debugging-port=${port}`,
+      // A free port, which Chrome writes to its profile (DevToolsActivePort):
+      // a port picked here could be another run's Chrome, whose page this
+      // run would then drive (two suites at once, 11 Dec).
+      "--remote-debugging-port=0",
       `--user-data-dir=${profile}`,
       "--hide-scrollbars",
       "--no-first-run",
@@ -151,8 +153,16 @@ export async function launch({
 
   try {
     let wsUrl;
+    let port;
     for (let i = 0; i < 75 && !wsUrl; i++) {
       try {
+        // Written once Chrome listens; until then (or half written) retry.
+        port ||= Number(
+          readFileSync(join(profile, "DevToolsActivePort"), "utf8").split(
+            "\n",
+          )[0],
+        );
+        if (!port) throw new Error("no DevTools port yet");
         const list = await (
           await fetch(`http://127.0.0.1:${port}/json/list`)
         ).json();

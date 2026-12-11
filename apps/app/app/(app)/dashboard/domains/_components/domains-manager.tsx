@@ -14,7 +14,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Empty,
@@ -26,8 +25,6 @@ import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
 import { cn } from "@repo/design-system/lib/utils";
 import {
-  TickCircle as CheckCircle2,
-  Clock,
   Flash,
   Add as Plus,
   Refresh2 as RefreshCw,
@@ -50,7 +47,12 @@ import {
   removeCustomDomain,
   verifyCustomDomain,
 } from "@/actions/custom-domains";
+import {
+  SettingsNotice,
+  StatusMark,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import type { CustomDomainView } from "@/app/(app)/dashboard/domains/_lib/domains";
+import { PageSection } from "@/components/app-shell/page-section";
 import { InlineLimit } from "@/components/limits/inline-limit";
 import { useShowLimit } from "@/components/limits/limit-dialog";
 import type {
@@ -93,15 +95,9 @@ const CHECKED_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
 function DomainStatusBadge({ verified }: { verified: boolean }) {
   const t = useTranslations("app.dashboard.domains.domainsManager");
   return verified ? (
-    <Badge variant="secondary">
-      <CheckCircle2 />
-      {t("verified")}
-    </Badge>
+    <StatusMark tone="ok">{t("verified")}</StatusMark>
   ) : (
-    <Badge variant="outline">
-      <Clock />
-      {t("waitingForDns")}
-    </Badge>
+    <StatusMark tone="warn">{t("waitingForDns")}</StatusMark>
   );
 }
 
@@ -133,12 +129,12 @@ function DomainCard({
 
   return (
     // One row of the domains list, divided from its neighbours by a hairline.
-    <li className="space-y-4 p-4">
+    <li className="space-y-4 py-5">
       <div>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="font-mono text-base font-semibold break-all">
+              <h3 className="qs-mono text-foreground text-[15px] font-medium break-all">
                 {domain.hostname}
               </h3>
               <DomainStatusBadge verified={domain.verified} />
@@ -210,7 +206,7 @@ function DomainCard({
               "text-sm",
               domain.verified
                 ? "text-muted-foreground"
-                : "text-amber-800 dark:text-amber-300",
+                : "text-[color:var(--hc-warn)]",
             )}
           >
             {domain.verified
@@ -402,7 +398,7 @@ export function DomainsManager({
   }, [connectReturn, domains, pathname, router, t]);
 
   const renderCards = (offers: DomainConnectOffers) => (
-    <ul className="divide-y rounded-lg border">
+    <ul className="qs-list">
       {domains.map((domain) => (
         <DomainCard
           busy={
@@ -436,11 +432,25 @@ export function DomainsManager({
   };
 
   return (
-    <div className="space-y-4">
+    <>
       {canManage ? (
-        <div>
+        // Label left, the field and its button right.
+        <PageSection
+          className="qs-row"
+          description={
+            canAdd || limit === 0
+              ? canAdd
+                ? t("aSubdomainSuchAsGo")
+                : t("addingDomainsNeedsProOr")
+              : undefined
+          }
+          id="add-domain"
+          title={t("addADomain")}
+        >
           <form className="space-y-2" onSubmit={add}>
-            <Label htmlFor="custom-domain">{t("addADomain")}</Label>
+            <Label className="sr-only" htmlFor="custom-domain">
+              {t("addADomain")}
+            </Label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <Input
                 autoCapitalize="none"
@@ -462,13 +472,7 @@ export function DomainsManager({
                 {isAdding ? t("adding") : t("addDomain")}
               </Button>
             </div>
-            {canAdd || limit === 0 ? (
-              <p className="text-muted-foreground text-xs">
-                {canAdd
-                  ? t("aSubdomainSuchAsGo")
-                  : t("addingDomainsNeedsProOr")}
-              </p>
-            ) : (
+            {!(canAdd || limit === 0) && (
               <InlineLimit
                 className="mt-1"
                 fallback={
@@ -483,36 +487,36 @@ export function DomainsManager({
               />
             )}
             {addError && (
-              <p
-                className="bg-destructive/10 text-destructive rounded-md p-3 text-sm"
-                role="alert"
-              >
+              <p className="text-destructive text-sm" role="alert">
                 {addError}
               </p>
             )}
           </form>
-        </div>
+        </PageSection>
       ) : (
-        <p className="text-muted-foreground text-sm">
+        <SettingsNotice tone="info">
           {t("teamOwnersAndAdminsAdd")}
-        </p>
+        </SettingsNotice>
       )}
 
-      {domains.length === 0 ? (
-        <Empty>
-          <EmptyHeader>
-            <EmptyTitle>{t("noCustomDomainsYet")}</EmptyTitle>
-            <EmptyDescription>{t("addADomainCreateThe")}</EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      ) : connectOffers ? (
-        // Until the offers arrive the cards look exactly as without them.
-        <Suspense fallback={renderCards(NO_OFFERS)}>
-          <WithOffers offers={connectOffers}>{renderCards}</WithOffers>
-        </Suspense>
-      ) : (
-        renderCards(NO_OFFERS)
-      )}
+      {/* The domains: one ruled row each, on the stack's line. */}
+      <div className="qs-block" data-flush="">
+        {domains.length === 0 ? (
+          <Empty>
+            <EmptyHeader>
+              <EmptyTitle>{t("noCustomDomainsYet")}</EmptyTitle>
+              <EmptyDescription>{t("addADomainCreateThe")}</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        ) : connectOffers ? (
+          // Until the offers arrive the cards look exactly as without them.
+          <Suspense fallback={renderCards(NO_OFFERS)}>
+            <WithOffers offers={connectOffers}>{renderCards}</WithOffers>
+          </Suspense>
+        ) : (
+          renderCards(NO_OFFERS)
+        )}
+      </div>
 
       <AlertDialog
         onOpenChange={(open) => {
@@ -551,6 +555,6 @@ export function DomainsManager({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </>
   );
 }

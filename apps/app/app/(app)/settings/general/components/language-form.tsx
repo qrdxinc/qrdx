@@ -48,10 +48,14 @@ export function LanguageForm({ initialLocale }: { initialLocale: Locale }) {
       id="language"
       title={t("title")}
     >
-      <div className="space-y-2">
-        <Label htmlFor="app-language">{t("label")}</Label>
+      {/* The select and its note side by side; the section's title already
+          says "Language", so the field's label is for screen readers. */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <Label className="sr-only" htmlFor="app-language">
+          {t("label")}
+        </Label>
         <Select disabled={pending} onValueChange={change} value={locale}>
-          <SelectTrigger className="w-full sm:w-72" id="app-language">
+          <SelectTrigger className="w-full shrink-0 sm:w-72" id="app-language">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -62,7 +66,9 @@ export function LanguageForm({ initialLocale }: { initialLocale: Locale }) {
             ))}
           </SelectContent>
         </Select>
-        <p className="text-muted-foreground text-xs">{t("note")}</p>
+        <p className="qs-help text-muted-foreground max-w-md text-xs">
+          {t("note")}
+        </p>
       </div>
     </PageSection>
   );

@@ -6,13 +6,14 @@ import {
   meterLevel,
   meterPercent,
   meterValue,
+  meterValueParts,
   renewalLine,
   resetLine,
   type SubscriptionSummary,
   upgradeAction,
 } from "@/app/(app)/settings/usage/_lib/meters";
 import { PLAN_NAMES } from "@/lib/pricing";
-import { EN_METERS } from "../support/meter-intl";
+import { EN_METERS, meterIntl } from "../support/meter-intl";
 
 const meter = (overrides: Partial<Meter>): Meter => ({
   id: "dynamicCodes",
@@ -40,6 +41,49 @@ describe("meterPercent", () => {
     expect(meterPercent({ used: 30, limit: 10 })).toBe(100);
     expect(meterPercent({ used: 3, limit: null })).toBe(0);
     expect(meterPercent({ used: 3, limit: 0 })).toBe(0);
+  });
+});
+
+describe("meterValueParts", () => {
+  it("splits used of limit around the used amount, the same words as meterValue", () => {
+    const parts = meterValueParts(
+      meter({ used: 1200, limit: 10_000 }),
+      EN_METERS,
+    );
+    expect(parts).toEqual({ before: "", used: "1,200", after: " of 10,000" });
+    expect(`${parts?.before}${parts?.used}${parts?.after}`).toBe(
+      meterValue(meter({ used: 1200, limit: 10_000 }), "pro", EN_METERS),
+    );
+  });
+
+  it("formats storage in bytes", () => {
+    expect(
+      meterValueParts(
+        meter({
+          unit: "bytes",
+          used: 1.5 * 1024 * 1024,
+          limit: 50 * 1024 * 1024,
+        }),
+        EN_METERS,
+      ),
+    ).toEqual({ before: "", used: "1.5 MB", after: " of 50 MB" });
+  });
+
+  it("keeps another language's word order", async () => {
+    const intl = await meterIntl("ja");
+    const sample = meter({ used: 3, limit: 10 });
+    const parts = meterValueParts(sample, intl);
+    expect(parts?.used).toBe("3");
+    expect(`${parts?.before}${parts?.used}${parts?.after}`).toBe(
+      meterValue(sample, "free", intl),
+    );
+  });
+
+  it("is null without a cap: unlimited, or not on the plan", () => {
+    expect(
+      meterValueParts(meter({ used: 26, limit: null }), EN_METERS),
+    ).toBeNull();
+    expect(meterValueParts(meter({ used: 0, limit: 0 }), EN_METERS)).toBeNull();
   });
 });
 

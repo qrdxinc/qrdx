@@ -1,7 +1,7 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { ArrowRight2 } from "iconsax-reactjs";
 import Link from "next/link";
 import { use } from "react";
+import { StatusMark } from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { OAuthAppLogo } from "@/components/oauth/oauth-app-logo";
 import { scopeCopy } from "@/components/oauth/scope-copy";
 import { formatCount } from "@/lib/format-count";
@@ -31,11 +31,11 @@ export function OAuthAppList({
   const t = use(getAppTranslations("app.settings.developers.oauthAppList"));
   const scopeText = scopeCopy(use(getAppTranslations("app.oauthScopes")));
   return (
-    <ul className="divide-y overflow-hidden rounded-xl border">
+    <ul className="qs-list">
       {apps.map((app) => (
         <li key={app.id}>
           <Link
-            className="hover:bg-muted/40 focus-visible:bg-muted/40 flex items-center gap-4 p-4 transition-colors outline-none"
+            className="hover:bg-muted/40 focus-visible:bg-muted/40 flex items-center gap-4 px-2 py-4 transition-colors outline-none"
             href={`${base}/${encodeURIComponent(app.id)}`}
           >
             <OAuthAppLogo logoUrl={app.logoUrl} name={app.name} />
@@ -43,11 +43,13 @@ export function OAuthAppList({
               <div className="flex flex-wrap items-center gap-2">
                 <p className="truncate text-sm font-medium">{app.name}</p>
                 {app.verified && (
-                  <Badge variant="secondary">{t("verified")}</Badge>
+                  <StatusMark tone="ok">{t("verified")}</StatusMark>
                 )}
-                {!app.active && <Badge variant="outline">{t("paused")}</Badge>}
+                {!app.active && (
+                  <StatusMark tone="off">{t("paused")}</StatusMark>
+                )}
               </div>
-              <p className="text-muted-foreground truncate font-mono text-xs">
+              <p className="qs-mono text-muted-foreground truncate">
                 {app.clientId}
               </p>
               <p className="text-muted-foreground truncate text-xs">

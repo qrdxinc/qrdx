@@ -21,7 +21,6 @@ import {
   SheetDescription,
   SheetTitle,
 } from "@repo/design-system/components/ui/sheet";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { useIsMobile } from "@repo/design-system/hooks/use-mobile";
 import { cn } from "@repo/design-system/lib/utils";
 import {
@@ -48,6 +47,7 @@ import {
 } from "react";
 import { type CommunityResult, toggleCommunityLike } from "@/actions/community";
 import { getCommunityThemes } from "@/actions/community-themes";
+import { Skeleton, SkeletonBox } from "@/components/clean/skeleton";
 import { DesignQr } from "@/components/community/design-qr";
 import { PublishThemeDialog } from "@/components/community/publish-theme-dialog";
 import { QRSaveDialog } from "@/components/editor/qr-save-dialog";
@@ -293,6 +293,7 @@ export function publishStep(input: {
 // ─── The sheet ──────────────────────────────────────────────────────────────
 
 const COMPACT: Intl.NumberFormatOptions = { notation: "compact" };
+const noop = () => undefined;
 /** While searching, the sheet loads up to this many pages (20 themes each). */
 const SEARCH_PAGE_LIMIT = 10;
 // Names in messages/en.json: editor.communitySheet.sorts.
@@ -301,6 +302,33 @@ const SORTS = [
   { value: "newest" },
 ] as const satisfies readonly { value: CommunitySortOption }[];
 const sheetKey = [...communityKeys.all, "sheet"] as const;
+
+/**
+ * The first page as the skeleton measures it: nine themes with names,
+ * authors and like counts of the usual length. Never shown.
+ */
+const SAMPLE_THEMES: CommunityTheme[] = [
+  "Harbor espresso",
+  "Terracotta",
+  "Night market",
+  "Linen menu",
+  "Ultraviolet",
+  "Spring garden",
+  "Citrus",
+  "Gallery opening",
+  "Mint",
+].map((name, index) => ({
+  id: `sample-${index}`,
+  themeId: `sample-${index}`,
+  name,
+  styles: defaultThemeState.styles,
+  author: { id: "sample", name: "Noor Castellanos", image: null },
+  likeCount: 12,
+  isLikedByMe: false,
+  publishedAt: "2026-12-01T00:00:00.000Z",
+  tags: [],
+  slug: `sample-${index}`,
+}));
 
 export function CommunitySheet() {
   const t = useTranslations("editor.communitySheet");
@@ -729,19 +757,7 @@ function CommunitySheetBody({
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3"
         ref={scrollRef}
       >
-        {list.isPending ? (
-          <ul
-            aria-label={t("loadingThemes")}
-            className="grid grid-cols-3 gap-1"
-          >
-            {Array.from({ length: 9 }).map((_, index) => (
-              <li className="space-y-1.5 p-1.5" key={index}>
-                <Skeleton className="aspect-square rounded-lg" />
-                <Skeleton className="h-3 w-2/3" />
-              </li>
-            ))}
-          </ul>
-        ) : list.isError ? (
+        {list.isError ? (
           <EmptyState
             action={
               <Button
@@ -755,73 +771,109 @@ function CommunitySheetBody({
             }
             title={t("couldntLoadCommunityThemes")}
           />
-        ) : shown.length === 0 ? (
-          isFetchingNextPage ? (
-            <div className="flex justify-center py-10">
-              <ModuleWave
-                aria-hidden
-                className="text-muted-foreground size-5"
-              />
-            </div>
-          ) : (
-            <EmptyState
-              action={
-                searching ? (
-                  <Button
-                    onClick={() => setQuery("")}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    {t("clearSearch")}
-                  </Button>
-                ) : tag ? (
-                  <Button
-                    onClick={() => setTag(null)}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    {t("showAllTags")}
-                  </Button>
-                ) : null
-              }
-              title={
-                searching
-                  ? t("noThemesMatchQuery", { query: query.trim() })
-                  : tag
-                    ? t("noThemesTaggedTagYet", { tag })
-                    : t("noCommunityThemesYet")
-              }
-            />
-          )
         ) : (
           <>
-            <ul className="grid grid-cols-3 gap-1">
-              {shown.map((theme) => (
-                <ThemeCard
-                  busy={busyId === theme.id}
-                  current={isDeepEqual(currentStyles, lookStyles(theme.styles))}
-                  key={theme.id}
-                  onApply={() => apply(theme)}
-                  onLike={() => like(theme)}
-                  rootRef={scrollRef}
-                  theme={theme}
+            {/* A sort or tag change loads again: the skeleton keeps the
+                shape of the list it replaces. */}
+            <Skeleton
+              data={list.isPending ? null : shown}
+              label={t("loadingThemes")}
+              sample={SAMPLE_THEMES}
+            >
+              {(loaded: CommunityTheme[]) =>
+                loaded.length > 0 ? (
+                  <ul className="grid grid-cols-3 gap-1">
+                    {loaded.map((theme) => (
+                      <ThemeCard
+                        busy={busyId === theme.id}
+                        current={
+                          loaded !== SAMPLE_THEMES &&
+                          isDeepEqual(currentStyles, lookStyles(theme.styles))
+                        }
+                        key={theme.id}
+                        onApply={() => apply(theme)}
+                        onLike={() => like(theme)}
+                        rootRef={scrollRef}
+                        sample={loaded === SAMPLE_THEMES}
+                        theme={theme}
+                      />
+                    ))}
+                  </ul>
+                ) : isFetchingNextPage ? (
+                  // A search reading further pages for a match.
+                  <div className="flex justify-center py-10">
+                    <ModuleWave
+                      aria-hidden
+                      className="text-muted-foreground size-5"
+                    />
+                  </div>
+                ) : (
+                  <EmptyState
+                    action={
+                      searching ? (
+                        <Button
+                          onClick={() => setQuery("")}
+                          size="sm"
+                          type="button"
+                          variant="outline"
+                        >
+                          {t("clearSearch")}
+                        </Button>
+                      ) : tag ? (
+                        <Button
+                          onClick={() => setTag(null)}
+                          size="sm"
+                          type="button"
+                          variant="outline"
+                        >
+                          {t("showAllTags")}
+                        </Button>
+                      ) : null
+                    }
+                    title={
+                      searching
+                        ? t("noThemesMatchQuery", { query: query.trim() })
+                        : tag
+                          ? t("noThemesTaggedTagYet", { tag })
+                          : t("noCommunityThemesYet")
+                    }
+                  />
+                )
+              }
+            </Skeleton>
+            {/* Out of the skeleton, so the old list fading out never holds
+                the sentinel's ref. */}
+            {!list.isPending && shown.length > 0 && (
+              <>
+                {isFetchingNextPage ? (
+                  // The next page's first row, where its cards will land.
+                  <Skeleton label={t("loadingThemes")} loading>
+                    <ul className="grid grid-cols-3 gap-1 pt-1">
+                      {SAMPLE_THEMES.slice(0, 3).map((theme) => (
+                        <ThemeCard
+                          busy={false}
+                          current={false}
+                          key={theme.id}
+                          onApply={noop}
+                          onLike={noop}
+                          rootRef={scrollRef}
+                          sample
+                          theme={theme}
+                        />
+                      ))}
+                    </ul>
+                  </Skeleton>
+                ) : null}
+                <div
+                  className="flex min-h-8 justify-center pt-2"
+                  ref={sentinelRef}
                 />
-              ))}
-            </ul>
-            <div className="flex min-h-8 justify-center pt-2" ref={sentinelRef}>
-              {isFetchingNextPage && (
-                <ModuleWave
-                  aria-hidden
-                  className="text-muted-foreground size-5"
-                />
-              )}
-            </div>
-            {searchCapped && (
-              <p className="text-muted-foreground pb-2 text-center text-xs">
-                {t("searchCoversTheFirstLength", { length: themes.length })}
-              </p>
+                {searchCapped && (
+                  <p className="text-muted-foreground pb-2 text-center text-xs">
+                    {t("searchCoversTheFirstLength", { length: themes.length })}
+                  </p>
+                )}
+              </>
             )}
           </>
         )}
@@ -846,6 +898,7 @@ function ThemeCard({
   onApply,
   onLike,
   rootRef,
+  sample = false,
 }: {
   theme: CommunityTheme;
   current: boolean;
@@ -853,6 +906,8 @@ function ThemeCard({
   onApply: () => void;
   onLike: () => void;
   rootRef: RefObject<HTMLDivElement | null>;
+  /** A card for a skeleton to measure: its design is never drawn */
+  sample?: boolean;
 }) {
   const locale = useLocale();
   const t = useTranslations("editor.communitySheet");
@@ -872,11 +927,13 @@ function ThemeCard({
       >
         <span
           className={cn(
-            "relative block aspect-square overflow-hidden rounded-lg bg-white p-1.5 ring-1 ring-black/5 transition-transform group-active:scale-[0.97] dark:ring-white/10",
+            "relative block aspect-square overflow-hidden rounded-lg p-1.5 ring-1 ring-black/5 transition-transform group-active:scale-[0.97] dark:ring-white/10",
             current && "ring-foreground/60 ring-2",
           )}
+          // One bar while a skeleton measures the card (its white plate never shows)
+          skullet-block=""
         >
-          <LazyDesign rootRef={rootRef} style={theme.styles} />
+          {!sample && <LazyDesign rootRef={rootRef} style={theme.styles} />}
           {current && (
             <span className="bg-foreground text-background absolute top-1 inset-e-1 grid size-4 place-items-center rounded-full shadow-sm">
               <Tick className="size-2.5" />
@@ -960,9 +1017,16 @@ function LazyDesign({
     return () => observer.disconnect();
   }, [visible, rootRef]);
 
+  // A bar until it's drawn; then the code on its white plate, at once.
   return (
     <span className="block size-full" ref={ref}>
-      {visible && <DesignQr className="size-full" style={style} />}
+      {visible ? (
+        <span className="absolute inset-0 bg-white p-1.5">
+          <DesignQr className="size-full" style={style} />
+        </span>
+      ) : (
+        <SkeletonBox height="100%" radius={0} width="100%" />
+      )}
     </span>
   );
 }

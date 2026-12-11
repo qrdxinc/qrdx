@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import { ENGLISH_SCAN_PAGES, type ScanPagesIntl } from "@/lib/i18n/scan-pages";
 import { baseUrl } from "@/lib/metadata";
 import { escapeHtml, reportAbuseUrl } from "@/lib/redirect/pages";
+import { scanDocument } from "@/lib/redirect/scan-page";
 import { LOCATION_DECIMALS, LOCATION_ENDPOINT } from "./geo";
 
 /**
@@ -20,26 +21,6 @@ import { LOCATION_DECIMALS, LOCATION_ENDPOINT } from "./geo";
 export const WAIT_MS = 8000;
 /** How long the location request may take before continuing anyway. */
 export const SEND_TIMEOUT_MS = 4000;
-
-const STYLES = `:root{color-scheme:light dark;--bg:#fafafa;--fg:#0a0a0a;--muted:#737373;--card:#fff;--border:#e5e5e5}
-@media (prefers-color-scheme:dark){:root{--bg:#0a0a0a;--fg:#fafafa;--muted:#a3a3a3;--card:#171717;--border:#262626}}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:400px;width:100%;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:36px 28px 28px}
-h1{font-size:20px;line-height:1.3;margin:0 0 8px}
-p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.actions{display:flex;flex-direction:column;gap:8px;margin-top:24px}
-.actions button,.actions a{display:block;width:100%;font:inherit;font-size:16px;font-weight:600;line-height:1.25;border-radius:10px;padding:12px;text-decoration:none;cursor:pointer}
-#allow{color:var(--card);background:var(--fg);border:1px solid var(--fg)}
-#allow:disabled{opacity:.6;cursor:default}
-#skip{color:var(--fg);background:transparent;border:1px solid var(--border)}
-.actions button:focus-visible,.actions a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.status{margin-top:16px;font-size:14px}
-.status:empty{display:none}
-.next{margin-top:16px;font-size:13px;overflow-wrap:anywhere}
-.next strong{color:var(--fg);font-weight:600}
-footer{display:flex;gap:12px}
-footer a{color:var(--muted);font-size:12px}`;
 
 /** JSON safe to embed in an inline <script>. */
 const scriptJson = (value: unknown) =>
@@ -121,34 +102,28 @@ export function locationStepPage({
     t("location.continueTo", { host: HOST }),
   ).replace(HOST, `<strong>${escapeHtml(host)}</strong>`);
 
-  const html = `<!doctype html>
-<html lang="${locale}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
-<title>${text("location.title")}</title>
-<noscript><meta http-equiv="refresh" content="0;url=${href}"></noscript>
-<style>
-${STYLES}
-</style>
-</head>
-<body>
-<main>
+  // The scanner screens' clean look (lib/redirect/scan-page.ts), without
+  // QRdx's logo: the owner asks, Allow or Skip, then the ways to read about
+  // it and to report the code.
+  const html = scanDocument({
+    locale,
+    title: text("location.title"),
+    fontsOrigin: baseUrl.origin,
+    head: `<meta name="referrer" content="no-referrer">
+<noscript><meta http-equiv="refresh" content="0;url=${href}"></noscript>`,
+    body: `<main class="qs-row qs-main"><div class="qs-in"><div class="qs-box">
 <h1>${text("location.title")}</h1>
 <p>${text("location.body")}</p>
-<div class="actions">
-<button id="allow" type="button">${text("location.allow")}</button>
-<a id="skip" href="${href}" rel="noreferrer">${text("location.skip")}</a>
+<div class="qs-acts">
+<button class="qs-b" id="allow" type="button">${text("location.allow")}</button>
+<a class="qs-b sec" id="skip" href="${href}" rel="noreferrer">${text("location.skip")}</a>
 </div>
-<p class="status" id="status" role="status" aria-live="polite"></p>
-<p class="next">${continueTo}</p>
-</main>
-<footer><a href="${escapeHtml(privacyUrl)}" rel="nofollow">${text("privacy")}</a><a href="${escapeHtml(reportAbuseUrl(slug))}" rel="nofollow">${text("reportAbuse")}</a></footer>
-<script nonce="${nonce}">window.__qrdxLocation=${scriptJson(data)};${SCRIPT}</script>
-</body>
-</html>`;
+<p class="qs-status" id="status" role="status" aria-live="polite"></p>
+<p class="qs-next">${continueTo}</p>
+</div></div></main>
+<footer class="qs-row qs-foot"><div class="qs-in"><a href="${escapeHtml(privacyUrl)}" rel="nofollow">${text("privacy")}</a><a href="${escapeHtml(reportAbuseUrl(slug))}" rel="nofollow">${text("reportAbuse")}</a></div></footer>
+<script nonce="${nonce}">window.__qrdxLocation=${scriptJson(data)};${SCRIPT}</script>`,
+  });
 
   return new Response(html, {
     status: 200,
@@ -160,7 +135,7 @@ ${STYLES}
       Vary: "Accept-Language",
       "X-Robots-Tag": "noindex",
       "Referrer-Policy": "no-referrer",
-      "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`,
+      "Content-Security-Policy": `default-src 'none'; font-src ${baseUrl.origin}; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`,
     },
   });
 }

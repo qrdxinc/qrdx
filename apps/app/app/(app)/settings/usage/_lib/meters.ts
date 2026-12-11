@@ -123,6 +123,34 @@ export function meterValue(
   return t("value", { used, limit: meterAmount(meter, meter.limit, locale) });
 }
 
+/** Stands in for the used amount while "{used} of {limit}" is translated. */
+const USED_MARK = "\uE000";
+
+/**
+ * A capped meter's value in three parts, so the used amount can be drawn
+ * large while the words around it stay the translation's ("3" and " of 10",
+ * "12,4 GB" and " of 50 GB", in the language's own order). Null for a meter
+ * with no cap to count against (unlimited, not on the plan): meterValue says
+ * those in words.
+ */
+export function meterValueParts(
+  meter: Meter,
+  { t, locale }: MeterIntl,
+): { before: string; used: string; after: string } | null {
+  if (meter.limit === null || meter.limit <= 0) return null;
+  const text = t("value", {
+    used: USED_MARK,
+    limit: meterAmount(meter, meter.limit, locale),
+  });
+  const at = text.indexOf(USED_MARK);
+  if (at === -1) return null;
+  return {
+    before: text.slice(0, at),
+    used: meterAmount(meter, meter.used, locale),
+    after: text.slice(at + USED_MARK.length),
+  };
+}
+
 /** "Dec 1" in the locale's words; null for a missing or bad date. */
 export function shortDay(
   iso: string | undefined,

@@ -1,4 +1,4 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
+import { ArrowRight } from "iconsax-reactjs";
 import Link from "next/link";
 import { use } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
@@ -17,8 +17,9 @@ import type { HomeProMoments } from "./pro-moments";
 import { WhereHeardCard } from "./where-heard-card";
 
 /**
- * One figure of the strip under the header: the label above the number,
- * a hairline between neighbours, no box of its own.
+ * One figure of the strip under the header (styles/clean-app.css .qa-kpi):
+ * the label and an arrow to its page, then the number in Doto. The cells
+ * share their hairlines; no box of their own.
  */
 function Stat({
   href,
@@ -30,16 +31,12 @@ function Stat({
   value: string;
 }) {
   return (
-    <Link
-      className="hover:bg-muted/40 focus-visible:ring-ring/50 min-w-0 px-3 py-3 outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-inset sm:px-4"
-      href={href}
-    >
-      <div className="text-muted-foreground text-[11px] font-medium leading-tight sm:text-xs">
+    <Link className="qa-kpi" href={href}>
+      <span className="qa-kpi-l">
         {label}
-      </div>
-      <div className="mt-1 truncate text-xl font-semibold tracking-tight sm:text-2xl">
-        {value}
-      </div>
+        <ArrowRight aria-hidden className="rtl:-scale-x-100" />
+      </span>
+      <span className="qa-kpi-n">{value}</span>
     </Link>
   );
 }
@@ -72,7 +69,7 @@ export function HomeView({
   const newest = data.recent[0];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
         description={t("workspaceValuePlan", {
           workspace,
@@ -84,7 +81,7 @@ export function HomeView({
       </PageHeader>
 
       {/* One ruled strip of figures, not three cards. */}
-      <div className="grid grid-cols-3 divide-x border-y">
+      <div className="qa-kpis">
         <Stat
           href={href("/codes")}
           label={t("dynamicQrCodes")}
@@ -126,30 +123,27 @@ export function HomeView({
         />
       )}
 
-      {/* The newest codes sit on the page as rows, with no box around them. */}
-      <section aria-labelledby="home-recent-title">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-base font-semibold" id="home-recent-title">
-            {t("recentCodes")}
-          </h2>
+      {/* The newest codes sit on the page as ruled rows, with no box around
+          them (styles/clean-app.css .qa-rows). */}
+      <section aria-labelledby="home-recent-title" className="qa-sec">
+        <div className="qa-sec-h flex items-center justify-between gap-4 pb-3">
+          <h2 id="home-recent-title">{t("recentCodes")}</h2>
           {data.recent.length > 0 && (
-            <Link
-              className="text-muted-foreground hover:text-foreground text-sm underline-offset-4 hover:underline"
-              href={href("/codes")}
-            >
+            <Link className="qa-more" href={href("/codes")}>
               {t("viewAll")}
+              <ArrowRight aria-hidden className="rtl:-scale-x-100" />
             </Link>
           )}
         </div>
         {data.recent.length === 0 ? (
-          <div className="mt-3">
+          <div className="mt-4">
             <p className="text-muted-foreground text-sm">
               {t("noDynamicCodesYetTheyre")}
             </p>
             <FirstCodeButton />
           </div>
         ) : (
-          <ul className="mt-2 divide-y">
+          <ul className="qa-rows">
             {data.recent.map((code) => {
               const status =
                 code.status === "active"
@@ -161,29 +155,30 @@ export function HomeView({
                 <li key={code.id}>
                   {/* Each code shows as the code itself, in its saved design. */}
                   <Link
-                    className="hover:bg-muted/40 focus-visible:ring-ring/50 -mx-2 flex items-center gap-3 rounded-lg px-2 py-3 outline-none transition-colors focus-visible:ring-[3px]"
+                    className="qa-row"
                     href={href(`/codes/${encodeURIComponent(code.id)}`)}
                   >
                     <CodeQr
-                      className="bg-muted/40 size-14 shrink-0 rounded-md border p-1"
+                      className="qa-thumb"
                       style={code.style}
                       value={code.qrValue}
                     />
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-medium">
-                        {code.title}
-                      </div>
-                      <div className="text-muted-foreground truncate font-mono text-xs">
-                        {code.shortLink}
-                      </div>
-                    </div>
-                    <div className="text-muted-foreground flex shrink-0 items-center gap-2 text-xs tabular-nums">
-                      {status && <Badge variant="outline">{status}</Badge>}
-                      <span>
-                        {number(code.scans)}{" "}
-                        {code.scans === 1 ? t("scan") : t("scans")}
+                    <span className="min-w-0 flex-1">
+                      <span className="qa-row-t">{code.title}</span>
+                      <span className="qa-row-s">{code.shortLink}</span>
+                    </span>
+                    {status && (
+                      <span
+                        className="qa-status"
+                        data-tone={code.status === "active" ? "warn" : "dim"}
+                      >
+                        {status}
                       </span>
-                    </div>
+                    )}
+                    <span className="qa-row-n">
+                      {number(code.scans)}{" "}
+                      {code.scans === 1 ? t("scan") : t("scans")}
+                    </span>
                   </Link>
                 </li>
               );

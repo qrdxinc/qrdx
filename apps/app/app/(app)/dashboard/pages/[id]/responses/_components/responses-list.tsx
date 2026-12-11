@@ -10,7 +10,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@repo/design-system/components/ui/alert-dialog";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Checkbox } from "@repo/design-system/components/ui/checkbox";
 import { cn } from "@repo/design-system/lib/utils";
@@ -140,9 +139,9 @@ export function ResponsesList({
   };
 
   return (
-    <div className="space-y-3" ref={listRef}>
+    <div ref={listRef}>
       {canDelete && (
-        <div className="flex min-h-9 items-center gap-2 text-sm">
+        <div className="qd-resp-all">
           <Checkbox
             checked={allSelected}
             id={selectAllId}
@@ -154,66 +153,68 @@ export function ResponsesList({
         </div>
       )}
 
-      {/* Rows divided by hairlines in one container; a selected row is filled. */}
-      <ul className="divide-y rounded-lg border">
+      {/* Ruled rows in one hairline box: when and where from on the left, the answers on the right. */}
+      <ul className="qd-rows">
         {items.map((item) => (
           <li
-            className={cn(
-              LIST_ROW_FOCUS,
-              "p-4 transition-colors",
-              selection.isSelected(item.id) && "bg-muted",
-            )}
+            className={cn(LIST_ROW_FOCUS, "qd-resp")}
+            data-delete={canDelete || undefined}
+            data-selected={selection.isSelected(item.id) || undefined}
             key={item.id}
             {...selection.rowProps(item.id)}
           >
-            <div className="mb-3 flex items-start gap-3">
-              {canDelete && (
-                <Checkbox
-                  aria-label={t("selectResponse")}
-                  className="mt-0.5"
-                  {...selection.checkboxProps(item.id)}
-                />
+            {canDelete && (
+              <Checkbox
+                aria-label={t("selectResponse")}
+                className="qd-resp-c"
+                {...selection.checkboxProps(item.id)}
+              />
+            )}
+            <div className="qd-resp-m">
+              <time dateTime={item.createdAt}>
+                {dateTimeFormat(locale, TIME_FORMAT_OPTIONS).format(
+                  new Date(item.createdAt),
+                )}
+              </time>
+              {item.formTitle && (
+                <span className="qa-status" data-tone="blue">
+                  {item.formTitle}
+                </span>
               )}
-              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                <time className="font-medium" dateTime={item.createdAt}>
-                  {dateTimeFormat(locale, TIME_FORMAT_OPTIONS).format(
-                    new Date(item.createdAt),
-                  )}
-                </time>
-                {item.formTitle && (
-                  <Badge variant="secondary">{item.formTitle}</Badge>
-                )}
-                {item.codeSlug && (
-                  <span className="text-muted-foreground font-mono text-xs">
-                    {t("viaCodeslug", { codeSlug: item.codeSlug })}
-                  </span>
-                )}
-              </div>
-              {canDelete && (
-                <Button
-                  aria-label={t("deleteResponse")}
-                  className="size-8"
-                  onClick={() => setPendingDelete([item.id])}
-                  size="icon"
-                  variant="ghost"
-                >
-                  <Trash2 />
-                </Button>
+              {item.codeSlug && (
+                <span className="qd-mono text-xs">
+                  {t("viaCodeslug", { codeSlug: item.codeSlug })}
+                </span>
               )}
             </div>
-            {item.answers.length > 0 ? (
-              <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[minmax(0,14rem)_1fr]">
-                {item.answers.map((answer) => (
-                  <div className="contents" key={answer.id}>
-                    <dt className="text-muted-foreground">{answer.label}</dt>
-                    <dd className="min-w-0">
-                      <AnswerValue answer={answer} />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p className="text-muted-foreground text-sm">{t("noAnswers")}</p>
+            <div className="qd-resp-a">
+              {item.answers.length > 0 ? (
+                <dl>
+                  {item.answers.map((answer) => (
+                    <div key={answer.id}>
+                      <dt>{answer.label}</dt>
+                      <dd>
+                        <AnswerValue answer={answer} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p className="text-muted-foreground text-sm">
+                  {t("noAnswers")}
+                </p>
+              )}
+            </div>
+            {canDelete && (
+              <Button
+                aria-label={t("deleteResponse")}
+                className="qd-resp-d size-8"
+                onClick={() => setPendingDelete([item.id])}
+                size="icon"
+                variant="ghost"
+              >
+                <Trash2 />
+              </Button>
             )}
           </li>
         ))}

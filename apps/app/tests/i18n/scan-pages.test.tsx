@@ -104,12 +104,22 @@ describe("/q status pages", () => {
       expect(html).toContain(copy.inactive.title);
       expect(html).toContain(copy.makeYourOwn);
       // The home page is English only: its one URL, never /hi (a redirect).
-      expect(html).toMatch(/<a href="https?:\/\/[^"/]+\/">/);
+      expect(html).toMatch(/<a class="qs-b" href="https?:\/\/[^"/]+\/">/);
       expect(html).not.toContain(`/${locale}"`);
       expect(html).not.toContain("no longer active");
       expect(response.headers.get("Content-Language")).toBe(locale);
     },
   );
+
+  it("read right to left in Arabic and Hebrew", async () => {
+    for (const locale of ["ar", "he"] as const) {
+      const intl = await scanPagesIntl(locale);
+      const html = await statusPage("not-found", { intl }).text();
+      expect(html).toContain(`<html lang="${locale}" dir="rtl">`);
+    }
+    const english = await statusPage("not-found").text();
+    expect(english).not.toContain("dir=");
+  });
 
   it("keeps the GS1 parser's English detail out of other languages", async () => {
     const detail = "The GTIN check digit is wrong.";
@@ -134,6 +144,12 @@ describe("ended pages and the password form", () => {
     expect(html).toContain(copy.ended.paused.title);
     expect(html).toContain(copy.reportAbuse);
     expect(html).toContain("/report-abuse?slug=abc");
+  });
+
+  it("read right to left in Arabic", async () => {
+    const intl = await scanPagesIntl("ar");
+    const html = await endedPage("expired", "abc", intl).text();
+    expect(html).toContain('<html lang="ar" dir="rtl">');
   });
 
   it("escapes translated text", async () => {

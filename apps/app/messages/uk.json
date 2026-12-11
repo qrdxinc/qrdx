@@ -2244,7 +2244,8 @@
         "plateNeededForWhite": "Підкладка (потрібна для білого)",
         "plate": "Підкладка",
         "n1Brand": "1 бренд",
-        "valueBrands": "Брендів: {value}"
+        "valueBrands": "Брендів: {value}",
+        "loadingBrandLogos": "Завантаження логотипів брендів…"
       }
     },
     "communitySheet": {
@@ -2381,7 +2382,8 @@
         "loadMore": "Завантажити ще",
         "searchDriveFilesAndFolders": "Пошук файлів і папок на Drive",
         "failedToConnectGoogleDrive": "Не вдалося підключити Google Drive",
-        "couldntLoadFiles": "Не вдалося завантажити ваші файли Google Drive. Спробуйте ще раз."
+        "couldntLoadFiles": "Не вдалося завантажити ваші файли Google Drive. Спробуйте ще раз.",
+        "loadingFiles": "Завантаження файлів…"
       },
       "googleReviewForm": {
         "googlePlaceId": "Google Place ID *",
@@ -3781,6 +3783,8 @@
       "design": "Дизайн",
       "art": "Арт",
       "style": "Стиль",
+      "export": "Експорт",
+      "panes": "Частини вашого коду",
       "downloadYourCode": "Завантажити код",
       "steps": {
         "content": "Крок 1 · Що відкриває код",
@@ -4450,6 +4454,7 @@
   },
   "app": {
     "settings": {
+      "loading": "Завантаження…",
       "general": {
         "language": {
           "title": "Мова",
@@ -4773,7 +4778,8 @@
         },
         "page": {
           "yourProfileHowYouSign": "Ваш профіль, спосіб входу, пристрої, на яких ви ввійшли, і ваші дані.",
-          "profileSecurity": "Профіль і безпека"
+          "profileSecurity": "Профіль і безпека",
+          "onThisPage": "На цій сторінці"
         },
         "deletion": {
           "counts": {
@@ -5678,7 +5684,8 @@
           "newBarcode": "Новий штрихкод",
           "new": "Новий",
           "barcode": "штрихкод",
-          "barcodes2": "штрихкоди"
+          "barcodes2": "штрихкоди",
+          "trash": "Кошик"
         },
         "barcodesList": {
           "move": "Перемістити",
@@ -7287,7 +7294,9 @@
             "addAForm": "Додати форму",
             "openThePageEditor": "Відкрити редактор сторінки",
             "allForms": "Усі форми",
-            "removedForm": "Видалена форма"
+            "removedForm": "Видалена форма",
+            "answersSentFromTheForms": "Відповіді, надіслані з форм на сторінці «{title}».",
+            "answersSentFromThisPage": "Відповіді, надіслані з форм на цій сторінці."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "Відповідей цього місяця на ваших сторінках: {value} · тариф {value2}",
@@ -9977,6 +9986,8 @@
       "useADifferentEmail": "Інша адреса пошти",
       "emailAddress": "Адреса пошти",
       "emailMeACode": "Надіслати код на пошту",
+      "continue": "Продовжити",
+      "tryAnotherWay": "Спробувати інший спосіб",
       "lastUsed": "Востаннє",
       "signInCode": "Код для входу",
       "youExampleCom": "you@example.com",
@@ -10024,6 +10035,8 @@
       "helpAndLegal": "Допомога й правова інформація",
       "twoStepVerification": "Двоетапна перевірка",
       "checkYourEmail": "Перевірте пошту",
+      "signingInAs": "Вхід як <strong>{email}</strong>",
+      "chooseHowToSignIn": "Оберіть спосіб входу",
       "signInWithSso": "Увійти через SSO",
       "signInToQrdx": "Вхід у QRdx",
       "createYourQrdxAccount": "Створіть обліковий запис QRdx",
@@ -10590,6 +10603,7 @@
       "viewAnalytics": "Переглянути аналітику",
       "back": "Назад",
       "loadingThisCode": "Завантаження коду…",
+      "loadingPageTypes": "Завантаження типів сторінок…",
       "whatDoesItOpen": "Що він відкриває?",
       "websiteLink": "Посилання на сайт",
       "hostedPage": "Розміщена сторінка",

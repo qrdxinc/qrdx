@@ -46,63 +46,52 @@ export function PagesToolbar({
   const typeLabel = types.find((item) => item.type === filters.type)?.label;
 
   return (
-    <div className="space-y-2">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="flex gap-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline">
-                <Filter aria-hidden />
-                {t("filter")}
-                {filters.type && (
-                  <span className="bg-foreground text-background rounded-full px-1.5 text-[11px] leading-4 font-medium">
-                    1
-                  </span>
-                )}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56">
-              <DropdownMenuRadioGroup
-                onValueChange={(value) =>
-                  go({ type: value === "any" ? null : value })
-                }
-                value={filters.type ?? "any"}
-              >
-                <DropdownMenuRadioItem value="any">
-                  {t("everyType")}
-                </DropdownMenuRadioItem>
-                {types.map((item) => (
-                  <DropdownMenuRadioItem key={item.type} value={item.type}>
-                    {item.label}
-                  </DropdownMenuRadioItem>
-                ))}
-              </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <DisplayMenu properties={[]} />
-        </div>
-        <ListSearch
-          className="flex-1 sm:ms-auto sm:max-w-sm"
-          label={t("searchPages")}
-          onSearch={(q) => go({ q }, true)}
-          placeholder={t("searchPages")}
-          value={filters.q}
-        />
-      </div>
-      {filters.type && (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Button
-            className="h-7 rounded-full"
-            onClick={() => go({ type: null })}
-            size="sm"
-            variant="secondary"
-          >
-            {typeLabel ?? filters.type}
-            <X aria-hidden />
-            <span className="sr-only">{t("removeFilter")}</span>
+    <div className="qd-bar">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button className="qd-tb" variant="outline">
+            <Filter aria-hidden />
+            {t("filter")}
+            {filters.type && <span className="qd-tb-n">1</span>}
           </Button>
-        </div>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start" className="w-56">
+          <DropdownMenuRadioGroup
+            onValueChange={(value) =>
+              go({ type: value === "any" ? null : value })
+            }
+            value={filters.type ?? "any"}
+          >
+            <DropdownMenuRadioItem value="any">
+              {t("everyType")}
+            </DropdownMenuRadioItem>
+            {types.map((item) => (
+              <DropdownMenuRadioItem key={item.type} value={item.type}>
+                {item.label}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <DisplayMenu properties={[]} />
+      {filters.type && (
+        <button
+          className="qd-chip"
+          onClick={() => go({ type: null })}
+          type="button"
+        >
+          {typeLabel ?? filters.type}
+          <X aria-hidden />
+          <span className="sr-only">{t("removeFilter")}</span>
+        </button>
       )}
+      <ListSearch
+        className="qd-end w-full sm:w-72"
+        label={t("searchPages")}
+        onSearch={(q) => go({ q }, true)}
+        placeholder={t("searchPages")}
+        value={filters.q}
+      />
     </div>
   );
 }

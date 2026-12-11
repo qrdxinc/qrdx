@@ -6,7 +6,6 @@ import { useAIQRGenerationCore } from "@/lib/hooks/use-ai-qr-generation-core";
 import { useMounted } from "@/lib/hooks/use-mounted";
 import { useQREditorStore } from "@/store/editor-store";
 import { useThemePresetStore } from "@/store/theme-preset-store";
-import { DownloadButton } from "./download-button";
 import { EditButton } from "./edit-button";
 import { MoreMenu } from "./more-menu";
 import { PublishButton } from "./publish-button";
@@ -28,8 +27,9 @@ interface ActionBarButtonsProps {
 
 /**
  * The design actions: history on the left, then the labelled actions
- * (Save or Publish, Share), More with everything else, and Download, the
- * one thing everyone came for, last and in the primary colour.
+ * (Save or Publish, Share) and More with everything else. Download, the
+ * one thing everyone came for, comes last in the bar, in the primary
+ * colour (components/editor/action-bar.tsx).
  */
 export function ActionBarButtons({
   onSaveClick,
@@ -83,14 +83,16 @@ export function ActionBarButtons({
     );
   }
 
+  // Each action is a cell of the top bar (styles/clean-playground.css);
+  // Download, the one blue block, closes the bar (components/editor/action-bar.tsx).
   return (
-    <div className="flex w-full items-center justify-between gap-2">
-      <div className="flex items-center gap-0.5">
+    <div className="qx-pg-top-acts">
+      <div className="qx-pg-top-hist">
         <UndoRedoButtons disabled={undoRedoDisabled} />
         <ResetButton disabled={resetDisabled} onClick={handleReset} />
       </div>
 
-      <div className="flex items-center gap-1">
+      <div className="qx-pg-top-main">
         {isSavedPreset && (
           <EditButton
             disabled={editDisabled}
@@ -119,7 +121,6 @@ export function ActionBarButtons({
           onClick={() => onShareClick()}
         />
         <MoreMenu />
-        <DownloadButton className="ms-1" size="default" />
       </div>
     </div>
   );

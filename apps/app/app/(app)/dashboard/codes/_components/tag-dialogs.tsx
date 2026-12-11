@@ -43,8 +43,16 @@ import {
   tagColor,
 } from "@/app/(app)/dashboard/codes/_lib/organize-shared";
 import type { TagRef } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { Skeleton } from "@/components/clean/skeleton";
 import { TagDot } from "./tag-chip";
 import { useOrganizeAction } from "./use-organize-action";
+
+/** Three tags with typical names, for the tag list's skeleton. Never shown. */
+const SAMPLE_TAGS: TagRow[] = [
+  { id: "sample-1", name: "Spring menu", color: "blue", codeCount: 4 },
+  { id: "sample-2", name: "Events", color: "green", codeCount: 2 },
+  { id: "sample-3", name: "Print", color: "orange", codeCount: 3 },
+];
 
 /** Tags from props, or loaded when a dialog opens outside the list. */
 export function useTags(open: boolean, initial?: TagRow[]) {
@@ -317,53 +325,56 @@ export function TagsDialog({
             </DialogDescription>
           </DialogHeader>
           <div className="max-h-72 space-y-1 overflow-y-auto">
-            {tags === null ? (
-              <p className="text-muted-foreground py-3 text-sm">
-                {t("loadingTags")}
-              </p>
-            ) : tags.length === 0 ? (
+            {tags?.length === 0 ? (
               <p className="text-muted-foreground py-3 text-sm">
                 {t("noTagsYetCreateOne")}
               </p>
             ) : (
-              tags.map((row) => {
-                const value = stateOf(row.id);
-                const id = `tag-${row.id}`;
-                return (
-                  <div
-                    className="hover:bg-accent flex items-center gap-3 rounded-md px-2 py-1.5"
-                    key={row.id}
-                  >
-                    <Checkbox
-                      checked={value}
-                      disabled={
-                        isPending ||
-                        (value !== true &&
-                          single &&
-                          checkedCount >= MAX_TAGS_PER_CODE)
-                      }
-                      id={id}
-                      onCheckedChange={(checked) =>
-                        setChanges((current) =>
-                          new Map(current).set(row.id, checked === true),
-                        )
-                      }
-                    />
-                    <Label
-                      className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 font-normal"
-                      htmlFor={id}
+              // Until the tags load, three sample ones drawn as bars.
+              <Skeleton
+                className="space-y-1"
+                label={t("loadingTags")}
+                loading={tags === null}
+              >
+                {(tags ?? SAMPLE_TAGS).map((row) => {
+                  const value = stateOf(row.id);
+                  const id = `tag-${row.id}`;
+                  return (
+                    <div
+                      className="hover:bg-accent flex items-center gap-3 rounded-md px-2 py-1.5"
+                      key={row.id}
                     >
-                      <TagDot color={row.color} />
-                      <span className="truncate">{row.name}</span>
-                    </Label>
-                    {value === "indeterminate" && (
-                      <span className="text-muted-foreground text-xs">
-                        {t("some")}
-                      </span>
-                    )}
-                  </div>
-                );
-              })
+                      <Checkbox
+                        checked={value}
+                        disabled={
+                          isPending ||
+                          (value !== true &&
+                            single &&
+                            checkedCount >= MAX_TAGS_PER_CODE)
+                        }
+                        id={id}
+                        onCheckedChange={(checked) =>
+                          setChanges((current) =>
+                            new Map(current).set(row.id, checked === true),
+                          )
+                        }
+                      />
+                      <Label
+                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 font-normal"
+                        htmlFor={id}
+                      >
+                        <TagDot color={row.color} />
+                        <span className="truncate">{row.name}</span>
+                      </Label>
+                      {value === "indeterminate" && (
+                        <span className="text-muted-foreground text-xs">
+                          {t("some")}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </Skeleton>
             )}
           </div>
           <DialogFooter className="sm:justify-between">
