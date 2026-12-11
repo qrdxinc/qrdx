@@ -246,14 +246,15 @@
    root [data-avatar]), and so is what's drawn round it, marked [data-avatar-frame] (the account button's frame, its
    ring, hover fill and focus outline). A square photo is clipped to the circle. Workspace logos and everything else
    stay square. */
-[data-avatar],
-[data-avatar-frame] {
+:is(.qx-clean, :root:has(.qx-clean)) :is([data-avatar], [data-avatar-frame]) {
   border-radius: 9999px;
 }
-[data-avatar] {
+:is(.qx-clean, :root:has(.qx-clean)) [data-avatar] {
   overflow: hidden;
 }
-[data-avatar] :is([data-avatar-image], [data-avatar-fallback]) {
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-avatar]
+  :is([data-avatar-image], [data-avatar-fallback]) {
   border-radius: inherit;
 }
 
