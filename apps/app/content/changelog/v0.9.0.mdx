@@ -1,0 +1,38 @@
+---
+title: "Design from the preview, new eyes, halo and shadow, and 1,114 frames"
+description: "Click any part of the code to change it, give each eye its own shape, add a halo or a shadow, and let the AI designer use every option the editor has."
+date: "2026-11-23"
+tags: ["Design", "AI"]
+version: "0.9.0"
+---
+
+## Edit from the preview
+
+Click any part of the code in the editor's preview, the eyes, the dots, the logo, the background or the frame, to change it right there. Drag the logo to move it, drag its corner to resize it, or drop an image on the preview to make it the logo. Every control in the Design tab can be reached this way, with the same scan checks, on a phone as a sheet from the bottom, and from the keyboard.
+
+## Eyes, corners, halo and shadow
+
+- **New eyes:** five eye frames (porthole, notch, plus, bud and bowl) and one eye center (cushion).
+- **One eye at a time:** **Eye shapes** and **Eye colors** have tabs for the top left, top right and bottom left eye, and the eyes can continue the code's gradient.
+- **Rounded corners** for the whole code, with a backdrop color around them.
+- **Halo**, a light rim around the dots and eyes. Pick any color: QRdx lightens it as far as the code needs to scan and shows the color it drew.
+- **Shadow**, a see-through copy of the dots and eyes laid just under them.
+
+The same options work in the REST API, the image API and MCP. [Patterns](/docs/features/patterns), [Effects](/docs/features/effects).
+
+## The AI designer uses all of it
+
+The editor's **Generate** tab can now set everything the editor draws: per-eye shapes and colors, dot size, circle and heart outlines, rounded corners, halo and shadow, the logo's size, position and plate, brand logos, and any official frame, which it searches for you. Asking for a change keeps what you didn't mention, so "make it darker" no longer drops your halo or your frame.
+
+## Frames
+
+- **1,114 official frames.** 101 more joined the library, among them everyday objects and playful shapes.
+- **Templates are frames now.** The six old templates (arrow, standard box, square border, striked box, pumpkin and dot ring) are in the **Classic** group of the one **Frame** picker, next to shaped codes. Codes and designs saved with a template open with the matching frame.
+- **Short image links.** **Get code** → **Image URL** names an official frame by its id and version, such as `frame=autumn-maple.v1`, instead of spelling out the whole frame, so the link is much shorter. A version never changes, so an image you embed stays the same. [Image API](/docs/developers/image-api#official-frames).
+
+## Also
+
+- The QR type picker shows each type with its own colored icon or brand mark.
+- Community cards have **Like** and **Bookmark** buttons. A frame you bookmark shows up in the editor's **Frame** picker.
+- Ready-made designs from QRdx are in the community, in new collections, many of them on the official frames.
+- The scan check runs in the background, so typing in the editor no longer stalls the page.

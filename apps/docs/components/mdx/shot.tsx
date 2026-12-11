@@ -18,7 +18,7 @@ import { clipSources, getClip, getShot } from "@/lib/shots";
 //   <Clip id="first-code" />
 //
 // An id nobody captured throws, which fails the build with the fix in the
-// message. The pictures carry their own backdrop and shadow (style.ts), so
+// message. The pictures carry their own backdrop and hairline (style.ts), so
 // the frame adds no inner padding or border around them.
 
 export function Shot({

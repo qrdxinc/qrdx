@@ -1,0 +1,43 @@
+---
+title: "qrdx 0.0.69 and @qrdx/cli 0.0.22"
+description: "The library now works in Vue, Svelte, Angular, Preact, Solid, plain JavaScript and Node, back to React 16.8, with new formats, finishes, palettes and frames. The CLI makes codes from a CSV."
+date: "2026-12-01"
+tags: ["Developers", "CLI"]
+npm:
+  - name: qrdx
+    version: "0.0.69"
+  - name: "@qrdx/cli"
+    version: "0.0.22"
+---
+
+## Beyond React
+
+| Import from | For |
+| --- | --- |
+| `qrdx/vue` | Vue 3.3 and newer: `QRCode`, `QRCodeSVG` and a `useQRCode` composable, with SSR and Nuxt |
+| `qrdx/svelte` | Svelte 4 and 5: a `use:qrcode` action |
+| `qrdx/angular` | Angular 20 and newer: a standalone component, with SSR |
+| `qrdx/preact`, `qrdx/solid` | Preact 10 and Solid 1.8 |
+| `qrdx/element` | The `<qrdx-code>` web component, also from a CDN |
+| `qrdx/vanilla` | `createQRCode(element, options)` in plain JavaScript, with a build that needs no bundler |
+| `qrdx/core` | The engine without any framework |
+| `qrdx/node` | `getQRAsPNG` makes PNG bytes in Node, with `sharp` or `@resvg/resvg-js` |
+
+Every framework is an optional peer dependency, so installing `qrdx` adds none you don't use. React works from 16.8, `react-dom` is no longer a peer, and webpack 4 and TypeScript 5.0 to 5.3 are supported. In the playground, **Get code** → **Frameworks** writes your design as code for React, Vue, Angular, Preact, Solid, Svelte, the web component, plain JavaScript or shadcn/ui. [Library API reference](/docs/api-reference).
+
+## New in the engine
+
+- **Formats:** WebP, BMP, GIF, ICO, TIFF and CMYK TIFF (`getQRAsTIFF`, 300 dpi by default). [Downloads](/docs/features/downloads).
+- **Design:** `finish` (gloss, clay, keycap, studs, blocks), palettes of 2 to 8 colors, the `stitch` and `pixel` patterns, five more eye frames and an eye center, a shape for each eye, rounded corners, a halo, and a shadow up to full strength.
+- **Frames:** 1,114 official frames, by id.
+- **`exactLevel`** keeps the error correction level you ask for, as standards such as the Swiss QR-bill require.
+
+**Breaking:** the six built-in templates are frames now. `templateId` is ignored; use `frame={{ style: "arrow" }}` (or `standard-box`, `square-border`, `striked-box`, `pumpkin`, `dot-ring`) instead. `customTemplate` and `customProps` still work for artwork you draw yourself.
+
+## @qrdx/cli
+
+- **`qrdx batch codes.csv`** makes a code for every row of a CSV on your machine, with no account and no row limit. Rows that fail are listed in `errors.csv`.
+- **Formats:** `webp`, `gif`, `bmp`, `ico`, `tiff` and `tiff-cmyk`, as well as SVG, PNG and EPS.
+- **Style:** `--finish`, a palette in `--fg`, the new eye shapes in `--eye` and `--dot`, and the six template frames in `--frame`. `--template` is ignored now, with a note.
+
+[CLI](/docs/developers/cli).

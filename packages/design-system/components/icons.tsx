@@ -44,6 +44,48 @@ export function Tick({
 }
 
 /**
+ * A phone, the iconsax Mobile outline centred. iconsax-reactjs draws its
+ * Mobile at x 1–17, y 1–21 of the 24 box (3 left of the middle and 1 up),
+ * so in a square icon button it sits visibly off centre; this is the same
+ * drawing moved to the middle.
+ */
+export function Phone({
+  className,
+  size = 24,
+  color = "currentColor",
+  strokeWidth = 1.5,
+  variant: _variant,
+  ...props
+}: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      height={size}
+      viewBox="0 0 24 24"
+      width={size}
+      {...props}
+    >
+      <path
+        d="M20 7v10c0 4-1 5-5 5H9c-4 0-5-1-5-5V7c0-4 1-5 5-5h6c4 0 5 1 5 5ZM14 5.5h-4"
+        stroke={color}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={strokeWidth}
+      />
+      <path
+        d="M12 19.1a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1Z"
+        stroke={color}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={strokeWidth}
+      />
+    </svg>
+  );
+}
+
+/**
  * A plain play triangle with rounded corners. iconsax's Play draws a split
  * glyph; `variant="Bold"` (or "Bulk") fills this one, Linear outlines it.
  */

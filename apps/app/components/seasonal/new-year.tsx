@@ -2,23 +2,29 @@
 
 import { type CSSProperties, useEffect, useRef } from "react";
 import { ringInYear } from "@/lib/seasonal";
+import {
+  EDGE_GAP,
+  type Grid,
+  gutter,
+  hangFrom,
+  standOn,
+  usePageGrid,
+} from "./anchors";
 import type { AvoidRects } from "./cat";
-import { useKeepClear } from "./christmas";
+import { RuleSnow, useKeepClear } from "./christmas";
 import { CHARACTER_BUTTON, seasonalCue } from "./cue";
 import { HangingCharacter } from "./rope";
 import styles from "./seasonal.module.css";
-import { SeasonStage } from "./site-characters";
-import { type SlotSizes, useSiteSlots } from "./site-slots";
-import { Sprite } from "./sprite";
+import { HeaderStage, SeasonStage } from "./site-characters";
+import { balloonsGrid, Sprite, spriteHeight, spriteRatio } from "./sprite";
 
+// Widths at twice the sprites' grids (sprite.tsx), so every pixel is 2×2.
 const DISCO_WIDTH = 30;
-const DISCO_RATIO = 512 / 433;
 export const BOTTLE_WIDTH = 22;
-const BOTTLE_RATIO = 512 / 249;
 const BALLOONS_WIDTH = 56;
-const BALLOONS_RATIO = 263 / 512;
-// The balloon render spells 2027; other years skip it until a matching render exists.
-const BALLOONS_YEAR = 2027;
+/** Space between the knot and the first balloon, and the strings' drop. */
+const TIE = 6;
+const STRING = 12;
 
 const FLECKS = [
   { id: "a", left: "-60%", top: "30%", dx: "-10px", dy: "14px" },
@@ -35,7 +41,7 @@ const FIZZ = Array.from({ length: 7 }, (_, i) => ({
   size: `${2 + (i % 3)}px`,
 }));
 
-/** Champagne bottle on a snow mound; a click pops the cork with a short fizz. */
+/** Champagne bottle; a click pops the cork with a short fizz. */
 export function Champagne({
   style,
   width = BOTTLE_WIDTH,
@@ -77,7 +83,6 @@ export function Champagne({
       data-pop="false"
       style={{ width, ...style }}
     >
-      <span className={styles.mound} />
       <span className={styles.cork} />
       {FIZZ.map((fizz) => (
         <span
@@ -95,16 +100,22 @@ export function Champagne({
       <Sprite
         name="champagne"
         width={width}
-        height={Math.round(width * BOTTLE_RATIO)}
         className="relative h-auto w-full"
       />
     </button>
   );
 }
 
-/** "2027" balloons bobbing in the right margin; a click gives them a bounce. */
-function Balloons({ left, top }: { left: number; top: number }) {
+/**
+ * Balloons spelling the year, their strings tied at one knot on a corner
+ * mark: they sway about the knot, and a click gives them a bounce.
+ */
+function Balloons({ knotX, knotY }: { knotX: number; knotY: number }) {
   const ref = useRef<HTMLButtonElement>(null);
+  const year = ringInYear();
+  const grid = balloonsGrid(year);
+  const height = spriteHeight("balloons", BALLOONS_WIDTH, grid);
+  const total = height + STRING;
   useEffect(() => {
     const balloons = ref.current;
     if (!balloons) return;
@@ -126,90 +137,139 @@ function Balloons({ left, top }: { left: number; top: number }) {
       balloons.removeEventListener("click", onClick);
     };
   }, []);
+  // Each balloon's string (its sprite column 3 of 7, at 2×) runs to the knot.
+  const strings = [...String(year)].map((_, i) => ({
+    id: `string-${i}`,
+    x: TIE + i * 14 + 7,
+  }));
   return (
     <button
       ref={ref}
       type="button"
-      aria-label={`${BALLOONS_YEAR} balloons`}
+      aria-label={`${year} balloons`}
       className={`${styles.balloons} ${CHARACTER_BUTTON}`}
       data-bounce="false"
-      style={{ left, top, width: BALLOONS_WIDTH }}
+      style={{
+        left: knotX,
+        top: knotY - total,
+        width: TIE + BALLOONS_WIDTH,
+        height: total,
+      }}
     >
-      <span className={`${styles.balloonsBody} block`}>
+      <span className={`${styles.balloonsBody} block size-full`}>
+        <svg
+          aria-hidden
+          width={TIE + BALLOONS_WIDTH}
+          height={total}
+          className={`${styles.pixel} absolute inset-0`}
+        >
+          {strings.map((string) => (
+            <line
+              key={string.id}
+              x1={string.x}
+              y1={height - 1}
+              x2={0.5}
+              y2={total}
+              stroke="currentColor"
+              strokeOpacity={0.4}
+              strokeWidth={1}
+            />
+          ))}
+        </svg>
         <Sprite
           name="balloons"
+          grid={grid}
           width={BALLOONS_WIDTH}
-          height={Math.round(BALLOONS_WIDTH * BALLOONS_RATIO)}
-          className="h-auto w-full"
+          className="absolute top-0"
+          style={{ left: TIE }}
         />
       </span>
     </button>
   );
 }
 
-const SIZES: SlotSizes = {
-  top: { width: BALLOONS_WIDTH, height: BALLOONS_WIDTH * BALLOONS_RATIO },
-  mid: { width: BOTTLE_WIDTH, height: BOTTLE_WIDTH * BOTTLE_RATIO },
-  rest: 52,
-};
+/** The disco ball, hanging from the header's rule in the left gutter. */
+function NewYearHeader({ layer, grid }: { layer: HTMLElement; grid: Grid }) {
+  const x = hangFrom(grid, "left", DISCO_WIDTH);
+  if (x === null) return null;
+  return (
+    <HangingCharacter
+      stage={layer}
+      anchor={{ x, y: grid.rules[0] ?? 0 }}
+      rest={52}
+      sprite="discoball"
+      width={DISCO_WIDTH}
+      ratio={spriteRatio("discoball")}
+      parts={{ G: styles.lightA, g: styles.lightB }}
+      onNear="nudge"
+      onClick="swing"
+      label="Disco ball"
+      cue="seasonal-disco"
+    >
+      {/* Turning: its glints blink out of step, a few gold pixels drift off */}
+      {FLECKS.map((fleck, i) => (
+        <span
+          key={fleck.id}
+          className={styles.fleck}
+          style={
+            {
+              left: fleck.left,
+              top: fleck.top,
+              "--dx": fleck.dx,
+              "--dy": fleck.dy,
+              "--delay": `${-i * 1.1}s`,
+            } as CSSProperties
+          }
+        />
+      ))}
+    </HangingCharacter>
+  );
+}
 
-function NewYearScene({ stage }: { stage: HTMLDivElement }) {
-  const slots = useSiteSlots(stage, SIZES);
-  if (!slots) return null;
-  const sprite = "url(/images/seasonal/new-year/discoball.webp)";
+/** On the first row's rule: the champagne (left), the balloons tied to its mark (right). */
+function NewYearPage({ stage }: { stage: HTMLDivElement }) {
+  const grid = usePageGrid(stage);
+  if (!grid) return null;
+  const first = grid.rules[0];
+  const bottle = standOn(grid, first, "left", {
+    width: BOTTLE_WIDTH,
+    height: spriteHeight("champagne", BOTTLE_WIDTH),
+  });
+  // The right corner mark is 7 px square on the rule: tied at its top-right.
+  const tied =
+    first !== undefined &&
+    gutter(grid, "right") >= 4 + TIE + BALLOONS_WIDTH + EDGE_GAP;
   return (
     <>
-      {slots.hang && (
-        <HangingCharacter
-          stage={stage}
-          anchor={{ x: slots.hang.anchor.x, y: 0 }}
-          rest={slots.hang.rest + slots.hang.anchor.y}
-          sprite="discoball"
-          width={DISCO_WIDTH}
-          ratio={DISCO_RATIO}
-          onNear="nudge"
-          onClick="swing"
-          label="Disco ball"
-          cue="seasonal-disco"
-          className="drop-shadow-[0_3px_5px_rgb(0_0_0/0.25)]"
-        >
-          {/* Slowly turning: a sheen sweeps the mirror tiles, a few faint flecks */}
-          <span
-            className={styles.discoSheen}
-            style={{ "--sprite": sprite } as CSSProperties}
-          />
-          {FLECKS.map((fleck, i) => (
-            <span
-              key={fleck.id}
-              className={styles.fleck}
-              style={
-                {
-                  left: fleck.left,
-                  top: fleck.top,
-                  "--dx": fleck.dx,
-                  "--dy": fleck.dy,
-                  "--delay": `${-i * 1.1}s`,
-                } as CSSProperties
-              }
-            />
-          ))}
-        </HangingCharacter>
+      {bottle && first !== undefined && (
+        <>
+          <RuleSnow x={bottle.x} y={first} width={BOTTLE_WIDTH} />
+          <Champagne style={{ left: bottle.x, top: bottle.y }} />
+        </>
       )}
-      {slots.top && ringInYear() === BALLOONS_YEAR && (
-        <Balloons left={slots.top.x - BALLOONS_WIDTH} top={slots.top.y} />
-      )}
-      {slots.mid && (
-        <Champagne style={{ left: slots.mid.x, top: slots.mid.y }} />
-      )}
+      {tied && <Balloons knotX={grid.right + 4} knotY={first - 3} />}
     </>
   );
 }
 
 /**
- * New Year on marketing pages, at the page edges only: a disco ball on a
- * thread above the corner of the content rail, "2027" balloons in the right
- * margin and a champagne bottle in the left margin. No fireworks or bursts.
+ * New Year on marketing pages, every piece on the page's lines: a disco ball
+ * hanging from the header's rule, a champagne bottle standing on the first
+ * row's rule beside its corner mark, balloons spelling the year tied to the
+ * other mark. No fireworks or bursts. A piece whose gutter is too narrow
+ * isn't shown.
  */
 export function NewYearCharacters() {
-  return <SeasonStage>{(stage) => <NewYearScene stage={stage} />}</SeasonStage>;
+  return (
+    <SeasonStage>
+      {(stage) => (
+        <>
+          <HeaderStage page={stage}>
+            {(layer, grid) => <NewYearHeader layer={layer} grid={grid} />}
+          </HeaderStage>
+          <NewYearPage stage={stage} />
+        </>
+      )}
+    </SeasonStage>
+  );
 }

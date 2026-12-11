@@ -1,0 +1,54 @@
+---
+title: "SDKs for ten languages, and dynamic codes from your AI assistant"
+description: "QRdx packages for TypeScript, Python, Go, PHP, Ruby, Java and Kotlin, .NET, Dart, Flutter and React Native, and an MCP server that makes, changes and counts dynamic codes once you sign in."
+date: "2026-12-08"
+tags: ["Developers", "MCP"]
+version: "0.17.0"
+image: "/changelog/v0.17.0/cover.webp"
+imageAlt: "The v0.17.0 release card, then the SDK packages and their install commands, the MCP tools for dynamic codes and the tool count going from 12 to 23"
+video: "/videos/changelog/v0.17.0.mp4"
+---
+
+## SDKs
+
+| Language or platform | Package | Version |
+| --- | --- | --- |
+| [TypeScript](/docs/developers/sdks/typescript) | `@qrdx/api` on npm | 0.0.2 |
+| [Python](/docs/developers/sdks/python) | `qrdx` on PyPI | 0.0.1 |
+| [Go](/docs/developers/sdks/go) | `qrdx.dev/go` | v0.0.2 |
+| [PHP](/docs/developers/sdks/php) | `qrdx/qrdx` on Packagist | 0.0.1 |
+| [Ruby](/docs/developers/sdks/ruby) | `qrdx` on RubyGems | 0.0.1 |
+| [Java and Kotlin](/docs/developers/sdks/java) | `dev.qrdx:qrdx` on Maven Central | 0.0.1 |
+| [.NET](/docs/developers/sdks/dotnet) | `Qrdx` on NuGet | 0.0.1 |
+| [Dart](/docs/developers/sdks/dart) | `qrdx` on pub.dev | 0.0.1 |
+| [Flutter](/docs/developers/sdks/flutter) | `qrdx_flutter` on pub.dev | 0.0.2 |
+| [React Native](/docs/react-native) | `@qrdx/react-native` on npm | 0.0.2 |
+
+- **React Native** draws codes with QRdx's own engine through react-native-svg, on React Native 0.81 and newer (Expo SDK 54 and newer).
+- **Python, Dart and Flutter** draw codes on your machine with no network call: dot patterns, eyes, colors, gradients and logos. Frames, finishes, AI art and a few other styles come from the API. Each can also call the REST API.
+- **TypeScript, Go, PHP, Ruby, Java and Kotlin, and .NET** call the REST API, so your own code can make and manage dynamic codes and read their scans with an API key.
+
+All ten are open source under the MIT license. [SDK overview](/docs/developers/sdks).
+
+## Dynamic codes from your AI assistant
+
+Connect Claude, ChatGPT, Cursor, VS Code or another MCP client to `https://mcp.qrdx.dev/mcp` and ask for a code you can change later. The first time, your assistant asks you to sign in to QRdx and allow it to see your dynamic codes and their scans, make codes and change where they go. Then it can:
+
+- make a dynamic code in your workspace (`create_dynamic_code`);
+- point one of your codes at a new link, with the printed code unchanged (`update_code_destination`);
+- tell you how often a code was scanned, with the top countries and devices (`get_code_stats`);
+- list your codes (`list_codes`).
+
+Codes made this way follow your plan's limits, like the ones you make in the dashboard. **Settings** → **Authorized apps** lists the apps you've signed in to, and **Revoke** signs one out. [Sign in from your assistant](/docs/developers/mcp#sign-in).
+
+## 23 tools in the MCP server
+
+The MCP server had 12 tools on 9 November and has 23 now. Besides the four above, the new ones are:
+
+- `generate_barcode` for the 23 barcode formats, and `save_barcode` with an API key;
+- `generate_ai_art`, with an API key;
+- `qr_payload_payment` for payment codes: Pix, SEPA transfers, Swiss QR-bills, Czech QR Platba, Swish, PayNow, PromptPay, VietQR and KHQR, and Lightning, XRP, Cardano, Tron, TON and Stellar payment requests;
+- `qr_payload_mecard` for MeCard contacts;
+- `search_docs` and `read_docs_page`, so your assistant can look things up in QRdx's docs.
+
+`qr_payload_wifi` now builds WPA3-only and Enterprise networks too; Enterprise ones are read by some scanner apps, not by phone cameras. [MCP server](/docs/developers/mcp).

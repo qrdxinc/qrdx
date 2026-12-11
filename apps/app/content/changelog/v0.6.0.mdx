@@ -1,0 +1,34 @@
+---
+title: "QR codes in Slack and Telegram, and QRdx nodes for n8n"
+description: "Make a QR code without leaving a chat: /qr in Slack and Telegram, tracked codes from Slack, and n8n nodes for codes, scans and images."
+date: "2026-11-10"
+tags: ["Integrations"]
+version: "0.6.0"
+---
+
+## Slack
+
+Add the bot from **Settings** → **Integrations** → **Slack** → **Add the bot to Slack**. After that, anyone in your Slack workspace can make a code, with or without a QRdx account:
+
+- type `/qr` followed by a link or some text in any channel;
+- mention the bot, and the code arrives in the thread;
+- send the bot a direct message;
+- or use the message shortcut **Make a QR code** on any message.
+
+Each reply has **Download PNG**, **Download SVG** and **Open in editor**, plus menus to change the look, color, frame and logo. You can also type the options after the content, with the same names as the CLI: `/qr qrdx.dev --look modern`.
+
+**Tracked codes.** Run `/qr link` once to connect your Slack account to your QRdx account. Then `/qr track <link>` makes a dynamic code in your QRdx workspace, with its scans counted like any other. [How it works](/docs/slack-bot).
+
+## Telegram
+
+Open the QRdx bot from the [Telegram integration page](/integrations/telegram) and send it a link or some text: it replies with the code, and **Style** opens the same look, color, frame and logo menus. In any other chat, call the bot inline to send a code there, and in groups use `/qr`. No account needed. [Read more](/docs/telegram-bot).
+
+## n8n
+
+The `@qrdx/n8n-nodes-qrdx` community nodes add QRdx to a self-hosted n8n:
+
+- **QR Image** → **Generate** makes a QR code image, with no API key.
+- With an API key, create, update and archive dynamic codes, read their scans and use your saved themes. An n8n AI Agent can use the node as a tool.
+- **QRdx Trigger** starts a workflow when a code is scanned, created or changed, or when someone submits a form. It uses webhooks, so it needs Business.
+
+[Set it up](/docs/developers/n8n).

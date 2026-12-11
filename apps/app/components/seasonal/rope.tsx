@@ -5,7 +5,7 @@ import { type ReactNode, useEffect, useRef } from "react";
 import type { SoundName } from "@/lib/sound/presets";
 import { CHARACTER_BUTTON, seasonalCue } from "./cue";
 import styles from "./seasonal.module.css";
-import { Sprite, type SpriteName } from "./sprite";
+import { Sprite, type SpriteName, type SpritePart } from "./sprite";
 import { addTick, prefersReducedMotion } from "./ticker";
 
 // A character on a real thread: a Verlet rope pinned at a fixed anchor (it
@@ -30,6 +30,7 @@ export function HangingCharacter({
   width,
   ratio,
   visible = 1,
+  parts,
   onNear = "drop",
   onClick = "spin",
   cue,
@@ -44,10 +45,12 @@ export function HangingCharacter({
   rest: number;
   sprite: SpriteName;
   width: number;
-  /** Render height / width */
+  /** Sprite height / width */
   ratio: number;
-  /** Share of the render shown, cropped from the top (renders with their own thread) */
+  /** Share of the sprite shown, cropped from the top */
   visible?: number;
+  /** Classes for the sprite's moving pixels (sprite.tsx) */
+  parts?: Partial<Record<SpritePart, string>>;
   onNear?: "drop" | "nudge";
   onClick?: "spin" | "swing";
   /** Its sound on a click, tap or Enter / Space (motion or not). */
@@ -293,6 +296,7 @@ export function HangingCharacter({
             name={sprite}
             width={width}
             height={height}
+            parts={parts}
             className="absolute bottom-0 left-0"
           />
           {children}

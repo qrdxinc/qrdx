@@ -1,17 +1,35 @@
-/* Halloween characters. Transform/opacity only; static under reduced motion. */
+/* The seasons' characters, in the clean look: pixel art (sprite.tsx) in ink
+   and the season's one colour, square speech bubbles and chips on hairlines,
+   no shadows, glows or soft gradients. Transform/opacity only; static under
+   reduced motion. The tokens fall back to the app's own outside the clean
+   pages' scope (the playground); type takes the page's own face. */
+
+/* Pixel sprites: ink is the page's ink, paper its background. */
+.pixel {
+  color: var(--hc-ink, var(--foreground));
+  --season-paper: var(--hc-bg, var(--background));
+}
 
 /* Speech bubbles ("Boo!", "Meow!", "Hss!", "purr…") */
 .bubble {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 2px);
+  bottom: calc(100% + 4px);
+  padding: 2px 6px;
+  border: 1px solid var(--hc-line2, var(--border));
+  background: var(--hc-bg, var(--background));
+  color: var(--hc-ink, var(--foreground));
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
   translate: -50% 4px;
   opacity: 0;
-  scale: 0.85;
+  scale: 0.96;
+  transform-origin: 50% 100%;
   transition:
     opacity 160ms ease,
-    translate 260ms cubic-bezier(0.32, 0.72, 0, 1),
-    scale 260ms cubic-bezier(0.32, 0.72, 0, 1);
+    translate 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    scale 220ms cubic-bezier(0.23, 1, 0.32, 1);
   pointer-events: none;
   white-space: nowrap;
 }
@@ -38,50 +56,119 @@
   animation: jiggle 110ms linear infinite alternate;
 }
 
-/* Jack-o'-lantern */
-.pumpkin {
-  position: absolute;
-  pointer-events: auto;
-  touch-action: none;
+/* The season bar: a slim row of the kit above the header, a hairline under
+   it, the season's art, a mono eyebrow, one line and a link. */
+.bar {
+  position: relative;
+  border-bottom: 1px solid var(--hc-line, var(--border));
+  background: var(--hc-bg, var(--background));
+  color: var(--hc-ink2, var(--foreground));
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.barIn {
+  display: flex;
+  height: 40px;
+  max-width: var(--hc-fw, 1312px);
+  margin-inline: auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: var(--hc-px, 24px);
+}
+
+.barEye {
+  flex: none;
+  font: 400 11.5px / 1 var(--hc-mono, ui-monospace, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hc-mute, var(--muted-foreground));
+}
+
+.barLink {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--hc-blue, var(--primary));
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.barLink:hover {
+  color: var(--hc-blue-h, var(--primary));
+}
+
+.barLink:focus-visible {
+  outline: 2px solid var(--hc-blue, var(--ring));
+  outline-offset: 2px;
+}
+
+.barLink svg {
+  transition: translate 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .barLink:hover svg {
+    translate: 2px 0;
+  }
+
+  .barLink:hover svg:dir(rtl) {
+    translate: -2px 0;
+  }
+}
+
+/* The playground's preset chips: square, a hairline each, sentence case. */
+.chip {
+  display: inline-flex;
+  flex: none;
+  height: 28px;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 10px;
+  border: 1px solid var(--hc-line2, var(--border));
+  background: var(--hc-bg, var(--background));
+  color: var(--hc-ink2, var(--foreground));
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
   -webkit-tap-highlight-color: transparent;
 }
 
-.pumpkinGlow {
-  position: absolute;
-  inset: -60%;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    rgb(255 176 64 / 0.55),
-    rgb(255 122 26 / 0.16) 45%,
-    transparent 68%
-  );
-  opacity: calc(0.18 + var(--near, 0) * 0.82);
-  scale: calc(0.75 + var(--near, 0) * 0.45);
-  pointer-events: none;
+.chip:active {
+  transform: scale(0.97);
 }
 
-.pumpkinFlicker {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  animation: flicker 2.6s infinite;
+.chip:focus-visible {
+  outline: 2px solid var(--hc-blue, var(--ring));
+  outline-offset: 2px;
 }
 
-.pumpkinBody {
-  position: relative;
-  display: block;
-  transform-origin: 50% 100%;
+.chip[aria-pressed="true"] {
+  border-color: var(--hc-blue, var(--primary));
+  background: var(--hc-blue-t, var(--accent));
+  color: var(--hc-ink, var(--foreground));
 }
 
-.pumpkin[data-squash="true"] .pumpkinBody {
-  animation: squash 520ms cubic-bezier(0.32, 0.72, 0, 1);
+@media (hover: hover) and (pointer: fine) {
+  .chip:not([aria-pressed="true"]):hover {
+    background: var(--hc-bg3, var(--muted));
+  }
 }
 
-.pumpkinBody img {
-  transition: filter 220ms ease;
-  filter: brightness(calc(1 + var(--near, 0) * 0.18))
-    drop-shadow(0 0 calc(var(--near, 0) * 6px) rgb(255 176 64 / 0.8));
+.swatch {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  box-shadow: inset 0 0 0 1px var(--hc-line2, var(--border));
 }
 
 /* Ghost: lazy figure-8 (x at half the y frequency), springs away from the cursor */
@@ -150,7 +237,7 @@
 }
 
 .cat[data-mood="purr"] .lid {
-  transform: scaleY(0.62);
+  transform: scaleY(0.5);
 }
 
 /* Bats */
@@ -192,19 +279,22 @@
   animation: flap 0.22s ease-in-out infinite alternate;
 }
 
-/* Canvas fog */
+/* Canvas fog: a band of dithered pixels along the canvas's foot, fading up,
+   two layers drifting slowly apart. */
 .fog {
   position: absolute;
-  bottom: -30px;
-  height: 120px;
-  width: 70%;
-  border-radius: 9999px;
-  background: radial-gradient(
-    ellipse at center,
-    color-mix(in oklab, var(--foreground) 9%, transparent),
-    transparent 70%
+  bottom: 0;
+  height: 64px;
+  width: 80%;
+  color: var(--hc-ink, var(--foreground));
+  opacity: 0.16;
+  mask-image: linear-gradient(
+    to top,
+    black 0%,
+    rgb(0 0 0 / 0.6) 40%,
+    rgb(0 0 0 / 0.2) 75%,
+    transparent 100%
   );
-  filter: blur(14px);
   animation: drift 18s ease-in-out infinite alternate;
   animation-delay: var(--delay, 0s);
 }
@@ -224,53 +314,14 @@
   }
 }
 
-@keyframes flicker {
-  0%,
-  100% {
-    opacity: 0.85;
-  }
-  12% {
-    opacity: 0.55;
-  }
-  20% {
-    opacity: 1;
-  }
-  37% {
-    opacity: 0.7;
-  }
-  55% {
-    opacity: 1;
-  }
-  70% {
-    opacity: 0.72;
-  }
-  82% {
-    opacity: 0.95;
-  }
-}
-
-@keyframes squash {
-  0% {
-    transform: scale(1.22, 0.74);
-  }
-  40% {
-    transform: scale(0.9, 1.12);
-  }
-  70% {
-    transform: scale(1.05, 0.96);
-  }
-  100% {
-    transform: scale(1, 1);
-  }
-}
-
+/* No tilt: turned pixel art loses its square pixels. */
 @keyframes fig8x {
   0%,
   100% {
-    transform: translateX(calc(var(--fx, 14px) * -1)) rotate(-4deg);
+    transform: translateX(calc(var(--fx, 14px) * -1));
   }
   50% {
-    transform: translateX(var(--fx, 14px)) rotate(4deg);
+    transform: translateX(var(--fx, 14px));
   }
 }
 
@@ -343,22 +394,20 @@
   }
 }
 
-/* Christmas & New Year: standing characters sit on a little snow mound */
-.mound {
+/* Christmas & New Year: snow settled on the real rule a piece stands on, in
+   the snow's colour (snowfall.tsx), two pixel steps lying on the line. */
+.ruleSnow {
+  --snow: rgb(21 93 252 / 0.26);
   position: absolute;
-  left: -18%;
-  right: -18%;
-  bottom: -5px;
-  height: 11px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at 50% 35%,
-    rgb(255 255 255 / 0.95),
-    rgb(226 232 240 / 0.85) 55%,
-    transparent 72%
-  );
-  filter: drop-shadow(0 1px 1px rgb(15 23 42 / 0.12));
+  height: 3px;
+  background:
+    linear-gradient(var(--snow), var(--snow)) 0 100% / 100% 2px no-repeat,
+    linear-gradient(var(--snow), var(--snow)) 30% 0 / 44% 1px no-repeat;
   pointer-events: none;
+}
+
+:global(.dark) .ruleSnow {
+  --snow: rgb(255 255 255 / 0.4);
 }
 
 .tree,
@@ -373,26 +422,24 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.light {
-  position: absolute;
-  width: 11%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    rgb(255 240 170 / 0.95),
-    rgb(255 196 80 / 0.35) 45%,
-    transparent 70%
-  );
-  mix-blend-mode: screen;
-  animation: twinkle 2.6s ease-in-out infinite;
-  animation-delay: var(--delay, 0s);
-  pointer-events: none;
+/* The tree's lights and the disco ball's glints: two groups of pixels that
+   blink out of step (whole steps, like pixel art), faster on a click. */
+.lightA,
+.lightB {
+  animation: twinkle 2.4s steps(1, end) infinite;
 }
 
-.tree[data-sparkle="true"] .light {
-  animation-duration: 0.55s;
+.lightB {
+  animation-delay: -1.2s;
+}
+
+.tree[data-sparkle="true"] .lightA,
+.tree[data-sparkle="true"] .lightB {
+  animation-duration: 0.5s;
+}
+
+.tree[data-sparkle="true"] .lightB {
+  animation-delay: -0.25s;
 }
 
 .snowmanBody {
@@ -405,15 +452,14 @@
 }
 
 .giftLid,
-.giftCard,
-.giftGlow {
+.giftCard {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
 .giftLid {
-  transform-origin: 8% 41%;
+  transform-origin: 8% 35%;
   transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
@@ -422,10 +468,13 @@
 }
 
 .giftCard {
-  inset: auto 22% 52% 22%;
-  aspect-ratio: 1;
+  inset: auto auto 60% 50%;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
   opacity: 0;
-  transform: translateY(70%) scale(0.5);
+  transform: translateY(50%) scale(0.4);
+  transform-origin: 50% 100%;
   transition:
     transform 460ms cubic-bezier(0.32, 0.72, 0, 1),
     opacity 200ms ease;
@@ -433,50 +482,16 @@
 
 .gift[data-open="true"] .giftCard {
   opacity: 1;
-  transform: translateY(-38%) scale(1);
+  transform: translateY(-6px) scale(1);
 }
 
-.giftGlow {
-  inset: -30%;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle at 50% 40%,
-    rgb(255 214 120 / 0.45),
-    transparent 62%
-  );
-  opacity: 0;
-  transition: opacity 300ms ease;
-}
-
-.gift[data-open="true"] .giftGlow {
-  opacity: 1;
-}
-
-/* New Year */
-.discoSheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 30%,
-    rgb(255 255 255 / 0.55) 45%,
-    transparent 60%
-  );
-  background-size: 300% 100%;
-  mask-image: var(--sprite);
-  mask-size: 100% 100%;
-  mix-blend-mode: screen;
-  animation: sheen 7s linear infinite;
-  pointer-events: none;
-}
-
+/* New Year: the disco ball's glints twinkle (.lightA/.lightB); a few gold
+   pixels drift off it. */
 .fleck {
   position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 0.9);
-  box-shadow: 0 0 6px rgb(255 255 255 / 0.8);
+  width: 2px;
+  height: 2px;
+  background: var(--fleck, #c9a227);
   opacity: 0;
   animation: fleck 5.5s ease-in-out infinite;
   animation-delay: var(--delay, 0s);
@@ -488,10 +503,9 @@
   left: 50%;
   top: 0;
   width: 6px;
-  height: 5px;
+  height: 4px;
   margin-left: -3px;
-  border-radius: 2px;
-  background: #b08a5a;
+  background: var(--fleck, #c9a227);
   opacity: 0;
   pointer-events: none;
 }
@@ -504,10 +518,9 @@
   position: absolute;
   left: 50%;
   top: 4%;
-  width: var(--size, 3px);
-  height: var(--size, 3px);
-  border-radius: 9999px;
-  border: 1px solid rgb(255 236 180 / 0.9);
+  width: var(--size, 2px);
+  height: var(--size, 2px);
+  background: var(--fleck, #c9a227);
   opacity: 0;
   pointer-events: none;
 }
@@ -517,9 +530,11 @@
   animation-delay: var(--delay, 0s);
 }
 
+/* The balloons sway about their knot (bottom-left), so the strings stay tied. */
 .balloonsBody {
-  animation: bob 4.2s ease-in-out infinite;
-  transform-origin: 50% 100%;
+  position: relative;
+  animation: sway 4.2s ease-in-out infinite;
+  transform-origin: 0 100%;
 }
 
 .balloons[data-bounce="true"] .balloonsBody {
@@ -527,12 +542,11 @@
 }
 
 @keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.35;
+  0% {
+    opacity: 1;
   }
   50% {
-    opacity: 1;
+    opacity: 0.25;
   }
 }
 
@@ -548,15 +562,6 @@
   }
   100% {
     transform: scale(1, 1);
-  }
-}
-
-@keyframes sheen {
-  from {
-    background-position: 150% 0;
-  }
-  to {
-    background-position: -150% 0;
   }
 }
 
@@ -600,45 +605,43 @@
   }
 }
 
-@keyframes bob {
+@keyframes sway {
   0%,
   100% {
-    transform: translateY(0) rotate(-2deg);
+    transform: rotate(-3deg);
   }
   50% {
-    transform: translateY(-5px) rotate(2deg);
+    transform: rotate(3deg);
   }
 }
 
 @keyframes bounce {
   0% {
-    transform: scale(1);
+    transform: rotate(0deg);
   }
   30% {
-    transform: translateY(-10px) scale(1.05);
+    transform: rotate(-9deg);
   }
   65% {
-    transform: translateY(2px) scale(0.98);
+    transform: rotate(4deg);
   }
   100% {
-    transform: scale(1);
+    transform: rotate(0deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-spin="true"] > .spiderBody,
   .wiggle:hover .spiderBody,
-  .pumpkinFlicker,
-  .pumpkin[data-squash="true"] .pumpkinBody,
   .fig8x,
   .fig8y,
   .cat[data-mood] .catBody,
   .bat .batHanging,
   .bat .batFlying,
   .fog,
-  .light,
+  .lightA,
+  .lightB,
   .snowman[data-hop="true"] .snowmanBody,
-  .discoSheen,
   .fleck,
   .bottle[data-pop="true"] .cork,
   .bottle[data-pop="true"] .fizz,
@@ -650,7 +653,12 @@
   .bubble,
   .lid,
   .giftLid,
-  .giftCard {
+  .giftCard,
+  .barLink svg {
     transition: none;
+  }
+
+  .chip:active {
+    transform: none;
   }
 }

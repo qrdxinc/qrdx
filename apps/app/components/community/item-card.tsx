@@ -13,6 +13,7 @@ import {
   TYPE_LABELS,
   TYPE_SEGMENTS,
 } from "@/lib/community/types";
+import { templateExample } from "@/lib/landing/preview-fill";
 import { isNewPublished } from "@/lib/whats-new/community";
 import {
   CARD_ART,
@@ -204,6 +205,7 @@ function CardPicture({
         <LightPhone
           className="absolute top-[12%] inset-s-1/4 w-1/2"
           content={card.page.content}
+          example={templateExample(card)}
         />
       ) : null;
     case "kit":
@@ -232,7 +234,12 @@ function KitPicture({
         <div
           className={cn("absolute top-[9%] left-[47%] w-[40%]", stage.kitPage)}
         >
-          <LightPhone className="w-full" content={card.page.content} still />
+          <LightPhone
+            className="w-full"
+            content={card.page.content}
+            example={templateExample(card)}
+            still
+          />
         </div>
       )}
       <div
@@ -282,7 +289,12 @@ function StackPiece({
   if (entry.type === "page-template") {
     return entry.page ? (
       <div className="absolute inset-0 grid place-items-center">
-        <LightPhone className="h-full" content={entry.page.content} still />
+        <LightPhone
+          className="h-full"
+          content={entry.page.content}
+          example={{ pageType: entry.page.type }}
+          still
+        />
       </div>
     ) : null;
   }

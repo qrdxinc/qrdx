@@ -1,10 +1,12 @@
 /** biome-ignore-all lint/security/noDangerouslySetInnerHtml: static pre-paint script, no user input */
 "use client";
 
-import { ArrowRight, Ghost, MagicStar, Tree } from "iconsax-reactjs";
+import { cn } from "@repo/design-system/lib/utils";
+import { ArrowRight } from "iconsax-reactjs";
 import {
   type ReactNode,
   useEffect,
+  useId,
   useLayoutEffect,
   useState,
   useSyncExternalStore,
@@ -13,8 +15,9 @@ import { useCspNonce } from "@/components/csp-nonce";
 import { getClientSeason, ringInYear, type Season } from "@/lib/seasonal";
 import { MIDNIGHT_EVENT } from "./events";
 import { HalloweenPresetLink as PresetLink } from "./halloween-preset-link";
-import { HALLOWEEN_PUMPKIN } from "./halloween-presets";
 import { SEASON_BAR_PRE_PAINT_SCRIPT } from "./pre-paint-script";
+import styles from "./seasonal.module.css";
+import { Sprite, type SpriteName, spriteGrid } from "./sprite";
 
 const noopSubscribe = () => () => {};
 
@@ -22,9 +25,6 @@ const noopSubscribe = () => () => {};
 export type BarSeason = "halloween" | "christmas" | "new-year";
 export const isBarSeason = (season: Season | null): season is BarSeason =>
   season === "halloween" || season === "christmas" || season === "new-year";
-
-const LINK =
-  "group inline-flex shrink-0 items-center gap-1 font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground";
 
 function Cta({
   preset,
@@ -36,23 +36,23 @@ function Cta({
   long: string;
 }) {
   return (
-    <PresetLink preset={preset} className={LINK}>
+    <PresetLink preset={preset} className={styles.barLink}>
       <span className="sm:hidden">{short}</span>
       <span className="hidden sm:inline">{long}</span>
-      <ArrowRight
-        size={14}
-        aria-hidden
-        className="transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-      />
+      <ArrowRight size={14} aria-hidden className="rtl:-scale-x-100" />
     </PresetLink>
   );
 }
 
-const Dot = () => (
-  <span aria-hidden className="text-muted-foreground">
-    ·
-  </span>
-);
+/** The season's art at 1× and its name, as the row's eyebrow. */
+function Eyebrow({ art, name }: { art: SpriteName; name: string }) {
+  return (
+    <>
+      <Sprite name={art} width={spriteGrid(art).columns} className="shrink-0" />
+      <span className={cn(styles.barEye, "hidden sm:inline")}>{name}</span>
+    </>
+  );
+}
 
 /** Live countdown to midnight on 1 January, in the visitor's local time. */
 function Countdown({ year }: { year: number }) {
@@ -80,11 +80,8 @@ function Countdown({ year }: { year: number }) {
   const pad = (value: number) => String(value).padStart(2, "0");
   const clock = `${pad(Math.floor((total % 86_400) / 3600))}:${pad(Math.floor((total % 3600) / 60))}:${pad(total % 60)}`;
   return (
-    <span className="hidden items-center gap-2 sm:inline-flex">
-      <Dot />
-      <span className="text-muted-foreground tabular-nums">
-        {days > 0 ? `${days}d ${clock}` : clock}
-      </span>
+    <span className="hidden text-[color:var(--hc-mute,var(--muted-foreground))] tabular-nums sm:inline">
+      {days > 0 ? `${days}d ${clock}` : clock}
     </span>
   );
 }
@@ -101,14 +98,8 @@ function NewYearMessage() {
   }, [year]);
   return (
     <>
-      <MagicStar
-        size={16}
-        variant="Bulk"
-        color="#C9A227"
-        className="shrink-0"
-        aria-hidden
-      />
-      <span className="truncate text-foreground/90">
+      <Eyebrow art="star" name="New Year" />
+      <span className="truncate">
         <span className="sm:hidden">
           {arrived ? `Happy ${year}` : `Ring in ${year}`}
         </span>
@@ -119,7 +110,6 @@ function NewYearMessage() {
         </span>
       </span>
       {!arrived && <Countdown year={year} />}
-      <Dot />
       <Cta preset="newYearChampagne" short="Try one" long="Try one" />
     </>
   );
@@ -128,18 +118,11 @@ function NewYearMessage() {
 const MESSAGES: Record<BarSeason, () => ReactNode> = {
   halloween: () => (
     <>
-      <Ghost
-        size={16}
-        variant="Bulk"
-        color={HALLOWEEN_PUMPKIN}
-        className="shrink-0"
-        aria-hidden
-      />
-      <span className="truncate text-foreground/90">
+      <Eyebrow art="pumpkin" name="Halloween" />
+      <span className="truncate">
         <span className="sm:hidden">Halloween QR styles</span>
         <span className="hidden sm:inline">Halloween QR styles are here</span>
       </span>
-      <Dot />
       <Cta
         preset="halloweenPumpkin"
         short="Try one"
@@ -149,18 +132,11 @@ const MESSAGES: Record<BarSeason, () => ReactNode> = {
   ),
   christmas: () => (
     <>
-      <Tree
-        size={16}
-        variant="Bulk"
-        color="#1F7A4D"
-        className="shrink-0"
-        aria-hidden
-      />
-      <span className="truncate text-foreground/90">
+      <Eyebrow art="treeMini" name="Christmas" />
+      <span className="truncate">
         <span className="sm:hidden">Christmas QR styles</span>
         <span className="hidden sm:inline">Christmas QR styles are here</span>
       </span>
-      <Dot />
       <Cta
         preset="christmasCandyCane"
         short="Try one"
@@ -171,33 +147,51 @@ const MESSAGES: Record<BarSeason, () => ReactNode> = {
   "new-year": () => <NewYearMessage />,
 };
 
-const GLOW: Record<BarSeason, string> = {
-  halloween:
-    "bg-[radial-gradient(40%_160%_at_50%_0%,rgb(255_122_26/0.16),transparent_70%)]",
-  christmas:
-    "bg-[radial-gradient(40%_160%_at_50%_0%,rgb(200_40_60/0.12),transparent_70%)]",
-  "new-year":
-    "bg-[radial-gradient(40%_160%_at_50%_0%,rgb(201_162_39/0.16),transparent_70%)]",
-};
+// The settled snow's pixels, one 48 px tile (x, y, width) on a 3 px row.
+const LEDGE = [
+  [0, 2, 48],
+  [2, 1, 9],
+  [4, 0, 4],
+  [17, 1, 5],
+  [27, 1, 12],
+  [30, 0, 3],
+  [35, 0, 2],
+  [44, 1, 3],
+] as const;
 
-/** A thin cap of settled snow along the bar's bottom edge. */
+/** A thin cap of settled snow along the bar's bottom edge, in the snow's pixels. */
 function SnowLedge() {
+  const id = useId();
   return (
     <svg
       aria-hidden
-      viewBox="0 0 1200 6"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-x-0 -bottom-px h-1 w-full text-slate-200 dark:text-white/45"
+      shapeRendering="crispEdges"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] w-full text-[rgb(21_93_252/0.24)] dark:text-white/40"
     >
-      <path
-        d="M0 6V3q20-3 40 0t40 0 40-1 40 1 40 0 40-2 40 2 40 0 40-1 40 1 40 0 40-2 40 2 40 0 40-1 40 1 40 0 40-2 40 2 40 0 40-1 40 1 40 0 40-2 40 2 40 0 40-1 40 1 40 0 40-2 40 2 40 0V6Z"
-        fill="currentColor"
-      />
+      <defs>
+        <pattern id={id} width="48" height="3" patternUnits="userSpaceOnUse">
+          {LEDGE.map(([x, y, w]) => (
+            <rect
+              key={`${x}-${y}`}
+              x={x}
+              y={y}
+              width={w}
+              height="1"
+              fill="currentColor"
+            />
+          ))}
+        </pattern>
+      </defs>
+      <rect width="100%" height="3" fill={`url(#${id})`} />
     </svg>
   );
 }
 
-/** Slim, seasonal announcement for the marketing layout (Halloween, Christmas, New Year). */
+/**
+ * Slim, seasonal announcement for the marketing layout (Halloween, Christmas,
+ * New Year): a row of the clean kit above the header with the season's pixel
+ * art, its name as a mono eyebrow, one line and a link to its styles.
+ */
 export function SeasonBar({
   serverSeason,
 }: {
@@ -229,15 +223,9 @@ export function SeasonBar({
       {season && (
         <aside
           aria-label="Seasonal QR styles"
-          className="relative border-b [html[data-season-bar=off]_&]:hidden"
+          className={cn(styles.bar, "[html[data-season-bar=off]_&]:hidden")}
         >
-          <div
-            aria-hidden
-            className={`pointer-events-none absolute inset-0 overflow-hidden ${GLOW[season]}`}
-          />
-          <div className="relative flex h-10 items-center justify-center gap-2 px-6 text-sm sm:px-40">
-            {MESSAGES[season]()}
-          </div>
+          <div className={styles.barIn}>{MESSAGES[season]()}</div>
           {season === "christmas" && <SnowLedge />}
         </aside>
       )}

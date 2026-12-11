@@ -19,7 +19,8 @@ export function MakerCard({ maker }: { maker: CommunityMaker }) {
     <Link
       className={cn(
         MAKER_CARD,
-        "hover:border-foreground/20 focus-visible:ring-ring/50 transition-[border-color,box-shadow] outline-none hover:shadow-sm focus-visible:ring-[3px]",
+        // Its hover and focus: the corner marks (styles/clean-community.css)
+        "qx-cm-maker",
       )}
       href={profilePath(creator.handle)}
     >
