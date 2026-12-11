@@ -49,6 +49,10 @@ const SEAM: Record<string, string[]> = {
   "app/(app)/dashboard/[workspace]/settings/clients/page.tsx": [
     "client-portal/settings-page",
   ],
+  // The page's skeleton: its own parts from sample data, from the same module
+  "app/(app)/dashboard/[workspace]/settings/clients/loading.tsx": [
+    "client-portal/settings-page",
+  ],
   "app/(app)/dashboard/codes/_components/share-stats-dialog.tsx": [
     "client-portal/stats-branding-section",
   ],

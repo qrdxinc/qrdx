@@ -1,5 +1,4 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Empty,
@@ -11,6 +10,11 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/app/(app)/dashboard/_components/page-header";
+import {
+  SettingsNotice,
+  SettingsStack,
+  SettingsTag,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { UpgradePlanButton } from "@/app/(app)/dashboard/webhooks/_components/upgrade-plan-button";
 import { WebhooksManager } from "@/app/(app)/dashboard/webhooks/_components/webhooks-manager";
@@ -56,16 +60,16 @@ export default async function WebhooksPage() {
       }
     >
       {allowed && (
-        <Badge variant="outline">
+        <SettingsTag>
           {t("lengthMaxWebhookEndpointsEndpoints", {
             length: endpoints.length,
             MAX_WEBHOOK_ENDPOINTS,
           })}
-        </Badge>
+        </SettingsTag>
       )}
-      <Badge variant={plan === "business" ? "default" : "secondary"}>
+      <SettingsTag tone={plan === "business" ? "blue" : undefined}>
         {PLAN_NAMES[plan]}
-      </Badge>
+      </SettingsTag>
       <Button asChild size="sm" variant="outline">
         <Link href={DOCS_HREF}>{t("docs")}</Link>
       </Button>
@@ -74,7 +78,7 @@ export default async function WebhooksPage() {
 
   if (!allowed && endpoints.length === 0) {
     return (
-      <div className="space-y-6">
+      <>
         {header}
         <Empty>
           <EmptyHeader>
@@ -101,42 +105,44 @@ export default async function WebhooksPage() {
             </Link>
           </EmptyContent>
         </Empty>
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="space-y-6">
+    <>
       {header}
-
-      {!allowed && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4">
-          <p className="text-sm">
+      <SettingsStack>
+        {!allowed && (
+          <SettingsNotice
+            action={!isTeam && <UpgradePlanButton plan="business" size="sm" />}
+          >
             {isTeam
               ? t("thisTeamsPlanNoLonger")
               : t("yourPlanNoLongerIncludes")}{" "}
             {t("yourEndpointsAreKeptBut")}
-          </p>
-          {!isTeam && <UpgradePlanButton plan="business" size="sm" />}
+          </SettingsNotice>
+        )}
+
+        {!canManage && (
+          <SettingsNotice tone="info">
+            {t("onlyTeamOwnersAndAdmins")}
+          </SettingsNotice>
+        )}
+
+        {/* Showing a signing secret asks "Confirm it's you". */}
+        <div className="qs-block" data-flush="">
+          <ConfirmIdentityProvider>
+            <WebhooksManager
+              allowed={allowed}
+              canAdd={allowed && endpoints.length < MAX_WEBHOOK_ENDPOINTS}
+              canManage={canManage}
+              canUpgrade={!isTeam}
+              endpoints={endpoints}
+            />
+          </ConfirmIdentityProvider>
         </div>
-      )}
-
-      {!canManage && (
-        <p className="text-muted-foreground text-sm">
-          {t("onlyTeamOwnersAndAdmins")}
-        </p>
-      )}
-
-      {/* Showing a signing secret asks "Confirm it's you". */}
-      <ConfirmIdentityProvider>
-        <WebhooksManager
-          allowed={allowed}
-          canAdd={allowed && endpoints.length < MAX_WEBHOOK_ENDPOINTS}
-          canManage={canManage}
-          canUpgrade={!isTeam}
-          endpoints={endpoints}
-        />
-      </ConfirmIdentityProvider>
-    </div>
+      </SettingsStack>
+    </>
   );
 }

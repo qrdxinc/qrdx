@@ -15,6 +15,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
+import { PageSection } from "@/components/app-shell/page-section";
 import type { Translator } from "@/lib/i18n/translator";
 import type { WorkspaceSlackLinksState } from "@/lib/slack-bot/admin";
 import type { WorkspaceSlackLink } from "@/lib/slack-bot/store";
@@ -60,30 +61,25 @@ export function SlackLinksSection({
     });
 
   return (
-    <section aria-labelledby="slack-links-heading" className="space-y-4">
-      <div className="space-y-1">
-        <h2 className="text-base font-semibold" id="slack-links-heading">
-          {t("slackAccounts")}
-        </h2>
-        <p className="text-muted-foreground text-sm">
-          {t.rich("peopleWhoLinkedASlack", {
-            workspaceName,
-            code: (chunks) => <code>{chunks}</code>,
-            span: (chunks) => (
-              <span className="text-foreground font-medium">{chunks}</span>
-            ),
-            link: (chunks) => (
-              <Link
-                className="text-foreground underline underline-offset-4"
-                href={SLACK_DOCS_HREF}
-              >
-                {chunks}
-              </Link>
-            ),
-          })}
-        </p>
-      </div>
-
+    <PageSection
+      description={t.rich("peopleWhoLinkedASlack", {
+        workspaceName,
+        code: (chunks) => <code>{chunks}</code>,
+        span: (chunks) => (
+          <span className="text-foreground font-medium">{chunks}</span>
+        ),
+        link: (chunks) => (
+          <Link
+            className="text-foreground underline underline-offset-4"
+            href={SLACK_DOCS_HREF}
+          >
+            {chunks}
+          </Link>
+        ),
+      })}
+      id="slack-links"
+      title={t("slackAccounts")}
+    >
       {!state.available ? (
         <p className="text-muted-foreground text-sm">
           {t("slackLinksArentAvailableOn")}
@@ -93,9 +89,9 @@ export function SlackLinksSection({
           {t("noSlackAccountIsLinked")}
         </p>
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border">
+        <ul className="qs-list">
           {links.map((link) => (
-            <li className="flex items-center gap-4 p-4" key={link.id}>
+            <li className="flex items-center gap-4 py-4" key={link.id}>
               <div className="min-w-0 flex-1 space-y-1">
                 <p className="truncate text-sm font-medium">
                   {link.teamName ?? link.teamId}
@@ -162,6 +158,6 @@ export function SlackLinksSection({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </section>
+    </PageSection>
   );
 }

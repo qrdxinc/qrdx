@@ -16,13 +16,27 @@ const WORKSPACE = path.join(
   "../../app/(app)/dashboard/[workspace]",
 );
 
-/** The sections: the folders under [workspace] that hold a page. */
-const SECTIONS = readdirSync(WORKSPACE, { withFileTypes: true })
-  .filter(
+/**
+ * Where a section's own page sits: straight in its folder, or in a route
+ * group inside it, which keeps the URL and lets the page's skeleton wrap
+ * that page alone (settings' General is in settings/(general), so each
+ * settings page shows its own skeleton).
+ */
+function indexDir(section: string): string | null {
+  const dir = path.join(WORKSPACE, section);
+  if (existsSync(path.join(dir, "page.tsx"))) return section;
+  const group = readdirSync(dir, { withFileTypes: true }).find(
     (entry) =>
       entry.isDirectory() &&
-      existsSync(path.join(WORKSPACE, entry.name, "page.tsx")),
-  )
+      /^\(.+\)$/.test(entry.name) &&
+      existsSync(path.join(dir, entry.name, "page.tsx")),
+  );
+  return group ? `${section}/${group.name}` : null;
+}
+
+/** The sections: the folders under [workspace] that hold a page. */
+const SECTIONS = readdirSync(WORKSPACE, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && indexDir(entry.name) !== null)
   .map((entry) => entry.name)
   .sort();
 
@@ -61,7 +75,8 @@ describe("dashboard loading skeletons", () => {
   });
 
   it.each(SECTIONS)("gives %s its own loading.tsx", (section) => {
-    expect(existsSync(path.join(WORKSPACE, section, "loading.tsx"))).toBe(true);
+    const dir = indexDir(section) ?? section;
+    expect(existsSync(path.join(WORKSPACE, dir, "loading.tsx"))).toBe(true);
   });
 
   it.each(loadingFiles(WORKSPACE))(

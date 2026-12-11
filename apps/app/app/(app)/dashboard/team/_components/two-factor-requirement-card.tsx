@@ -154,6 +154,7 @@ export function TwoFactorRequirementCard({
 
   return (
     <PageSection
+      className="qs-row"
       description={t("askEveryoneInWorkspacenameTo", { workspaceName })}
       id="two-step-verification"
       title={t("twoStepVerification")}

@@ -1,8 +1,12 @@
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
+import {
+  SettingsNotice,
+  SettingsStack,
+  SettingsTag,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { getSsoOverview } from "@/ee/sso/connections";
@@ -32,46 +36,48 @@ export default async function SsoSettingsPage() {
   const ssoPlan = cheapestPlanWith((limits) => limits.sso);
 
   return (
-    <div className="space-y-6">
+    <>
       <SettingsHeader
         description="Let people sign in with your company's identity provider, over OIDC or SAML."
         title="Single sign-on"
       >
-        <Badge variant={allowed ? "default" : "secondary"}>
+        <SettingsTag tone={allowed ? "blue" : undefined}>
           {PLAN_NAMES[plan]}
-        </Badge>
+        </SettingsTag>
         <Button asChild className="max-sm:h-10" size="sm" variant="outline">
           <Link href={DOCS_HREF}>Docs</Link>
         </Button>
       </SettingsHeader>
 
-      {!licensed && (
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
-          Single sign-on isn't available on this server, so nobody can sign in
-          with it. Members can still use an email code, Google or GitHub. You
-          can remove the connection below.
-        </p>
-      )}
+      <SettingsStack>
+        {!licensed && (
+          <SettingsNotice>
+            Single sign-on isn't available on this server, so nobody can sign in
+            with it. Members can still use an email code, Google or GitHub. You
+            can remove the connection below.
+          </SettingsNotice>
+        )}
 
-      {licensed && !allowed && (
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
-          {connection
-            ? "This workspace's plan no longer includes single sign-on, so nobody can sign in with it. Members can still use an email code, Google or GitHub. You can remove the connection below."
-            : `Single sign-on comes with the ${ssoPlan ? PLAN_NAMES[ssoPlan] : "Business"} plan.`}{" "}
-          {/* Inline padding widens the tap target without moving the text. */}
-          <a className="py-3 underline" href="/pricing">
-            See plans
-          </a>
-        </p>
-      )}
+        {licensed && !allowed && (
+          <SettingsNotice>
+            {connection
+              ? "This workspace's plan no longer includes single sign-on, so nobody can sign in with it. Members can still use an email code, Google or GitHub. You can remove the connection below."
+              : `Single sign-on comes with the ${ssoPlan ? PLAN_NAMES[ssoPlan] : "Business"} plan.`}{" "}
+            {/* Inline padding widens the tap target without moving the text. */}
+            <a className="py-3 underline" href="/pricing">
+              See plans
+            </a>
+          </SettingsNotice>
+        )}
 
-      {!canManage && (allowed || connection) && (
-        <p className="text-muted-foreground rounded-lg border p-4 text-sm">
-          {forbiddenMessage(scope.role, "sso.manage")}
-        </p>
-      )}
+        {!canManage && (allowed || connection) && (
+          <SettingsNotice tone="info">
+            {forbiddenMessage(scope.role, "sso.manage")}
+          </SettingsNotice>
+        )}
 
-      {(allowed || connection) && <SsoManager overview={overview} />}
-    </div>
+        {(allowed || connection) && <SsoManager overview={overview} />}
+      </SettingsStack>
+    </>
   );
 }

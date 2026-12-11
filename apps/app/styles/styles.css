@@ -13,6 +13,8 @@
 @import "./clean-app.css";
 /* Analytics, barcodes, files, pages & forms and themes in that look: their toolbars, ruled grids and parts. */
 @import "./clean-dash.css";
+/* Workspace settings (under .qs-set, app/(app)/dashboard/[workspace]/settings/layout.tsx), on the app's frame. */
+@import "./clean-settings.css";
 @import "streamdown/styles.css";
 
 @source "../node_modules/streamdown/dist";

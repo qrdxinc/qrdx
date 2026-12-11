@@ -95,6 +95,7 @@ export function AppDangerZone({
 
   return (
     <PageSection
+      className="qs-row"
       description={
         app.userCount > 0
           ? t("peopleHaveAccess", { count: app.userCount })

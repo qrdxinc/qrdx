@@ -1,5 +1,4 @@
 import { HairlineFigure } from "@repo/design-system/components/hairline/hairline";
-import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import {
   Empty,
@@ -10,6 +9,11 @@ import {
 } from "@repo/design-system/components/ui/empty";
 import type { Metadata } from "next";
 import Link from "next/link";
+import {
+  SettingsNotice,
+  SettingsStack,
+  SettingsTag,
+} from "@/app/(app)/dashboard/[workspace]/settings/_components/settings-ui";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { UpgradePlanButton } from "@/app/(app)/dashboard/webhooks/_components/upgrade-plan-button";
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
@@ -59,9 +63,9 @@ export default async function AuditLogSettingsPage({
       description="Who changed what in this workspace, and when."
       title="Audit log"
     >
-      <Badge variant={access.entitled ? "default" : "secondary"}>
+      <SettingsTag tone={access.entitled ? "blue" : undefined}>
         {PLAN_NAMES[access.plan]}
-      </Badge>
+      </SettingsTag>
       <Button asChild className="max-sm:h-10" size="sm" variant="outline">
         <Link href={DOCS_HREF}>Docs</Link>
       </Button>
@@ -70,7 +74,7 @@ export default async function AuditLogSettingsPage({
 
   if (!access.entitled) {
     return (
-      <div className="space-y-6">
+      <>
         {header}
         <Empty>
           <EmptyHeader>
@@ -100,18 +104,20 @@ export default async function AuditLogSettingsPage({
             </Link>
           </EmptyContent>
         </Empty>
-      </div>
+      </>
     );
   }
 
   if (!access.canView) {
     return (
-      <div className="space-y-6">
+      <>
         {header}
-        <p className="text-muted-foreground text-sm">
-          {forbiddenMessage(scope.role, "auditLog.view")}
-        </p>
-      </div>
+        <SettingsStack>
+          <SettingsNotice tone="info">
+            {forbiddenMessage(scope.role, "auditLog.view")}
+          </SettingsNotice>
+        </SettingsStack>
+      </>
     );
   }
 
@@ -129,20 +135,22 @@ export default async function AuditLogSettingsPage({
   } catch (error) {
     if (!isMissingTableError(error)) throw error;
     return (
-      <div className="space-y-6">
+      <>
         {header}
-        <p className="text-muted-foreground text-sm">
-          The audit log isn't set up on this server yet, so nothing is being
-          recorded. The server's operator needs to create its database table.
-        </p>
-      </div>
+        <SettingsStack>
+          <SettingsNotice>
+            The audit log isn't set up on this server yet, so nothing is being
+            recorded. The server's operator needs to create its database table.
+          </SettingsNotice>
+        </SettingsStack>
+      </>
     );
   }
 
   const base = workspaceHref(workspace.slug, "/settings/audit-log");
   const query = auditFilterQuery(filter);
   return (
-    <div className="space-y-6">
+    <>
       {header}
       <AuditLogView
         actors={actors}
@@ -153,6 +161,6 @@ export default async function AuditLogSettingsPage({
         initial={page}
         retentionDays={AUDIT_RETENTION_DAYS}
       />
-    </div>
+    </>
   );
 }

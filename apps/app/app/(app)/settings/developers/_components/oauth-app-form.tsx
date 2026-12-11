@@ -140,8 +140,10 @@ export function OAuthAppForm({
   const locked = disabled || pending;
 
   return (
-    <form className="space-y-8" onSubmit={submit}>
+    // Its sections are rows of the page's ruled stack: label left, fields right.
+    <form className="qs-stack" onSubmit={submit}>
       <PageSection
+        className="qs-row"
         description={
           <>
             {t("whatPeopleSeeOnThe")}
@@ -238,6 +240,7 @@ export function OAuthAppForm({
       </PageSection>
 
       <PageSection
+        className="qs-row"
         description={t("whereQrdxSendsPeopleBack")}
         id="oauth"
         title={t("oauth")}
@@ -330,7 +333,7 @@ export function OAuthAppForm({
       )}
 
       {!disabled && (
-        <div className="flex justify-end">
+        <div className="flex justify-end border-t pt-5">
           <Button disabled={pending} type="submit">
             {pending ? pendingLabel : submitLabel}
           </Button>
