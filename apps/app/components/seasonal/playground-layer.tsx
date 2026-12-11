@@ -80,6 +80,102 @@ function useCornerRight(layer: HTMLElement, season: CanvasSeason) {
   return right;
 }
 
+/** The drawn line a corner piece stands on, and where along it. */
+export interface Floor {
+  /** The piece's `bottom` in the layer: its base on the line's top. */
+  bottom: number;
+  /** The piece's `right` in the layer. */
+  right: number;
+  /** The element that draws the line; null for the layer's own bottom edge. */
+  line: Element | null;
+}
+
+/** How far a piece standing on a line keeps from the line's end. */
+const LINE_END_GAP = 12;
+
+/**
+ * Where a corner piece stands. A standing piece's base sits on a drawn
+ * horizontal line: the canvas's lines are the elements marked
+ * `data-season-floor` ("top" or "bottom": which border), the canvas itself
+ * included (the playground: the score box's top border, the phone canvas's
+ * bottom rule over the tabs). The topmost one that's drawn (a visible
+ * border) and runs under the piece at its corner wins; the piece's end then
+ * lines up with the line's end, at least LINE_END_GAP in. With no drawn line
+ * under it, the piece stands on the layer's own bottom edge (on desktop the
+ * window's), as before.
+ */
+export function cornerFloor(
+  canvas: HTMLElement,
+  layer: DOMRect,
+  piece: { width: number; right: number },
+): Floor {
+  const start = layer.right - piece.right - piece.width;
+  const end = layer.right - piece.right;
+  const marked = [
+    canvas,
+    ...canvas.querySelectorAll<HTMLElement>("[data-season-floor]"),
+  ].filter((el) => el.hasAttribute("data-season-floor"));
+  const lines = marked
+    .flatMap((el) => {
+      const side = el.dataset.seasonFloor === "bottom" ? "bottom" : "top";
+      const style = getComputedStyle(el);
+      const thickness =
+        Number.parseFloat(style.getPropertyValue(`border-${side}-width`)) || 0;
+      if (
+        thickness <= 0 ||
+        style.getPropertyValue(`border-${side}-style`) === "none"
+      ) {
+        return [];
+      }
+      const box = el.getBoundingClientRect();
+      if (box.left > start || box.right < end) return [];
+      const y = side === "top" ? box.top : box.bottom - thickness;
+      return [{ el, y, box }];
+    })
+    .sort((a, b) => a.y - b.y);
+  const first = lines[0];
+  if (!first) return { bottom: 0, right: piece.right, line: null };
+  return {
+    bottom: Math.round(layer.bottom - first.y),
+    right: Math.max(LINE_END_GAP, Math.round(layer.right - first.box.right)),
+    line: first.el,
+  };
+}
+
+/** cornerFloor, kept up to date (a code typed in brings the score box). */
+function useCornerFloor(
+  canvas: HTMLElement,
+  layer: HTMLElement,
+  season: CanvasSeason,
+  right: number,
+) {
+  const width = CORNER[season].width;
+  const [floor, setFloor] = useState<Floor>({ bottom: 0, right, line: null });
+  useEffect(() => {
+    const update = () => {
+      const next = cornerFloor(canvas, layer.getBoundingClientRect(), {
+        width,
+        right,
+      });
+      setFloor((prev) =>
+        prev.bottom === next.bottom &&
+        prev.right === next.right &&
+        prev.line === next.line
+          ? prev
+          : next,
+      );
+    };
+    update();
+    window.addEventListener("resize", update);
+    const recheck = window.setInterval(update, 1000);
+    return () => {
+      window.removeEventListener("resize", update);
+      window.clearInterval(recheck);
+    };
+  }, [canvas, layer, width, right]);
+  return floor;
+}
+
 const CHIPS: Record<
   CanvasSeason,
   {
@@ -337,6 +433,20 @@ function CanvasLayers({
     return rects.filter((rect) => rect.width > 0 && rect.height > 0);
   }, [canvas, back, front]);
   const cornerRight = useCornerRight(front, season);
+  const floor = useCornerFloor(canvas, front, season, cornerRight);
+  // The corner piece keeps clear of everything but the line it stands on.
+  const cornerAvoid: AvoidRects = useCallback(() => {
+    const line = floor.line?.getBoundingClientRect();
+    return avoid().filter(
+      (rect) =>
+        !line ||
+        rect.left !== line.left ||
+        rect.top !== line.top ||
+        rect.width !== line.width ||
+        rect.height !== line.height,
+    );
+  }, [avoid, floor.line]);
+  const [floorStage, setFloorStage] = useState<HTMLDivElement | null>(null);
 
   // Ghost floats in a free corner of the canvas (bottom-left, else top-right).
   const ghostPlacement: GhostPlacement = useCallback(
@@ -393,28 +503,37 @@ function CanvasLayers({
             <>
               <SpiderWeb className="absolute top-0 inset-e-0 size-11 -scale-x-100 text-foreground/15 rtl:scale-x-100" />
               <FloatGhost placement={ghostPlacement} size={GHOST_SIZE} />
-              <SittingCat
-                stage={front}
-                avoid={avoid}
-                right={cornerRight}
-                size={CORNER.halloween.width}
-              />
             </>
           )}
-          {season === "christmas" && (
-            <Snowman
-              style={{ right: cornerRight, bottom: 0 }}
-              width={CORNER.christmas.width}
-              avoid={avoid}
-            />
-          )}
-          {season === "new-year" && (
-            <Champagne
-              style={{ right: cornerRight, bottom: 0 }}
-              width={CORNER["new-year"].width}
-              avoid={avoid}
-            />
-          )}
+          {/* The corner piece's ground: its bottom edge is the line it stands on. */}
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0"
+            ref={setFloorStage}
+            style={{ bottom: floor.bottom }}
+          >
+            {floorStage && season === "halloween" && (
+              <SittingCat
+                avoid={cornerAvoid}
+                right={floor.right}
+                size={CORNER.halloween.width}
+                stage={floorStage}
+              />
+            )}
+            {season === "christmas" && (
+              <Snowman
+                avoid={cornerAvoid}
+                style={{ right: floor.right, bottom: 0 }}
+                width={CORNER.christmas.width}
+              />
+            )}
+            {season === "new-year" && (
+              <Champagne
+                avoid={cornerAvoid}
+                style={{ right: floor.right, bottom: 0 }}
+                width={CORNER["new-year"].width}
+              />
+            )}
+          </div>
         </>,
         front,
       )}

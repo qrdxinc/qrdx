@@ -160,12 +160,15 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
       <DialogActionsProvider>
         <div className="qx-pg-app" data-layout="mobile">
           <ActionBar layout="mobile" />
-          <div className="qx-pg-canvas-col">
-            <QRPreviewPanel
-              onOpenContent={openContent}
-              seasonCanvas
-              style={styles}
-            />
+          {/* Where a season's chips and corner character go
+              (components/seasonal/playground-layer.tsx); the character
+              stands on its bottom rule, over the tabs. */}
+          <div
+            className="qx-pg-canvas-col"
+            data-season-canvas=""
+            data-season-floor="bottom"
+          >
+            <QRPreviewPanel onOpenContent={openContent} style={styles} />
             <AIWorkingGlow />
             <TrackQrGenerated />
           </div>
@@ -213,6 +216,7 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
                     communityOpen && "pe-[25rem]",
                   )}
                   data-season-canvas=""
+                  data-season-floor="bottom"
                 >
                   <QRPreviewPanel onOpenContent={openContent} style={styles} />
                   <AIWorkingGlow />

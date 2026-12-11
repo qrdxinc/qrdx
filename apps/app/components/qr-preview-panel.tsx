@@ -40,12 +40,6 @@ interface QRPreviewPanelProps {
    * pane through this (the playground's editor passes it).
    */
   onOpenContent?: () => void;
-  /**
-   * The stage is where the season's chips and corner character go
-   * (components/seasonal/playground-layer.tsx): the phone editor's, whose
-   * canvas is mostly the code. On desktop the canvas column is.
-   */
-  seasonCanvas?: boolean;
 }
 
 const QRCode = lazy(() =>
@@ -138,7 +132,13 @@ function ScoreStrip({
   const [result, setResult] = useState<ScanScoreResult | null>(null);
   const filled = result ? Math.round((result.score / 100) * METER_CELLS) : 0;
   return (
-    <div className="qx-pg-score" data-season-keep-clear="">
+    <div
+      className="qx-pg-score"
+      // A season's characters keep off it, and on phones the corner one
+      // stands on its top border (components/seasonal/playground-layer.tsx)
+      data-season-floor="top"
+      data-season-keep-clear=""
+    >
       <b aria-hidden className="qx-pg-score-n">
         {result ? result.score : "--"}
       </b>
@@ -166,7 +166,6 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
   still,
   sampleSrc,
   onOpenContent,
-  seasonCanvas = false,
 }) => {
   const storedValue = useQREditorStore((state) => state.value);
   const hasContent = storedValue.trim().length > 0;
@@ -190,11 +189,7 @@ const QRPreviewPanel: React.FC<QRPreviewPanelProps> = ({
         </div>
       )}
       {/* The stage: the code, with the parts' editors over it */}
-      <div
-        className="qx-pg-stage"
-        data-season-canvas={seasonCanvas ? "" : undefined}
-        ref={rootRef}
-      >
+      <div className="qx-pg-stage" ref={rootRef}>
         {/* Room round the code for the four-corner mark; the seasonal style
             strip sits over the top edge. */}
         <div className="qx-pg-stage-in relative isolate flex size-full items-center justify-center overflow-hidden px-6 py-5 md:px-14 md:py-12">

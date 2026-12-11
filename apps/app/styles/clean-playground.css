@@ -949,9 +949,9 @@
     --season-chips-top: 48px;
   }
 }
-/* Phones: the chips sit at the top of the stage; the code moves down to clear them and its corner marks */
+/* Phones: the chips sit at the top of the canvas; the code moves down to clear them and its corner marks */
 @media (max-width: 767px) {
-  .qx-pg-root .qx-pg-stage:has(> [data-season-layer]) .qx-pg-stage-in {
+  .qx-pg-root .qx-pg-canvas-col:has(> [data-season-layer]) .qx-pg-stage-in {
     padding-top: 52px;
   }
 }
