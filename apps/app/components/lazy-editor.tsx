@@ -1,7 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { PlaygroundSkeleton } from "./playground/playground-skeleton";
+import {
+  PlaygroundSkeleton,
+  SAMPLE_QR_SRC,
+} from "./playground/playground-skeleton";
 
 /**
  * The playground editor as its own chunk. A visit still server-renders it
@@ -11,5 +14,5 @@ import { PlaygroundSkeleton } from "./playground/playground-skeleton";
  * skeleton holds its place, as the route's loading view did.
  */
 export const LazyEditor = dynamic(() => import("./editor"), {
-  loading: () => <PlaygroundSkeleton />,
+  loading: () => <PlaygroundSkeleton sampleSrc={SAMPLE_QR_SRC} />,
 });

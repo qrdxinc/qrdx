@@ -97,15 +97,36 @@ describe("the editor's skeleton in the browser", () => {
     expect(container.querySelector("[aria-busy='true']")).toBeNull();
   });
 
-  it("says it's loading, and keeps the sample out of reach", async () => {
+  it("says it's loading once, and keeps the controls out of reach", async () => {
     await act(async () => root.render(wrap(<PlaygroundSkeleton />)));
     const busy = container.querySelector("[aria-busy='true']");
-    expect(busy).not.toBeNull();
+    expect(busy?.getAttribute("data-layout")).toBe("skeleton");
     expect(busy?.textContent).toContain(en.editor.editor.loadingTheEditor);
-    const layout = container.querySelector('[data-layout="skeleton"]');
-    expect(layout?.closest("[aria-hidden='true']")).not.toBeNull();
-    expect(layout?.closest("[inert]")).not.toBeNull();
+    // The rail's panes are bars: measured from an inert, hidden copy.
+    const pane = [...container.querySelectorAll("span")].find(
+      (span) => span.textContent === en.editor.qrControlPanel.export,
+    );
+    expect(pane?.closest("[aria-hidden='true']")).not.toBeNull();
+    expect(pane?.closest("[inert]")).not.toBeNull();
     // Nothing in it can be reached by keyboard or pointer while it loads.
     expect(container.querySelectorAll("button, a, input")).toHaveLength(0);
+    // Without a sample, the code is a bar too.
+    expect(container.querySelector("img")).toBeNull();
+  });
+
+  it("shows the sample code as it will be when the default look is coming", async () => {
+    await act(async () =>
+      root.render(
+        wrap(<PlaygroundSkeleton sampleSrc="/images/editor/sample-qr.svg" />),
+      ),
+    );
+    const code = container.querySelector("img");
+    expect(code?.getAttribute("src")).toBe("/images/editor/sample-qr.svg");
+    expect(code?.closest("[aria-hidden='true']")).toBeNull();
+    expect(code?.getAttribute("fetchpriority")).toBe("high");
+    // So does the line under it, which says it's a sample.
+    expect(container.querySelector(".qx-pg-sample")?.textContent).toContain(
+      en.editor.qrPreviewPanel.addYourLinkToMake,
+    );
   });
 });

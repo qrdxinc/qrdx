@@ -2,8 +2,33 @@
 
 import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
-import { useSyncExternalStore } from "react";
+import { type ReactNode, useSyncExternalStore } from "react";
 import { PageSkeleton } from "@/components/clean/skeleton";
+
+/**
+ * The sample code the preview shows until there's content: the default
+ * style encoding https://qrdx.dev, as an image file, so the first HTML
+ * paints the product early (the page's largest paint).
+ */
+export const SAMPLE_QR_SRC = "/images/editor/sample-qr.svg";
+
+/**
+ * One part of the editor drawn as bars while it loads. The page says it's
+ * loading once, on the whole (PlaygroundSkeleton), so the parts don't.
+ */
+function Bars({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <PageSkeleton className={className} label="">
+      {children}
+    </PageSkeleton>
+  );
+}
 
 /** A box drawn as one bar while loading (an icon, a mark, a field, the code). */
 function Block({
@@ -228,25 +253,54 @@ function Inspector() {
   );
 }
 
-/** The canvas: what the code opens, the code, the sample line under it. */
-function Canvas() {
+/**
+ * The canvas: what the code opens, the code, the sample line under it. The
+ * sample code (when the default look is what's coming) and its line are
+ * already known, so they show as they will; the rest is bars.
+ */
+function Canvas({ sampleSrc }: { sampleSrc?: string }) {
   const t = useTranslations("editor.qrPreviewPanel");
   const side = "min(100cqw, 100cqh)";
   return (
     <div className="qx-pg-canvas">
-      <div className="qx-pg-ctop">
-        <span className="qx-pg-chip">
-          <Block className="qx-pg-chip-mark size-[28px]" />
-          <span className="qx-pg-chip-type">URL</span>
-          <span className="qx-pg-chip-value">{t("sample")}</span>
-        </span>
-      </div>
-      <div className="qx-pg-stage">
-        <div className="flex size-full items-center justify-center px-6 py-5 md:px-14 md:py-12">
-          <div className="flex size-full items-center justify-center [container-type:size]">
-            <Block style={{ width: side, height: side }} />
-          </div>
+      <Bars>
+        <div className="qx-pg-ctop">
+          <span className="qx-pg-chip">
+            <Block className="qx-pg-chip-mark size-[28px]" />
+            <span className="qx-pg-chip-type">URL</span>
+            <span className="qx-pg-chip-value">{t("sample")}</span>
+          </span>
         </div>
+      </Bars>
+      <div className="qx-pg-stage">
+        {sampleSrc ? (
+          <div className="flex size-full items-center justify-center px-6 py-5 md:px-14 md:py-12">
+            <div className="flex size-full items-center justify-center [container-type:size]">
+              <div
+                className="qx-pg-code relative flex items-center justify-center [&>img]:size-full"
+                style={{ width: side, height: side }}
+              >
+                <img
+                  alt=""
+                  decoding="async"
+                  fetchPriority="high"
+                  height={512}
+                  src={sampleSrc}
+                  width={512}
+                />
+                <span aria-hidden className="qx-pg-fc" />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <Bars className="qx-pg-sk">
+            <div className="flex size-full items-center justify-center px-6 py-5 md:px-14 md:py-12">
+              <div className="flex size-full items-center justify-center [container-type:size]">
+                <Block style={{ width: side, height: side }} />
+              </div>
+            </div>
+          </Bars>
+        )}
       </div>
       <div className="qx-pg-scorebar">
         <p className="qx-pg-sample">
@@ -259,46 +313,60 @@ function Canvas() {
 }
 
 /**
- * The editor while it loads, in layout B: the top bar, the rail, the
- * Content pane and the canvas, drawn as bars over the same cells the live
- * editor fills (styles/clean-playground.css), so nothing moves when it
+ * The editor while it loads, in layout B: the top bar, the rail and the
+ * Content pane drawn as bars over the same cells the live editor fills
+ * (styles/clean-playground.css), and the canvas, so nothing moves when it
  * arrives. The route's loading view (app/[lang]/playground/(editor)/
  * loading.tsx, which the first HTML paints before the page's markup has
- * streamed in), the lazy editor's chunk and a client-side navigation into
- * the editor (components/editor.tsx) all show this one. Plain markup and
- * the editor's own copy, no editor state: it renders before any of it.
+ * streamed in), the lazy editor's chunk and the editor's own fallback
+ * (components/editor.tsx: a client-side navigation, or the browser taking
+ * over the first HTML's editor) all show this one. `sampleSrc` when the
+ * default look is what's coming; without it the code is a bar too. Plain
+ * markup and the editor's own copy, no editor state: it renders before any
+ * of it.
  */
-export function PlaygroundSkeleton() {
+export function PlaygroundSkeleton({ sampleSrc }: { sampleSrc?: string }) {
   const t = useTranslations("editor.editor");
   return (
-    <PageSkeleton className="qx-pg-sk" label={t("loadingTheEditor")}>
-      <div className="qx-pg-app" data-layout="skeleton">
-        <div className="md:hidden">
+    <div aria-busy="true" className="qx-pg-app" data-layout="skeleton">
+      <span className="sr-only">{t("loadingTheEditor")}</span>
+      <div className="md:hidden">
+        <Bars>
           <TopBar phone />
-        </div>
-        <div className="hidden md:block">
+        </Bars>
+      </div>
+      <div className="hidden md:block">
+        <Bars>
           <TopBar phone={false} />
-        </div>
-        <div className="qx-pg-body">
-          <div className="hidden md:flex">
+        </Bars>
+      </div>
+      <div className="qx-pg-body">
+        <div className="hidden md:flex">
+          <Bars className="qx-pg-sk">
             <Rail row={false} />
-          </div>
-          <div className="qx-pg-canvas-col md:order-3 md:flex-[70_1_0px]">
-            <Canvas />
-          </div>
-          <div className="qx-pg-handle hidden w-px shrink-0 md:order-2 md:block" />
-          <div className="qx-pg-sheet md:order-1 md:min-w-[max(20%,22rem)] md:flex-[30_1_0px]">
-            <div className="md:hidden">
-              <Rail row />
-            </div>
-            <Inspector />
-          </div>
+          </Bars>
         </div>
-        <div className="shrink-0 md:hidden">
-          <BottomBar />
+        <div className="qx-pg-canvas-col md:order-3 md:flex-[70_1_0px]">
+          <Canvas sampleSrc={sampleSrc} />
+        </div>
+        <div className="qx-pg-handle hidden w-px shrink-0 md:order-2 md:block" />
+        <div className="qx-pg-sheet md:order-1 md:min-w-[max(20%,22rem)] md:flex-[30_1_0px]">
+          <div className="md:hidden">
+            <Bars>
+              <Rail row />
+            </Bars>
+          </div>
+          <Bars className="qx-pg-sk">
+            <Inspector />
+          </Bars>
         </div>
       </div>
-    </PageSkeleton>
+      <div className="shrink-0 md:hidden">
+        <Bars>
+          <BottomBar />
+        </Bars>
+      </div>
+    </div>
   );
 }
 

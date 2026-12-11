@@ -31,7 +31,10 @@ import { CommunitySheet } from "./editor/community-sheet";
 import { useCommunitySheetStore } from "./editor/community-sheet-store";
 import { EditorSnapshot } from "./editor/editor-snapshot";
 import { PhotoScanDialog } from "./editor/photo-scan-dialog";
-import { PlaygroundSkeleton } from "./playground/playground-skeleton";
+import {
+  PlaygroundSkeleton,
+  SAMPLE_QR_SRC,
+} from "./playground/playground-skeleton";
 import { useOpenContent } from "./playground/use-pane";
 import ThemeControlPanel, { ControlRail } from "./qr-control-panel";
 import QRPreviewPanel from "./qr-preview-panel";
@@ -41,14 +44,6 @@ import { ServerSnapshot } from "./server-snapshot";
 export interface EditorProps {
   themePromise: Promise<Theme | null>;
 }
-
-/**
- * The sample code the preview shows until there's content: the default
- * style encoding https://qrdx.dev, drawn with qrdx's QRCodeSVG. An <img> in
- * the server snapshot and the loading shell, so the first HTML paints a real
- * image early (the page's largest paint) instead of waiting for the editor.
- */
-const SAMPLE_QR_SRC = "/images/editor/sample-qr.svg";
 
 /**
  * Surfaces over the editor that open from several places (their stores):
@@ -94,7 +89,13 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   // Memoized: the browser must not give the kept markup new props.
   const snapshot = useMemo(
     () => (
-      <ServerSnapshot fallback={<PlaygroundSkeleton />}>
+      <ServerSnapshot
+        fallback={
+          <PlaygroundSkeleton
+            sampleSrc={sharedStyle ? undefined : SAMPLE_QR_SRC}
+          />
+        }
+      >
         <EditorSnapshot
           sampleSrc={sharedStyle ? undefined : SAMPLE_QR_SRC}
           styles={sharedStyle ?? defaultThemeState.styles}
