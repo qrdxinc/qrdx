@@ -144,6 +144,15 @@ function MoreTiles({ onNear }: { onNear: () => void }) {
   return <div aria-hidden className="h-px" ref={ref} />;
 }
 
+/**
+ * The bar's colours on a tile's plate, which is white in both themes: the
+ * light theme's (styles/clean-app.css), or a dark theme's bar would vanish.
+ */
+const ON_WHITE = {
+  "--skullet-base": "rgb(11 11 12 / 0.06)",
+  "--skullet-highlight": "rgb(255 255 255 / 0.7)",
+} as React.CSSProperties;
+
 /** The shape of a frame that hasn't loaded yet, drawn as a bar of its size. */
 function Placeholder({ ratio }: { ratio: number }) {
   return (
@@ -151,7 +160,7 @@ function Placeholder({ ratio }: { ratio: number }) {
       className="max-h-full max-w-full"
       height={ratio >= 1 ? "auto" : "100%"}
       radius={0}
-      style={{ aspectRatio: String(ratio) }}
+      style={{ ...ON_WHITE, aspectRatio: String(ratio) }}
       width={ratio >= 1 ? "100%" : "auto"}
     />
   );
