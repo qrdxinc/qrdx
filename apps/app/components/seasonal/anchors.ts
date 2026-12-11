@@ -16,6 +16,10 @@ import { useEffect, useState } from "react";
 export const SIDE_GAP = 8;
 /** Space between a piece and the window's edge. */
 export const EDGE_GAP = 8;
+/** Space kept clear under a hanging piece's body. */
+export const HANG_CLEAR = 12;
+/** Space between the top of a standing piece and the line above it. */
+const HEAD_ROOM = 4;
 
 export interface Grid {
   /** The layer's width */
@@ -25,6 +29,12 @@ export interface Grid {
   right: number;
   /** Each row's line: the y of its 1 px rule, top to bottom */
   rules: number[];
+  /**
+   * The page's grid only: the header's rule in the page's coordinates, where
+   * it is before the header sticks (what hangs from it is drawn in the
+   * header's own layer)
+   */
+  header?: number;
 }
 
 export interface Size {
@@ -73,42 +83,168 @@ export function hangFrom(grid: Grid, side: Side, width: number): number | null {
 }
 
 /**
- * The first cell between two of the page's rules tall enough for `height`
- * plus `margin` above and below: where a free-moving piece (the ghost) can
- * stay without a line crossing it. The last rule's cell runs to `end`.
+ * The cells between two of the page's rules tall enough for `height` plus
+ * `margin` above and below, top to bottom: where a free-moving piece (the
+ * ghost) can stay without a line crossing it.
  */
-export function cellFor(
+export function cellsFor(
   grid: Grid,
   height: number,
   margin: number,
-): { top: number; bottom: number } | null {
+): { top: number; bottom: number }[] {
+  const cells: { top: number; bottom: number }[] = [];
   for (const [i, top] of grid.rules.entries()) {
     const bottom = grid.rules[i + 1];
     if (bottom !== undefined && bottom - top >= height + margin * 2) {
-      return { top, bottom };
+      cells.push({ top, bottom });
     }
   }
-  return null;
+  return cells;
 }
 
-/** A box in viewport coordinates. */
-interface Rect {
+/** The first of `cellsFor`. */
+export const cellFor = (grid: Grid, height: number, margin: number) =>
+  cellsFor(grid, height, margin)[0] ?? null;
+
+/** A box: in viewport coordinates, or a layer's. */
+export interface Box {
   left: number;
   top: number;
   right: number;
   bottom: number;
 }
 
+type Rect = Box;
+
+/** Whether two boxes share any area. */
+export const meets = (a: Box, b: Box) =>
+  a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
+/**
+ * The column a piece hanging from the rule at `y` takes, thread included:
+ * from the rule down to the bottom of its body (`drop`: the thread's longest
+ * length and the body), plus HANG_CLEAR, as wide as the body about `x`.
+ * Nothing else goes in it.
+ */
+export const hangingColumn = (
+  x: number,
+  y: number,
+  width: number,
+  drop: number,
+): Box => ({
+  left: Math.round(x - width / 2),
+  top: y,
+  right: Math.round(x + width / 2),
+  bottom: Math.round(y + drop + HANG_CLEAR),
+});
+
+/** A standing piece's place: its top-left, the rule it stands on, its box. */
+export interface Placed {
+  x: number;
+  y: number;
+  side: Side;
+  rule: number;
+  box: Box;
+}
+
+/** Where a piece stands on the rule at `y` in a gutter (standOn's shape). */
+export type Stand = (
+  grid: Grid,
+  y: number,
+  side: Side,
+  size: Size,
+) => { x: number; y: number } | null;
+
+/** The other gutter. */
+const other = (side: Side): Side => (side === "left" ? "right" : "left");
+
+/**
+ * Where a standing piece goes when others are already in place (`taken`:
+ * the columns of what hangs from the header, then the pieces placed before
+ * it). It wants the rule at index `rule` in its gutter. If its box there
+ * meets a taken box, or a line crosses it (its row is too short for it),
+ * it moves to the next rule below in the same gutter where it's clear, else
+ * to the first clear rule from there in the other gutter, else it isn't
+ * shown.
+ */
+export function placeStanding(
+  grid: Grid,
+  want: { side: Side; rule: number },
+  size: Size,
+  taken: readonly Box[],
+  stand: Stand = standOn,
+): Placed | null {
+  const lines =
+    grid.header === undefined ? grid.rules : [grid.header, ...grid.rules];
+  const clear = (side: Side, rule: number): Placed | null => {
+    const at = stand(grid, rule, side, size);
+    if (!at) return null;
+    const box = {
+      left: at.x,
+      top: at.y,
+      right: at.x + size.width,
+      bottom: rule,
+    };
+    if (taken.some((block) => meets(box, block))) return null;
+    if (lines.some((line) => line > box.top - HEAD_ROOM && line < rule)) {
+      return null;
+    }
+    return { ...at, side, rule, box };
+  };
+  for (const side of [want.side, other(want.side)]) {
+    for (const rule of grid.rules.slice(want.rule)) {
+      const placed = clear(side, rule);
+      if (placed) return placed;
+    }
+  }
+  return null;
+}
+
+/**
+ * Places a page's standing pieces one by one, in the order they're asked
+ * for, each clear of `taken` (the header's columns) and of those placed
+ * before it.
+ */
+export function standingPlacer(grid: Grid, taken: readonly Box[]) {
+  const placed: Box[] = [...taken];
+  return (
+    want: { side: Side; rule: number },
+    size: Size,
+    stand?: Stand,
+  ): Placed | null => {
+    const at = placeStanding(grid, want, size, placed, stand);
+    if (at) placed.push(at.box);
+    return at;
+  };
+}
+
+/**
+ * `grid` as the header's layer sees it, from the page's: its one rule is the
+ * header's. For working out, on the page, where the header's pieces hang.
+ */
+export const headerOf = (grid: Grid): Grid | null =>
+  grid.header === undefined
+    ? null
+    : {
+        width: grid.width,
+        left: grid.left,
+        right: grid.right,
+        rules: [grid.header],
+      };
+
 /**
  * The grid under `layer` from the layout around it: the column is the first
  * `.hc-in` (every row's column is the same), the rules are the bottoms of the
  * rows inside `root` that lie below `from` (in the layer's coordinates).
+ * `headerBottom`, the bottom of the header where it rests, gives the
+ * header's rule.
  */
 export function measureGrid(
   layer: Rect,
   column: Rect | null,
   rows: Rect[],
   from = 0,
+  headerBottom?: number,
 ): Grid | null {
   if (!column) return null;
   const width = layer.right - layer.left;
@@ -116,12 +252,35 @@ export function measureGrid(
     .map((row) => Math.round(row.bottom - layer.top - 1))
     .filter((y) => y > from)
     .sort((a, b) => a - b);
-  return {
+  const grid: Grid = {
     width,
     left: Math.round(column.left - layer.left),
     right: Math.round(column.right - layer.left),
     rules: [...new Set(rules)],
   };
+  if (headerBottom !== undefined) {
+    grid.header = Math.round(headerBottom - layer.top - 1);
+  }
+  return grid;
+}
+
+/**
+ * Where the sticky header's bottom is while it rests in the flow: the top
+ * of the next box after it (once it sticks, its own box moves with the
+ * scroll). Skips what's out of the flow or has no box.
+ */
+function restingBottom(header: HTMLElement): number | undefined {
+  for (
+    let next = header.nextElementSibling;
+    next;
+    next = next.nextElementSibling
+  ) {
+    const { position } = getComputedStyle(next);
+    if (position === "absolute" || position === "fixed") continue;
+    if (next.getClientRects().length === 0) continue;
+    return next.getBoundingClientRect().top;
+  }
+  return undefined;
 }
 
 /** The sticky header of the layout (.hc-top), if it is one of the kit's. */
@@ -130,7 +289,8 @@ export const findHeader = (root: ParentNode | null | undefined) =>
 
 /**
  * The page's grid in `stage`'s coordinates: the column and the rules of the
- * rows after the header (the header's own line belongs to the header layer).
+ * rows after the header (the header's own line belongs to the header layer;
+ * `header` says where it is, so the page keeps clear of what hangs from it).
  * Follows the layout's size, never the scroll.
  */
 export function usePageGrid(stage: HTMLElement | null): Grid | null {
@@ -156,6 +316,8 @@ export function usePageGrid(stage: HTMLElement | null): Grid | null {
         box,
         root.querySelector(".hc-in")?.getBoundingClientRect() ?? null,
         rows,
+        0,
+        header ? restingBottom(header) : undefined,
       );
       setGrid((current) =>
         JSON.stringify(current) === JSON.stringify(next) ? current : next,
