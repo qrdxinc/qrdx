@@ -1,7 +1,7 @@
-/** biome-ignore-all lint/suspicious/noArrayIndexKey: false positive */
 "use client";
 
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
+import { useTranslations } from "next-intl";
+import { Skeleton } from "@/components/clean/skeleton";
 import {
   SidebarButton,
   SidebarSection,
@@ -17,6 +17,15 @@ interface CommunitySidebarProps {
   onTagToggle: (tag: string) => void;
 }
 
+/** Tags as themes carry them, with typical counts, for the tags' skeleton. */
+const SAMPLE_TAGS = [
+  { tag: "blue", count: 4 },
+  { tag: "minimal", count: 3 },
+  { tag: "black and white", count: 2 },
+  { tag: "dots", count: 2 },
+  { tag: "rounded", count: 1 },
+];
+
 const filterItems = [
   { value: "all" as const, label: "All themes" },
   { value: "mine" as const, label: "My themes" },
@@ -29,6 +38,7 @@ export function CommunitySidebarContent({
   onFilterChange,
   onTagToggle,
 }: CommunitySidebarProps) {
+  const more = useTranslations("community.more");
   const { data: tagCounts = [], isLoading: isLoadingTags } =
     useCommunityTagCounts();
   const { checkValidSession } = useSessionGuard();
@@ -53,28 +63,28 @@ export function CommunitySidebarContent({
         </SidebarButton>
       ))}
 
-      {isLoadingTags ? (
-        <SidebarSection title="Tags">
-          <div className="space-y-1 px-3">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Skeleton className="h-7 w-full rounded-lg" key={i} />
-            ))}
-          </div>
-        </SidebarSection>
-      ) : tagCounts.length > 0 ? (
-        <SidebarSection title="Tags">
-          {tagCounts.map(({ tag, count }) => (
-            <SidebarButton
-              active={selectedTags.includes(tag)}
-              count={count}
-              key={tag}
-              onClick={() => onTagToggle(tag)}
-            >
-              {tag}
-            </SidebarButton>
-          ))}
-        </SidebarSection>
-      ) : null}
+      <Skeleton
+        data={isLoadingTags ? null : tagCounts}
+        label={more("loading")}
+        sample={SAMPLE_TAGS}
+      >
+        {(tags) =>
+          tags.length > 0 && (
+            <SidebarSection title="Tags">
+              {tags.map(({ tag, count }) => (
+                <SidebarButton
+                  active={selectedTags.includes(tag)}
+                  count={count}
+                  key={tag}
+                  onClick={() => onTagToggle(tag)}
+                >
+                  {tag}
+                </SidebarButton>
+              ))}
+            </SidebarSection>
+          )
+        }
+      </Skeleton>
     </>
   );
 }

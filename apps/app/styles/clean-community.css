@@ -640,8 +640,9 @@
 .qx-clean .qx-cm-wall [data-wall-tile] > a > span {
   box-shadow: none;
 }
-/* a row still loading: its placeholder tiles on the page's colour, not the line's */
-.qx-clean .qx-cm-wall [data-deferred] > [aria-hidden] > div > div > div {
+/* a chunk still loading (components/community/deferred-community.tsx): its skeleton's bars on the page's colour, not
+   the line's (the tiles under them are hidden while it loads) */
+.qx-clean .qx-cm-wall [data-deferred] > [aria-busy="true"] {
   background: var(--hc-bg2);
 }
 @media (max-width: 720px) {

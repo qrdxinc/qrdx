@@ -14,11 +14,9 @@ import {
   SidebarSection,
   SortMenu,
 } from "@/components/community/browse-sidebar";
+import { GALLERY_FRAME } from "@/components/community/browse-geometry";
 import { CommunityContent } from "@/components/community/community-content";
-import {
-  GALLERY_FRAME,
-  GallerySkeleton,
-} from "@/components/community/community-skeletons";
+import { GallerySkeleton } from "@/components/community/community-skeletons";
 import { cardKey, ItemCard } from "@/components/community/item-card";
 import { ItemPages } from "@/components/community/item-pages";
 import { InfiniteList } from "@/components/infinite/infinite-list";

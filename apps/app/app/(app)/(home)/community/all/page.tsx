@@ -8,7 +8,7 @@ import {
   SidebarSection,
 } from "@/components/community/browse-sidebar";
 import { CommunityContent } from "@/components/community/community-content";
-import { GALLERY_FRAME } from "@/components/community/community-skeletons";
+import { GALLERY_FRAME } from "@/components/community/browse-geometry";
 import { cardKey, ItemCard } from "@/components/community/item-card";
 import { readsDatabaseWhileRendering } from "@/lib/build-without-database";
 import type { RankPeriod } from "@/lib/community/home-sections";

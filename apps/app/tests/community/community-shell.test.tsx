@@ -248,6 +248,13 @@ describe("choosing a tab", () => {
     act(() => link?.click());
   };
 
+  /** What the busy skeleton says to screen readers, if one is shown. */
+  const loading = () =>
+    [...container.querySelectorAll('[aria-busy="true"] span')]
+      .filter((span) => !span.closest('[aria-hidden="true"]'))
+      .map((span) => span.textContent)
+      .join("");
+
   it("underlines it and shows its view's placeholder before the route changes", () => {
     route.segments = ["(overview)"];
     render();
@@ -259,9 +266,9 @@ describe("choosing a tab", () => {
     // The old view is hidden, the gallery's placeholder is in its place.
     const view = container.querySelector('[data-testid="view"]');
     expect(view?.parentElement?.hidden).toBe(true);
-    expect(container.querySelector('[role="status"]')?.textContent).toBe(
-      en.community.more.loading,
-    );
+    // A busy skeleton of the gallery (components/clean/skeleton.tsx), saying
+    // "Loading" outside its hidden sample.
+    expect(loading()).toBe(en.community.more.loading);
     // The underline slides over from Overview.
     expect(animate).toHaveBeenCalledTimes(1);
     // From Overview's box (first) to Frames' (third): two tabs to the left.
@@ -274,7 +281,7 @@ describe("choosing a tab", () => {
     render();
     expect(activeTab()).toBe("Frames");
     expect(view?.parentElement?.hidden).toBe(false);
-    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull();
   });
 
   it("moves the underline without sliding under reduced motion", () => {
@@ -290,7 +297,7 @@ describe("choosing a tab", () => {
     route.segments = ["all"];
     render();
     click("All");
-    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull();
     expect(animate).not.toHaveBeenCalled();
   });
 });

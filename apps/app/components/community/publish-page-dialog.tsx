@@ -1,10 +1,7 @@
 "use client";
 
 import { Info, Tick } from "@repo/design-system/components/icons";
-import {
-  FinderTrace,
-  ModuleOrbit,
-} from "@repo/design-system/components/loaders";
+import { ModuleOrbit } from "@repo/design-system/components/loaders";
 import { Button } from "@repo/design-system/components/ui/button";
 import { Checkbox } from "@repo/design-system/components/ui/checkbox";
 import {
@@ -27,6 +24,7 @@ import {
   previewCommunityPage,
   publishCommunityPage,
 } from "@/actions/community";
+import { Skeleton } from "@/components/clean/skeleton";
 import { TagSelector } from "@/components/tag-selector";
 import {
   DESCRIPTION_MAX_LENGTH,
@@ -36,16 +34,42 @@ import {
 import { soundEvent } from "@/lib/sound/emit";
 import { LicenceConfirm } from "./licence-confirm";
 
-// The page renderer (every block) loads only when the dialog opens.
+/** The page renderer (every block): loaded when the dialog opens. */
+const loadPagePreview = () => import("./page-preview");
+
+/**
+ * The page's phone (./page-preview.tsx) while it loads, one block of its
+ * size: the frame's padding around the strip under the island and the
+ * page.
+ */
+function PhoneShape() {
+  return (
+    <div className="rounded-[2.25rem] p-[7px]" skullet-block="">
+      <div className="pt-6">
+        <div className="aspect-[9/16] w-full" />
+      </div>
+    </div>
+  );
+}
+
 const PagePreview = dynamic(
-  () => import("./page-preview").then((module) => module.PagePreview),
+  () => loadPagePreview().then((module) => module.PagePreview),
   {
     ssr: false,
     loading: () => (
-      <div className="bg-muted aspect-[9/16] w-full animate-pulse rounded-[2.25rem]" />
+      <Skeleton loading>
+        <PhoneShape />
+      </Skeleton>
     ),
   },
 );
+
+/** What the review usually lists, for its skeleton (lib/community/messages.ts). */
+const SAMPLE_CHANGES = [
+  "12 texts replaced with sample text",
+  "3 links replaced with example.com",
+  "2 photos removed: people add their own",
+];
 
 type Step = "review" | "details";
 
@@ -112,6 +136,8 @@ export function PublishPageDialog({
 
   useEffect(() => {
     if (!open) return;
+    // The renderer loads beside the preview, not after it.
+    void loadPagePreview();
     setStep("review");
     setPreview(null);
     setLoadError(null);
@@ -202,32 +228,35 @@ export function PublishPageDialog({
             ) : (
               <div className="grid gap-5 sm:grid-cols-[180px_minmax(0,1fr)]">
                 <div className="mx-auto w-[160px] sm:w-full">
-                  {preview ? (
-                    <PagePreview content={preview.content} />
-                  ) : (
-                    <div className="bg-muted aspect-[9/16] w-full animate-pulse rounded-[2.25rem]" />
-                  )}
+                  <Skeleton loading={!preview}>
+                    {preview ? (
+                      <PagePreview content={preview.content} />
+                    ) : (
+                      <PhoneShape />
+                    )}
+                  </Skeleton>
                 </div>
                 <div className="min-w-0 space-y-3 text-sm">
                   <p className="font-medium">{t("whatWeChanged")}</p>
-                  {preview === null ? (
-                    <p className="text-muted-foreground flex items-center gap-2">
-                      <FinderTrace aria-hidden className="size-4" />
-                      {t("checkingThePage")}
-                    </p>
-                  ) : (
-                    <ul className="space-y-1.5">
-                      {preview.changes.map((change) => (
-                        <li className="flex gap-2" key={change}>
-                          <Tick
-                            aria-hidden
-                            className="text-muted-foreground mt-0.5 size-4 shrink-0"
-                          />
-                          <span>{change}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <Skeleton
+                    data={preview?.changes ?? null}
+                    label={t("checkingThePage")}
+                    sample={SAMPLE_CHANGES}
+                  >
+                    {(changes) => (
+                      <ul className="space-y-1.5">
+                        {changes.map((change) => (
+                          <li className="flex gap-2" key={change}>
+                            <Tick
+                              aria-hidden
+                              className="text-muted-foreground mt-0.5 size-4 shrink-0"
+                            />
+                            <span>{change}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </Skeleton>
                   {preview && preview.fields.length > 0 && (
                     <fieldset className="space-y-2">
                       <legend className="text-muted-foreground mb-1 text-xs">
