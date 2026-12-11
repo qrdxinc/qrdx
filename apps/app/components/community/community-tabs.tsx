@@ -93,36 +93,40 @@ export function CommunityTabs({
 
   return (
     <nav aria-label={t("community")} className="hc-row qx-cm-tabs">
-      <div
-        className="hc-in no-scrollbar -mb-px flex gap-1 overflow-x-auto px-3 sm:px-5"
-        ref={row}
-      >
-        {tabs.map((tab) => {
-          const current = tab.id === active;
-          return (
-            <Link
-              aria-current={current ? "page" : undefined}
-              className="relative shrink-0 px-3 transition-colors duration-150"
-              href={tab.href}
-              key={tab.id}
-              onNavigate={() => onSelect?.(tab.id)}
-              scroll={false}
-            >
-              {tab.label}
-              <span
-                aria-hidden
-                className={cn(
-                  "absolute inset-x-0 bottom-0 origin-left",
-                  !current && "opacity-0",
-                )}
-                ref={(node) => {
-                  if (node) bars.current.set(tab.id, node);
-                  else bars.current.delete(tab.id);
-                }}
-              />
-            </Link>
-          );
-        })}
+      {/* The column draws the crossing marks at its foot; the row scrolls
+          inside it, so its overflow can't cut them off. */}
+      <div className="hc-in">
+        <div
+          className="no-scrollbar relative -mb-px flex gap-1 overflow-x-auto px-3 sm:px-5"
+          ref={row}
+        >
+          {tabs.map((tab) => {
+            const current = tab.id === active;
+            return (
+              <Link
+                aria-current={current ? "page" : undefined}
+                className="relative shrink-0 px-3 transition-colors duration-150"
+                href={tab.href}
+                key={tab.id}
+                onNavigate={() => onSelect?.(tab.id)}
+                scroll={false}
+              >
+                {tab.label}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute inset-x-0 bottom-0 origin-left",
+                    !current && "opacity-0",
+                  )}
+                  ref={(node) => {
+                    if (node) bars.current.set(tab.id, node);
+                    else bars.current.delete(tab.id);
+                  }}
+                />
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </nav>
   );

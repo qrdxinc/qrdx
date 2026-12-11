@@ -1,5 +1,5 @@
 import { cn } from "@repo/design-system/lib/utils";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import type { LandingPageContent } from "@/types/landing";
 import { LandingRender } from "./render";
 
@@ -59,30 +59,8 @@ export function TemplatePreview({
 }
 
 /**
- * A phone around a preview: soft bezel, screen corners and a small island.
- * Purely visual; put links beside it, not inside (previews contain links).
+ * A phone around a preview: the one phone every page draws
+ * (components/mockups/phone-frame.tsx). Purely visual; put links beside it,
+ * not inside (previews contain links).
  */
-export function PhoneFrame({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "relative rounded-[2.25rem] bg-foreground/[0.04] p-[7px] ring-1 ring-border dark:bg-white/[0.04]",
-        className,
-      )}
-    >
-      <div className="relative overflow-hidden rounded-[1.85rem] bg-muted ring-1 ring-black/5 dark:ring-white/5">
-        {children}
-        <span
-          aria-hidden="true"
-          className="absolute top-2.5 left-1/2 h-[1.15rem] w-[28%] -translate-x-1/2 rounded-full bg-black/90"
-        />
-      </div>
-    </div>
-  );
-}
+export { PhoneFrame } from "@/components/mockups/phone-frame";

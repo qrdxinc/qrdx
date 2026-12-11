@@ -1,12 +1,13 @@
 "use client";
 
+import { Phone } from "@repo/design-system/components/icons";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@repo/design-system/components/ui/tooltip";
 import { cn } from "@repo/design-system/lib/utils";
-import { Box, Brush2, Folder2, Mobile, Scan } from "iconsax-reactjs";
+import { Box, Brush2, Folder2, Scan } from "iconsax-reactjs";
 import Link from "next/link";
 import type { CommunityItemType } from "@/lib/community/types";
 import { TYPE_CHIP } from "./card-layout";
@@ -15,7 +16,8 @@ import { TYPE_CHIP } from "./card-layout";
 const TYPE_ICONS = {
   frame: Scan,
   theme: Brush2,
-  "page-template": Mobile,
+  // iconsax's Mobile is drawn off centre; Phone is it, centred
+  "page-template": Phone,
   kit: Box,
   collection: Folder2,
 } as const satisfies Record<CommunityItemType, unknown>;

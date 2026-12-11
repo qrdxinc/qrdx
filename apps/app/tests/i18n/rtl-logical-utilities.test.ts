@@ -71,13 +71,13 @@ const ALLOWED: Record<string, string> = {
     "the logo's squares, drawn at fixed corners",
   "apps/app/components/editor/ai/loading-logo.tsx right-0":
     "the logo's squares, drawn at fixed corners",
-  "apps/app/components/mockups/phone-frame.tsx -left-[1.5%]":
+  "apps/app/components/mockups/phone-frame.tsx -left-[0.9cqw]":
     "the phone's side buttons (the frame is dir=ltr)",
-  "apps/app/components/mockups/phone-frame.tsx -right-[1.5%]":
+  "apps/app/components/mockups/phone-frame.tsx -right-[0.9cqw]":
     "the phone's side buttons (the frame is dir=ltr)",
-  "apps/app/components/mockups/phone-frame.tsx rounded-l-sm":
+  "apps/app/components/mockups/phone-frame.tsx rounded-l-[0.6cqw]":
     "the phone's side buttons (the frame is dir=ltr)",
-  "apps/app/components/mockups/phone-frame.tsx rounded-r-sm":
+  "apps/app/components/mockups/phone-frame.tsx rounded-r-[0.6cqw]":
     "the phone's side buttons (the frame is dir=ltr)",
   "apps/app/components/landing/template-preview.tsx left-0":
     "a hosted page scaled from its top-left corner (the preview is dir=ltr)",

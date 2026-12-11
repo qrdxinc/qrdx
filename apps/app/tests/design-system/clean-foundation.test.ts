@@ -2,7 +2,7 @@
 // lib/clean-fonts.ts): the four faces exported as CSS variables, every rule
 // that restyles existing parts kept inside the .qx-clean scope (so the
 // signed-in app never changes), and the standard backdrop-filter only.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -17,6 +17,14 @@ const fonts = readFileSync(
 );
 const appStyles = readFileSync(
   path.resolve(import.meta.dirname, "../../styles/styles.css"),
+  "utf8",
+);
+const globals = readFileSync(
+  path.join(designSystem, "styles/globals.css"),
+  "utf8",
+);
+const phoneFrame = readFileSync(
+  path.resolve(import.meta.dirname, "../../components/mockups/phone-frame.tsx"),
   "utf8",
 );
 
@@ -94,9 +102,62 @@ describe("clean.css", () => {
     ]) {
       expect(css).toContain(token);
     }
-    expect(css).toMatch(
-      /\[class\*="rounded"\]:not\(\.animate-spin\) \{\s*border-radius: 0;/,
+    // Square everywhere but a spinner and a device's own frame
+    expect(css.replace(/\s+/g, " ")).toContain(
+      '[class*="rounded"]:not( .animate-spin, [data-device], [data-device] :not(.lp-root, .lp-root *) ) { border-radius: 0; }',
     );
+  });
+
+  it("draws a hosted page inside a clean page as visitors see it", () => {
+    const flat = css.replace(/\s+/g, " ");
+    // The design system's own radius and shadows, which a page has at /p/<slug>
+    const block = flat.match(/\.lp-root \{([^}]*)\}/)?.[1] ?? "";
+    for (const token of ["--radius", "--shadow-sm", "--shadow-lg"]) {
+      const normal = globals
+        .replace(/\s+/g, " ")
+        .match(new RegExp(`${token}: ([^;]+);`))?.[1];
+      expect(normal, token).toBeTruthy();
+      expect(block).toContain(`${token}: ${normal};`);
+    }
+    // The kit's corners, headings and buttons undone inside it
+    expect(flat).toContain(
+      '.lp-root.lp-root [class*="rounded"] { border-radius: revert-layer; }',
+    );
+    expect(flat).toMatch(
+      /\.lp-root\.lp-root \[data-slot="button"\] \{ height: revert-layer;/,
+    );
+    expect(phoneFrame).toContain('data-device="phone"');
+  });
+
+  it("never cuts the frame's crossing marks", () => {
+    // The marks hang 4 px past a column's (.hc-in) sides and foot, so a
+    // column never scrolls or clips: a row that scrolls does it inside its
+    // column (the community's tab rows).
+    const app = path.resolve(import.meta.dirname, "../..");
+    const clipping =
+      /className="[^"]*\bhc-in\b[^"]*\boverflow-(?:x-|y-)?(?:auto|hidden|scroll|clip)\b|className="[^"]*\boverflow-(?:x-|y-)?(?:auto|hidden|scroll|clip)\b[^"]*\bhc-in\b/;
+    const offenders: string[] = [];
+    for (const dir of ["app", "components"]) {
+      for (const file of readdirSync(path.join(app, dir), {
+        recursive: true,
+      })) {
+        if (!String(file).endsWith(".tsx")) continue;
+        const source = readFileSync(path.join(app, dir, String(file)), "utf8");
+        if (clipping.test(source)) offenders.push(`${dir}/${file}`);
+      }
+    }
+    expect(offenders).toEqual([]);
+    // The page's last row (the footer's legal row) marks no crossing: its
+    // line is where the page ends.
+    expect(css.replace(/\s+/g, " ")).toContain(
+      ".hc-row-end > .hc-in::before, .hc-row-end > .hc-in::after { display: none; }",
+    );
+    expect(
+      readFileSync(
+        path.join(app, "components/sections/footer-section.tsx"),
+        "utf8",
+      ),
+    ).toContain('className="hc-row hc-row-end"');
   });
 
   it("is loaded by the app's stylesheet", () => {

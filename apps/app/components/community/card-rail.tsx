@@ -117,6 +117,7 @@ function RailButton({
         side === "start" ? "inset-s-4" : "inset-e-4",
         shown ? "opacity-100" : "pointer-events-none opacity-0",
       )}
+      data-side={side}
       onClick={onClick}
       tabIndex={shown ? 0 : -1}
       type="button"

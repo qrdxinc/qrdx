@@ -291,6 +291,14 @@ describe("community card pictures", () => {
     expect(tagWith(html, "data-page-scroll")).toContain(stage.pageScroll);
   });
 
+  it("mark a page template with a phone drawn in the middle of its square", () => {
+    const html = eagerCard({ type: "page-template", page: PAGE });
+    // The centred phone (design-system icons Phone), not iconsax's Mobile,
+    // whose drawing sits 3 units left and 1 up in its 24 box.
+    expect(html).toContain('d="M20 7v10c0 4-1 5-5 5H9');
+    expect(html).not.toContain('d="M17 6v10c0 4-1 5-5 5H6');
+  });
+
   it("draw a kit's look as a swatch, or as its frame with a code", () => {
     const withTheme = eagerCard({
       type: "kit",
