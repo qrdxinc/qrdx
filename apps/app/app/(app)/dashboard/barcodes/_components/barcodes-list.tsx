@@ -1,8 +1,9 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
 
-// The Barcodes grid: a tile per saved barcode with its picture (no box of
-// its own at rest; a soft fill on hover, a ring once selected), a menu
+// The Barcodes grid: a ruled cell per saved barcode (cells share hairlines,
+// .qd-tiles in styles/clean-dash.css) with its picture on white in a grey
+// well, a row tint on hover and a blue edge once selected), a menu
 // (edit, download in every format, duplicate, copy the image URL, move to a
 // folder, trash), and selection with a bulk toolbar, using the same keys as
 // the codes and pages lists (_components/list-selection.tsx).
@@ -313,9 +314,9 @@ export function BarcodesList({
 
   return (
     <ListContext.Provider value={{ selection, selectable }}>
-      <div className="space-y-3" ref={listRef}>
+      <div ref={listRef}>
         {inTrash && canWrite && count === 0 && (
-          <div className="flex justify-end">
+          <div className="mb-3 flex justify-end">
             <Button
               disabled={pending}
               onClick={() => setConfirm("empty")}
@@ -327,10 +328,7 @@ export function BarcodesList({
             </Button>
           </div>
         )}
-        <ul
-          aria-label={t("barcodes")}
-          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4"
-        >
+        <ul aria-label={t("barcodes")} className="qd-grid qd-tiles">
           {cards.map((card) => (
             <BarcodeCardItem
               basePath={basePath}
@@ -423,6 +421,7 @@ function BarcodeCardItem({
 }) {
   const locale = useLocale();
   const t = useTranslations("app.dashboard.barcodes.barcodesList");
+  const tActions = useTranslations("app.dashboard.barcodes.barcodeActions");
   const { selection, selectable } = useList();
   const canWrite = useCan("content.write");
   const router = useRouter();
@@ -435,23 +434,18 @@ function BarcodeCardItem({
       () => duplicateSavedBarcode({ id: card.id }),
       (saved) => {
         router.push(`${basePath}/${encodeURIComponent(saved.id)}`);
-        return "Barcode duplicated";
+        return tActions("barcodeDuplicated");
       },
     );
 
   return (
     <li
-      className={cn(
-        LIST_ROW_FOCUS,
-        "group relative flex flex-col rounded-xl transition-colors",
-        selected
-          ? "bg-muted/40 ring-2 ring-foreground/80"
-          : "hover:bg-muted/40",
-      )}
+      className={cn(LIST_ROW_FOCUS, "qd-tile group relative flex flex-col")}
+      data-selected={selected || undefined}
       {...selection.rowProps(card.id)}
     >
-      {/* The picture keeps its own soft surface so the bars have an edge. */}
-      <div className="bg-muted/30 relative flex h-36 items-center justify-center rounded-xl p-4">
+      {/* The picture sits in a grey well so white bars keep an edge. */}
+      <div className="qd-well relative flex h-36 items-center justify-center p-4">
         {card.preview ? (
           // A data URL in an <img>: the SVG never becomes page markup.
           <img
@@ -488,32 +482,31 @@ function BarcodeCardItem({
           />
         )}
       </div>
-      <div className="flex items-start gap-2 p-3">
+      <div className="flex items-start gap-2 px-4 pt-3 pb-4">
         <div className="min-w-0 flex-1">
           {card.inTrash ? (
-            <p className="truncate text-sm font-medium">{card.label}</p>
+            <p className="qd-tile-t">{card.label}</p>
           ) : (
-            <Link
-              className="block truncate text-sm font-medium hover:underline"
-              href={href}
-            >
+            <Link className="qd-tile-t hover:underline" href={href}>
               {card.label}
             </Link>
           )}
-          <p className="text-muted-foreground mt-0.5 truncate text-xs">
+          <p className="text-muted-foreground mt-1 truncate text-[13px]">
             {card.formatLabel}
             {card.titled && (
               <>
                 {" · "}
-                <span className="font-mono">{card.value}</span>
+                <span className="text-foreground font-mono" title={card.value}>
+                  {card.value}
+                </span>
               </>
             )}
           </p>
-          <p className="text-muted-foreground mt-1 flex min-w-0 items-center gap-1 text-xs">
+          <p className="qd-tile-m mt-1.5 flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5">
             {card.folderName && (
               <>
                 <Folder2 aria-hidden className="size-3.5 shrink-0" />
-                <span className="truncate">{card.folderName}</span>
+                <span className="min-w-0 break-words">{card.folderName}</span>
                 <span aria-hidden>·</span>
               </>
             )}

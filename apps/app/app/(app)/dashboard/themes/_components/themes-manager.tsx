@@ -92,7 +92,7 @@ function ThemeGrid({
   const visible = themes.slice(0, shown);
   return (
     <div className="space-y-2">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="qd-grid qd-tiles">
         {visible.map((theme) => (
           <ThemeCard
             canCopyToTeam={canCopyToTeam}
@@ -121,9 +121,9 @@ function SectionHeading({
   description: string;
 }) {
   return (
-    <div className="space-y-0.5">
-      <h2 className="text-base font-semibold">{title}</h2>
-      <p className="text-muted-foreground text-sm">{description}</p>
+    <div className="qd-sh">
+      <h2>{title}</h2>
+      <p>{description}</p>
     </div>
   );
 }
@@ -155,9 +155,9 @@ export function ThemesManager({
     query !== "" && shownPersonal.length === 0 && shownTeam.length === 0;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {hasAny && (
-        <div className="flex flex-wrap items-center justify-end gap-2">
+        <div className="qd-bar !mb-0">
           <div className="relative w-full sm:w-64">
             <Search className="text-muted-foreground pointer-events-none absolute top-2.5 inset-s-2.5 size-4" />
             <Input
@@ -172,7 +172,10 @@ export function ThemesManager({
             onValueChange={(value) => setSort(value as SortOption)}
             value={sort}
           >
-            <SelectTrigger aria-label={t("sortThemes")} className="w-44 gap-2">
+            <SelectTrigger
+              aria-label={t("sortThemes")}
+              className="qd-end w-44 gap-2"
+            >
               <ArrowUpDown className="text-muted-foreground size-4" />
               <SelectValue />
             </SelectTrigger>
@@ -187,7 +190,7 @@ export function ThemesManager({
       )}
 
       {noMatches && (
-        <div className="py-12 text-center">
+        <div className="qd-empty px-6 py-12 text-center">
           <h3 className="text-lg font-medium">{t("noThemesFound")}</h3>
           <p className="text-muted-foreground text-sm text-pretty">
             {t("noThemesMatchSearch", { search: search.trim() })}
@@ -225,13 +228,13 @@ export function ThemesManager({
               )}
             </>
           ) : query ? null : team.themesAllowed ? (
-            <p className="text-muted-foreground py-8 text-center text-sm">
+            <p className="qd-empty text-muted-foreground px-6 py-10 text-center text-sm">
               {team.canManage
                 ? t("noSharedThemesYetUse")
                 : t("noSharedThemesYetOwners")}
             </p>
           ) : (
-            <div className="flex flex-col items-start gap-3 rounded-lg border px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="qd-empty flex flex-col items-start gap-3 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
                 <Lock
                   aria-hidden
@@ -275,7 +278,7 @@ export function ThemesManager({
               workspace={workspace}
             />
           ) : query ? null : (
-            <div className="flex flex-col items-center gap-4 px-6 py-12 text-center">
+            <div className="qd-empty flex flex-col items-center gap-4 px-6 py-12 text-center">
               <HairlineFigure className="aspect-square w-32" figure="Palette" />
               <div className="space-y-1">
                 <h3 className="text-lg font-semibold">

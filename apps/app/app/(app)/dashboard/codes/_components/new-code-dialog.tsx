@@ -14,10 +14,10 @@ import {
   ResponsiveDialogHeader,
   ResponsiveDialogTitle,
 } from "@repo/design-system/components/ui/revola";
-import { Skeleton } from "@repo/design-system/components/ui/skeleton";
 import { cn } from "@repo/design-system/lib/utils";
 import {
   ArrowLeft,
+  Element3,
   ExportSquare,
   Diamonds as Gem,
   Link2,
@@ -37,6 +37,7 @@ import {
 } from "@/actions/landing-pages";
 import type { PageUsage } from "@/app/(app)/dashboard/pages/_lib/landing-pages";
 import { useAvailability } from "@/components/availability-provider";
+import { Skeleton } from "@/components/clean/skeleton";
 import { openCodeBuilder } from "@/components/code-builder/store";
 import { fitStyleForSave } from "@/components/code-builder/validation";
 import { useLocaleRouter as useRouter } from "@/components/i18n/locale-link";
@@ -49,6 +50,7 @@ import {
   FILE_PAGE_TYPES,
   offeredPageTypes,
 } from "@/lib/landing/file-page-types";
+import { PAGE_TYPE_IDS } from "@/lib/landing/page-type-ids";
 import type { PageTemplate } from "@/lib/landing/templates";
 import { PLAN_NAMES } from "@/lib/pricing";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
@@ -140,6 +142,28 @@ export function TypeCard({
         </span>
       </span>
     </button>
+  );
+}
+
+type PageTypeCard = Pick<
+  PageTemplate,
+  "type" | "label" | "description" | "icon"
+>;
+
+/**
+ * A card for each page type this deployment offers, with typical words, for
+ * the type pickers' skeletons while the templates load (they're a module
+ * of their own). Never shown, only measured.
+ */
+export function samplePageTypes(fileStorage: boolean): PageTypeCard[] {
+  return offeredPageTypes(
+    PAGE_TYPE_IDS.map((type) => ({
+      type,
+      label: "Business card",
+      description: "Your contact details, saved to a phone in one tap.",
+      icon: Element3,
+    })),
+    fileStorage,
   );
 }
 
@@ -444,28 +468,27 @@ export function NewCodeDialog({
                   used={usage?.used}
                 />
               )}
-              {templates ? (
+              {/* Until the page types load, a card per type drawn as bars. */}
+              <Skeleton loading={!templates}>
                 <div className="grid gap-2 sm:grid-cols-2">
-                  {offeredPageTypes(templates.listTemplates(), fileStorage).map(
-                    (item) => (
-                      <TypeCard
-                        description={item.description}
-                        icon={item.icon}
-                        key={item.type}
-                        label={item.label}
-                        locked={atPageLimit}
-                        onClick={() => chooseType(item.type)}
-                      />
-                    ),
-                  )}
-                </div>
-              ) : (
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {Array.from({ length: 6 }, (_, index) => (
-                    <Skeleton className="h-[66px] rounded-lg" key={index} />
+                  {(templates
+                    ? offeredPageTypes<PageTypeCard>(
+                        templates.listTemplates(),
+                        fileStorage,
+                      )
+                    : samplePageTypes(fileStorage)
+                  ).map((item) => (
+                    <TypeCard
+                      description={item.description}
+                      icon={item.icon}
+                      key={item.type}
+                      label={item.label}
+                      locked={atPageLimit}
+                      onClick={() => chooseType(item.type)}
+                    />
                   ))}
                 </div>
-              )}
+              </Skeleton>
             </div>
           </div>
         ) : (

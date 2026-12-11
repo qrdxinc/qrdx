@@ -34,6 +34,7 @@ import {
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Skeleton } from "@/components/clean/skeleton";
 import type { Translator } from "@/lib/i18n/translator";
 import { MigrateApiError, type MigrateClient } from "@/lib/migrate/client";
 import { displayLink } from "@/lib/migrate/normalize";
@@ -50,6 +51,29 @@ import {
   ProviderLogo,
   StepLayout,
 } from "./import-shared";
+
+/** A page of links with typical titles and addresses, for the table's skeleton. Never shown, only measured. */
+const SAMPLE_LINKS: SourceLink[] = [
+  "Table menu",
+  "Window poster",
+  "Loyalty card",
+  "Latte art night tickets",
+  "Delivery bag sticker",
+  "Opening week flyer",
+  "Feedback card",
+  "Holiday menu",
+].map((title, index) => ({
+  id: `sample-${index}`,
+  shortLink: `https://bit.ly/3AbCdE${index}`,
+  domain: "bit.ly",
+  backHalf: `3AbCdE${index}`,
+  destinationUrl: "https://harborlanecoffee/menu",
+  title,
+  tags: [],
+  clicks: null,
+  createdAt: "2026-10-02T09:30:00Z",
+  archived: false,
+}));
 
 const ALL = "__all";
 
@@ -255,6 +279,7 @@ export function LinksStep({
   onContinue: (links: SourceLink[]) => void;
 }) {
   const t = useTranslations("app.dashboard.codes.importLinksStep");
+  const tLoading = useTranslations("app.dashboard.loading");
   const { name, capabilities, listScope } = API_PROVIDERS[provider];
   const connected = status?.connection === "active";
   const [search, setSearch] = useState("");
@@ -342,6 +367,9 @@ export function LinksStep({
     return [...seen.values()].sort((a, b) => a.localeCompare(b));
   }, [loadedLinks]);
   const showClicks = loadedLinks.some((link) => link.clicks !== null);
+  // The first page is on its way (or about to be asked for).
+  const firstLoad = !page && (loading || !error);
+  const rows = firstLoad ? SAMPLE_LINKS : (page?.links ?? []);
 
   if (!connected) {
     return (
@@ -500,109 +528,105 @@ export function LinksStep({
           </Note>
         )}
 
-        <div className="overflow-hidden rounded-xl border">
-          <Table className="table-fixed">
-            <TableHeader>
-              <TableRow className="hover:bg-transparent">
-                <TableHead className="w-10">
-                  <Checkbox
-                    aria-label={t("selectThisPage")}
-                    checked={allOnPage}
-                    disabled={selectable.length === 0}
-                    onCheckedChange={(value) => togglePage(value === true)}
-                  />
-                </TableHead>
-                <TableHead>{t("link")}</TableHead>
-                <TableHead className="hidden md:table-cell">
-                  {t("destination")}
-                </TableHead>
-                {showClicks && (
-                  <TableHead className="hidden w-20 text-end sm:table-cell">
-                    {t("clicks")}
+        {/* The first page of links, drawn as bars from sample rows until it loads. */}
+        <Skeleton label={tLoading("loading")} loading={firstLoad}>
+          <div className="overflow-hidden rounded-xl border">
+            <Table className="table-fixed">
+              <TableHeader>
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="w-10">
+                    <Checkbox
+                      aria-label={t("selectThisPage")}
+                      checked={allOnPage}
+                      disabled={selectable.length === 0}
+                      onCheckedChange={(value) => togglePage(value === true)}
+                    />
                   </TableHead>
-                )}
-                <TableHead className="hidden w-28 sm:table-cell">
-                  {t("created")}
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {loading && !page ? (
-                Array.from({ length: 6 }, (_, index) => (
-                  <TableRow key={index}>
-                    <TableCell colSpan={5}>
-                      <div className="h-8 animate-pulse rounded-md bg-muted/60" />
+                  <TableHead>{t("link")}</TableHead>
+                  <TableHead className="hidden md:table-cell">
+                    {t("destination")}
+                  </TableHead>
+                  {showClicks && (
+                    <TableHead className="hidden w-20 text-end sm:table-cell">
+                      {t("clicks")}
+                    </TableHead>
+                  )}
+                  <TableHead className="hidden w-28 sm:table-cell">
+                    {t("created")}
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {rows.length === 0 ? (
+                  <TableRow className="hover:bg-transparent">
+                    <TableCell
+                      className="text-muted-foreground py-10 text-center"
+                      colSpan={5}
+                    >
+                      {filters.search || filters.domain || filters.tag
+                        ? t("noLinksMatchTheseFilters")
+                        : t("noLinksInThisName", { name })}
                     </TableCell>
                   </TableRow>
-                ))
-              ) : (page?.links.length ?? 0) === 0 ? (
-                <TableRow className="hover:bg-transparent">
-                  <TableCell
-                    className="text-muted-foreground py-10 text-center"
-                    colSpan={5}
-                  >
-                    {filters.search || filters.domain || filters.tag
-                      ? t("noLinksMatchTheseFilters")
-                      : t("noLinksInThisName", { name })}
-                  </TableCell>
-                </TableRow>
-              ) : (
-                page?.links.map((link) => {
-                  const done = imported[link.id];
-                  return (
-                    <TableRow
-                      data-state={
-                        selected.has(link.id) ? "selected" : undefined
-                      }
-                      key={link.id}
-                    >
-                      <TableCell>
-                        <Checkbox
-                          aria-label={t("selectValue", {
-                            value: link.title ?? link.shortLink ?? link.id,
-                          })}
-                          checked={selected.has(link.id)}
-                          disabled={Boolean(done)}
-                          onCheckedChange={(value) =>
-                            toggle(link, value === true)
-                          }
-                        />
-                      </TableCell>
-                      <TableCell className="min-w-0">
-                        <div className="truncate font-medium">
-                          {link.title ?? displayLink(link.shortLink ?? link.id)}
-                        </div>
-                        <div className="text-muted-foreground flex items-center gap-1.5 truncate text-xs">
-                          <span className="truncate">
-                            {displayLink(link.shortLink ?? link.id)}
-                          </span>
-                          {done && (
-                            <span className="shrink-0 rounded-full border px-1.5 py-px text-[10px]">
-                              {t("imported")}
-                            </span>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-muted-foreground hidden truncate md:table-cell">
-                        {displayLink(link.destinationUrl)}
-                      </TableCell>
-                      {showClicks && (
-                        <TableCell className="text-muted-foreground hidden text-end tabular-nums sm:table-cell">
-                          {link.clicks === null
-                            ? "—"
-                            : formatCount(link.clicks)}
+                ) : (
+                  rows.map((link) => {
+                    const done = imported[link.id];
+                    return (
+                      <TableRow
+                        data-state={
+                          selected.has(link.id) ? "selected" : undefined
+                        }
+                        key={link.id}
+                      >
+                        <TableCell>
+                          <Checkbox
+                            aria-label={t("selectValue", {
+                              value: link.title ?? link.shortLink ?? link.id,
+                            })}
+                            checked={selected.has(link.id)}
+                            disabled={Boolean(done)}
+                            onCheckedChange={(value) =>
+                              toggle(link, value === true)
+                            }
+                          />
                         </TableCell>
-                      )}
-                      <TableCell className="text-muted-foreground hidden text-xs sm:table-cell">
-                        {formatDay(link.createdAt)}
-                      </TableCell>
-                    </TableRow>
-                  );
-                })
-              )}
-            </TableBody>
-          </Table>
-        </div>
+                        <TableCell className="min-w-0">
+                          <div className="truncate font-medium">
+                            {link.title ??
+                              displayLink(link.shortLink ?? link.id)}
+                          </div>
+                          <div className="text-muted-foreground flex items-center gap-1.5 truncate text-xs">
+                            <span className="truncate">
+                              {displayLink(link.shortLink ?? link.id)}
+                            </span>
+                            {done && (
+                              <span className="shrink-0 rounded-full border px-1.5 py-px text-[10px]">
+                                {t("imported")}
+                              </span>
+                            )}
+                          </div>
+                        </TableCell>
+                        <TableCell className="text-muted-foreground hidden truncate md:table-cell">
+                          {displayLink(link.destinationUrl)}
+                        </TableCell>
+                        {showClicks && (
+                          <TableCell className="text-muted-foreground hidden text-end tabular-nums sm:table-cell">
+                            {link.clicks === null
+                              ? "—"
+                              : formatCount(link.clicks)}
+                          </TableCell>
+                        )}
+                        <TableCell className="text-muted-foreground hidden text-xs sm:table-cell">
+                          {formatDay(link.createdAt)}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </Skeleton>
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <div className="text-muted-foreground flex items-center gap-2">

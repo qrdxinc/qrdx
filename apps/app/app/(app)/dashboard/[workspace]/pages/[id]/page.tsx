@@ -118,7 +118,12 @@ export default async function EditLandingPage({
     />
   );
 
-  return <PagePlanLineProvider value={planCopy}>{editor}</PagePlanLineProvider>;
+  return (
+    // .qd-pe: the editor's chrome in the app's clean look (styles/clean-dash.css); its preview is left as visitors see it.
+    <div className="qd-pe">
+      <PagePlanLineProvider value={planCopy}>{editor}</PagePlanLineProvider>
+    </div>
+  );
 }
 
 /** The Free/Pro line's words, in the person's language. */

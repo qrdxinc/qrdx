@@ -239,11 +239,8 @@ export function PageRow({
   }
   return (
     <li
-      className={cn(
-        LIST_ROW_FOCUS,
-        className,
-        selected ? "bg-muted" : "hover:bg-muted/40",
-      )}
+      className={cn(LIST_ROW_FOCUS, className)}
+      data-selected={selected || undefined}
       {...selection.rowProps(id)}
     >
       {children}

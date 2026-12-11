@@ -6078,7 +6078,8 @@
           "newBarcode": "New barcode",
           "new": "New",
           "barcode": "barcode",
-          "barcodes2": "barcodes"
+          "barcodes2": "barcodes",
+          "trash": "Trash"
         },
         "barcodesList": {
           "move": "Move",
@@ -7687,7 +7688,9 @@
             "addAForm": "Add a form",
             "openThePageEditor": "Open the page editor",
             "allForms": "All forms",
-            "removedForm": "Removed form"
+            "removedForm": "Removed form",
+            "answersSentFromTheForms": "Answers sent from the forms on \"{title}\".",
+            "answersSentFromThisPage": "Answers sent from the forms on this page."
           },
           "responseUsage": {
             "valueResponsesThisMonthAcross": "{value} responses this month across your pages · {value2} plan",
