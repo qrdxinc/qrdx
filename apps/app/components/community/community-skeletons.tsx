@@ -57,13 +57,16 @@ interface SampleItem {
   bookmarks: number;
 }
 
-/** Cards as the community's usually read: QRdx's frames and members' work. */
+/**
+ * Cards as the community's usually read: members' themes and pages, and
+ * QRdx's frames (which have no likes or bookmarks on their cards).
+ */
 const SAMPLE_ITEMS: SampleItem[] = [
-  { name: "Menu on the table", creator: "QRdx", official: true, likes: 48, bookmarks: 112 },
-  { name: "Harbor", creator: "Ravi Menon", likes: 84, bookmarks: 37 },
-  { name: "Scan to pay", creator: "Noor Haddad", likes: 21, bookmarks: 56 },
-  { name: "Terracotta", creator: "June Park", likes: 63, bookmarks: 18 },
-  { name: "Wi-Fi at the counter", creator: "QRdx", official: true, likes: 35, bookmarks: 90 },
+  { name: "Classic", creator: "Noor Haddad", likes: 30, bookmarks: 20 },
+  { name: "Wi-Fi card", creator: "QRdx", official: true, likes: 0, bookmarks: 0 },
+  { name: "Harbor", creator: "Ravi Menon", likes: 28, bookmarks: 18 },
+  { name: "Terracotta", creator: "June Park", likes: 27, bookmarks: 17 },
+  { name: "Order at table", creator: "QRdx", official: true, likes: 0, bookmarks: 0 },
   { name: "Event tickets", creator: "Teo Rossi", likes: 12, bookmarks: 24 },
 ];
 
@@ -74,16 +77,20 @@ const creatorOf = (name: string, official = false) => ({
   displayName: name,
   avatarUrl: null,
   official,
-  verified: false,
+  verified: official,
 });
 
 /** The sample at `index`, round the list. */
 const sampleAt = (index: number) =>
   SAMPLE_ITEMS[index % SAMPLE_ITEMS.length] as SampleItem;
 
+/** Members, for the makers' row (QRdx isn't one). */
+const MEMBERS = SAMPLE_ITEMS.filter((item) => !item.official);
+
 /**
  * A card as ItemCard (./item-card.tsx) draws it: the stage with the type
- * mark in its corner, the name with its likes and bookmarks, the creator.
+ * mark in its corner, the name with its likes and bookmarks (members'
+ * items), the creator.
  */
 export function SampleCard({ item }: { item: SampleItem }) {
   return (
@@ -97,16 +104,18 @@ export function SampleCard({ item }: { item: SampleItem }) {
           <span className="min-w-0 text-sm font-medium text-pretty">
             {item.name}
           </span>
-          <span className="flex shrink-0 items-center gap-0.5">
-            <span className={REACTION_BUTTON}>
-              <Heart aria-hidden className="size-4" />
-              {REACTION_COUNT.format(item.likes)}
+          {!item.official && (
+            <span className="flex shrink-0 items-center gap-0.5">
+              <span className={REACTION_BUTTON}>
+                <Heart aria-hidden className="size-4" />
+                {REACTION_COUNT.format(item.likes)}
+              </span>
+              <span className={REACTION_BUTTON}>
+                <Archive aria-hidden className="size-4" />
+                {REACTION_COUNT.format(item.bookmarks)}
+              </span>
             </span>
-            <span className={REACTION_BUTTON}>
-              <Archive aria-hidden className="size-4" />
-              {REACTION_COUNT.format(item.bookmarks)}
-            </span>
-          </span>
+          )}
         </div>
         <div className={cn(CARD_LINE, "text-muted-foreground text-xs")}>
           <CreatorLine
@@ -162,14 +171,16 @@ export function SampleRow({
     <div className="relative">
       <ol className={RAIL}>
         {Array.from({ length: count }, (_, index) => {
-          const item = sampleAt(index);
           if (kind === "makers") {
             return (
               <li className={RAIL_MAKER} key={index}>
-                <SampleMaker item={item} />
+                <SampleMaker
+                  item={MEMBERS[index % MEMBERS.length] as SampleItem}
+                />
               </li>
             );
           }
+          const item = sampleAt(index);
           // A ranked card leaves its numeral's room; the numeral itself
           // comes with the row.
           const rank = index + 1;
@@ -262,12 +273,14 @@ function SampleSidebar({
 
 /** A gallery's groups (official frames) or tags, with typical counts. */
 const SAMPLE_GROUPS: [string, number][] = [
-  ["Christmas", 6],
-  ["New Year", 4],
-  ["Valentine's Day", 3],
-  ["Spring", 5],
-  ["Back to school", 3],
-  ["Halloween", 4],
+  ["Call to action", 134],
+  ["Holidays", 283],
+  ["Seasons", 60],
+  ["Food & drink", 71],
+  ["Shops & packaging", 48],
+  ["Beauty & wellness", 36],
+  ["Events & weddings", 52],
+  ["Places & Wi-Fi", 44],
 ];
 const SAMPLE_TAGS: [string, number][] = [
   ["blue", 4],

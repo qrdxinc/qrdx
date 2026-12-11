@@ -1,6 +1,7 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import { Brush2 } from "iconsax-reactjs";
 import Link from "next/link";
+import { SkeletonProvider } from "@/components/clean/skeleton";
 import { CommunityShell } from "@/components/community/community-shell";
 import { visibleTabs } from "@/components/community/community-views";
 import { readsDatabaseWhileRendering } from "@/lib/build-without-database";
@@ -21,6 +22,9 @@ import { playgroundHref } from "@/lib/playground-links";
 // The @modal slot: "Make a collection or kit" opens as a modal over the
 // community page it was opened from (see @modal/(.)new). A direct visit to
 // /community/new still gets the full page.
+//
+// The views' skeletons (components/community/community-skeletons.tsx) are
+// set up here, square and in one shimmer as in the signed-in app.
 
 export default async function CommunityLayout({
   children,
@@ -37,7 +41,7 @@ export default async function CommunityLayout({
   ]);
 
   return (
-    <>
+    <SkeletonProvider>
       <CommunityShell
         actions={
           // Side by side from 390px; on a narrower phone "Make your own"
@@ -75,6 +79,6 @@ export default async function CommunityLayout({
         {children}
       </CommunityShell>
       {modal}
-    </>
+    </SkeletonProvider>
   );
 }

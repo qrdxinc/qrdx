@@ -65,11 +65,28 @@ const PagePreview = dynamic(
 );
 
 /** What the review usually lists, for its skeleton (lib/community/messages.ts). */
-const SAMPLE_CHANGES = [
-  "12 texts replaced with sample text",
-  "3 links replaced with example.com",
-  "2 photos removed: people add their own",
-];
+type ReviewLists = Pick<CommunityPagePreview, "changes" | "fields">;
+
+const sampleField = (n: number, field: string, sample: string) => ({
+  id: `sample:${n}`,
+  block: "Profile header",
+  field,
+  original: "Harbor Lane Coffee, open daily",
+  sample,
+});
+
+const SAMPLE_REVIEW: ReviewLists = {
+  changes: [
+    "12 texts replaced with sample text",
+    "3 links replaced with example.com",
+  ],
+  fields: [
+    sampleField(1, "title", "Your name"),
+    sampleField(2, "subtitle", "A line about you"),
+    sampleField(3, "eyebrow", "Label"),
+    sampleField(4, "button label", "Button"),
+  ],
+};
 
 type Step = "review" | "details";
 
@@ -238,81 +255,83 @@ export function PublishPageDialog({
                 </div>
                 <div className="min-w-0 space-y-3 text-sm">
                   <p className="font-medium">{t("whatWeChanged")}</p>
-                  <Skeleton
-                    data={preview?.changes ?? null}
+                  <Skeleton<ReviewLists>
+                    data={preview}
                     label={t("checkingThePage")}
-                    sample={SAMPLE_CHANGES}
+                    sample={SAMPLE_REVIEW}
                   >
-                    {(changes) => (
-                      <ul className="space-y-1.5">
-                        {changes.map((change) => (
-                          <li className="flex gap-2" key={change}>
-                            <Tick
-                              aria-hidden
-                              className="text-muted-foreground mt-0.5 size-4 shrink-0"
-                            />
-                            <span>{change}</span>
-                          </li>
-                        ))}
-                      </ul>
+                    {(lists) => (
+                      <div className="space-y-3">
+                        <ul className="space-y-1.5">
+                          {lists.changes.map((change) => (
+                            <li className="flex gap-2" key={change}>
+                              <Tick
+                                aria-hidden
+                                className="text-muted-foreground mt-0.5 size-4 shrink-0"
+                              />
+                              <span>{change}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        {lists.fields.length > 0 && (
+                          <fieldset className="space-y-2">
+                            <legend className="text-muted-foreground mb-1 text-xs">
+                              {t("yourTextIsReplacedWith")}
+                            </legend>
+                            <ul className="max-h-56 divide-y overflow-y-auto rounded-lg border">
+                              {lists.fields.map((field) => {
+                                const kept = keep.includes(field.id);
+                                const problem = problemOf(field.id);
+                                const inputId = `keep-${field.id}`;
+                                return (
+                                  <li
+                                    className="flex gap-2.5 px-3 py-2"
+                                    key={field.id}
+                                  >
+                                    <Checkbox
+                                      checked={kept}
+                                      className="mt-0.5"
+                                      id={inputId}
+                                      onCheckedChange={(value) =>
+                                        toggleKeep(field.id, value === true)
+                                      }
+                                    />
+                                    <label
+                                      className="min-w-0 flex-1 text-xs leading-snug"
+                                      htmlFor={inputId}
+                                    >
+                                      <span className="text-muted-foreground block">
+                                        {field.block} · {field.field}
+                                        {kept ? t("kept") : ""}
+                                      </span>
+                                      <span className="block break-words">
+                                        {kept
+                                          ? field.original
+                                          : field.sample || t("empty")}
+                                      </span>
+                                      {!kept && (
+                                        <span className="text-muted-foreground block break-words line-through">
+                                          {field.original}
+                                        </span>
+                                      )}
+                                      {problem && (
+                                        <span
+                                          className="text-destructive block"
+                                          role="alert"
+                                        >
+                                          {problem}
+                                        </span>
+                                      )}
+                                    </label>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </fieldset>
+                        )}
+                      </div>
                     )}
                   </Skeleton>
-                  {preview && preview.fields.length > 0 && (
-                    <fieldset className="space-y-2">
-                      <legend className="text-muted-foreground mb-1 text-xs">
-                        {t("yourTextIsReplacedWith")}
-                      </legend>
-                      <ul className="max-h-56 divide-y overflow-y-auto rounded-lg border">
-                        {preview.fields.map((field) => {
-                          const kept = keep.includes(field.id);
-                          const problem = problemOf(field.id);
-                          const inputId = `keep-${field.id}`;
-                          return (
-                            <li
-                              className="flex gap-2.5 px-3 py-2"
-                              key={field.id}
-                            >
-                              <Checkbox
-                                checked={kept}
-                                className="mt-0.5"
-                                id={inputId}
-                                onCheckedChange={(value) =>
-                                  toggleKeep(field.id, value === true)
-                                }
-                              />
-                              <label
-                                className="min-w-0 flex-1 text-xs leading-snug"
-                                htmlFor={inputId}
-                              >
-                                <span className="text-muted-foreground block">
-                                  {field.block} · {field.field}
-                                  {kept ? t("kept") : ""}
-                                </span>
-                                <span className="block break-words">
-                                  {kept
-                                    ? field.original
-                                    : field.sample || t("empty")}
-                                </span>
-                                {!kept && (
-                                  <span className="text-muted-foreground block break-words line-through">
-                                    {field.original}
-                                  </span>
-                                )}
-                                {problem && (
-                                  <span
-                                    className="text-destructive block"
-                                    role="alert"
-                                  >
-                                    {problem}
-                                  </span>
-                                )}
-                              </label>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </fieldset>
-                  )}
                   <p className="text-muted-foreground flex gap-2 text-xs leading-relaxed">
                     <Info aria-hidden className="mt-0.5 size-3.5 shrink-0" />
                     <span>{t("everyPhotoIsTakenOut")}</span>
