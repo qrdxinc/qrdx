@@ -46,20 +46,40 @@ function splitWords(heading: HTMLElement): () => void {
       }
       const word = document.createElement("span");
       word.className = "qx-w";
-      word.style.setProperty("--w-d", `${Math.round(index * gap)}ms`);
       word.textContent = part;
       wrap.append(word);
+      word.animate(
+        [
+          { opacity: 0, filter: "blur(4px)", transform: "translateY(6px)" },
+          { opacity: 1, filter: "blur(0)", transform: "none" },
+        ],
+        {
+          duration: WORD_TIME,
+          delay: Math.round(index * gap),
+          easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+          fill: "backwards",
+        },
+      );
       index += 1;
     }
     text.replaceWith(wrap);
     swaps.push([wrap, text]);
   }
-  // The heading's own text nodes back, so React still owns what it rendered.
+  // The heading's own text nodes back, so React still owns what it rendered
+  // (only split once it is on screen, long after it hydrated).
   return () => {
     for (const [wrap, text] of swaps) wrap.replaceWith(text);
   };
 }
 
+const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
+
+/**
+ * Rows wholly below the fold: each block gets a paused animation whose first
+ * frame (faded, 10 px down) holds until the row comes into view, then plays.
+ * Web Animations rather than attributes, so nothing React rendered changes
+ * (a part that hydrates later still matches its server HTML).
+ */
 function revealRows(page: Element): () => void {
   const fold = window.innerHeight;
   const rows = [
@@ -70,7 +90,7 @@ function revealRows(page: Element): () => void {
       !row.querySelector(".hc-row") &&
       row.getBoundingClientRect().top > fold,
   );
-  const pending = new Map<Element, HTMLElement[]>();
+  const pending = new Map<Element, { block: HTMLElement; rise: Animation }[]>();
   for (const row of rows) {
     const column = row.querySelector<HTMLElement>(":scope > .hc-in");
     if (!column) continue;
@@ -80,19 +100,29 @@ function revealRows(page: Element): () => void {
         !child.matches("script, style, [data-no-reveal]"),
     );
     if (blocks.length === 0) continue;
-    blocks.forEach((block, index) => {
-      block.dataset.rv = "0";
-      block.style.setProperty(
-        "--rv-d",
-        `${STAGGER[Math.min(index, STAGGER.length - 1)]}ms`,
-      );
-    });
-    pending.set(row, blocks);
+    pending.set(
+      row,
+      blocks.map((block, index) => {
+        const heading = block.matches("h2");
+        const rise = block.animate(
+          heading
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [
+                { opacity: 0, transform: "translateY(10px)" },
+                { opacity: 1, transform: "none" },
+              ],
+          {
+            duration: heading ? 1 : 400,
+            delay: STAGGER[Math.min(index, STAGGER.length - 1)],
+            easing: EASE_OUT,
+            fill: "backwards",
+          },
+        );
+        rise.pause();
+        return { block, rise };
+      }),
+    );
   }
-  const done = (block: HTMLElement) => {
-    delete block.dataset.rv;
-    block.style.removeProperty("--rv-d");
-  };
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -101,20 +131,17 @@ function revealRows(page: Element): () => void {
         if (!blocks) continue;
         pending.delete(entry.target);
         io.unobserve(entry.target);
-        for (const block of blocks) {
+        for (const { block, rise } of blocks) {
           const headings = block.matches("h2")
             ? [block]
             : [...block.querySelectorAll<HTMLElement>(":scope > h2")];
-          const restore = headings.map((heading) => {
-            heading.dataset.words = "";
-            return splitWords(heading);
-          });
-          block.dataset.rv = "1";
-          window.setTimeout(() => {
-            done(block);
-            for (const heading of headings) delete heading.dataset.words;
-            for (const put of restore) put();
-          }, 700);
+          const restore = headings.map((heading) => splitWords(heading));
+          rise.play();
+          if (restore.length > 0) {
+            window.setTimeout(() => {
+              for (const put of restore) put();
+            }, 700);
+          }
         }
       }
     },
@@ -123,7 +150,9 @@ function revealRows(page: Element): () => void {
   for (const row of pending.keys()) io.observe(row);
   return () => {
     io.disconnect();
-    for (const blocks of pending.values()) blocks.forEach(done);
+    for (const blocks of pending.values()) {
+      for (const { rise } of blocks) rise.cancel();
+    }
   };
 }
 

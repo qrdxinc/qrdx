@@ -22,38 +22,10 @@
   --qx-sweep: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* ---------- reveal: a row's blocks rise into place once (set from JS, only below the fold) ---------- */
-.qx-clean [data-rv] {
-  transition:
-    opacity 400ms ease-out,
-    transform 400ms var(--ease-out);
-  transition-delay: var(--rv-d, 0ms);
-}
-.qx-clean [data-rv="0"] {
-  opacity: 0;
-  transform: translateY(10px);
-}
-.qx-clean [data-rv="1"] {
-  opacity: 1;
-  transform: none;
-}
-/* a heading in such a row: word by word out of a light blur; the heading itself doesn't rise */
-.qx-clean h2[data-words][data-rv],
-.qx-clean [data-rv] > h2[data-words] {
-  opacity: 1;
-  transform: none;
-}
-.qx-clean [data-words] .qx-w {
+/* ---------- reveal and heading words: Web Animations from components/sections/public-motion.tsx ---------- */
+/* (no CSS state: the blocks below the fold hold a paused first frame until their row comes into view) */
+.qx-clean .qx-w {
   display: inline-block;
-  animation: qx-word 300ms var(--ease-out) both;
-  animation-delay: calc(var(--rv-d, 0ms) + var(--w-d, 0ms));
-}
-@keyframes qx-word {
-  from {
-    opacity: 0;
-    filter: blur(4px);
-    transform: translateY(6px);
-  }
 }
 
 /* ---------- the header: clear at the very top, glass with a firmer line once the page scrolls ---------- */
@@ -197,8 +169,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .qx-clean [data-rv],
-  .qx-clean [data-words] .qx-w,
   .qx-clean .qx-swap,
   .qx-clean .qx-pop,
   .qx-clean .qx-diag {

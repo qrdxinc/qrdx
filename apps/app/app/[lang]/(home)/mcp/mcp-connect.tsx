@@ -567,9 +567,10 @@ function ConnectPanel({
           <ClientLogo client={client} className="size-5" />
         </span>
         <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="text-lg font-semibold tracking-tight text-balance">
+          {/* The hero's second block, not a section: no heading of its own. */}
+          <p className="text-lg font-semibold tracking-tight text-balance">
             {setup.title}
-          </h2>
+          </p>
           <p className="text-sm leading-relaxed text-muted-foreground text-pretty">
             {setup.lead}
           </p>
@@ -1011,7 +1012,7 @@ export function McpPromptGalleryView({
 
   return (
     <ul className={ruledGridClass(MCP_PROMPTS.length)}>
-      {MCP_PROMPTS.map((item) => {
+      {MCP_PROMPTS.map((item, index) => {
         const title = tc(item.title);
         const prompt = tc(item.prompt);
         // A blank line between the request and how to connect QRdx, with no
@@ -1020,7 +1021,9 @@ export function McpPromptGalleryView({
         return (
           <li
             key={item.title}
-            className="flex min-w-0 flex-col gap-4 bg-background px-6 pt-6 pb-7 md:px-8"
+            className="qx-mprompt flex min-w-0 flex-col gap-4 bg-background px-6 pt-6 pb-7 md:px-8"
+            // The hero's story lights the card of the prompt it types.
+            data-mcp-prompt={index}
           >
             <item.icon aria-hidden className="size-5 text-foreground" />
             <h3 className="font-sans text-[15.5px] leading-[22px] font-medium text-foreground">

@@ -130,8 +130,8 @@ export function useStory(
           return;
         }
         if (!seen && atLoad) {
+          // The finished frame stays as it is; the story goes on from it.
           seen = true;
-          show(current, true);
           schedule(startDelay);
           return;
         }

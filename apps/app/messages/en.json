@@ -1715,20 +1715,43 @@
     "playground": "Try it in the playground",
     "promptsEyebrow": "Try it",
     "promptsTitle": "Prompts to start with",
-    "promptsDescription": "Each one uses what the QRdx tools really do: colors and shapes, Wi-Fi, contacts, email, SMS and map payloads, and SVG, PNG, WebP, TIFF or EPS links. Open it in your assistant or copy it.",
+    "promptsDescription": "Each uses what the tools really do: colors and shapes, Wi-Fi, contacts, email, SMS and maps, and SVG, PNG, WebP, TIFF or EPS links.",
     "howEyebrow": "How it works",
     "howTitle": "Three steps, then just ask",
     "howDescription": "Your assistant calls the QRdx tools for you. You never touch an API.",
     "setupEyebrow": "Set up",
     "setupTitle": "Add QRdx to your app",
-    "setupDescription": "Claude and ChatGPT take the server URL as a custom connector. Claude Code, Cursor and VS Code take one command or a few lines of config. Apps that only run local servers connect through mcp-remote.",
+    "setupDescription": "Claude and ChatGPT take the server URL as a custom connector; Claude Code, Cursor and VS Code a command or a few config lines. Local-only apps use mcp-remote.",
     "setupUrl": "Server URL",
     "toolsEyebrow": "Tools",
     "toolsTitle": "What your assistant can call",
-    "toolsDescription": "{count, number} tools. Most are read-only and need no account or key: they render images, format text and read the public community. The four dynamic-code tools ask you to sign in to QRdx, and save_template, save_barcode and generate_ai_art are listed once the connection has an API key. Full parameters are in the <link>MCP server docs</link>.",
+    "toolsDescription": "{count, number} tools. Most need no account or key; {signIn, number} ask you to sign in and {keyed, number} need an API key. Every parameter is in the <link>MCP server docs</link>.",
     "toolNoKey": "No key",
     "toolNeedsKey": "Needs an API key",
     "toolNeedsSignIn": "Needs sign-in",
+    "toolDetails": "Details",
+    "toolGroups": {
+      "design": {
+        "title": "Design and render",
+        "text": "Styled codes, their options and the image files."
+      },
+      "payloads": {
+        "title": "Content for other kinds of code",
+        "text": "Ready-made text for Wi-Fi, contacts, messages, places and payments."
+      },
+      "codes": {
+        "title": "Your dynamic codes",
+        "text": "Your app asks you to sign in to QRdx the first time."
+      },
+      "community": {
+        "title": "Community and docs",
+        "text": "Frames and themes from the community, and the docs, read-only."
+      },
+      "more": {
+        "title": "Barcodes, art and saving",
+        "text": "Barcodes need no key; saving and AI art need an API key."
+      }
+    },
     "faqTitle": "MCP server FAQ",
     "connect": {
       "copyFailed": "Couldn't copy. Select the text and copy it instead.",
@@ -1828,6 +1851,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "Your AI assistant",
+      "connected": "QRdx connected",
+      "calling": "calling…",
+      "called": "returned a QR code",
+      "score": "Scan score: Great",
+      "files": "PNG and SVG",
+      "label": "An example chat: the assistant sends a prompt, calls QRdx's {tool} tool and shows the QR code it gets back."
     }
   },
   "ai": {

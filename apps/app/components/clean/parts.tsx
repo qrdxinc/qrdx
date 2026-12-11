@@ -17,8 +17,10 @@ import { siteConfig } from "@/config/site";
 // the marketing site's components/clean/parts.tsx), for the public pages built
 // from the kit's rows inside the marketing shell: each row is as wide as the
 // window with the page's 1312 px column inside. A section follows one recipe:
-// its head (eyebrow, h2 with a grey continuation, one sentence, two buttons),
-// one big real screen or real UI, then a row of cells.
+// its head (the h2 with a grey continuation, one sentence of at most 28 words,
+// at most a link or two buttons), then one picture, one real screen or real
+// UI. No uppercase eyebrows on the public pages (Eyebrow stays for the pages
+// that still pass one).
 
 /** One full-width row with the page's column inside. */
 export function Row({
@@ -104,6 +106,7 @@ export function PageHero({
   titleRest,
   lede,
   more,
+  aside,
   children,
 }: {
   id?: string;
@@ -114,11 +117,13 @@ export function PageHero({
   lede?: ReactNode;
   /** A quieter second paragraph under the lede. */
   more?: ReactNode;
+  /** A picture at the end side (stacked under the words on narrow screens). */
+  aside?: ReactNode;
   /** The buttons (.hc-btns) and what follows them. */
   children?: ReactNode;
 }) {
-  return (
-    <Row inner="hc-ph">
+  const words = (
+    <>
       {crumbs && <Crumbs crumbs={crumbs} />}
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h1 id={id}>
@@ -133,6 +138,13 @@ export function PageHero({
       {lede && <p className="hc-lede">{lede}</p>}
       {more && <p className="qx-lede2">{more}</p>}
       {children}
+    </>
+  );
+  if (!aside) return <Row inner="hc-ph">{words}</Row>;
+  return (
+    <Row inner="hc-ph qx-ph-split">
+      <div className="qx-ph-words">{words}</div>
+      <div className="qx-ph-pic">{aside}</div>
     </Row>
   );
 }
@@ -235,7 +247,6 @@ export function Faq({
         )}
       />
       <div className="hc-head">
-        <Eyebrow>{t("faq")}</Eyebrow>
         <h2 id={`${id}-h`}>
           {title}
           {titleRest ? (

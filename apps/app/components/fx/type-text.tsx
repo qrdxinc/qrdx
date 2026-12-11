@@ -3,6 +3,12 @@
 import { cn } from "@repo/design-system/lib/utils";
 import { useEffect, useRef } from "react";
 
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
 /**
  * Text that types itself in, for a story's prompt or request line. The whole
  * text is laid out (hidden) underneath, so the box never changes size while
@@ -58,7 +64,12 @@ export function TypeText({
       <span aria-hidden className="qx-type-box">
         <span className="qx-type-ghost">{text}</span>
         <span className="qx-type-live">
-          <span ref={live}>{text}</span>
+          {/* Written by the effect, so React never diffs what it types. */}
+          <span
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: the text, escaped
+            dangerouslySetInnerHTML={{ __html: escapeHtml(text) }}
+            ref={live}
+          />
           <i className="qx-caret" />
         </span>
       </span>
