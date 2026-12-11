@@ -99,7 +99,7 @@ export function AdminPageSkeleton({
                         <TableCell
                           data-label={index === 0 ? undefined : columns[index]}
                           data-primary={index === 0 ? "" : undefined}
-                        data-wide={wide.includes(index) ? "" : undefined}
+                          data-wide={wide.includes(index) ? "" : undefined}
                           key={index}
                         >
                           {cell}
@@ -122,11 +122,14 @@ export function PanelsPageSkeleton({
   description,
   panels,
   columns = 2,
+  twoFrom = "lg",
 }: {
   title: string;
   description?: string;
   panels: readonly string[];
   columns?: 1 | 2;
+  /** Where two columns start, as on the page (AI usage's lists sit side by side from 1280). */
+  twoFrom?: "lg" | "xl";
 }) {
   return (
     <PageSkeleton label="Loading…">
@@ -134,7 +137,11 @@ export function PanelsPageSkeleton({
         <PageHeader description={description} title={title} />
         <div
           className={
-            columns === 2 ? "grid gap-10 lg:grid-cols-2" : "qad-stackpage"
+            columns === 2
+              ? twoFrom === "xl"
+                ? "grid gap-10 xl:grid-cols-2"
+                : "grid gap-10 lg:grid-cols-2"
+              : "qad-stackpage"
           }
         >
           {panels.map((panel) => (

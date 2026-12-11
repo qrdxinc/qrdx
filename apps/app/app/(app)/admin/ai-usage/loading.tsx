@@ -7,6 +7,7 @@ export default function AiUsageLoading() {
       description="260 generations in the last 30 days (UTC)."
       panels={["Top users", "By model"]}
       title="AI Usage"
+      twoFrom="xl"
     />
   );
 }

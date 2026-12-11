@@ -30,7 +30,7 @@ export default async function AdminAiUsagePage() {
         description={`${formatNumber(total)} generations in the last 30 days (UTC).`}
       />
 
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid gap-10 xl:grid-cols-2">
         <PageSection title="Top users" description="Last 30 days">
           {topUsers.length === 0 ? (
             <Quiet>No usage</Quiet>

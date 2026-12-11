@@ -87,7 +87,11 @@ export default async function AdminAuditLogPage({
                   typeof subjectUserId === "string" ? subjectUserId : null;
                 return (
                   <TableRow key={row.id}>
-                    <TableCell className="whitespace-nowrap" data-primary="">
+                    <TableCell
+                      className="whitespace-nowrap"
+                      data-nowrap=""
+                      data-primary=""
+                    >
                       {formatDateTime(row.createdAt)}
                     </TableCell>
                     <TableCell data-label="Actor">
