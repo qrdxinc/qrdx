@@ -24,6 +24,16 @@ const VIEWS = [
     page: "barcodes/_components/barcodes-list-view.tsx",
   },
   {
+    loading: "[workspace]/codes/loading.tsx",
+    view: "CodesList",
+    page: "codes/_components/codes-view.tsx",
+  },
+  {
+    loading: "[workspace]/codes/[id]/loading.tsx",
+    view: "OverviewTabView",
+    page: "codes/[id]/_components/overview-tab.tsx",
+  },
+  {
     loading: "[workspace]/files/loading.tsx",
     view: "FilesView",
     page: "[workspace]/files/page.tsx",

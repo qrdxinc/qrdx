@@ -1,6 +1,7 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import { ArrowRight } from "iconsax-reactjs";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { getCodeLifecycle } from "@/actions/code-lifecycle";
 import { CodeOptionGrid } from "@/app/(app)/dashboard/codes/_components/code-options";
 import { CodeOverview } from "@/app/(app)/dashboard/codes/_components/code-overview";
@@ -61,16 +62,12 @@ export async function OverviewTab({
   plans: CodeOptionPlans;
   marketing: MarketingSettingsPromise;
 }) {
-  const locale = await getAppLocale();
-  const t = await getAppTranslations("app.dashboard.codes.overviewTab");
   const [sparklines, settings, lifecycle, slug] = await Promise.all([
     getScanSparklines([code.id], 7),
     marketing,
     getCodeLifecycle(code.id),
     requestWorkspaceSlug(),
   ]);
-  const week = sparklines.get(code.id) ?? [];
-  const weekTotal = week.reduce((sum, value) => sum + value, 0);
   const kind = code.kind === "page" ? "page" : "redirect";
   const status = codeOptionStatus(
     settings.success ? settings.data : null,
@@ -88,12 +85,58 @@ export async function OverviewTab({
   ) as Partial<Record<CodeOptionId, string>>;
 
   return (
+    <OverviewTabView
+      analyticsHref={codeTabHref(slug, code.id, "analytics")}
+      code={code}
+      hrefs={hrefs}
+      landing={<LandingPagePanel codeId={code.id} />}
+      nfc={<NfcCard code={code} />}
+      plans={plans}
+      status={status}
+      week={sparklines.get(code.id) ?? []}
+    />
+  );
+}
+
+/**
+ * The Overview tab drawn from its data; one code's skeleton
+ * ([workspace]/codes/[id]/loading.tsx) renders it from a sample.
+ */
+export async function OverviewTabView({
+  code,
+  plans,
+  status,
+  hrefs,
+  week,
+  analyticsHref,
+  landing,
+  nfc,
+}: {
+  code: QrCodeView;
+  plans: CodeOptionPlans;
+  status: Record<CodeOptionId, boolean>;
+  /** Each option's place on the Settings tab; buttons without */
+  hrefs?: Partial<Record<CodeOptionId, string>>;
+  /** Daily scans, last 7 days */
+  week: number[];
+  analyticsHref: string;
+  /** The hosted page's panel (LandingPagePanel), for codes that open one */
+  landing?: ReactNode;
+  /** "Use with NFC" (NfcCard) */
+  nfc: ReactNode;
+}) {
+  const locale = await getAppLocale();
+  const t = await getAppTranslations("app.dashboard.codes.overviewTab");
+  const weekTotal = week.reduce((sum, value) => sum + value, 0);
+  const kind = code.kind === "page" ? "page" : "redirect";
+
+  return (
     <CodeOverview code={code}>
-      <LandingPagePanel codeId={code.id} />
+      {landing}
       <PageSection
         action={
           <Button asChild className="-my-1" size="sm" variant="ghost">
-            <Link href={codeTabHref(slug, code.id, "analytics")}>
+            <Link href={analyticsHref}>
               {t("viewAnalytics")}
               <ArrowRight className="rtl:-scale-x-100" />
             </Link>
@@ -117,7 +160,7 @@ export async function OverviewTab({
         </div>
       </PageSection>
       {/* NFC (feat/nfc) */}
-      <NfcCard code={code} />
+      {nfc}
       <PageSection title={t("options")}>
         <CodeOptionGrid
           className="xl:grid-cols-3"

@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@repo/design-system/components/ui/select";
 import { useLocale, useTranslations } from "next-intl";
-import { Suspense, useId, useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import {
   type CodeMarketingSettings,
   saveCodePixels,
@@ -27,7 +27,7 @@ import {
   type MarketingSettingsPromise,
   PanelCard,
   PanelError,
-  PanelFallback,
+  PanelSuspense,
   PlanLock,
 } from "./routing-panel";
 
@@ -273,10 +273,10 @@ export function PixelsPanel({
 }) {
   const t = useTranslations("app.dashboard.codes.pixelsPanel");
   return (
-    <Suspense fallback={<PanelFallback />}>
+    <PanelSuspense title={t("tracking")}>
       <MarketingSettingsGate settings={settings} title={t("tracking")}>
         {(data) => <PixelsEditor initial={data} plans={plans} />}
       </MarketingSettingsGate>
-    </Suspense>
+    </PanelSuspense>
   );
 }
