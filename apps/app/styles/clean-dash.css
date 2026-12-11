@@ -34,6 +34,14 @@
   border-bottom: 1px solid var(--hc-line);
   background: var(--hc-bg);
 }
+/* In a skeleton (a loading.tsx drawing the page from a sample) the toolbar
+   neither pins nor paints its background: the skeleton's bars are drawn in
+   a layer beneath it, which its background would hide. Same box, so
+   nothing moves when the page arrives. */
+[aria-busy="true"] .qd-bar {
+  z-index: auto;
+  background: transparent;
+}
 /* From 768 px <main> scrolls, and a sticky box stops at its padding edge: pull it up by the frame's top padding
    (AppFrame's md:pt-10) so it pins right under the top bar with nothing showing through above it. */
 @media (min-width: 768px) {
