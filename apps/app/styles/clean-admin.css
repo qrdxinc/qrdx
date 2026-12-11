@@ -522,7 +522,8 @@ a.qad-chip:focus-visible {
   .qad-stack [data-slot="table-cell"]:not([data-label]) {
     grid-template-columns: minmax(0, 1fr);
   }
-  .qad-stack [data-slot="table-cell"]:is([data-primary], [data-actions])::before,
+  .qad-stack
+    [data-slot="table-cell"]:is([data-primary], [data-actions])::before,
   .qad-stack [data-slot="table-cell"]:not([data-label])::before {
     display: none;
   }
@@ -532,7 +533,12 @@ a.qad-chip:focus-visible {
   }
   .qad-stack [data-slot="table-cell"][data-actions] {
     width: auto;
+    justify-items: start;
     padding-top: 8px;
+  }
+  /* A value's own parts (a link and its second line) stay in the value's column. */
+  .qad-stack [data-slot="table-cell"][data-label] > * {
+    grid-column: 2;
   }
   .qad-stack [data-slot="table-cell"][data-actions]:empty {
     display: none;

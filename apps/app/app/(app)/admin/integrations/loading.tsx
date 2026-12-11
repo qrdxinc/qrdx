@@ -7,7 +7,13 @@ export default function IntegrationsLoading() {
       columns={["User", "Provider", "Status", "Last used", "Connected"]}
       description="Connected third-party accounts. Tokens are never shown. Open a user to disconnect a broken one."
       filters={[["All statuses", "active", "error"]]}
-      sample={["person18@people.example.net", "google-sheets", "active", "2026-12-10 09:12 UTC", "2026-11-02"]}
+      sample={[
+        "person18@people.example.net",
+        "google-sheets",
+        "active",
+        "2026-12-10 09:12 UTC",
+        "2026-11-02",
+      ]}
       title="Integrations"
     />
   );

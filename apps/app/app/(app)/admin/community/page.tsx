@@ -88,63 +88,70 @@ export default async function AdminCommunityPage({
         <Quiet>Nothing to review</Quiet>
       ) : (
         <div className={LIST_WRAP}>
-        <Table className={LIST_TABLE}>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Type</TableHead>
-              <TableHead>Creator</TableHead>
-              <TableHead className="text-end">Uses</TableHead>
-              <TableHead>Published</TableHead>
-              <ActionsHead />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {rows.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell className="max-w-[240px]" data-primary="">
-                  <Link
-                    className="block truncate font-medium hover:underline"
-                    href={itemPath(row.type, row.slug)}
-                  >
-                    {row.name}
-                  </Link>
-                  {row.description && (
-                    <span className="qad-sub">{row.description}</span>
-                  )}
-                </TableCell>
-                <TableCell data-label="Type">{TYPE_LABELS[row.type].one}</TableCell>
-                <TableCell data-label="Creator">
-                  {row.createdBy ? (
-                    <Link
-                      className="hover:underline"
-                      href={`/admin/users/${encodeURIComponent(row.createdBy)}`}
-                    >
-                      {row.handle ? `@${row.handle}` : row.displayName}
-                    </Link>
-                  ) : row.handle ? (
-                    `@${row.handle}`
-                  ) : (
-                    row.displayName
-                  )}
-                </TableCell>
-                <TableCell className="text-end tabular-nums" data-label="Uses">
-                  {formatNumber(row.useCount)}
-                </TableCell>
-                <TableCell data-label="Published">{formatDate(row.publishedAt)}</TableCell>
-                <TableCell className="qad-actions-col" data-actions="">
-                  <RowActions>
-                    <RemoveItemButton
-                      afterRemove="refresh"
-                      itemId={row.id}
-                      name={row.name}
-                    />
-                  </RowActions>
-                </TableCell>
+          <Table className={LIST_TABLE}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Name</TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead>Creator</TableHead>
+                <TableHead className="text-end">Uses</TableHead>
+                <TableHead>Published</TableHead>
+                <ActionsHead />
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {rows.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell className="max-w-[240px]" data-primary="">
+                    <Link
+                      className="block truncate font-medium hover:underline"
+                      href={itemPath(row.type, row.slug)}
+                    >
+                      {row.name}
+                    </Link>
+                    {row.description && (
+                      <span className="qad-sub">{row.description}</span>
+                    )}
+                  </TableCell>
+                  <TableCell data-label="Type">
+                    {TYPE_LABELS[row.type].one}
+                  </TableCell>
+                  <TableCell data-label="Creator">
+                    {row.createdBy ? (
+                      <Link
+                        className="hover:underline"
+                        href={`/admin/users/${encodeURIComponent(row.createdBy)}`}
+                      >
+                        {row.handle ? `@${row.handle}` : row.displayName}
+                      </Link>
+                    ) : row.handle ? (
+                      `@${row.handle}`
+                    ) : (
+                      row.displayName
+                    )}
+                  </TableCell>
+                  <TableCell
+                    className="text-end tabular-nums"
+                    data-label="Uses"
+                  >
+                    {formatNumber(row.useCount)}
+                  </TableCell>
+                  <TableCell data-label="Published">
+                    {formatDate(row.publishedAt)}
+                  </TableCell>
+                  <TableCell className="qad-actions-col" data-actions="">
+                    <RowActions>
+                      <RemoveItemButton
+                        afterRemove="refresh"
+                        itemId={row.id}
+                        name={row.name}
+                      />
+                    </RowActions>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       )}
 

@@ -707,9 +707,9 @@ export async function listAffiliatesForAdmin(
  * unpaid. The same counts listAffiliatesForAdmin's stats give, without
  * loading its lists.
  */
-export function countAffiliateQueue(now = new Date()): Promise<
-  Loaded<{ applications: number; withPayableBalance: number }>
-> {
+export function countAffiliateQueue(
+  now = new Date(),
+): Promise<Loaded<{ applications: number; withPayableBalance: number }>> {
   return whenReady(async () => {
     const [[pending], [payable]] = await Promise.all([
       db

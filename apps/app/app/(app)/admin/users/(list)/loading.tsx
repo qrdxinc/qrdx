@@ -6,7 +6,15 @@ export default function UsersLoading() {
     <AdminPageSkeleton
       columns={["Email", "Name", "Joined", "Plan", "AI uses", "Role", "Status"]}
       description="Search by email, name or id. Open a user for everything about their account and the support actions."
-      sample={["person22@people.example.net", "Noah Fischer 22", "2026-12-06", "Free", "6", "user", "Active"]}
+      sample={[
+        "person22@people.example.net",
+        "Noah Fischer 22",
+        "2026-12-06",
+        "Free",
+        "6",
+        "user",
+        "Active",
+      ]}
       search
       title="Users"
     />

@@ -26,7 +26,12 @@ import { Pager } from "../_components/pager";
 import { formatDate, formatNumber } from "../_lib/format";
 import { requireAdmin } from "../_lib/guard";
 import { CODE_SORT, type CodeSortKey } from "../_lib/list-orders";
-import { type ListSort, listHref, parseSort, sortParams } from "../_lib/list-sort";
+import {
+  type ListSort,
+  listHref,
+  parseSort,
+  sortParams,
+} from "../_lib/list-sort";
 import { adminMetadata } from "../_lib/metadata";
 import {
   type AdminCodeStatus,
@@ -202,7 +207,10 @@ export default async function AdminCodesPage({
                       <span className="qad-sub">Team code</span>
                     )}
                   </TableCell>
-                  <TableCell className="text-end tabular-nums" data-label="Scans">
+                  <TableCell
+                    className="text-end tabular-nums"
+                    data-label="Scans"
+                  >
                     {formatNumber(row.scanCount)}
                   </TableCell>
                   <TableCell data-label="Created">

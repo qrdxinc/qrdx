@@ -68,80 +68,84 @@ export default async function AdminAuditLogPage({
         <Quiet>{q ? "No matching entries" : "No admin actions yet"}</Quiet>
       ) : (
         <div className={LIST_WRAP}>
-        <Table className={LIST_TABLE}>
-          <TableHeader>
-            <TableRow>
-              <TableHead>When</TableHead>
-              <TableHead>Actor</TableHead>
-              <TableHead>Action</TableHead>
-              <TableHead>Target</TableHead>
-              <TableHead>Reason</TableHead>
-              <TableHead>Details</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {entries.map((row) => {
-              const { actorEmail, reason, subjectUserId, ...details } =
-                row.metadata ?? {};
-              const subject =
-                typeof subjectUserId === "string" ? subjectUserId : null;
-              return (
-                <TableRow key={row.id}>
-                  <TableCell className="whitespace-nowrap" data-primary="">
-                    {formatDateTime(row.createdAt)}
-                  </TableCell>
-                  <TableCell data-label="Actor">
-                    <Link
-                      className="hover:underline"
-                      href={userHref(row.actorUserId)}
-                    >
-                      {row.actorEmail ?? String(actorEmail ?? row.actorUserId)}
-                    </Link>
-                  </TableCell>
-                  <TableCell className="font-medium" data-label="Action">
-                    {row.action}
-                  </TableCell>
-                  <TableCell data-label="Target">
-                    {row.targetType === "user" && row.targetId ? (
+          <Table className={LIST_TABLE}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>When</TableHead>
+                <TableHead>Actor</TableHead>
+                <TableHead>Action</TableHead>
+                <TableHead>Target</TableHead>
+                <TableHead>Reason</TableHead>
+                <TableHead>Details</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {entries.map((row) => {
+                const { actorEmail, reason, subjectUserId, ...details } =
+                  row.metadata ?? {};
+                const subject =
+                  typeof subjectUserId === "string" ? subjectUserId : null;
+                return (
+                  <TableRow key={row.id}>
+                    <TableCell className="whitespace-nowrap" data-primary="">
+                      {formatDateTime(row.createdAt)}
+                    </TableCell>
+                    <TableCell data-label="Actor">
                       <Link
                         className="hover:underline"
-                        href={userHref(row.targetId)}
+                        href={userHref(row.actorUserId)}
                       >
-                        user:{row.targetId}
+                        {row.actorEmail ??
+                          String(actorEmail ?? row.actorUserId)}
                       </Link>
-                    ) : (
-                      <>
-                        {`${row.targetType}:${row.targetId ?? "—"}`}
-                        {subject && (
-                          <Link
-                            className="text-muted-foreground block text-xs hover:underline"
-                            href={userHref(subject)}
-                          >
-                            owner
-                          </Link>
-                        )}
-                      </>
-                    )}
-                  </TableCell>
-                  <TableCell className="max-w-[240px] text-sm" data-label="Reason">
-                    {typeof reason === "string" && reason ? (
-                      reason
-                    ) : (
-                      <span className="text-muted-foreground">—</span>
-                    )}
-                  </TableCell>
-                  <TableCell
-                    className="text-muted-foreground max-w-[320px] truncate font-mono text-xs"
-                    data-label="Details"
-                    title={JSON.stringify(details)}
-                  >
-                    {JSON.stringify(details)}
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
+                    </TableCell>
+                    <TableCell className="font-medium" data-label="Action">
+                      {row.action}
+                    </TableCell>
+                    <TableCell data-label="Target">
+                      {row.targetType === "user" && row.targetId ? (
+                        <Link
+                          className="hover:underline"
+                          href={userHref(row.targetId)}
+                        >
+                          user:{row.targetId}
+                        </Link>
+                      ) : (
+                        <>
+                          {`${row.targetType}:${row.targetId ?? "—"}`}
+                          {subject && (
+                            <Link
+                              className="text-muted-foreground block text-xs hover:underline"
+                              href={userHref(subject)}
+                            >
+                              owner
+                            </Link>
+                          )}
+                        </>
+                      )}
+                    </TableCell>
+                    <TableCell
+                      className="max-w-[240px] text-sm"
+                      data-label="Reason"
+                    >
+                      {typeof reason === "string" && reason ? (
+                        reason
+                      ) : (
+                        <span className="text-muted-foreground">—</span>
+                      )}
+                    </TableCell>
+                    <TableCell
+                      className="text-muted-foreground max-w-[320px] truncate font-mono text-xs"
+                      data-label="Details"
+                      title={JSON.stringify(details)}
+                    >
+                      {JSON.stringify(details)}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
         </div>
       )}
 

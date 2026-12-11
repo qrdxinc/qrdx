@@ -24,7 +24,12 @@ export const ADMIN_NAV_GROUPS: readonly {
   { label: null, hrefs: ["/admin"] },
   {
     label: "Moderation",
-    hrefs: ["/admin/abuse", "/admin/community", "/admin/themes", "/admin/codes"],
+    hrefs: [
+      "/admin/abuse",
+      "/admin/community",
+      "/admin/themes",
+      "/admin/codes",
+    ],
   },
   { label: "People", hrefs: ["/admin/users", "/admin/email"] },
   { label: "Money", hrefs: ["/admin/subscriptions", "/admin/affiliates"] },

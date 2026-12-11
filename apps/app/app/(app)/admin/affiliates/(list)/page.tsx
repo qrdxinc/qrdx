@@ -83,23 +83,23 @@ export default async function AdminAffiliatesPage({
       />
 
       <div className="qad-stackpage">
-      {!programOn && (
-        <p className="qad-notice" data-tone="warn">
-          The program is off on this server. It runs only where QRdx itself runs
-          (qrdx.dev, its previews and local dev) and needs Polar's{" "}
-          <code>POLAR_WEBHOOK_SECRET</code>.
-        </p>
-      )}
+        {!programOn && (
+          <p className="qad-notice" data-tone="warn">
+            The program is off on this server. It runs only where QRdx itself
+            runs (qrdx.dev, its previews and local dev) and needs Polar's{" "}
+            <code>POLAR_WEBHOOK_SECRET</code>.
+          </p>
+        )}
 
-      {!loaded.ready ? (
-        <p className="qad-notice" data-tone="warn">
-          The affiliate tables don't exist yet. Update the database schema first
-          (the <code>migrate</code> service with Docker,{" "}
-          <code>bun run db:push</code> otherwise).
-        </p>
-      ) : (
-        <AffiliateLists list={loaded.value} />
-      )}
+        {!loaded.ready ? (
+          <p className="qad-notice" data-tone="warn">
+            The affiliate tables don't exist yet. Update the database schema
+            first (the <code>migrate</code> service with Docker,{" "}
+            <code>bun run db:push</code> otherwise).
+          </p>
+        ) : (
+          <AffiliateLists list={loaded.value} />
+        )}
       </div>
     </div>
   );
@@ -136,10 +136,7 @@ function AffiliateLists({ list }: { list: AdminAffiliateList }) {
           label="With a payable balance"
           value={formatNumber(stats.withPayableBalance)}
         />
-        <Figure
-          label="Sign-ups referred"
-          value={formatNumber(stats.signUps)}
-        />
+        <Figure label="Sign-ups referred" value={formatNumber(stats.signUps)} />
       </Figures>
 
       <PageSection
@@ -210,59 +207,63 @@ function AffiliateLists({ list }: { list: AdminAffiliateList }) {
           <Quiet>No approved affiliates yet.</Quiet>
         ) : (
           <div className={LIST_WRAP}>
-          <Table className={LIST_TABLE}>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Affiliate</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-end">Sign-ups</TableHead>
-                <TableHead className="text-end">Paying</TableHead>
-                <TableHead>Pending</TableHead>
-                <TableHead>Payable</TableHead>
-                <TableHead>Paid</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {affiliates.rows.map((row) => (
-                <TableRow key={row.id}>
-                  <TableCell className="max-w-56" data-primary="">
-                    <Link
-                      className="qad-link block truncate"
-                      href={detailHref(row.id)}
-                    >
-                      {row.email}
-                    </Link>
-                    <span className="qad-sub qad-mono">{row.code}</span>
-                  </TableCell>
-                  <TableCell data-label="Status">
-                    <Status
-                      tone={row.status === "approved" ? "ok" : "warn"}
-                    >
-                      {row.status}
-                    </Status>
-                    {!row.paypalEmail && row.status === "approved" && (
-                      <span className="qad-sub">no PayPal yet</span>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-end tabular-nums" data-label="Sign-ups">
-                    {formatNumber(row.signUps)}
-                  </TableCell>
-                  <TableCell className="text-end tabular-nums" data-label="Paying">
-                    {formatNumber(row.payingCustomers)}
-                  </TableCell>
-                  <TableCell data-label="Pending">
-                    <Money totals={row.totals.pending} />
-                  </TableCell>
-                  <TableCell data-label="Payable">
-                    <Money totals={row.totals.payable} />
-                  </TableCell>
-                  <TableCell data-label="Paid">
-                    <Money totals={row.totals.paid} />
-                  </TableCell>
+            <Table className={LIST_TABLE}>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Affiliate</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-end">Sign-ups</TableHead>
+                  <TableHead className="text-end">Paying</TableHead>
+                  <TableHead>Pending</TableHead>
+                  <TableHead>Payable</TableHead>
+                  <TableHead>Paid</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {affiliates.rows.map((row) => (
+                  <TableRow key={row.id}>
+                    <TableCell className="max-w-56" data-primary="">
+                      <Link
+                        className="qad-link block truncate"
+                        href={detailHref(row.id)}
+                      >
+                        {row.email}
+                      </Link>
+                      <span className="qad-sub qad-mono">{row.code}</span>
+                    </TableCell>
+                    <TableCell data-label="Status">
+                      <Status tone={row.status === "approved" ? "ok" : "warn"}>
+                        {row.status}
+                      </Status>
+                      {!row.paypalEmail && row.status === "approved" && (
+                        <span className="qad-sub">no PayPal yet</span>
+                      )}
+                    </TableCell>
+                    <TableCell
+                      className="text-end tabular-nums"
+                      data-label="Sign-ups"
+                    >
+                      {formatNumber(row.signUps)}
+                    </TableCell>
+                    <TableCell
+                      className="text-end tabular-nums"
+                      data-label="Paying"
+                    >
+                      {formatNumber(row.payingCustomers)}
+                    </TableCell>
+                    <TableCell data-label="Pending">
+                      <Money totals={row.totals.pending} />
+                    </TableCell>
+                    <TableCell data-label="Payable">
+                      <Money totals={row.totals.payable} />
+                    </TableCell>
+                    <TableCell data-label="Paid">
+                      <Money totals={row.totals.paid} />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           </div>
         )}
         <SectionPager list={affiliates} pageParam="page" params={pages} />

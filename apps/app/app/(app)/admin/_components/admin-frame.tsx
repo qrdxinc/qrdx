@@ -125,7 +125,11 @@ function AdminMenu({
     <div className="qa-col">
       <div className="qa-brand">
         <RailTip label="QRdx" rail={rail}>
-          <Link aria-label="QRdx, back to the app" className="qa-logo" href="/dashboard">
+          <Link
+            aria-label="QRdx, back to the app"
+            className="qa-logo"
+            href="/dashboard"
+          >
             <QrdxLogo aria-hidden />
           </Link>
         </RailTip>
@@ -234,7 +238,9 @@ function Crumb({ links }: { links: AdminNavLink[] }) {
       ? { label: "Search", href: "/admin/search" }
       : pathname === "/admin/confirm"
         ? { label: "Confirm it's you", href: "/admin/confirm" }
-        : links.find((item) => item.href !== "/admin" && isActive(pathname, item));
+        : links.find(
+            (item) => item.href !== "/admin" && isActive(pathname, item),
+          );
   return (
     <nav aria-label="Breadcrumb" className="qa-crumb">
       <ol>

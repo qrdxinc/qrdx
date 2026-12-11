@@ -52,57 +52,57 @@ export default async function AdminGrowthPage() {
       </ListBar>
 
       <div className="qad-stackpage">
-      <Panel
-        description="Each sign-up's channel is worked out on the server from the visit the account was made in (not the first visit ever). Accounts from before that was recorded are “unknown”."
-        id="signups"
-        title="Sign-ups by channel"
-      >
-        <Signups weeks={weeks} />
-      </Panel>
+        <Panel
+          description="Each sign-up's channel is worked out on the server from the visit the account was made in (not the first visit ever). Accounts from before that was recorded are “unknown”."
+          id="signups"
+          title="Sign-ups by channel"
+        >
+          <Signups weeks={weeks} />
+        </Panel>
 
-      <Panel
-        description={`Each step is counted on its own, as a share of the cohort. *Real scan is a heuristic: a scan of one of their codes more than ${REAL_SCAN_AFTER} after it was made (the creator's own test scans come right away). *Week 2 is approximate: a sign-in, session refresh, or code made or edited 7 to 14 days after signing up; a session keeps only its latest refresh. Grey: the cohort's window hasn't closed yet. Paid: an active or trialing subscription now.`}
-        id="activation"
-        title="Activation by weekly cohort"
-      >
-        <Activation now={now} weeks={weeks} />
-      </Panel>
+        <Panel
+          description={`Each step is counted on its own, as a share of the cohort. *Real scan is a heuristic: a scan of one of their codes more than ${REAL_SCAN_AFTER} after it was made (the creator's own test scans come right away). *Week 2 is approximate: a sign-in, session refresh, or code made or edited 7 to 14 days after signing up; a session keeps only its latest refresh. Grey: the cohort's window hasn't closed yet. Paid: an active or trialing subscription now.`}
+          id="activation"
+          title="Activation by weekly cohort"
+        >
+          <Activation now={now} weeks={weeks} />
+        </Panel>
 
-      <Panel
-        description={`Dynamic codes only (static codes aren't stored). *Real scans: more than ${REAL_SCAN_AFTER} after the code was made.`}
-        id="codes"
-        title="Codes and scans"
-      >
-        <CodesAndScans weeks={weeks} />
-      </Panel>
+        <Panel
+          description={`Dynamic codes only (static codes aren't stored). *Real scans: more than ${REAL_SCAN_AFTER} after the code was made.`}
+          id="codes"
+          title="Codes and scans"
+        >
+          <CodesAndScans weeks={weeks} />
+        </Panel>
 
-      <Panel
-        description="API keys and OAuth tokens of counted accounts. Usage counts have no accounts in them, so admins' own calls are included there."
-        id="developers"
-        title="Developers"
-      >
-        <div className="space-y-2">
-          <DeveloperAccounts />
-          <SubHeading>API, MCP and bot calls</SubHeading>
-          <DeveloperUsage weeks={weeks} />
-        </div>
-      </Panel>
+        <Panel
+          description="API keys and OAuth tokens of counted accounts. Usage counts have no accounts in them, so admins' own calls are included there."
+          id="developers"
+          title="Developers"
+        >
+          <div className="space-y-2">
+            <DeveloperAccounts />
+            <SubHeading>API, MCP and bot calls</SubHeading>
+            <DeveloperUsage weeks={weeks} />
+          </div>
+        </Panel>
 
-      <Panel
-        description="Downloads per week without the days a version was published (mirrors and scanners fetch every new version); in brackets, with them. From npm, read every 6 hours."
-        id="npm"
-        title="npm downloads"
-      >
-        <NpmDownloads now={now} weeks={weeks} />
-      </Panel>
+        <Panel
+          description="Downloads per week without the days a version was published (mirrors and scanners fetch every new version); in brackets, with them. From npm, read every 6 hours."
+          id="npm"
+          title="npm downloads"
+        >
+          <NpmDownloads now={now} weeks={weeks} />
+        </Panel>
 
-      <Panel
-        description={`Google Search Console for ${GSC_PROPERTY}.`}
-        id="search"
-        title="Search"
-      >
-        <SearchConsole now={now} weeks={weeks} />
-      </Panel>
+        <Panel
+          description={`Google Search Console for ${GSC_PROPERTY}.`}
+          id="search"
+          title="Search"
+        >
+          <SearchConsole now={now} weeks={weeks} />
+        </Panel>
       </div>
     </div>
   );

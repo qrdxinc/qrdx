@@ -9,7 +9,11 @@ import { notFound } from "next/navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
-  admin: { id: "u_admin", email: "admin@example.com", name: "Admin" } as null | {
+  admin: {
+    id: "u_admin",
+    email: "admin@example.com",
+    name: "Admin",
+  } as null | {
     id: string;
     email: string;
     name: string;
@@ -71,13 +75,21 @@ describe("record pages for unknown ids", () => {
   });
 
   it("has no loading.tsx above a record page", () => {
-    for (const dir of ["", "users", "affiliates", "users/[userId]", "affiliates/[affiliateId]"]) {
+    for (const dir of [
+      "",
+      "users",
+      "affiliates",
+      "users/[userId]",
+      "affiliates/[affiliateId]",
+    ]) {
       expect(existsSync(path.join(ADMIN_DIR, dir, "loading.tsx")), dir).toBe(
         false,
       );
     }
     // The lists keep theirs, beside their records rather than above them.
-    expect(existsSync(path.join(ADMIN_DIR, "users/(list)/loading.tsx"))).toBe(true);
+    expect(existsSync(path.join(ADMIN_DIR, "users/(list)/loading.tsx"))).toBe(
+      true,
+    );
     expect(
       existsSync(path.join(ADMIN_DIR, "affiliates/(list)/loading.tsx")),
     ).toBe(true);

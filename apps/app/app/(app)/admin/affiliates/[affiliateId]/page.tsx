@@ -88,8 +88,8 @@ export default async function AdminAffiliatePage({
       <div>
         <PageHeader title="Affiliate" />
         <p className="qad-notice" data-tone="warn">
-          The affiliate tables don't exist yet. Update the database schema
-          first (the <code>migrate</code> service with Docker,{" "}
+          The affiliate tables don't exist yet. Update the database schema first
+          (the <code>migrate</code> service with Docker,{" "}
           <code>bun run db:push</code> otherwise).
         </p>
       </div>
@@ -240,7 +240,10 @@ export default async function AdminAffiliatePage({
                           {commission.polarOrderId}
                         </span>
                       </TableCell>
-                      <TableCell className="tabular-nums" data-label="Commission">
+                      <TableCell
+                        className="tabular-nums"
+                        data-label="Commission"
+                      >
                         {formatMinorAmount(
                           commission.amount,
                           commission.currency,
@@ -330,7 +333,10 @@ export default async function AdminAffiliatePage({
                       >
                         {formatNumber(payout.commissionCount)}
                       </TableCell>
-                      <TableCell className="max-w-48 truncate" data-label="PayPal">
+                      <TableCell
+                        className="max-w-48 truncate"
+                        data-label="PayPal"
+                      >
                         {payout.paypalEmail ?? "—"}
                       </TableCell>
                       <TableCell

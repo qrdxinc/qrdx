@@ -67,52 +67,62 @@ export default async function AdminThemesPage({
         <Quiet>No themes</Quiet>
       ) : (
         <div className={LIST_WRAP}>
-        <Table className={LIST_TABLE}>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Owner</TableHead>
-              <TableHead className="text-end">Likes</TableHead>
-              <TableHead>Created</TableHead>
-              <TableHead>Published</TableHead>
-              <ActionsHead />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {themes.map((row) => (
-              <TableRow key={row.id}>
-                <TableCell className="max-w-[220px] truncate font-medium" data-primary="">
-                  {row.name}
-                </TableCell>
-                <TableCell data-label="Owner">
-                  <Link
-                    className="hover:underline"
-                    href={`/admin/users/${encodeURIComponent(row.ownerId)}`}
-                  >
-                    {row.ownerEmail}
-                  </Link>
-                </TableCell>
-                <TableCell className="text-end tabular-nums" data-label="Likes">
-                  {row.communityThemeId
-                    ? formatNumber(row.likeCount ?? 0)
-                    : "—"}
-                </TableCell>
-                <TableCell data-label="Created">{formatDate(row.createdAt)}</TableCell>
-                <TableCell data-label="Published">{formatDate(row.publishedAt)}</TableCell>
-                <TableCell className="qad-actions-col" data-actions="">
-                  {row.communityThemeId && (
-                    <RowActions>
-                      <RemoveThemeButton
-                        communityThemeId={row.communityThemeId}
-                        name={row.name}
-                      />
-                    </RowActions>
-                  )}
-                </TableCell>
+          <Table className={LIST_TABLE}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Name</TableHead>
+                <TableHead>Owner</TableHead>
+                <TableHead className="text-end">Likes</TableHead>
+                <TableHead>Created</TableHead>
+                <TableHead>Published</TableHead>
+                <ActionsHead />
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {themes.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell
+                    className="max-w-[220px] truncate font-medium"
+                    data-primary=""
+                  >
+                    {row.name}
+                  </TableCell>
+                  <TableCell data-label="Owner">
+                    <Link
+                      className="hover:underline"
+                      href={`/admin/users/${encodeURIComponent(row.ownerId)}`}
+                    >
+                      {row.ownerEmail}
+                    </Link>
+                  </TableCell>
+                  <TableCell
+                    className="text-end tabular-nums"
+                    data-label="Likes"
+                  >
+                    {row.communityThemeId
+                      ? formatNumber(row.likeCount ?? 0)
+                      : "—"}
+                  </TableCell>
+                  <TableCell data-label="Created">
+                    {formatDate(row.createdAt)}
+                  </TableCell>
+                  <TableCell data-label="Published">
+                    {formatDate(row.publishedAt)}
+                  </TableCell>
+                  <TableCell className="qad-actions-col" data-actions="">
+                    {row.communityThemeId && (
+                      <RowActions>
+                        <RemoveThemeButton
+                          communityThemeId={row.communityThemeId}
+                          name={row.name}
+                        />
+                      </RowActions>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       )}
 

@@ -7,7 +7,14 @@ export default function ThemesLoading() {
       columns={["Name", "Owner", "Likes", "Created", "Published", ""]}
       description="Removing a community theme unpublishes it (likes and tags are deleted); the owner's saved theme is kept."
       filters={[["Community", "All saved"]]}
-      sample={["Coffee brown 12", "person12@people.example.net", "24", "2026-11-20", "2026-11-21", "REMOVE"]}
+      sample={[
+        "Coffee brown 12",
+        "person12@people.example.net",
+        "24",
+        "2026-11-20",
+        "2026-11-21",
+        "REMOVE",
+      ]}
       title="Themes"
     />
   );

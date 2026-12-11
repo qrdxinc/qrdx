@@ -159,7 +159,12 @@ export default async function AdminUserDetailPage({
               </Link>
             ))}
           </nav>
-          <TabPanels email={email} profile={profile} tab={tab} userId={userId} />
+          <TabPanels
+            email={email}
+            profile={profile}
+            tab={tab}
+            userId={userId}
+          />
         </div>
       </RecordBody>
     </div>
@@ -245,7 +250,11 @@ function TabPanels({
   }
   return (
     <div className={grid}>
-      <Panel description="How they sign in" id="sign-in" title="Sign-in methods">
+      <Panel
+        description="How they sign in"
+        id="sign-in"
+        title="Sign-in methods"
+      >
         <SignInSection profile={profile} />
       </Panel>
       <Panel id="billing" title="Plan and billing">

@@ -36,31 +36,34 @@ export default async function AdminAiUsagePage() {
             <Quiet>No usage</Quiet>
           ) : (
             <div className={LIST_WRAP}>
-            <Table className={LIST_TABLE}>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>User</TableHead>
-                  <TableHead className="text-end">Generations</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {topUsers.map((row) => (
-                  <TableRow key={row.userId}>
-                    <TableCell data-primary="">
-                      <Link
-                        className="hover:underline"
-                        href={`/admin/users/${encodeURIComponent(row.userId)}`}
-                      >
-                        {row.email}
-                      </Link>
-                    </TableCell>
-                    <TableCell className="text-end tabular-nums" data-label="Generations">
-                      {formatNumber(row.total)}
-                    </TableCell>
+              <Table className={LIST_TABLE}>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>User</TableHead>
+                    <TableHead className="text-end">Generations</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {topUsers.map((row) => (
+                    <TableRow key={row.userId}>
+                      <TableCell data-primary="">
+                        <Link
+                          className="hover:underline"
+                          href={`/admin/users/${encodeURIComponent(row.userId)}`}
+                        >
+                          {row.email}
+                        </Link>
+                      </TableCell>
+                      <TableCell
+                        className="text-end tabular-nums"
+                        data-label="Generations"
+                      >
+                        {formatNumber(row.total)}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             </div>
           )}
         </PageSection>
@@ -70,32 +73,43 @@ export default async function AdminAiUsagePage() {
             <Quiet>No usage</Quiet>
           ) : (
             <div className={LIST_WRAP}>
-            <Table className={LIST_TABLE}>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Model</TableHead>
-                  <TableHead className="text-end">Requests</TableHead>
-                  <TableHead className="text-end">Prompt tokens</TableHead>
-                  <TableHead className="text-end">Completion tokens</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {byModel.map((row) => (
-                  <TableRow key={row.modelId}>
-                    <TableCell data-primary="">{row.modelId}</TableCell>
-                    <TableCell className="text-end tabular-nums" data-label="Requests">
-                      {formatNumber(row.total)}
-                    </TableCell>
-                    <TableCell className="text-end tabular-nums" data-label="Prompt tokens">
-                      {formatNumber(row.promptTokens)}
-                    </TableCell>
-                    <TableCell className="text-end tabular-nums" data-label="Completion tokens">
-                      {formatNumber(row.completionTokens)}
-                    </TableCell>
+              <Table className={LIST_TABLE}>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Model</TableHead>
+                    <TableHead className="text-end">Requests</TableHead>
+                    <TableHead className="text-end">Prompt tokens</TableHead>
+                    <TableHead className="text-end">
+                      Completion tokens
+                    </TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {byModel.map((row) => (
+                    <TableRow key={row.modelId}>
+                      <TableCell data-primary="">{row.modelId}</TableCell>
+                      <TableCell
+                        className="text-end tabular-nums"
+                        data-label="Requests"
+                      >
+                        {formatNumber(row.total)}
+                      </TableCell>
+                      <TableCell
+                        className="text-end tabular-nums"
+                        data-label="Prompt tokens"
+                      >
+                        {formatNumber(row.promptTokens)}
+                      </TableCell>
+                      <TableCell
+                        className="text-end tabular-nums"
+                        data-label="Completion tokens"
+                      >
+                        {formatNumber(row.completionTokens)}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
             </div>
           )}
         </PageSection>

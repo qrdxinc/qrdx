@@ -22,7 +22,12 @@ import { Pager } from "../../_components/pager";
 import { formatDate, formatNumber } from "../../_lib/format";
 import { requireAdmin } from "../../_lib/guard";
 import { USER_SORT, type UserSortKey } from "../../_lib/list-orders";
-import { type ListSort, listHref, parseSort, sortParams } from "../../_lib/list-sort";
+import {
+  type ListSort,
+  listHref,
+  parseSort,
+  sortParams,
+} from "../../_lib/list-sort";
 import { adminMetadata } from "../../_lib/metadata";
 import { listUsers, parsePage } from "../../_lib/queries";
 
@@ -114,7 +119,10 @@ export default async function AdminUsersPage({
                       {row.email}
                     </Link>
                   </TableCell>
-                  <TableCell className="max-w-[180px] truncate" data-label="Name">
+                  <TableCell
+                    className="max-w-[180px] truncate"
+                    data-label="Name"
+                  >
                     {row.name}
                   </TableCell>
                   <TableCell data-label="Joined">
@@ -131,7 +139,10 @@ export default async function AdminUsersPage({
                       <span className="text-muted-foreground">Free</span>
                     )}
                   </TableCell>
-                  <TableCell className="text-end tabular-nums" data-label="AI uses">
+                  <TableCell
+                    className="text-end tabular-nums"
+                    data-label="AI uses"
+                  >
                     {formatNumber(row.aiUsageCount)}
                   </TableCell>
                   <TableCell data-label="Role">{row.role ?? "user"}</TableCell>

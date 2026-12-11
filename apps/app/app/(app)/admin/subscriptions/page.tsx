@@ -25,7 +25,12 @@ import {
   SUBSCRIPTION_SORT,
   type SubscriptionSortKey,
 } from "../_lib/list-orders";
-import { type ListSort, listHref, parseSort, sortParams } from "../_lib/list-sort";
+import {
+  type ListSort,
+  listHref,
+  parseSort,
+  sortParams,
+} from "../_lib/list-sort";
 import { adminMetadata } from "../_lib/metadata";
 import {
   getEstimatedMrr,

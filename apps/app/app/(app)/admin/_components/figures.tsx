@@ -117,7 +117,9 @@ export function AttentionList({ items }: { items: AttentionItem[] }) {
               />
               <span className="min-w-0">
                 <span className="qad-todo-label">{item.label}</span>
-                {item.hint && <span className="qad-todo-hint">{item.hint}</span>}
+                {item.hint && (
+                  <span className="qad-todo-hint">{item.hint}</span>
+                )}
               </span>
               <span className="qad-todo-n">
                 {item.value.toLocaleString("en-US")}

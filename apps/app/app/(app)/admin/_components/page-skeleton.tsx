@@ -81,13 +81,11 @@ export function AdminPageSkeleton({
             </TableHeader>
             <TableBody>
               {Array.from({ length: rows }, (_, row) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: identical sample rows
                 <TableRow key={row}>
                   {sample.map((cell, index) => (
                     <TableCell
                       data-label={index === 0 ? undefined : columns[index]}
                       data-primary={index === 0 ? "" : undefined}
-                      // biome-ignore lint/suspicious/noArrayIndexKey: cells of a sample row
                       key={index}
                     >
                       {cell}

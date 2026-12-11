@@ -38,13 +38,13 @@ export default async function AdminOverviewPage() {
         description="Live counts from the database. Times are UTC. Every number opens the list behind it."
       />
       <div className="qad-stackpage">
-      <Part name="attention" skeleton={<AttentionSkeleton />}>
-        <NeedsAttention />
-      </Part>
+        <Part name="attention" skeleton={<AttentionSkeleton />}>
+          <NeedsAttention />
+        </Part>
 
-      <Part name="figures" skeleton={<FiguresSkeleton />}>
-        <OverviewFigures />
-      </Part>
+        <Part name="figures" skeleton={<FiguresSkeleton />}>
+          <OverviewFigures />
+        </Part>
 
         <Part name="charts" skeleton={<ChartsSkeleton />}>
           <Charts />
@@ -298,7 +298,10 @@ function ChartsView({
 }) {
   return (
     <div className="qd-grid qd-chart" data-cols="2">
-      <PageSection description="New users per day, last 30 days" title="Signups">
+      <PageSection
+        description="New users per day, last 30 days"
+        title="Signups"
+      >
         <DailyChart data={signupSeries} label="Signups" />
       </PageSection>
       <PageSection

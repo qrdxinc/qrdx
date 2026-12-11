@@ -187,11 +187,15 @@ describe("sorting a list", () => {
         dir: "desc",
       });
     }
-    expect(parseSort({ sort: "scans", dir: "up" }, CODE_SORT, "created")).toEqual(
-      { key: "scans", dir: "desc" },
-    );
     expect(
-      parseSort({ sort: ["periodEnd", "created"], dir: "desc" }, SUBSCRIPTION_SORT, "created"),
+      parseSort({ sort: "scans", dir: "up" }, CODE_SORT, "created"),
+    ).toEqual({ key: "scans", dir: "desc" });
+    expect(
+      parseSort(
+        { sort: ["periodEnd", "created"], dir: "desc" },
+        SUBSCRIPTION_SORT,
+        "created",
+      ),
     ).toEqual({ key: "periodEnd", dir: "desc" });
   });
 
@@ -214,10 +218,12 @@ describe("sorting a list", () => {
   });
 
   it("leaves the list's own order out of its URL", () => {
-    expect(sortParams({ key: "joined", dir: "desc" }, USER_SORT, "joined")).toEqual(
-      {},
-    );
-    expect(sortParams({ key: "joined", dir: "asc" }, USER_SORT, "joined")).toEqual({
+    expect(
+      sortParams({ key: "joined", dir: "desc" }, USER_SORT, "joined"),
+    ).toEqual({});
+    expect(
+      sortParams({ key: "joined", dir: "asc" }, USER_SORT, "joined"),
+    ).toEqual({
       sort: "joined",
       dir: "asc",
     });

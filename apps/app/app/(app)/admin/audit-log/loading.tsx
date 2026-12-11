@@ -6,7 +6,14 @@ export default function AuditLogLoading() {
     <AdminPageSkeleton
       columns={["When", "Actor", "Action", "Target", "Reason", "Details"]}
       description="Every action taken from this panel, with who did it and why."
-      sample={["2026-12-10 08:15 UTC", "noor@harborlane.example", "qr_code.disable", "qr_code:target_12", "Phishing", "{\"slug\":\"p000012\"}"]}
+      sample={[
+        "2026-12-10 08:15 UTC",
+        "noor@harborlane.example",
+        "qr_code.disable",
+        "qr_code:target_12",
+        "Phishing",
+        '{"slug":"p000012"}',
+      ]}
       search
       title="Audit Log"
     />
