@@ -344,7 +344,9 @@ export function BrandLogoGallery({
                                 value: formatCount(results.length, locale),
                               })}
                         </h3>
-                        <BrandGrid>{results.slice(0, shown).map(tile)}</BrandGrid>
+                        <BrandGrid>
+                          {results.slice(0, shown).map(tile)}
+                        </BrandGrid>
                         {results.length > shown && (
                           <ShowMore onClick={() => setShown((n) => n + PAGE)} />
                         )}
@@ -481,10 +483,7 @@ function BrandTile({
       type="button"
     >
       {sample ? (
-        <span
-          className="block aspect-square w-full"
-          skullet-block=""
-        />
+        <span className="block aspect-square w-full" skullet-block="" />
       ) : (
         <span
           className={cn(

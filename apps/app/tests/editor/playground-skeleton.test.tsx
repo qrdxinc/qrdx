@@ -12,10 +12,7 @@ import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import {
-  PageSkeleton,
-  SkeletonProvider,
-} from "@/components/clean/skeleton";
+import { PageSkeleton, SkeletonProvider } from "@/components/clean/skeleton";
 import {
   PlaygroundSkeleton,
   SkeletonScript,

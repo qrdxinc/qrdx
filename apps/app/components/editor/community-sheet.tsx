@@ -864,7 +864,10 @@ function CommunitySheetBody({
                     </ul>
                   </Skeleton>
                 ) : null}
-                <div className="flex min-h-8 justify-center pt-2" ref={sentinelRef} />
+                <div
+                  className="flex min-h-8 justify-center pt-2"
+                  ref={sentinelRef}
+                />
                 {searchCapped && (
                   <p className="text-muted-foreground pb-2 text-center text-xs">
                     {t("searchCoversTheFirstLength", { length: themes.length })}

@@ -11,6 +11,7 @@ import {
   type OfficialFrameIndexEntry,
 } from "qrdx";
 import * as React from "react";
+import { SkeletonBox } from "@/components/clean/skeleton";
 import {
   loadFrameCollection,
   loadFrameIndex,
@@ -24,7 +25,6 @@ import {
   upcomingOccasions,
   viewerHemisphere,
 } from "@/lib/frames/occasions";
-import { SkeletonBox } from "@/components/clean/skeleton";
 import { useFrameLibrary } from "@/lib/frames/use-frame-library";
 import { useNewFrames } from "../../frames/use-new-frames";
 import { OptionGrid, OptionTile } from "./option-tiles";

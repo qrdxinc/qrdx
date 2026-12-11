@@ -33,11 +33,11 @@ import { ArrowSwapVertical, ExportSquare, InfoCircle } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { toast } from "sonner";
+import { Skeleton } from "@/components/clean/skeleton";
 import {
   IntegrationLogo,
   logoForIntegration,
 } from "@/components/sections/integrations/integration-logo";
-import { Skeleton } from "@/components/clean/skeleton";
 import { apiFetch } from "@/lib/api-fetch";
 import { useDubIntegration } from "@/lib/hooks/use-dub-integration";
 import { useIntegrationAvailability } from "@/lib/hooks/use-integration-availability";
@@ -397,108 +397,106 @@ export function DubshForm() {
             <Label className="text-xs">{t("dubShortLink")}</Label>
             {/* The picker as it will be once the links are in, as bars */}
             <Skeleton label={t("loadingYourDubLinks")} loading={isLoading}>
-                <Popover open={open} onOpenChange={setOpen}>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant="outline"
-                      role="combobox"
-                      aria-expanded={open}
-                      className={cn(
-                        "w-full justify-between",
-                        errors.shortUrl && "border-destructive",
-                      )}
-                    >
-                      {selectedLink ? (
-                        <span className="flex items-center gap-2 truncate">
-                          <span className="font-mono text-xs">
-                            {selectedLink.domain}/{selectedLink.key}
+              <Popover open={open} onOpenChange={setOpen}>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    role="combobox"
+                    aria-expanded={open}
+                    className={cn(
+                      "w-full justify-between",
+                      errors.shortUrl && "border-destructive",
+                    )}
+                  >
+                    {selectedLink ? (
+                      <span className="flex items-center gap-2 truncate">
+                        <span className="font-mono text-xs">
+                          {selectedLink.domain}/{selectedLink.key}
+                        </span>
+                        {selectedLink.clicks !== undefined && (
+                          <span className="text-muted-foreground text-xs">
+                            {t("clicksClicks", { clicks: selectedLink.clicks })}
                           </span>
-                          {selectedLink.clicks !== undefined && (
-                            <span className="text-muted-foreground text-xs">
-                              {t("clicksClicks", { clicks: selectedLink.clicks })}
-                            </span>
-                          )}
-                        </span>
-                      ) : (
-                        <span className="text-muted-foreground">
-                          {t("selectAShortLink")}
-                        </span>
-                      )}
-                      <ArrowSwapVertical className="ms-2 size-4 shrink-0 opacity-50" />
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-[400px] p-0">
-                    <Command>
-                      <CommandInput placeholder={t("searchLinks")} />
-                      <CommandList>
-                        <CommandEmpty>{t("noLinksFound")}</CommandEmpty>
-                        <CommandGroup>
-                          {links.map((link) => {
-                            const fullUrl = buildShortUrl(link.domain, link.key);
-                            const isSelected = dubshData.shortUrl === fullUrl;
+                        )}
+                      </span>
+                    ) : (
+                      <span className="text-muted-foreground">
+                        {t("selectAShortLink")}
+                      </span>
+                    )}
+                    <ArrowSwapVertical className="ms-2 size-4 shrink-0 opacity-50" />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-[400px] p-0">
+                  <Command>
+                    <CommandInput placeholder={t("searchLinks")} />
+                    <CommandList>
+                      <CommandEmpty>{t("noLinksFound")}</CommandEmpty>
+                      <CommandGroup>
+                        {links.map((link) => {
+                          const fullUrl = buildShortUrl(link.domain, link.key);
+                          const isSelected = dubshData.shortUrl === fullUrl;
 
-                            return (
-                              <CommandItem
-                                key={link.id}
-                                value={`${link.domain}/${link.key} ${link.url}`}
-                                onSelect={() => {
-                                  setDubshData({
-                                    shortUrl: fullUrl,
-                                    source: "dub-selected",
-                                    dubLinkId: link.id,
-                                    domain: link.domain,
-                                    key: link.key,
-                                    destinationUrl: link.url,
-                                    qrCodeUrl: link.qrCode,
-                                  });
-                                  setOpen(false);
-                                }}
-                                className="flex items-center justify-between"
-                              >
-                                <div className="flex items-center gap-2">
-                                  <Check
-                                    className={cn(
-                                      "size-4",
-                                      isSelected ? "opacity-100" : "opacity-0",
-                                    )}
-                                  />
-                                  <div className="flex flex-col">
-                                    <span className="font-mono text-sm">
-                                      {link.domain}/{link.key}
-                                    </span>
-                                    <span className="max-w-[300px] truncate text-muted-foreground text-xs">
-                                      {link.url}
-                                    </span>
-                                  </div>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                  {link.clicks !== undefined && (
-                                    <span className="text-muted-foreground text-xs">
-                                      {link.clicks}
-                                    </span>
+                          return (
+                            <CommandItem
+                              key={link.id}
+                              value={`${link.domain}/${link.key} ${link.url}`}
+                              onSelect={() => {
+                                setDubshData({
+                                  shortUrl: fullUrl,
+                                  source: "dub-selected",
+                                  dubLinkId: link.id,
+                                  domain: link.domain,
+                                  key: link.key,
+                                  destinationUrl: link.url,
+                                  qrCodeUrl: link.qrCode,
+                                });
+                                setOpen(false);
+                              }}
+                              className="flex items-center justify-between"
+                            >
+                              <div className="flex items-center gap-2">
+                                <Check
+                                  className={cn(
+                                    "size-4",
+                                    isSelected ? "opacity-100" : "opacity-0",
                                   )}
-                                  <ExportSquare className="size-3 text-muted-foreground" />
+                                />
+                                <div className="flex flex-col">
+                                  <span className="font-mono text-sm">
+                                    {link.domain}/{link.key}
+                                  </span>
+                                  <span className="max-w-[300px] truncate text-muted-foreground text-xs">
+                                    {link.url}
+                                  </span>
                                 </div>
-                              </CommandItem>
-                            );
-                          })}
-                        </CommandGroup>
-                      </CommandList>
-                    </Command>
-                  </PopoverContent>
-                </Popover>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                {link.clicks !== undefined && (
+                                  <span className="text-muted-foreground text-xs">
+                                    {link.clicks}
+                                  </span>
+                                )}
+                                <ExportSquare className="size-3 text-muted-foreground" />
+                              </div>
+                            </CommandItem>
+                          );
+                        })}
+                      </CommandGroup>
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
             </Skeleton>
             {errors.shortUrl && (
-              <p className="text-destructive text-[11px]">
-                {errors.shortUrl}
-              </p>
+              <p className="text-destructive text-[11px]">{errors.shortUrl}</p>
             )}
             {!errors.shortUrl && selectedLink && (
               <p className="text-muted-foreground text-[11px]">
                 {t("scansGoToUrl", { url: selectedLink.url })}
               </p>
             )}
-            </div>
+          </div>
         </TabsContent>
 
         <TabsContent value="manual">{manualForm}</TabsContent>

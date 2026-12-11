@@ -71,8 +71,8 @@ import { codeTabHref } from "@/app/(app)/dashboard/codes/_lib/code-tabs";
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { PanelFallback } from "@/app/(app)/dashboard/codes/[id]/_components/routing-panel";
 import type { ShellData } from "@/components/app-shell/shell-data";
-import { Skeleton } from "@/components/clean/skeleton";
 import { useAvailability } from "@/components/availability-provider";
+import { Skeleton } from "@/components/clean/skeleton";
 import { CopyButton } from "@/components/copy-button";
 import { AccountSourcePicker } from "@/components/data-connections/source-picker";
 import {
@@ -1243,34 +1243,32 @@ export default function CodeBuilderModal({
       >
         {(items: PageTypeItem[]) => (
           <div className="grid gap-2 sm:grid-cols-2">
-            {items.map(
-                (item) => {
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      className="hover:bg-muted/60 focus-visible:ring-ring/50 flex items-start gap-3 rounded-lg border p-3 text-start transition-colors outline-none focus-visible:ring-[3px]"
-                      key={item.type}
-                      onClick={() => {
-                        setOpen(false);
-                        onChoosePageType(item.type, fields.style);
-                      }}
-                      type="button"
-                    >
-                      <span className="bg-muted/40 text-foreground/80 flex size-9 shrink-0 items-center justify-center rounded-md border">
-                        <Icon className="size-4.5" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-medium">
-                          {item.label}
-                        </span>
-                        <span className="text-muted-foreground block text-xs leading-snug">
-                          {item.description}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                },
-            )}
+            {items.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  className="hover:bg-muted/60 focus-visible:ring-ring/50 flex items-start gap-3 rounded-lg border p-3 text-start transition-colors outline-none focus-visible:ring-[3px]"
+                  key={item.type}
+                  onClick={() => {
+                    setOpen(false);
+                    onChoosePageType(item.type, fields.style);
+                  }}
+                  type="button"
+                >
+                  <span className="bg-muted/40 text-foreground/80 flex size-9 shrink-0 items-center justify-center rounded-md border">
+                    <Icon className="size-4.5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-medium">
+                      {item.label}
+                    </span>
+                    <span className="text-muted-foreground block text-xs leading-snug">
+                      {item.description}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
         )}
       </Skeleton>
