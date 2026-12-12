@@ -3,7 +3,8 @@
 // at the end, with a fixed viewport at 2x, animations off and the caret
 // hidden, so two runs of a job give the same picture.
 import { readFileSync, statSync } from "node:fs";
-import { API_BASE_URL, CANONICAL_ORIGIN } from "@repo/config";
+import { API_BASE_URL, CANONICAL_HOST, CANONICAL_ORIGIN } from "@repo/config";
+import { toSVGString } from "qrdx/core";
 import { launch, PAGE_HELPERS, sleep } from "../../../app/e2e/cdp.mjs";
 import type { Box, Driver, Theme } from "./types";
 
@@ -72,6 +73,8 @@ export class Browser {
   readonly ws: string;
   private motion = false;
   private theme: Theme = "light";
+  /** The init script that stores the theme before each page's own scripts run. */
+  private themeScript?: string;
 
   readonly driver: Driver;
 
@@ -115,6 +118,11 @@ export class Browser {
       timezoneId: "Europe/Lisbon",
     });
     await page.cdp.send("Emulation.setLocaleOverride", { locale: "en-US" });
+    // No seasonal layer (snow, holiday pieces, holiday styles first): the app's
+    // own `?season=off` preview, remembered for the tab (lib/seasonal.ts).
+    await page.cdp.send("Page.addScriptToEvaluateOnNewDocument", {
+      source: `try { sessionStorage.setItem("qrdx:season-override", "off"); } catch {}`,
+    });
     const browser = new Browser(page, options);
     await browser.setViewport(
       width,
@@ -155,9 +163,36 @@ export class Browser {
     }
   }
 
-  /** Light or dark, through the OS preference (the app's theme setting is "system"). */
+  /**
+   * Light or dark: the OS preference, and the theme picked the way a person
+   * picks it (next-themes' stored choice, as Preferences saves it), because
+   * the signed-in app starts dark whatever the OS says. Every page opened
+   * from now on starts in it (an init script, so the first paint is right
+   * even after a job clears storage), and the open page is told through a
+   * storage event, so it switches in place.
+   */
   async setTheme(theme: Theme): Promise<void> {
     this.theme = theme;
+    if (this.themeScript) {
+      await this.page.cdp
+        .send("Page.removeScriptToEvaluateOnNewDocument", {
+          identifier: this.themeScript,
+        })
+        .catch(() => undefined);
+    }
+    const { identifier } = (await this.page.cdp.send(
+      "Page.addScriptToEvaluateOnNewDocument",
+      {
+        source: `try { localStorage.setItem("theme", ${JSON.stringify(theme)}); } catch {}`,
+      },
+    )) as { identifier: string };
+    this.themeScript = identifier;
+    await this.page
+      .evaluate(
+        `(theme) => { try { localStorage.setItem("theme", theme); window.dispatchEvent(new StorageEvent("storage", { key: "theme", newValue: theme })); } catch {} return true; }`,
+        theme,
+      )
+      .catch(() => undefined);
     await this.page.cdp.send("Emulation.setEmulatedMedia", {
       features: [
         { name: "prefers-color-scheme", value: theme },
@@ -204,10 +239,12 @@ export class Browser {
     const since = statSync(devLog).size;
     await this.page.goto(`${this.baseUrl}/sign-in`, { wait: 1500 });
     await this.settle();
-    await this.driver.waitText("Email me a code", 60_000);
+    await this.driver.waitFor(
+      `() => !!(window.__e2e && window.__e2e.byLabel("Email address"))`,
+      60_000,
+    );
     await this.driver.rejectCookies();
-    await this.driver.fill("Email address", email);
-    await this.driver.click("button", "Email me a code", { exact: true });
+    await requestSignInCode(this.driver, email);
     const pattern = new RegExp(
       `sign-in code for ${email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}: (\\d{6})`,
     );
@@ -279,25 +316,52 @@ export class Browser {
    * The app writes its own address into some screens (a referral link, the
    * client portal's address, a redirect URI). On qrdx.dev that address is
    * qrdx.dev; here it is the local capture server, which no reader has.
-   * Shown as qrdx.dev, the picture is the screen a reader gets.
+   * Shown as qrdx.dev, the picture is the screen a reader gets. That covers
+   * the bare host too, and the code for this deployment's home beside the
+   * account pages (components/clean/account-frame.tsx), drawn again for
+   * qrdx.dev by the real engine with that frame's props.
    */
   async showProductionOrigin(): Promise<void> {
+    const localHost = new URL(this.baseUrl).host;
+    const homeCode = toSVGString({
+      value: `${CANONICAL_ORIGIN}/`,
+      size: 220,
+      bgColor: "#ffffff",
+      fgColor: "#0b0b0c",
+      margin: 2,
+      // QR_DEFAULTS in apps/app/lib/qr-image-url.ts (not importable here: it reads the app's env).
+      level: "Q",
+      bodyPattern: "square",
+      cornerEyePattern: "square",
+      cornerEyeDotPattern: "square",
+    });
     await this.page.evaluate(
-      `(local, live, api) => {
+      `(local, live, api, localHost, liveHost, homeCode) => {
         // The API first: on qrdx.dev it has its own host (lib/api-keys/shared.ts).
-        const fix = (text) => text.replaceAll(local + "/api/v1", api).replaceAll(local, live);
+        const fix = (text) => text.replaceAll(local + "/api/v1", api).replaceAll(local, live).replaceAll(localHost, liveHost);
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-          if (node.nodeValue.includes(local)) node.nodeValue = fix(node.nodeValue);
+          if (node.nodeValue.includes(localHost)) node.nodeValue = fix(node.nodeValue);
         }
         for (const field of document.querySelectorAll("input, textarea")) {
-          if (field.value.includes(local)) field.value = fix(field.value);
+          if (field.value.includes(localHost)) field.value = fix(field.value);
+        }
+        for (const svg of document.querySelectorAll('svg[aria-label="' + localHost + '"]')) {
+          const next = new DOMParser().parseFromString(homeCode, "image/svg+xml").documentElement;
+          for (const name of ["class", "style", "width", "height", "role"]) {
+            if (svg.hasAttribute(name)) next.setAttribute(name, svg.getAttribute(name));
+          }
+          next.setAttribute("aria-label", liveHost);
+          svg.replaceWith(next);
         }
         return true;
       }`,
       this.baseUrl,
       CANONICAL_ORIGIN,
       API_BASE_URL,
+      localHost,
+      CANONICAL_HOST,
+      homeCode,
     );
   }
 
@@ -440,10 +504,11 @@ export class Browser {
         await sleep(this.motion ? 250 : 120);
       },
       waitText: async (text, timeout = 20_000) => {
-        await this.page.waitFor(`(t) => document.body.innerText.includes(t)`, {
-          timeout,
-          args: [text] as never[],
-        });
+        // Any case: innerText follows text-transform, and the app sets buttons and labels in capitals.
+        await this.page.waitFor(
+          `(t) => document.body.innerText.toLowerCase().includes(t.toLowerCase())`,
+          { timeout, args: [text] as never[] },
+        );
       },
       waitFor: async (fn, timeout = 20_000) => {
         await this.page.waitFor(fn, { timeout });
@@ -454,7 +519,7 @@ export class Browser {
           .waitFor(
             `() => {
             const text = document.body.innerText;
-            if (/Checking scan|Loading…|Loading...|Saving…/.test(text)) return false;
+            if (/Checking scan|Loading…|Loading...|Saving…/i.test(text)) return false;
             return !document.querySelector('[aria-busy="true"]');
           }`,
             { timeout },
@@ -516,6 +581,41 @@ export class Browser {
         await sleep(150);
       },
     };
+  }
+}
+
+/**
+ * The sign-in page's email step up to "Check your email". Its button says
+ * "Continue" where the address can lead to SSO or a passkey ("Email me a
+ * code" elsewhere), and an address with a passkey gets its passkey step
+ * first: the code is under "Try another way".
+ */
+export async function requestSignInCode(page: Driver, email: string) {
+  await page.waitFor(
+    `() => !!(window.__e2e && window.__e2e.byLabel("Email address"))`,
+    60_000,
+  );
+  await page.fill("Email address", email);
+  const hasButton = (name: string) =>
+    page.evaluate<boolean>(
+      `(name) => !!window.__e2e.byRole("button", name, { exact: true })`,
+      name,
+    );
+  if (await hasButton("Email me a code")) {
+    await page.click("button", "Email me a code", { exact: true });
+    return;
+  }
+  await page.click("button", "Continue", { exact: true });
+  await page.waitFor(
+    `() => document.body.innerText.toLowerCase().includes("check your email") || !!window.__e2e.byRole("button", "Try another way", { exact: true })`,
+    30_000,
+  );
+  if (await hasButton("Try another way")) {
+    await page.click("button", "Try another way", { exact: true });
+    await page.waitFor(
+      `() => !!window.__e2e.byRole("button", "Email me a code", { exact: true })`,
+    );
+    await page.click("button", "Email me a code", { exact: true });
   }
 }
 
