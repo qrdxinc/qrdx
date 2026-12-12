@@ -949,9 +949,9 @@ export const JOBS: Job[] = [
     route: "/settings/account",
     viewport: TALL,
     steps: async (page) => {
-      await page.scrollTo("text", "Two-step verification");
-      await page.scrollWindow(
-        await page.evaluate<number>(`() => window.scrollY - 140`),
+      // The section's heading in the page, not its link in "On this page".
+      await page.evaluate(
+        `() => { const heading = [...document.querySelectorAll("main h2, main h3")].find((h) => window.__e2e.visible(h) && window.__e2e.norm(h.textContent) === "two-step verification"); if (!heading) throw new Error("No Two-step verification heading"); heading.scrollIntoView({ block: "start", behavior: "instant" }); window.scrollBy({ top: -140, behavior: "instant" }); return true; }`,
       );
       await page.pause(300);
     },
@@ -1158,21 +1158,6 @@ export const JOBS: Job[] = [
     focus: {
       find: "css",
       name: '[role="menu"], [role="dialog"], [role="listbox"]',
-    },
-  },
-  {
-    kind: "shot",
-    id: "playground-dynamic-on",
-    look: "window",
-    title: "Dynamic picked",
-    alt: "The playground's Content step after picking Dynamic: under the Static or Dynamic choice, the code's short link with a copy button, Save design to code, Link options and Scans & settings, and the preview now encodes the short link.",
-    pages: ["/docs/help/dynamic-codes/create"],
-    route: "/playground",
-    steps: async (page) => {
-      await playgroundWithLink(page);
-      await page.click("button", "Dynamic");
-      await page.pause(1500);
-      await page.waitQuiet();
     },
   },
   {
@@ -1401,7 +1386,7 @@ export const JOBS: Job[] = [
     id: "pricing-page",
     look: "window",
     title: "The pricing page",
-    alt: "The pricing page in US$: the Monthly and Yearly choice, links to see the prices in rupees or euros, and the Free, Pro, Business and Enterprise plans side by side with Start free, Upgrade to Pro, Upgrade to Business and Contact us.",
+    alt: "The pricing page in US$: the Monthly and Yearly choice, the currency choice of US$, euros for the EU and EEA, or rupees for India, and the Free, Pro, Business and Enterprise plans side by side with Start free, Upgrade to Pro, Upgrade to Business and Contact us.",
     pages: ["/docs/help/account-and-billing/change-plan"],
     // The pricing page belongs to the marketing site, which isn't in this
     // repository (the app redirects /pricing there): the public page, read
@@ -1608,9 +1593,25 @@ export const JOBS: Job[] = [
       await page.waitText("Authorize");
     },
   },
-  // The two below create something (a key, an endpoint) to show the dialog
-  // that follows. They run last; reseed (`shots:db seed`) before the next
-  // full run so the lists are the seed's again.
+  // The three below create something (a dynamic code, a key, an endpoint)
+  // to show the screen that follows. They run last; reseed (`shots:db seed`)
+  // before the next full run so the lists, counts and audit log are the
+  // seed's again.
+  {
+    kind: "shot",
+    id: "playground-dynamic-on",
+    look: "window",
+    title: "Dynamic picked",
+    alt: "The playground's Content step after picking Dynamic: under the Static or Dynamic choice, the code's short link with a copy button, Save design to code, Link options and Scans & settings, and the preview now encodes the short link.",
+    pages: ["/docs/help/dynamic-codes/create"],
+    route: "/playground",
+    steps: async (page) => {
+      await playgroundWithLink(page);
+      await page.click("button", "Dynamic");
+      await page.pause(1500);
+      await page.waitQuiet();
+    },
+  },
   {
     kind: "shot",
     id: "api-key-copy-dialog",
