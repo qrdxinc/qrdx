@@ -7,9 +7,18 @@
 // (lib/affiliates/rules.ts) and never read as a referral: an affiliate can't
 // be credited for the people a plugin or bot sends.
 
-/** The browser, design-tool and Google Workspace plugins (plugins/*). */
+/**
+ * The browser, design-tool and Google Workspace plugins (plugins/*). The
+ * browser extension tags its links with the browser it runs in
+ * (plugins/chrome/src/playground-link.ts, BROWSER_REFS).
+ */
 export const PLUGIN_REFS = [
   "chrome-extension",
+  "edge-extension",
+  "brave-extension",
+  "opera-extension",
+  "firefox-extension",
+  "safari-extension",
   "figma-plugin",
   "canva-app",
   "raycast-extension",

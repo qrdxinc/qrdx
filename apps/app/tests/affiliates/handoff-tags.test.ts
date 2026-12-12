@@ -28,6 +28,7 @@ import {
   SITE_REFS,
 } from "@/lib/analytics/handoff-tags";
 import { PLAYGROUND_REF as CANVA_REF } from "../../../../plugins/canva/src/playground-link";
+import { BROWSER_REFS } from "../../../../plugins/chrome/src/playground-link";
 import { PLAYGROUND_REF as FIGMA_REF } from "../../../../plugins/figma/src/playground-link";
 import { PLAYGROUND_REF as RAYCAST_REF } from "../../../../plugins/raycast/src/playground-link";
 
@@ -50,14 +51,9 @@ describe("QRdx's own ref tags", () => {
       ]),
     );
     // The plugins can't import the app: their copies must match.
-    for (const ref of [CANVA_REF, FIGMA_REF, RAYCAST_REF]) {
+    for (const ref of [CANVA_REF, FIGMA_REF, RAYCAST_REF, ...BROWSER_REFS]) {
       expect(PLUGIN_REFS).toContain(ref);
     }
-    const chrome = readFileSync(
-      join(repo, "plugins/chrome/src/popup.tsx"),
-      "utf8",
-    );
-    expect(chrome).toContain("?ref=chrome-extension");
     const notFound = readFileSync(
       join(repo, "apps/app/components/not-found-screen.tsx"),
       "utf8",

@@ -1,6 +1,7 @@
 import { copyQRCodeToClipboard, downloadQRCode, QRCodeSVG } from "qrdx";
 import { memo, StrictMode, useEffect, useId, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { type BrowserRef, browserRef, playgroundLink } from "./playground-link";
 import {
   buildQRProps,
   byteLength,
@@ -22,9 +23,6 @@ import {
   takePendingValue,
 } from "./storage";
 
-const PLAYGROUND_URL = "https://qrdx.dev/playground?ref=chrome-extension";
-// The playground's limit for a link it opens with (apps/app/lib/playground-links.ts).
-const MAX_LINK_URL_LENGTH = 2048;
 const PREVIEW_SIZE = 192;
 const THUMB_SIZE = 56;
 const THUMB_VALUE = "https://qrdx.dev";
@@ -55,26 +53,21 @@ function fileStem(text: string) {
   return hostname ? `qrdx-${hostname.replace(/^www\./, "")}` : "qrdx-qr-code";
 }
 
-/**
- * The playground, opened with this code's web address when it is one
- * (http or https, no user name or password). The address goes after the
- * `#`, which browsers never send to a server; selected text and anything
- * else that isn't a web address are never passed.
- */
-function playgroundLink(text: string) {
-  if (text.length > MAX_LINK_URL_LENGTH || !URL.canParse(text)) {
-    return PLAYGROUND_URL;
-  }
-  const url = new URL(text);
-  const webAddress =
-    (url.protocol === "http:" || url.protocol === "https:") &&
-    url.hostname !== "" &&
-    url.username === "" &&
-    url.password === "";
-  return webAddress
-    ? `${PLAYGROUND_URL}#${new URLSearchParams({ url: url.href })}`
-    : PLAYGROUND_URL;
+/** The ref tag for this browser, from what it says about itself. */
+function currentBrowserRef(): BrowserRef {
+  const nav = navigator as Navigator & {
+    brave?: unknown;
+    userAgentData?: { brands?: { brand: string }[] };
+  };
+  return browserRef({
+    userAgent: nav.userAgent,
+    brands: nav.userAgentData?.brands,
+    brave: "brave" in nav,
+    protocol: location.protocol,
+  });
 }
+
+const BROWSER_REF = currentBrowserRef();
 
 function errorMessage(action: Action, error: unknown) {
   if (action === "copy") {
@@ -177,7 +170,7 @@ function Generator({
         <h1>QRdx</h1>
         <a
           className="link"
-          href={playgroundLink(text)}
+          href={playgroundLink(text, BROWSER_REF)}
           rel="noreferrer"
           target="_blank"
         >

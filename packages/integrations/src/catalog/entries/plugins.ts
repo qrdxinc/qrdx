@@ -23,6 +23,7 @@ export const plugins: IntegrationCatalogEntry[] = [
     description: [
       "The extension shows a QR code for the page you're on. Edit the value, pick one of 12 style presets, set colors and size, then download a PNG or SVG, copy the image, or open it in QRdx.",
       "Right-click a link, an image or selected text to get its QR code. Everything runs in your browser; nothing is sent anywhere.",
+      "Brave, Microsoft Edge and Opera run the same extension and offer to add it from its Chrome Web Store listing.",
     ],
     kind: "guide",
     surface: "plugins",
@@ -68,7 +69,16 @@ export const plugins: IntegrationCatalogEntry[] = [
           "Only activeTab, contextMenus and storage permissions; runs entirely in the browser.",
       },
     ],
-    keywords: ["browser", "extension", "tab", "context menu", "google"],
+    keywords: [
+      "browser",
+      "extension",
+      "tab",
+      "context menu",
+      "google",
+      "brave",
+      "edge",
+      "opera",
+    ],
     related: ["figma", "raycast", "react"],
   },
   {
