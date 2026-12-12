@@ -561,6 +561,8 @@
     "toolLabel": "เครื่องสแกน QR Code",
     "formatsEyebrow": "รูปแบบ",
     "readsTitle": "อ่านอะไรได้บ้าง",
+    "readsDescription": "รองรับ {count, number} รูปแบบ ตั้งแต่ QR Code ไปจนถึงบาร์โค้ดสินค้าปลีก อ่านโค้ดหลายอันในเฟรมหรือภาพเดียวพร้อมกันได้ และเนื้อหาแต่ละประเภทจะมีการดำเนินการของตัวเอง",
+    "formatsLine": "รูปแบบ: {formats}",
     "formatQr": "QR Code",
     "formatEan": "EAN-13 และ EAN-8",
     "formatUpc": "UPC-A และ UPC-E",
@@ -1314,19 +1316,43 @@
     "playground": "ลองใช้ใน Playground",
     "promptsEyebrow": "ลองเลย",
     "promptsTitle": "พรอมต์สำหรับเริ่มต้น",
-    "promptsDescription": "ทุกพรอมต์ใช้ความสามารถจริงของเครื่องมือ QRdx ทั้งสีและรูปทรง Wi-Fi รายชื่อติดต่อ อีเมล SMS และข้อมูลแผนที่ รวมถึงลิงก์ SVG, PNG, WebP, TIFF หรือ EPS เปิดใน assistant ของคุณหรือคัดลอกไปใช้ได้เลย",
+    "promptsDescription": "แต่ละตัวอย่างใช้สิ่งที่เครื่องมือทำได้จริง ได้แก่ สีและรูปทรง Wi-Fi รายชื่อติดต่อ อีเมล SMS และแผนที่ รวมถึงลิงก์ SVG, PNG, WebP, TIFF หรือ EPS",
     "howEyebrow": "วิธีการทำงาน",
     "howTitle": "3 ขั้นตอน แล้วสั่งได้เลย",
     "howDescription": "assistant ของคุณจะเรียกใช้เครื่องมือ QRdx ให้เอง คุณไม่ต้องยุ่งกับ API เลย",
     "setupEyebrow": "การตั้งค่า",
     "setupTitle": "เพิ่ม QRdx ในแอปของคุณ",
-    "setupDescription": "Claude และ ChatGPT ใช้ URL ของเซิร์ฟเวอร์เป็น custom connector ส่วน Claude Code, Cursor และ VS Code ใช้คำสั่งเดียวหรือค่า config ไม่กี่บรรทัด แอปที่รันได้เฉพาะเซิร์ฟเวอร์ในเครื่องให้เชื่อมต่อผ่าน mcp-remote",
+    "setupDescription": "Claude และ ChatGPT ใช้ URL ของเซิร์ฟเวอร์เป็น custom connector ส่วน Claude Code, Cursor และ VS Code ใช้คำสั่งหรือการตั้งค่าไม่กี่บรรทัด แอปที่ใช้ได้เฉพาะในเครื่องใช้ mcp-remote",
     "setupUrl": "URL ของเซิร์ฟเวอร์",
     "toolsEyebrow": "เครื่องมือ",
     "toolsTitle": "สิ่งที่ assistant เรียกใช้ได้",
+    "toolsDescription": "เครื่องมือ {count, number} รายการ ส่วนใหญ่ไม่ต้องใช้บัญชีหรือคีย์ มี {signIn, number} รายการที่ให้คุณเข้าสู่ระบบ และ {keyed, number} รายการที่ต้องใช้ API key ดูพารามิเตอร์ทั้งหมดได้ใน<link>เอกสาร MCP server</link>",
     "toolNoKey": "ไม่ต้องใช้ key",
     "toolNeedsKey": "ต้องใช้ API key",
     "toolNeedsSignIn": "ต้องลงชื่อเข้าใช้",
+    "toolDetails": "รายละเอียด",
+    "toolGroups": {
+      "design": {
+        "title": "ออกแบบและเรนเดอร์",
+        "text": "QR Code ที่ตกแต่งแล้ว ตัวเลือกต่าง ๆ และไฟล์รูปภาพ"
+      },
+      "payloads": {
+        "title": "เนื้อหาสำหรับโค้ดประเภทอื่น",
+        "text": "ข้อความสำเร็จรูปสำหรับ Wi-Fi รายชื่อติดต่อ ข้อความ สถานที่ และการชำระเงิน"
+      },
+      "codes": {
+        "title": "QR Code แบบไดนามิกของคุณ",
+        "text": "แอปของคุณจะขอให้เข้าสู่ระบบ QRdx ในครั้งแรก"
+      },
+      "community": {
+        "title": "ชุมชนและเอกสาร",
+        "text": "เฟรมและธีมจากชุมชน รวมถึงเอกสาร แบบอ่านอย่างเดียว"
+      },
+      "more": {
+        "title": "บาร์โค้ด งานศิลป์ และการบันทึก",
+        "text": "บาร์โค้ดไม่ต้องใช้คีย์ ส่วนการบันทึกและงานศิลป์ AI ต้องใช้ API key"
+      }
+    },
     "faqTitle": "คำถามที่พบบ่อยเกี่ยวกับ MCP server",
     "connect": {
       "copyFailed": "คัดลอกไม่สำเร็จ ลองเลือกข้อความแล้วคัดลอกเอง",
@@ -1426,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "ผู้ช่วย AI ของคุณ",
+      "connected": "เชื่อมต่อ QRdx แล้ว",
+      "calling": "กำลังเรียกใช้…",
+      "called": "ส่ง QR Code กลับมาแล้ว",
+      "score": "คะแนนการสแกน: ดีมาก",
+      "files": "PNG และ SVG",
+      "label": "ตัวอย่างแชต: ผู้ช่วยส่งพรอมต์ เรียกใช้เครื่องมือ {tool} ของ QRdx และแสดง QR Code ที่ได้กลับมา"
     }
   },
   "ai": {
@@ -1460,11 +1495,12 @@
     "metaDescriptionSoon": "ผสมโลโก้หรือรูปภาพลงใน QR Code แบบเวกเตอร์ที่สแกนได้ ใช้ฟรีใน QRdx Playground และส่งออกเป็น SVG, PDF หรือ EPS งานศิลป์ QR ที่วาดด้วย AI กำลังจะมาเร็วๆ นี้",
     "eyebrow": "QR ศิลป์",
     "title": "เปลี่ยนลิงก์ใดก็ได้ให้เป็น QR ศิลป์ที่สแกนได้",
-    "intro": "เลือกจาก {styles, number} สไตล์ หรือบรรยายฉากของคุณเอง แล้ว {model} จะวาดลงใน QR Code ให้ ทุกภาพผ่านการตรวจสอบการสแกนก่อนที่คุณจะเห็น เข้าสู่ระบบเพื่อสร้างภาพ บัญชีฟรีสร้างได้ {free, number} ภาพต่อเดือน Pro {pro, number} ภาพ และ Business {business, number} ภาพที่ใช้ร่วมกันทั้งทีม",
+    "intro": "เลือกจาก {styles, number} สไตล์ หรือบรรยายฉากที่ต้องการ แล้ว {model} จะวาดลงใน QR Code ของคุณ พร้อมตรวจสอบว่าสแกนได้ รูปภาพต่อเดือน: ฟรี {free, number} รูป, Pro {pro, number} รูป, Business {business, number} รูป",
     "introSoon": "ผสมโลโก้หรือรูปภาพลงใน QR Code แบบเวกเตอร์ที่ยังสแกนได้ ใช้ฟรีใน Playground งานศิลป์ที่วาดด้วย AI กำลังจะมาเร็วๆ นี้",
     "make": "สร้าง QR ศิลป์",
     "examples": "ดูตัวอย่าง",
     "howTitle": "QR ศิลป์ด้วย AI ทำงานอย่างไร",
+    "howDecoded": "อ่านได้เป็น {link}",
     "vectorEyebrowLead": "ใช้ได้แล้ว ฟรี",
     "vectorEyebrow": "ไม่ต้องใช้ AI",
     "vectorTitleLead": "Logo QR และ Image QR",
@@ -1548,7 +1584,10 @@
           "description": "ถอดรหัสได้บนเซิร์ฟเวอร์ของเรา ควรทดสอบด้วยกล้องโทรศัพท์ก่อนพิมพ์หรือแชร์"
         }
       },
-      "resultSummary": "ความชัดของ QR {visibility, number} · ความคิดสร้างสรรค์ {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · ล้มเหลว # รูปแบบและไม่ใช้เครดิต} other { · ล้มเหลว # รูปแบบและไม่ใช้เครดิต}} แต่ละภาพใช้เครดิตภาพ AI 1 เครดิต ส่วนการดาวน์โหลดขนาดสำหรับพิมพ์ไม่เสียค่าใช้จ่าย"
+      "resultSummary": "ความชัดของ QR {visibility, number} · ความคิดสร้างสรรค์ {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · ล้มเหลว # รูปแบบและไม่ใช้เครดิต} other { · ล้มเหลว # รูปแบบและไม่ใช้เครดิต}} แต่ละภาพใช้เครดิตภาพ AI 1 เครดิต ส่วนการดาวน์โหลดขนาดสำหรับพิมพ์ไม่เสียค่าใช้จ่าย",
+      "idleExample": "ตัวอย่าง",
+      "idleScans": "การสแกน",
+      "idleLabel": "ตัวอย่าง: QR Code ธรรมดาของหน้านี้กลายเป็นงานศิลป์จาก AI ที่ยังสแกนได้"
     },
     "aiArtStudio": {
       "linkOrText": "ลิงก์หรือข้อความ",
@@ -1624,7 +1663,7 @@
       "examples": {
         "eyebrow": "โหมดซีนและรูปถ่าย",
         "title": "วางโค้ดไว้ในภาพ",
-        "description": "โหมดซีนจะวาดภาพจากคำอธิบายของคุณก่อน แล้ววาดโค้ดลงตรงกลางภาพ ทำให้ภาพต่อเนื่องไปจนถึงและผ่านตัวโค้ด ส่วนโหมดรูปถ่ายทำแบบเดียวกันกับรูปถ่ายที่คุณอัปโหลด ตัวอย่างเหล่านี้มาจากขั้นตอนเดียวกับที่คุณใช้ และทุกภาพสแกนได้และเปิดหน้านี้",
+        "description": "โหมดฉากจะวาดภาพของคุณก่อน แล้วใส่ QR Code ไว้ตรงกลาง ส่วนโหมดภาพถ่ายจะใช้ภาพถ่ายของคุณ ตัวอย่างเหล่านี้มาจากขั้นตอนเดียวกัน และทุกภาพสแกนแล้วไปยังหน้านี้",
         "scene": "ซีน",
         "photo": "รูปถ่าย",
         "caption": {
@@ -1666,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "ดาวน์โหลด",
-        "downloadQrCode": "ดาวน์โหลด QR Code"
+        "downloadQrCode": "ดาวน์โหลด QR Code",
+        "downloadFormat": "ดาวน์โหลด {format}"
       },
       "downloadDialog": {
         "addContentToSeeYour": "เพิ่มเนื้อหาเพื่อดู QR Code ของคุณ",
@@ -4042,6 +4082,70 @@
       "requestErrors": {
         "network": "ไม่สามารถเชื่อมต่อกับ QRdx ได้ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
         "unknown": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "สร้าง QR Code ของคุณ",
+        "content": "เนื้อหา",
+        "design": "ดีไซน์",
+        "download": "ดาวน์โหลด"
+      },
+      "content": {
+        "heading": "ให้ QR Code เปิดอะไร",
+        "type": "ประเภท QR Code",
+        "moreTypes": "ประเภทอื่น ๆ",
+        "continue": "ไปต่อที่ดีไซน์",
+        "addLinkFirst": "เพิ่มลิงก์ของคุณก่อน ตัวอย่างนี้ดาวน์โหลดไม่ได้",
+        "addDetailsFirst": "เพิ่มรายละเอียดของคุณก่อน ตัวอย่างนี้ดาวน์โหลดไม่ได้"
+      },
+      "design": {
+        "heading": "เลือกลุคที่ชอบ",
+        "styles": "สไตล์",
+        "default": "ค่าเริ่มต้น",
+        "describe": "อธิบายลุคที่ต้องการ",
+        "describeHint": "AI ออกแบบให้จากประโยคเดียว",
+        "backToStyles": "กลับไปที่สไตล์",
+        "fineTune": "ปรับแต่งละเอียด",
+        "groups": {
+          "dotsEyes": "จุดและตา",
+          "frame": "เฟรมและป้ายข้อความ",
+          "effects": "มุม แสงเรือง และเงา",
+          "art": "ภาพใน QR Code"
+        },
+        "on": "เปิด",
+        "off": "ปิด",
+        "continue": "ไปต่อที่ดาวน์โหลด"
+      },
+      "download": {
+        "heading": "รับ QR Code ของคุณ",
+        "printAndScan": "พิมพ์และสแกน"
+      },
+      "stage": {
+        "printsFrom": "พิมพ์ออกมาชัดเมื่อกว้างตั้งแต่ {size, number} ซม.",
+        "addLink": "เพิ่มลิงก์ของคุณ",
+        "addDetails": "เพิ่มรายละเอียดของคุณ",
+        "previewing": "ตัวอย่าง",
+        "scenes": {
+          "label": "แสดงบน",
+          "plain": "เรียบ",
+          "tent": "ป้ายตั้งโต๊ะ",
+          "poster": "โปสเตอร์",
+          "card": "นามบัตร",
+          "phone": "หน้าจอโทรศัพท์"
+        },
+        "scan": {
+          "link": "สแกนเพื่อเปิดหน้าเว็บ",
+          "wifi": "สแกนเพื่อเชื่อมต่อ Wi-Fi",
+          "contact": "สแกนเพื่อบันทึกผู้ติดต่อ",
+          "email": "สแกนเพื่อเขียนอีเมล",
+          "call": "สแกนเพื่อโทร",
+          "message": "สแกนเพื่อเริ่มแชท",
+          "text": "สแกนเพื่ออ่านข้อความ",
+          "pay": "สแกนเพื่อชำระเงิน",
+          "event": "สแกนเพื่อเพิ่มลงในปฏิทินของคุณ",
+          "map": "สแกนเพื่อเปิดแผนที่"
+        }
       }
     }
   },
@@ -7130,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {QR Code แบบไดนามิกที่ใช้งานอยู่ # รายการ} other {QR Code แบบไดนามิกที่ใช้งานอยู่ # รายการ}} · แพ็กเกจ {plan} ไม่จำกัดจำนวนโค้ด",
+          "unlimitedPlan": "แพ็กเกจ {plan} · โค้ดไม่จำกัด",
           "archivedNote": "โค้ดที่เก็บถาวรจะไม่นับรวม โค้ดที่มีอยู่ยังคงเปลี่ยนเส้นทางต่อไปในทุกแพ็กเกจ",
           "newCode": "โค้ดใหม่"
         },
@@ -7328,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, one {# หน้า} other {# หน้า}} · แพ็กเกจ {plan} ไม่จำกัดจำนวนหน้า",
+          "unlimitedPagesPlan": "แพ็กเกจ {plan} · หน้าเว็บไม่จำกัด",
           "viewLivePage": "ดูหน้าเว็บจริง",
           "copyShortLink": "คัดลอกลิงก์สั้น",
           "qrCodeAnalytics": "QR Code และการวิเคราะห์",
@@ -8533,6 +8639,7 @@
           "viewAll": "ดูทั้งหมด",
           "noDynamicCodesYetTheyre": "ยังไม่มี QR Code แบบไดนามิก เป็น QR Code ที่เปลี่ยนปลายทางได้หลังพิมพ์แล้ว พร้อมสถิติการสแกน",
           "workspaceValuePlan": "{workspace} · แผน {value}",
+          "valuePlan": "แพ็กเกจ {value}",
           "home": "หน้าหลัก",
           "dynamicQrCodes": "QR Code แบบไดนามิก",
           "scansAllTime": "การสแกนทั้งหมด",
@@ -8925,7 +9032,8 @@
         "expandSidebar": "ขยายแถบด้านข้าง",
         "collapseSidebar": "ย่อแถบด้านข้าง",
         "upgrade": "อัปเกรด",
-        "upgradeToPro": "อัปเกรดเป็น Pro"
+        "upgradeToPro": "อัปเกรดเป็น Pro",
+        "codesUsed": "{used} จาก {limit} QR Code แบบไดนามิก"
       },
       "appTopbar": {
         "breadcrumb": "เส้นทางนำทาง",

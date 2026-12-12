@@ -561,6 +561,8 @@
     "toolLabel": "סורק קודי QR",
     "formatsEyebrow": "פורמטים",
     "readsTitle": "מה הסורק קורא",
+    "readsDescription": "{count, number} פורמטים, מקודי QR ועד ברקודים של קמעונאות. כמה קודים בתמונה אחת או בפריים אחד נקראים יחד, ולכל סוג תוכן יש פעולות משלו.",
+    "formatsLine": "פורמטים: {formats}.",
     "formatQr": "קוד QR",
     "formatEan": "EAN-13 ו-EAN-8",
     "formatUpc": "UPC-A ו-UPC-E",
@@ -1314,19 +1316,43 @@
     "playground": "לנסות ב-Playground",
     "promptsEyebrow": "לנסות",
     "promptsTitle": "הנחיות להתחלה",
-    "promptsDescription": "כל הנחיה משתמשת במה שכלי QRdx באמת יודעים לעשות: צבעים וצורות, Wi-Fi, אנשי קשר, אימייל, SMS ומפות, וקישורי SVG, PNG, WebP, TIFF או EPS. אפשר לפתוח אותה בעוזר שלך או להעתיק.",
+    "promptsDescription": "כל אחד מהם משתמש במה שהכלים באמת עושים: צבעים וצורות, Wi-Fi, אנשי קשר, אימייל, SMS ומפות, וקישורי SVG, PNG, WebP, TIFF או EPS.",
     "howEyebrow": "איך זה עובד",
     "howTitle": "שלושה שלבים, ואז פשוט שואלים",
     "howDescription": "העוזר שלך קורא לכלי QRdx במקומך. אין צורך לגעת ב-API.",
     "setupEyebrow": "הגדרה",
     "setupTitle": "הוספת QRdx לאפליקציה שלך",
-    "setupDescription": "Claude ו-ChatGPT מקבלים את כתובת השרת כמחבר מותאם אישית. Claude Code, Cursor ו-VS Code מקבלים פקודה אחת או כמה שורות הגדרה. אפליקציות שמריצות רק שרתים מקומיים מתחברות דרך mcp-remote.",
+    "setupDescription": "Claude ו-ChatGPT מקבלים את כתובת השרת כמחבר מותאם אישית; Claude Code, Cursor ו-VS Code מקבלים פקודה או כמה שורות הגדרה. אפליקציות מקומיות בלבד משתמשות ב-mcp-remote.",
     "setupUrl": "כתובת השרת",
     "toolsEyebrow": "כלים",
     "toolsTitle": "מה העוזר שלך יכול להפעיל",
+    "toolsDescription": "{count, number} כלים. רובם אינם דורשים חשבון או מפתח; {signIn, number} מבקשים ממך להתחבר ו-{keyed, number} דורשים מפתח API. כל הפרמטרים מופיעים ב<link>תיעוד שרת MCP</link>.",
     "toolNoKey": "בלי מפתח",
     "toolNeedsKey": "דורש מפתח API",
     "toolNeedsSignIn": "דורש התחברות",
+    "toolDetails": "פרטים",
+    "toolGroups": {
+      "design": {
+        "title": "עיצוב ויצירת תמונה",
+        "text": "קודים מעוצבים, האפשרויות שלהם וקובצי התמונה."
+      },
+      "payloads": {
+        "title": "תוכן לסוגי קודים אחרים",
+        "text": "טקסט מוכן ל-Wi-Fi, אנשי קשר, הודעות, מקומות ותשלומים."
+      },
+      "codes": {
+        "title": "הקודים הדינמיים שלך",
+        "text": "האפליקציה שלך תבקש ממך להתחבר ל-QRdx בפעם הראשונה."
+      },
+      "community": {
+        "title": "הקהילה והתיעוד",
+        "text": "מסגרות וערכות נושא מהקהילה, והתיעוד, לקריאה בלבד."
+      },
+      "more": {
+        "title": "ברקודים, אמנות ושמירה",
+        "text": "ברקודים לא דורשים מפתח; שמירה ואמנות AI דורשות מפתח API."
+      }
+    },
     "faqTitle": "שאלות נפוצות על שרת MCP",
     "connect": {
       "copyFailed": "ההעתקה נכשלה. אפשר לבחור את הטקסט ולהעתיק אותו ידנית.",
@@ -1426,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "עוזר ה-AI שלך",
+      "connected": "QRdx מחובר",
+      "calling": "מבצע קריאה…",
+      "called": "החזיר קוד QR",
+      "score": "ציון סריקה: מצוין",
+      "files": "PNG ו-SVG",
+      "label": "שיחה לדוגמה: העוזר שולח הנחיה, קורא לכלי {tool} של QRdx ומציג את קוד ה-QR שהוא מקבל."
     }
   },
   "ai": {
@@ -1460,11 +1495,12 @@
     "metaDescriptionSoon": "שילוב לוגו או תמונה בקוד QR וקטורי הניתן לסריקה, בחינם ב-Playground של QRdx, וייצוא כ-SVG, PDF או EPS. אמנות QR מצוירת ב-AI תגיע בקרוב.",
     "eyebrow": "אמנות QR",
     "title": "להפוך כל קישור לאמנות QR הניתנת לסריקה",
-    "intro": "בחר אחד מתוך {styles, number} סגנונות או תאר סצנה משלך, ו-{model} יצייר אותה בתוך קוד ה-QR שלך. כל תמונה נבדקת לסריקה לפני שאתה רואה אותה. התחבר כדי ליצור: חשבונות חינמיים מקבלים {free, number} תמונות בחודש, Pro {pro, number} ו-Business {business, number} משותפות לכל הצוות.",
+    "intro": "בחרו מתוך {styles, number} סגנונות או תארו סצנה, ו-{model} יצייר אותה בתוך הקוד שלכם ויוודא שהוא נסרק. תמונות בחודש: חינמי {free, number}, Pro {pro, number}, Business {business, number}.",
     "introSoon": "שילוב לוגו או תמונה בקוד QR וקטורי שעדיין ניתן לסרוק, בחינם ב-Playground. יצירות מצוירות ב-AI יגיעו בקרוב.",
     "make": "יצירת אמנות QR",
     "examples": "לצפות בדוגמאות",
     "howTitle": "איך אמנות QR עם AI עובדת",
+    "howDecoded": "נקרא כ-{link}",
     "vectorEyebrowLead": "זמין עכשיו, בחינם",
     "vectorEyebrow": "בלי צורך ב-AI",
     "vectorTitleLead": "Logo QR ו-Image QR",
@@ -1548,7 +1584,10 @@
           "description": "הקוד פוענח בשרת שלנו. יש לבדוק אותו עם מצלמת טלפון לפני הדפסה או שיתוף."
         }
       },
-      "resultSummary": "נראות QR {visibility, number} · יצירתיות {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # וריאציה נכשלה ולא נוצל קרדיט} other { · # וריאציות נכשלו ולא נוצל קרדיט}}. כל תמונה משתמשת ב-1 קרדיט אמנות AI; ההורדה בגודל הדפסה חינמית."
+      "resultSummary": "נראות QR {visibility, number} · יצירתיות {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # וריאציה נכשלה ולא נוצל קרדיט} other { · # וריאציות נכשלו ולא נוצל קרדיט}}. כל תמונה משתמשת ב-1 קרדיט אמנות AI; ההורדה בגודל הדפסה חינמית.",
+      "idleExample": "דוגמה",
+      "idleScans": "סריקות",
+      "idleLabel": "דוגמה: קוד ה-QR הרגיל של הדף הזה הופך לאמנות AI שעדיין נסרקת."
     },
     "aiArtStudio": {
       "linkOrText": "קישור או טקסט",
@@ -1624,7 +1663,7 @@
       "examples": {
         "eyebrow": "מצבי סצנה ותמונה",
         "title": "לשים את הקוד בתוך תמונה",
-        "description": "מצב סצנה מצייר קודם תמונה לפי התיאור שלך, ואז מצייר את הקוד באמצעה, כך שהתמונה נמשכת עד הקוד ודרכו. מצב תמונה עושה את אותו הדבר עם תמונה שאתה מעלה. אלה נוצרו באותו תהליך שבו אתה משתמש, וכל אחת נסרקת ופותחת את הדף הזה.",
+        "description": "מצב סצנה מצייר קודם את התמונה שלך ואז את הקוד במרכזה; מצב תמונה משתמש בתמונה שלך. אלה נוצרו באותו תהליך, וכל אחת נסרקת אל הדף הזה.",
         "scene": "סצנה",
         "photo": "תמונה",
         "caption": {
@@ -1666,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "הורדה",
-        "downloadQrCode": "הורדת קוד QR"
+        "downloadQrCode": "הורדת קוד QR",
+        "downloadFormat": "הורדת {format}"
       },
       "downloadDialog": {
         "addContentToSeeYour": "יש להוסיף תוכן כדי לראות את הקוד.",
@@ -4042,6 +4082,70 @@
       "requestErrors": {
         "network": "לא ניתן להתחבר ל-QRdx. בדוק את החיבור ונסה שוב.",
         "unknown": "משהו השתבש. נסה שוב."
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "יצירת הקוד שלך",
+        "content": "תוכן",
+        "design": "עיצוב",
+        "download": "הורדה"
+      },
+      "content": {
+        "heading": "מה הקוד שלך צריך לפתוח?",
+        "type": "סוג הקוד",
+        "moreTypes": "סוגים נוספים",
+        "continue": "המשך לעיצוב",
+        "addLinkFirst": "קודם יש להוסיף את הקישור שלך. אי אפשר להוריד את הדוגמה.",
+        "addDetailsFirst": "קודם יש להוסיף את הפרטים שלך. אי אפשר להוריד את הדוגמה."
+      },
+      "design": {
+        "heading": "בחירת מראה",
+        "styles": "סגנונות",
+        "default": "ברירת מחדל",
+        "describe": "תיאור של מראה",
+        "describeHint": "ה-AI מעצב אותו ממשפט אחד",
+        "backToStyles": "חזרה לסגנונות",
+        "fineTune": "כוונון עדין",
+        "groups": {
+          "dotsEyes": "נקודות ועיניים",
+          "frame": "מסגרת ותווית",
+          "effects": "פינות, הילה וצל",
+          "art": "תמונה בתוך הקוד"
+        },
+        "on": "פעיל",
+        "off": "כבוי",
+        "continue": "המשך להורדה"
+      },
+      "download": {
+        "heading": "קבלת הקוד שלך",
+        "printAndScan": "הדפסה וסריקה"
+      },
+      "stage": {
+        "printsFrom": "מודפס היטב מרוחב {size, number} ס״מ",
+        "addLink": "הוספת הקישור שלך",
+        "addDetails": "הוספת הפרטים שלך",
+        "previewing": "תצוגה מקדימה",
+        "scenes": {
+          "label": "הצגה על",
+          "plain": "רגיל",
+          "tent": "מעמד שולחן",
+          "poster": "פוסטר",
+          "card": "כרטיס ביקור",
+          "phone": "מסך טלפון"
+        },
+        "scan": {
+          "link": "סריקה לפתיחת הדף",
+          "wifi": "סריקה להתחברות ל-Wi-Fi",
+          "contact": "סריקה לשמירת איש הקשר",
+          "email": "סריקה לכתיבת אימייל",
+          "call": "סריקה להתקשרות",
+          "message": "סריקה להתחלת שיחה",
+          "text": "סריקה לקריאת ההודעה",
+          "pay": "סריקה לתשלום",
+          "event": "סריקה להוספה ליומן שלך",
+          "map": "סריקה לפתיחת המפה"
+        }
       }
     }
   },
@@ -7130,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# קוד דינמי פעיל} other {# קודים דינמיים פעילים}} · מסלול {plan}, קודים ללא הגבלה",
+          "unlimitedPlan": "תוכנית {plan} · קודים ללא הגבלה",
           "archivedNote": "קודים בארכיון אינם נספרים. קודים קיימים ממשיכים להפנות בכל המסלולים.",
           "newCode": "קוד חדש"
         },
@@ -7328,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, one {דף #} other {# דפים}} · תוכנית {plan}, דפים ללא הגבלה",
+          "unlimitedPagesPlan": "תוכנית {plan} · דפים ללא הגבלה",
           "viewLivePage": "צפייה בדף החי",
           "copyShortLink": "העתקת קישור קצר",
           "qrCodeAnalytics": "קוד QR וניתוח נתונים",
@@ -8533,6 +8639,7 @@
           "viewAll": "הצגת הכול",
           "noDynamicCodesYetTheyre": "עדיין אין קודי QR דינמיים. אלה קודים שאפשר לשנות את היעד שלהם גם אחרי ההדפסה, עם נתוני סריקות.",
           "workspaceValuePlan": "{workspace} · תוכנית {value}",
+          "valuePlan": "תוכנית {value}",
           "home": "דף הבית",
           "dynamicQrCodes": "קודי QR דינמיים",
           "scansAllTime": "סריקות, בכל הזמנים",
@@ -8925,7 +9032,8 @@
         "expandSidebar": "הרחבת סרגל הצד",
         "collapseSidebar": "כיווץ סרגל הצד",
         "upgrade": "שדרוג",
-        "upgradeToPro": "שדרוג ל-Pro"
+        "upgradeToPro": "שדרוג ל-Pro",
+        "codesUsed": "{used} מתוך {limit} קודים דינמיים"
       },
       "appTopbar": {
         "breadcrumb": "נתיב ניווט",

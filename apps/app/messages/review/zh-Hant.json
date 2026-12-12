@@ -1635,6 +1635,14 @@
     "source": "3995ccf3a5df",
     "status": "machine"
   },
+  "scan.readsDescription": {
+    "source": "23bb9e50b70d",
+    "status": "machine"
+  },
+  "scan.formatsLine": {
+    "source": "44fdd49be5f3",
+    "status": "machine"
+  },
   "scan.formatQr": {
     "source": "2c24d35a117c",
     "status": "machine"
@@ -4056,7 +4064,7 @@
     "status": "machine"
   },
   "mcp.promptsDescription": {
-    "source": "e3bad6e23517",
+    "source": "59d6df08aee4",
     "status": "machine"
   },
   "mcp.howEyebrow": {
@@ -4080,7 +4088,7 @@
     "status": "machine"
   },
   "mcp.setupDescription": {
-    "source": "ace5de942314",
+    "source": "d665cded306f",
     "status": "machine"
   },
   "mcp.setupUrl": {
@@ -4095,6 +4103,10 @@
     "source": "c4478822cc5c",
     "status": "machine"
   },
+  "mcp.toolsDescription": {
+    "source": "340b79a0c53b",
+    "status": "machine"
+  },
   "mcp.toolNoKey": {
     "source": "e867868d5a03",
     "status": "machine"
@@ -4105,6 +4117,50 @@
   },
   "mcp.toolNeedsSignIn": {
     "source": "1077f6b6e64a",
+    "status": "machine"
+  },
+  "mcp.toolDetails": {
+    "source": "45989de49fb7",
+    "status": "machine"
+  },
+  "mcp.toolGroups.design.title": {
+    "source": "16d32e0a667f",
+    "status": "machine"
+  },
+  "mcp.toolGroups.design.text": {
+    "source": "91104ea8b632",
+    "status": "machine"
+  },
+  "mcp.toolGroups.payloads.title": {
+    "source": "0e641aba795f",
+    "status": "machine"
+  },
+  "mcp.toolGroups.payloads.text": {
+    "source": "9129824f73a5",
+    "status": "machine"
+  },
+  "mcp.toolGroups.codes.title": {
+    "source": "f94b48bae9b4",
+    "status": "machine"
+  },
+  "mcp.toolGroups.codes.text": {
+    "source": "53c75d6cc098",
+    "status": "machine"
+  },
+  "mcp.toolGroups.community.title": {
+    "source": "f981af933fe0",
+    "status": "machine"
+  },
+  "mcp.toolGroups.community.text": {
+    "source": "c2f5d7764323",
+    "status": "machine"
+  },
+  "mcp.toolGroups.more.title": {
+    "source": "f99f6e06fb8c",
+    "status": "machine"
+  },
+  "mcp.toolGroups.more.text": {
+    "source": "a51118bf3337",
     "status": "machine"
   },
   "mcp.faqTitle": {
@@ -4395,6 +4451,34 @@
     "source": "b54e4bc28d09",
     "status": "machine"
   },
+  "mcp.story.window": {
+    "source": "b278f4b94e5f",
+    "status": "machine"
+  },
+  "mcp.story.connected": {
+    "source": "1a72123b4f55",
+    "status": "machine"
+  },
+  "mcp.story.calling": {
+    "source": "a77a0e0be497",
+    "status": "machine"
+  },
+  "mcp.story.called": {
+    "source": "66be9f44a3df",
+    "status": "machine"
+  },
+  "mcp.story.score": {
+    "source": "aab9dfd42675",
+    "status": "machine"
+  },
+  "mcp.story.files": {
+    "source": "fac87047f7a1",
+    "status": "machine"
+  },
+  "mcp.story.label": {
+    "source": "541dde6d03d0",
+    "status": "machine"
+  },
   "ai.metaTitle": {
     "source": "92de12b2c95a",
     "status": "machine"
@@ -4472,7 +4556,7 @@
     "status": "machine"
   },
   "aiArt.intro": {
-    "source": "c3dee6b2ddcd",
+    "source": "9338cd1ad7e9",
     "status": "machine"
   },
   "aiArt.introSoon": {
@@ -4489,6 +4573,10 @@
   },
   "aiArt.howTitle": {
     "source": "03c62a3ebf5f",
+    "status": "machine"
+  },
+  "aiArt.howDecoded": {
+    "source": "2d4472af3f1b",
     "status": "machine"
   },
   "aiArt.vectorEyebrowLead": {
@@ -4741,6 +4829,18 @@
   },
   "aiArt.aiArtResult.resultSummary": {
     "source": "5f227673a135",
+    "status": "machine"
+  },
+  "aiArt.aiArtResult.idleExample": {
+    "source": "d029f87e3d80",
+    "status": "machine"
+  },
+  "aiArt.aiArtResult.idleScans": {
+    "source": "d128917a9540",
+    "status": "machine"
+  },
+  "aiArt.aiArtResult.idleLabel": {
+    "source": "25c0bd2c7542",
     "status": "machine"
   },
   "aiArt.aiArtStudio.linkOrText": {
@@ -5024,7 +5124,7 @@
     "status": "machine"
   },
   "aiArt.artModes.examples.description": {
-    "source": "a3923a79a7ef",
+    "source": "4814b4763839",
     "status": "machine"
   },
   "aiArt.artModes.examples.scene": {
@@ -5137,6 +5237,10 @@
   },
   "editor.actionBar.downloadButton.downloadQrCode": {
     "source": "41ac000a0c49",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadButton.downloadFormat": {
+    "source": "4428881edbfe",
     "status": "machine"
   },
   "editor.actionBar.downloadDialog.addContentToSeeYour": {
@@ -12813,6 +12917,190 @@
   },
   "editor.connections.requestErrors.unknown": {
     "source": "4def98c89240",
+    "status": "machine"
+  },
+  "editor.playground.steps.label": {
+    "source": "c53bbce1703c",
+    "status": "machine"
+  },
+  "editor.playground.steps.content": {
+    "source": "47bd29075f8b",
+    "status": "machine"
+  },
+  "editor.playground.steps.design": {
+    "source": "0072e6b93494",
+    "status": "machine"
+  },
+  "editor.playground.steps.download": {
+    "source": "d6eafe823591",
+    "status": "machine"
+  },
+  "editor.playground.content.heading": {
+    "source": "b20e784d7c99",
+    "status": "machine"
+  },
+  "editor.playground.content.type": {
+    "source": "5a74f07a864a",
+    "status": "machine"
+  },
+  "editor.playground.content.moreTypes": {
+    "source": "653343c34ccf",
+    "status": "machine"
+  },
+  "editor.playground.content.continue": {
+    "source": "f66e0089f410",
+    "status": "machine"
+  },
+  "editor.playground.content.addLinkFirst": {
+    "source": "3150ac4bc8a1",
+    "status": "machine"
+  },
+  "editor.playground.content.addDetailsFirst": {
+    "source": "86f209a0b3b8",
+    "status": "machine"
+  },
+  "editor.playground.design.heading": {
+    "source": "87a22766c2ad",
+    "status": "machine"
+  },
+  "editor.playground.design.styles": {
+    "source": "3626e7fdea1c",
+    "status": "machine"
+  },
+  "editor.playground.design.default": {
+    "source": "21b111cbfe6e",
+    "status": "machine"
+  },
+  "editor.playground.design.describe": {
+    "source": "b54d0c7aed1c",
+    "status": "machine"
+  },
+  "editor.playground.design.describeHint": {
+    "source": "3962b9ae2a53",
+    "status": "machine"
+  },
+  "editor.playground.design.backToStyles": {
+    "source": "6e68d2515b24",
+    "status": "machine"
+  },
+  "editor.playground.design.fineTune": {
+    "source": "f86315eb2e7c",
+    "status": "machine"
+  },
+  "editor.playground.design.groups.dotsEyes": {
+    "source": "0fb908f50f41",
+    "status": "machine"
+  },
+  "editor.playground.design.groups.frame": {
+    "source": "f81b362cf7dc",
+    "status": "machine"
+  },
+  "editor.playground.design.groups.effects": {
+    "source": "6f8f5a4b091d",
+    "status": "machine"
+  },
+  "editor.playground.design.groups.art": {
+    "source": "910c7ebc2202",
+    "status": "machine"
+  },
+  "editor.playground.design.on": {
+    "source": "130011756125",
+    "status": "machine"
+  },
+  "editor.playground.design.off": {
+    "source": "ca7981b46ecf",
+    "status": "machine"
+  },
+  "editor.playground.design.continue": {
+    "source": "42612ceb1df9",
+    "status": "machine"
+  },
+  "editor.playground.download.heading": {
+    "source": "e7156688f1d6",
+    "status": "machine"
+  },
+  "editor.playground.download.printAndScan": {
+    "source": "6ed02fab0816",
+    "status": "machine"
+  },
+  "editor.playground.stage.printsFrom": {
+    "source": "1d3ee9949800",
+    "status": "machine"
+  },
+  "editor.playground.stage.addLink": {
+    "source": "6a2de43079dd",
+    "status": "machine"
+  },
+  "editor.playground.stage.addDetails": {
+    "source": "da4e1ff49f08",
+    "status": "machine"
+  },
+  "editor.playground.stage.previewing": {
+    "source": "324b134f57c7",
+    "status": "machine"
+  },
+  "editor.playground.stage.scenes.label": {
+    "source": "f2de6d63af68",
+    "status": "machine"
+  },
+  "editor.playground.stage.scenes.plain": {
+    "source": "8b854ade2cd0",
+    "status": "machine"
+  },
+  "editor.playground.stage.scenes.tent": {
+    "source": "b6f958f05a78",
+    "status": "machine"
+  },
+  "editor.playground.stage.scenes.poster": {
+    "source": "1ba76ea7e3d9",
+    "status": "machine"
+  },
+  "editor.playground.stage.scenes.card": {
+    "source": "7853854e464f",
+    "status": "machine"
+  },
+  "editor.playground.stage.scenes.phone": {
+    "source": "687151647fe6",
+    "status": "machine"
+  },
+  "editor.playground.stage.scan.link": {
+    "source": "14a897ce4048",
+    "status": "machine"
+  },
+  "editor.playground.stage.scan.wifi": {
+    "source": "f37a73bce003",
+    "status": "machine"
+  },
+  "editor.playground.stage.scan.contact": {
+    "source": "eda4177f187b",
+    "status": "machine"
+  },
+  "editor.playground.stage.scan.email": {
+    "source": "01ad642f4aae",
+    "status": "machine"
+  },
+  "editor.playground.stage.scan.call": {
+    "source": "4729892dd708",
+    "status": "machine"
+  },
+  "editor.playground.stage.scan.message": {
+    "source": "fed5769160cb",
+    "status": "machine"
+  },
+  "editor.playground.stage.scan.text": {
+    "source": "3668fbd46c7a",
+    "status": "machine"
+  },
+  "editor.playground.stage.scan.pay": {
+    "source": "df14ab305157",
+    "status": "machine"
+  },
+  "editor.playground.stage.scan.event": {
+    "source": "453a4741e4dd",
+    "status": "machine"
+  },
+  "editor.playground.stage.scan.map": {
+    "source": "8d9946928692",
     "status": "machine"
   },
   "playground.heading": {
@@ -23179,6 +23467,10 @@
     "source": "6257c26c1222",
     "status": "machine"
   },
+  "app.dashboard.codes.usage.unlimitedPlan": {
+    "source": "1b6d197a592d",
+    "status": "machine"
+  },
   "app.dashboard.codes.usage.archivedNote": {
     "source": "256d5f5736c9",
     "status": "machine"
@@ -23849,6 +24141,10 @@
   },
   "app.dashboard.pages.pageListControls.unlimitedPagesUsage": {
     "source": "bf8af5d483de",
+    "status": "machine"
+  },
+  "app.dashboard.pages.pageListControls.unlimitedPagesPlan": {
+    "source": "0d9a5777579f",
     "status": "machine"
   },
   "app.dashboard.pages.pageListControls.viewLivePage": {
@@ -27751,6 +28047,10 @@
     "source": "19dc9c7f4e52",
     "status": "machine"
   },
+  "app.dashboard.home.homeView.valuePlan": {
+    "source": "329325e2b93d",
+    "status": "machine"
+  },
   "app.dashboard.home.homeView.home": {
     "source": "3a78695388b3",
     "status": "machine"
@@ -29045,6 +29345,10 @@
   },
   "app.shell.appSidebar.upgradeToPro": {
     "source": "acb320d7f3e3",
+    "status": "machine"
+  },
+  "app.shell.appSidebar.codesUsed": {
+    "source": "056cb82590ac",
     "status": "machine"
   },
   "app.shell.appTopbar.breadcrumb": {

@@ -561,6 +561,8 @@
     "toolLabel": "QR-code scanner",
     "formatsEyebrow": "Formaten",
     "readsTitle": "Wat hij leest",
+    "readsDescription": "{count, number} formaten, van QR-codes tot barcodes uit de winkel. Meerdere codes in één beeld of afbeelding worden samen gelezen en elk type inhoud krijgt zijn eigen acties.",
+    "formatsLine": "Formaten: {formats}.",
     "formatQr": "QR-code",
     "formatEan": "EAN-13 en EAN-8",
     "formatUpc": "UPC-A en UPC-E",
@@ -1314,19 +1316,43 @@
     "playground": "Probeer het in de Playground",
     "promptsEyebrow": "Probeer het",
     "promptsTitle": "Prompts om mee te starten",
-    "promptsDescription": "Elke prompt gebruikt wat de QRdx-tools echt kunnen: kleuren en vormen, Wi-Fi, contacten, e-mail, sms en kaartgegevens, en links naar SVG, PNG, WebP, TIFF of EPS. Open de prompt in je assistent of kopieer hem.",
+    "promptsDescription": "Elke prompt gebruikt wat de tools echt doen: kleuren en vormen, Wi-Fi, contacten, e-mail, sms en kaarten, en links naar SVG, PNG, WebP, TIFF of EPS.",
     "howEyebrow": "Zo werkt het",
     "howTitle": "Drie stappen, daarna vraag je gewoon",
     "howDescription": "Je assistent roept de QRdx-tools voor je aan. Je komt nooit met een API in aanraking.",
     "setupEyebrow": "Instellen",
     "setupTitle": "Voeg QRdx toe aan je app",
-    "setupDescription": "Claude en ChatGPT gebruiken de server-URL als aangepaste connector. Claude Code, Cursor en VS Code werken met één commando of een paar regels configuratie. Apps die alleen lokale servers draaien, verbinden via mcp-remote.",
+    "setupDescription": "Claude en ChatGPT gebruiken de server-URL als aangepaste connector; Claude Code, Cursor en VS Code een opdracht of een paar regels configuratie. Apps die alleen lokaal werken gebruiken mcp-remote.",
     "setupUrl": "Server-URL",
     "toolsEyebrow": "Tools",
     "toolsTitle": "Wat je assistent kan aanroepen",
+    "toolsDescription": "{count, number} tools. De meeste hebben geen account of sleutel nodig; bij {signIn, number} moet je inloggen en {keyed, number} vragen om een API-sleutel. Alle parameters staan in de <link>MCP server docs</link>.",
     "toolNoKey": "Geen sleutel",
     "toolNeedsKey": "API-sleutel nodig",
     "toolNeedsSignIn": "Inloggen nodig",
+    "toolDetails": "Details",
+    "toolGroups": {
+      "design": {
+        "title": "Ontwerpen en renderen",
+        "text": "Gestileerde codes, hun opties en de afbeeldingsbestanden."
+      },
+      "payloads": {
+        "title": "Inhoud voor andere soorten codes",
+        "text": "Kant-en-klare tekst voor Wi-Fi, contacten, berichten, plaatsen en betalingen."
+      },
+      "codes": {
+        "title": "Je dynamische codes",
+        "text": "Je app vraagt je de eerste keer om in te loggen bij QRdx."
+      },
+      "community": {
+        "title": "Community en docs",
+        "text": "Frames en thema’s uit de community, en de docs, alleen-lezen."
+      },
+      "more": {
+        "title": "Barcodes, kunst en opslaan",
+        "text": "Barcodes hebben geen sleutel nodig; opslaan en AI-kunst wel een API-sleutel."
+      }
+    },
     "faqTitle": "MCP-server FAQ",
     "connect": {
       "copyFailed": "Kopiëren mislukt. Selecteer de tekst en kopieer die zelf.",
@@ -1426,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "Je AI-assistent",
+      "connected": "QRdx verbonden",
+      "calling": "aanroepen…",
+      "called": "gaf een QR-code terug",
+      "score": "Scanscore: Uitstekend",
+      "files": "PNG en SVG",
+      "label": "Een voorbeeldchat: de assistent stuurt een prompt, roept de tool {tool} van QRdx aan en toont de QR-code die hij terugkrijgt."
     }
   },
   "ai": {
@@ -1460,11 +1495,12 @@
     "metaDescriptionSoon": "Verwerk je logo of een foto in een scanbare vector-QR-code, gratis in de QRdx Playground, en exporteer als SVG, PDF of EPS. AI-geschilderde QR-art komt binnenkort.",
     "eyebrow": "QR-art",
     "title": "Maak van elke link scanbare QR-art",
-    "intro": "Kies een van {styles, number} stijlen of beschrijf je eigen scène, en {model} schildert die in je QR-code. Elke afbeelding wordt gecontroleerd op scanbaarheid voordat je hem ziet. Log in om te genereren: gratis accounts krijgen {free, number} afbeeldingen per maand, Pro {pro, number} en Business {business, number}, gedeeld door het team.",
+    "intro": "Kies uit {styles, number} stijlen of beschrijf een scène; {model} schildert het in je code, gecontroleerd op scanbaarheid. Afbeeldingen per maand: Gratis {free, number}, Pro {pro, number}, Business {business, number}.",
     "introSoon": "Verwerk je logo of een foto in een vector-QR-code die nog steeds scant, gratis in de Playground. AI-geschilderde artwork komt binnenkort.",
     "make": "Maak QR-art",
     "examples": "Bekijk voorbeelden",
     "howTitle": "Zo werkt AI QR-art",
+    "howDecoded": "Leest als {link}",
     "vectorEyebrowLead": "Nu beschikbaar, gratis",
     "vectorEyebrow": "Geen AI nodig",
     "vectorTitleLead": "Logo QR en Image QR",
@@ -1548,7 +1584,10 @@
           "description": "De code is op onze server gedecodeerd. Test hem met een telefooncamera voordat je hem print of deelt."
         }
       },
-      "resultSummary": "QR-zichtbaarheid {visibility, number} · Creativiteit {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # variatie mislukt en kostte geen tegoed} other { · # variaties mislukt en kostten geen tegoed}}. Elke afbeelding kost 1 AI-art-tegoed; de download op printformaat is gratis."
+      "resultSummary": "QR-zichtbaarheid {visibility, number} · Creativiteit {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # variatie mislukt en kostte geen tegoed} other { · # variaties mislukt en kostten geen tegoed}}. Elke afbeelding kost 1 AI-art-tegoed; de download op printformaat is gratis.",
+      "idleExample": "Voorbeeld",
+      "idleScans": "Scant",
+      "idleLabel": "Een voorbeeld: de gewone QR-code van deze pagina wordt AI-kunst die nog steeds scant."
     },
     "aiArtStudio": {
       "linkOrText": "Link of tekst",
@@ -1624,7 +1663,7 @@
       "examples": {
         "eyebrow": "Scène- en fotomodus",
         "title": "Zet de code in een afbeelding",
-        "description": "In de scènemodus wordt eerst een afbeelding geschilderd op basis van je beschrijving, waarna de code midden erin wordt geschilderd, zodat de afbeelding doorloopt tot aan en door de code. De fotomodus doet hetzelfde met een foto die je uploadt. Deze voorbeelden komen uit dezelfde pipeline die jij gebruikt, en elk ervan is te scannen en opent deze pagina.",
+        "description": "Scènemodus schildert eerst je afbeelding en daarna de code in het midden; fotomodus gebruikt je foto. Deze komen uit dezelfde pipeline; elk scant naar deze pagina.",
         "scene": "Scène",
         "photo": "Foto",
         "caption": {
@@ -1666,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "Downloaden",
-        "downloadQrCode": "QR-code downloaden"
+        "downloadQrCode": "QR-code downloaden",
+        "downloadFormat": "Download {format}"
       },
       "downloadDialog": {
         "addContentToSeeYour": "Voeg inhoud toe om je code te zien.",
@@ -4042,6 +4082,70 @@
       "requestErrors": {
         "network": "QRdx is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
         "unknown": "Er ging iets mis. Probeer het opnieuw."
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "Maak je code",
+        "content": "Inhoud",
+        "design": "Ontwerp",
+        "download": "Download"
+      },
+      "content": {
+        "heading": "Wat moet je code openen?",
+        "type": "Soort code",
+        "moreTypes": "Meer soorten",
+        "continue": "Verder naar ontwerp",
+        "addLinkFirst": "Voeg eerst je link toe. Het voorbeeld kan niet worden gedownload.",
+        "addDetailsFirst": "Voeg eerst je gegevens toe. Het voorbeeld kan niet worden gedownload."
+      },
+      "design": {
+        "heading": "Kies een stijl",
+        "styles": "Stijlen",
+        "default": "Standaard",
+        "describe": "Beschrijf een stijl",
+        "describeHint": "AI ontwerpt het uit één zin",
+        "backToStyles": "Terug naar stijlen",
+        "fineTune": "Verfijnen",
+        "groups": {
+          "dotsEyes": "Stippen en ogen",
+          "frame": "Kader en label",
+          "effects": "Hoeken, halo en schaduw",
+          "art": "Afbeelding in de code"
+        },
+        "on": "Aan",
+        "off": "Uit",
+        "continue": "Verder naar download"
+      },
+      "download": {
+        "heading": "Haal je code op",
+        "printAndScan": "Printen en scannen"
+      },
+      "stage": {
+        "printsFrom": "Print goed vanaf {size, number} cm breed",
+        "addLink": "Voeg je link toe",
+        "addDetails": "Voeg je gegevens toe",
+        "previewing": "Voorbeeld",
+        "scenes": {
+          "label": "Toon op",
+          "plain": "Zonder",
+          "tent": "Tafelaufsteller",
+          "poster": "Poster",
+          "card": "Visitekaartje",
+          "phone": "Telefoonscherm"
+        },
+        "scan": {
+          "link": "Scan om de pagina te openen",
+          "wifi": "Scan om verbinding te maken met het Wi-Fi",
+          "contact": "Scan om het contact op te slaan",
+          "email": "Scan om een e-mail te schrijven",
+          "call": "Scan om te bellen",
+          "message": "Scan om een chat te starten",
+          "text": "Scan om het bericht te lezen",
+          "pay": "Scan om te betalen",
+          "event": "Scan om het aan je agenda toe te voegen",
+          "map": "Scan om de kaart te openen"
+        }
       }
     }
   },
@@ -7130,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# actieve dynamische code} other {# actieve dynamische codes}} · {plan}-abonnement, onbeperkt codes",
+          "unlimitedPlan": "{plan}-abonnement · onbeperkt aantal codes",
           "archivedNote": "Gearchiveerde codes tellen niet mee. Bestaande codes blijven doorverwijzen in elk abonnement.",
           "newCode": "Nieuwe code"
         },
@@ -7328,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, one {# pagina} other {# pagina’s}} · {plan}-abonnement, onbeperkt aantal pagina’s",
+          "unlimitedPagesPlan": "{plan}-abonnement · onbeperkt aantal pagina’s",
           "viewLivePage": "Livepagina bekijken",
           "copyShortLink": "Korte link kopiëren",
           "qrCodeAnalytics": "QR-code en analytics",
@@ -8533,6 +8639,7 @@
           "viewAll": "Alles bekijken",
           "noDynamicCodesYetTheyre": "Nog geen dynamische codes. Dat zijn QR-codes die je na het printen kunt omleiden, met scananalyse.",
           "workspaceValuePlan": "{workspace} · {value}-abonnement",
+          "valuePlan": "{value}-abonnement",
           "home": "Home",
           "dynamicQrCodes": "Dynamische QR-codes",
           "scansAllTime": "Scans, totaal",
@@ -8925,7 +9032,8 @@
         "expandSidebar": "Zijbalk uitklappen",
         "collapseSidebar": "Zijbalk invouwen",
         "upgrade": "Upgraden",
-        "upgradeToPro": "Upgraden naar Pro"
+        "upgradeToPro": "Upgraden naar Pro",
+        "codesUsed": "{used} van {limit} dynamische codes"
       },
       "appTopbar": {
         "breadcrumb": "Kruimelpad",

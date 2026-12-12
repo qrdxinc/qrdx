@@ -1601,9 +1601,9 @@
     "status": "machine",
     "context": "qrTypes.groups.shopping.title"
   },
-  "66077a227143": {
-    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
-    "text": "MCP（Model Context Protocol）是让 AI 助手使用外部工具的开放标准。只需连接一次 QRdx，用日常的话说出想要的二维码，图片就会直接返回到聊天中。",
+  "4a9d8bf8bbf2": {
+    "source": "MCP (Model Context Protocol) lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image in the chat.",
+    "text": "MCP（Model Context Protocol）让 AI 助手可以使用外部工具。只需连接一次 QRdx，用日常的话描述想要的二维码，图片就会直接出现在对话中。",
     "status": "machine",
     "context": "mcp.intro"
   },
@@ -1649,6 +1649,12 @@
     "status": "machine",
     "context": "mcp.tools.0.title"
   },
+  "37af010c5c5d": {
+    "source": "Any content type, styled and repaired until it scans Great.",
+    "text": "支持任意内容类型，自动设计并修复，直到扫描效果极佳。",
+    "status": "machine",
+    "context": "mcp.tools.0.summary"
+  },
   "f58610704fe0": {
     "source": "Any content type (link, Wi-Fi, contact, payment, social and more) with the style your assistant picks: colours and gradients, shapes, a frame with its text or a community frame, a border, a logo icon. Can start from a built-in theme or a community item. Validates the content like the editor, checks the scan score and repairs the style until it is Great. Returns the score, what changed, the style JSON, a playground link, a PNG and the SVG.",
     "text": "支持任何内容类型（链接、Wi-Fi、联系人、支付、社交等），样式由助手选择：颜色和渐变、形状、带文字的边框或社区边框、描边、Logo 图标。可以从内置主题或社区项目开始。像编辑器一样校验内容，检查扫描评分，并修复样式直到评分为 Great。返回评分、改动内容、样式 JSON、Playground 链接、一张 PNG 和 SVG。",
@@ -1660,6 +1666,12 @@
     "text": "列出设计选项",
     "status": "machine",
     "context": "mcp.tools.1.title"
+  },
+  "6e15f7e79b07": {
+    "source": "Every value design_qr accepts, from content types to themes.",
+    "text": "design_qr 接受的所有取值，从内容类型到主题。",
+    "status": "machine",
+    "context": "mcp.tools.1.summary"
   },
   "256903128f5e": {
     "source": "Every value design_qr accepts: content types and their fields, shapes, frames, borders, logo icons, built-in themes, error correction levels and limits.",
@@ -1673,6 +1685,12 @@
     "status": "machine",
     "context": "mcp.tools.2.title"
   },
+  "7e8302b92baa": {
+    "source": "Renders a code with PNG, SVG, WebP, TIFF and EPS links.",
+    "text": "渲染二维码，并提供 PNG、SVG、WebP、TIFF 和 EPS 链接。",
+    "status": "machine",
+    "context": "mcp.tools.2.summary"
+  },
   "2ba0fda106c0": {
     "source": "Renders the code and returns a PNG image plus public SVG, PNG, WebP, TIFF and EPS image URLs ready for Markdown, HTML or print. Takes the image API options: colors or gradients, body, eye and dot shapes, error correction, margin, a border, a frame and a logo icon, or a whole style from design_qr. Set include_svg for the SVG markup.",
     "text": "渲染二维码，并返回一张 PNG 图片，以及可公开访问的 SVG、PNG、WebP、TIFF 和 EPS 图片链接，可直接用于 Markdown、HTML 或印刷。支持 Image API 的各项选项：颜色或渐变、主体、码眼和圆点的形状、纠错级别、边距、边框、外框和 Logo 图标，也可以直接使用 design_qr 生成的整套样式。设置 include_svg 可获得 SVG 标记。",
@@ -1684,6 +1702,12 @@
     "text": "创建动态二维码",
     "status": "machine",
     "context": "mcp.tools.3.title"
+  },
+  "46515109c9c5": {
+    "source": "A code with a short link you can point elsewhere later.",
+    "text": "带短链接的二维码，之后可以把链接指向别处。",
+    "status": "machine",
+    "context": "mcp.tools.3.summary"
   },
   "08fc1b093feb": {
     "source": "A dynamic QR code in your QRdx workspace: it holds a short link, so where it goes can change after printing, and its scans are counted. Returns the short link, the code as a PNG and a link to it in your dashboard. Your app asks you to sign in to QRdx the first time; plan limits apply as in the dashboard.",
@@ -1697,6 +1721,12 @@
     "status": "machine",
     "context": "mcp.tools.4.title"
   },
+  "5feafc794c20": {
+    "source": "Points a dynamic code at a new address; the print stays.",
+    "text": "把动态二维码指向新地址，已印刷的二维码无需更换。",
+    "status": "machine",
+    "context": "mcp.tools.4.summary"
+  },
   "0661b43aeabf": {
     "source": "Points one of your dynamic codes at a new address. The printed code stays the same. The new address is checked like a new code's.",
     "text": "将你的某个动态二维码指向新的地址。已印刷的二维码保持不变。新地址的检查方式与新建二维码时相同。",
@@ -1708,6 +1738,12 @@
     "text": "扫描统计",
     "status": "machine",
     "context": "mcp.tools.5.title"
+  },
+  "a54f056bbc7c": {
+    "source": "Scans, visitors, top countries and devices for one code.",
+    "text": "单个二维码的扫描次数、访客、主要国家和设备。",
+    "status": "machine",
+    "context": "mcp.tools.5.summary"
   },
   "4ef922d54917": {
     "source": "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
@@ -1721,6 +1757,12 @@
     "status": "machine",
     "context": "mcp.tools.6.title"
   },
+  "2186cb53a1c1": {
+    "source": "Your dynamic codes with their links, status and scans.",
+    "text": "你的动态二维码及其链接、状态和扫描次数。",
+    "status": "machine",
+    "context": "mcp.tools.6.summary"
+  },
   "9e95ef71da11": {
     "source": "Your dynamic codes with their short links, destinations, status and scan counts, to find one by name or link.",
     "text": "列出你的动态二维码，包括短链接、目标地址、状态和扫描次数，方便按名称或链接查找。",
@@ -1732,6 +1774,12 @@
     "text": "搜索社区",
     "status": "machine",
     "context": "mcp.tools.3.title"
+  },
+  "b6fe1f05ce57": {
+    "source": "Finds CC0 frames and themes by words, type or tag.",
+    "text": "按关键词、类型或标签查找 CC0 边框和主题。",
+    "status": "machine",
+    "context": "mcp.tools.7.summary"
   },
   "6834f5cf57aa": {
     "source": "Finds community frames and themes, free under CC0, by words, type or tag. Item text is written by members and comes back short, without links.",
@@ -1745,6 +1793,12 @@
     "status": "machine",
     "context": "mcp.tools.4.title"
   },
+  "114324688984": {
+    "source": "One frame or theme with the style it applies.",
+    "text": "单个边框或主题及其所应用的样式。",
+    "status": "machine",
+    "context": "mcp.tools.8.summary"
+  },
   "c2e6ca9f32b5": {
     "source": "One frame or theme with the style it applies, ready to pass to design_qr or generate_qr_code.",
     "text": "一个边框或主题及其应用的样式，可直接传给 design_qr 或 generate_qr_code。",
@@ -1756,6 +1810,12 @@
     "text": "保存为主题",
     "status": "machine",
     "context": "mcp.tools.5.title"
+  },
+  "1749013d763a": {
+    "source": "Saves a design as a theme in your workspace.",
+    "text": "把设计作为主题保存到你的工作区。",
+    "status": "machine",
+    "context": "mcp.tools.9.summary"
   },
   "6fc17acdab37": {
     "source": "Saves a design as a theme in your workspace, under the plan's saved-theme limit. Listed once the connection has a QRdx API key.",
@@ -1769,6 +1829,12 @@
     "status": "machine",
     "context": "mcp.tools.6.title"
   },
+  "548a6dfc9098": {
+    "source": "Retail, shipping and 2D barcodes, with check digits verified.",
+    "text": "零售、物流和 2D 条形码，校验位均经过验证。",
+    "status": "machine",
+    "context": "mcp.tools.10.summary"
+  },
   "1a476b884740": {
     "source": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode or DotCode. Checks the value (check digits, lengths, characters) and returns a PNG plus public SVG, PNG, PDF and other image URLs.",
     "text": "支持 EAN-13、UPC-A、UPC-E、EAN-8、ISBN、ISSN、ISMN、ITF-14、GS1-128、GS1 DataBar、GS1 DataBar Expanded、Code 128、Code 39、Code 93、Codabar、USPS Intelligent Mail、Data Matrix、PDF417、Aztec、Micro QR、rMQR、MaxiCode 或 DotCode。会检查内容（校验位、长度、字符），并返回一张 PNG 图片，以及公开的 SVG、PNG、PDF 等图片链接。",
@@ -1780,6 +1846,12 @@
     "text": "保存条形码",
     "status": "machine",
     "context": "mcp.tools.7.title"
+  },
+  "250af9c026eb": {
+    "source": "Keeps a barcode in your workspace to edit later.",
+    "text": "把条码保存在你的工作区，方便以后编辑。",
+    "status": "machine",
+    "context": "mcp.tools.11.summary"
   },
   "09892b7b00fa": {
     "source": "Keeps a barcode in your workspace's Barcodes to edit and download later. Listed once the connection has a QRdx API key.",
@@ -1793,6 +1865,12 @@
     "status": "machine",
     "context": "mcp.tools.8.title"
   },
+  "8b9366cc0aad": {
+    "source": "Paints a code into AI artwork and checks that it scans.",
+    "text": "把二维码融入 AI 生成的图像，并检查是否可以扫描。",
+    "status": "machine",
+    "context": "mcp.tools.12.summary"
+  },
   "fe114ac9b6bc": {
     "source": "Paints a QR code into AI artwork from your description, a scene or your photo, and checks that it scans. Each image uses one of your workspace's monthly AI art images and takes up to a minute. Listed once the connection has a QRdx API key.",
     "text": "根据你的描述、某个场景或你的照片，把二维码绘入 AI 艺术图中，并检查它是否可以扫描。每张图片会占用你工作区每月 AI 艺术图额度中的一张，最长需要一分钟。连接带有 QRdx API key 后才会列出。",
@@ -1804,6 +1882,12 @@
     "text": "搜索文档",
     "status": "machine",
     "context": "mcp.tools.9.title"
+  },
+  "bbbd48819435": {
+    "source": "Finds the docs pages that answer a question, best first.",
+    "text": "查找能解答问题的文档页面，最相关的排在最前。",
+    "status": "machine",
+    "context": "mcp.tools.13.summary"
   },
   "82ae342a90f8": {
     "source": "Finds QRdx docs pages for a question: how a feature works, API endpoints and fields, limits and plans, the React library. Returns titles, links and matching snippets, best first.",
@@ -1817,6 +1901,12 @@
     "status": "machine",
     "context": "mcp.tools.10.title"
   },
+  "ab1ea2abb117": {
+    "source": "One docs page as Markdown, by its path or URL.",
+    "text": "按路径或 URL 获取一个文档页面，格式为 Markdown。",
+    "status": "machine",
+    "context": "mcp.tools.14.summary"
+  },
   "24dd1fdfc3d8": {
     "source": "One docs page as Markdown, by the path search_docs returned or its URL. Long pages are cut with a link to the rest.",
     "text": "以 Markdown 格式返回一个文档页面，可通过 search_docs 返回的路径或页面 URL 获取。过长的页面会被截断，并附上指向其余内容的链接。",
@@ -1828,6 +1918,12 @@
     "text": "列出样式",
     "status": "machine",
     "context": "mcp.tools.8.title"
+  },
+  "4148e8949fb3": {
+    "source": "Body patterns, eye shapes, frames, defaults and limits.",
+    "text": "主体图案、定位点形状、边框、默认值和限制。",
+    "status": "machine",
+    "context": "mcp.tools.15.summary"
   },
   "acfb22e8eaac": {
     "source": "Body patterns, corner eye and eye dot shapes, built-in frames, error correction levels, defaults and limits.",
@@ -1841,6 +1937,12 @@
     "status": "machine",
     "context": "mcp.tools.9.title"
   },
+  "6aacc92e7a44": {
+    "source": "A Wi-Fi network: WPA, WEP or open, hidden or not.",
+    "text": "Wi-Fi 网络：WPA、WEP 或无密码，可选择是否隐藏。",
+    "status": "machine",
+    "context": "mcp.tools.16.summary"
+  },
   "13d7414fe8cb": {
     "source": "A WIFI: payload (WPA, WEP or open, optionally hidden) with special characters escaped.",
     "text": "WIFI: 载荷（WPA、WEP 或开放网络，可选隐藏），并对特殊字符进行转义。",
@@ -1852,6 +1954,12 @@
     "text": "联系名片",
     "status": "machine",
     "context": "pageCodes.for-law-firms-1.label"
+  },
+  "b0ef0328ca43": {
+    "source": "A vCard 3.0 contact with phones, email, website and address.",
+    "text": "vCard 3.0 联系人，包含电话、电子邮件、网站和地址。",
+    "status": "machine",
+    "context": "mcp.tools.17.summary"
   },
   "35a90e148646": {
     "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
@@ -1865,11 +1973,23 @@
     "status": "machine",
     "context": "mcp.tools.14.title"
   },
+  "073bc75002a5": {
+    "source": "A MeCard contact: the vCard basics in fewer characters.",
+    "text": "MeCard 联系人：vCard 的基本信息，字符更少。",
+    "status": "machine",
+    "context": "mcp.tools.18.summary"
+  },
   "5ec08b9f5893": {
     "source": "A MeCard contact: the same basics as a vCard in fewer characters, so the code is smaller.",
     "text": "MeCard 联系人：基本信息与 vCard 相同，但字符更少，因此二维码更小。",
     "status": "machine",
     "context": "mcp.tools.14.description"
+  },
+  "1f5a4275b146": {
+    "source": "A mailto: link with cc, bcc, subject and body.",
+    "text": "带抄送、密送、主题和正文的 mailto: 链接。",
+    "status": "machine",
+    "context": "mcp.tools.19.summary"
   },
   "61964d1b5f82": {
     "source": "A mailto: link with optional cc, bcc, subject and body.",
@@ -1883,6 +2003,12 @@
     "status": "machine",
     "context": "mcp.tools.12.title"
   },
+  "717d305842d8": {
+    "source": "A text message link, with or without the message.",
+    "text": "短信链接，可带或不带短信内容。",
+    "status": "machine",
+    "context": "mcp.tools.20.summary"
+  },
   "32f3122a67d4": {
     "source": "An sms: link with an optional message, or the older SMSTO: form.",
     "text": "sms: 链接，可附带消息，也可使用较旧的 SMSTO: 格式。",
@@ -1895,6 +2021,12 @@
     "status": "machine",
     "context": "mcp.tools.13.title"
   },
+  "2819f106b5cd": {
+    "source": "A map location from latitude and longitude.",
+    "text": "根据纬度和经度生成地图位置。",
+    "status": "machine",
+    "context": "mcp.tools.21.summary"
+  },
   "22a6188ed915": {
     "source": "A geo: location from latitude and longitude.",
     "text": "根据纬度和经度生成 geo: 位置。",
@@ -1906,6 +2038,12 @@
     "text": "付款",
     "status": "machine",
     "context": "mcp.tools.18.title"
+  },
+  "c4f7cc155490": {
+    "source": "Bank, wallet and crypto payment codes, checked like the forms.",
+    "text": "银行、钱包和加密货币付款码，像表单一样进行校验。",
+    "status": "machine",
+    "context": "mcp.tools.22.summary"
   },
   "e9eb33d195b5": {
     "source": "A Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR or KHQR payment code, or a Lightning, XRP, Cardano, Tron, TON or Stellar request, checked like the playground's forms.",
@@ -2051,9 +2189,9 @@
     "status": "machine",
     "context": "mcp.prompts.0.title"
   },
-  "2ba0c1583141": {
-    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
-    "text": "为 https://example.com/menu 制作一个黑金配色的二维码，#c9a227 配 #111111，模块为圆角，用于我们咖啡馆的桌面。",
+  "0d5a6fb17bc7": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules.",
+    "text": "为 https://example.com/menu 制作一个黑金配色的二维码，#c9a227 配 #111111，模块为圆角。",
     "status": "machine",
     "context": "mcp.prompts.0.prompt"
   },
@@ -2063,9 +2201,9 @@
     "status": "machine",
     "context": "mcp.prompts.1.title"
   },
-  "c250f42c6f31": {
-    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
-    "text": "为网络 Guest 创建一个 Wi-Fi 二维码，WPA 密码为 welcome-2026，可直接打印成卡片放在我们的前台。",
+  "a401175353ee": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, to print for our front desk.",
+    "text": "创建一个 Wi-Fi 二维码，网络名为 Guest，WPA 密码为 welcome-2026，用于打印后放在我们的前台。",
     "status": "machine",
     "context": "mcp.prompts.1.prompt"
   },
@@ -2075,9 +2213,9 @@
     "status": "machine",
     "context": "industries.0.professional.items.law-firms.distances.0.label"
   },
-  "14c717ad3527": {
-    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
-    "text": "用我们的品牌蓝 #155dfc，为 Example Inc 的 CTO Ada Lovelace 制作一个联系人二维码，电话 +1 555 0100，邮箱 ada@example.com。",
+  "8f66455ed048": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in blue #155dfc.",
+    "text": "为 Ada Lovelace 制作一个联系人二维码，Example Inc 的 CTO，+1 555 0100，ada@example.com，使用蓝色 #155dfc。",
     "status": "machine",
     "context": "mcp.prompts.2.prompt"
   },
@@ -2099,9 +2237,9 @@
     "status": "machine",
     "context": "mcp.prompts.4.title"
   },
-  "cad9f2b66c28": {
-    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
-    "text": "为下面每个链接各制作一个二维码，并给我一个 Markdown 表格，每行附上对应的图片：https://example.com/a、https://example.com/b、https://example.com/c。",
+  "4e3251c21539": {
+    "source": "Make a QR code for each link and a Markdown table of the images: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "为每个链接各制作一个二维码，并生成包含这些图片的 Markdown 表格：https://example.com/a、https://example.com/b、https://example.com/c。",
     "status": "machine",
     "context": "mcp.prompts.4.prompt"
   },
@@ -2111,9 +2249,9 @@
     "status": "machine",
     "context": "mcp.prompts.5.title"
   },
-  "7beab73138da": {
-    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
-    "text": "为 https://example.com 生成一个 1024 px 的二维码，边距为 4 个模块，并给我矢量 EPS 链接，发给我们的印刷厂。",
+  "f22ebe5d0dc0": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the EPS link.",
+    "text": "为 https://example.com 生成一个 1024 px 的二维码，边距为 4 个模块，并给我 EPS 链接。",
     "status": "machine",
     "context": "mcp.prompts.5.prompt"
   },
@@ -2501,9 +2639,9 @@
     "status": "machine",
     "context": "aiArt.steps.0.title"
   },
-  "73d571cb03ca": {
-    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
-    "text": "QRdx 会把你的链接绘制成黑白二维码，采用最高纠错级别（H）并留出较宽的静区。你还可以附上一张参考图，例如标志或配色图。",
+  "7f91b9085a46": {
+    "source": "QRdx draws your link as a black-and-white code with the highest error correction (H) and a wide quiet zone.",
+    "text": "QRdx 会将你的链接绘制为黑白二维码，采用最高级别的纠错（H）和较宽的静区。",
     "status": "machine",
     "context": "aiArt.steps.0.description"
   },
@@ -2513,9 +2651,9 @@
     "status": "machine",
     "context": "aiArt.steps.1.title"
   },
-  "81fa6747dff2": {
-    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
-    "text": "OpenAI 的 GPT Image 2 会把二维码重绘成你描述的场景，并被要求保留模块网格、角上的定位点和静区。二维码可见度决定它对二维码的偏重程度。",
+  "0609efd46c01": {
+    "source": "OpenAI's GPT Image 2 repaints it as your scene, keeping the module grid, corner eyes and quiet zone. QR visibility sets the balance.",
+    "text": "OpenAI 的 GPT Image 2 会把它重绘为你想要的场景，同时保留模块网格、定位角和静区。二维码可见度用于调节两者的平衡。",
     "status": "machine",
     "context": "aiArt.steps.1.description"
   },
@@ -2525,9 +2663,9 @@
     "status": "machine",
     "context": "aiArt.steps.2.title"
   },
-  "7c269c1edcf4": {
-    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
-    "text": "QRdx 会在服务器上解码每一张图片。如果模型生成的版本无法扫描，QRdx 只会在必要的范围内加强其角上的定位点、边框和模块，仅在万不得已时才将其重绘为 Image QR，未通过验证的图片不会交付，也不会扣费。",
+  "52fd13ac4bec": {
+    "source": "QRdx decodes every image. One that doesn't scan is strengthened, and nothing that fails is delivered or charged.",
+    "text": "QRdx 会对每张图片进行解码。无法扫描的图片会被加强处理，任何未通过验证的图片都不会交付，也不会收费。",
     "status": "machine",
     "context": "aiArt.steps.2.description"
   },
@@ -3844,5 +3982,59 @@
     "text": "每条新回复都会创建一条线索，或更新邮箱相同的线索，写入你映射的字段（默认建议邮箱、姓名和电话）。",
     "status": "machine",
     "context": "integrations.zoho-crm.capabilities.0.description"
+  },
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP（Model Context Protocol）是让 AI 助手使用外部工具的开放标准。只需连接一次 QRdx，用日常的话说出想要的二维码，图片就会直接返回到聊天中。",
+    "status": "machine",
+    "context": "mcp.intro"
+  },
+  "2ba0c1583141": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
+    "text": "为 https://example.com/menu 制作一个黑金配色的二维码，#c9a227 配 #111111，模块为圆角，用于我们咖啡馆的桌面。",
+    "status": "machine",
+    "context": "mcp.prompts.0.prompt"
+  },
+  "c250f42c6f31": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
+    "text": "为网络 Guest 创建一个 Wi-Fi 二维码，WPA 密码为 welcome-2026，可直接打印成卡片放在我们的前台。",
+    "status": "machine",
+    "context": "mcp.prompts.1.prompt"
+  },
+  "14c717ad3527": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
+    "text": "用我们的品牌蓝 #155dfc，为 Example Inc 的 CTO Ada Lovelace 制作一个联系人二维码，电话 +1 555 0100，邮箱 ada@example.com。",
+    "status": "machine",
+    "context": "mcp.prompts.2.prompt"
+  },
+  "cad9f2b66c28": {
+    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "为下面每个链接各制作一个二维码，并给我一个 Markdown 表格，每行附上对应的图片：https://example.com/a、https://example.com/b、https://example.com/c。",
+    "status": "machine",
+    "context": "mcp.prompts.4.prompt"
+  },
+  "7beab73138da": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
+    "text": "为 https://example.com 生成一个 1024 px 的二维码，边距为 4 个模块，并给我矢量 EPS 链接，发给我们的印刷厂。",
+    "status": "machine",
+    "context": "mcp.prompts.5.prompt"
+  },
+  "73d571cb03ca": {
+    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
+    "text": "QRdx 会把你的链接绘制成黑白二维码，采用最高纠错级别（H）并留出较宽的静区。你还可以附上一张参考图，例如标志或配色图。",
+    "status": "machine",
+    "context": "aiArt.steps.0.description"
+  },
+  "81fa6747dff2": {
+    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
+    "text": "OpenAI 的 GPT Image 2 会把二维码重绘成你描述的场景，并被要求保留模块网格、角上的定位点和静区。二维码可见度决定它对二维码的偏重程度。",
+    "status": "machine",
+    "context": "aiArt.steps.1.description"
+  },
+  "7c269c1edcf4": {
+    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
+    "text": "QRdx 会在服务器上解码每一张图片。如果模型生成的版本无法扫描，QRdx 只会在必要的范围内加强其角上的定位点、边框和模块，仅在万不得已时才将其重绘为 Image QR，未通过验证的图片不会交付，也不会扣费。",
+    "status": "machine",
+    "context": "aiArt.steps.2.description"
   }
 }

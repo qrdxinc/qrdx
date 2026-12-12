@@ -1601,9 +1601,9 @@
     "status": "machine",
     "context": "contentTypes.groups.shopping.label"
   },
-  "66077a227143": {
-    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
-    "text": "MCP (Model Context Protocol) הוא התקן הפתוח שמאפשר לעוזרי בינה מלאכותית להשתמש בכלים חיצוניים. מחברים את QRdx פעם אחת, מבקשים קוד QR במילים פשוטות, ומקבלים את התמונה בחזרה בצ'אט.",
+  "4a9d8bf8bbf2": {
+    "source": "MCP (Model Context Protocol) lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image in the chat.",
+    "text": "MCP (Model Context Protocol) מאפשר לעוזרי בינה מלאכותית להשתמש בכלים חיצוניים. מחברים את QRdx פעם אחת, מבקשים קוד QR במילים פשוטות, ומקבלים את התמונה בצ'אט.",
     "status": "machine",
     "context": "mcp.intro"
   },
@@ -1649,6 +1649,12 @@
     "status": "machine",
     "context": "mcp.tools.0.title"
   },
+  "37af010c5c5d": {
+    "source": "Any content type, styled and repaired until it scans Great.",
+    "text": "כל סוג תוכן, מעוצב ומתוקן עד שהוא נסרק היטב.",
+    "status": "machine",
+    "context": "mcp.tools.0.summary"
+  },
   "f58610704fe0": {
     "source": "Any content type (link, Wi-Fi, contact, payment, social and more) with the style your assistant picks: colours and gradients, shapes, a frame with its text or a community frame, a border, a logo icon. Can start from a built-in theme or a community item. Validates the content like the editor, checks the scan score and repairs the style until it is Great. Returns the score, what changed, the style JSON, a playground link, a PNG and the SVG.",
     "text": "כל סוג תוכן (קישור, Wi-Fi, איש קשר, תשלום, רשתות חברתיות ועוד) בסגנון שהעוזר שלך בוחר: צבעים ומעברי צבע, צורות, מסגרת עם הטקסט שלה או מסגרת מהקהילה, גבול, אייקון לוגו. אפשר להתחיל מערכת נושא מובנית או מפריט מהקהילה. הכלי מאמת את התוכן כמו העורך, בודק את ציון הסריקה ומתקן את הסגנון עד שהציון הוא מעולה. מחזיר את הציון, מה השתנה, את JSON של הסגנון, קישור ל-Playground, תמונת PNG וקובץ SVG.",
@@ -1660,6 +1666,12 @@
     "text": "רשימת אפשרויות עיצוב",
     "status": "machine",
     "context": "mcp.tools.1.title"
+  },
+  "6e15f7e79b07": {
+    "source": "Every value design_qr accepts, from content types to themes.",
+    "text": "כל ערך ש-design_qr מקבל, מסוגי תוכן ועד ערכות עיצוב.",
+    "status": "machine",
+    "context": "mcp.tools.1.summary"
   },
   "256903128f5e": {
     "source": "Every value design_qr accepts: content types and their fields, shapes, frames, borders, logo icons, built-in themes, error correction levels and limits.",
@@ -1673,6 +1685,12 @@
     "status": "machine",
     "context": "mcp.tools.2.title"
   },
+  "7e8302b92baa": {
+    "source": "Renders a code with PNG, SVG, WebP, TIFF and EPS links.",
+    "text": "מייצר קוד עם קישורים ל-PNG, SVG, WebP, TIFF ו-EPS.",
+    "status": "machine",
+    "context": "mcp.tools.2.summary"
+  },
   "2ba0fda106c0": {
     "source": "Renders the code and returns a PNG image plus public SVG, PNG, WebP, TIFF and EPS image URLs ready for Markdown, HTML or print. Takes the image API options: colors or gradients, body, eye and dot shapes, error correction, margin, a border, a frame and a logo icon, or a whole style from design_qr. Set include_svg for the SVG markup.",
     "text": "מייצר את הקוד ומחזיר תמונת PNG וכן כתובות ציבוריות לתמונות SVG, PNG, WebP, TIFF ו-EPS, מוכנות ל-Markdown, ל-HTML או להדפסה. מקבל את אפשרויות ה-Image API: צבעים או מעברי צבע, צורות גוף, עיניים ונקודות, תיקון שגיאות, שוליים, גבול, מסגרת ואייקון לוגו, או סגנון שלם מ-design_qr. אפשר להגדיר include_svg כדי לקבל את קוד ה-SVG.",
@@ -1684,6 +1702,12 @@
     "text": "יצירת קוד דינמי",
     "status": "machine",
     "context": "mcp.tools.3.title"
+  },
+  "46515109c9c5": {
+    "source": "A code with a short link you can point elsewhere later.",
+    "text": "קוד עם קישור קצר שאפשר להפנות למקום אחר בהמשך.",
+    "status": "machine",
+    "context": "mcp.tools.3.summary"
   },
   "08fc1b093feb": {
     "source": "A dynamic QR code in your QRdx workspace: it holds a short link, so where it goes can change after printing, and its scans are counted. Returns the short link, the code as a PNG and a link to it in your dashboard. Your app asks you to sign in to QRdx the first time; plan limits apply as in the dashboard.",
@@ -1697,6 +1721,12 @@
     "status": "machine",
     "context": "mcp.tools.4.title"
   },
+  "5feafc794c20": {
+    "source": "Points a dynamic code at a new address; the print stays.",
+    "text": "מפנה קוד דינמי לכתובת חדשה; ההדפסה נשארת.",
+    "status": "machine",
+    "context": "mcp.tools.4.summary"
+  },
   "0661b43aeabf": {
     "source": "Points one of your dynamic codes at a new address. The printed code stays the same. The new address is checked like a new code's.",
     "text": "מכוון אחד מהקודים הדינמיים שלך לכתובת חדשה. הקוד המודפס נשאר זהה. הכתובת החדשה נבדקת כמו כתובת של קוד חדש.",
@@ -1708,6 +1738,12 @@
     "text": "סטטיסטיקת סריקות",
     "status": "machine",
     "context": "mcp.tools.5.title"
+  },
+  "a54f056bbc7c": {
+    "source": "Scans, visitors, top countries and devices for one code.",
+    "text": "סריקות, מבקרים, מדינות ומכשירים מובילים עבור קוד אחד.",
+    "status": "machine",
+    "context": "mcp.tools.5.summary"
   },
   "4ef922d54917": {
     "source": "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
@@ -1721,6 +1757,12 @@
     "status": "machine",
     "context": "mcp.tools.6.title"
   },
+  "2186cb53a1c1": {
+    "source": "Your dynamic codes with their links, status and scans.",
+    "text": "הקודים הדינמיים שלך עם הקישורים, המצב והסריקות שלהם.",
+    "status": "machine",
+    "context": "mcp.tools.6.summary"
+  },
   "9e95ef71da11": {
     "source": "Your dynamic codes with their short links, destinations, status and scan counts, to find one by name or link.",
     "text": "הקודים הדינמיים שלך עם הקישורים הקצרים, היעדים, הסטטוס ומספר הסריקות, כדי למצוא קוד לפי שם או קישור.",
@@ -1732,6 +1774,12 @@
     "text": "חיפוש בקהילה",
     "status": "machine",
     "context": "mcp.tools.7.title"
+  },
+  "b6fe1f05ce57": {
+    "source": "Finds CC0 frames and themes by words, type or tag.",
+    "text": "מוצא מסגרות וערכות עיצוב CC0 לפי מילים, סוג או תג.",
+    "status": "machine",
+    "context": "mcp.tools.7.summary"
   },
   "6834f5cf57aa": {
     "source": "Finds community frames and themes, free under CC0, by words, type or tag. Item text is written by members and comes back short, without links.",
@@ -1745,6 +1793,12 @@
     "status": "machine",
     "context": "mcp.tools.8.title"
   },
+  "114324688984": {
+    "source": "One frame or theme with the style it applies.",
+    "text": "מסגרת או ערכת עיצוב אחת עם הסגנון שהיא מחילה.",
+    "status": "machine",
+    "context": "mcp.tools.8.summary"
+  },
   "c2e6ca9f32b5": {
     "source": "One frame or theme with the style it applies, ready to pass to design_qr or generate_qr_code.",
     "text": "מסגרת או ערכת נושא אחת עם הסגנון שהיא מחילה, מוכנה להעברה אל design_qr או generate_qr_code.",
@@ -1756,6 +1810,12 @@
     "text": "שמירה כערכת נושא",
     "status": "machine",
     "context": "mcp.tools.9.title"
+  },
+  "1749013d763a": {
+    "source": "Saves a design as a theme in your workspace.",
+    "text": "שומר עיצוב כערכת עיצוב בסביבת העבודה שלך.",
+    "status": "machine",
+    "context": "mcp.tools.9.summary"
   },
   "6fc17acdab37": {
     "source": "Saves a design as a theme in your workspace, under the plan's saved-theme limit. Listed once the connection has a QRdx API key.",
@@ -1769,6 +1829,12 @@
     "status": "machine",
     "context": "mcp.tools.10.title"
   },
+  "548a6dfc9098": {
+    "source": "Retail, shipping and 2D barcodes, with check digits verified.",
+    "text": "ברקודים קמעוניים, ללוגיסטיקה ודו-ממדיים (2D), עם אימות של ספרות ביקורת.",
+    "status": "machine",
+    "context": "mcp.tools.10.summary"
+  },
   "1a476b884740": {
     "source": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode or DotCode. Checks the value (check digits, lengths, characters) and returns a PNG plus public SVG, PNG, PDF and other image URLs.",
     "text": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode או DotCode. בודק את הערך (ספרות ביקורת, אורכים, תווים) ומחזיר PNG וכן כתובות ציבוריות לתמונות SVG, PNG, PDF ועוד.",
@@ -1780,6 +1846,12 @@
     "text": "שמירת ברקוד",
     "status": "machine",
     "context": "mcp.tools.11.title"
+  },
+  "250af9c026eb": {
+    "source": "Keeps a barcode in your workspace to edit later.",
+    "text": "שומר ברקוד בסביבת העבודה שלך לעריכה בהמשך.",
+    "status": "machine",
+    "context": "mcp.tools.11.summary"
   },
   "09892b7b00fa": {
     "source": "Keeps a barcode in your workspace's Barcodes to edit and download later. Listed once the connection has a QRdx API key.",
@@ -1793,6 +1865,12 @@
     "status": "machine",
     "context": "mcp.tools.12.title"
   },
+  "8b9366cc0aad": {
+    "source": "Paints a code into AI artwork and checks that it scans.",
+    "text": "משלב קוד ביצירת אמנות של בינה מלאכותית ובודק שהוא נסרק.",
+    "status": "machine",
+    "context": "mcp.tools.12.summary"
+  },
   "fe114ac9b6bc": {
     "source": "Paints a QR code into AI artwork from your description, a scene or your photo, and checks that it scans. Each image uses one of your workspace's monthly AI art images and takes up to a minute. Listed once the connection has a QRdx API key.",
     "text": "מצייר קוד QR בתוך יצירת אמנות AI לפי התיאור שלך, סצנה או התמונה שלך, ובודק שהוא נסרק. כל תמונה משתמשת באחת מתמונות אמנות ה-AI החודשיות של סביבת העבודה שלך וגוזלת עד דקה. מופיע ברשימה אחרי שלחיבור יש מפתח QRdx API.",
@@ -1804,6 +1882,12 @@
     "text": "חיפוש בתיעוד",
     "status": "machine",
     "context": "mcp.tools.13.title"
+  },
+  "bbbd48819435": {
+    "source": "Finds the docs pages that answer a question, best first.",
+    "text": "מוצא את דפי התיעוד שעונים על שאלה, מהמתאים ביותר ואילך.",
+    "status": "machine",
+    "context": "mcp.tools.13.summary"
   },
   "82ae342a90f8": {
     "source": "Finds QRdx docs pages for a question: how a feature works, API endpoints and fields, limits and plans, the React library. Returns titles, links and matching snippets, best first.",
@@ -1817,6 +1901,12 @@
     "status": "machine",
     "context": "mcp.tools.14.title"
   },
+  "ab1ea2abb117": {
+    "source": "One docs page as Markdown, by its path or URL.",
+    "text": "דף תיעוד אחד כ-Markdown, לפי הנתיב או הכתובת שלו.",
+    "status": "machine",
+    "context": "mcp.tools.14.summary"
+  },
   "24dd1fdfc3d8": {
     "source": "One docs page as Markdown, by the path search_docs returned or its URL. Long pages are cut with a link to the rest.",
     "text": "דף תיעוד אחד בפורמט Markdown, לפי הנתיב ש-search_docs החזיר או לפי כתובת ה-URL שלו. דפים ארוכים נחתכים ומצורף קישור להמשך.",
@@ -1828,6 +1918,12 @@
     "text": "רשימת סגנונות",
     "status": "machine",
     "context": "mcp.tools.15.title"
+  },
+  "4148e8949fb3": {
+    "source": "Body patterns, eye shapes, frames, defaults and limits.",
+    "text": "דפוסי גוף, צורות עיניים, מסגרות, ברירות מחדל ומגבלות.",
+    "status": "machine",
+    "context": "mcp.tools.15.summary"
   },
   "acfb22e8eaac": {
     "source": "Body patterns, corner eye and eye dot shapes, built-in frames, error correction levels, defaults and limits.",
@@ -1841,6 +1937,12 @@
     "status": "machine",
     "context": "mcp.tools.16.title"
   },
+  "6aacc92e7a44": {
+    "source": "A Wi-Fi network: WPA, WEP or open, hidden or not.",
+    "text": "רשת Wi-Fi: WPA, WEP או פתוחה, מוסתרת או לא.",
+    "status": "machine",
+    "context": "mcp.tools.16.summary"
+  },
   "13d7414fe8cb": {
     "source": "A WIFI: payload (WPA, WEP or open, optionally hidden) with special characters escaped.",
     "text": "מטען WIFI: (WPA, WEP או פתוחה, ואפשר גם נסתרת) עם תווים מיוחדים בבריחה.",
@@ -1852,6 +1954,12 @@
     "text": "כרטיס איש קשר",
     "status": "machine",
     "context": "mcp.tools.17.title"
+  },
+  "b0ef0328ca43": {
+    "source": "A vCard 3.0 contact with phones, email, website and address.",
+    "text": "איש קשר בפורמט vCard 3.0 עם טלפונים, אימייל, אתר וכתובת.",
+    "status": "machine",
+    "context": "mcp.tools.17.summary"
   },
   "35a90e148646": {
     "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
@@ -1865,11 +1973,23 @@
     "status": "machine",
     "context": "mcp.tools.18.title"
   },
+  "073bc75002a5": {
+    "source": "A MeCard contact: the vCard basics in fewer characters.",
+    "text": "איש קשר בפורמט MeCard: עיקרי ה-vCard בפחות תווים.",
+    "status": "machine",
+    "context": "mcp.tools.18.summary"
+  },
   "5ec08b9f5893": {
     "source": "A MeCard contact: the same basics as a vCard in fewer characters, so the code is smaller.",
     "text": "איש קשר בפורמט MeCard: אותם פרטי יסוד כמו ב-vCard בפחות תווים, כך שהקוד קטן יותר.",
     "status": "machine",
     "context": "mcp.tools.18.description"
+  },
+  "1f5a4275b146": {
+    "source": "A mailto: link with cc, bcc, subject and body.",
+    "text": "קישור mailto: עם עותק, עותק מוסתר, נושא וגוף ההודעה.",
+    "status": "machine",
+    "context": "mcp.tools.19.summary"
   },
   "61964d1b5f82": {
     "source": "A mailto: link with optional cc, bcc, subject and body.",
@@ -1883,6 +2003,12 @@
     "status": "machine",
     "context": "mcp.tools.20.title"
   },
+  "717d305842d8": {
+    "source": "A text message link, with or without the message.",
+    "text": "קישור להודעת טקסט, עם ההודעה או בלעדיה.",
+    "status": "machine",
+    "context": "mcp.tools.20.summary"
+  },
   "32f3122a67d4": {
     "source": "An sms: link with an optional message, or the older SMSTO: form.",
     "text": "קישור sms: עם הודעה אופציונלית, או הצורה הישנה יותר SMSTO:.",
@@ -1895,6 +2021,12 @@
     "status": "machine",
     "context": "mcp.tools.21.title"
   },
+  "2819f106b5cd": {
+    "source": "A map location from latitude and longitude.",
+    "text": "מיקום במפה לפי קו רוחב וקו אורך.",
+    "status": "machine",
+    "context": "mcp.tools.21.summary"
+  },
   "22a6188ed915": {
     "source": "A geo: location from latitude and longitude.",
     "text": "מיקום geo: לפי קו רוחב וקו אורך.",
@@ -1906,6 +2038,12 @@
     "text": "תשלום",
     "status": "machine",
     "context": "mcp.tools.22.title"
+  },
+  "c4f7cc155490": {
+    "source": "Bank, wallet and crypto payment codes, checked like the forms.",
+    "text": "קודי תשלום לבנק, לארנק ולקריפטו, נבדקים כמו בטפסים.",
+    "status": "machine",
+    "context": "mcp.tools.22.summary"
   },
   "e9eb33d195b5": {
     "source": "A Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR or KHQR payment code, or a Lightning, XRP, Cardano, Tron, TON or Stellar request, checked like the playground's forms.",
@@ -2051,9 +2189,9 @@
     "status": "machine",
     "context": "mcp.prompts.0.title"
   },
-  "2ba0c1583141": {
-    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
-    "text": "צור קוד QR עבור https://example.com/menu בשחור וזהב, #c9a227 על #111111, עם מודולים מעוגלים, לשולחנות בבית הקפה שלנו.",
+  "0d5a6fb17bc7": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules.",
+    "text": "צור קוד QR עבור https://example.com/menu בשחור וזהב, #c9a227 על #111111, עם מודולים מעוגלים.",
     "status": "machine",
     "context": "mcp.prompts.0.prompt"
   },
@@ -2063,9 +2201,9 @@
     "status": "machine",
     "context": "mcp.prompts.1.title"
   },
-  "c250f42c6f31": {
-    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
-    "text": "צור קוד QR של Wi-Fi לרשת Guest עם סיסמת WPA בשם welcome-2026, מוכן להדפסה על כרטיס לדלפק הקבלה שלנו.",
+  "a401175353ee": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, to print for our front desk.",
+    "text": "צור קוד QR ל-Wi-Fi עבור הרשת Guest עם סיסמת WPA‏ welcome-2026, להדפסה בדלפק הקבלה שלנו.",
     "status": "machine",
     "context": "mcp.prompts.1.prompt"
   },
@@ -2075,9 +2213,9 @@
     "status": "machine",
     "context": "mcp.prompts.2.title"
   },
-  "14c717ad3527": {
-    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
-    "text": "צור קוד QR של איש קשר עבור Ada Lovelace, CTO ב-Example Inc, +1 555 0100, ada@example.com, בכחול המותג שלנו #155dfc.",
+  "8f66455ed048": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in blue #155dfc.",
+    "text": "צור קוד QR של איש קשר עבור Ada Lovelace, CTO ב-Example Inc, ‏+1 555 0100, ‏ada@example.com, בכחול #155dfc.",
     "status": "machine",
     "context": "mcp.prompts.2.prompt"
   },
@@ -2099,9 +2237,9 @@
     "status": "machine",
     "context": "mcp.prompts.4.title"
   },
-  "cad9f2b66c28": {
-    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
-    "text": "צור קוד QR לכל אחד מהקישורים האלה והחזר לי טבלת Markdown עם התמונה של כל אחד: https://example.com/a, https://example.com/b, https://example.com/c.",
+  "4e3251c21539": {
+    "source": "Make a QR code for each link and a Markdown table of the images: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "צור קוד QR לכל קישור וטבלת Markdown של התמונות: https://example.com/a, https://example.com/b, https://example.com/c.",
     "status": "machine",
     "context": "mcp.prompts.4.prompt"
   },
@@ -2111,9 +2249,9 @@
     "status": "machine",
     "context": "mcp.prompts.5.title"
   },
-  "7beab73138da": {
-    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
-    "text": "צור קוד QR בגודל 1024 px עבור https://example.com עם שוליים של 4 מודולים, ותן לי קישור ל-EPS וקטורי עבור בית הדפוס שלנו.",
+  "f22ebe5d0dc0": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the EPS link.",
+    "text": "צור קוד QR בגודל 1024 px עבור https://example.com עם שוליים של 4 מודולים ותן לי את קישור ה-EPS.",
     "status": "machine",
     "context": "mcp.prompts.5.prompt"
   },
@@ -2501,9 +2639,9 @@
     "status": "machine",
     "context": "aiArt.steps.0.title"
   },
-  "73d571cb03ca": {
-    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
-    "text": "QRdx מצייר את הקישור שלך כקוד QR בשחור-לבן עם רמת תיקון השגיאות הגבוהה ביותר (H) ואזור שקט רחב. תמונת ייחוס אופציונלית, כמו לוגו או פלטת צבעים, נשלחת יחד איתו.",
+  "7f91b9085a46": {
+    "source": "QRdx draws your link as a black-and-white code with the highest error correction (H) and a wide quiet zone.",
+    "text": "QRdx מצייר את הקישור שלך כקוד בשחור-לבן עם רמת תיקון השגיאות הגבוהה ביותר (H) ואזור שקט רחב.",
     "status": "machine",
     "context": "aiArt.steps.0.description"
   },
@@ -2513,9 +2651,9 @@
     "status": "machine",
     "context": "aiArt.steps.1.title"
   },
-  "81fa6747dff2": {
-    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
-    "text": "GPT Image 2 של OpenAI מצייר מחדש את הקוד כסצנה שלך, עם הוראה לשמור על רשת המודולים, על עיני הפינות ועל האזור השקט. נראות ה-QR קובעת עד כמה המודל יעדיף את הקוד.",
+  "0609efd46c01": {
+    "source": "OpenAI's GPT Image 2 repaints it as your scene, keeping the module grid, corner eyes and quiet zone. QR visibility sets the balance.",
+    "text": "GPT Image 2 של OpenAI מצייר אותו מחדש כסצנה שלך, תוך שמירה על רשת המודולים, על עיני הפינות ועל האזור השקט. הגדרת QR visibility קובעת את האיזון.",
     "status": "machine",
     "context": "aiArt.steps.1.description"
   },
@@ -2525,9 +2663,9 @@
     "status": "machine",
     "context": "aiArt.steps.2.title"
   },
-  "7c269c1edcf4": {
-    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
-    "text": "QRdx מפענח כל תמונה בשרת. אם הגרסה של המודל לא נסרקת, QRdx מחזק את עיני הפינות, המסגרת והמודולים שלה רק במידה הנדרשת, ומציר אותה מחדש כ-Image QR רק כמוצא אחרון. שום תמונה שנכשלת לא נמסרת ולא מחויבת.",
+  "52fd13ac4bec": {
+    "source": "QRdx decodes every image. One that doesn't scan is strengthened, and nothing that fails is delivered or charged.",
+    "text": "QRdx מפענח כל תמונה. תמונה שלא נסרקת מתחזקת, ושום תמונה שנכשלת לא נמסרת ולא מחויבת.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
   },
@@ -3844,5 +3982,59 @@
     "text": "כל תגובה חדשה יוצרת ליד, או מעדכנת את הליד עם אותו אימייל, בשדות שמופו על ידיך (מוצעים אימייל, שם וטלפון).",
     "status": "machine",
     "context": "integrations.zoho-crm.capabilities.0.description"
+  },
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP (Model Context Protocol) הוא התקן הפתוח שמאפשר לעוזרי בינה מלאכותית להשתמש בכלים חיצוניים. מחברים את QRdx פעם אחת, מבקשים קוד QR במילים פשוטות, ומקבלים את התמונה בחזרה בצ'אט.",
+    "status": "machine",
+    "context": "mcp.intro"
+  },
+  "2ba0c1583141": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
+    "text": "צור קוד QR עבור https://example.com/menu בשחור וזהב, #c9a227 על #111111, עם מודולים מעוגלים, לשולחנות בבית הקפה שלנו.",
+    "status": "machine",
+    "context": "mcp.prompts.0.prompt"
+  },
+  "c250f42c6f31": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
+    "text": "צור קוד QR של Wi-Fi לרשת Guest עם סיסמת WPA בשם welcome-2026, מוכן להדפסה על כרטיס לדלפק הקבלה שלנו.",
+    "status": "machine",
+    "context": "mcp.prompts.1.prompt"
+  },
+  "14c717ad3527": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
+    "text": "צור קוד QR של איש קשר עבור Ada Lovelace, CTO ב-Example Inc, +1 555 0100, ada@example.com, בכחול המותג שלנו #155dfc.",
+    "status": "machine",
+    "context": "mcp.prompts.2.prompt"
+  },
+  "cad9f2b66c28": {
+    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "צור קוד QR לכל אחד מהקישורים האלה והחזר לי טבלת Markdown עם התמונה של כל אחד: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "status": "machine",
+    "context": "mcp.prompts.4.prompt"
+  },
+  "7beab73138da": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
+    "text": "צור קוד QR בגודל 1024 px עבור https://example.com עם שוליים של 4 מודולים, ותן לי קישור ל-EPS וקטורי עבור בית הדפוס שלנו.",
+    "status": "machine",
+    "context": "mcp.prompts.5.prompt"
+  },
+  "73d571cb03ca": {
+    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
+    "text": "QRdx מצייר את הקישור שלך כקוד QR בשחור-לבן עם רמת תיקון השגיאות הגבוהה ביותר (H) ואזור שקט רחב. תמונת ייחוס אופציונלית, כמו לוגו או פלטת צבעים, נשלחת יחד איתו.",
+    "status": "machine",
+    "context": "aiArt.steps.0.description"
+  },
+  "81fa6747dff2": {
+    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
+    "text": "GPT Image 2 של OpenAI מצייר מחדש את הקוד כסצנה שלך, עם הוראה לשמור על רשת המודולים, על עיני הפינות ועל האזור השקט. נראות ה-QR קובעת עד כמה המודל יעדיף את הקוד.",
+    "status": "machine",
+    "context": "aiArt.steps.1.description"
+  },
+  "7c269c1edcf4": {
+    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
+    "text": "QRdx מפענח כל תמונה בשרת. אם הגרסה של המודל לא נסרקת, QRdx מחזק את עיני הפינות, המסגרת והמודולים שלה רק במידה הנדרשת, ומציר אותה מחדש כ-Image QR רק כמוצא אחרון. שום תמונה שנכשלת לא נמסרת ולא מחויבת.",
+    "status": "machine",
+    "context": "aiArt.steps.2.description"
   }
 }

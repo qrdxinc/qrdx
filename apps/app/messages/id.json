@@ -561,6 +561,8 @@
     "toolLabel": "Pemindai kode QR",
     "formatsEyebrow": "Format",
     "readsTitle": "Yang dapat dibaca",
+    "readsDescription": "{count, number} format, dari kode QR hingga barcode ritel. Beberapa kode dalam satu bingkai atau gambar dibaca sekaligus, dan setiap jenis konten memiliki tindakannya sendiri.",
+    "formatsLine": "Format: {formats}.",
     "formatQr": "Kode QR",
     "formatEan": "EAN-13 dan EAN-8",
     "formatUpc": "UPC-A dan UPC-E",
@@ -1314,19 +1316,43 @@
     "playground": "Coba di Playground",
     "promptsEyebrow": "Coba sekarang",
     "promptsTitle": "Prompt untuk memulai",
-    "promptsDescription": "Setiap prompt memakai kemampuan sebenarnya dari tools QRdx: warna dan bentuk, Wi-Fi, kontak, email, SMS, dan payload peta, serta tautan SVG, PNG, WebP, TIFF, atau EPS. Buka di asisten Anda atau salin.",
+    "promptsDescription": "Masing-masing memakai kemampuan alat yang sebenarnya: warna dan bentuk, Wi-Fi, kontak, email, SMS dan peta, serta tautan SVG, PNG, WebP, TIFF atau EPS.",
     "howEyebrow": "Cara kerja",
     "howTitle": "Tiga langkah, lalu tinggal bertanya",
     "howDescription": "Asisten Anda memanggil alat QRdx untuk Anda. Anda tidak perlu menyentuh API.",
     "setupEyebrow": "Penyiapan",
     "setupTitle": "Tambahkan QRdx ke aplikasi Anda",
-    "setupDescription": "Claude dan ChatGPT menerima URL server sebagai konektor kustom. Claude Code, Cursor, dan VS Code cukup memakai satu perintah atau beberapa baris konfigurasi. Aplikasi yang hanya menjalankan server lokal terhubung melalui mcp-remote.",
+    "setupDescription": "Claude dan ChatGPT menerima URL server sebagai konektor kustom; Claude Code, Cursor, dan VS Code memakai satu perintah atau beberapa baris konfigurasi. Aplikasi yang hanya lokal memakai mcp-remote.",
     "setupUrl": "URL server",
     "toolsEyebrow": "Alat",
     "toolsTitle": "Yang dapat dipanggil asisten Anda",
+    "toolsDescription": "{count, number} alat. Sebagian besar tidak memerlukan akun atau kunci; {signIn, number} meminta Anda masuk dan {keyed, number} memerlukan kunci API. Semua parameter ada di <link>dokumentasi server MCP</link>.",
     "toolNoKey": "Tanpa kunci",
     "toolNeedsKey": "Perlu kunci API",
     "toolNeedsSignIn": "Perlu masuk",
+    "toolDetails": "Detail",
+    "toolGroups": {
+      "design": {
+        "title": "Desain dan render",
+        "text": "Kode bergaya, opsinya, dan file gambarnya."
+      },
+      "payloads": {
+        "title": "Konten untuk jenis kode lainnya",
+        "text": "Teks siap pakai untuk Wi-Fi, kontak, pesan, lokasi, dan pembayaran."
+      },
+      "codes": {
+        "title": "Kode dinamis Anda",
+        "text": "Aplikasi Anda meminta Anda masuk ke QRdx saat pertama kali."
+      },
+      "community": {
+        "title": "Komunitas dan dokumentasi",
+        "text": "Bingkai dan tema dari komunitas, serta dokumentasi, hanya untuk dibaca."
+      },
+      "more": {
+        "title": "Barcode, seni, dan penyimpanan",
+        "text": "Barcode tidak memerlukan kunci; penyimpanan dan seni AI memerlukan kunci API."
+      }
+    },
     "faqTitle": "FAQ server MCP",
     "connect": {
       "copyFailed": "Tidak dapat menyalin. Pilih teksnya lalu salin secara manual.",
@@ -1426,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "Asisten AI Anda",
+      "connected": "QRdx terhubung",
+      "calling": "memanggil…",
+      "called": "mengembalikan kode QR",
+      "score": "Skor pemindaian: Hebat",
+      "files": "PNG dan SVG",
+      "label": "Contoh obrolan: asisten mengirim prompt, memanggil alat {tool} dari QRdx, dan menampilkan kode QR yang diterimanya."
     }
   },
   "ai": {
@@ -1460,11 +1495,12 @@
     "metaDescriptionSoon": "Padukan logo atau foto Anda ke dalam kode QR vektor yang dapat dipindai, gratis di Playground QRdx, lalu ekspor SVG, PDF, atau EPS. Seni QR hasil lukisan AI segera hadir.",
     "eyebrow": "Seni QR",
     "title": "Ubah tautan apa pun menjadi seni QR yang dapat dipindai",
-    "intro": "Pilih salah satu dari {styles, number} gaya atau deskripsikan sendiri suasananya, lalu {model} melukisnya ke dalam kode QR Anda. Setiap gambar diperiksa agar bisa dipindai sebelum Anda melihatnya. Masuk untuk membuat: akun gratis mendapat {free, number} gambar per bulan, Pro {pro, number}, dan Business {business, number} yang dibagi bersama tim.",
+    "intro": "Pilih dari {styles, number} gaya atau deskripsikan sebuah adegan; {model} melukisnya ke dalam kode Anda dan memastikannya dapat dipindai. Gambar per bulan: Gratis {free, number}, Pro {pro, number}, Business {business, number}.",
     "introSoon": "Padukan logo atau foto Anda ke dalam kode QR vektor yang tetap dapat dipindai, gratis di Playground. Karya seni hasil lukisan AI segera hadir.",
     "make": "Buat seni QR",
     "examples": "Lihat contoh",
     "howTitle": "Cara kerja seni QR AI",
+    "howDecoded": "Terbaca sebagai {link}",
     "vectorEyebrowLead": "Tersedia sekarang, gratis",
     "vectorEyebrow": "Tanpa AI",
     "vectorTitleLead": "Logo QR dan Image QR",
@@ -1548,7 +1584,10 @@
           "description": "Kode ini terbaca di server kami. Ujilah dengan kamera ponsel sebelum mencetak atau membagikannya."
         }
       },
-      "resultSummary": "Visibilitas QR {visibility, number} · Kreativitas {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · # variasi gagal dan tidak memakai kredit}}. Setiap gambar memakai 1 kredit seni AI; unduhan ukuran cetak gratis."
+      "resultSummary": "Visibilitas QR {visibility, number} · Kreativitas {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · # variasi gagal dan tidak memakai kredit}}. Setiap gambar memakai 1 kredit seni AI; unduhan ukuran cetak gratis.",
+      "idleExample": "Contoh",
+      "idleScans": "Pemindaian",
+      "idleLabel": "Contoh: kode QR biasa untuk halaman ini menjadi seni AI yang tetap dapat dipindai."
     },
     "aiArtStudio": {
       "linkOrText": "Tautan atau teks",
@@ -1624,7 +1663,7 @@
       "examples": {
         "eyebrow": "Mode Adegan dan Foto",
         "title": "Tempatkan kode di dalam gambar",
-        "description": "Mode Adegan melukis gambar dari deskripsi Anda terlebih dahulu, lalu melukis kode di bagian tengahnya, sehingga gambar menyatu hingga menembus kode. Mode Foto melakukan hal yang sama dengan foto yang Anda unggah. Semua ini dibuat dengan alur yang sama dengan yang Anda gunakan, dan masing-masing dapat dipindai serta membuka halaman ini.",
+        "description": "Mode adegan melukis gambar Anda terlebih dahulu, lalu kodenya di bagian tengah; mode foto menggunakan foto Anda. Semua ini berasal dari alur yang sama; masing-masing mengarah ke halaman ini saat dipindai.",
         "scene": "Adegan",
         "photo": "Foto",
         "caption": {
@@ -1666,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "Unduh",
-        "downloadQrCode": "Unduh kode QR"
+        "downloadQrCode": "Unduh kode QR",
+        "downloadFormat": "Unduh {format}"
       },
       "downloadDialog": {
         "addContentToSeeYour": "Tambahkan konten untuk melihat kode Anda.",
@@ -4042,6 +4082,70 @@
       "requestErrors": {
         "network": "Tidak dapat terhubung ke QRdx. Periksa koneksi Anda lalu coba lagi.",
         "unknown": "Terjadi kesalahan. Coba lagi."
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "Buat kode Anda",
+        "content": "Konten",
+        "design": "Desain",
+        "download": "Unduh"
+      },
+      "content": {
+        "heading": "Apa yang akan dibuka kode Anda?",
+        "type": "Jenis kode",
+        "moreTypes": "Jenis lainnya",
+        "continue": "Lanjut ke desain",
+        "addLinkFirst": "Tambahkan tautan Anda dahulu. Contoh tidak dapat diunduh.",
+        "addDetailsFirst": "Tambahkan detail Anda dahulu. Contoh tidak dapat diunduh."
+      },
+      "design": {
+        "heading": "Pilih tampilan",
+        "styles": "Gaya",
+        "default": "Default",
+        "describe": "Deskripsikan tampilan",
+        "describeHint": "AI mendesainnya dari satu kalimat",
+        "backToStyles": "Kembali ke gaya",
+        "fineTune": "Sesuaikan",
+        "groups": {
+          "dotsEyes": "Titik dan mata",
+          "frame": "Bingkai dan label",
+          "effects": "Sudut, halo, dan bayangan",
+          "art": "Gambar di dalam kode"
+        },
+        "on": "Aktif",
+        "off": "Nonaktif",
+        "continue": "Lanjut ke unduhan"
+      },
+      "download": {
+        "heading": "Dapatkan kode Anda",
+        "printAndScan": "Cetak dan pindai"
+      },
+      "stage": {
+        "printsFrom": "Hasil cetak bagus mulai lebar {size, number} cm",
+        "addLink": "Tambahkan tautan Anda",
+        "addDetails": "Tambahkan detail Anda",
+        "previewing": "Pratinjau",
+        "scenes": {
+          "label": "Tampilkan di",
+          "plain": "Polos",
+          "tent": "Tent meja",
+          "poster": "Poster",
+          "card": "Kartu nama",
+          "phone": "Layar ponsel"
+        },
+        "scan": {
+          "link": "Pindai untuk membuka halaman",
+          "wifi": "Pindai untuk terhubung ke Wi-Fi",
+          "contact": "Pindai untuk menyimpan kontak",
+          "email": "Pindai untuk menulis email",
+          "call": "Pindai untuk menelepon",
+          "message": "Pindai untuk memulai obrolan",
+          "text": "Pindai untuk membaca pesan",
+          "pay": "Pindai untuk membayar",
+          "event": "Pindai untuk menambahkannya ke kalender Anda",
+          "map": "Pindai untuk membuka peta"
+        }
       }
     }
   },
@@ -7130,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, other {# kode dinamis aktif}} · paket {plan}, kode tanpa batas",
+          "unlimitedPlan": "Paket {plan} · kode tanpa batas",
           "archivedNote": "Kode yang diarsipkan tidak dihitung. Kode yang sudah ada tetap dialihkan di setiap paket.",
           "newCode": "Kode baru"
         },
@@ -7328,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, one {# halaman} other {# halaman}} · paket {plan}, halaman tanpa batas",
+          "unlimitedPagesPlan": "Paket {plan} · halaman tanpa batas",
           "viewLivePage": "Lihat halaman live",
           "copyShortLink": "Salin tautan pendek",
           "qrCodeAnalytics": "Kode QR & analitik",
@@ -8533,6 +8639,7 @@
           "viewAll": "Lihat semua",
           "noDynamicCodesYetTheyre": "Belum ada kode QR dinamis. Kode ini dapat diarahkan ulang setelah dicetak, dilengkapi analitik pemindaian.",
           "workspaceValuePlan": "{workspace} · paket {value}",
+          "valuePlan": "Paket {value}",
           "home": "Beranda",
           "dynamicQrCodes": "Kode QR dinamis",
           "scansAllTime": "Total pemindaian",
@@ -8925,7 +9032,8 @@
         "expandSidebar": "Perluas sidebar",
         "collapseSidebar": "Ciutkan sidebar",
         "upgrade": "Upgrade",
-        "upgradeToPro": "Upgrade ke Pro"
+        "upgradeToPro": "Upgrade ke Pro",
+        "codesUsed": "{used} dari {limit} kode dinamis"
       },
       "appTopbar": {
         "breadcrumb": "Breadcrumb",

@@ -561,6 +561,8 @@
     "toolLabel": "ماسح رمز QR",
     "formatsEyebrow": "الصيغ",
     "readsTitle": "ما الذي يقرؤه",
+    "readsDescription": "{count, number} صيغة، من رموز QR إلى الباركود المستخدم في التجزئة. تُقرأ الرموز المتعددة الموجودة في إطار أو صورة واحدة معًا، ويحصل كل نوع من المحتوى على إجراءاته الخاصة.",
+    "formatsLine": "الصيغ: {formats}.",
     "formatQr": "رمز QR",
     "formatEan": "EAN-13 وEAN-8",
     "formatUpc": "UPC-A وUPC-E",
@@ -1314,19 +1316,43 @@
     "playground": "جرّبه في Playground",
     "promptsEyebrow": "جرّب بنفسك",
     "promptsTitle": "طلبات للبدء بها",
-    "promptsDescription": "يعتمد كل طلب على ما تفعله أدوات QRdx فعلًا: الألوان والأشكال، وWi-Fi، وجهات الاتصال، والبريد الإلكتروني، والرسائل النصية القصيرة، وبيانات الخرائط، وروابط SVG وPNG وWebP وTIFF وEPS. افتحه في مساعدك أو انسخه.",
+    "promptsDescription": "كل منها يستخدم ما تفعله الأدوات فعلاً: الألوان والأشكال، وWi-Fi، وجهات الاتصال، والبريد الإلكتروني، والرسائل النصية SMS والخرائط، وروابط SVG وPNG وWebP وTIFF وEPS.",
     "howEyebrow": "آلية العمل",
     "howTitle": "ثلاث خطوات، ثم اطلب ما تريد",
     "howDescription": "يستدعي مساعدك أدوات QRdx نيابةً عنك، دون أن تتعامل مع API بنفسك.",
     "setupEyebrow": "الإعداد",
     "setupTitle": "أضف QRdx إلى تطبيقك",
-    "setupDescription": "يقبل Claude وChatGPT عنوان الخادم كموصّل مخصص. أما Claude Code وCursor وVS Code فتكفيها أداة أمر واحدة أو بضعة أسطر من الإعدادات. والتطبيقات التي تشغّل الخوادم المحلية فقط تتصل عبر mcp-remote.",
+    "setupDescription": "يأخذ Claude وChatGPT عنوان URL للخادم كموصّل مخصص؛ أما Claude Code وCursor وVS Code فتستخدم أمرًا أو بضعة أسطر إعداد. التطبيقات المحلية فقط تستخدم mcp-remote.",
     "setupUrl": "عنوان الخادم",
     "toolsEyebrow": "الأدوات",
     "toolsTitle": "ما يمكن لمساعدك استدعاؤه",
+    "toolsDescription": "{count, number} أداة. يعمل معظمها دون حساب أو مفتاح؛ و{signIn, number} منها تطلب تسجيل الدخول و{keyed, number} تحتاج إلى مفتاح API. تجد كل معامل في <link>وثائق خادم MCP</link>.",
     "toolNoKey": "دون مفتاح",
     "toolNeedsKey": "يتطلب مفتاح API",
     "toolNeedsSignIn": "يتطلب تسجيل الدخول",
+    "toolDetails": "التفاصيل",
+    "toolGroups": {
+      "design": {
+        "title": "التصميم والعرض",
+        "text": "رموز منسّقة وخياراتها وملفات الصور."
+      },
+      "payloads": {
+        "title": "محتوى لأنواع أخرى من الرموز",
+        "text": "نصوص جاهزة لـ Wi-Fi وجهات الاتصال والرسائل والأماكن والمدفوعات."
+      },
+      "codes": {
+        "title": "رموز QR الديناميكية لديك",
+        "text": "يطلب منك تطبيقك تسجيل الدخول إلى QRdx في المرة الأولى."
+      },
+      "community": {
+        "title": "المجتمع والوثائق",
+        "text": "إطارات وسمات من المجتمع، والوثائق، للقراءة فقط."
+      },
+      "more": {
+        "title": "الباركود والفن والحفظ",
+        "text": "لا يحتاج الباركود إلى مفتاح؛ أما الحفظ وفن الذكاء الاصطناعي فيحتاجان إلى مفتاح API."
+      }
+    },
     "faqTitle": "أسئلة شائعة عن خادم MCP",
     "connect": {
       "copyFailed": "تعذّر النسخ. حدّد النص وانسخه يدويًا.",
@@ -1426,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "مساعدك الذكي",
+      "connected": "QRdx متصل",
+      "calling": "جارٍ الاستدعاء…",
+      "called": "أعاد رمز QR",
+      "score": "درجة المسح: ممتازة",
+      "files": "PNG وSVG",
+      "label": "مثال على محادثة: يرسل المساعد طلبًا، ويستدعي أداة {tool} من QRdx، ثم يعرض رمز QR الذي يحصل عليه."
     }
   },
   "ai": {
@@ -1460,11 +1495,12 @@
     "metaDescriptionSoon": "ادمج شعارك أو صورة في رمز QR متجهي قابل للمسح، مجانًا في QRdx Playground، وصدّره بصيغة SVG أو PDF أو EPS. فن QR المرسوم بالذكاء الاصطناعي قريبًا.",
     "eyebrow": "فن QR",
     "title": "حوّل أي رابط إلى فن QR قابل للمسح",
-    "intro": "اختر أحد الأنماط البالغ عددها {styles, number} أو صف مشهدك الخاص، ويرسمه {model} داخل رمز QR الخاص بك. يجري التحقق من إمكانية مسح كل صورة قبل أن تراها. سجّل الدخول لإنشاء الصور: تحصل الحسابات المجانية على {free, number} صورة شهريًا، وPro على {pro, number}، وBusiness على {business, number} يتشاركها الفريق.",
+    "intro": "اختر من بين {styles, number} نمطًا أو صف مشهدًا، وسيرسمه {model} داخل رمزك مع التحقق من إمكانية مسحه. الصور الشهرية: مجاني {free, number}، Pro {pro, number}، Business {business, number}.",
     "introSoon": "ادمج شعارك أو صورة في رمز QR متجهي يظل قابلًا للمسح، مجانًا في Playground. الأعمال الفنية المرسومة بالذكاء الاصطناعي قريبًا.",
     "make": "أنشئ فن QR",
     "examples": "شاهد أمثلة",
     "howTitle": "كيف يعمل فن QR بالذكاء الاصطناعي",
+    "howDecoded": "يُقرأ كالتالي: {link}",
     "vectorEyebrowLead": "متاح الآن، مجانًا",
     "vectorEyebrow": "دون حاجة إلى الذكاء الاصطناعي",
     "vectorTitleLead": "Logo QR وImage QR",
@@ -1548,7 +1584,10 @@
           "description": "تمت قراءته على خادمنا. جرّبه بكاميرا الهاتف قبل طباعته أو مشاركته."
         }
       },
-      "resultSummary": "وضوح رمز QR {visibility, number} · الإبداع {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · فشلت # نسخة ولم تستهلك أي رصيد} other { · فشلت # نسخ ولم تستهلك أي رصيد}}. تستهلك كل صورة 1 رصيد فن بالذكاء الاصطناعي، وتنزيل حجم الطباعة مجاني."
+      "resultSummary": "وضوح رمز QR {visibility, number} · الإبداع {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · فشلت # نسخة ولم تستهلك أي رصيد} other { · فشلت # نسخ ولم تستهلك أي رصيد}}. تستهلك كل صورة 1 رصيد فن بالذكاء الاصطناعي، وتنزيل حجم الطباعة مجاني.",
+      "idleExample": "مثال",
+      "idleScans": "المسح",
+      "idleLabel": "مثال: يتحول رمز QR العادي لهذه الصفحة إلى فن بالذكاء الاصطناعي يمكن مسحه."
     },
     "aiArtStudio": {
       "linkOrText": "رابط أو نص",
@@ -1624,7 +1663,7 @@
       "examples": {
         "eyebrow": "وضعا المشهد والصورة",
         "title": "ضع الرمز داخل صورة",
-        "description": "يرسم وضع المشهد صورة من وصفك أولًا، ثم يرسم الرمز في وسطها، فتمتد الصورة حتى الرمز وعبره. ويفعل وضع الصورة الأمر نفسه مع صورة ترفعها. أُنتجت هذه النماذج بالمسار نفسه الذي تستخدمه، وكل منها يُمسح ويفتح هذه الصفحة.",
+        "description": "يرسم وضع المشهد صورتك أولًا ثم الرمز في وسطها، بينما يستخدم وضع الصورة صورتك الخاصة. جاءت هذه النماذج من خط المعالجة نفسه، وكل منها يُمسح ويفتح هذه الصفحة.",
         "scene": "مشهد",
         "photo": "صورة",
         "caption": {
@@ -1666,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "تنزيل",
-        "downloadQrCode": "تنزيل رمز QR"
+        "downloadQrCode": "تنزيل رمز QR",
+        "downloadFormat": "تنزيل {format}"
       },
       "downloadDialog": {
         "addContentToSeeYour": "أضف محتوى لعرض الرمز.",
@@ -4042,6 +4082,70 @@
       "requestErrors": {
         "network": "تعذّر الاتصال بـ QRdx. تحقق من اتصالك وحاول مرة أخرى.",
         "unknown": "حدث خطأ ما. حاول مرة أخرى."
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "أنشئ رمزك",
+        "content": "المحتوى",
+        "design": "التصميم",
+        "download": "التنزيل"
+      },
+      "content": {
+        "heading": "ماذا تريد أن يفتح رمزك؟",
+        "type": "نوع الرمز",
+        "moreTypes": "أنواع أخرى",
+        "continue": "المتابعة إلى التصميم",
+        "addLinkFirst": "أضف رابطك أولًا. لا يمكن تنزيل النموذج التجريبي.",
+        "addDetailsFirst": "أضف بياناتك أولًا. لا يمكن تنزيل النموذج التجريبي."
+      },
+      "design": {
+        "heading": "اختر مظهرًا",
+        "styles": "الأنماط",
+        "default": "افتراضي",
+        "describe": "صف مظهرًا",
+        "describeHint": "يصممه الذكاء الاصطناعي من جملة واحدة",
+        "backToStyles": "العودة إلى الأنماط",
+        "fineTune": "ضبط دقيق",
+        "groups": {
+          "dotsEyes": "النقاط والعيون",
+          "frame": "الإطار والتسمية",
+          "effects": "الزوايا والهالة والظل",
+          "art": "صورة داخل الرمز"
+        },
+        "on": "مفعّل",
+        "off": "متوقف",
+        "continue": "المتابعة إلى التنزيل"
+      },
+      "download": {
+        "heading": "احصل على رمزك",
+        "printAndScan": "الطباعة والمسح"
+      },
+      "stage": {
+        "printsFrom": "يُطبع بجودة جيدة بدءًا من عرض {size, number} سم",
+        "addLink": "أضف رابطك",
+        "addDetails": "أضف بياناتك",
+        "previewing": "معاينة",
+        "scenes": {
+          "label": "اعرضه على",
+          "plain": "عادي",
+          "tent": "حامل طاولة",
+          "poster": "ملصق",
+          "card": "بطاقة عمل",
+          "phone": "شاشة هاتف"
+        },
+        "scan": {
+          "link": "امسح لفتح الصفحة",
+          "wifi": "امسح للاتصال بشبكة Wi-Fi",
+          "contact": "امسح لحفظ جهة الاتصال",
+          "email": "امسح لكتابة بريد إلكتروني",
+          "call": "امسح للاتصال",
+          "message": "امسح لبدء محادثة",
+          "text": "امسح لقراءة الرسالة",
+          "pay": "امسح للدفع",
+          "event": "امسح لإضافته إلى التقويم",
+          "map": "امسح لفتح الخريطة"
+        }
       }
     }
   },
@@ -7130,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, zero {# رمز QR ديناميكي نشط} one {# رمز QR ديناميكي نشط} two {# رمزين QR ديناميكيين نشطين} few {# رموز QR ديناميكية نشطة} many {# رمز QR ديناميكي نشط} other {# رمز QR ديناميكي نشط}} · خطة {plan}، رموز غير محدودة",
+          "unlimitedPlan": "خطة {plan} · رموز غير محدودة",
           "archivedNote": "لا تُحتسب الرموز المؤرشفة. تستمر الرموز الحالية في إعادة التوجيه في جميع الخطط.",
           "newCode": "رمز جديد"
         },
@@ -7328,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, one {# صفحة} two {# صفحتان} few {# صفحات} many {# صفحة} other {# صفحة}} · خطة {plan}، صفحات غير محدودة",
+          "unlimitedPagesPlan": "خطة {plan} · صفحات غير محدودة",
           "viewLivePage": "عرض الصفحة المباشرة",
           "copyShortLink": "نسخ الرابط القصير",
           "qrCodeAnalytics": "رمز QR والتحليلات",
@@ -8533,6 +8639,7 @@
           "viewAll": "عرض الكل",
           "noDynamicCodesYetTheyre": "لا توجد رموز ديناميكية بعد. هي رموز QR يمكنك تغيير وجهتها بعد الطباعة، مع تحليلات المسح.",
           "workspaceValuePlan": "{workspace} · خطة {value}",
+          "valuePlan": "خطة {value}",
           "home": "الرئيسية",
           "dynamicQrCodes": "رموز QR الديناميكية",
           "scansAllTime": "إجمالي عمليات المسح",
@@ -8925,7 +9032,8 @@
         "expandSidebar": "توسيع الشريط الجانبي",
         "collapseSidebar": "طي الشريط الجانبي",
         "upgrade": "الترقية",
-        "upgradeToPro": "الترقية إلى Pro"
+        "upgradeToPro": "الترقية إلى Pro",
+        "codesUsed": "{used} من {limit} رمز ديناميكي"
       },
       "appTopbar": {
         "breadcrumb": "مسار التنقل",
