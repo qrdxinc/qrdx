@@ -6,6 +6,8 @@
 //
 // Ids are what pages write in <Shot id="…" />. Keep them stable: renaming
 // one breaks every page that uses it (the build says which).
+import { CANONICAL_ORIGIN } from "@repo/config";
+import { toSVGString } from "qrdx/core";
 import { requestSignInCode } from "./browser";
 import type { Driver, Job } from "./types";
 
@@ -59,6 +61,43 @@ async function openDesignSection(page: Driver, inside: string, name: string) {
   }
   await page.waitText(inside);
   await page.pause(500);
+}
+
+/**
+ * A code that encodes a page's own address: here that's the capture server,
+ * which no reader can open. Drawn again by the engine for the same path on
+ * qrdx.dev, in the app's stored default design (storedStyleDefaults in
+ * apps/app/config/qr.ts), in place of the code next to `caption`.
+ */
+async function codeOnQrdx(page: Driver, caption: string, path: string) {
+  const svg = toSVGString({
+    value: `${CANONICAL_ORIGIN}${path.replaceAll("{ws}", page.ws)}`,
+    size: 160,
+    bgColor: "#ffffff",
+    fgColor: "#000000",
+    eyeColor: "#000000",
+    dotColor: "#000000",
+    bodyPattern: "circle",
+    cornerEyePattern: "gear",
+    cornerEyeDotPattern: "circle",
+    level: "Q",
+  });
+  await page.evaluate(
+    `(caption, markup) => {
+      const label = window.__e2e.byText(caption);
+      const old = label && (label.closest("figure") ?? label.parentElement).querySelector("svg");
+      if (!old) throw new Error("No code next to " + caption);
+      const next = new DOMParser().parseFromString(markup, "image/svg+xml").documentElement;
+      for (const name of ["class", "style", "role", "aria-label"]) if (old.hasAttribute(name)) next.setAttribute(name, old.getAttribute(name));
+      next.removeAttribute("width");
+      next.removeAttribute("height");
+      old.replaceWith(next);
+      return true;
+    }`,
+    caption,
+    svg,
+  );
+  await page.pause(200);
 }
 
 export const JOBS: Job[] = [
@@ -323,7 +362,7 @@ export const JOBS: Job[] = [
     id: "code-overview",
     look: "window",
     title: "A dynamic code's page",
-    alt: "The page of a dynamic code named Loyalty card: its short link, the address it opens, scan totals, the QR image with download buttons, and the options grid.",
+    alt: "The page of a dynamic code named Loyalty card: its short link, the address it opens, scan totals, the QR image with download buttons, and the list of options.",
     pages: [
       "/docs/help/dynamic-codes/change-the-link",
       "/docs/help/dynamic-codes/scans",
@@ -530,6 +569,12 @@ export const JOBS: Job[] = [
     alt: "The Use with NFC page of a code: the link to write to a tag, a copy button, and how taps are counted apart from scans.",
     pages: ["/docs/nfc"],
     route: "{ws}/codes/shots_code_loyalty/nfc",
+    steps: (page) =>
+      codeOnQrdx(
+        page,
+        "Open this page on an Android phone",
+        "{ws}/codes/shots_code_loyalty/nfc",
+      ),
   },
 
   // ─── Pages and forms ────────────────────────────────────────────────────
@@ -1260,7 +1305,7 @@ export const JOBS: Job[] = [
     id: "workspace-switcher",
     look: "focus",
     title: "The workspace switcher",
-    alt: "The workspace switcher at the bottom of the sidebar, open: the person's own workspace and Harbor Lane Coffee, Create workspace, and links to Plan & usage, Team members and Settings.",
+    alt: "The workspace switcher at the top of the sidebar, open: the person's own workspace and Harbor Lane Coffee, Create workspace, and links to Plan & usage, Team members and Settings.",
     pages: ["/docs/teams", "/docs/help/teams/create-and-invite"],
     route: "{ws}",
     steps: async (page) => {
