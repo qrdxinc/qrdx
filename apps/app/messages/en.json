@@ -2068,7 +2068,8 @@
       },
       "downloadButton": {
         "download": "Download",
-        "downloadQrCode": "Download QR code"
+        "downloadQrCode": "Download QR code",
+        "downloadFormat": "Download {format}"
       },
       "downloadDialog": {
         "addContentToSeeYour": "Add content to see your code.",
@@ -4444,6 +4445,70 @@
       "requestErrors": {
         "network": "Couldn't reach QRdx. Check your connection and try again.",
         "unknown": "Something went wrong. Try again."
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "Make your code",
+        "content": "Content",
+        "design": "Design",
+        "download": "Download"
+      },
+      "content": {
+        "heading": "What should your code open?",
+        "type": "Type of code",
+        "moreTypes": "More types",
+        "continue": "Continue to design",
+        "addLinkFirst": "Add your link first. The sample can't be downloaded.",
+        "addDetailsFirst": "Add your details first. The sample can't be downloaded."
+      },
+      "design": {
+        "heading": "Pick a look",
+        "styles": "Styles",
+        "default": "Default",
+        "describe": "Describe a look",
+        "describeHint": "AI designs it from a sentence",
+        "backToStyles": "Back to styles",
+        "fineTune": "Fine-tune",
+        "groups": {
+          "dotsEyes": "Dots and eyes",
+          "frame": "Frame and label",
+          "effects": "Corners, halo and shadow",
+          "art": "Picture in the code"
+        },
+        "on": "On",
+        "off": "Off",
+        "continue": "Continue to download"
+      },
+      "download": {
+        "heading": "Get your code",
+        "printAndScan": "Print and scan"
+      },
+      "stage": {
+        "printsFrom": "Prints well from {size, number} cm wide",
+        "addLink": "Add your link",
+        "addDetails": "Add your details",
+        "previewing": "Preview",
+        "scenes": {
+          "label": "Show it on",
+          "plain": "Plain",
+          "tent": "Table tent",
+          "poster": "Poster",
+          "card": "Business card",
+          "phone": "Phone screen"
+        },
+        "scan": {
+          "link": "Scan to open the page",
+          "wifi": "Scan to join the Wi-Fi",
+          "contact": "Scan to save the contact",
+          "email": "Scan to write an email",
+          "call": "Scan to call",
+          "message": "Scan to start a chat",
+          "text": "Scan to read the message",
+          "pay": "Scan to pay",
+          "event": "Scan to add it to your calendar",
+          "map": "Scan to open the map"
+        }
       }
     }
   },
