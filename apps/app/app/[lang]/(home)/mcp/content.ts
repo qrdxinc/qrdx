@@ -34,7 +34,7 @@ import {
 import type { CardIcon } from "@/components/sections/tools/cards";
 
 export const MCP_INTRO =
-  "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.";
+  "MCP (Model Context Protocol) lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image in the chat.";
 
 export const MCP_STEPS: { title: string; body: string }[] = [
   {
@@ -51,9 +51,21 @@ export const MCP_STEPS: { title: string; body: string }[] = [
   },
 ];
 
+/** The tool list's groups, in the order the page shows them. */
+export const MCP_TOOL_GROUPS = [
+  "design",
+  "payloads",
+  "codes",
+  "community",
+  "more",
+] as const;
+
 export const MCP_TOOLS: {
   name: string;
   title: string;
+  /** One line (at most 12 words) for the compact list; the description opens under it. */
+  summary: string;
+  group: (typeof MCP_TOOL_GROUPS)[number];
   description: string;
   icon: CardIcon;
   /**
@@ -71,6 +83,8 @@ export const MCP_TOOLS: {
   {
     name: "design_qr",
     title: "Design a QR code",
+    summary: "Any content type, styled and repaired until it scans Great.",
+    group: "design",
     description:
       "Any content type (link, Wi-Fi, contact, payment, social and more) with the style your assistant picks: colours and gradients, shapes, a frame with its text or a community frame, a border, a logo icon. Can start from a built-in theme or a community item. Validates the content like the editor, checks the scan score and repairs the style until it is Great. Returns the score, what changed, the style JSON, a playground link, a PNG and the SVG.",
     icon: Brush2,
@@ -78,6 +92,8 @@ export const MCP_TOOLS: {
   {
     name: "list_options",
     title: "List design options",
+    summary: "Every value design_qr accepts, from content types to themes.",
+    group: "design",
     description:
       "Every value design_qr accepts: content types and their fields, shapes, frames, borders, logo icons, built-in themes, error correction levels and limits.",
     icon: Category,
@@ -85,6 +101,8 @@ export const MCP_TOOLS: {
   {
     name: "generate_qr_code",
     title: "Generate a QR code",
+    summary: "Renders a code with PNG, SVG, WebP, TIFF and EPS links.",
+    group: "design",
     description:
       "Renders the code and returns a PNG image plus public SVG, PNG, WebP, TIFF and EPS image URLs ready for Markdown, HTML or print. Takes the image API options: colors or gradients, body, eye and dot shapes, error correction, margin, a border, a frame and a logo icon, or a whole style from design_qr. Set include_svg for the SVG markup.",
     icon: ScanBarcode,
@@ -92,6 +110,8 @@ export const MCP_TOOLS: {
   {
     name: "create_dynamic_code",
     title: "Create a dynamic code",
+    summary: "A code with a short link you can point elsewhere later.",
+    group: "codes",
     description:
       "A dynamic QR code in your QRdx workspace: it holds a short link, so where it goes can change after printing, and its scans are counted. Returns the short link, the code as a PNG and a link to it in your dashboard. Your app asks you to sign in to QRdx the first time; plan limits apply as in the dashboard.",
     icon: Link21,
@@ -100,6 +120,8 @@ export const MCP_TOOLS: {
   {
     name: "update_code_destination",
     title: "Change where a code goes",
+    summary: "Points a dynamic code at a new address; the print stays.",
+    group: "codes",
     description:
       "Points one of your dynamic codes at a new address. The printed code stays the same. The new address is checked like a new code's.",
     icon: Edit2,
@@ -108,6 +130,8 @@ export const MCP_TOOLS: {
   {
     name: "get_code_stats",
     title: "Scan stats",
+    summary: "Scans, visitors, top countries and devices for one code.",
+    group: "codes",
     description:
       "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
     icon: Chart2,
@@ -116,6 +140,8 @@ export const MCP_TOOLS: {
   {
     name: "list_codes",
     title: "List your codes",
+    summary: "Your dynamic codes with their links, status and scans.",
+    group: "codes",
     description:
       "Your dynamic codes with their short links, destinations, status and scan counts, to find one by name or link.",
     icon: TaskSquare,
@@ -124,6 +150,8 @@ export const MCP_TOOLS: {
   {
     name: "search_community",
     title: "Search the community",
+    summary: "Finds CC0 frames and themes by words, type or tag.",
+    group: "community",
     description:
       "Finds community frames and themes, free under CC0, by words, type or tag. Item text is written by members and comes back short, without links.",
     icon: SearchNormal1,
@@ -131,6 +159,8 @@ export const MCP_TOOLS: {
   {
     name: "get_community_item",
     title: "Get a community item",
+    summary: "One frame or theme with the style it applies.",
+    group: "community",
     description:
       "One frame or theme with the style it applies, ready to pass to design_qr or generate_qr_code.",
     icon: People,
@@ -138,6 +168,8 @@ export const MCP_TOOLS: {
   {
     name: "save_template",
     title: "Save as a theme",
+    summary: "Saves a design as a theme in your workspace.",
+    group: "more",
     description:
       "Saves a design as a theme in your workspace, under the plan's saved-theme limit. Listed once the connection has a QRdx API key.",
     icon: Save2,
@@ -146,6 +178,8 @@ export const MCP_TOOLS: {
   {
     name: "generate_barcode",
     title: "Generate a barcode",
+    summary: "Retail, shipping and 2D barcodes, with check digits verified.",
+    group: "more",
     description:
       "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode or DotCode. Checks the value (check digits, lengths, characters) and returns a PNG plus public SVG, PNG, PDF and other image URLs.",
     icon: Barcode,
@@ -153,6 +187,8 @@ export const MCP_TOOLS: {
   {
     name: "save_barcode",
     title: "Save a barcode",
+    summary: "Keeps a barcode in your workspace to edit later.",
+    group: "more",
     description:
       "Keeps a barcode in your workspace's Barcodes to edit and download later. Listed once the connection has a QRdx API key.",
     icon: ArchiveAdd,
@@ -161,6 +197,8 @@ export const MCP_TOOLS: {
   {
     name: "generate_ai_art",
     title: "Generate AI art",
+    summary: "Paints a code into AI artwork and checks that it scans.",
+    group: "more",
     description:
       "Paints a QR code into AI artwork from your description, a scene or your photo, and checks that it scans. Each image uses one of your workspace's monthly AI art images and takes up to a minute. Listed once the connection has a QRdx API key.",
     icon: MagicStar,
@@ -169,6 +207,8 @@ export const MCP_TOOLS: {
   {
     name: "search_docs",
     title: "Search the docs",
+    summary: "Finds the docs pages that answer a question, best first.",
+    group: "community",
     description:
       "Finds QRdx docs pages for a question: how a feature works, API endpoints and fields, limits and plans, the React library. Returns titles, links and matching snippets, best first.",
     icon: Book,
@@ -176,6 +216,8 @@ export const MCP_TOOLS: {
   {
     name: "read_docs_page",
     title: "Read a docs page",
+    summary: "One docs page as Markdown, by its path or URL.",
+    group: "community",
     description:
       "One docs page as Markdown, by the path search_docs returned or its URL. Long pages are cut with a link to the rest.",
     icon: DocumentText,
@@ -183,6 +225,8 @@ export const MCP_TOOLS: {
   {
     name: "list_qr_styles",
     title: "List styles",
+    summary: "Body patterns, eye shapes, frames, defaults and limits.",
+    group: "design",
     description:
       "Body patterns, corner eye and eye dot shapes, built-in frames, error correction levels, defaults and limits.",
     icon: ColorSwatch,
@@ -190,6 +234,8 @@ export const MCP_TOOLS: {
   {
     name: "qr_payload_wifi",
     title: "Wi-Fi network",
+    summary: "A Wi-Fi network: WPA, WEP or open, hidden or not.",
+    group: "payloads",
     description:
       "A WIFI: payload (WPA, WEP or open, optionally hidden) with special characters escaped.",
     icon: Wifi,
@@ -197,6 +243,8 @@ export const MCP_TOOLS: {
   {
     name: "qr_payload_vcard",
     title: "Contact card",
+    summary: "A vCard 3.0 contact with phones, email, website and address.",
+    group: "payloads",
     description:
       "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
     icon: Personalcard,
@@ -205,6 +253,8 @@ export const MCP_TOOLS: {
   {
     name: "qr_payload_mecard",
     title: "Contact card (MeCard)",
+    summary: "A MeCard contact: the vCard basics in fewer characters.",
+    group: "payloads",
     description:
       "A MeCard contact: the same basics as a vCard in fewer characters, so the code is smaller.",
     icon: UserSquare,
@@ -212,12 +262,16 @@ export const MCP_TOOLS: {
   {
     name: "qr_payload_email",
     title: "Email",
+    summary: "A mailto: link with cc, bcc, subject and body.",
+    group: "payloads",
     description: "A mailto: link with optional cc, bcc, subject and body.",
     icon: Sms,
   },
   {
     name: "qr_payload_sms",
     title: "Text message",
+    summary: "A text message link, with or without the message.",
+    group: "payloads",
     description:
       "An sms: link with an optional message, or the older SMSTO: form.",
     icon: MessageText,
@@ -225,12 +279,16 @@ export const MCP_TOOLS: {
   {
     name: "qr_payload_geo",
     title: "Map location",
+    summary: "A map location from latitude and longitude.",
+    group: "payloads",
     description: "A geo: location from latitude and longitude.",
     icon: Location,
   },
   {
     name: "qr_payload_payment",
     title: "Payment",
+    summary: "Bank, wallet and crypto payment codes, checked like the forms.",
+    group: "payloads",
     description:
       "A Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR or KHQR payment code, or a Lightning, XRP, Cardano, Tron, TON or Stellar request, checked like the playground's forms.",
     icon: Bank,
@@ -305,19 +363,19 @@ export const MCP_PROMPTS: McpPrompt[] = [
   {
     title: "Café menu",
     prompt:
-      "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
+      "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules.",
     icon: Coffee,
   },
   {
     title: "Guest Wi-Fi card",
     prompt:
-      "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
+      "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, to print for our front desk.",
     icon: Wifi,
   },
   {
     title: "Business card",
     prompt:
-      "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
+      "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in blue #155dfc.",
     icon: Personalcard,
   },
   {
@@ -329,13 +387,13 @@ export const MCP_PROMPTS: McpPrompt[] = [
   {
     title: "Codes from a list",
     prompt:
-      "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
+      "Make a QR code for each link and a Markdown table of the images: https://example.com/a, https://example.com/b, https://example.com/c.",
     icon: TableDocument,
   },
   {
     title: "Print-ready file",
     prompt:
-      "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
+      "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the EPS link.",
     icon: DocumentDownload,
   },
   {

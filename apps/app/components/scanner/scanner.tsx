@@ -36,7 +36,13 @@ import {
   Trash as Trash2,
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { CameraView } from "./camera-view";
 import type { DetectedCode } from "./detector";
 import { EntryList, exportEntries } from "./entry-list";
@@ -61,8 +67,15 @@ const HISTORY_PAGE = 30;
 const entryKey = (entry: { format: string; value: string }) =>
   `${entry.format}\u0000${entry.value}`;
 
-export function Scanner() {
+export function Scanner({
+  demo,
+}: {
+  /** The idle camera box's example (viewfinder-demo.tsx), until the first scan. */
+  demo?: ReactNode;
+} = {}) {
   const t = useTranslations("scanner.main");
+  // The example stays until the visitor starts the camera or scans a picture.
+  const [showDemo, setShowDemo] = useState(true);
   const [tab, setTab] = useState<"camera" | "image">("camera");
   const [cameraOn, setCameraOn] = useState(false);
   const [batch, setBatch] = useState(false);
@@ -157,6 +170,12 @@ export function Scanner() {
     [remember],
   );
 
+  // Stable: the camera's effects depend on it.
+  const onCameraActive = useCallback((on: boolean) => {
+    if (on) setShowDemo(false);
+    setCameraOn(on);
+  }, []);
+
   const onCameraDetect = useCallback(
     (codes: DetectedCode[]) => handleDetect(codes, "camera"),
     [handleDetect],
@@ -205,6 +224,7 @@ export function Scanner() {
         className="gap-4"
         onValueChange={(value) => {
           setTab(value as "camera" | "image");
+          setShowDemo(false);
           if (value !== "camera") setCameraOn(false);
         }}
         value={tab}
@@ -240,7 +260,8 @@ export function Scanner() {
           <CameraView
             active={cameraOn}
             continuous={batch}
-            onActiveChange={setCameraOn}
+            demo={showDemo && !cameraOn ? demo : undefined}
+            onActiveChange={onCameraActive}
             onDetect={onCameraDetect}
           />
         </TabsContent>

@@ -561,7 +561,8 @@
     "toolLabel": "Trình quét mã QR",
     "formatsEyebrow": "Định dạng",
     "readsTitle": "Các loại mã đọc được",
-    "readsDescription": "{formats}. Nhiều mã trong cùng một khung hình hoặc hình ảnh sẽ được đọc cùng lúc, và mỗi loại nội dung có các thao tác riêng.",
+    "readsDescription": "{count, number} định dạng, từ mã QR đến mã vạch bán lẻ. Nhiều mã trong cùng một khung hình hoặc hình ảnh sẽ được đọc cùng lúc, và mỗi loại nội dung có các thao tác riêng.",
+    "formatsLine": "Định dạng: {formats}.",
     "formatQr": "Mã QR",
     "formatEan": "EAN-13 và EAN-8",
     "formatUpc": "UPC-A và UPC-E",
@@ -1315,20 +1316,43 @@
     "playground": "Thử trong Playground",
     "promptsEyebrow": "Dùng thử",
     "promptsTitle": "Câu lệnh để bắt đầu",
-    "promptsDescription": "Mỗi câu lệnh đều dùng đúng những gì công cụ QRdx thực sự làm được: màu sắc và hình dạng, Wi-Fi, danh bạ, email, SMS và dữ liệu bản đồ, cùng liên kết SVG, PNG, WebP, TIFF hoặc EPS. Hãy mở nó trong trợ lý của bạn hoặc sao chép.",
+    "promptsDescription": "Mỗi gợi ý đều dựa trên những gì các công cụ thực sự làm được: màu sắc và hình dạng, Wi-Fi, danh bạ, email, SMS và bản đồ, cùng các liên kết SVG, PNG, WebP, TIFF hoặc EPS.",
     "howEyebrow": "Cách hoạt động",
     "howTitle": "Ba bước, sau đó chỉ cần yêu cầu",
     "howDescription": "Trợ lý của bạn gọi các công cụ QRdx thay bạn. Bạn không cần đụng đến API.",
     "setupEyebrow": "Thiết lập",
     "setupTitle": "Thêm QRdx vào ứng dụng của bạn",
-    "setupDescription": "Claude và ChatGPT nhận URL máy chủ dưới dạng trình kết nối tùy chỉnh. Claude Code, Cursor và VS Code chỉ cần một lệnh hoặc vài dòng cấu hình. Các ứng dụng chỉ chạy được máy chủ cục bộ sẽ kết nối qua mcp-remote.",
+    "setupDescription": "Claude và ChatGPT nhận URL của máy chủ dưới dạng trình kết nối tùy chỉnh; Claude Code, Cursor và VS Code dùng một lệnh hoặc vài dòng cấu hình. Các ứng dụng chỉ chạy cục bộ dùng mcp-remote.",
     "setupUrl": "URL máy chủ",
     "toolsEyebrow": "Công cụ",
     "toolsTitle": "Trợ lý của bạn có thể gọi gì",
-    "toolsDescription": "{count, number} công cụ. Hầu hết chỉ đọc và không cần tài khoản hay khóa: chúng tạo hình ảnh, định dạng văn bản và đọc cộng đồng công khai. Bốn công cụ mã động yêu cầu bạn đăng nhập vào QRdx, còn save_template, save_barcode và generate_ai_art chỉ hiện khi kết nối có khóa API. Xem đầy đủ tham số trong <link>tài liệu máy chủ MCP</link>.",
+    "toolsDescription": "{count, number} công cụ. Phần lớn không cần tài khoản hay khóa; {signIn, number} công cụ yêu cầu bạn đăng nhập và {keyed, number} công cụ cần khóa API. Mọi tham số đều có trong <link>tài liệu máy chủ MCP</link>.",
     "toolNoKey": "Không cần khóa",
     "toolNeedsKey": "Cần khóa API",
     "toolNeedsSignIn": "Cần đăng nhập",
+    "toolDetails": "Chi tiết",
+    "toolGroups": {
+      "design": {
+        "title": "Thiết kế và kết xuất",
+        "text": "Mã có kiểu dáng, các tùy chọn của mã và các tệp hình ảnh."
+      },
+      "payloads": {
+        "title": "Nội dung cho các loại mã khác",
+        "text": "Văn bản dựng sẵn cho Wi-Fi, danh bạ, tin nhắn, địa điểm và thanh toán."
+      },
+      "codes": {
+        "title": "Mã QR động của bạn",
+        "text": "Ứng dụng của bạn sẽ yêu cầu bạn đăng nhập vào QRdx trong lần đầu tiên."
+      },
+      "community": {
+        "title": "Cộng đồng và tài liệu",
+        "text": "Khung và giao diện từ cộng đồng, cùng tài liệu, chỉ đọc."
+      },
+      "more": {
+        "title": "Mã vạch, nghệ thuật và lưu trữ",
+        "text": "Mã vạch không cần khóa; lưu trữ và nghệ thuật AI cần khóa API."
+      }
+    },
     "faqTitle": "Câu hỏi về máy chủ MCP",
     "connect": {
       "copyFailed": "Không sao chép được. Hãy chọn văn bản rồi sao chép thủ công.",
@@ -1428,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "Trợ lý AI của bạn",
+      "connected": "QRdx đã kết nối",
+      "calling": "đang gọi…",
+      "called": "đã trả về một mã QR",
+      "score": "Điểm quét: Tuyệt vời",
+      "files": "PNG và SVG",
+      "label": "Một cuộc trò chuyện mẫu: trợ lý gửi một lời nhắc, gọi công cụ {tool} của QRdx và hiển thị mã QR nhận được."
     }
   },
   "ai": {
@@ -1462,11 +1495,12 @@
     "metaDescriptionSoon": "Kết hợp logo hoặc ảnh của bạn vào mã QR vector có thể quét, miễn phí trong Playground của QRdx, và xuất ra SVG, PDF hoặc EPS. Mã QR nghệ thuật do AI vẽ sẽ sớm ra mắt.",
     "eyebrow": "QR nghệ thuật",
     "title": "Biến mọi liên kết thành mã QR nghệ thuật có thể quét",
-    "intro": "Chọn một trong {styles, number} phong cách hoặc tự mô tả cảnh bạn muốn, và {model} sẽ vẽ nó vào mã QR của bạn. Mỗi ảnh đều được kiểm tra khả năng quét trước khi bạn thấy. Đăng nhập để tạo: tài khoản Miễn phí có {free, number} ảnh mỗi tháng, Pro có {pro, number} và Business có {business, number} dùng chung cho cả nhóm.",
+    "intro": "Chọn trong {styles, number} phong cách hoặc mô tả một khung cảnh; {model} sẽ vẽ nó vào mã của bạn và được kiểm tra để quét được. Số ảnh mỗi tháng: Miễn phí {free, number}, Pro {pro, number}, Business {business, number}.",
     "introSoon": "Kết hợp logo hoặc ảnh của bạn vào mã QR vector vẫn quét được, miễn phí trong Playground. Hình nghệ thuật do AI vẽ sẽ sớm ra mắt.",
     "make": "Tạo QR nghệ thuật",
     "examples": "Xem ví dụ",
     "howTitle": "QR nghệ thuật AI hoạt động thế nào",
+    "howDecoded": "Được đọc là {link}",
     "vectorEyebrowLead": "Có sẵn ngay, miễn phí",
     "vectorEyebrow": "Không cần AI",
     "vectorTitleLead": "Logo QR và Image QR",
@@ -1550,7 +1584,10 @@
           "description": "Mã đã được giải mã trên máy chủ của chúng tôi. Hãy thử bằng camera điện thoại trước khi in hoặc chia sẻ."
         }
       },
-      "resultSummary": "Độ hiển thị QR {visibility, number} · Độ sáng tạo {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · # biến thể thất bại và không tốn tín dụng}}. Mỗi ảnh tốn 1 tín dụng nghệ thuật AI; tải xuống bản kích thước in là miễn phí."
+      "resultSummary": "Độ hiển thị QR {visibility, number} · Độ sáng tạo {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · # biến thể thất bại và không tốn tín dụng}}. Mỗi ảnh tốn 1 tín dụng nghệ thuật AI; tải xuống bản kích thước in là miễn phí.",
+      "idleExample": "Ví dụ",
+      "idleScans": "Lượt quét",
+      "idleLabel": "Ví dụ: mã QR thông thường của trang này trở thành tranh AI mà vẫn quét được."
     },
     "aiArtStudio": {
       "linkOrText": "Liên kết hoặc văn bản",
@@ -1626,7 +1663,7 @@
       "examples": {
         "eyebrow": "Chế độ Cảnh và Ảnh",
         "title": "Đặt mã vào bên trong bức tranh",
-        "description": "Chế độ Cảnh trước tiên vẽ một bức tranh từ mô tả của bạn, sau đó vẽ mã vào giữa tranh, để bức tranh trải liền đến tận và xuyên qua mã. Chế độ Ảnh làm tương tự với ảnh bạn tải lên. Các ví dụ này đến từ cùng quy trình bạn dùng, và mỗi mã đều quét được và mở ra trang này.",
+        "description": "Chế độ khung cảnh vẽ tranh của bạn trước, rồi đặt mã vào giữa tranh; chế độ ảnh dùng ảnh của bạn. Các mã này đều đến từ cùng một quy trình và mỗi mã đều quét ra trang này.",
         "scene": "Cảnh",
         "photo": "Ảnh",
         "caption": {
@@ -1668,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "Tải xuống",
-        "downloadQrCode": "Tải mã QR xuống"
+        "downloadQrCode": "Tải mã QR xuống",
+        "downloadFormat": "Tải xuống {format}"
       },
       "downloadDialog": {
         "addContentToSeeYour": "Hãy thêm nội dung để xem mã của bạn.",
@@ -4044,6 +4082,70 @@
       "requestErrors": {
         "network": "Không thể kết nối với QRdx. Hãy kiểm tra kết nối của bạn và thử lại.",
         "unknown": "Đã xảy ra lỗi. Vui lòng thử lại."
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "Tạo mã của bạn",
+        "content": "Nội dung",
+        "design": "Thiết kế",
+        "download": "Tải xuống"
+      },
+      "content": {
+        "heading": "Mã của bạn sẽ mở gì?",
+        "type": "Loại mã",
+        "moreTypes": "Thêm loại khác",
+        "continue": "Tiếp tục đến thiết kế",
+        "addLinkFirst": "Hãy thêm liên kết của bạn trước. Không thể tải xuống mẫu.",
+        "addDetailsFirst": "Hãy thêm thông tin của bạn trước. Không thể tải xuống mẫu."
+      },
+      "design": {
+        "heading": "Chọn kiểu dáng",
+        "styles": "Kiểu mẫu",
+        "default": "Mặc định",
+        "describe": "Mô tả kiểu dáng",
+        "describeHint": "AI thiết kế từ một câu mô tả",
+        "backToStyles": "Quay lại kiểu mẫu",
+        "fineTune": "Tinh chỉnh",
+        "groups": {
+          "dotsEyes": "Chấm và mắt mã",
+          "frame": "Khung và nhãn",
+          "effects": "Góc, viền sáng và đổ bóng",
+          "art": "Hình ảnh trong mã"
+        },
+        "on": "Bật",
+        "off": "Tắt",
+        "continue": "Tiếp tục đến tải xuống"
+      },
+      "download": {
+        "heading": "Nhận mã của bạn",
+        "printAndScan": "In và quét"
+      },
+      "stage": {
+        "printsFrom": "In đẹp từ chiều rộng {size, number} cm",
+        "addLink": "Thêm liên kết của bạn",
+        "addDetails": "Thêm thông tin của bạn",
+        "previewing": "Xem trước",
+        "scenes": {
+          "label": "Hiển thị trên",
+          "plain": "Đơn giản",
+          "tent": "Standee bàn",
+          "poster": "Áp phích",
+          "card": "Danh thiếp",
+          "phone": "Màn hình điện thoại"
+        },
+        "scan": {
+          "link": "Quét để mở trang",
+          "wifi": "Quét để kết nối Wi-Fi",
+          "contact": "Quét để lưu liên hệ",
+          "email": "Quét để viết email",
+          "call": "Quét để gọi",
+          "message": "Quét để bắt đầu trò chuyện",
+          "text": "Quét để đọc tin nhắn",
+          "pay": "Quét để thanh toán",
+          "event": "Quét để thêm vào lịch của bạn",
+          "map": "Quét để mở bản đồ"
+        }
       }
     }
   },
@@ -7132,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, other {# mã QR động đang hoạt động}} · gói {plan}, không giới hạn mã",
+          "unlimitedPlan": "Gói {plan} · không giới hạn mã",
           "archivedNote": "Mã đã lưu trữ không được tính. Các mã hiện có vẫn tiếp tục chuyển hướng trên mọi gói.",
           "newCode": "Mã mới"
         },
@@ -7330,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, other {# trang}} · gói {plan}, không giới hạn số trang",
+          "unlimitedPagesPlan": "Gói {plan} · không giới hạn trang",
           "viewLivePage": "Xem trang trực tiếp",
           "copyShortLink": "Sao chép liên kết ngắn",
           "qrCodeAnalytics": "Mã QR và phân tích",
@@ -8535,6 +8639,7 @@
           "viewAll": "Xem tất cả",
           "noDynamicCodesYetTheyre": "Chưa có mã động nào. Đó là các mã QR bạn có thể đổi đích đến sau khi in, kèm phân tích lượt quét.",
           "workspaceValuePlan": "{workspace} · gói {value}",
+          "valuePlan": "Gói {value}",
           "home": "Trang chủ",
           "dynamicQrCodes": "Mã QR động",
           "scansAllTime": "Lượt quét, mọi thời gian",
@@ -8927,7 +9032,8 @@
         "expandSidebar": "Mở rộng thanh bên",
         "collapseSidebar": "Thu gọn thanh bên",
         "upgrade": "Nâng cấp",
-        "upgradeToPro": "Nâng cấp lên Pro"
+        "upgradeToPro": "Nâng cấp lên Pro",
+        "codesUsed": "{used}/{limit} mã QR động"
       },
       "appTopbar": {
         "breadcrumb": "Đường dẫn điều hướng",

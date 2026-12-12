@@ -561,7 +561,8 @@
     "toolLabel": "二维码扫描器",
     "formatsEyebrow": "支持格式",
     "readsTitle": "可识别的内容",
-    "readsDescription": "{formats}。同一画面或图片中的多个码会一起读取，每种内容都有对应的操作。",
+    "readsDescription": "支持 {count, number} 种格式，从二维码到零售条形码。同一画面或图片中的多个码会一并读取，每种内容都有各自的操作。",
+    "formatsLine": "支持格式：{formats}。",
     "formatQr": "二维码",
     "formatEan": "EAN-13 和 EAN-8",
     "formatUpc": "UPC-A 和 UPC-E",
@@ -1315,20 +1316,43 @@
     "playground": "在 Playground 中试用",
     "promptsEyebrow": "试一试",
     "promptsTitle": "从这些提示词开始",
-    "promptsDescription": "每条提示词都基于 QRdx 工具的实际功能：颜色和形状、Wi-Fi、联系人、电子邮件、短信和地图内容，以及 SVG、PNG、WebP、TIFF 或 EPS 链接。可在你的助手中打开，也可以直接复制。",
+    "promptsDescription": "每条提示词都对应工具的实际能力：颜色和形状、Wi-Fi、联系人、邮件、短信和地图，以及 SVG、PNG、WebP、TIFF 或 EPS 链接。",
     "howEyebrow": "使用方式",
     "howTitle": "三步设置，之后只管提问",
     "howDescription": "你的助手会替你调用 QRdx 工具，你无需接触任何 API。",
     "setupEyebrow": "设置",
     "setupTitle": "将 QRdx 添加到你的应用",
-    "setupDescription": "Claude 和 ChatGPT 将服务器 URL 作为自定义连接器使用。Claude Code、Cursor 和 VS Code 只需一条命令或几行配置。仅支持运行本地服务器的应用可通过 mcp-remote 连接。",
+    "setupDescription": "Claude 和 ChatGPT 将服务器 URL 作为自定义连接器；Claude Code、Cursor 和 VS Code 使用一条命令或几行配置。仅限本地的应用使用 mcp-remote。",
     "setupUrl": "服务器 URL",
     "toolsEyebrow": "工具",
     "toolsTitle": "你的助手可以调用什么",
-    "toolsDescription": "共 {count, number} 个工具。大多数为只读，无需账户或密钥：它们生成图片、格式化文本并读取公开社区内容。四个动态二维码工具会请你登录 QRdx，而 save_template、save_barcode 和 generate_ai_art 会在连接设置了 API 密钥后列出。完整参数见 <link>MCP 服务器文档</link>。",
+    "toolsDescription": "共 {count, number} 个工具。大多数无需账号或密钥；{signIn, number} 个需要登录，{keyed, number} 个需要 API 密钥。所有参数详见<link>MCP 服务器文档</link>。",
     "toolNoKey": "无需密钥",
     "toolNeedsKey": "需要 API 密钥",
     "toolNeedsSignIn": "需要登录",
+    "toolDetails": "详情",
+    "toolGroups": {
+      "design": {
+        "title": "设计与渲染",
+        "text": "带样式的二维码、它们的选项以及图片文件。"
+      },
+      "payloads": {
+        "title": "其他类型二维码的内容",
+        "text": "为 Wi-Fi、联系人、消息、地点和支付准备好的现成文本。"
+      },
+      "codes": {
+        "title": "你的动态二维码",
+        "text": "首次使用时，你的应用会请你登录 QRdx。"
+      },
+      "community": {
+        "title": "社区与文档",
+        "text": "来自社区的边框和主题，以及文档，均为只读。"
+      },
+      "more": {
+        "title": "条形码、艺术图与保存",
+        "text": "条形码无需密钥；保存和 AI 艺术图需要 API 密钥。"
+      }
+    },
     "faqTitle": "MCP 服务器常见问题",
     "connect": {
       "copyFailed": "复制失败，请选中文本后手动复制。",
@@ -1428,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "你的 AI 助手",
+      "connected": "QRdx 已连接",
+      "calling": "正在调用…",
+      "called": "已返回一个二维码",
+      "score": "扫描评分：优秀",
+      "files": "PNG 和 SVG",
+      "label": "示例对话：助手发送提示词，调用 QRdx 的 {tool} 工具，并展示返回的二维码。"
     }
   },
   "ai": {
@@ -1462,11 +1495,12 @@
     "metaDescriptionSoon": "在 QRdx Playground 中免费把你的 Logo 或照片融入可扫描的矢量二维码，并导出 SVG、PDF 或 EPS。AI 绘制的二维码艺术即将推出。",
     "eyebrow": "二维码艺术",
     "title": "把任何链接变成可扫描的二维码艺术",
-    "intro": "从 {styles, number} 种风格中任选一种，或描述你自己的场景，{model} 会把它绘制进你的二维码。每张图片在呈现给你之前都已通过扫描检测。登录后即可生成：免费账户每月 {free, number} 张图片，Pro 为 {pro, number} 张，Business 为 {business, number} 张，由团队共享。",
+    "intro": "可从 {styles, number} 种风格中挑选，也可描述一个场景；{model} 会把它绘制进你的二维码，并经过扫描检测。每月图片额度：免费版 {free, number} 张，Pro {pro, number} 张，Business {business, number} 张。",
     "introSoon": "在 Playground 中免费把你的 Logo 或照片融入仍可扫描的矢量二维码。AI 绘制的作品即将推出。",
     "make": "制作二维码艺术",
     "examples": "查看示例",
     "howTitle": "AI 二维码艺术如何生成",
+    "howDecoded": "识别结果：{link}",
     "vectorEyebrowLead": "现已推出，免费使用",
     "vectorEyebrow": "无需 AI",
     "vectorTitleLead": "Logo QR 和 Image QR",
@@ -1550,7 +1584,10 @@
           "description": "服务器上已成功解码。印刷或分享前，请用手机相机测试。"
         }
       },
-      "resultSummary": "二维码可见度 {visibility, number} · 创意度 {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · # 个变体生成失败，未消耗点数}}。每张图片消耗 1 个 AI 艺术点数；印刷尺寸下载免费。"
+      "resultSummary": "二维码可见度 {visibility, number} · 创意度 {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · # 个变体生成失败，未消耗点数}}。每张图片消耗 1 个 AI 艺术点数；印刷尺寸下载免费。",
+      "idleExample": "示例",
+      "idleScans": "扫描",
+      "idleLabel": "示例：本页面的普通二维码变成了仍可扫描的 AI 艺术图。"
     },
     "aiArtStudio": {
       "linkOrText": "链接或文本",
@@ -1626,7 +1663,7 @@
       "examples": {
         "eyebrow": "场景与照片模式",
         "title": "把二维码放进一幅画面里",
-        "description": "场景模式会先根据你的描述绘制一幅画面，再将二维码绘入其中央，让画面一直延伸并穿过二维码。照片模式则对你上传的照片做同样的处理。这些示例出自你所用的同一套流程，每一个都可以扫描，并会打开本页面。",
+        "description": "场景模式会先绘制你的画面，再把二维码放进画面中央；照片模式则使用你的照片。这些都出自同一流程，每一个都能扫描到本页面。",
         "scene": "场景",
         "photo": "照片",
         "caption": {
@@ -1668,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "下载",
-        "downloadQrCode": "下载二维码"
+        "downloadQrCode": "下载二维码",
+        "downloadFormat": "下载 {format}"
       },
       "downloadDialog": {
         "addContentToSeeYour": "添加内容后即可查看二维码。",
@@ -4044,6 +4082,70 @@
       "requestErrors": {
         "network": "无法连接到 QRdx，请检查网络连接后重试。",
         "unknown": "出了点问题，请重试。"
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "制作你的二维码",
+        "content": "内容",
+        "design": "设计",
+        "download": "下载"
+      },
+      "content": {
+        "heading": "你的二维码要打开什么？",
+        "type": "二维码类型",
+        "moreTypes": "更多类型",
+        "continue": "继续设计",
+        "addLinkFirst": "请先添加链接。示例二维码无法下载。",
+        "addDetailsFirst": "请先填写信息。示例二维码无法下载。"
+      },
+      "design": {
+        "heading": "选择外观",
+        "styles": "样式",
+        "default": "默认",
+        "describe": "描述外观",
+        "describeHint": "AI 根据一句话完成设计",
+        "backToStyles": "返回样式",
+        "fineTune": "精细调整",
+        "groups": {
+          "dotsEyes": "圆点与定位眼",
+          "frame": "边框与文字",
+          "effects": "圆角、光晕与阴影",
+          "art": "二维码中的图片"
+        },
+        "on": "开",
+        "off": "关",
+        "continue": "继续下载"
+      },
+      "download": {
+        "heading": "获取你的二维码",
+        "printAndScan": "打印与扫描"
+      },
+      "stage": {
+        "printsFrom": "宽度 {size, number} 厘米起即可清晰打印",
+        "addLink": "添加你的链接",
+        "addDetails": "添加你的信息",
+        "previewing": "预览",
+        "scenes": {
+          "label": "展示场景",
+          "plain": "纯二维码",
+          "tent": "桌牌",
+          "poster": "海报",
+          "card": "名片",
+          "phone": "手机屏幕"
+        },
+        "scan": {
+          "link": "扫描打开页面",
+          "wifi": "扫描加入 Wi-Fi",
+          "contact": "扫描保存联系人",
+          "email": "扫描撰写邮件",
+          "call": "扫描拨打电话",
+          "message": "扫描开始聊天",
+          "text": "扫描阅读消息",
+          "pay": "扫描付款",
+          "event": "扫描添加到你的日历",
+          "map": "扫描打开地图"
+        }
       }
     }
   },
@@ -7132,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# 个活跃动态二维码} other {# 个活跃动态二维码}} · {plan} 套餐，不限二维码数量",
+          "unlimitedPlan": "{plan} 方案 · 二维码数量不限",
           "archivedNote": "已归档的二维码不计入。现有二维码在所有套餐下都会继续跳转。",
           "newCode": "新建二维码"
         },
@@ -7330,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, one {# 个页面} other {# 个页面}} · {plan} 套餐，页面数量不限",
+          "unlimitedPagesPlan": "{plan} 方案 · 页面数量不限",
           "viewLivePage": "查看线上页面",
           "copyShortLink": "复制短链接",
           "qrCodeAnalytics": "二维码与分析",
@@ -8535,6 +8639,7 @@
           "viewAll": "查看全部",
           "noDynamicCodesYetTheyre": "还没有动态二维码。这类二维码在印刷后仍可更改指向的内容，并带有扫描分析。",
           "workspaceValuePlan": "{workspace} · {value} 套餐",
+          "valuePlan": "{value} 方案",
           "home": "首页",
           "dynamicQrCodes": "动态二维码",
           "scansAllTime": "累计扫描",
@@ -8927,7 +9032,8 @@
         "expandSidebar": "展开侧边栏",
         "collapseSidebar": "收起侧边栏",
         "upgrade": "升级",
-        "upgradeToPro": "升级到 Pro"
+        "upgradeToPro": "升级到 Pro",
+        "codesUsed": "{used}/{limit} 个动态二维码"
       },
       "appTopbar": {
         "breadcrumb": "面包屑导航",

@@ -165,14 +165,16 @@ export async function CodesView({
     <CodeOptionPlansProvider plans={codeOptionPlansFor(usage.plan)}>
       <ListDisplayProvider initial={display} list="codes">
         <div className="space-y-5">
-          <CodesHeader
-            basePath={basePath}
-            filters={effective}
-            folders={folders}
-            total={total}
-            usage={usage}
-          />
-          <UsageMeter usage={usage} />
+          {/* The title row and the plan's line under it read as one head. */}
+          <div className="space-y-2">
+            <CodesHeader
+              basePath={basePath}
+              filters={effective}
+              folders={folders}
+              total={total}
+            />
+            <UsageMeter usage={usage} />
+          </div>
           <FrozenNotice
             chooseHref={`${basePath}/keep`}
             freeze={freeze}

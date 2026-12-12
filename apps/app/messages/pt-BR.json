@@ -561,7 +561,8 @@
     "toolLabel": "Leitor de QR code",
     "formatsEyebrow": "Formatos",
     "readsTitle": "O que ele lê",
-    "readsDescription": "{formats}. Vários códigos no mesmo quadro ou imagem são lidos juntos, e cada tipo de conteúdo tem suas próprias ações.",
+    "readsDescription": "{count, number} formatos, de QR codes a códigos de barras de varejo. Vários códigos no mesmo quadro ou imagem são lidos juntos, e cada tipo de conteúdo tem suas próprias ações.",
+    "formatsLine": "Formatos: {formats}.",
     "formatQr": "QR code",
     "formatEan": "EAN-13 e EAN-8",
     "formatUpc": "UPC-A e UPC-E",
@@ -1315,20 +1316,43 @@
     "playground": "Experimente no Playground",
     "promptsEyebrow": "Experimente",
     "promptsTitle": "Prompts para começar",
-    "promptsDescription": "Cada um usa o que as ferramentas do QRdx realmente fazem: cores e formas, Wi-Fi, contatos, e-mail, SMS e payloads de mapa, e links em SVG, PNG, WebP, TIFF ou EPS. Abra no seu assistente ou copie.",
+    "promptsDescription": "Cada um usa o que as ferramentas realmente fazem: cores e formas, Wi-Fi, contatos, e-mail, SMS e mapas, e links em SVG, PNG, WebP, TIFF ou EPS.",
     "howEyebrow": "Como funciona",
     "howTitle": "Três passos, e é só pedir",
     "howDescription": "Seu assistente chama as ferramentas do QRdx por você. Você nunca precisa mexer em uma API.",
     "setupEyebrow": "Configurar",
     "setupTitle": "Adicione o QRdx ao seu app",
-    "setupDescription": "Claude e ChatGPT usam a URL do servidor como conector personalizado. Claude Code, Cursor e VS Code precisam de um comando ou de poucas linhas de configuração. Apps que só rodam servidores locais se conectam pelo mcp-remote.",
+    "setupDescription": "Claude e ChatGPT recebem a URL do servidor como um conector personalizado; Claude Code, Cursor e VS Code usam um comando ou algumas linhas de configuração. Apps que só funcionam localmente usam mcp-remote.",
     "setupUrl": "URL do servidor",
     "toolsEyebrow": "Ferramentas",
     "toolsTitle": "O que seu assistente pode chamar",
-    "toolsDescription": "{count, number} ferramentas. A maioria é somente leitura e não precisa de conta nem chave: elas geram imagens, formatam texto e leem a comunidade pública. As quatro ferramentas de QR codes dinâmicos pedem que você faça login no QRdx, e save_template, save_barcode e generate_ai_art aparecem quando a conexão tem uma chave de API. Os parâmetros completos estão na <link>documentação do servidor MCP</link>.",
+    "toolsDescription": "{count, number} ferramentas. A maioria não precisa de conta nem de chave; {signIn, number} pedem que você entre na sua conta e {keyed, number} precisam de uma chave de API. Todos os parâmetros estão na <link>documentação do servidor MCP</link>.",
     "toolNoKey": "Sem chave",
     "toolNeedsKey": "Requer chave de API",
     "toolNeedsSignIn": "Requer login",
+    "toolDetails": "Detalhes",
+    "toolGroups": {
+      "design": {
+        "title": "Design e renderização",
+        "text": "QR codes estilizados, as opções deles e os arquivos de imagem."
+      },
+      "payloads": {
+        "title": "Conteúdo para outros tipos de código",
+        "text": "Texto pronto para Wi-Fi, contatos, mensagens, lugares e pagamentos."
+      },
+      "codes": {
+        "title": "Seus QR codes dinâmicos",
+        "text": "Seu app pede que você entre no QRdx na primeira vez."
+      },
+      "community": {
+        "title": "Comunidade e docs",
+        "text": "Molduras e temas da comunidade, e a documentação, somente leitura."
+      },
+      "more": {
+        "title": "Códigos de barras, arte e salvamento",
+        "text": "Códigos de barras não precisam de chave; salvar e criar arte com IA precisam de uma chave de API."
+      }
+    },
     "faqTitle": "Dúvidas sobre o servidor MCP",
     "connect": {
       "copyFailed": "Não foi possível copiar. Selecione o texto e copie manualmente.",
@@ -1428,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "Seu assistente de IA",
+      "connected": "QRdx conectado",
+      "calling": "chamando…",
+      "called": "retornou um QR code",
+      "score": "Nota de leitura: ótima",
+      "files": "PNG e SVG",
+      "label": "Um exemplo de conversa: o assistente envia um prompt, chama a ferramenta {tool} do QRdx e mostra o QR code que recebe de volta."
     }
   },
   "ai": {
@@ -1462,11 +1495,12 @@
     "metaDescriptionSoon": "Misture seu logo ou uma foto em um QR code vetorial que funciona na leitura, grátis no Playground do QRdx, e exporte em SVG, PDF ou EPS. A arte de QR pintada por IA chega em breve.",
     "eyebrow": "Arte em QR",
     "title": "Transforme qualquer link em arte em QR code",
-    "intro": "Escolha um dos {styles, number} estilos ou descreva sua própria cena, e o {model} pinta tudo no seu QR code. Cada imagem é verificada para garantir a leitura antes de você vê-la. Entre na sua conta para gerar: contas grátis têm {free, number} imagens por mês, Pro {pro, number} e Business {business, number} compartilhadas pela equipe.",
+    "intro": "Escolha entre {styles, number} estilos ou descreva uma cena; {model} pinta tudo no seu código, com leitura verificada. Imagens por mês: Grátis {free, number}, Pro {pro, number}, Business {business, number}.",
     "introSoon": "Misture seu logo ou uma foto em um QR code vetorial que continua sendo lido, grátis no Playground. A arte pintada por IA chega em breve.",
     "make": "Criar arte em QR",
     "examples": "Ver exemplos",
     "howTitle": "Como funciona a arte em QR com IA",
+    "howDecoded": "Lê-se como {link}",
     "vectorEyebrowLead": "Disponível agora, grátis",
     "vectorEyebrow": "Sem precisar de IA",
     "vectorTitleLead": "Logo QR e Image QR",
@@ -1550,7 +1584,10 @@
           "description": "Foi decodificado no nosso servidor. Teste com a câmera do celular antes de imprimir ou compartilhar."
         }
       },
-      "resultSummary": "Visibilidade do QR {visibility, number} · Criatividade {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # variação falhou e não usou crédito} other { · # variações falharam e não usaram crédito}}. Cada imagem usa 1 crédito de arte com IA; o download em tamanho de impressão é gratuito."
+      "resultSummary": "Visibilidade do QR {visibility, number} · Criatividade {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # variação falhou e não usou crédito} other { · # variações falharam e não usaram crédito}}. Cada imagem usa 1 crédito de arte com IA; o download em tamanho de impressão é gratuito.",
+      "idleExample": "Exemplo",
+      "idleScans": "Leituras",
+      "idleLabel": "Um exemplo: o QR code simples desta página vira arte de IA que continua sendo lida."
     },
     "aiArtStudio": {
       "linkOrText": "Link ou texto",
@@ -1626,7 +1663,7 @@
       "examples": {
         "eyebrow": "Modos Cena e Foto",
         "title": "Coloque o código dentro de uma imagem",
-        "description": "O modo Cena primeiro pinta uma imagem a partir da sua descrição e depois pinta o código no meio dela, para que a imagem chegue até o código e passe por ele. O modo Foto faz o mesmo com uma foto que você envia. Estes exemplos vieram do mesmo processo que você usa, e cada um tem leitura e abre esta página.",
+        "description": "O modo cena pinta primeiro a imagem e depois o código no meio dela; o modo foto usa a sua foto. Estes saíram do mesmo processo e cada um leva a esta página na leitura.",
         "scene": "Cena",
         "photo": "Foto",
         "caption": {
@@ -1668,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "Baixar",
-        "downloadQrCode": "Baixar QR code"
+        "downloadQrCode": "Baixar QR code",
+        "downloadFormat": "Baixar {format}"
       },
       "downloadDialog": {
         "addContentToSeeYour": "Adicione conteúdo para ver seu código.",
@@ -4044,6 +4082,70 @@
       "requestErrors": {
         "network": "Não foi possível conectar ao QRdx. Verifique sua conexão e tente de novo.",
         "unknown": "Algo deu errado. Tente de novo."
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "Crie seu código",
+        "content": "Conteúdo",
+        "design": "Design",
+        "download": "Download"
+      },
+      "content": {
+        "heading": "O que seu código deve abrir?",
+        "type": "Tipo de código",
+        "moreTypes": "Mais tipos",
+        "continue": "Continuar para o design",
+        "addLinkFirst": "Adicione seu link primeiro. O exemplo não pode ser baixado.",
+        "addDetailsFirst": "Adicione seus dados primeiro. O exemplo não pode ser baixado."
+      },
+      "design": {
+        "heading": "Escolha um visual",
+        "styles": "Estilos",
+        "default": "Padrão",
+        "describe": "Descreva um visual",
+        "describeHint": "A IA cria a partir de uma frase",
+        "backToStyles": "Voltar aos estilos",
+        "fineTune": "Ajuste fino",
+        "groups": {
+          "dotsEyes": "Pontos e olhos",
+          "frame": "Moldura e legenda",
+          "effects": "Cantos, halo e sombra",
+          "art": "Imagem no código"
+        },
+        "on": "Ligado",
+        "off": "Desligado",
+        "continue": "Continuar para o download"
+      },
+      "download": {
+        "heading": "Pegue seu código",
+        "printAndScan": "Imprima e leia"
+      },
+      "stage": {
+        "printsFrom": "Imprime bem a partir de {size, number} cm de largura",
+        "addLink": "Adicione seu link",
+        "addDetails": "Adicione seus dados",
+        "previewing": "Prévia",
+        "scenes": {
+          "label": "Mostrar em",
+          "plain": "Simples",
+          "tent": "Display de mesa",
+          "poster": "Pôster",
+          "card": "Cartão de visita",
+          "phone": "Tela do celular"
+        },
+        "scan": {
+          "link": "Faça a leitura para abrir a página",
+          "wifi": "Faça a leitura para entrar no Wi-Fi",
+          "contact": "Faça a leitura para salvar o contato",
+          "email": "Faça a leitura para escrever um e-mail",
+          "call": "Faça a leitura para ligar",
+          "message": "Faça a leitura para iniciar um chat",
+          "text": "Faça a leitura para ler a mensagem",
+          "pay": "Faça a leitura para pagar",
+          "event": "Faça a leitura para adicionar ao seu calendário",
+          "map": "Faça a leitura para abrir o mapa"
+        }
       }
     }
   },
@@ -7132,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# QR code dinâmico ativo} other {# QR codes dinâmicos ativos}} · plano {plan}, códigos ilimitados",
+          "unlimitedPlan": "Plano {plan} · códigos ilimitados",
           "archivedNote": "Códigos arquivados não contam. Os códigos existentes continuam redirecionando em todos os planos.",
           "newCode": "Novo código"
         },
@@ -7330,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, one {# página} other {# páginas}} · plano {plan}, páginas ilimitadas",
+          "unlimitedPagesPlan": "Plano {plan} · páginas ilimitadas",
           "viewLivePage": "Ver página ao vivo",
           "copyShortLink": "Copiar link curto",
           "qrCodeAnalytics": "QR code e análises",
@@ -8535,6 +8639,7 @@
           "viewAll": "Ver todos",
           "noDynamicCodesYetTheyre": "Nenhum código dinâmico ainda. São QR codes que você pode redirecionar depois de impressos, com análise de leituras.",
           "workspaceValuePlan": "{workspace} · plano {value}",
+          "valuePlan": "Plano {value}",
           "home": "Início",
           "dynamicQrCodes": "QR codes dinâmicos",
           "scansAllTime": "Leituras, no total",
@@ -8927,7 +9032,8 @@
         "expandSidebar": "Expandir barra lateral",
         "collapseSidebar": "Recolher barra lateral",
         "upgrade": "Fazer upgrade",
-        "upgradeToPro": "Fazer upgrade para o Pro"
+        "upgradeToPro": "Fazer upgrade para o Pro",
+        "codesUsed": "{used} de {limit} códigos dinâmicos"
       },
       "appTopbar": {
         "breadcrumb": "Trilha de navegação",

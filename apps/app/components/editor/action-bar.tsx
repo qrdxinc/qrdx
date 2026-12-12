@@ -4,7 +4,10 @@ import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
 import { cn } from "@repo/design-system/lib/utils";
 import { ActionBarButtons } from "@/components/editor/action-bar/action-bar-buttons";
 import { useCodeDialogStore } from "@/components/editor/action-bar/code-dialog-store";
-import { DownloadButton } from "@/components/editor/action-bar/download-button";
+import {
+  DownloadButton,
+  useDownloadAction,
+} from "@/components/editor/action-bar/download-button";
 import { DownloadDialog } from "@/components/editor/action-bar/download-dialog";
 import { useDownloadDialogStore } from "@/components/editor/action-bar/download-dialog-store";
 import { KeepDesignsNudge } from "@/components/editor/action-bar/keep-designs-nudge";
@@ -15,6 +18,8 @@ import { GetProCTA } from "@/components/get-pro-cta";
 import { HeaderMobileMenu } from "@/components/header-mobile-nav";
 import { HorizontalScrollArea } from "@/components/horizontal-scroll-area";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { stepOfPane } from "@/components/playground/steps";
+import { usePane } from "@/components/playground/use-pane";
 import { UserProfileDropdown } from "@/components/user-profile-dropdown";
 import { useAIQRGenerationCore } from "@/lib/hooks/use-ai-qr-generation-core";
 import { useDialogActions } from "@/lib/hooks/use-dialog-actions";
@@ -52,14 +57,15 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
   const setCodeDialogOpen = useCodeDialogStore((state) => state.setOpen);
   // Docked at the right (25rem): the actions stay in view beside it.
   const communityOpen = useCommunitySheetStore((state) => state.open);
+  const download = useDownloadAction();
+  // The Download step has its own blue Download: the bar's goes quiet there
+  const onDownloadStep = stepOfPane(usePane().pane) === "download";
 
   usePlaygroundShortcuts({
     onSave: () => handleSaveClick(),
     onShare: () => handleShareClick(),
-    // Nothing to download while the preview is a sample.
-    onDownload: () => {
-      if (useQREditorStore.getState().value.trim()) setDownloadOpen(true);
-    },
+    // On the sample it asks for the content first, as the button does.
+    onDownload: download.run,
     onCode: () => setCodeDialogOpen(true),
     onReset: () => resetToCurrentPreset(),
   });
@@ -73,9 +79,9 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
     />
   );
 
-  // A row of cells on one hairline: the brand, the history, the actions,
-  // Get Pro and the account, then Download as the one blue block
-  // (styles/clean-playground.css).
+  // One quiet row: the brand and the history at the start, the design's
+  // actions, Get Pro and the account at the end, then Download, the one
+  // blue button (styles/clean-playground.css).
   return (
     <div className="qx-pg-topwrap">
       {layout === "mobile" ? (
@@ -102,7 +108,10 @@ export function ActionBar({ layout = "desktop" }: ActionBarProps) {
             <GetProCTA className="qx-pg-pro" />
             <UserProfileDropdown />
           </div>
-          <DownloadButton className="qx-pg-dl" size="default" />
+          <DownloadButton
+            className={cn("qx-pg-dl", onDownloadStep && "qx-pg-dl-quiet")}
+            size="default"
+          />
         </div>
       )}
       <KeepDesignsNudge />

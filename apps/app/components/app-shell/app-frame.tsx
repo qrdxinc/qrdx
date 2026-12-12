@@ -81,7 +81,7 @@ export function AppFrame({
     // stylesheet for each shape) is what the column takes, so fixed layers
     // over the page (the lists' selection bar) centre on the page beside it.
     <div
-      className={cn(cleanFonts, "qx-clean qx-app qa-frame")}
+      className={cn(cleanFonts, "qx-clean qx-app qa-calm qa-frame")}
       data-rail={collapsed ? "on" : "off"}
     >
       <aside

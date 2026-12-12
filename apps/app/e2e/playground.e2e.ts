@@ -1198,24 +1198,58 @@ async function pressEscape(page: Page) {
   await sleep(400);
 }
 
+/** The Design step's group each design pane opens (components/playground/steps.ts). */
+const PANE_GROUPS: Record<string, string> = {
+  dots: "dots-eyes",
+  eyes: "dots-eyes",
+  colors: "colors",
+  logo: "logo",
+  frame: "frame",
+  effects: "effects",
+  art: "art",
+};
+
 /**
- * Opens a pane on the rail (components/playground/panes.ts). The old Design
- * tab is a set of panes now; "design" opens Dots, where its first groups
- * are.
+ * Opens a pane: its step on the panel's step tabs (Content, Design,
+ * Download), then for a design pane the group that holds it (opened in
+ * place). The old Design tab is the Design step; "design" opens Dots and
+ * eyes, where its first groups are; "export" is the Download step; "ai"
+ * opens Generate from the Design step; "style" is the Design step's styles.
  */
 async function openTab(page: Page, name: string) {
-  await clickByRole(page, "tab", name === "design" ? "dots" : name, true);
+  const pane = name === "design" ? "dots" : name;
+  const step =
+    pane === "content" ? "content" : pane === "export" ? "download" : "design";
+  await page.evaluate(
+    `(step) => { const tab = document.querySelector('[role="tab"][data-step="' + step + '"]'); if (tab && tab.getAttribute("aria-selected") !== "true") __e2e.click(tab); return true; }`,
+    step,
+  );
+  await sleep(400);
+  if (pane === "ai") {
+    await clickByRole(page, "button", "describe a look");
+  } else if (pane === "style") {
+    // Close any open group: the styles are what's left
+    await page.evaluate(
+      `() => { const open = document.querySelector('.qx-pg-g[data-open] .qx-pg-g-hd'); if (open) __e2e.click(open); return true; }`,
+    );
+  } else if (PANE_GROUPS[pane]) {
+    await page.evaluate(
+      `(group) => { const head = document.querySelector('.qx-pg-g[data-group="' + group + '"] .qx-pg-g-hd'); if (head && head.getAttribute("aria-expanded") !== "true") __e2e.click(head); return true; }`,
+      PANE_GROUPS[pane],
+    );
+  }
   await sleep(500);
 }
 
 /** Opens the QR type picker and chooses the type whose label starts with `label`. */
 async function chooseType(page: Page, label: string) {
   await openTab(page, "content");
+  // "More types" after the type tiles opens the full picker
   await page.waitFor(
-    `() => !!__e2e.all("button").find((b) => __e2e.name(b).startsWith("qr code type"))`,
+    `() => !!__e2e.all("button").find((b) => __e2e.name(b) === "more types")`,
   );
   await page.evaluate(
-    `() => { const card = __e2e.all("button").find((b) => __e2e.name(b).startsWith("qr code type")); __e2e.click(card); return true; }`,
+    `() => { const more = __e2e.all("button").find((b) => __e2e.name(b) === "more types"); __e2e.click(more); return true; }`,
   );
   await page.waitFor(
     `() => !!__e2e.all("dialog").find((d) => /choose a qr code type/i.test(d.textContent))`,
@@ -1400,12 +1434,12 @@ async function setUrlContent(page: Page, { resetStyle = true } = {}) {
   await chooseType(page, "URL");
   await fill(page, "Website address", URL_VALUE);
   if (resetStyle) {
-    await openPresetPicker(page).catch(() => undefined);
+    // The Design step's first style tile is the default look
+    await openTab(page, "style");
     await page.evaluate(
-      `() => { const o = [...document.querySelectorAll('[role=option]')].filter(__e2e.visible).find((x) => __e2e.name(x) === "default"); if (o) __e2e.click(o); return true; }`,
+      `() => { const o = __e2e.all("button").find((b) => __e2e.name(b) === "apply the default style"); if (o && o.getAttribute("aria-pressed") !== "true") __e2e.click(o); return true; }`,
     );
     await sleep(500);
-    await pressEscape(page);
   }
   await waitForDecode(page, URL_VALUE);
 }
@@ -1494,7 +1528,7 @@ const GROUP_OPENERS: Record<
 async function revealGroup(page: Page, group: string) {
   const opener = GROUP_OPENERS[group];
   if (!opener) return;
-  // The section's pane on the rail (Dots, Eyes, Frame, Export)
+  // The section's step and group (Dots and eyes, Frame and label, Download)
   await openTab(page, opener.section);
   for (const label of opener.buttons) {
     await page.evaluate(
@@ -1834,30 +1868,27 @@ async function testSidePanels(page: Page) {
   }
 }
 
-/** Opens the preset picker (the Style pane's Style row): the dialog trigger next to "Previous theme". */
+/** The style gallery's tiles: buttons labelled "<style>, <category>" in its dialog. */
+const GALLERY_TILES = `[...document.querySelectorAll('[role=dialog] button[aria-pressed][aria-label*=", "]')].filter(__e2e.visible)`;
+
+/** Opens the style gallery: "Browse all" beside the Design step's "Pick a look". */
 async function openPresetPicker(page: Page) {
   await openTab(page, "style");
   const ok = await page.evaluate(`() => {
-    let box = __e2e.byRole("button", "previous theme", { exact: true });
-    for (let i = 0; i < 4 && box; i++) {
-      box = box.parentElement;
-      const trigger = box && [...box.querySelectorAll('button[aria-haspopup="dialog"]')].find(__e2e.visible);
-      if (trigger) { __e2e.click(trigger); return true; }
-    }
-    return false;
+    const browse = __e2e.all("button").find((b) => /^browse all/i.test(__e2e.name(b)) && __e2e.visible(b));
+    if (!browse) return false;
+    __e2e.click(browse);
+    return true;
   }`);
-  if (!ok) throw new Error("preset picker trigger not found");
-  await page.waitFor(
-    `() => [...document.querySelectorAll('[role=option]')].some(__e2e.visible)`,
-    { timeout: 5000 },
-  );
+  if (!ok) throw new Error("style gallery trigger not found");
+  await page.waitFor(`() => ${GALLERY_TILES}.length > 0`, { timeout: 5000 });
 }
 
 async function testPresets(page: Page) {
   await setUrlContent(page);
   await openPresetPicker(page);
   const presets = (await page.evaluate(
-    `() => [...document.querySelectorAll('[role=option]')].filter(__e2e.visible).map((o) => __e2e.name(o))`,
+    `() => ${GALLERY_TILES}.map((o) => o.getAttribute("aria-label").split(", ")[0])`,
   )) as string[];
   await pressEscape(page);
   if (presets.length === 0) {
@@ -1872,7 +1903,7 @@ async function testPresets(page: Page) {
       }
       await openPresetPicker(page);
       const ok = await page.evaluate(
-        `(name) => { const o = [...document.querySelectorAll('[role=option]')].filter(__e2e.visible).find((x) => __e2e.name(x) === name); if (!o) return false; __e2e.click(o); return true; }`,
+        `(name) => { const o = ${GALLERY_TILES}.find((x) => x.getAttribute("aria-label").split(", ")[0] === name); if (!o) return false; __e2e.click(o); return true; }`,
         preset,
       );
       if (!ok) throw new Error("option not clickable");
@@ -1902,7 +1933,7 @@ async function testPresets(page: Page) {
 async function testTypeSearch(page: Page) {
   await openTab(page, "content");
   await page.evaluate(
-    `() => { const card = __e2e.all("button").find((b) => __e2e.name(b).startsWith("qr code type")); __e2e.click(card); return true; }`,
+    `() => { const card = __e2e.all("button").find((b) => __e2e.name(b) === "more types"); __e2e.click(card); return true; }`,
   );
   await page.waitFor(
     `() => !!__e2e.all("dialog").find((d) => /choose a qr code type/i.test(d.textContent))`,
@@ -2024,7 +2055,10 @@ async function testDownloads(page: Page, downloadDir: string) {
     try {
       for (const file of readdirSync(downloadDir))
         rmSync(join(downloadDir, file), { force: true });
-      await clickByRole(page, "button", "download", true);
+      // The bar's Download names the chosen format ("Download PNG")
+      await page.evaluate(
+        `() => { const b = __e2e.all("button").find((x) => /^download( [a-z]+)?$/.test(__e2e.name(x)) && x.closest(".qx-pg-top, .qx-pg-bottom") && __e2e.visible(x)); if (!b) throw new Error('No button named "download …"'); __e2e.click(b); return true; }`,
+      );
       await page.waitFor(
         `() => !!__e2e.all("dialog").find((d) => /download qr code/i.test(d.textContent))`,
       );
@@ -2039,8 +2073,11 @@ async function testDownloads(page: Page, downloadDir: string) {
       let file: string | undefined;
       for (let i = 0; i < 60 && !file; i++) {
         await sleep(250);
+        // The format's own file: headless Chrome can leave other files in
+        // the folder (a downloads.html no download event names)
         file = readdirSync(downloadDir).find(
-          (name) => !name.endsWith(".crdownload"),
+          (name) =>
+            !name.endsWith(".crdownload") && name.endsWith(`.${format}`),
         );
       }
       await pressEscape(page);
@@ -2211,10 +2248,11 @@ async function testArtTabLinks(page: Page) {
     `toast ${toastUndo}, art ${restored}`,
   );
 
-  // The Design tab's old Art section link opens the Art tab.
+  // The Design tab's old Art section link opens Art: the Design step with
+  // its "Picture in the code" group open.
   await openPlaygroundAt(page, "/playground?tab=customisations&section=art");
   const legacy = (await page.evaluate(
-    `() => ({ search: location.search, tab: [...document.querySelectorAll('[role=tab][aria-selected="true"]')].map((t) => t.textContent.trim()).join() })`,
+    `() => ({ search: location.search, tab: document.querySelector('.qx-pg-g[data-group="art"][data-open]') ? "Art" : [...document.querySelectorAll('[role=tab][aria-selected="true"]')].map((t) => t.textContent.trim()).join() })`,
   )) as { search: string; tab: string };
   record(
     "art tab",
@@ -2311,13 +2349,13 @@ async function testCookieBannerOverlays(page: Page) {
   await page.evaluate(
     `() => { localStorage.removeItem("c15t"); return true; }`,
   );
-  // The Colors pane: its four color pickers open popovers near the banner.
+  // The Colors group: its four color pickers open popovers near the banner.
   await page.goto(`${BASE_URL}/playground?tab=design&section=colors`, {
     wait: 4000,
   });
   await install(page);
   await page.waitFor(
-    `() => { const b = document.querySelector('section[aria-labelledby="cookie-banner-title"]'); return !!b && b.getBoundingClientRect().height > 0 && !!__e2e.byRole("tab", "colors"); }`,
+    `() => { const b = document.querySelector('section[aria-labelledby="cookie-banner-title"]'); return !!b && b.getBoundingClientRect().height > 0 && !!document.querySelector('.qx-pg-g[data-group="colors"][data-open]'); }`,
     { timeout: 30_000 },
   );
   const result = (await page.evaluate(`async () => {
@@ -2705,10 +2743,16 @@ async function consoleDuring(page: Page, run: () => Promise<void>) {
 
 async function testLanguages(page: Page) {
   for (const locale of LANGUAGE_CHECKS) {
-    const catalog = JSON.parse(
-      readFileSync(join(__dirname, `../messages/${locale}.json`), "utf8"),
-    ) as { editor?: { qrControlPanel?: Record<string, string> } };
-    const tabs = catalog.editor?.qrControlPanel ?? {};
+    const read = (name: string) =>
+      JSON.parse(
+        readFileSync(join(__dirname, `../messages/${name}.json`), "utf8"),
+      ) as { editor?: { playground?: { steps?: Record<string, string> } } };
+    const catalog = read(locale);
+    // The panel's three steps; a catalog that hasn't translated them yet shows the English
+    const tabs = {
+      ...read("en").editor?.playground?.steps,
+      ...catalog.editor?.playground?.steps,
+    };
     const path = localizePath("/playground", locale);
     const errors = await consoleDuring(page, async () => {
       await page.goto(`${BASE_URL}${path}`, { wait: 3000 });
@@ -2722,7 +2766,7 @@ async function testLanguages(page: Page) {
     record("languages", `${path} lang`, lang === locale, `lang=${lang}`);
     const found = (await page.evaluate(
       `(names) => names.filter((name) => !!__e2e.byRole("tab", name, { exact: true }))`,
-      [tabs.content, tabs.style, tabs.art].filter(Boolean),
+      [tabs.content, tabs.design, tabs.download].filter(Boolean),
     )) as string[];
     record(
       "languages",

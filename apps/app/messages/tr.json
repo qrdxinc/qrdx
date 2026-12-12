@@ -561,7 +561,8 @@
     "toolLabel": "QR kod tarayıcı",
     "formatsEyebrow": "Formatlar",
     "readsTitle": "Neleri okur",
-    "readsDescription": "{formats}. Aynı kare veya görseldeki birden fazla kod birlikte okunur ve her içerik türünün kendi işlemleri vardır.",
+    "readsDescription": "QR kodlardan perakende barkodlarına kadar {count, number} biçim. Aynı karede veya görselde birden fazla kod birlikte okunur ve her içerik türünün kendi eylemleri vardır.",
+    "formatsLine": "Biçimler: {formats}.",
     "formatQr": "QR kod",
     "formatEan": "EAN-13 ve EAN-8",
     "formatUpc": "UPC-A ve UPC-E",
@@ -1315,20 +1316,43 @@
     "playground": "Playground’da deneyin",
     "promptsEyebrow": "Deneyin",
     "promptsTitle": "Başlangıç için istemler",
-    "promptsDescription": "Her biri QRdx araçlarının gerçekte yaptığı işleri kullanır: renkler ve şekiller, Wi-Fi, kişiler, e-posta, SMS ve harita verileri, ayrıca SVG, PNG, WebP, TIFF veya EPS bağlantıları. Asistanınızda açın veya kopyalayın.",
+    "promptsDescription": "Her biri araçların gerçekte yaptığı işi kullanır: renkler ve şekiller, Wi-Fi, kişiler, e-posta, SMS ve haritalar ile SVG, PNG, WebP, TIFF veya EPS bağlantıları.",
     "howEyebrow": "Nasıl çalışır",
     "howTitle": "Üç adım, sonra sadece isteyin",
     "howDescription": "Asistanınız QRdx araçlarını sizin yerinize çağırır. Hiçbir zaman bir API ile uğraşmazsınız.",
     "setupEyebrow": "Kurulum",
     "setupTitle": "QRdx’i uygulamanıza ekleyin",
-    "setupDescription": "Claude ve ChatGPT sunucu URL’sini özel bağlayıcı olarak alır. Claude Code, Cursor ve VS Code tek bir komut veya birkaç satır yapılandırma ister. Yalnızca yerel sunucu çalıştıran uygulamalar mcp-remote üzerinden bağlanır.",
+    "setupDescription": "Claude ve ChatGPT sunucu URL’sini özel bağlayıcı olarak alır; Claude Code, Cursor ve VS Code bir komut ya da birkaç yapılandırma satırı kullanır. Yalnızca yerel çalışan uygulamalar mcp-remote kullanır.",
     "setupUrl": "Sunucu URL’si",
     "toolsEyebrow": "Araçlar",
     "toolsTitle": "Asistanınızın çağırabildiği araçlar",
-    "toolsDescription": "{count, number} araç. Çoğu salt okunurdur ve hesap ya da anahtar gerektirmez: görselleri oluşturur, metni biçimlendirir ve herkese açık topluluğu okur. Dört dinamik kod aracı QRdx’te oturum açmanızı ister; save_template, save_barcode ve generate_ai_art ise bağlantıda bir API anahtarı olduğunda listelenir. Tüm parametreler <link>MCP sunucusu belgelerinde</link> yer alır.",
+    "toolsDescription": "{count, number} araç. Çoğu hesap ya da anahtar gerektirmez; {signIn, number} tanesi oturum açmanızı, {keyed, number} tanesi ise API anahtarı ister. Tüm parametreler <link>MCP sunucusu belgelerinde</link>.",
     "toolNoKey": "Anahtarsız",
     "toolNeedsKey": "API anahtarı gerekir",
     "toolNeedsSignIn": "Oturum gerekir",
+    "toolDetails": "Ayrıntılar",
+    "toolGroups": {
+      "design": {
+        "title": "Tasarım ve oluşturma",
+        "text": "Biçimlendirilmiş kodlar, seçenekleri ve görsel dosyaları."
+      },
+      "payloads": {
+        "title": "Diğer kod türleri için içerik",
+        "text": "Wi-Fi, kişiler, mesajlar, yerler ve ödemeler için hazır metinler."
+      },
+      "codes": {
+        "title": "Dinamik QR kodlarınız",
+        "text": "Uygulamanız ilk seferde sizden QRdx’te oturum açmanızı ister."
+      },
+      "community": {
+        "title": "Topluluk ve belgeler",
+        "text": "Topluluktan çerçeveler ve temalar ile belgeler, salt okunur."
+      },
+      "more": {
+        "title": "Barkodlar, sanat ve kaydetme",
+        "text": "Barkodlar için anahtar gerekmez; kaydetme ve yapay zekâ sanatı için API anahtarı gerekir."
+      }
+    },
     "faqTitle": "MCP sunucusu SSS",
     "connect": {
       "copyFailed": "Kopyalanamadı. Metni seçip kopyalayın.",
@@ -1428,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "Yapay zekâ asistanınız",
+      "connected": "QRdx bağlı",
+      "calling": "çağrılıyor…",
+      "called": "QR kod döndürdü",
+      "score": "Tarama puanı: Harika",
+      "files": "PNG ve SVG",
+      "label": "Örnek bir sohbet: asistan bir istem gönderir, QRdx’in {tool} aracını çağırır ve gelen QR kodu gösterir."
     }
   },
   "ai": {
@@ -1462,11 +1495,12 @@
     "metaDescriptionSoon": "Logonuzu ya da bir fotoğrafı taranabilir bir vektör QR koda yedirin; QRdx playground içinde ücretsiz, SVG, PDF veya EPS olarak dışa aktarın. Yapay zekayla boyanan QR sanatı yakında geliyor.",
     "eyebrow": "QR sanatı",
     "title": "Her bağlantıyı taranabilir QR sanatına dönüştürün",
-    "intro": "{styles, number} stilden birini seçin ya da kendi sahnenizi tarif edin, {model} onu QR kodunuza işlesin. Her görsel, siz görmeden önce taranabilirlik için kontrol edilir. Oluşturmak için giriş yapın: ücretsiz hesaplar ayda {free, number} görsel alır, Pro {pro, number}, Business ise ekip tarafından paylaşılan {business, number} görsel alır.",
+    "intro": "{styles, number} stil arasından seçin ya da bir sahneyi tarif edin; {model} bunu QR kodunuzun içine işler ve okunabildiğini kontrol eder. Aylık görseller: Ücretsiz {free, number}, Pro {pro, number}, Business {business, number}.",
     "introSoon": "Logonuzu ya da bir fotoğrafı hâlâ taranabilen bir vektör QR koda yedirin, Playground içinde ücretsiz. Yapay zekayla boyanan sanat yakında geliyor.",
     "make": "QR sanatı oluştur",
     "examples": "Örnekleri gör",
     "howTitle": "Yapay zeka QR sanatı nasıl çalışır",
+    "howDecoded": "Şu olarak okunur: {link}",
     "vectorEyebrowLead": "Şimdi kullanılabilir, ücretsiz",
     "vectorEyebrow": "Yapay zeka gerekmez",
     "vectorTitleLead": "Logo QR ve Image QR",
@@ -1550,7 +1584,10 @@
           "description": "Sunucumuzda çözüldü. Basmadan veya paylaşmadan önce telefon kamerasıyla test edin."
         }
       },
-      "resultSummary": "QR görünürlüğü {visibility, number} · Yaratıcılık {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # varyasyon başarısız oldu ve kredi harcamadı} other { · # varyasyon başarısız oldu ve kredi harcamadı}}. Her görsel 1 yapay zekâ sanatı kredisi kullanır; baskı boyutunda indirme ücretsizdir."
+      "resultSummary": "QR görünürlüğü {visibility, number} · Yaratıcılık {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # varyasyon başarısız oldu ve kredi harcamadı} other { · # varyasyon başarısız oldu ve kredi harcamadı}}. Her görsel 1 yapay zekâ sanatı kredisi kullanır; baskı boyutunda indirme ücretsizdir.",
+      "idleExample": "Örnek",
+      "idleScans": "Tarama",
+      "idleLabel": "Örnek: bu sayfanın sade QR kodu, hâlâ taranabilen yapay zekâ sanatına dönüşüyor."
     },
     "aiArtStudio": {
       "linkOrText": "Bağlantı veya metin",
@@ -1626,7 +1663,7 @@
       "examples": {
         "eyebrow": "Sahne ve fotoğraf modları",
         "title": "Kodu bir resmin içine yerleştirin",
-        "description": "Sahne modu önce açıklamanıza göre bir resim çizer, sonra kodu resmin ortasına çizer; böylece resim koda kadar uzanır ve kodun içinden geçer. Fotoğraf modu aynısını yüklediğiniz bir fotoğrafla yapar. Bunlar sizin kullandığınız aynı işlem hattından çıktı ve her biri taranır ve bu sayfayı açar.",
+        "description": "Sahne modu önce resminizi çizer, ardından kodu ortasına yerleştirir; fotoğraf modu ise fotoğrafınızı kullanır. Bunlar aynı işlem hattından çıktı; her biri taranınca bu sayfaya gider.",
         "scene": "Sahne",
         "photo": "Fotoğraf",
         "caption": {
@@ -1668,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "İndir",
-        "downloadQrCode": "QR kodu indir"
+        "downloadQrCode": "QR kodu indir",
+        "downloadFormat": "{format} indir"
       },
       "downloadDialog": {
         "addContentToSeeYour": "Kodunuzu görmek için içerik ekleyin.",
@@ -4044,6 +4082,70 @@
       "requestErrors": {
         "network": "QRdx’e ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
         "unknown": "Bir şeyler ters gitti. Tekrar deneyin."
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "Kodunuzu oluşturun",
+        "content": "İçerik",
+        "design": "Tasarım",
+        "download": "İndir"
+      },
+      "content": {
+        "heading": "Kodunuz neyi açsın?",
+        "type": "Kod türü",
+        "moreTypes": "Diğer türler",
+        "continue": "Tasarıma geç",
+        "addLinkFirst": "Önce bağlantınızı ekleyin. Örnek indirilemez.",
+        "addDetailsFirst": "Önce bilgilerinizi ekleyin. Örnek indirilemez."
+      },
+      "design": {
+        "heading": "Bir görünüm seçin",
+        "styles": "Stiller",
+        "default": "Varsayılan",
+        "describe": "Görünümü tarif edin",
+        "describeHint": "Yapay zeka tek cümleden tasarlar",
+        "backToStyles": "Stillere dön",
+        "fineTune": "İnce ayar",
+        "groups": {
+          "dotsEyes": "Noktalar ve gözler",
+          "frame": "Çerçeve ve etiket",
+          "effects": "Köşeler, hale ve gölge",
+          "art": "Koddaki resim"
+        },
+        "on": "Açık",
+        "off": "Kapalı",
+        "continue": "İndirmeye geç"
+      },
+      "download": {
+        "heading": "Kodunuzu alın",
+        "printAndScan": "Yazdır ve tara"
+      },
+      "stage": {
+        "printsFrom": "{size, number} cm genişlikten itibaren iyi basılır",
+        "addLink": "Bağlantınızı ekleyin",
+        "addDetails": "Bilgilerinizi ekleyin",
+        "previewing": "Önizleme",
+        "scenes": {
+          "label": "Şunun üzerinde göster",
+          "plain": "Düz",
+          "tent": "Masa standı",
+          "poster": "Poster",
+          "card": "Kartvizit",
+          "phone": "Telefon ekranı"
+        },
+        "scan": {
+          "link": "Sayfayı açmak için tarayın",
+          "wifi": "Wi-Fi’a bağlanmak için tarayın",
+          "contact": "Kişiyi kaydetmek için tarayın",
+          "email": "E-posta yazmak için tarayın",
+          "call": "Aramak için tarayın",
+          "message": "Sohbet başlatmak için tarayın",
+          "text": "Mesajı okumak için tarayın",
+          "pay": "Ödemek için tarayın",
+          "event": "Takviminize eklemek için tarayın",
+          "map": "Haritayı açmak için tarayın"
+        }
       }
     }
   },
@@ -7132,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# etkin dinamik kod} other {# etkin dinamik kod}} · {plan} planı, sınırsız kod",
+          "unlimitedPlan": "{plan} planı · sınırsız kod",
           "archivedNote": "Arşivlenen kodlar sayılmaz. Mevcut kodlar her planda yönlendirmeye devam eder.",
           "newCode": "Yeni kod"
         },
@@ -7330,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, one {# sayfa} other {# sayfa}} · {plan} planı, sınırsız sayfa",
+          "unlimitedPagesPlan": "{plan} planı · sınırsız sayfa",
           "viewLivePage": "Canlı sayfayı görüntüle",
           "copyShortLink": "Kısa bağlantıyı kopyala",
           "qrCodeAnalytics": "QR kod ve analizler",
@@ -8535,6 +8639,7 @@
           "viewAll": "Tümünü gör",
           "noDynamicCodesYetTheyre": "Henüz dinamik kod yok. Baskıdan sonra yönlendirmesini değiştirebileceğiniz, tarama analitiği sunan QR kodlardır.",
           "workspaceValuePlan": "{workspace} · {value} planı",
+          "valuePlan": "{value} planı",
           "home": "Ana sayfa",
           "dynamicQrCodes": "Dinamik QR kodlar",
           "scansAllTime": "Tarama, tüm zamanlar",
@@ -8927,7 +9032,8 @@
         "expandSidebar": "Kenar çubuğunu genişlet",
         "collapseSidebar": "Kenar çubuğunu daralt",
         "upgrade": "Yükselt",
-        "upgradeToPro": "Pro’ya yükselt"
+        "upgradeToPro": "Pro’ya yükselt",
+        "codesUsed": "{used} / {limit} dinamik kod"
       },
       "appTopbar": {
         "breadcrumb": "Gezinti yolu",

@@ -13,6 +13,8 @@ import {
 } from "iconsax-reactjs";
 import type { Metadata, Viewport } from "next";
 import { getTranslations } from "next-intl/server";
+import { QRCodeSVG } from "qrdx";
+import type { CSSProperties } from "react";
 import {
   Band,
   Faq,
@@ -23,16 +25,17 @@ import {
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { RegisterScannerServiceWorker } from "@/components/scanner/register-sw";
+import { ScanReads } from "@/components/scanner/scan-reads";
+import { ScanSafety } from "@/components/scanner/scan-safety";
 import { Scanner } from "@/components/scanner/scanner";
-import {
-  type CardIcon,
-  ruledGridClass,
-} from "@/components/sections/tools/cards";
+import { ViewfinderDemo } from "@/components/scanner/viewfinder-demo";
+import type { CardIcon } from "@/components/sections/tools/cards";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { localizedMetadata } from "@/lib/i18n/metadata";
 import { requireLocale } from "@/lib/i18n/server";
 import { baseUrl } from "@/lib/metadata";
 import { playgroundHref } from "@/lib/playground-links";
+import { QR_DEFAULTS } from "@/lib/qr-image-url";
 import { rootViewport, siteIcons } from "@/lib/root-metadata";
 import { isWebRiskConfigured } from "@/lib/safety/web-risk";
 import {
@@ -41,6 +44,29 @@ import {
   scannerManifestPath,
   scannerScope,
 } from "@/lib/scanner-app";
+import { READ_SAMPLES, VIEWFINDER_SAMPLE_PATH } from "./samples";
+
+/** A small real code, square, dark on white (the page's pictures). */
+function SampleCode({ value, size }: { value: string; size: number }) {
+  return (
+    <QRCodeSVG
+      aria-hidden="true"
+      bgColor="#ffffff"
+      bodyPattern={QR_DEFAULTS.body}
+      cornerEyeDotPattern={QR_DEFAULTS.dot}
+      cornerEyePattern={QR_DEFAULTS.eye}
+      fgColor="#0b0b0c"
+      level="M"
+      margin={2}
+      size={size}
+      value={value}
+    />
+  );
+}
+
+/** The safety picture's scanned link and where it ends up (one redirect, to https). */
+const SAFETY_LINK = "http://example.com/menu";
+const SAFETY_END = "https://example.com/menu";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requireLocale();
@@ -135,10 +161,16 @@ const SCANNER_MESSAGES = ["scanner"];
 
 export default async function ScanPage() {
   const locale = await requireLocale();
-  const [t, common] = await Promise.all([
+  const [t, common, link, kinds] = await Promise.all([
     getTranslations({ locale, namespace: "scan" }),
     getTranslations({ locale, namespace: "common" }),
+    getTranslations({ locale, namespace: "scanner.link" }),
+    getTranslations({ locale, namespace: "scanner.kinds" }),
   ]);
+  const scanUrl = new URL(
+    localizeHref(VIEWFINDER_SAMPLE_PATH, locale),
+    baseUrl,
+  );
   const webRisk = isWebRiskConfigured() ? "yes" : "no";
   const domains = isFeatureAvailable("customDomains") ? "yes" : "no";
   const pageUrl = new URL(localizeHref("/scan", locale), baseUrl).toString();
@@ -182,7 +214,6 @@ export default async function ScanPage() {
           { name: common("tools"), path: "/tools" },
           { name: t("crumb"), path: "/scan" },
         ]}
-        eyebrow={t("crumb")}
         title={t("title")}
         lede={t("intro1")}
         more={t("intro2", { webRisk })}
@@ -197,7 +228,14 @@ export default async function ScanPage() {
       >
         <div className="hc-in hc-stage qx-stage">
           <ClientMessages namespaces={SCANNER_MESSAGES}>
-            <Scanner />
+            <Scanner
+              demo={
+                <ViewfinderDemo
+                  link={`${scanUrl.host}${scanUrl.pathname}`}
+                  sample={<SampleCode size={168} value={scanUrl.href} />}
+                />
+              }
+            />
           </ClientMessages>
           <RegisterScannerServiceWorker scope={scannerScope(locale)} />
         </div>
@@ -207,21 +245,38 @@ export default async function ScanPage() {
       <section aria-labelledby="reads">
         <SectionHead
           id="reads"
-          eyebrow={t("formatsEyebrow")}
           title={t("readsTitle")}
-          sub={t("readsDescription", { formats })}
+          sub={t("readsDescription", { count: FORMATS.length })}
         />
-        {/* One ruled grid of content types. */}
+        {/* A cell for each kind of content, with a real code of that kind. */}
         <Row>
-          <ul className={ruledGridClass(CONTENT_TYPES.length)}>
-            {CONTENT_TYPES.map((type) => (
-              <li key={type.key} className="qx-tool">
-                <type.icon aria-hidden className="hc-ix" />
-                <h3 className="mt-2">{t(`types.${type.key}.name`)}</h3>
-                <p>{t(`types.${type.key}.detail`)}</p>
-              </li>
-            ))}
-          </ul>
+          <ScanReads>
+            <ul className="qx-reads-grid">
+              {CONTENT_TYPES.map((type, index) => (
+                <li key={type.key}>
+                  <div
+                    className="qx-read-code"
+                    style={{ "--i": index } as CSSProperties}
+                  >
+                    <SampleCode size={104} value={READ_SAMPLES[type.key]} />
+                  </div>
+                  <div className="qx-read-words">
+                    <h3>
+                      <type.icon aria-hidden className="hc-ix" />
+                      {t(`types.${type.key}.name`)}
+                    </h3>
+                    <p>{t(`types.${type.key}.detail`)}</p>
+                    <code aria-hidden className="qx-read-raw" dir="ltr">
+                      {READ_SAMPLES[type.key].split(/\r?\n/)[0]}
+                    </code>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </ScanReads>
+        </Row>
+        <Row inner="qx-formats">
+          <p>{t("formatsLine", { formats })}</p>
         </Row>
       </section>
       <Band />
@@ -229,7 +284,6 @@ export default async function ScanPage() {
       <section aria-labelledby="safety">
         <SectionHead
           id="safety"
-          eyebrow={t("safetyEyebrow")}
           title={t("safetyTitle")}
           sub={t.rich("safetyDescription", {
             generators: (chunks) => (
@@ -243,30 +297,33 @@ export default async function ScanPage() {
             ),
           })}
         />
+        {/* The steps beside the preview itself, playing them. */}
         <Row>
-          <ol className="qx-steps">
-            {[
+          <ScanSafety
+            end={SAFETY_END}
+            items={[
               t("safety1"),
               t("safety2"),
               t("safety3", { webRisk }),
               t("safety4"),
-            ].map((step, index) => (
-              <li key={step}>
-                <span aria-hidden>{String(index + 1).padStart(2, "0")}</span>
-                <p>{step}</p>
-              </li>
-            ))}
-            <li>
-              <span aria-hidden>05</span>
-              <p>
-                {t.rich("safety5", {
-                  report: (chunks) => (
-                    <LocaleLink href="/report-abuse">{chunks}</LocaleLink>
-                  ),
-                })}
-              </p>
-            </li>
-          </ol>
+              t.rich("safety5", {
+                report: (chunks) => (
+                  <LocaleLink href="/report-abuse">{chunks}</LocaleLink>
+                ),
+              }),
+            ]}
+            labels={{
+              kind: kinds("url"),
+              checking: link("checking"),
+              endsUpAt: link("endsUpAt"),
+              redirects: link("redirects", { count: 1 }),
+              verdict: link("verdicts.ok.title"),
+              verdictBody: link("verdicts.ok.body"),
+              checkedWith:
+                webRisk === "yes" ? link("checkedWebRisk") : link("checkedOwn"),
+            }}
+            link={SAFETY_LINK}
+          />
         </Row>
       </section>
       <Band />

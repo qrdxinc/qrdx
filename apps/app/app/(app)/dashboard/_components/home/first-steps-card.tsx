@@ -190,7 +190,13 @@ export function FirstCodeButton() {
   const canWrite = useCan("content.write");
   if (!canWrite) return null;
   return (
-    <Button className="mt-3" onClick={() => create("code")} size="sm">
+    // Outlined: the top bar's New code is the screen's one filled button.
+    <Button
+      className="mt-3"
+      onClick={() => create("code")}
+      size="sm"
+      variant="outline"
+    >
       {t("makeFirstCode")}
     </Button>
   );

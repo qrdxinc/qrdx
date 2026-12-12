@@ -19,6 +19,17 @@ type ScanState =
   | { status: "not-found" }
   | { status: "error"; message: string };
 
+/** An example image people can scan with one click. */
+export interface QrCodeScannerSample {
+  /** The button's text, such as "Ticket A114". Keep it unique. */
+  label: string;
+  /**
+   * The image to scan: a data URL, a same-origin path or a URL that allows
+   * cross-origin requests.
+   */
+  src: string;
+}
+
 export interface QrCodeScannerProps
   extends Omit<ComponentProps<"div">, "children" | "onDrop"> {
   /** Called with the decoded text when a QR code is found. */
@@ -28,6 +39,11 @@ export interface QrCodeScannerProps
    * @default "Scan a QR code from an image"
    */
   label?: string;
+  /**
+   * Example images shown under the drop zone, scanned when clicked. Useful
+   * for demos and first-run hints.
+   */
+  samples?: QrCodeScannerSample[];
 }
 
 /** Decodes the first QR code in an image file, in the browser. */
@@ -47,6 +63,7 @@ async function decodeImageFile(file: File): Promise<string | null> {
 export function QrCodeScanner({
   onResult,
   label = "Scan a QR code from an image",
+  samples,
   className,
   ...props
 }: QrCodeScannerProps) {
@@ -85,6 +102,17 @@ export function QrCodeScanner({
     event.preventDefault();
     setDragging(false);
     scan(event.dataTransfer.files[0]);
+  }
+
+  async function scanSample(sample: QrCodeScannerSample) {
+    try {
+      const blob = await (await fetch(sample.src)).blob();
+      await scan(
+        new File([blob], sample.label, { type: blob.type || "image/png" }),
+      );
+    } catch {
+      setState({ status: "error", message: "Could not load that sample." });
+    }
   }
 
   async function copy(value: string) {
@@ -137,6 +165,32 @@ export function QrCodeScanner({
           type="file"
         />
       </label>
+
+      {samples?.length ? (
+        <div className="flex flex-col gap-2">
+          <span className="text-muted-foreground text-xs">Or try a sample</span>
+          <div className="flex flex-wrap gap-2">
+            {samples.map((sample) => (
+              <Button
+                className="h-auto py-1 pl-1"
+                disabled={state.status === "scanning"}
+                key={sample.label}
+                onClick={() => scanSample(sample)}
+                size="sm"
+                type="button"
+                variant="outline"
+              >
+                <img
+                  alt=""
+                  className="size-7 rounded-sm border bg-white"
+                  src={sample.src}
+                />
+                {sample.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <div aria-live="polite" className="min-h-5 text-sm">
         {state.status === "scanning" ? (

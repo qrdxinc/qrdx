@@ -4,6 +4,7 @@ import { cn } from "@repo/design-system/lib/utils";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useSyncExternalStore } from "react";
 import { PageSkeleton } from "@/components/clean/skeleton";
+import { STAGE_SCENES } from "./stage-scene";
 
 /**
  * The sample code the preview shows until there's content: the default
@@ -72,7 +73,7 @@ function Cell({
   );
 }
 
-/** The top bar: the brand, the history and actions, the account, Download. */
+/** The top bar: the brand, the history, the actions, the account, Download. */
 function TopBar({ phone }: { phone: boolean }) {
   const actions = useTranslations("editor.actionBar");
   const nav = useTranslations("nav");
@@ -141,112 +142,69 @@ function BottomBar() {
   );
 }
 
-/** The rail's panes, a column beside the inspector or a row on phones. */
-function Rail({ row }: { row: boolean }) {
-  const panel = useTranslations("editor.qrControlPanel");
-  const design = useTranslations("editor.controlSections.designControls");
-  const logo = useTranslations("editor.controlSections.logoControls");
-  const labels = [
-    panel("content"),
-    panel("style"),
-    design("dots"),
-    design("eyes"),
-    design("colors"),
-    logo("logo"),
-    design("frame"),
-    panel("art"),
-    panel("export"),
-  ];
+/** The three steps over the panel, Content open (components/playground/step-parts.tsx). */
+function StepsBar() {
+  const t = useTranslations("editor.playground.steps");
   return (
-    <div className={row ? "qx-pg-rail qx-pg-rail-row" : "qx-pg-rail"}>
-      <div className="qx-pg-rail-list">
-        {labels.map((label) => (
-          <span className="qx-pg-rail-item" key={label}>
-            <Block className="qx-pg-rail-icon" />
-            <span className="qx-pg-rail-label">{label}</span>
-          </span>
-        ))}
-      </div>
-      {!row && (
-        <div className="qx-pg-rail-extra">
-          <span>
-            <span className="qx-pg-rail-item">
-              <Block className="qx-pg-rail-icon" />
-            </span>
-          </span>
-          <span>
-            <span className="qx-pg-rail-item">
-              <Block className="qx-pg-rail-icon" />
-            </span>
-          </span>
-        </div>
-      )}
+    <div className="qx-pg-steps">
+      {(["content", "design", "download"] as const).map((step, index) => (
+        <span
+          className="qx-pg-step-tab"
+          data-selected={index === 0 || undefined}
+          data-step={step}
+          key={step}
+        >
+          <span className="qx-pg-step-n">{index + 1}</span>
+          <span>{t(step)}</span>
+        </span>
+      ))}
+      <span aria-hidden className="qx-pg-steps-line" />
     </div>
   );
 }
 
 /**
- * The Content pane as it opens (components/editor/control-sections/
- * content-controls.tsx): the type and Change, the link's field and its
- * hint, static or dynamic, then Next. Heights the clean look sets in
- * pixels (the field, the type row, Next) are pixels here too.
+ * The Content step as it opens (components/playground/content-step.tsx):
+ * its heading, the type tiles, the link's field and its hint, static or
+ * dynamic, then the way on. Heights the clean look sets in pixels (the
+ * tiles, the field, the button) are pixels here too.
  */
 function Inspector() {
-  const panel = useTranslations("editor.qrControlPanel");
-  const type = useTranslations("editor.contentTypeSelector");
+  const t = useTranslations("editor.playground.content");
   const url = useTranslations("editor.contentForms.urlForm");
   const dynamic = useTranslations("editor.dynamicLinkToggle");
-  const next = useTranslations("editor.controlSections.contentControls");
   return (
     <div className="qx-pg-insp">
-      <div className="qx-pg-ihd">
-        <h2>{panel("content")}</h2>
-        <p>{panel("steps.content")}</p>
-      </div>
+      <StepsBar />
       <div className="qx-pg-ibd">
-        <div className="space-y-6 p-4">
-          <div className="space-y-5">
-            <div className="-mx-2 flex h-[56px] items-center gap-3 px-2">
-              <Block className="size-[36px] shrink-0" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-[11px] leading-4">
-                  {type("qrCodeType")}
+        <div className="qx-pg-step">
+          <div className="qx-pg-step-body">
+            <h2 className="qx-pg-h">{t("heading")}</h2>
+            <div className="qx-pg-types">
+              {Array.from({ length: 9 }, (_, index) => (
+                <span className="qx-pg-type" key={index}>
+                  <Block className="size-[22px]" />
                 </span>
-                <span className="block text-sm">
-                  {dynamic("staticOrDynamicQrCode")}
-                </span>
-              </span>
-              <span className="text-xs">{type("change")}</span>
+              ))}
             </div>
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <span className="flex min-h-7 items-center text-sm font-medium">
-                  {url("websiteAddress")}
-                </span>
-                <Block className="block h-[40px] w-full" />
-                <span className="block text-xs">
-                  {url("pasteAnyLinkSocialAnd")}
-                </span>
-              </div>
-              <div className="space-y-3">
-                <span className="grid grid-cols-2 gap-2">
-                  <Block className="block h-[58px]" />
-                  <Block className="block h-[58px]" />
-                </span>
-                <span className="block text-xs">
-                  {dynamic("signedOutNote")}
-                </span>
-              </div>
+            <div className="qx-pg-form">
+              <span className="flex min-h-7 items-center text-sm font-medium">
+                {url("websiteAddress")}
+              </span>
+              <Block className="block h-[48px] w-full" />
+              <span className="block text-xs">
+                {url("pasteAnyLinkSocialAnd")}
+              </span>
+              <span className="grid grid-cols-2 gap-2">
+                <Block className="block h-[58px]" />
+                <Block className="block h-[58px]" />
+              </span>
+              <span className="block text-xs">{dynamic("signedOutNote")}</span>
             </div>
           </div>
-        </div>
-        <div className="border-t px-4 py-4">
-          <span className="flex h-[40px] items-center gap-2.5 border px-3.5">
-            <Block className="size-5 shrink-0" />
-            <span className="truncate text-sm">
-              {next("fineTuneColorsDotsAnd")}
-            </span>
-          </span>
+          <div className="qx-pg-foot">
+            <Block className="block h-[44px] w-full" />
+          </div>
         </div>
       </div>
     </div>
@@ -254,32 +212,34 @@ function Inspector() {
 }
 
 /**
- * The canvas: what the code opens, the code, the sample line under it. The
+ * The stage: what to show the code on, the code, the sample line under it. The
  * sample code (when the default look is what's coming) and its line are
  * already known, so they show as they will; the rest is bars.
  */
 function Canvas({ sampleSrc }: { sampleSrc?: string }) {
   const t = useTranslations("editor.qrPreviewPanel");
-  const side = "min(100cqw, 100cqh)";
+  const stage = useTranslations("editor.playground.stage");
+  const scenes = useTranslations("editor.playground.stage.scenes");
   return (
     <div className="qx-pg-canvas">
-      <Bars>
-        <div className="qx-pg-ctop">
-          <span className="qx-pg-chip">
-            <Block className="qx-pg-chip-mark size-[28px]" />
-            <span className="qx-pg-chip-type">URL</span>
-            <span className="qx-pg-chip-value">{t("sample")}</span>
-          </span>
+      <div className="qx-pg-ctop">
+        <div className="qx-pg-scenes">
+          {STAGE_SCENES.map((id, index) => (
+            <span
+              className="grid place-items-center"
+              data-selected={index === 0 || undefined}
+              key={id}
+            >
+              {scenes(id)}
+            </span>
+          ))}
         </div>
-      </Bars>
+      </div>
       <div className="qx-pg-stage">
-        {sampleSrc ? (
-          <div className="flex size-full items-center justify-center px-6 py-5 md:px-14 md:py-12">
-            <div className="flex size-full items-center justify-center [container-type:size]">
-              <div
-                className="qx-pg-code relative flex items-center justify-center [&>img]:size-full"
-                style={{ width: side, height: side }}
-              >
+        <div className="qx-pg-stage-in flex size-full items-center justify-center">
+          <div className="flex size-full items-center justify-center [container-type:size]">
+            {sampleSrc ? (
+              <div className="qx-pg-code relative flex items-center justify-center [&>img]:size-full">
                 <img
                   alt=""
                   decoding="async"
@@ -288,34 +248,32 @@ function Canvas({ sampleSrc }: { sampleSrc?: string }) {
                   src={sampleSrc}
                   width={512}
                 />
-                <span aria-hidden className="qx-pg-fc" />
               </div>
-            </div>
+            ) : (
+              <Bars className="qx-pg-sk">
+                <Block className="qx-pg-code block" />
+              </Bars>
+            )}
           </div>
-        ) : (
-          <Bars className="qx-pg-sk">
-            <div className="flex size-full items-center justify-center px-6 py-5 md:px-14 md:py-12">
-              <div className="flex size-full items-center justify-center [container-type:size]">
-                <Block style={{ width: side, height: side }} />
-              </div>
-            </div>
-          </Bars>
-        )}
+        </div>
       </div>
       <div className="qx-pg-scorebar">
-        <p className="qx-pg-sample">
+        <div className="qx-pg-sample">
           <span className="qx-pg-sample-tag">{t("sample")}</span>
-          <span className="truncate">{t("addYourLinkToMake")}</span>
-        </p>
+          <span className="qx-pg-sample-tx">{t("addYourLinkToMake")}</span>
+          <span className="qx-pg-sample-go grid place-items-center">
+            {stage("addLink")}
+          </span>
+        </div>
       </div>
     </div>
   );
 }
 
 /**
- * The editor while it loads, in layout B: the top bar, the rail and the
- * Content pane drawn as bars over the same cells the live editor fills
- * (styles/clean-playground.css), and the canvas, so nothing moves when it
+ * The editor while it loads: the top bar, the panel's three steps with the
+ * Content step drawn as bars over the same boxes the live editor fills
+ * (styles/clean-playground.css), and the stage, so nothing moves when it
  * arrives. The route's loading view (app/[lang]/playground/(editor)/
  * loading.tsx, which the first HTML paints before the page's markup has
  * streamed in), the lazy editor's chunk and the editor's own fallback
@@ -341,21 +299,11 @@ export function PlaygroundSkeleton({ sampleSrc }: { sampleSrc?: string }) {
         </Bars>
       </div>
       <div className="qx-pg-body">
-        <div className="hidden md:flex">
-          <Bars className="qx-pg-sk">
-            <Rail row={false} />
-          </Bars>
-        </div>
         <div className="qx-pg-canvas-col md:order-3 md:flex-[70_1_0px]">
           <Canvas sampleSrc={sampleSrc} />
         </div>
         <div className="qx-pg-handle hidden w-px shrink-0 md:order-2 md:block" />
-        <div className="qx-pg-sheet md:order-1 md:min-w-[max(20%,22rem)] md:flex-[30_1_0px]">
-          <div className="md:hidden">
-            <Bars>
-              <Rail row />
-            </Bars>
-          </div>
+        <div className="qx-pg-sheet md:order-1 md:min-w-[max(24%,22rem)] md:flex-[30_1_0px]">
           <Bars className="qx-pg-sk">
             <Inspector />
           </Bars>

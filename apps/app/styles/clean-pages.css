@@ -238,6 +238,555 @@
   color: var(--hc-ink);
 }
 
+/* a hero with a picture at the end side (PageHero's aside): words and picture side by side, stacked below 1100 px */
+.qx-clean .qx-ph-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+}
+.qx-clean .qx-ph-split .qx-ph-pic {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+/* an h2 or h1 with nothing above it in its head */
+.qx-clean .hc-head > h2:first-child,
+.qx-clean .hc-ph .qx-ph-words > h1:first-child {
+  margin-top: 0;
+}
+@media (max-width: 1100px) {
+  .qx-clean .qx-ph-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .qx-clean .qx-ph-split .qx-ph-pic {
+    justify-content: flex-start;
+  }
+}
+
+/* the hero's assistant chat (components/sections/mcp/mcp-story.tsx): square, hairlines, every scene in one cell */
+.qx-clean .qx-chat {
+  width: 100%;
+  max-width: 560px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  text-align: start;
+}
+.qx-clean .qx-chat-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--hc-line2);
+  background: var(--hc-bg3);
+  font-size: 12px;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-chat-bar > i {
+  width: 8px;
+  height: 8px;
+  background: var(--hc-line2);
+}
+.qx-clean .qx-chat-bar > span {
+  margin-inline-start: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.qx-clean .qx-chat-bar > b {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  padding: 3px 8px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+.qx-clean .qx-chat-bar > b > i {
+  width: 6px;
+  height: 6px;
+  background: var(--hc-ok);
+}
+.qx-clean .qx-chat-body {
+  display: grid;
+  padding: 22px;
+}
+.qx-clean .qx-chat-scene {
+  grid-area: 1 / 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  transition:
+    opacity 300ms ease-out,
+    filter 300ms ease-out,
+    visibility 0s;
+}
+.qx-clean .qx-chat-scene[data-on="false"] {
+  opacity: 0;
+  filter: blur(4px);
+  visibility: hidden;
+  transition:
+    opacity 200ms ease-out,
+    filter 200ms ease-out,
+    visibility 0s 200ms;
+}
+.qx-clean .qx-chat-ask {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 10px 14px;
+  background: var(--hc-bg3);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--hc-ink);
+  text-wrap: pretty;
+}
+/* while it's being typed the prompt is the message box; sent, it's a bubble */
+.qx-clean .qx-chat-ask {
+  border: 1px solid transparent;
+  transition:
+    background-color var(--t-state) ease,
+    border-color var(--t-state) ease;
+}
+.qx-clean .qx-chat-ask[data-draft] {
+  border-color: var(--hc-line2);
+  background: var(--hc-bg);
+}
+.qx-clean .qx-chat-call {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+  font: 400 12px / 18px var(--hc-mono);
+  transform-origin: 0 50%;
+}
+[dir="rtl"] .qx-clean .qx-chat-call {
+  transform-origin: 100% 50%;
+}
+.qx-clean .qx-chat-call > i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--hc-ok);
+}
+.qx-clean .qx-chat-call > i[data-busy] {
+  background: var(--hc-blue);
+  animation: qx-busy 1s ease-in-out infinite;
+}
+@keyframes qx-busy {
+  50% {
+    opacity: 0.3;
+  }
+}
+.qx-clean .qx-chat-call code {
+  color: var(--hc-ink);
+}
+.qx-clean .qx-chat-status {
+  display: inline-grid;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-chat-status > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.qx-clean .qx-chat-args {
+  flex-basis: 100%;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--hc-dim);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.qx-clean .qx-chat-answer {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+.qx-clean .qx-chat-code {
+  flex: none;
+  width: 170px;
+  border: 1px solid var(--hc-line);
+}
+.qx-clean .qx-chat-code svg,
+.qx-clean .qx-msteps-back svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.qx-clean .qx-chat-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+.qx-clean .qx-chat-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--hc-ink);
+  transform-origin: 0 50%;
+}
+.qx-clean .qx-chat-score svg,
+.qx-clean .qx-chip svg {
+  width: 16px;
+  height: 16px;
+  color: var(--hc-ok);
+}
+.qx-clean .qx-chat-files {
+  font: 400 12px / 1 var(--hc-mono);
+  color: var(--hc-mute);
+}
+@media (max-width: 640px) {
+  .qx-clean .qx-chat-body {
+    padding: 16px;
+  }
+  .qx-clean .qx-chat-ask {
+    max-width: 94%;
+    font-size: 13.5px;
+  }
+  .qx-clean .qx-chat-code {
+    width: 132px;
+  }
+}
+
+/* a small chip that says a thing is done: a tick and a few words */
+.qx-clean .qx-chip {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font-size: 12.5px;
+  color: var(--hc-ink);
+  transform-origin: 0 50%;
+}
+
+/* "Three steps, then just ask": three ruled cells, each with its picture under the words */
+.qx-clean .qx-msteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.qx-clean .qx-msteps > li {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 28px var(--hc-px) 32px;
+  border-inline-end: 1px solid var(--hc-line);
+}
+.qx-clean .qx-msteps > li:last-child {
+  border-inline-end: 0;
+}
+.qx-clean .qx-msteps h3 {
+  margin-top: 14px;
+  font: 500 15.5px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-msteps > li > p {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qx-clean .qx-msteps-pic {
+  display: flex;
+  min-height: 176px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 18px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg2);
+}
+.qx-clean .qx-msteps > li > p + .qx-msteps-pic {
+  margin-top: 24px;
+}
+.qx-clean .qx-msteps-line {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--hc-line);
+  background: var(--hc-bg);
+  font: 400 12px / 19px var(--hc-mono);
+  color: var(--hc-ink2);
+  overflow-wrap: anywhere;
+}
+.qx-clean .qx-msteps-dollar {
+  margin-inline-end: 8px;
+  color: var(--hc-dim);
+}
+.qx-clean .qx-msteps-pic .qx-chat-ask {
+  max-width: 100%;
+  font-size: 13.5px;
+  background: var(--hc-bg);
+  border: 1px solid var(--hc-line);
+}
+.qx-clean .qx-msteps-back {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.qx-clean .qx-msteps-back .qx-reveal {
+  flex: none;
+  width: 124px;
+  border: 1px solid var(--hc-line);
+}
+.qx-clean .qx-msteps-back ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.qx-clean .qx-msteps-back li {
+  padding: 3px 8px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font: 400 11.5px / 16px var(--hc-mono);
+  color: var(--hc-ink2);
+}
+@media (max-width: 1100px) {
+  .qx-clean .qx-msteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qx-clean .qx-msteps > li {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .qx-clean .qx-msteps > li:last-child {
+    border-bottom: 0;
+  }
+  .qx-clean .qx-msteps-pic {
+    min-height: 0;
+  }
+}
+
+/* the tools, by group: the group's name at the start, its tools in three ruled columns, each a disclosure */
+.qx-clean .qx-tg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+}
+.qx-clean .qx-tg-head {
+  padding: 22px var(--hc-px) 24px;
+  border-inline-end: 1px solid var(--hc-line);
+}
+.qx-clean .qx-tg-head h3 {
+  font: 500 15.5px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-tg-head p {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qx-clean .qx-tg-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: -1px;
+}
+/* the tags say who a tool asks for, in sentence case like the rest of the list */
+.qx-clean .qx-tg-name .qx-tag {
+  height: 20px;
+  font: 400 11.5px / 1 var(--hc-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.qx-clean .qx-tg-list > li {
+  min-width: 0;
+  border-bottom: 1px solid var(--hc-line);
+  border-inline-end: 1px solid var(--hc-line);
+}
+.qx-clean .qx-tg-list > li:nth-child(3n) {
+  border-inline-end: 0;
+}
+.qx-clean .qx-tg-list summary {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 16px;
+  gap: 4px 12px;
+  padding: 18px 22px 20px;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--t-colour) ease;
+}
+.qx-clean .qx-tg-list summary::-webkit-details-marker {
+  display: none;
+}
+.qx-clean .qx-tg-list summary:focus-visible {
+  outline: 2px solid var(--hc-blue);
+  outline-offset: -2px;
+}
+.qx-clean .qx-tg-list summary > .hc-ix {
+  grid-row: 1 / span 2;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--hc-ink);
+}
+.qx-clean .qx-tg-name {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.qx-clean .qx-tg-name b {
+  font: 500 14.5px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-tg-name code {
+  font: 400 11.5px / 1 var(--hc-mono);
+  color: var(--hc-mute);
+  overflow-wrap: anywhere;
+}
+.qx-clean .qx-tg-line {
+  grid-column: 2;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+.qx-clean .qx-tg-x {
+  grid-column: 3;
+  grid-row: 1;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  color: var(--hc-dim);
+  transition: transform var(--t-state) var(--ease-out);
+}
+.qx-clean .qx-tg-list details[open] .qx-tg-x {
+  transform: rotate(45deg);
+}
+.qx-clean .qx-tg-list details > p {
+  padding: 0 22px 20px 52px;
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--hc-ink2);
+  text-wrap: pretty;
+}
+[dir="rtl"] .qx-clean .qx-tg-list details > p {
+  padding: 0 52px 20px 22px;
+}
+.qx-clean .qx-tg-list details[open] > p {
+  animation: qx-open 240ms var(--ease-out);
+}
+@keyframes qx-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-tg-list summary:hover {
+    background-color: var(--hc-bg2);
+  }
+  .qx-clean .qx-tg-list summary:hover .qx-tg-x {
+    color: var(--hc-ink);
+  }
+}
+@media (max-width: 1100px) {
+  .qx-clean .qx-tg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qx-clean .qx-tg-head {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--hc-line);
+  }
+  .qx-clean .qx-tg-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qx-clean .qx-tg-list > li:nth-child(3n) {
+    border-inline-end: 1px solid var(--hc-line);
+  }
+  .qx-clean .qx-tg-list > li:nth-child(2n) {
+    border-inline-end: 0;
+  }
+}
+@media (max-width: 640px) {
+  .qx-clean .qx-tg-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qx-clean .qx-tg-list > li:nth-child(n) {
+    border-inline-end: 0;
+  }
+  .qx-clean .qx-tg-list summary {
+    padding-inline: 16px;
+  }
+}
+
+/* the prompt cards: the one the hero is typing gets a soft light passing over it; a fine pointer nudges the arrow */
+.qx-clean .qx-mprompt {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.qx-clean .qx-mprompt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: inset 2px 0 0 var(--hc-blue);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--hc-blue-t) 45%,
+    transparent 90%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-state) ease;
+}
+[dir="rtl"] .qx-clean .qx-mprompt::before {
+  box-shadow: inset -2px 0 0 var(--hc-blue);
+}
+.qx-clean .qx-mprompt[data-live]::before {
+  opacity: 1;
+  animation: qx-pass 1.6s var(--qx-sweep) both;
+}
+@keyframes qx-pass {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.qx-clean .qx-mprompt a svg {
+  transition: translate var(--t-state) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-mprompt a:hover svg {
+    translate: 3px 0;
+  }
+  [dir="rtl"] .qx-clean .qx-mprompt a:hover svg {
+    translate: -3px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-clean .qx-mprompt[data-live]::before {
+    animation: none;
+  }
+  .qx-clean .qx-chat-call > i[data-busy] {
+    animation: none;
+  }
+}
+
 /* ---------- the AI page (app/[lang]/(home)/ai) ---------- */
 
 /* the prompt under the hero's lede, as wide as a comfortable line */
@@ -346,6 +895,501 @@
   .qx-clean .qx-art-grid > li {
     padding: 16px 14px 20px;
   }
+}
+
+/* the tag in sentence case (Scene, Photo): no uppercase labels on the public pages */
+.qx-clean .qx-art-pic .qx-tag {
+  font: 400 11.5px / 1 var(--hc-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* the plain code a picture was painted from, wiped across it in turn (art-peeks.tsx) or under a fine pointer */
+.qx-clean .qx-art-peek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* the code sits where the art paints it: the middle three quarters */
+  padding: 11%;
+  background: #fff;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 600ms var(--qx-sweep);
+}
+[dir="rtl"] .qx-clean .qx-art-peek {
+  clip-path: inset(0 0 0 100%);
+}
+.qx-clean .qx-art-grid > li[data-peek] .qx-art-peek {
+  clip-path: inset(0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-art-grid > li:hover .qx-art-peek {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-clean .qx-art-peek {
+    transition: none;
+  }
+}
+/* drawn once for the page and <use>d: takes no room */
+.qx-clean .qx-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* the studio's result square before the visitor starts (art-idle-story.tsx) */
+.qx-clean .qx-art-idle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+.qx-clean .qx-art-idle-code {
+  width: 78%;
+}
+.qx-clean .qx-art-idle-code svg,
+.qx-clean .qx-ahow-code svg,
+.qx-clean .qx-ahow-stack svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.qx-clean .qx-art-idle-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.qx-clean .qx-art-idle-tag {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+  font-size: 12px;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-art-idle-foot {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qx-clean .qx-art-idle-foot > .qx-swap {
+  min-width: 0;
+  padding: 5px 9px;
+  background: rgb(255 255 255 / 0.92);
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--hc-ink2);
+}
+.qx-clean .qx-art-idle-foot > .qx-chip {
+  flex: none;
+  align-self: auto;
+}
+
+/* "How AI QR art works": the pictures under each step (art-how-steps.tsx) */
+.qx-clean .qx-ahow-pic {
+  min-height: 230px;
+  align-items: center;
+}
+.qx-clean .qx-ahow-pic .qx-msteps-line {
+  align-self: stretch;
+}
+.qx-clean .qx-ahow-code {
+  width: 132px;
+  border: 1px solid var(--hc-line);
+}
+.qx-clean .qx-ahow-stack,
+.qx-clean .qx-ahow-read {
+  position: relative;
+  width: 190px;
+  aspect-ratio: 1;
+  border: 1px solid var(--hc-line);
+  background: #fff;
+}
+.qx-clean .qx-ahow-stack img,
+.qx-clean .qx-ahow-read img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* a phone camera's four corner brackets, closing on the picture as it reads */
+.qx-clean .qx-ahow-read > i {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid #fff;
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.5));
+  transition: transform 400ms var(--ease-out);
+}
+.qx-clean .qx-ahow-read > i:nth-of-type(1) {
+  top: 10px;
+  left: 10px;
+  border-width: 3px 0 0 3px;
+  transform: translate(-8px, -8px);
+}
+.qx-clean .qx-ahow-read > i:nth-of-type(2) {
+  top: 10px;
+  right: 10px;
+  border-width: 3px 3px 0 0;
+  transform: translate(8px, -8px);
+}
+.qx-clean .qx-ahow-read > i:nth-of-type(3) {
+  bottom: 10px;
+  left: 10px;
+  border-width: 0 0 3px 3px;
+  transform: translate(-8px, 8px);
+}
+.qx-clean .qx-ahow-read > i:nth-of-type(4) {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 3px 3px 0;
+  transform: translate(8px, 8px);
+}
+.qx-clean .qx-ahow-read[data-on="true"] > i {
+  transform: none;
+}
+.qx-clean .qx-ahow-read .qx-chip {
+  position: absolute;
+  bottom: -14px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  transform-origin: 50% 50%;
+}
+[dir="rtl"] .qx-clean .qx-ahow-read .qx-chip {
+  translate: 50% 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-clean .qx-ahow-read > i {
+    transition: none;
+  }
+}
+
+/* ---------- the scanner page (app/[lang]/(home)/scan) ---------- */
+
+/* the idle camera box's example (components/scanner/viewfinder-demo.tsx): a real code, brackets, one pass of a line */
+.qx-clean .qx-vf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.qx-clean .qx-vf-code {
+  position: relative;
+  width: 150px;
+  padding: 14px;
+}
+.qx-clean .qx-vf-code svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.qx-clean .qx-vf-code > i {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 0 solid #fff;
+  transition: transform 400ms var(--ease-out);
+}
+.qx-clean .qx-vf-code > i:nth-of-type(1) {
+  top: 0;
+  left: 0;
+  border-width: 3px 0 0 3px;
+}
+.qx-clean .qx-vf-code > i:nth-of-type(2) {
+  top: 0;
+  right: 0;
+  border-width: 3px 3px 0 0;
+}
+.qx-clean .qx-vf-code > i:nth-of-type(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 3px 3px;
+}
+.qx-clean .qx-vf-code > i:nth-of-type(4) {
+  right: 0;
+  bottom: 0;
+  border-width: 0 3px 3px 0;
+}
+.qx-clean .qx-vf[data-step="0"] .qx-vf-code > i:nth-of-type(1) {
+  transform: translate(-10px, -10px);
+}
+.qx-clean .qx-vf[data-step="0"] .qx-vf-code > i:nth-of-type(2) {
+  transform: translate(10px, -10px);
+}
+.qx-clean .qx-vf[data-step="0"] .qx-vf-code > i:nth-of-type(3) {
+  transform: translate(-10px, 10px);
+}
+.qx-clean .qx-vf[data-step="0"] .qx-vf-code > i:nth-of-type(4) {
+  transform: translate(10px, 10px);
+}
+.qx-clean .qx-vf-line {
+  position: absolute;
+  inset-inline: 6px;
+  top: 12px;
+  height: 2px;
+  background: var(--hc-blue);
+  box-shadow: 0 0 12px 2px rgb(21 93 252 / 0.55);
+  opacity: 0;
+}
+.qx-clean .qx-vf[data-step="2"] .qx-vf-line {
+  animation: qx-vf-pass 900ms var(--ease-in-out) both;
+}
+@keyframes qx-vf-pass {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(122px);
+  }
+}
+.qx-clean .qx-vf-chip {
+  display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  padding: 7px 12px;
+  background: #fff;
+  font-size: 12.5px;
+  color: var(--hc-ink);
+  transform-origin: 50% 0;
+}
+.qx-clean .qx-vf-chip span {
+  color: var(--hc-mute);
+}
+.qx-clean .qx-vf-chip code {
+  font: 400 12px / 1 var(--hc-mono);
+}
+.qx-clean .qx-vf-chip em {
+  font-style: normal;
+  color: var(--hc-ok);
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-clean .qx-vf-code > i {
+    transition: none;
+  }
+  .qx-clean .qx-vf[data-step="2"] .qx-vf-line {
+    animation: none;
+  }
+}
+
+/* what it reads: three ruled columns, each cell a real code of its kind beside its words */
+.qx-clean .qx-reads-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: -1px;
+}
+.qx-clean .qx-reads-grid > li {
+  display: flex;
+  min-width: 0;
+  gap: 20px;
+  padding: 24px var(--hc-px) 26px;
+  border-bottom: 1px solid var(--hc-line);
+  border-inline-end: 1px solid var(--hc-line);
+}
+.qx-clean .qx-reads-grid > li:nth-child(3n) {
+  border-inline-end: 0;
+}
+.qx-clean .qx-read-code {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--hc-line);
+}
+.qx-clean .qx-read-code svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.qx-clean .qx-reads[data-draw="hidden"] .qx-read-code {
+  clip-path: inset(0 0 100% 0);
+}
+.qx-clean .qx-reads[data-draw="draw"] .qx-read-code {
+  animation: qx-read-draw 600ms steps(25, end) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes qx-read-draw {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.qx-clean .qx-read-words {
+  min-width: 0;
+}
+.qx-clean .qx-read-words h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 15.5px / 22px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-read-words h3 .hc-ix {
+  width: 17px;
+  height: 17px;
+}
+.qx-clean .qx-read-words p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+/* what the code holds, typed out under a fine pointer */
+.qx-clean .qx-read-raw {
+  display: block;
+  margin-top: 10px;
+  overflow: hidden;
+  font: 400 11.5px / 16px var(--hc-mono);
+  color: var(--hc-dim);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (hover: hover) and (pointer: fine) {
+  .qx-clean .qx-read-raw {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 150ms ease-out;
+  }
+  .qx-clean .qx-reads-grid > li:hover .qx-read-raw {
+    clip-path: inset(0);
+    transition: clip-path 800ms steps(30, end);
+  }
+}
+.qx-clean .qx-formats {
+  padding: 18px var(--hc-px) 20px;
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--hc-mute);
+  text-wrap: pretty;
+}
+@media (max-width: 1100px) {
+  .qx-clean .qx-reads-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qx-clean .qx-reads-grid > li:nth-child(3n) {
+    border-inline-end: 1px solid var(--hc-line);
+  }
+  .qx-clean .qx-reads-grid > li:nth-child(2n) {
+    border-inline-end: 0;
+  }
+}
+@media (max-width: 640px) {
+  .qx-clean .qx-reads-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qx-clean .qx-reads-grid > li:nth-child(n) {
+    border-inline-end: 0;
+  }
+  .qx-clean .qx-read-code {
+    width: 72px;
+    height: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qx-clean .qx-reads[data-draw] .qx-read-code {
+    animation: none;
+    clip-path: none;
+  }
+}
+
+/* the safety preview beside its steps (components/scanner/scan-safety.tsx) */
+.qx-clean .qx-safety .qx-steps li {
+  transition: background-color var(--t-state) ease;
+}
+.qx-clean .qx-safety .qx-steps li > span {
+  transition: color var(--t-state) ease;
+}
+.qx-clean .qx-safety .qx-steps li[data-active] {
+  background: var(--hc-blue-t);
+}
+.qx-clean .qx-safety .qx-steps li[data-active] p {
+  color: var(--hc-ink);
+}
+.qx-clean .qx-preview {
+  display: flex;
+  max-width: 460px;
+  flex-direction: column;
+  gap: 14px;
+  margin-inline: auto;
+  padding: 20px;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+}
+.qx-clean .qx-preview-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform-origin: 0 50%;
+}
+.qx-clean .qx-preview-link span {
+  font-size: 12.5px;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-preview-link code {
+  font: 400 15px / 22px var(--hc-mono);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-preview-check {
+  display: grid;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-preview-check > span {
+  grid-area: 1 / 1;
+}
+.qx-clean .qx-preview-check code {
+  font: 400 12.5px / 20px var(--hc-mono);
+  color: var(--hc-ink2);
+}
+.qx-clean .qx-preview-check small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--hc-dim);
+}
+.qx-clean .qx-preview-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--hc-ok);
+  background: var(--hc-bg2);
+  transform-origin: 0 50%;
+}
+.qx-clean .qx-preview-verdict b {
+  font: 500 14.5px / 20px var(--hc-sans);
+  color: var(--hc-ink);
+}
+.qx-clean .qx-preview-verdict span {
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--hc-mute);
+}
+.qx-clean .qx-preview-by {
+  font-size: 12.5px;
+  color: var(--hc-dim);
 }
 
 /* ---------- a form beside its notes (app/(app)/(home)/report-abuse, affiliates) ---------- */

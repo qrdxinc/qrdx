@@ -36,7 +36,7 @@ import {
   SAMPLE_QR_SRC,
 } from "./playground/playground-skeleton";
 import { useOpenContent } from "./playground/use-pane";
-import ThemeControlPanel, { ControlRail } from "./qr-control-panel";
+import ThemeControlPanel from "./qr-control-panel";
 import QRPreviewPanel from "./qr-preview-panel";
 import { ServerSnapshot } from "./server-snapshot";
 
@@ -153,9 +153,8 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   if (!(isMounted && settled)) {
     editor = snapshot;
   } else if (isMobile) {
-    // The top bar, then the canvas, which stays in view; the controls sit
-    // in a sheet below it under the rail's row of panes, and Share and
-    // Download in the bottom bar.
+    // The top bar, then the code, which stays in view; the three steps sit
+    // in a sheet below it, and Share and Download in the bottom bar.
     editor = (
       <DialogActionsProvider>
         <div className="qx-pg-app" data-layout="mobile">
@@ -173,7 +172,6 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
             <TrackQrGenerated />
           </div>
           <div className="qx-pg-sheet">
-            <ControlRail orientation="horizontal" />
             <ThemeControlPanel styles={styles} onChange={handleStyleChange} />
           </div>
           <MobileActionBar />
@@ -182,17 +180,16 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
       </DialogActionsProvider>
     );
   } else {
-    // Desktop: the top bar across the width, then the rail, the inspector
-    // (resizable) and the canvas, which gets the rest.
+    // Desktop: the top bar across the width, then the panel with the three
+    // steps (resizable) and the stage, which gets the rest.
     editor = (
       <DialogActionsProvider>
         <div className="qx-pg-app" data-layout="desktop">
           <ActionBar />
           <div className="qx-pg-body">
-            <ControlRail />
             <ResizablePanelGroup className="isolate" direction="horizontal">
               <ResizablePanel
-                className="z-1 min-w-[max(20%,22rem)]"
+                className="z-1 min-w-[max(24%,22rem)]"
                 defaultSize={30}
                 maxSize={40}
                 minSize={20}
@@ -218,7 +215,11 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
                   data-season-canvas=""
                   data-season-floor="bottom"
                 >
-                  <QRPreviewPanel onOpenContent={openContent} style={styles} />
+                  <QRPreviewPanel
+                    onOpenContent={openContent}
+                    scenes
+                    style={styles}
+                  />
                   <AIWorkingGlow />
                   <TrackQrGenerated />
                 </div>

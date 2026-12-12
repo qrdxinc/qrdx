@@ -1601,9 +1601,9 @@
     "status": "machine",
     "context": "contentTypes.groups.shopping.label"
   },
-  "66077a227143": {
-    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
-    "text": "MCP (Model Context Protocol) — це відкритий стандарт, який дає змогу ШІ-асистентам користуватися зовнішніми інструментами. Підключіть QRdx один раз, попросіть QR-код простими словами й отримайте зображення просто в чаті.",
+  "4a9d8bf8bbf2": {
+    "source": "MCP (Model Context Protocol) lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image in the chat.",
+    "text": "MCP (Model Context Protocol) дає змогу ШІ-помічникам користуватися зовнішніми інструментами. Підключіть QRdx один раз, попросіть QR-код простими словами та отримайте зображення просто в чаті.",
     "status": "machine",
     "context": "mcp.intro"
   },
@@ -1649,6 +1649,12 @@
     "status": "machine",
     "context": "mcp.tools.0.title"
   },
+  "37af010c5c5d": {
+    "source": "Any content type, styled and repaired until it scans Great.",
+    "text": "Будь-який тип вмісту зі стилем, який виправляється, доки код не скануватиметься чудово.",
+    "status": "machine",
+    "context": "mcp.tools.0.summary"
+  },
   "f58610704fe0": {
     "source": "Any content type (link, Wi-Fi, contact, payment, social and more) with the style your assistant picks: colours and gradients, shapes, a frame with its text or a community frame, a border, a logo icon. Can start from a built-in theme or a community item. Validates the content like the editor, checks the scan score and repairs the style until it is Great. Returns the score, what changed, the style JSON, a playground link, a PNG and the SVG.",
     "text": "Будь-який тип вмісту (посилання, Wi-Fi, контакт, платіж, соцмережі тощо) зі стилем, який добере ваш асистент: кольори й градієнти, форми, рамка з текстом або рамка зі спільноти, облямівка, піктограма логотипа. Можна почати з вбудованої теми або елемента спільноти. Перевіряє вміст так само, як редактор, оцінює придатність до сканування й виправляє стиль, доки оцінка не стане «Чудово». Повертає оцінку, перелік змін, JSON стилю, посилання на Playground, PNG і SVG.",
@@ -1660,6 +1666,12 @@
     "text": "Перелік параметрів дизайну",
     "status": "machine",
     "context": "mcp.tools.1.title"
+  },
+  "6e15f7e79b07": {
+    "source": "Every value design_qr accepts, from content types to themes.",
+    "text": "Усі значення, які приймає design_qr: від типів вмісту до тем.",
+    "status": "machine",
+    "context": "mcp.tools.1.summary"
   },
   "256903128f5e": {
     "source": "Every value design_qr accepts: content types and their fields, shapes, frames, borders, logo icons, built-in themes, error correction levels and limits.",
@@ -1673,6 +1685,12 @@
     "status": "machine",
     "context": "mcp.tools.2.title"
   },
+  "7e8302b92baa": {
+    "source": "Renders a code with PNG, SVG, WebP, TIFF and EPS links.",
+    "text": "Створює код із посиланнями на PNG, SVG, WebP, TIFF та EPS.",
+    "status": "machine",
+    "context": "mcp.tools.2.summary"
+  },
   "2ba0fda106c0": {
     "source": "Renders the code and returns a PNG image plus public SVG, PNG, WebP, TIFF and EPS image URLs ready for Markdown, HTML or print. Takes the image API options: colors or gradients, body, eye and dot shapes, error correction, margin, a border, a frame and a logo icon, or a whole style from design_qr. Set include_svg for the SVG markup.",
     "text": "Створює код і повертає зображення PNG, а також публічні посилання на зображення SVG, PNG, WebP, TIFF і EPS, готові для Markdown, HTML або друку. Приймає параметри Image API: кольори або градієнти, форми тіла, «очей» і точок, корекцію помилок, поле, облямівку, рамку та піктограму логотипа — або цілий стиль із design_qr. Укажіть include_svg, щоб отримати SVG-розмітку.",
@@ -1684,6 +1702,12 @@
     "text": "Створіть динамічний QR-код",
     "status": "machine",
     "context": "mcp.tools.3.title"
+  },
+  "46515109c9c5": {
+    "source": "A code with a short link you can point elsewhere later.",
+    "text": "Код із коротким посиланням, яке пізніше можна спрямувати кудись інде.",
+    "status": "machine",
+    "context": "mcp.tools.3.summary"
   },
   "08fc1b093feb": {
     "source": "A dynamic QR code in your QRdx workspace: it holds a short link, so where it goes can change after printing, and its scans are counted. Returns the short link, the code as a PNG and a link to it in your dashboard. Your app asks you to sign in to QRdx the first time; plan limits apply as in the dashboard.",
@@ -1697,6 +1721,12 @@
     "status": "machine",
     "context": "mcp.tools.4.title"
   },
+  "5feafc794c20": {
+    "source": "Points a dynamic code at a new address; the print stays.",
+    "text": "Спрямовує динамічний QR-код на нову адресу, а надрукований код залишається чинним.",
+    "status": "machine",
+    "context": "mcp.tools.4.summary"
+  },
   "0661b43aeabf": {
     "source": "Points one of your dynamic codes at a new address. The printed code stays the same. The new address is checked like a new code's.",
     "text": "Спрямовує один із ваших динамічних кодів на нову адресу. Надрукований код залишається тим самим. Нову адресу перевіряють так само, як і для нового коду.",
@@ -1708,6 +1738,12 @@
     "text": "Сканування",
     "status": "machine",
     "context": "mcp.tools.5.title"
+  },
+  "a54f056bbc7c": {
+    "source": "Scans, visitors, top countries and devices for one code.",
+    "text": "Сканування, відвідувачі, головні країни та пристрої для одного коду.",
+    "status": "machine",
+    "context": "mcp.tools.5.summary"
   },
   "4ef922d54917": {
     "source": "Scans and unique visitors for one of your dynamic codes over a range your plan keeps, with the top countries, devices and scans per day. Never single scans or precise locations.",
@@ -1721,6 +1757,12 @@
     "status": "machine",
     "context": "mcp.tools.6.title"
   },
+  "2186cb53a1c1": {
+    "source": "Your dynamic codes with their links, status and scans.",
+    "text": "Ваші динамічні QR-коди з посиланнями, статусом і скануваннями.",
+    "status": "machine",
+    "context": "mcp.tools.6.summary"
+  },
   "9e95ef71da11": {
     "source": "Your dynamic codes with their short links, destinations, status and scan counts, to find one by name or link.",
     "text": "Ваші динамічні коди з їхніми короткими посиланнями, адресами призначення, статусом і кількістю сканувань — щоб знайти потрібний за назвою чи посиланням.",
@@ -1732,6 +1774,12 @@
     "text": "Пошук у спільноті",
     "status": "machine",
     "context": "mcp.tools.7.title"
+  },
+  "b6fe1f05ce57": {
+    "source": "Finds CC0 frames and themes by words, type or tag.",
+    "text": "Шукає рамки й теми CC0 за словами, типом або тегом.",
+    "status": "machine",
+    "context": "mcp.tools.7.summary"
   },
   "6834f5cf57aa": {
     "source": "Finds community frames and themes, free under CC0, by words, type or tag. Item text is written by members and comes back short, without links.",
@@ -1745,6 +1793,12 @@
     "status": "machine",
     "context": "mcp.tools.8.title"
   },
+  "114324688984": {
+    "source": "One frame or theme with the style it applies.",
+    "text": "Одна рамка або тема зі стилем, який вона застосовує.",
+    "status": "machine",
+    "context": "mcp.tools.8.summary"
+  },
   "c2e6ca9f32b5": {
     "source": "One frame or theme with the style it applies, ready to pass to design_qr or generate_qr_code.",
     "text": "Одна рамка або тема зі стилем, який вона застосовує, готова для передавання в design_qr або generate_qr_code.",
@@ -1756,6 +1810,12 @@
     "text": "Зберегти як тему",
     "status": "machine",
     "context": "mcp.tools.9.title"
+  },
+  "1749013d763a": {
+    "source": "Saves a design as a theme in your workspace.",
+    "text": "Зберігає дизайн як тему у вашому робочому просторі.",
+    "status": "machine",
+    "context": "mcp.tools.9.summary"
   },
   "6fc17acdab37": {
     "source": "Saves a design as a theme in your workspace, under the plan's saved-theme limit. Listed once the connection has a QRdx API key.",
@@ -1769,6 +1829,12 @@
     "status": "machine",
     "context": "mcp.tools.10.title"
   },
+  "548a6dfc9098": {
+    "source": "Retail, shipping and 2D barcodes, with check digits verified.",
+    "text": "Роздрібні, транспортні та 2D-штрихкоди з перевіркою контрольних цифр.",
+    "status": "machine",
+    "context": "mcp.tools.10.summary"
+  },
   "1a476b884740": {
     "source": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode or DotCode. Checks the value (check digits, lengths, characters) and returns a PNG plus public SVG, PNG, PDF and other image URLs.",
     "text": "EAN-13, UPC-A, UPC-E, EAN-8, ISBN, ISSN, ISMN, ITF-14, GS1-128, GS1 DataBar, GS1 DataBar Expanded, Code 128, Code 39, Code 93, Codabar, USPS Intelligent Mail, Data Matrix, PDF417, Aztec, Micro QR, rMQR, MaxiCode або DotCode. Перевіряє значення (контрольні цифри, довжину, символи) і повертає PNG та публічні посилання на зображення SVG, PNG, PDF й інші.",
@@ -1780,6 +1846,12 @@
     "text": "Зберегти штрихкод",
     "status": "machine",
     "context": "mcp.tools.11.title"
+  },
+  "250af9c026eb": {
+    "source": "Keeps a barcode in your workspace to edit later.",
+    "text": "Зберігає штрихкод у вашому робочому просторі, щоб відредагувати його пізніше.",
+    "status": "machine",
+    "context": "mcp.tools.11.summary"
   },
   "09892b7b00fa": {
     "source": "Keeps a barcode in your workspace's Barcodes to edit and download later. Listed once the connection has a QRdx API key.",
@@ -1793,6 +1865,12 @@
     "status": "machine",
     "context": "mcp.tools.12.title"
   },
+  "8b9366cc0aad": {
+    "source": "Paints a code into AI artwork and checks that it scans.",
+    "text": "Вписує код у ШІ-ілюстрацію та перевіряє, що він скануватиметься.",
+    "status": "machine",
+    "context": "mcp.tools.12.summary"
+  },
   "fe114ac9b6bc": {
     "source": "Paints a QR code into AI artwork from your description, a scene or your photo, and checks that it scans. Each image uses one of your workspace's monthly AI art images and takes up to a minute. Listed once the connection has a QRdx API key.",
     "text": "Вписує QR-код у AI-ілюстрацію за вашим описом, сценою або вашим фото й перевіряє, що він скануєтьcя. Кожне зображення витрачає одне з щомісячних AI-арт зображень вашого робочого простору й займає до хвилини. З’являється в списку, коли підключення має ключ QRdx API.",
@@ -1804,6 +1882,12 @@
     "text": "Пошук у документації",
     "status": "machine",
     "context": "mcp.tools.13.title"
+  },
+  "bbbd48819435": {
+    "source": "Finds the docs pages that answer a question, best first.",
+    "text": "Знаходить сторінки документації, що відповідають на запитання, найкращі першими.",
+    "status": "machine",
+    "context": "mcp.tools.13.summary"
   },
   "82ae342a90f8": {
     "source": "Finds QRdx docs pages for a question: how a feature works, API endpoints and fields, limits and plans, the React library. Returns titles, links and matching snippets, best first.",
@@ -1817,6 +1901,12 @@
     "status": "machine",
     "context": "mcp.tools.14.title"
   },
+  "ab1ea2abb117": {
+    "source": "One docs page as Markdown, by its path or URL.",
+    "text": "Одна сторінка документації у форматі Markdown за шляхом або URL.",
+    "status": "machine",
+    "context": "mcp.tools.14.summary"
+  },
   "24dd1fdfc3d8": {
     "source": "One docs page as Markdown, by the path search_docs returned or its URL. Long pages are cut with a link to the rest.",
     "text": "Одна сторінка документації у форматі Markdown за шляхом, який повернув search_docs, або за її URL. Довгі сторінки обрізаються з посиланням на решту.",
@@ -1828,6 +1918,12 @@
     "text": "Список стилів",
     "status": "machine",
     "context": "mcp.tools.15.title"
+  },
+  "4148e8949fb3": {
+    "source": "Body patterns, eye shapes, frames, defaults and limits.",
+    "text": "Візерунки тіла, форми «очей», рамки, типові значення та обмеження.",
+    "status": "machine",
+    "context": "mcp.tools.15.summary"
   },
   "acfb22e8eaac": {
     "source": "Body patterns, corner eye and eye dot shapes, built-in frames, error correction levels, defaults and limits.",
@@ -1841,6 +1937,12 @@
     "status": "machine",
     "context": "mcp.tools.16.title"
   },
+  "6aacc92e7a44": {
+    "source": "A Wi-Fi network: WPA, WEP or open, hidden or not.",
+    "text": "Мережа Wi-Fi: WPA, WEP або відкрита, прихована чи ні.",
+    "status": "machine",
+    "context": "mcp.tools.16.summary"
+  },
   "13d7414fe8cb": {
     "source": "A WIFI: payload (WPA, WEP or open, optionally hidden) with special characters escaped.",
     "text": "Дані WIFI: (WPA, WEP або відкрита мережа, за потреби прихована) зі екранованими спеціальними символами.",
@@ -1852,6 +1954,12 @@
     "text": "Візитівка",
     "status": "machine",
     "context": "mcp.tools.17.title"
+  },
+  "b0ef0328ca43": {
+    "source": "A vCard 3.0 contact with phones, email, website and address.",
+    "text": "Контакт vCard 3.0 з телефонами, електронною поштою, сайтом і адресою.",
+    "status": "machine",
+    "context": "mcp.tools.17.summary"
   },
   "35a90e148646": {
     "source": "A vCard 3.0 contact: name, organization, title, phones, email, website, address and note.",
@@ -1865,11 +1973,23 @@
     "status": "machine",
     "context": "mcp.tools.18.title"
   },
+  "073bc75002a5": {
+    "source": "A MeCard contact: the vCard basics in fewer characters.",
+    "text": "Контакт MeCard: основи vCard з меншою кількістю символів.",
+    "status": "machine",
+    "context": "mcp.tools.18.summary"
+  },
   "5ec08b9f5893": {
     "source": "A MeCard contact: the same basics as a vCard in fewer characters, so the code is smaller.",
     "text": "Контакт MeCard: ті самі основні дані, що й у vCard, але меншою кількістю символів, тож код виходить меншим.",
     "status": "machine",
     "context": "mcp.tools.18.description"
+  },
+  "1f5a4275b146": {
+    "source": "A mailto: link with cc, bcc, subject and body.",
+    "text": "Посилання mailto: з копією, прихованою копією, темою й текстом листа.",
+    "status": "machine",
+    "context": "mcp.tools.19.summary"
   },
   "61964d1b5f82": {
     "source": "A mailto: link with optional cc, bcc, subject and body.",
@@ -1883,6 +2003,12 @@
     "status": "machine",
     "context": "mcp.tools.20.title"
   },
+  "717d305842d8": {
+    "source": "A text message link, with or without the message.",
+    "text": "Посилання на SMS із повідомленням або без нього.",
+    "status": "machine",
+    "context": "mcp.tools.20.summary"
+  },
   "32f3122a67d4": {
     "source": "An sms: link with an optional message, or the older SMSTO: form.",
     "text": "Посилання sms: з необов’язковим повідомленням або старіша форма SMSTO:.",
@@ -1895,6 +2021,12 @@
     "status": "machine",
     "context": "mcp.tools.21.title"
   },
+  "2819f106b5cd": {
+    "source": "A map location from latitude and longitude.",
+    "text": "Місце на карті за широтою й довготою.",
+    "status": "machine",
+    "context": "mcp.tools.21.summary"
+  },
   "22a6188ed915": {
     "source": "A geo: location from latitude and longitude.",
     "text": "Місце geo: за широтою й довготою.",
@@ -1906,6 +2038,12 @@
     "text": "Платіж",
     "status": "machine",
     "context": "mcp.tools.22.title"
+  },
+  "c4f7cc155490": {
+    "source": "Bank, wallet and crypto payment codes, checked like the forms.",
+    "text": "Платіжні коди для банків, гаманців і криптовалют із перевіркою, як у формах.",
+    "status": "machine",
+    "context": "mcp.tools.22.summary"
   },
   "e9eb33d195b5": {
     "source": "A Pix, SEPA, Swiss QR-bill, QR Platba, Swish, PayNow, PromptPay, VietQR or KHQR payment code, or a Lightning, XRP, Cardano, Tron, TON or Stellar request, checked like the playground's forms.",
@@ -2051,9 +2189,9 @@
     "status": "machine",
     "context": "mcp.prompts.0.title"
   },
-  "2ba0c1583141": {
-    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
-    "text": "Зроби QR-код для https://example.com/menu у чорно-золотих кольорах, #c9a227 на #111111, із заокругленими модулями, для столиків нашої кав’ярні.",
+  "0d5a6fb17bc7": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules.",
+    "text": "Зроби QR-код для https://example.com/menu у чорному та золотому кольорах, #c9a227 на #111111, із закругленими модулями.",
     "status": "machine",
     "context": "mcp.prompts.0.prompt"
   },
@@ -2063,9 +2201,9 @@
     "status": "machine",
     "context": "mcp.prompts.1.title"
   },
-  "c250f42c6f31": {
-    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
-    "text": "Створи QR-код Wi-Fi для мережі Guest із паролем WPA welcome-2026, готовий до друку на картці для нашої стійки реєстрації.",
+  "a401175353ee": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, to print for our front desk.",
+    "text": "Створи QR-код Wi-Fi для мережі Guest із паролем WPA welcome-2026, щоб надрукувати для нашої рецепції.",
     "status": "machine",
     "context": "mcp.prompts.1.prompt"
   },
@@ -2075,9 +2213,9 @@
     "status": "machine",
     "context": "mcp.prompts.2.title"
   },
-  "14c717ad3527": {
-    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
-    "text": "Зроби QR-код контакту для Ada Lovelace, CTO в Example Inc, +1 555 0100, ada@example.com, у нашому фірмовому синьому кольорі #155dfc.",
+  "8f66455ed048": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in blue #155dfc.",
+    "text": "Зроби QR-код контакту для Ada Lovelace, CTO в Example Inc, +1 555 0100, ada@example.com, синього кольору #155dfc.",
     "status": "machine",
     "context": "mcp.prompts.2.prompt"
   },
@@ -2099,9 +2237,9 @@
     "status": "machine",
     "context": "mcp.prompts.4.title"
   },
-  "cad9f2b66c28": {
-    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
-    "text": "Зроби QR-код для кожного з цих посилань і дай мені таблицю Markdown із зображенням для кожного: https://example.com/a, https://example.com/b, https://example.com/c.",
+  "4e3251c21539": {
+    "source": "Make a QR code for each link and a Markdown table of the images: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "Зроби QR-код для кожного посилання та таблицю Markdown із зображеннями: https://example.com/a, https://example.com/b, https://example.com/c.",
     "status": "machine",
     "context": "mcp.prompts.4.prompt"
   },
@@ -2111,9 +2249,9 @@
     "status": "machine",
     "context": "mcp.prompts.5.title"
   },
-  "7beab73138da": {
-    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
-    "text": "Створи QR-код 1024 px для https://example.com з полями в 4 модулі й дай мені посилання на векторний EPS для нашої друкарні.",
+  "f22ebe5d0dc0": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the EPS link.",
+    "text": "Згенеруй QR-код 1024 px для https://example.com з полями в 4 модулі та дай мені посилання на EPS.",
     "status": "machine",
     "context": "mcp.prompts.5.prompt"
   },
@@ -2501,9 +2639,9 @@
     "status": "machine",
     "context": "aiArt.steps.0.title"
   },
-  "73d571cb03ca": {
-    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
-    "text": "QRdx малює ваше посилання як чорно-білий QR-код із найвищим рівнем корекції помилок (H) і широкою вільною зоною. Разом із ним можна додати еталонне зображення, наприклад логотип або палітру.",
+  "7f91b9085a46": {
+    "source": "QRdx draws your link as a black-and-white code with the highest error correction (H) and a wide quiet zone.",
+    "text": "QRdx малює ваше посилання як чорно-білий код із найвищим рівнем корекції помилок (H) і широкою тихою зоною.",
     "status": "machine",
     "context": "aiArt.steps.0.description"
   },
@@ -2513,9 +2651,9 @@
     "status": "machine",
     "context": "aiArt.steps.1.title"
   },
-  "81fa6747dff2": {
-    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
-    "text": "GPT Image 2 від OpenAI перемальовує код як вашу сцену, зберігаючи сітку модулів, кутові «очі» та вільну зону. Параметр «Видимість QR» визначає, наскільки сильно модель віддає перевагу коду.",
+  "0609efd46c01": {
+    "source": "OpenAI's GPT Image 2 repaints it as your scene, keeping the module grid, corner eyes and quiet zone. QR visibility sets the balance.",
+    "text": "GPT Image 2 від OpenAI перемальовує його як вашу сцену, зберігаючи сітку модулів, кутові «очі» та тиху зону. Баланс задає параметр «Видимість QR».",
     "status": "machine",
     "context": "aiArt.steps.1.description"
   },
@@ -2525,9 +2663,9 @@
     "status": "machine",
     "context": "aiArt.steps.2.title"
   },
-  "7c269c1edcf4": {
-    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
-    "text": "QRdx розпізнає кожне зображення на сервері. Якщо версія моделі не скануються, QRdx підсилює її кутові «очі», рамку та модулі рівно настільки, наскільки потрібно, а перемальовує як Image QR лише в крайньому разі. Те, що не проходить перевірку, не видається і не оплачується.",
+  "52fd13ac4bec": {
+    "source": "QRdx decodes every image. One that doesn't scan is strengthened, and nothing that fails is delivered or charged.",
+    "text": "QRdx декодує кожне зображення. Те, що не скануєтся, посилюється, а зображення, яке не пройшло перевірку, не доставляється і не оплачується.",
     "status": "machine",
     "context": "aiArt.steps.2.description"
   },
@@ -3844,5 +3982,59 @@
     "text": "Кожна нова відповідь створює ліда або оновлює ліда з тією самою електронною поштою, із полями, які ви зіставите (пропонуються пошта, ім’я та телефон).",
     "status": "machine",
     "context": "integrations.zoho-crm.capabilities.0.description"
+  },
+  "66077a227143": {
+    "source": "MCP (Model Context Protocol) is the open standard that lets AI assistants use outside tools. Connect QRdx once, ask for a QR code in plain words, and get the image back in the chat.",
+    "text": "MCP (Model Context Protocol) — це відкритий стандарт, який дає змогу ШІ-асистентам користуватися зовнішніми інструментами. Підключіть QRdx один раз, попросіть QR-код простими словами й отримайте зображення просто в чаті.",
+    "status": "machine",
+    "context": "mcp.intro"
+  },
+  "2ba0c1583141": {
+    "source": "Make a QR code for https://example.com/menu in black and gold, #c9a227 on #111111, with rounded modules, for our café tables.",
+    "text": "Зроби QR-код для https://example.com/menu у чорно-золотих кольорах, #c9a227 на #111111, із заокругленими модулями, для столиків нашої кав’ярні.",
+    "status": "machine",
+    "context": "mcp.prompts.0.prompt"
+  },
+  "c250f42c6f31": {
+    "source": "Create a Wi-Fi QR code for the network Guest with the WPA password welcome-2026, ready to print on a card for our front desk.",
+    "text": "Створи QR-код Wi-Fi для мережі Guest із паролем WPA welcome-2026, готовий до друку на картці для нашої стійки реєстрації.",
+    "status": "machine",
+    "context": "mcp.prompts.1.prompt"
+  },
+  "14c717ad3527": {
+    "source": "Make a contact QR code for Ada Lovelace, CTO at Example Inc, +1 555 0100, ada@example.com, in our brand blue #155dfc.",
+    "text": "Зроби QR-код контакту для Ada Lovelace, CTO в Example Inc, +1 555 0100, ada@example.com, у нашому фірмовому синьому кольорі #155dfc.",
+    "status": "machine",
+    "context": "mcp.prompts.2.prompt"
+  },
+  "cad9f2b66c28": {
+    "source": "Make a QR code for each of these links and give me a Markdown table with the image for each: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "text": "Зроби QR-код для кожного з цих посилань і дай мені таблицю Markdown із зображенням для кожного: https://example.com/a, https://example.com/b, https://example.com/c.",
+    "status": "machine",
+    "context": "mcp.prompts.4.prompt"
+  },
+  "7beab73138da": {
+    "source": "Generate a 1024 px QR code for https://example.com with a 4-module margin and give me the vector EPS link for our printer.",
+    "text": "Створи QR-код 1024 px для https://example.com з полями в 4 модулі й дай мені посилання на векторний EPS для нашої друкарні.",
+    "status": "machine",
+    "context": "mcp.prompts.5.prompt"
+  },
+  "73d571cb03ca": {
+    "source": "QRdx draws your link as a black-and-white QR code with the highest error correction (H) and a wide quiet zone. An optional reference image, such as a logo or a palette, goes along with it.",
+    "text": "QRdx малює ваше посилання як чорно-білий QR-код із найвищим рівнем корекції помилок (H) і широкою вільною зоною. Разом із ним можна додати еталонне зображення, наприклад логотип або палітру.",
+    "status": "machine",
+    "context": "aiArt.steps.0.description"
+  },
+  "81fa6747dff2": {
+    "source": "OpenAI's GPT Image 2 repaints the code as your scene, told to keep the module grid, the corner eyes and the quiet zone. QR visibility sets how strongly it favors the code.",
+    "text": "GPT Image 2 від OpenAI перемальовує код як вашу сцену, зберігаючи сітку модулів, кутові «очі» та вільну зону. Параметр «Видимість QR» визначає, наскільки сильно модель віддає перевагу коду.",
+    "status": "machine",
+    "context": "aiArt.steps.1.description"
+  },
+  "7c269c1edcf4": {
+    "source": "QRdx decodes every image on the server. If the model's version doesn't scan, QRdx strengthens its corner eyes, border and modules only as much as it takes, redrawing it as Image QR only as a last resort, and nothing that fails is delivered or charged.",
+    "text": "QRdx розпізнає кожне зображення на сервері. Якщо версія моделі не скануються, QRdx підсилює її кутові «очі», рамку та модулі рівно настільки, наскільки потрібно, а перемальовує як Image QR лише в крайньому разі. Те, що не проходить перевірку, не видається і не оплачується.",
+    "status": "machine",
+    "context": "aiArt.steps.2.description"
   }
 }

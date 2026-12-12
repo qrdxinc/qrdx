@@ -561,7 +561,8 @@
     "toolLabel": "QR 碼掃描器",
     "formatsEyebrow": "格式",
     "readsTitle": "可讀取的內容",
-    "readsDescription": "{formats}。同一個畫面或圖片中的多個碼會一併讀取，每種內容都有各自的操作。",
+    "readsDescription": "支援 {count, number} 種格式，從 QR 碼到零售條碼都能讀取。同一個畫面或圖片中的多個碼會一併讀取，每種內容也都有各自的操作。",
+    "formatsLine": "格式：{formats}。",
     "formatQr": "QR 碼",
     "formatEan": "EAN-13 與 EAN-8",
     "formatUpc": "UPC-A 與 UPC-E",
@@ -1315,20 +1316,43 @@
     "playground": "在 Playground 試用",
     "promptsEyebrow": "試試看",
     "promptsTitle": "入門提示詞",
-    "promptsDescription": "每個提示詞都對應 QRdx 工具的實際功能：顏色與形狀、Wi-Fi、聯絡人、電子郵件、簡訊與地圖內容，以及 SVG、PNG、WebP、TIFF 或 EPS 連結。可在你的助理中開啟，或直接複製。",
+    "promptsDescription": "每個提示都對應工具實際能做的事：顏色與形狀、Wi-Fi、聯絡人、電子郵件、簡訊與地圖，以及 SVG、PNG、WebP、TIFF 或 EPS 連結。",
     "howEyebrow": "運作方式",
     "howTitle": "三個步驟，然後直接開口問",
     "howDescription": "你的助理會替你呼叫 QRdx 工具，你完全不需要接觸 API。",
     "setupEyebrow": "設定",
     "setupTitle": "將 QRdx 加入你的應用程式",
-    "setupDescription": "Claude 與 ChatGPT 以自訂連接器的方式輸入伺服器網址。Claude Code、Cursor 與 VS Code 只需一行指令或幾行設定。僅能執行本機伺服器的應用程式，則透過 mcp-remote 連接。",
+    "setupDescription": "Claude 和 ChatGPT 以自訂連接器的方式輸入伺服器網址；Claude Code、Cursor 和 VS Code 則使用一行指令或幾行設定。僅支援本機的應用程式請使用 mcp-remote。",
     "setupUrl": "伺服器網址",
     "toolsEyebrow": "工具",
     "toolsTitle": "你的助理可以呼叫什麼",
-    "toolsDescription": "共 {count, number} 個工具。大多為唯讀，無需帳號或金鑰：它們負責產生圖片、整理文字格式，以及讀取公開社群內容。四個動態碼工具需要你登入 QRdx，而 save_template、save_barcode 與 generate_ai_art 則在連線具備 API 金鑰後才會列出。完整參數請見<link>MCP 伺服器文件</link>。",
+    "toolsDescription": "共 {count, number} 項工具。多數不需要帳號或金鑰；{signIn, number} 項需要登入，{keyed, number} 項需要 API 金鑰。所有參數都列在 <link>MCP 伺服器文件</link>中。",
     "toolNoKey": "無需金鑰",
     "toolNeedsKey": "需要 API 金鑰",
     "toolNeedsSignIn": "需要登入",
+    "toolDetails": "詳細資訊",
+    "toolGroups": {
+      "design": {
+        "title": "設計與輸出",
+        "text": "樣式化的 QR 碼、其選項與圖片檔案。"
+      },
+      "payloads": {
+        "title": "其他類型 QR 碼的內容",
+        "text": "現成的內容文字，適用於 Wi-Fi、聯絡人、訊息、地點與付款。"
+      },
+      "codes": {
+        "title": "你的動態 QR 碼",
+        "text": "第一次使用時，你的應用程式會請你登入 QRdx。"
+      },
+      "community": {
+        "title": "社群與文件",
+        "text": "來自社群的邊框與主題，以及文件，皆為唯讀。"
+      },
+      "more": {
+        "title": "條碼、藝術圖與儲存",
+        "text": "條碼不需要金鑰；儲存與 AI 藝術圖需要 API 金鑰。"
+      }
+    },
     "faqTitle": "MCP 伺服器常見問題",
     "connect": {
       "copyFailed": "無法複製，請改為選取文字後手動複製。",
@@ -1428,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "你的 AI 助理",
+      "connected": "QRdx 已連線",
+      "calling": "呼叫中…",
+      "called": "已回傳 QR 碼",
+      "score": "掃描評分：優良",
+      "files": "PNG 與 SVG",
+      "label": "對話範例：助理送出提示，呼叫 QRdx 的 {tool} 工具，並顯示取得的 QR 碼。"
     }
   },
   "ai": {
@@ -1462,11 +1495,12 @@
     "metaDescriptionSoon": "將你的標誌或照片融入可掃描的向量 QR 碼，可在 QRdx Playground 免費使用，並匯出 SVG、PDF 或 EPS。AI 繪製的 QR 藝術即將推出。",
     "eyebrow": "QR 藝術",
     "title": "將任何連結變成可掃描的 QR 藝術",
-    "intro": "從 {styles, number} 種風格中挑選一種，或描述你自己的場景，{model} 就會把它畫進你的 QR 碼。每張圖片在你看到之前都已檢查過可以掃描。登入後即可產生：免費帳號每月 {free, number} 張圖片，Pro 為 {pro, number} 張，Business 為 {business, number} 張，由團隊共用。",
+    "intro": "可選擇 {styles, number} 種風格，或描述一個場景；{model} 會將它繪入你的 QR 碼，並確認可掃描。每月圖片數量：免費版 {free, number} 張、Pro {pro, number} 張、Business {business, number} 張。",
     "introSoon": "將你的標誌或照片融入仍可掃描的向量 QR 碼，可在 Playground 免費使用。AI 繪製的作品即將推出。",
     "make": "製作 QR 藝術",
     "examples": "查看範例",
     "howTitle": "AI QR 藝術如何運作",
+    "howDecoded": "解碼結果：{link}",
     "vectorEyebrowLead": "現已推出，免費使用",
     "vectorEyebrow": "無需 AI",
     "vectorTitleLead": "Logo QR 與 Image QR",
@@ -1550,7 +1584,10 @@
           "description": "伺服器上可解碼。列印或分享前，請用手機相機測試。"
         }
       },
-      "resultSummary": "QR 可見度 {visibility, number}・創意度 {creativity, number}・{width, number, ::group-off} px{failed, plural, =0 {} one {・# 個變化版本失敗，未使用點數} other {・# 個變化版本失敗，未使用點數}}。每張圖片使用 1 點 AI 藝術點數；列印尺寸的下載免費。"
+      "resultSummary": "QR 可見度 {visibility, number}・創意度 {creativity, number}・{width, number, ::group-off} px{failed, plural, =0 {} one {・# 個變化版本失敗，未使用點數} other {・# 個變化版本失敗，未使用點數}}。每張圖片使用 1 點 AI 藝術點數；列印尺寸的下載免費。",
+      "idleExample": "範例",
+      "idleScans": "掃描",
+      "idleLabel": "範例：這個頁面的一般 QR 碼變成了仍可掃描的 AI 藝術圖。"
     },
     "aiArtStudio": {
       "linkOrText": "連結或文字",
@@ -1626,7 +1663,7 @@
       "examples": {
         "eyebrow": "場景與照片模式",
         "title": "把 QR 碼放進圖像裡",
-        "description": "場景模式會先依照你的描述繪製一幅圖，再把 QR 碼畫進畫面中央，讓圖像一路延伸並貫穿 QR 碼。照片模式則是用你上傳的照片做同樣的處理。這些範例都來自你所使用的同一套流程，每一個都能掃描並開啟這個頁面。",
+        "description": "場景模式會先繪製你的圖片，再把 QR 碼畫進中央；照片模式則使用你的照片。這些都出自同一套流程，每個都能掃描到這個頁面。",
         "scene": "場景",
         "photo": "照片",
         "caption": {
@@ -1668,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "下載",
-        "downloadQrCode": "下載 QR 碼"
+        "downloadQrCode": "下載 QR 碼",
+        "downloadFormat": "下載 {format}"
       },
       "downloadDialog": {
         "addContentToSeeYour": "新增內容後即可看到你的 QR 碼。",
@@ -4044,6 +4082,70 @@
       "requestErrors": {
         "network": "無法連線至 QRdx。請檢查網路連線後再試一次。",
         "unknown": "發生錯誤。請再試一次。"
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "製作你的 QR 碼",
+        "content": "內容",
+        "design": "設計",
+        "download": "下載"
+      },
+      "content": {
+        "heading": "你的 QR 碼要開啟什麼？",
+        "type": "QR 碼類型",
+        "moreTypes": "更多類型",
+        "continue": "繼續前往設計",
+        "addLinkFirst": "請先加入你的連結。範例無法下載。",
+        "addDetailsFirst": "請先填寫你的資料。範例無法下載。"
+      },
+      "design": {
+        "heading": "挑選外觀",
+        "styles": "樣式",
+        "default": "預設",
+        "describe": "描述外觀",
+        "describeHint": "AI 依一句話幫你設計",
+        "backToStyles": "返回樣式",
+        "fineTune": "細部調整",
+        "groups": {
+          "dotsEyes": "圖點與定位眼",
+          "frame": "邊框與標籤",
+          "effects": "圓角、光暈與陰影",
+          "art": "QR 碼中的圖片"
+        },
+        "on": "開",
+        "off": "關",
+        "continue": "繼續前往下載"
+      },
+      "download": {
+        "heading": "取得你的 QR 碼",
+        "printAndScan": "列印與掃描"
+      },
+      "stage": {
+        "printsFrom": "寬度 {size, number} 公分起即可清晰列印",
+        "addLink": "加入你的連結",
+        "addDetails": "填寫你的資料",
+        "previewing": "預覽",
+        "scenes": {
+          "label": "呈現於",
+          "plain": "單純",
+          "tent": "桌牌",
+          "poster": "海報",
+          "card": "名片",
+          "phone": "手機畫面"
+        },
+        "scan": {
+          "link": "掃描即可開啟頁面",
+          "wifi": "掃描即可連上 Wi-Fi",
+          "contact": "掃描即可儲存聯絡人",
+          "email": "掃描即可撰寫電子郵件",
+          "call": "掃描即可撥打電話",
+          "message": "掃描即可開始聊天",
+          "text": "掃描即可閱讀訊息",
+          "pay": "掃描即可付款",
+          "event": "掃描即可加入你的行事曆",
+          "map": "掃描即可開啟地圖"
+        }
       }
     }
   },
@@ -7132,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {# 個啟用中的動態 QR 碼} other {# 個啟用中的動態 QR 碼}} · {plan} 方案，QR 碼數量不限",
+          "unlimitedPlan": "{plan} 方案 · 不限 QR 碼數量",
           "archivedNote": "已封存的 QR 碼不計入。現有的 QR 碼在所有方案中都會持續重新導向。",
           "newCode": "新增 QR 碼"
         },
@@ -7330,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, other {# 個頁面}} · {plan} 方案，頁面數量不限",
+          "unlimitedPagesPlan": "{plan} 方案 · 不限頁面數量",
           "viewLivePage": "檢視線上頁面",
           "copyShortLink": "複製短連結",
           "qrCodeAnalytics": "QR 碼與分析",
@@ -8535,6 +8639,7 @@
           "viewAll": "查看全部",
           "noDynamicCodesYetTheyre": "還沒有動態 QR 碼。動態 QR 碼印刷後仍可重新指向其他目標，並提供掃描分析。",
           "workspaceValuePlan": "{workspace} · {value} 方案",
+          "valuePlan": "{value} 方案",
           "home": "首頁",
           "dynamicQrCodes": "動態 QR 碼",
           "scansAllTime": "累計掃描次數",
@@ -8927,7 +9032,8 @@
         "expandSidebar": "展開側邊欄",
         "collapseSidebar": "收合側邊欄",
         "upgrade": "升級",
-        "upgradeToPro": "升級至 Pro"
+        "upgradeToPro": "升級至 Pro",
+        "codesUsed": "已使用 {used} / {limit} 個動態 QR 碼"
       },
       "appTopbar": {
         "breadcrumb": "導覽路徑",

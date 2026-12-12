@@ -561,7 +561,8 @@
     "toolLabel": "QR 코드 스캐너",
     "formatsEyebrow": "지원 형식",
     "readsTitle": "읽을 수 있는 코드",
-    "readsDescription": "{formats}. 한 화면이나 이미지에 있는 여러 코드를 함께 읽고, 내용 종류별로 알맞은 동작을 제공해요.",
+    "readsDescription": "QR 코드부터 소매용 바코드까지 {count, number}가지 형식을 지원합니다. 한 화면이나 이미지에 여러 코드가 있으면 함께 읽고, 콘텐츠 종류마다 각각 다른 작업을 제공합니다.",
+    "formatsLine": "지원 형식: {formats}.",
     "formatQr": "QR 코드",
     "formatEan": "EAN-13 및 EAN-8",
     "formatUpc": "UPC-A 및 UPC-E",
@@ -1315,20 +1316,43 @@
     "playground": "Playground에서 체험하기",
     "promptsEyebrow": "체험하기",
     "promptsTitle": "이런 프롬프트로 시작해 보세요",
-    "promptsDescription": "각 프롬프트는 QRdx 도구가 실제로 할 수 있는 기능을 바탕으로 만들어졌어요. 색상과 모양, Wi-Fi, 연락처, 이메일, SMS, 지도 페이로드, 그리고 SVG, PNG, WebP, TIFF, EPS 링크까지 다룰 수 있어요. 어시스턴트에서 열거나 복사해서 사용해 보세요.",
+    "promptsDescription": "각 프롬프트는 도구가 실제로 할 수 있는 일을 바탕으로 합니다. 색상과 모양, Wi-Fi, 연락처, 이메일, SMS, 지도, 그리고 SVG, PNG, WebP, TIFF, EPS 링크를 다룹니다.",
     "howEyebrow": "사용 방법",
     "howTitle": "세 단계만 거치면 바로 요청할 수 있어요",
     "howDescription": "어시스턴트가 대신 QRdx 도구를 호출해요. API를 직접 다룰 일은 없어요.",
     "setupEyebrow": "설정",
     "setupTitle": "QRdx를 앱에 추가하세요",
-    "setupDescription": "Claude와 ChatGPT는 서버 URL을 커스텀 커넥터로 받아요. Claude Code, Cursor, VS Code는 명령어 한 줄 또는 몇 줄의 설정으로 연결해요. 로컬 서버만 실행하는 앱은 mcp-remote로 연결해요.",
+    "setupDescription": "Claude와 ChatGPT는 서버 URL을 커스텀 커넥터로 입력하고, Claude Code, Cursor, VS Code는 명령어 또는 몇 줄의 설정을 사용해요. 로컬 전용 앱은 mcp-remote를 사용해요.",
     "setupUrl": "서버 URL",
     "toolsEyebrow": "도구",
     "toolsTitle": "어시스턴트가 호출할 수 있는 도구",
-    "toolsDescription": "{count, number}개의 도구가 있어요. 대부분 읽기 전용이며 계정이나 키 없이 쓸 수 있어요. 이미지를 렌더링하고, 텍스트 형식을 맞추고, 공개 커뮤니티를 읽어요. 동적 QR 코드 도구 4개는 QRdx 로그인을 요청하고, save_template, save_barcode, generate_ai_art는 연결에 API 키가 있을 때 목록에 나타나요. 전체 매개변수는 <link>MCP 서버 문서</link>에서 확인하세요.",
+    "toolsDescription": "도구 {count, number}개 중 대부분은 계정이나 키가 필요 없어요. {signIn, number}개는 로그인이 필요하고 {keyed, number}개는 API 키가 필요해요. 모든 매개변수는 <link>MCP 서버 문서</link>에서 확인할 수 있어요.",
     "toolNoKey": "키 불필요",
     "toolNeedsKey": "API 키 필요",
     "toolNeedsSignIn": "로그인 필요",
+    "toolDetails": "자세히",
+    "toolGroups": {
+      "design": {
+        "title": "디자인 및 렌더링",
+        "text": "스타일을 적용한 코드와 옵션, 이미지 파일이에요."
+      },
+      "payloads": {
+        "title": "다른 종류의 코드용 콘텐츠",
+        "text": "Wi-Fi, 연락처, 메시지, 장소, 결제에 쓸 수 있는 완성된 텍스트예요."
+      },
+      "codes": {
+        "title": "내 동적 QR 코드",
+        "text": "앱에서 처음 한 번 QRdx에 로그인하라고 안내해요."
+      },
+      "community": {
+        "title": "커뮤니티 및 문서",
+        "text": "커뮤니티의 프레임과 테마, 그리고 문서예요. 읽기 전용이에요."
+      },
+      "more": {
+        "title": "바코드, 아트, 저장",
+        "text": "바코드는 키가 필요 없고, 저장과 AI 아트는 API 키가 필요해요."
+      }
+    },
     "faqTitle": "MCP 서버 FAQ",
     "connect": {
       "copyFailed": "복사하지 못했어요. 텍스트를 선택해서 직접 복사해 주세요.",
@@ -1428,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "내 AI 어시스턴트",
+      "connected": "QRdx 연결됨",
+      "calling": "호출 중…",
+      "called": "QR 코드를 반환했어요",
+      "score": "스캔 점수: 훌륭함",
+      "files": "PNG 및 SVG",
+      "label": "예시 대화예요. 어시스턴트가 프롬프트를 보내고 QRdx의 {tool} 도구를 호출해 받은 QR 코드를 보여줘요."
     }
   },
   "ai": {
@@ -1462,11 +1495,12 @@
     "metaDescriptionSoon": "로고나 사진을 스캔되는 벡터 QR 코드에 담아 보세요. QRdx Playground에서 무료로 만들고 SVG, PDF, EPS로 내보낼 수 있어요. AI가 그리는 QR 아트는 곧 출시돼요.",
     "eyebrow": "QR 아트",
     "title": "어떤 링크든 스캔되는 QR 아트로",
-    "intro": "{styles, number}가지 스타일 중에서 고르거나 원하는 장면을 직접 설명하면 {model}가 QR 코드에 그려 줘요. 모든 이미지는 보여 드리기 전에 스캔되는지 확인해요. 생성하려면 로그인하세요. 무료 계정은 한 달에 이미지 {free, number}개, Pro는 {pro, number}개, Business는 팀이 함께 쓰는 {business, number}개를 만들 수 있어요.",
+    "intro": "{styles, number}가지 스타일 중에서 고르거나 장면을 직접 설명해 보세요. {model}이(가) 코드 안에 그림을 그려 주고, 스캔되는지도 확인해요. 월 이미지 수: 무료 {free, number}개, Pro {pro, number}개, Business {business, number}개.",
     "introSoon": "로고나 사진을 스캔되는 벡터 QR 코드에 담아 보세요. Playground에서 무료로 만들 수 있어요. AI가 그리는 아트워크는 곧 출시돼요.",
     "make": "QR 아트 만들기",
     "examples": "예시 보기",
     "howTitle": "AI QR 아트의 작동 방식",
+    "howDecoded": "읽은 결과: {link}",
     "vectorEyebrowLead": "지금 무료로 사용 가능",
     "vectorEyebrow": "AI 없이 가능",
     "vectorTitleLead": "Logo QR과 Image QR",
@@ -1550,7 +1584,10 @@
           "description": "서버에서는 해독되었어요. 인쇄하거나 공유하기 전에 휴대폰 카메라로 테스트해 보세요."
         }
       },
-      "resultSummary": "QR 가시성 {visibility, number} · 창의성 {creativity, number} · {width, number, ::group-off}px{failed, plural, =0 {} other { · 변형 #개 실패, 크레딧 사용 안 됨}}. 이미지 한 장당 AI 아트 크레딧 1개가 사용되며, 인쇄 크기 다운로드는 무료예요."
+      "resultSummary": "QR 가시성 {visibility, number} · 창의성 {creativity, number} · {width, number, ::group-off}px{failed, plural, =0 {} other { · 변형 #개 실패, 크레딧 사용 안 됨}}. 이미지 한 장당 AI 아트 크레딧 1개가 사용되며, 인쇄 크기 다운로드는 무료예요.",
+      "idleExample": "예시",
+      "idleScans": "스캔",
+      "idleLabel": "예시: 이 페이지의 기본 QR 코드가 스캔되는 AI 아트로 바뀌어요."
     },
     "aiArtStudio": {
       "linkOrText": "링크 또는 텍스트",
@@ -1626,7 +1663,7 @@
       "examples": {
         "eyebrow": "장면 및 사진 모드",
         "title": "그림 안에 코드를 넣어 보세요",
-        "description": "장면 모드는 설명을 바탕으로 먼저 그림을 그린 뒤 그 한가운데에 코드를 그려 넣기 때문에, 그림이 코드까지 이어지고 코드를 통과해 흐릅니다. 사진 모드는 업로드한 사진으로 같은 작업을 해요. 이 예시들은 여러분이 쓰는 것과 같은 파이프라인에서 나왔고, 모두 스캔하면 이 페이지가 열립니다.",
+        "description": "장면 모드는 먼저 그림을 그린 뒤 그 중앙에 코드를 넣고, 사진 모드는 내 사진을 사용해요. 모두 같은 파이프라인에서 나왔고, 각각 이 페이지로 스캔돼요.",
         "scene": "장면",
         "photo": "사진",
         "caption": {
@@ -1668,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "다운로드",
-        "downloadQrCode": "QR 코드 다운로드"
+        "downloadQrCode": "QR 코드 다운로드",
+        "downloadFormat": "{format} 다운로드"
       },
       "downloadDialog": {
         "addContentToSeeYour": "콘텐츠를 추가하면 코드가 표시돼요.",
@@ -4044,6 +4082,70 @@
       "requestErrors": {
         "network": "QRdx에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
         "unknown": "문제가 발생했어요. 다시 시도해 주세요."
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "코드 만들기",
+        "content": "콘텐츠",
+        "design": "디자인",
+        "download": "다운로드"
+      },
+      "content": {
+        "heading": "코드로 무엇을 열까요?",
+        "type": "코드 유형",
+        "moreTypes": "더 많은 유형",
+        "continue": "디자인으로 이동",
+        "addLinkFirst": "먼저 링크를 추가해 주세요. 샘플은 다운로드할 수 없어요.",
+        "addDetailsFirst": "먼저 세부 정보를 추가해 주세요. 샘플은 다운로드할 수 없어요."
+      },
+      "design": {
+        "heading": "스타일 고르기",
+        "styles": "스타일",
+        "default": "기본",
+        "describe": "스타일 설명하기",
+        "describeHint": "AI가 한 문장으로 디자인해요",
+        "backToStyles": "스타일로 돌아가기",
+        "fineTune": "세부 조정",
+        "groups": {
+          "dotsEyes": "점과 눈",
+          "frame": "프레임과 라벨",
+          "effects": "모서리, 후광, 그림자",
+          "art": "코드 속 이미지"
+        },
+        "on": "켜짐",
+        "off": "꺼짐",
+        "continue": "다운로드로 이동"
+      },
+      "download": {
+        "heading": "코드 받기",
+        "printAndScan": "인쇄 및 스캔"
+      },
+      "stage": {
+        "printsFrom": "가로 {size, number}cm부터 잘 인쇄돼요",
+        "addLink": "링크 추가",
+        "addDetails": "세부 정보 추가",
+        "previewing": "미리보기",
+        "scenes": {
+          "label": "표시할 위치",
+          "plain": "기본",
+          "tent": "테이블 텐트",
+          "poster": "포스터",
+          "card": "명함",
+          "phone": "휴대폰 화면"
+        },
+        "scan": {
+          "link": "스캔해서 페이지 열기",
+          "wifi": "스캔해서 Wi-Fi 연결하기",
+          "contact": "스캔해서 연락처 저장하기",
+          "email": "스캔해서 이메일 쓰기",
+          "call": "스캔해서 전화하기",
+          "message": "스캔해서 채팅 시작하기",
+          "text": "스캔해서 메시지 읽기",
+          "pay": "스캔해서 결제하기",
+          "event": "스캔해서 캘린더에 추가하기",
+          "map": "스캔해서 지도 열기"
+        }
       }
     }
   },
@@ -7132,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "{count, plural, one {활성 동적 코드 #개} other {활성 동적 코드 #개}} · {plan} 플랜, 무제한 코드",
+          "unlimitedPlan": "{plan} 플랜 · 코드 무제한",
           "archivedNote": "보관된 코드는 포함되지 않아요. 기존 코드는 모든 플랜에서 계속 리디렉션돼요.",
           "newCode": "새 코드"
         },
@@ -7330,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, one {# 페이지} other {# 페이지}} · {plan} 플랜, 페이지 무제한",
+          "unlimitedPagesPlan": "{plan} 플랜 · 페이지 무제한",
           "viewLivePage": "라이브 페이지 보기",
           "copyShortLink": "짧은 링크 복사",
           "qrCodeAnalytics": "QR 코드 및 분석",
@@ -8535,6 +8639,7 @@
           "viewAll": "모두 보기",
           "noDynamicCodesYetTheyre": "동적 QR 코드가 아직 없어요. 인쇄한 뒤에도 연결 대상을 바꿀 수 있는 QR 코드로, 스캔 분석을 제공해요.",
           "workspaceValuePlan": "{workspace} · {value} 플랜",
+          "valuePlan": "{value} 플랜",
           "home": "홈",
           "dynamicQrCodes": "동적 QR 코드",
           "scansAllTime": "전체 기간 스캔",
@@ -8927,7 +9032,8 @@
         "expandSidebar": "사이드바 펼치기",
         "collapseSidebar": "사이드바 접기",
         "upgrade": "업그레이드",
-        "upgradeToPro": "Pro로 업그레이드"
+        "upgradeToPro": "Pro로 업그레이드",
+        "codesUsed": "동적 코드 {limit}개 중 {used}개 사용"
       },
       "appTopbar": {
         "breadcrumb": "탐색 경로",

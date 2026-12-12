@@ -183,7 +183,7 @@ export function BarcodesListBody({ data }: { data: BarcodesListData }) {
           {canWrite && (
             <EmptyContent>
               <div className="flex flex-wrap justify-center gap-2">
-                <NewBarcodeButton />
+                <NewBarcodeButton variant="outline" />
                 <Button asChild variant="outline">
                   <Link href="/barcode-generator">
                     {t("openTheFreeGenerator")}

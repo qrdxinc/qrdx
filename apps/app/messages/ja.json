@@ -561,7 +561,8 @@
     "toolLabel": "QRコードスキャナー",
     "formatsEyebrow": "対応形式",
     "readsTitle": "読み取れるもの",
-    "readsDescription": "{formats}。1つの画面や画像に複数のコードがあっても、まとめて読み取れます。内容の種類ごとに専用の操作が表示されます。",
+    "readsDescription": "QRコードから店頭のバーコードまで、{count, number}種類の形式に対応しています。1つのフレームや画像に複数のコードがあってもまとめて読み取り、内容の種類ごとに専用の操作を利用できます。",
+    "formatsLine": "対応形式：{formats}。",
     "formatQr": "QRコード",
     "formatEan": "EAN-13とEAN-8",
     "formatUpc": "UPC-AとUPC-E",
@@ -1315,20 +1316,43 @@
     "playground": "Playgroundで試す",
     "promptsEyebrow": "試してみる",
     "promptsTitle": "まず試したいプロンプト",
-    "promptsDescription": "どのプロンプトも、QRdxのツールが実際にできることに沿っています。色や形、Wi-Fi、連絡先、メール、SMS、地図のペイロード、そしてSVG、PNG、WebP、TIFF、EPSのリンクに対応しています。アシスタントで開くか、コピーしてお使いください。",
+    "promptsDescription": "それぞれ、ツールが実際に行うことに基づいています。色や形、Wi-Fi、連絡先、メール、SMS、地図、そしてSVG、PNG、WebP、TIFF、EPSのリンクに対応しています。",
     "howEyebrow": "しくみ",
     "howTitle": "3ステップで、あとは頼むだけ",
     "howDescription": "QRdxのツールはアシスタントが代わりに呼び出します。APIを直接操作する必要はありません。",
     "setupEyebrow": "セットアップ",
     "setupTitle": "QRdxをアプリに追加",
-    "setupDescription": "ClaudeとChatGPTでは、サーバーURLをカスタムコネクタとして追加します。Claude Code、Cursor、VS Codeでは、コマンド1つか数行の設定で追加できます。ローカルサーバーしか実行できないアプリは、mcp-remote経由で接続します。",
+    "setupDescription": "ClaudeとChatGPTはサーバーURLをカスタムコネクタとして受け取ります。Claude Code、Cursor、VS Codeはコマンドか数行の設定を使います。ローカル専用のアプリではmcp-remoteを使います。",
     "setupUrl": "サーバーURL",
     "toolsEyebrow": "ツール",
     "toolsTitle": "アシスタントが呼び出せるツール",
-    "toolsDescription": "{count, number} 個のツールがあります。ほとんどは読み取り専用で、アカウントもキーも不要です。画像の生成、テキストの整形、公開コミュニティの閲覧ができます。動的QRコードの4つのツールはQRdxへのサインインを求め、save_template、save_barcode、generate_ai_art は接続に API キーが設定されると一覧に表示されます。パラメーターの詳細は<link>MCP サーバーのドキュメント</link>をご覧ください。",
+    "toolsDescription": "{count, number}個のツールがあります。ほとんどはアカウントもキーも不要で、{signIn, number}個はサインインが必要、{keyed, number}個はAPIキーが必要です。すべてのパラメータは<link>MCPサーバーのドキュメント</link>に記載されています。",
     "toolNoKey": "キー不要",
     "toolNeedsKey": "APIキーが必要",
     "toolNeedsSignIn": "サインインが必要",
+    "toolDetails": "詳細",
+    "toolGroups": {
+      "design": {
+        "title": "デザインとレンダリング",
+        "text": "スタイル付きのコード、そのオプション、画像ファイル。"
+      },
+      "payloads": {
+        "title": "他の種類のコード向けの内容",
+        "text": "Wi-Fi、連絡先、メッセージ、場所、支払い向けの既成のテキスト。"
+      },
+      "codes": {
+        "title": "あなたの動的QRコード",
+        "text": "初回は、お使いのアプリからQRdxへのサインインを求められます。"
+      },
+      "community": {
+        "title": "コミュニティとドキュメント",
+        "text": "コミュニティのフレームとテーマ、およびドキュメント。読み取り専用です。"
+      },
+      "more": {
+        "title": "バーコード、アート、保存",
+        "text": "バーコードにキーは不要です。保存とAIアートにはAPIキーが必要です。"
+      }
+    },
     "faqTitle": "MCPサーバーのFAQ",
     "connect": {
       "copyFailed": "コピーできませんでした。テキストを選択して手動でコピーしてください。",
@@ -1428,6 +1452,15 @@
           }
         }
       }
+    },
+    "story": {
+      "window": "お使いのAIアシスタント",
+      "connected": "QRdx接続済み",
+      "calling": "呼び出し中…",
+      "called": "QRコードを返しました",
+      "score": "スキャンスコア：優秀",
+      "files": "PNGとSVG",
+      "label": "チャットの例です。アシスタントがプロンプトを送り、QRdxの{tool}ツールを呼び出して、返ってきたQRコードを表示します。"
     }
   },
   "ai": {
@@ -1462,11 +1495,12 @@
     "metaDescriptionSoon": "ロゴや写真をスキャンできるベクターQRコードに溶け込ませます。QRdxのPlaygroundで無料で利用でき、SVG、PDF、EPSで書き出せます。AIが描くQRアートは近日公開予定です。",
     "eyebrow": "QRアート",
     "title": "どんなリンクもスキャンできるQRアートに",
-    "intro": "{styles, number}種類のスタイルから選ぶか、自分で場面を書いて指定すると、{model}がQRコードの中に描き込みます。すべての画像は、表示される前にスキャンできるか確認されます。生成するにはサインインしてください。フリーアカウントは月に{free, number}枚、Proは{pro, number}枚、Businessはチームで共有して{business, number}枚まで生成できます。",
+    "intro": "{styles, number}種類のスタイルから選ぶか、シーンを言葉で説明してください。{model}がコードの中に描き込み、スキャンできることを確認します。毎月の画像数：フリー {free, number}枚、Pro {pro, number}枚、Business {business, number}枚。",
     "introSoon": "ロゴや写真を、スキャンできるベクターQRコードに溶け込ませます。Playgroundなら無料です。AIが描くアートワークは近日公開予定です。",
     "make": "QRアートを作る",
     "examples": "作例を見る",
     "howTitle": "AI QRアートのしくみ",
+    "howDecoded": "読み取り結果：{link}",
     "vectorEyebrowLead": "今すぐ無料で使えます",
     "vectorEyebrow": "AI不要",
     "vectorTitleLead": "Logo QRとImage QR",
@@ -1550,7 +1584,10 @@
           "description": "サーバーではデコードできました。印刷や共有の前に、スマートフォンのカメラでテストしてください。"
         }
       },
-      "resultSummary": "QRの視認性 {visibility, number} · 創造性 {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · {failed} 件のバリエーションが失敗し、クレジットは消費されませんでした}}。画像1枚につきAIアートクレジットを1消費します。印刷サイズのダウンロードは無料です。"
+      "resultSummary": "QRの視認性 {visibility, number} · 創造性 {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · {failed} 件のバリエーションが失敗し、クレジットは消費されませんでした}}。画像1枚につきAIアートクレジットを1消費します。印刷サイズのダウンロードは無料です。",
+      "idleExample": "例",
+      "idleScans": "スキャン",
+      "idleLabel": "例：このページの通常のQRコードが、スキャンできるAIアートになります。"
     },
     "aiArtStudio": {
       "linkOrText": "リンクまたはテキスト",
@@ -1626,7 +1663,7 @@
       "examples": {
         "eyebrow": "シーンモードと写真モード",
         "title": "コードを絵の中に入れる",
-        "description": "シーンモードでは、まず説明文から絵を描き、その中央にコードを描き込むので、絵がコードの際までも、コードの中までも続きます。写真モードでは、アップロードした写真で同じことを行います。ここにある例は、皆さんがお使いになるのと同じ処理で作成したもので、どれもスキャンでき、このページが開きます。",
+        "description": "シーンモードではまず絵を描き、その中央にコードを描き込みます。写真モードではお客様の写真を使います。これらは同じ処理で作成されたもので、どれもこのページにスキャンされます。",
         "scene": "シーン",
         "photo": "写真",
         "caption": {
@@ -1668,7 +1705,8 @@
       },
       "downloadButton": {
         "download": "ダウンロード",
-        "downloadQrCode": "QRコードをダウンロード"
+        "downloadQrCode": "QRコードをダウンロード",
+        "downloadFormat": "{format}をダウンロード"
       },
       "downloadDialog": {
         "addContentToSeeYour": "コンテンツを追加するとコードが表示されます。",
@@ -4044,6 +4082,70 @@
       "requestErrors": {
         "network": "QRdxに接続できませんでした。接続を確認して、もう一度お試しください。",
         "unknown": "問題が発生しました。もう一度お試しください。"
+      }
+    },
+    "playground": {
+      "steps": {
+        "label": "コードを作成",
+        "content": "内容",
+        "design": "デザイン",
+        "download": "ダウンロード"
+      },
+      "content": {
+        "heading": "コードで何を開きますか？",
+        "type": "コードの種類",
+        "moreTypes": "その他の種類",
+        "continue": "デザインに進む",
+        "addLinkFirst": "先にリンクを追加してください。サンプルはダウンロードできません。",
+        "addDetailsFirst": "先に詳細を入力してください。サンプルはダウンロードできません。"
+      },
+      "design": {
+        "heading": "デザインを選ぶ",
+        "styles": "スタイル",
+        "default": "デフォルト",
+        "describe": "デザインを文章で指定",
+        "describeHint": "1文からAIがデザインします",
+        "backToStyles": "スタイルに戻る",
+        "fineTune": "細かく調整",
+        "groups": {
+          "dotsEyes": "ドットとアイ",
+          "frame": "フレームとラベル",
+          "effects": "角、ハロー、影",
+          "art": "コード内の画像"
+        },
+        "on": "オン",
+        "off": "オフ",
+        "continue": "ダウンロードに進む"
+      },
+      "download": {
+        "heading": "コードを入手",
+        "printAndScan": "印刷とスキャン"
+      },
+      "stage": {
+        "printsFrom": "幅{size, number} cm以上で きれいに印刷できます",
+        "addLink": "リンクを追加",
+        "addDetails": "詳細を入力",
+        "previewing": "プレビュー",
+        "scenes": {
+          "label": "表示先",
+          "plain": "シンプル",
+          "tent": "卓上POP",
+          "poster": "ポスター",
+          "card": "名刺",
+          "phone": "スマホ画面"
+        },
+        "scan": {
+          "link": "スキャンしてページを開く",
+          "wifi": "スキャンしてWi-Fiに接続",
+          "contact": "スキャンして連絡先を保存",
+          "email": "スキャンしてメールを作成",
+          "call": "スキャンして電話をかける",
+          "message": "スキャンしてチャットを開始",
+          "text": "スキャンしてメッセージを読む",
+          "pay": "スキャンして支払う",
+          "event": "スキャンしてカレンダーに追加",
+          "map": "スキャンして地図を開く"
+        }
       }
     }
   },
@@ -7132,6 +7234,7 @@
         },
         "usage": {
           "unlimitedUsage": "アクティブな動的QRコード{count, plural, one {#個} other {#個}}・{plan}プラン、コード数無制限",
+          "unlimitedPlan": "{plan}プラン · コード無制限",
           "archivedNote": "アーカイブ済みのコードはカウントされません。既存のコードは、どのプランでもリダイレクトを続けます。",
           "newCode": "新規コード"
         },
@@ -7330,6 +7433,7 @@
         },
         "pageListControls": {
           "unlimitedPagesUsage": "{count, plural, other {#ページ}} · {plan}プラン、ページ数無制限",
+          "unlimitedPagesPlan": "{plan}プラン · ページ無制限",
           "viewLivePage": "公開ページを表示",
           "copyShortLink": "短縮リンクをコピー",
           "qrCodeAnalytics": "QRコードと分析",
@@ -8535,6 +8639,7 @@
           "viewAll": "すべて表示",
           "noDynamicCodesYetTheyre": "動的QRコードはまだありません。印刷後でもリンク先を変更でき、スキャン分析ができるQRコードです。",
           "workspaceValuePlan": "{workspace} · {value}プラン",
+          "valuePlan": "{value}プラン",
           "home": "ホーム",
           "dynamicQrCodes": "動的QRコード",
           "scansAllTime": "スキャン数（累計）",
@@ -8927,7 +9032,8 @@
         "expandSidebar": "サイドバーを展開",
         "collapseSidebar": "サイドバーを折りたたむ",
         "upgrade": "アップグレード",
-        "upgradeToPro": "Proにアップグレード"
+        "upgradeToPro": "Proにアップグレード",
+        "codesUsed": "動的コード {used}/{limit}"
       },
       "appTopbar": {
         "breadcrumb": "パンくずリスト",

@@ -1,8 +1,8 @@
-import { cn } from "@repo/design-system/lib/utils";
 import { localizeHref } from "@repo/i18n/paths";
-import { ArrowRight, TickCircle } from "iconsax-reactjs";
+import { Add, ArrowRight, TickCircle } from "iconsax-reactjs";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { QRCodeSVG } from "qrdx";
 import { Suspense } from "react";
 import {
   Band,
@@ -14,9 +14,9 @@ import {
 import { ClientContent } from "@/components/i18n/client-content";
 import { ClientMessages } from "@/components/i18n/client-messages";
 import { LocaleLink } from "@/components/i18n/locale-link";
-import { McpTerminal } from "@/components/mockups/mcp-terminal";
 import { CodeSnippet } from "@/components/sections/integrations/code-snippet";
-import { ruledGridClass } from "@/components/sections/tools/cards";
+import { McpHeroStory } from "@/components/sections/mcp/mcp-hero-story";
+import { McpSteps } from "@/components/sections/mcp/mcp-steps";
 import { MCP_RULES } from "@/lib/i18n/content-rules";
 import { localizeContent } from "@/lib/i18n/content-server";
 import { localizedMetadata } from "@/lib/i18n/metadata";
@@ -30,11 +30,14 @@ import {
 } from "@/lib/mcp-clients";
 import { baseUrl } from "@/lib/metadata";
 import { playgroundHref } from "@/lib/playground-links";
+import { QR_DEFAULTS } from "@/lib/qr-image-url";
+import { encodeEmail } from "@/utils/qr-content-encoder";
 import {
   MCP_FAQS,
   MCP_INTRO,
   MCP_PROMPTS,
   MCP_STEPS,
+  MCP_TOOL_GROUPS,
   MCP_TOOLS,
 } from "./content";
 import {
@@ -58,6 +61,14 @@ export async function generateMetadata(): Promise<Metadata> {
     },
   });
 }
+
+/** The steps' prompt ("Feedback by email") and the code it gets back. */
+const STEPS_PROMPT = 7;
+const MCP_STEPS_CODE = encodeEmail({
+  type: "email",
+  recipient: "feedback@example.com",
+  subject: "Store feedback",
+});
 
 /** Copy the client components show from ./content.ts and lib/mcp-clients. */
 const CLIENT_CONTENT = {
@@ -84,7 +95,13 @@ export default async function McpPage() {
     getTranslations({ locale, namespace: "mcp" }),
     getTranslations({ locale, namespace: "common" }),
     localizeContent(
-      { intro: MCP_INTRO, steps: MCP_STEPS, tools: MCP_TOOLS, faqs: MCP_FAQS },
+      {
+        intro: MCP_INTRO,
+        steps: MCP_STEPS,
+        tools: MCP_TOOLS,
+        faqs: MCP_FAQS,
+        prompts: MCP_PROMPTS.map((item) => item.prompt),
+      },
       locale,
       MCP_RULES,
     ),
@@ -93,11 +110,11 @@ export default async function McpPage() {
   return (
     <main className="flex w-full flex-col">
       <PageHero
+        aside={<McpHeroStory prompts={content.prompts} />}
         crumbs={[
           { name: common("home"), path: "/" },
           { name: t("crumb"), path: "/mcp" },
         ]}
-        eyebrow={t("crumb")}
         title={t("title")}
         lede={content.intro}
       >
@@ -146,7 +163,6 @@ export default async function McpPage() {
       <section aria-labelledby="prompts">
         <SectionHead
           id="prompts"
-          eyebrow={t("promptsEyebrow")}
           title={t("promptsTitle")}
           sub={t("promptsDescription")}
         />
@@ -171,28 +187,29 @@ export default async function McpPage() {
       <Band />
 
       <section aria-labelledby="how">
-        <SectionHead
-          id="how"
-          eyebrow={t("howEyebrow")}
-          title={t("howTitle")}
-          sub={t("howDescription")}
-        />
-        {/* The steps beside what they look like in an assistant. */}
-        <Row inner="qx-split">
-          <ol className="qx-steps">
-            {content.steps.map((step, index) => (
-              <li key={step.title}>
-                <span aria-hidden>{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="qx-split-panel">
-            <McpTerminal mcpUrl={MCP_URL} />
-          </div>
+        <SectionHead id="how" title={t("howTitle")} sub={t("howDescription")} />
+        {/* The three steps, each with what it looks like, played in turn. */}
+        <Row>
+          <McpSteps
+            code={
+              <QRCodeSVG
+                aria-hidden="true"
+                bgColor="#ffffff"
+                bodyPattern={QR_DEFAULTS.body}
+                cornerEyeDotPattern={QR_DEFAULTS.dot}
+                cornerEyePattern={QR_DEFAULTS.eye}
+                fgColor="#0b0b0c"
+                level="Q"
+                margin={2}
+                size={132}
+                value={MCP_STEPS_CODE}
+              />
+            }
+            command={claudeCodeCommand(MCP_URL)}
+            connected={t("story.connected")}
+            prompt={content.prompts[STEPS_PROMPT] ?? ""}
+            steps={content.steps}
+          />
         </Row>
       </section>
       <Band />
@@ -200,7 +217,6 @@ export default async function McpPage() {
       <section aria-labelledby="setup">
         <SectionHead
           id="setup"
-          eyebrow={t("setupEyebrow")}
           title={t("setupTitle")}
           sub={t("setupDescription")}
         />
@@ -225,48 +241,52 @@ export default async function McpPage() {
       <section aria-labelledby="tools">
         <SectionHead
           id="tools"
-          eyebrow={t("toolsEyebrow")}
           title={t("toolsTitle")}
           sub={t.rich("toolsDescription", {
             count: MCP_TOOLS.length,
+            signIn: MCP_TOOLS.filter((tool) => tool.needsSignIn).length,
+            keyed: MCP_TOOLS.filter((tool) => tool.needsKey).length,
             link: (chunks) => (
               <LocaleLink href="/docs/developers/mcp">{chunks}</LocaleLink>
             ),
           })}
         />
-        {/* One ruled grid of tools; the first spans the row. */}
-        <Row>
-          <ul className={ruledGridClass(content.tools.length - 1)}>
-            {content.tools.map((tool, index) => (
-              <li
-                key={tool.name}
-                className={cn(
-                  "qx-tool",
-                  index === 0 && "sm:col-span-2 lg:col-span-3",
-                )}
-              >
-                <tool.icon aria-hidden className="hc-ix" />
-                <div className="qx-tool-head">
-                  <h3>{tool.title}</h3>
-                  <code>{tool.name}</code>
-                  <span
-                    className="qx-tag"
-                    data-strong={
-                      tool.needsKey || tool.needsSignIn ? "" : undefined
-                    }
-                  >
-                    {tool.needsKey
-                      ? t("toolNeedsKey")
-                      : tool.needsSignIn
-                        ? t("toolNeedsSignIn")
-                        : t("toolNoKey")}
-                  </span>
-                </div>
-                <p>{tool.description}</p>
-              </li>
-            ))}
-          </ul>
-        </Row>
+        {/* The tools by what they're for: a line each, the details under it. */}
+        {MCP_TOOL_GROUPS.map((group) => (
+          <Row inner="qx-tg" key={group}>
+            <div className="qx-tg-head">
+              <h3>{t(`toolGroups.${group}.title`)}</h3>
+              <p>{t(`toolGroups.${group}.text`)}</p>
+            </div>
+            <ul className="qx-tg-list">
+              {content.tools
+                .filter((tool) => tool.group === group)
+                .map((tool) => (
+                  <li key={tool.name}>
+                    <details>
+                      <summary>
+                        <tool.icon aria-hidden className="hc-ix" />
+                        <span className="qx-tg-name">
+                          <b>{tool.title}</b>
+                          <code>{tool.name}</code>
+                          {(tool.needsKey || tool.needsSignIn) && (
+                            <span className="qx-tag" data-strong="">
+                              {tool.needsKey
+                                ? t("toolNeedsKey")
+                                : t("toolNeedsSignIn")}
+                            </span>
+                          )}
+                        </span>
+                        <span className="qx-tg-line">{tool.summary}</span>
+                        <Add aria-hidden className="qx-tg-x" />
+                      </summary>
+                      <p>{tool.description}</p>
+                    </details>
+                  </li>
+                ))}
+            </ul>
+          </Row>
+        ))}
       </section>
       <Band />
 

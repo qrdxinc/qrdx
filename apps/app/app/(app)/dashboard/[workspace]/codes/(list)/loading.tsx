@@ -10,10 +10,7 @@ import { CodesList } from "@/app/(app)/dashboard/codes/_components/codes-list";
 import { CodesToolbar } from "@/app/(app)/dashboard/codes/_components/codes-toolbar";
 import { formatNumber } from "@/app/(app)/dashboard/codes/_components/format";
 import { ListDisplayProvider } from "@/app/(app)/dashboard/codes/_components/list-display";
-import {
-  NewCodeButton,
-  UsageMeter,
-} from "@/app/(app)/dashboard/codes/_components/usage";
+import { UsageMeter } from "@/app/(app)/dashboard/codes/_components/usage";
 import { DEFAULT_DISPLAY } from "@/app/(app)/dashboard/codes/_lib/display";
 import {
   SAMPLE_CODES,
@@ -54,35 +51,36 @@ export default async function CodesLoading() {
     <LoadingRegion className="space-y-0">
       <ListDisplayProvider initial={DEFAULT_DISPLAY} list="codes">
         <div className="space-y-5">
-          {/* CodesHeader: the folder switcher as the title, the count, New code and its menu. */}
-          <div className="flex items-center gap-3">
-            <div className="flex min-w-0 flex-1 items-baseline gap-2">
-              <h1 className="qa-h1 -ms-2 min-w-0">
-                <span className="inline-flex max-w-full items-center gap-2 px-2 py-1">
-                  <Category aria-hidden className="size-5 shrink-0" />
-                  <span className="truncate">{t("allCodes")}</span>
-                  <ArrowDown2
-                    aria-hidden
-                    className="text-muted-foreground size-4 shrink-0"
-                  />
+          <div className="space-y-2">
+            {/* CodesHeader: the folder switcher as the title, the count and its "…" menu (New code is the top bar's). */}
+            <div className="flex items-center gap-3">
+              <div className="flex min-w-0 flex-1 items-baseline gap-2">
+                <h1 className="qa-h1 -ms-2 min-w-0">
+                  <span className="inline-flex max-w-full items-center gap-2 px-2 py-1">
+                    <Category aria-hidden className="size-5 shrink-0" />
+                    <span className="truncate">{t("allCodes")}</span>
+                    <ArrowDown2
+                      aria-hidden
+                      className="text-muted-foreground size-4 shrink-0"
+                    />
+                  </span>
+                </h1>
+                <span className="text-muted-foreground hidden shrink-0 text-sm tabular-nums sm:inline">
+                  {formatNumber(total, locale)} {t("codes")}
                 </span>
-              </h1>
-              <span className="text-muted-foreground hidden shrink-0 text-sm tabular-nums sm:inline">
-                {formatNumber(total, locale)} {t("codes")}
-              </span>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <Button
+                  aria-label={t("moreCodeActions")}
+                  size="icon"
+                  variant="ghost"
+                >
+                  <More aria-hidden />
+                </Button>
+              </div>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <NewCodeButton usage={SAMPLE_USAGE} />
-              <Button
-                aria-label={t("moreCodeActions")}
-                size="icon"
-                variant="outline"
-              >
-                <More aria-hidden />
-              </Button>
-            </div>
+            <UsageMeter usage={SAMPLE_USAGE} />
           </div>
-          <UsageMeter usage={SAMPLE_USAGE} />
 
           <div className="space-y-4">
             <CodesToolbar

@@ -5,6 +5,8 @@
 @import "@repo/design-system/styles/clean.css";
 /* The core's own public pages and widgets in that look, under .qx-clean. */
 @import "./clean-pages.css";
+/* Their motion: reveals, heading words, the header's glass, the stories' parts. */
+@import "./clean-motion.css";
 /* The pages on the way into an account (sign-in, invites, OAuth), in that look. */
 @import "./clean-account.css";
 /* The community's pages, in that look. */
@@ -17,6 +19,8 @@
 @import "./clean-account-settings.css";
 /* Workspace settings (under .qs-set, app/(app)/dashboard/[workspace]/settings/layout.tsx), on the app's frame. */
 @import "./clean-settings.css";
+/* The app's second pass (dashboard and settings, under .qa-calm): one primary, surfaces over lines, sentence case. */
+@import "./clean-calm.css";
 /* The self-hosted admin (/admin, under .qad), on the app's frame. */
 @import "./clean-admin.css";
 /* The playground editor in that look, both themes (layout B). */

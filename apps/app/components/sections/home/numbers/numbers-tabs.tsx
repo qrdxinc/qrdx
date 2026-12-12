@@ -22,9 +22,10 @@ import type { HomeNumber } from "@/lib/home-numbers/stats";
 //
 // - The rows are tabs (roving tabindex, arrow keys, Home/End); the big
 //   number on the right is their tab panel.
-// - The active row cycles every few seconds while the section is on screen,
-//   pausing while the pointer or focus is on the rows. Picking a row, or the
-//   pause button, stops it.
+// - The active row cycles every few seconds while the section is on screen.
+//   A pointer over a row shows it (the cycle goes on from there: no pause on
+//   hover, owner, 11 Dec); keyboard focus on the rows holds it. Picking a
+//   row, or the pause button, stops it.
 // - The numbers count up the first time the section scrolls into view.
 // - prefers-reduced-motion: no cycling, no count-up, no transitions.
 // - Screen readers get each final value (sr-only); the animated digits are
@@ -92,7 +93,6 @@ export function NumbersTabs({ items, intro, labelledBy }: NumbersTabsProps) {
   const [inView, setInView] = useState(false);
   /** Stopped by the pause button or by picking a row. */
   const [stopped, setStopped] = useState(false);
-  const [hovering, setHovering] = useState(false);
   const [focusWithin, setFocusWithin] = useState(false);
 
   useEffect(() => {
@@ -140,21 +140,17 @@ export function NumbersTabs({ items, intro, labelledBy }: NumbersTabsProps) {
 
   const canCycle = motionOk && items.length > 1;
   const cycling =
-    canCycle &&
-    !stopped &&
-    !hovering &&
-    !focusWithin &&
-    inView &&
-    progress >= 1;
+    canCycle && !stopped && !focusWithin && inView && progress >= 1;
 
+  // A full turn for whichever row became active, by the cycle or a pointer.
   useEffect(() => {
     if (!cycling) return;
-    const timer = setInterval(
-      () => setActive((index) => (index + 1) % items.length),
+    const timer = setTimeout(
+      () => setActive((active + 1) % items.length),
       CYCLE_MS,
     );
-    return () => clearInterval(timer);
-  }, [cycling, items.length]);
+    return () => clearTimeout(timer);
+  }, [cycling, active, items.length]);
 
   const pick = (index: number) => {
     setActive(index);
@@ -203,10 +199,11 @@ export function NumbersTabs({ items, intro, labelledBy }: NumbersTabsProps) {
           aria-orientation="vertical"
           aria-labelledby={labelledBy}
           onKeyDown={onKeyDown}
-          onFocus={() => setFocusWithin(true)}
+          onFocus={(event) => {
+            // Keyboard focus holds the cycle; a click picks a row anyway.
+            if (event.target.matches(":focus-visible")) setFocusWithin(true);
+          }}
           onBlur={onBlur}
-          onPointerEnter={mouseOnly(() => setHovering(true))}
-          onPointerLeave={mouseOnly(() => setHovering(false))}
           style={slider}
           className="relative grid auto-rows-fr"
         >

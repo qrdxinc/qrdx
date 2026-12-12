@@ -16,7 +16,7 @@ import {
 } from "@repo/design-system/components/ui/toggle-group";
 import { ArrowRight, GalleryAdd, Lock } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { SignInLink } from "@/components/auth/sign-in-link";
 import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { LocaleLink } from "@/components/i18n/locale-link";
@@ -75,12 +75,18 @@ interface AIArtStudioProps {
   configured: boolean;
   /** Monthly images per plan, from lib/plans (null = unlimited). */
   allowances: AIArtAllowances;
+  /** The result square's idle example (art-idle-story.tsx), until the visitor starts. */
+  idle?: ReactNode;
 }
 
 /** Variations a run starts with, when that many images are left. */
 const DEFAULT_VARIATIONS = 2;
 
-export function AIArtStudio({ configured, allowances }: AIArtStudioProps) {
+export function AIArtStudio({
+  configured,
+  allowances,
+  idle,
+}: AIArtStudioProps) {
   const t = useTranslations("aiArt.aiArtStudio");
   const tLooks = useTranslations("editor.art.artLooks");
   const openAuthDialog = useAuthStore((state) => state.openAuthDialog);
@@ -182,7 +188,7 @@ export function AIArtStudio({ configured, allowances }: AIArtStudioProps) {
   };
 
   return (
-    <div className="grid w-full gap-10 md:grid-cols-2">
+    <div className="grid w-full gap-10 md:grid-cols-2" data-art-studio="">
       <form
         className="flex flex-col gap-6"
         onSubmit={(event) => {
@@ -490,6 +496,7 @@ export function AIArtStudio({ configured, allowances }: AIArtStudioProps) {
       </form>
 
       <AIArtResultPanel
+        idle={idle}
         isGenerating={isGenerating}
         progress={progress}
         onLockSeed={

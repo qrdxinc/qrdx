@@ -25,6 +25,8 @@ interface CustomTextareaProps {
   isStreamingContent?: boolean;
   /** Placeholder ideas that rotate every few seconds while empty */
   placeholders?: string[];
+  /** Type each placeholder in, a character at a time (the public /ai page). */
+  typePlaceholders?: boolean;
 }
 
 export default function CustomTextarea({
@@ -39,11 +41,14 @@ export default function CustomTextarea({
   externalEditorContent,
   isStreamingContent = false,
   placeholders,
+  typePlaceholders = false,
 }: CustomTextareaProps) {
   const t = useTranslations("editor.customTextarea");
   const placeholderIndex = useRef(0);
   const placeholderList = useRef(placeholders);
   placeholderList.current = placeholders;
+  /** How much of the placeholder shows while it types (all of it otherwise). */
+  const placeholderChars = useRef(Number.POSITIVE_INFINITY);
   const editor = useEditor({
     immediatelyRender: false,
     editable: !disabled,
@@ -57,9 +62,11 @@ export default function CustomTextarea({
       }),
       Placeholder.configure({
         placeholder: () =>
-          placeholderList.current?.[
-            placeholderIndex.current % (placeholderList.current?.length || 1)
-          ] ?? t("describeYourTheme"),
+          (
+            placeholderList.current?.[
+              placeholderIndex.current % (placeholderList.current?.length || 1)
+            ] ?? t("describeYourTheme")
+          ).slice(0, placeholderChars.current),
         emptyEditorClass:
           "cursor-text before:content-[attr(data-placeholder)] before:absolute before:inset-x-1 before:top-1 before:opacity-50 before-pointer-events-none",
       }),
@@ -181,13 +188,43 @@ export default function CustomTextarea({
   useEffect(() => {
     if (!(editor && placeholders && placeholders.length > 1)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typePlaceholders) {
+      // Each idea types in (40 ms a character), stays 2 s, then the next;
+      // nothing moves while the prompt has text or the tab is hidden.
+      let timer: ReturnType<typeof setTimeout>;
+      const redraw = () =>
+        editor.view.dispatch(
+          editor.state.tr.setMeta("placeholder-rotate", true),
+        );
+      const step = () => {
+        if (editor.isDestroyed) return;
+        const list = placeholderList.current ?? [];
+        const full =
+          list[placeholderIndex.current % (list.length || 1)]?.length ?? 0;
+        if (!editor.isEmpty || document.hidden) {
+          timer = setTimeout(step, 1000);
+          return;
+        }
+        if (placeholderChars.current >= full) {
+          placeholderIndex.current += 1;
+          placeholderChars.current = 0;
+        } else placeholderChars.current += 1;
+        redraw();
+        timer = setTimeout(step, placeholderChars.current >= full ? 2000 : 40);
+      };
+      timer = setTimeout(step, 2000);
+      return () => {
+        clearTimeout(timer);
+        placeholderChars.current = Number.POSITIVE_INFINITY;
+      };
+    }
     const timer = setInterval(() => {
       if (!editor.isEmpty || editor.isDestroyed) return;
       placeholderIndex.current += 1;
       editor.view.dispatch(editor.state.tr.setMeta("placeholder-rotate", true));
     }, 3500);
     return () => clearInterval(timer);
-  }, [editor, placeholders]);
+  }, [editor, placeholders, typePlaceholders]);
 
   if (!editor) {
     return null;
