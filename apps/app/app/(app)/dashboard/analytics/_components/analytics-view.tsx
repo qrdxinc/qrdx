@@ -221,7 +221,7 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
           )}
       </div>
 
-      {/* One ruled grid: the figures, the trend, where and on what, when, then comparing codes. */}
+      {/* One grid: the figures, the trend leading, QR vs NFC, where and on what, when, then comparing codes. */}
       <div className="qd-grid" data-cols="2">
         <div className="qd-kpis qd-span">
           <Figure
@@ -249,17 +249,6 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
           />
         </div>
 
-        {/* NFC (feat/nfc) */}
-        <ScanSourceCard
-          className="qd-span"
-          description={
-            allTime
-              ? t("allCodesSince", { date: since })
-              : lastRangeText("allCodesLastDays", "allCodesLastYears")
-          }
-          sources={overview.sources}
-        />
-
         <PageSection
           className="qd-span"
           description={
@@ -277,6 +266,17 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
             <ScansChart data={overview.series} interval={overview.interval} />
           </div>
         </PageSection>
+
+        {/* NFC (feat/nfc) */}
+        <ScanSourceCard
+          className="qd-span"
+          description={
+            allTime
+              ? t("allCodesSince", { date: since })
+              : lastRangeText("allCodesLastDays", "allCodesLastYears")
+          }
+          sources={overview.sources}
+        />
 
         <PageSection size="sm" title={t("topCodes")}>
           <div>

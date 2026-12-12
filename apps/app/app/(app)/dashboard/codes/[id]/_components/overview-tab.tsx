@@ -40,7 +40,7 @@ function Stat({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="min-w-0 space-y-1 px-3 py-2 first:ps-0 last:pe-0">
+    <div className="min-w-0 space-y-1">
       <p className="text-muted-foreground text-xs">{label}</p>
       <div className="flex items-center gap-2">
         <p className="text-base font-semibold tabular-nums sm:text-lg">
@@ -144,8 +144,8 @@ export async function OverviewTabView({
         }
         title={t("scans")}
       >
-        {/* One ruled strip of figures. */}
-        <div className="grid grid-cols-3 divide-x">
+        {/* Three figures side by side, spaced, no rules between them. */}
+        <div className="grid grid-cols-3 gap-4">
           <Stat
             label={t("total")}
             value={formatNumber(code.scanCount, locale)}
@@ -162,8 +162,10 @@ export async function OverviewTabView({
       {/* NFC (feat/nfc) */}
       {nfc}
       <PageSection title={t("options")}>
+        {/* One panel of rows, like settings (styles/clean-calm.css .qc-opts):
+            what each option does on the left, its plan or tick at the right. */}
         <CodeOptionGrid
-          className="xl:grid-cols-3"
+          className="qc-opts gap-0 sm:grid-cols-1"
           hrefs={hrefs}
           kind={kind}
           plans={plans}

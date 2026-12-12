@@ -48,7 +48,11 @@ function Avatar({
   const [failed, setFailed] = useState<string | null>(null);
   const showImage = image && failed !== image;
   return (
-    <span className="bg-muted text-muted-foreground relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border text-lg font-medium select-none">
+    // A person's picture: a circle in the clean look too ([data-avatar]).
+    <span
+      className="bg-muted text-muted-foreground relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border text-lg font-medium select-none"
+      data-avatar=""
+    >
       {showImage ? (
         <img
           alt=""

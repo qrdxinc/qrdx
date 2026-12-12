@@ -151,8 +151,10 @@ export function UserProfileDropdown({
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            // In the app's top bar a 36px hairline square (styles/clean-app.css .qa-me).
+            // In the app's top bar a 36px hairline circle (styles/clean-app.css
+            // .qa-me); [data-avatar-frame] keeps it round in the clean look.
             className="qa-me relative isolate size-8 rounded-full"
+            data-avatar-frame=""
           >
             <Avatar className="size-8 rounded-full">
               <AvatarImage

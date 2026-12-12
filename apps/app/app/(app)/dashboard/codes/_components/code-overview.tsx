@@ -4,6 +4,7 @@ import { SUPPORT_EMAIL } from "@repo/config";
 import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import {
+  ArrowRight,
   ArrowSwapHorizontal,
   ExportSquare as ExternalLink,
   ColorSwatch as Palette,
@@ -34,7 +35,12 @@ const STATUS_NOTES = {
     "Disabled by QRdx: this code was turned off by moderation and does not redirect. Contact support if you think this is a mistake.",
 } as const;
 
-/** Title, status and actions of the code page, above its tabs. */
+/**
+ * The code page's summary, above its tabs (styles/clean-calm.css .qc-code):
+ * the code itself, its name and status, the short link it encodes (copy)
+ * and what it opens; Edit link is the screen's one filled button, Change
+ * type and the menu stay quiet.
+ */
 export function CodeHeader({ code }: { code: QrCodeView }) {
   const t = useTranslations("app.dashboard.codes.codeOverview");
   const tNotice = useTranslations("app.dashboard.codes.frozenNotice");
@@ -62,39 +68,70 @@ export function CodeHeader({ code }: { code: QrCodeView }) {
             : "items-start justify-between",
         )}
       >
-        <div className="min-w-0 space-y-1">
-          <div className="flex min-w-0 items-center gap-2">
-            <h1 className="qa-h1 truncate">
-              {code.title || displayUrl(code.destinationUrl)}
-            </h1>
-            <StatusBadge
-              ended={code.ended}
-              frozen={code.frozen}
-              held={code.heldForReview}
-              paused={code.paused}
-              status={code.status}
-            />
+        <div className="qc-code min-w-0">
+          <CodeQr
+            className="qc-code-qr"
+            style={code.style}
+            value={code.shortLink}
+          />
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <h1 className="qa-h1 truncate">
+                {code.title || displayUrl(code.destinationUrl)}
+              </h1>
+              <StatusBadge
+                ended={code.ended}
+                frozen={code.frozen}
+                held={code.heldForReview}
+                paused={code.paused}
+                status={code.status}
+              />
+            </div>
+            {/* The short link it encodes (copy beside it), then what it opens. */}
+            <dl className="qc-code-links">
+              <dt className="sr-only">{t("shortLinkEncodedInThe")}</dt>
+              <dd className="flex min-w-0 items-center gap-0.5">
+                <span className="qc-code-short truncate">
+                  {displayUrl(code.shortLink)}
+                </span>
+                <CopyButton
+                  className="size-7"
+                  successMessage={{ title: t("shortLinkCopied") }}
+                  textToCopy={code.shortLink}
+                />
+              </dd>
+              <dt className="sr-only">{t("opens")}</dt>
+              <dd className="flex min-w-0 items-center gap-1.5">
+                <ArrowRight
+                  aria-hidden
+                  className="text-muted-foreground size-3.5 shrink-0 rtl:-scale-x-100"
+                />
+                <a
+                  className="qc-code-dest truncate"
+                  href={code.destinationUrl}
+                  rel="noopener noreferrer nofollow"
+                  target="_blank"
+                  title={code.destinationUrl}
+                >
+                  {displayUrl(code.destinationUrl)}
+                </a>
+                <ExternalLink
+                  aria-hidden
+                  className="text-muted-foreground size-3.5 shrink-0"
+                />
+              </dd>
+            </dl>
           </div>
-          <p className="text-muted-foreground truncate font-mono text-[13px]">
-            {displayUrl(code.shortLink)}
-          </p>
         </div>
-        <div className="flex shrink-0 gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           {canEdit && (
-            <Button
-              onClick={() => openCodeBuilder({ mode: "edit", code })}
-              size="sm"
-            >
+            <Button onClick={() => openCodeBuilder({ mode: "edit", code })}>
               <Pencil />
               {t("editLink")}
             </Button>
           )}
           {canEdit && (
-            <Button
-              onClick={() => setChangingType(true)}
-              size="sm"
-              variant="outline"
-            >
+            <Button onClick={() => setChangingType(true)} variant="ghost">
               <ArrowSwapHorizontal />
               {t("changeType")}
             </Button>
@@ -174,52 +211,14 @@ export function CodeOverview({
   const canWrite = useCan("content.write");
 
   return (
-    // Phones: details, QR code, then the rest. Wide screens: the QR code
-    // sits in its own column beside everything else.
-    <div className="grid gap-6 lg:grid-cols-[1fr_280px] lg:grid-rows-[auto_1fr]">
-      <dl className="min-w-0 space-y-4 border-b pb-6 lg:col-start-1">
-        <div className="space-y-1">
-          <dt className="text-muted-foreground text-xs font-medium uppercase">
-            {t("shortLinkEncodedInThe")}
-          </dt>
-          <dd className="flex items-center gap-1">
-            <code className="bg-muted min-w-0 truncate rounded-md px-2 py-1 text-sm">
-              {code.shortLink}
-            </code>
-            <CopyButton
-              className="size-8"
-              successMessage={{ title: t("shortLinkCopied") }}
-              textToCopy={code.shortLink}
-            />
-          </dd>
-        </div>
-        <div className="space-y-1">
-          <dt className="text-muted-foreground text-xs font-medium uppercase">
-            {t("opens")}
-          </dt>
-          <dd>
-            <a
-              className="flex max-w-full items-start gap-1 text-sm hover:underline"
-              href={code.destinationUrl}
-              rel="noopener noreferrer nofollow"
-              target="_blank"
-              title={code.destinationUrl}
-            >
-              {/* A long address (a data link can run to five lines) shows
-                  its first two; the whole of it is the link and its title. */}
-              <span className="line-clamp-2 min-w-0 break-all">
-                {code.destinationUrl}
-              </span>
-              <ExternalLink className="text-muted-foreground mt-0.5 size-3.5 shrink-0" />
-            </a>
-          </dd>
-        </div>
-      </dl>
-
+    // Phones: the QR code with its downloads, then the rest. Wide screens:
+    // it sits in its own column beside everything else. The short link and
+    // what it opens are in the page's head (CodeHeader).
+    <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[1fr_280px] lg:grid-rows-[auto_1fr]">
       <div className="h-fit space-y-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        {/* The code's preview keeps its edge: the white quiet zone needs one on a dark page. */}
+        {/* The code's preview on a panel: its own quiet zone reads against it on either theme. */}
         <CodeQr
-          className="bg-muted/40 rounded-lg border p-3"
+          className="qc-panel p-4"
           style={code.style}
           value={code.shortLink}
         />
@@ -251,7 +250,9 @@ export function CodeOverview({
       </div>
 
       {children && (
-        <div className="min-w-0 space-y-8 lg:col-start-1">{children}</div>
+        <div className="min-w-0 space-y-10 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          {children}
+        </div>
       )}
     </div>
   );

@@ -18,10 +18,8 @@ export function UsageMeter({ usage }: { usage: CodeUsage }) {
   if (usage.limit === null) {
     return (
       <p className="text-muted-foreground text-sm">
-        {t("unlimitedUsage", {
-          count: usage.used,
-          plan: PLAN_NAMES[usage.plan],
-        })}
+        {/* The count is by the title (CodesHeader); this line is the plan. */}
+        {t("unlimitedPlan", { plan: PLAN_NAMES[usage.plan] })}
       </p>
     );
   }

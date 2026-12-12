@@ -234,9 +234,28 @@
   [class*="rounded"]:not(
     .animate-spin,
     [data-device],
-    [data-device] :not(.lp-root, .lp-root *)
+    [data-device] :not(.lp-root, .lp-root *),
+    [data-avatar],
+    [data-avatar] *,
+    [data-avatar-frame]
   ) {
   border-radius: 0;
+}
+
+/* The one exception: a person's picture is a circle (the account avatar, community makers; facehash's Avatar marks its
+   root [data-avatar]), and so is what's drawn round it, marked [data-avatar-frame] (the account button's frame, its
+   ring, hover fill and focus outline). A square photo is clipped to the circle. Workspace logos and everything else
+   stay square. */
+:is(.qx-clean, :root:has(.qx-clean)) :is([data-avatar], [data-avatar-frame]) {
+  border-radius: 9999px;
+}
+:is(.qx-clean, :root:has(.qx-clean)) [data-avatar] {
+  overflow: hidden;
+}
+:is(.qx-clean, :root:has(.qx-clean))
+  [data-avatar]
+  :is([data-avatar-image], [data-avatar-fallback]) {
+  border-radius: inherit;
 }
 
 /* A hosted page shown inside a clean page (.lp-root: on a device's screen, the community's previews, the page

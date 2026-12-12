@@ -219,9 +219,18 @@ export function CodesToolbar({
   );
 
   return (
-    <div className="space-y-2">
+    // One compact bar (styles/clean-calm.css .qc-bar): search leads, Filter
+    // and Display sit quiet at the end, the filters in use as chips under it.
+    <div className="qc-bar space-y-2">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="flex gap-2">
+        <ListSearch
+          className="flex-1 sm:max-w-sm"
+          label={t("searchCodes")}
+          onSearch={(q) => go({ q }, true)}
+          placeholder={t("searchTitleLinkNotesOr")}
+          value={filters.q}
+        />
+        <div className="flex gap-1 sm:ms-auto">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline">
@@ -396,13 +405,6 @@ export function CodesToolbar({
             </Button>
           )}
         </div>
-        <ListSearch
-          className="flex-1 sm:ms-auto sm:max-w-sm"
-          label={t("searchCodes")}
-          onSearch={(q) => go({ q }, true)}
-          placeholder={t("searchTitleLinkNotesOr")}
-          value={filters.q}
-        />
       </div>
 
       {activeCount > 0 && (

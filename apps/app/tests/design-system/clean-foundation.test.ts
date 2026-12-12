@@ -102,9 +102,10 @@ describe("clean.css", () => {
     ]) {
       expect(css).toContain(token);
     }
-    // Square everywhere but a spinner and a device's own frame
+    // Square everywhere but a spinner, a device's own frame and a person's
+    // picture (an avatar and what's drawn round it are circles)
     expect(css.replace(/\s+/g, " ")).toContain(
-      '[class*="rounded"]:not( .animate-spin, [data-device], [data-device] :not(.lp-root, .lp-root *) ) { border-radius: 0; }',
+      '[class*="rounded"]:not( .animate-spin, [data-device], [data-device] :not(.lp-root, .lp-root *), [data-avatar], [data-avatar] *, [data-avatar-frame] ) { border-radius: 0; }',
     );
   });
 
