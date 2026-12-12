@@ -718,11 +718,13 @@ export const JOBS: Job[] = [
       await page.fill("Email", "sam@harborlane.example");
       await page.pause(300);
     },
+    // The Pending invitations section follows it (one invitation in the seed).
     capture: {
       kind: "element",
       find: "section",
       name: "Invite people",
       margin: 16,
+      below: 176,
     },
   },
   {
@@ -1364,7 +1366,7 @@ export const JOBS: Job[] = [
     id: "workspace-danger-zone",
     look: "window",
     title: "Leaving or deleting a workspace",
-    alt: "The Danger zone at the bottom of a workspace's General settings for its only owner: the note to make another member an owner before leaving, and the Delete workspace button.",
+    alt: "The Danger zone at the bottom of a workspace's General settings for its only owner: Leave workspace, with the note to make another member an owner first, and Delete workspace, with what deleting does and its button.",
     pages: ["/docs/help/teams/seats"],
     route: "{ws}/settings",
     steps: async (page) => {
