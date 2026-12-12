@@ -1669,7 +1669,7 @@ export const JOBS: Job[] = [
     kind: "clip",
     id: "first-code",
     title: "Making a first code in the playground",
-    alt: "In the playground, a website address is typed in, the live preview becomes a real code, a style is picked and the Download button is opened.",
+    alt: "In the playground, a website address is typed in and the live preview becomes a real code, Continue to design opens the styles, two styles are tried, and Download PNG opens the download dialog.",
     pages: [
       "/docs/help/getting-started/first-qr-code",
       "/docs/getting-started",
@@ -1690,11 +1690,14 @@ export const JOBS: Job[] = [
       await page.pointerClick("label", "Website address");
       await page.type("example.com/menu");
       await page.pause(1400);
+      // The three steps in order: the Design step's styles, then the download.
+      await page.click("button", "Continue to design", { exact: true });
+      await page.pause(1200);
       await page.click("button", "Apply the Harbor style");
       await page.pause(1600);
       await page.click("button", "Apply the Modern style");
       await page.pause(1600);
-      await page.click("button", "Download", { exact: true });
+      await page.click("button", "Download PNG", { exact: true });
       await page.pause(2200);
     },
     tail: 1.5,
@@ -1734,7 +1737,6 @@ export const JOBS: Job[] = [
       await waitDialog(page);
       await page.pause(900);
       await page.pointerClick("label", "Destination URL");
-      await page.press("a");
       await page.evaluate(
         `() => { const el = document.activeElement; if (el && "select" in el) el.select(); return true; }`,
       );

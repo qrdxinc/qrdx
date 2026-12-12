@@ -73,6 +73,8 @@ export class Browser {
   readonly ws: string;
   private motion = false;
   private theme: Theme = "light";
+  /** The init script that stores the theme before each page's own scripts run. */
+  private themeScript?: string;
 
   readonly driver: Driver;
 
@@ -164,11 +166,27 @@ export class Browser {
   /**
    * Light or dark: the OS preference, and the theme picked the way a person
    * picks it (next-themes' stored choice, as Preferences saves it), because
-   * the signed-in app starts dark whatever the OS says. The open page is told
-   * through a storage event, so it switches in place.
+   * the signed-in app starts dark whatever the OS says. Every page opened
+   * from now on starts in it (an init script, so the first paint is right
+   * even after a job clears storage), and the open page is told through a
+   * storage event, so it switches in place.
    */
   async setTheme(theme: Theme): Promise<void> {
     this.theme = theme;
+    if (this.themeScript) {
+      await this.page.cdp
+        .send("Page.removeScriptToEvaluateOnNewDocument", {
+          identifier: this.themeScript,
+        })
+        .catch(() => undefined);
+    }
+    const { identifier } = (await this.page.cdp.send(
+      "Page.addScriptToEvaluateOnNewDocument",
+      {
+        source: `try { localStorage.setItem("theme", ${JSON.stringify(theme)}); } catch {}`,
+      },
+    )) as { identifier: string };
+    this.themeScript = identifier;
     await this.page
       .evaluate(
         `(theme) => { try { localStorage.setItem("theme", theme); window.dispatchEvent(new StorageEvent("storage", { key: "theme", newValue: theme })); } catch {} return true; }`,

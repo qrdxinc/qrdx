@@ -63,7 +63,7 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 14.8,
+    "seconds": 14.7,
     "alt": "In a code's Settings tab, Add rule opens the Start from menu, the Country template is picked, and the new rule's country codes and destination are typed in, with Save rules ready.",
     "title": "Adding a routing rule",
     "pages": ["/docs/help/dynamic-codes/routing", "/docs/smart-routing"],
@@ -160,7 +160,7 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 13.8,
+    "seconds": 10.5,
     "alt": "On a dynamic code's page, Edit link is opened, the destination address is replaced with a new one and the change is saved; the printed code stays the same.",
     "title": "Changing a printed code's destination",
     "pages": [
@@ -299,7 +299,7 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 11.7,
+    "seconds": 12,
     "alt": "On the Pages & forms list, New page opens the page types, Menu is chosen, the Café starting point is kept, the page is named Spring menu and Create page opens the editor with the page's blocks and its phone preview.",
     "title": "Creating a page from a template",
     "pages": [
@@ -431,8 +431,8 @@
     },
     "width": 1440,
     "height": 900,
-    "seconds": 13.3,
-    "alt": "In the playground, a website address is typed in, the live preview becomes a real code, a style is picked and the Download button is opened.",
+    "seconds": 13,
+    "alt": "In the playground, a website address is typed in and the live preview becomes a real code, Continue to design opens the styles, two styles are tried, and Download PNG opens the download dialog.",
     "title": "Making a first code in the playground",
     "pages": [
       "/docs/help/getting-started/first-qr-code",
