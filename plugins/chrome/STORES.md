@@ -1,6 +1,6 @@
 # Store listings
 
-What each extension store asks for, filled in for QRdx. One build serves every store: `bun run --filter @qrdx/chrome-extension package` writes the packages to `release/` (see [README](README.md#store-packages)). The privacy policy for every store is [README.md#privacy](README.md#privacy).
+What each extension store asks for, filled in for QRdx. One build serves every browser store: `bun run --filter @qrdx/chrome-extension package` writes the packages to `release/` (see [README](README.md#store-packages)). Safari's package for the Mac App Store is a Mac app built from [`plugins/safari`](../safari/README.md) around the same extension. The privacy policy for every store is [README.md#privacy](README.md#privacy).
 
 Requirements were checked on 12 December 2026 against each store's own documentation, linked in each section. Stores change their forms; check the dashboard against this page when submitting.
 
@@ -143,3 +143,25 @@ Packages: `qrdx-firefox-<version>.zip` (built from `dist-firefox/`) and `qrdx-fi
 > QRdx draws QR codes locally with the bundled qrdx library (MIT, https://github.com/qrdxinc/qrdx/tree/main/packages/qrdx) and React. popup.js and background.js are bundled and minified with tsup (esbuild); the attached source package rebuilds them byte for byte (see its README.md: bun install --frozen-lockfile, then two build commands). The two UNSAFE_VAR_ASSIGNMENT warnings are in React DOM's handler for its dangerouslySetInnerHTML prop; neither the extension nor qrdx passes that prop. The Android min-version warning is expected: the add-on is not offered for Android. No account, no network requests, no data collected.
 
 Sources: [Submitting an add-on](https://extensionworkshop.com/documentation/publish/submitting-an-add-on/), [Source code submission](https://extensionworkshop.com/documentation/publish/source-code-submission/), [Built-in data collection consent](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/), [Version compatibility](https://extensionworkshop.com/documentation/publish/version-compatibility/), [Create an appealing listing](https://extensionworkshop.com/documentation/develop/create-an-appealing-listing/), categories from the [AMO API](https://addons.mozilla.org/api/v5/addons/categories/).
+
+## Mac App Store (Safari)
+
+Not listed yet. Safari extensions ship inside a Mac app, so this is an app listing in App Store Connect, not an extension store: `plugins/safari` wraps the same extension in the app `dev.qrdx.QRdx` (extension `dev.qrdx.QRdx.Extension`), macOS 13 and Safari 17 or later. It needs an Apple Developer Program membership and an App Store Connect app record first. Then `plugins/safari/scripts/archive.sh <TEAM_ID> upload` archives, signs and uploads it ([Safari README](../safari/README.md#mac-app-store)). The listing copy is in that README, under "Listing copy"; the screenshots for 0.0.4 are in `~/Downloads/qrdx-extension-stores-0.0.4/mac-app-store/`.
+
+| Field | Requirement | QRdx |
+|---|---|---|
+| Name | 2 to 30 characters | QRdx — QR code for this page |
+| Subtitle | At most 30 characters | Styled QR codes in Safari |
+| Promotional text | At most 170 characters | Safari README |
+| Description | At most 4,000 characters | Safari README (the shared copy, plus how to turn the extension on) |
+| Keywords | At most 100 bytes; no other apps' or companies' names | Safari README |
+| Screenshots | Mac: 1 to 10, 16:10 at 1280 × 800, 1440 × 900, 2560 × 1600 or 2880 × 1800 | `screenshot-1` … `screenshot-4` (2560 × 1600) |
+| Category | Primary and secondary; the primary should match the app's category in Xcode | Utilities (the app's `LSApplicationCategoryType`) |
+| Support URL | Must lead to contact details | https://qrdx.dev/support |
+| Privacy policy URL | Required for macOS apps | https://github.com/qrdxinc/qrdx/blob/main/plugins/chrome/README.md#privacy (covers Safari and the Mac app) |
+| App Privacy | Data types collected | Data Not Collected; no tracking (the app and the extension carry a privacy manifest saying so) |
+| Copyright | Year and owner; App Store Connect adds the © | 2026 QRdx |
+| Age rating | Questionnaire | Every answer "None" or "No" (4+) |
+| Price | | Free |
+
+Sources: [App information](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information), [Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information), [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications).

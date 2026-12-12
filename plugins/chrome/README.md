@@ -1,6 +1,6 @@
 # QRdx browser extension
 
-A Manifest V3 extension that shows a styled QR code for the current tab, any link, image or selected text. It is built with the [`qrdx`](../../packages/qrdx) library and runs entirely in the browser. One source builds it for Chrome, Microsoft Edge, Brave, Opera and Firefox.
+A Manifest V3 extension that shows a styled QR code for the current tab, any link, image or selected text. It is built with the [`qrdx`](../../packages/qrdx) library and runs entirely in the browser. One source builds it for Chrome, Microsoft Edge, Brave, Opera and Firefox, and for Safari on a Mac, where it comes inside a small Mac app ([`plugins/safari`](../safari/README.md)).
 
 - Popup: QR code for the current tab's URL (editable), 12 style presets taken from the QRdx playground, foreground and background colors, export size (256 to 2048 px).
 - Actions: Download PNG, Download SVG, Copy image (PNG), Open in QRdx (opens the qrdx.dev playground with the code's web address filled in).
@@ -15,6 +15,8 @@ A Manifest V3 extension that shows a styled QR code for the current tab, any lin
 **Microsoft Edge and Opera:** QRdx isn't in their own stores yet. Open the same [Chrome Web Store listing](https://chromewebstore.google.com/detail/bpepiomjdoicpmbihlohodghdglkhicc): Edge shows **Add to Chrome** and Opera shows **Add to Opera**.
 
 **Firefox:** not on addons.mozilla.org yet. Load it from source (below); Firefox keeps a temporary add-on until it restarts.
+
+**Safari on a Mac:** not on the Mac App Store yet. Build [`plugins/safari`](../safari/README.md) until the Mac App Store listing is live (macOS 13 and Safari 17 or later; building needs Xcode 27). Without an Apple Developer signature, Safari shows the build only while Settings > Developer > "Allow unsigned extensions" is on.
 
 Other Chromium browsers that install from the Chrome Web Store, such as Vivaldi and Arc, get the same build; we haven't tested it in them.
 
@@ -75,11 +77,11 @@ What each store asks for, and the listing copy: [STORES.md](STORES.md).
 
 There are no host permissions and no content scripts.
 
-When you use a context-menu item, the extension opens its popup with `action.openPopup()` (Chrome 127+, Firefox 109+). If the browser can't open the popup, it opens the same page in a small window instead.
+When you use a context-menu item, the extension opens its popup with `action.openPopup()` (Chrome 127+, Firefox 109+, Safari 16+). If the browser can't open the popup, it opens the same page in a small window instead. Safari forgets extension menus when it quits, so the extension also makes them each time the browser starts.
 
 ## Privacy
 
-No data leaves your browser. QR codes are drawn locally by the bundled `qrdx` library; the extension makes no network requests, has no analytics and no account. Your last style is stored in the browser's extension storage (`storage.local`) on this device only (not synced). The page URL, link, image address or selected text you turn into a QR code is never sent anywhere. "Open in QRdx" opens the playground at https://qrdx.dev/playground in a new tab, only when you click it. The link names the browser the extension runs in (for example `ref=firefox-extension`) so QRdx can count visits from each one; nothing else about you goes with it. When the code holds a web address (http or https, without a user name or password), the address is passed after a `#` in the link: browsers never send that part to a server, and the playground reads it on your device, fills it in and removes it from the address bar. Selected text and anything else that isn't a web address are never passed. This is the same in every browser.
+No data leaves your browser. QR codes are drawn locally by the bundled `qrdx` library; the extension makes no network requests, has no analytics and no account. Your last style is stored in the browser's extension storage (`storage.local`) on this device only (not synced). The page URL, link, image address or selected text you turn into a QR code is never sent anywhere. "Open in QRdx" opens the playground at https://qrdx.dev/playground in a new tab, only when you click it. The link names the browser the extension runs in (for example `ref=firefox-extension`) so QRdx can count visits from each one; nothing else about you goes with it. When the code holds a web address (http or https, without a user name or password), the address is passed after a `#` in the link: browsers never send that part to a server, and the playground reads it on your device, fills it in and removes it from the address bar. Selected text and anything else that isn't a web address are never passed. This is the same in every browser, Safari included (`ref=safari-extension`). In Safari the extension comes inside a small Mac app that only shows whether the extension is on and opens Safari's settings; the app makes no network requests and collects nothing.
 
 ## Icons
 
