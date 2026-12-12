@@ -501,7 +501,7 @@ export class Browser {
           .waitFor(
             `() => {
             const text = document.body.innerText;
-            if (/Checking scan|Loading…|Loading...|Saving…/.test(text)) return false;
+            if (/Checking scan|Loading…|Loading...|Saving…/i.test(text)) return false;
             return !document.querySelector('[aria-busy="true"]');
           }`,
             { timeout },

@@ -160,6 +160,9 @@ async function runShot(browser: Browser, job: ShotJob): Promise<ShotEntry> {
   for (const theme of THEMES) {
     await browser.setTheme(theme);
     await browser.settle(theme === "dark" ? 500 : 150);
+    // A theme switch redraws what follows it (the playground checks its
+    // scan score again): wait for that too.
+    await browser.driver.waitQuiet();
     await browser.showProductionOrigin();
     const png = await browser.screenshot();
     if (RAW_DIR) {
