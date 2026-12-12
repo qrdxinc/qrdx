@@ -1635,10 +1635,6 @@
     "source": "3995ccf3a5df",
     "status": "machine"
   },
-  "scan.readsDescription": {
-    "source": "f265f19658c9",
-    "status": "machine"
-  },
   "scan.formatQr": {
     "source": "2c24d35a117c",
     "status": "machine"
@@ -4097,10 +4093,6 @@
   },
   "mcp.toolsTitle": {
     "source": "c4478822cc5c",
-    "status": "machine"
-  },
-  "mcp.toolsDescription": {
-    "source": "dc41c7876802",
     "status": "machine"
   },
   "mcp.toolNoKey": {

@@ -5,6 +5,8 @@
 @import "@repo/design-system/styles/clean.css";
 /* The core's own public pages and widgets in that look, under .qx-clean. */
 @import "./clean-pages.css";
+/* Their motion: reveals, heading words, the header's glass, the stories' parts. */
+@import "./clean-motion.css";
 /* The pages on the way into an account (sign-in, invites, OAuth), in that look. */
 @import "./clean-account.css";
 /* The community's pages, in that look. */

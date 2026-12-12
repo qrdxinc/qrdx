@@ -21,7 +21,7 @@ import {
   Warning2,
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { AIArtRun } from "./ai-art-run";
 import { type AIArtVariant, ART_PRINT_SIZE, ART_QR_VISIBILITY } from "./config";
 import {
@@ -46,7 +46,16 @@ interface AIArtResultPanelProps {
   onRetryClearer: (variant: AIArtVariant) => void;
   /** Unset when the art model ignores seeds: there's nothing to lock */
   onLockSeed?: (seed: number) => void;
+  /**
+   * What the empty square shows until the visitor types or picks anything
+   * in the studio (the page's idle example); the plain message after that.
+   */
+  idle?: ReactNode;
 }
+
+/** Controls whose use means the visitor has taken the studio over. */
+const STUDIO_CONTROLS =
+  'button, input, textarea, select, label, [role="option"], [role="radio"], [role="tab"], [role="slider"]';
 
 export function AIArtResultPanel({
   result,
@@ -55,8 +64,35 @@ export function AIArtResultPanel({
   pendingVariations,
   onRetryClearer,
   onLockSeed,
+  idle,
 }: AIArtResultPanelProps) {
   const t = useTranslations("aiArt.aiArtResult");
+  const square = useRef<HTMLDivElement>(null);
+  const [touched, setTouched] = useState(false);
+
+  // The idle example goes for good at the first sign of the visitor at work.
+  useEffect(() => {
+    if (!idle || touched) return;
+    const studio = square.current?.closest("[data-art-studio]");
+    if (!studio) return;
+    const take = (event: Event) => {
+      if (event.type === "input") setTouched(true);
+      else if (
+        event.target instanceof Element &&
+        event.target.closest(STUDIO_CONTROLS)
+      ) {
+        setTouched(true);
+      }
+    };
+    studio.addEventListener("input", take);
+    studio.addEventListener("pointerdown", take);
+    studio.addEventListener("keydown", take);
+    return () => {
+      studio.removeEventListener("input", take);
+      studio.removeEventListener("pointerdown", take);
+      studio.removeEventListener("keydown", take);
+    };
+  }, [idle, touched]);
   const [checks, setChecks] = useState<(ScanCheckResult | undefined)[]>([]);
   const [selected, setSelected] = useState(0);
   const [preparingPrint, setPreparingPrint] = useState(false);
@@ -125,7 +161,10 @@ export function AIArtResultPanel({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="bg-muted relative aspect-square w-full overflow-hidden rounded-xl border">
+      <div
+        className="bg-muted relative aspect-square w-full overflow-hidden rounded-xl border"
+        ref={square}
+      >
         {variant && result ? (
           <img
             alt={t("aiGeneratedQrCodeArtwork", { text: result.text })}
@@ -134,6 +173,8 @@ export function AIArtResultPanel({
             src={variant.imageUrl}
             width={variant.width}
           />
+        ) : idle && !touched && !isGenerating ? (
+          idle
         ) : (
           <div className="text-muted-foreground flex size-full flex-col items-center justify-center gap-2 p-6 text-center text-sm">
             <Gallery className="size-8" />

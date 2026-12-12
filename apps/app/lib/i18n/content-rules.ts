@@ -35,7 +35,7 @@ export const INTEGRATION_RULES: ContentRules = {
 
 /** The /mcp page: tool names are what assistants call; client names and code stay. */
 export const MCP_RULES: ContentRules = {
-  skip: ["name", "file", "code", "language", "href"],
+  skip: ["name", "group", "file", "code", "language", "href"],
 };
 
 /**
