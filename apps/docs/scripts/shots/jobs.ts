@@ -6,6 +6,9 @@
 //
 // Ids are what pages write in <Shot id="…" />. Keep them stable: renaming
 // one breaks every page that uses it (the build says which).
+import { CANONICAL_ORIGIN } from "@repo/config";
+import { toSVGString } from "qrdx/core";
+import { requestSignInCode } from "./browser";
 import type { Driver, Job } from "./types";
 
 /** The open dialog, whatever its title. */
@@ -32,6 +35,19 @@ async function waitDialog(page: Driver) {
   await page.pause(400);
 }
 
+/** Scrolls the panel so a Design group's row is at its top, with the controls under it in view. */
+async function groupToTop(page: Driver, name: string) {
+  await page.evaluate(
+    `(name) => { const n = window.__e2e.norm(name); const row = window.__e2e.all("button").find((b) => b.hasAttribute("aria-expanded") && window.__e2e.name(b).startsWith(n)); if (!row) throw new Error("No group " + name); row.scrollIntoView({ block: "start", behavior: "instant" }); return true; }`,
+    name,
+  );
+  await page.pause(300);
+}
+
+/** The playground's Design step (the step tabs are Content, Design and Download). */
+const designStep = (page: Driver) =>
+  page.click("tab", "design", { exact: true });
+
 /** The playground with a real link typed in, so the preview is a real code. */
 async function playgroundWithLink(page: Driver) {
   await page.waitFor(
@@ -43,7 +59,7 @@ async function playgroundWithLink(page: Driver) {
   await page.waitQuiet();
 }
 
-/** Opens a section of the Design tab (its row is a button named after it) unless it is open already. */
+/** Opens a group of the Design step's Fine-tune list (its row is a button named after it) unless it is open already. */
 async function openDesignSection(page: Driver, inside: string, name: string) {
   const open = await page.evaluate<boolean>(
     `(text) => document.body.innerText.includes(text)`,
@@ -58,6 +74,43 @@ async function openDesignSection(page: Driver, inside: string, name: string) {
   }
   await page.waitText(inside);
   await page.pause(500);
+}
+
+/**
+ * A code that encodes a page's own address: here that's the capture server,
+ * which no reader can open. Drawn again by the engine for the same path on
+ * qrdx.dev, in the app's stored default design (storedStyleDefaults in
+ * apps/app/config/qr.ts), in place of the code next to `caption`.
+ */
+async function codeOnQrdx(page: Driver, caption: string, path: string) {
+  const svg = toSVGString({
+    value: `${CANONICAL_ORIGIN}${path.replaceAll("{ws}", page.ws)}`,
+    size: 160,
+    bgColor: "#ffffff",
+    fgColor: "#000000",
+    eyeColor: "#000000",
+    dotColor: "#000000",
+    bodyPattern: "circle",
+    cornerEyePattern: "gear",
+    cornerEyeDotPattern: "circle",
+    level: "Q",
+  });
+  await page.evaluate(
+    `(caption, markup) => {
+      const label = window.__e2e.byText(caption);
+      const old = label && (label.closest("figure") ?? label.parentElement).querySelector("svg");
+      if (!old) throw new Error("No code next to " + caption);
+      const next = new DOMParser().parseFromString(markup, "image/svg+xml").documentElement;
+      for (const name of ["class", "style", "role", "aria-label"]) if (old.hasAttribute(name)) next.setAttribute(name, old.getAttribute(name));
+      next.removeAttribute("width");
+      next.removeAttribute("height");
+      old.replaceWith(next);
+      return true;
+    }`,
+    caption,
+    svg,
+  );
+  await page.pause(200);
 }
 
 export const JOBS: Job[] = [
@@ -79,7 +132,7 @@ export const JOBS: Job[] = [
     id: "playground-content",
     look: "window",
     title: "The playground with a link typed in",
-    alt: "The QRdx playground: the Content tab on the left with a website address filled in, the Static or Dynamic choice under it and a row of styles to start from, and the live QR code preview on the right.",
+    alt: "The QRdx playground's Content step: the type of code with URL picked among Wi-Fi, Contact and other types, the website address filled in, the Static or Dynamic choice under it, and the live QR code preview on the right.",
     pages: [
       "/docs/help/getting-started/first-qr-code",
       "/docs/getting-started",
@@ -102,8 +155,8 @@ export const JOBS: Job[] = [
     viewport: TALL,
     steps: async (page) => {
       await playgroundWithLink(page);
-      // The whole "QR code type" card is the button that opens the picker.
-      await page.click("button", "QR code type");
+      // "More types", after the type tiles, opens the picker.
+      await page.click("button", "More types", { exact: true });
       await waitDialog(page);
     },
     focus: DIALOG,
@@ -112,19 +165,19 @@ export const JOBS: Job[] = [
     kind: "shot",
     id: "playground-design",
     look: "window",
-    title: "The Design tab of the playground",
-    alt: "The Design tab of the playground: colors, body and eye pattern choices and the logo controls on the left, the styled QR code preview on the right.",
+    title: "The Design step of the playground",
+    alt: "The Design step of the playground: a grid of styles to pick a look from, Describe a look for an AI design, and the Fine-tune groups (Dots and eyes, Colors, Logo, Frame and label), with the styled QR code preview on the right.",
     pages: [
       "/docs/help/designing/colors-and-contrast",
       "/docs/features/patterns",
       "/docs/features/colors-gradients",
     ],
     route: "/playground",
-    // Tall enough for the Eyes and Logo rows under the Dots section.
+    // Tall enough for the Fine-tune groups under the styles.
     viewport: TALL,
     steps: async (page) => {
       await playgroundWithLink(page);
-      await page.click("tab", "design", { exact: true });
+      await designStep(page);
       await page.pause(600);
     },
   },
@@ -132,14 +185,15 @@ export const JOBS: Job[] = [
     kind: "shot",
     id: "design-colors",
     look: "window",
-    title: "The Colors section of the Design tab",
-    alt: "The Design tab of the playground with the Colors section open: background, foreground, eye and dot colors with their hex values, a row of ready-made palettes under them, and the code in those colors on the right.",
+    title: "The Colors group of the Design step",
+    alt: "The Design step of the playground with the Colors group open: background, foreground, eye and dot colors with their hex values, a row of ready-made palettes under them, and the code in those colors on the right.",
     pages: ["/docs/help/designing/colors-and-contrast"],
     route: "/playground",
     steps: async (page) => {
       await playgroundWithLink(page);
-      await page.click("tab", "design", { exact: true });
-      await page.pause(600);
+      await designStep(page);
+      await page.pause(400);
+      await openDesignSection(page, "Contrast Checker", "Colors");
     },
   },
   {
@@ -147,14 +201,13 @@ export const JOBS: Job[] = [
     id: "design-logo",
     look: "window",
     title: "A logo in the center of the code",
-    alt: "The Design tab of the playground after a quick icon is picked as the logo: the Logo row reads Wi-Fi icon, a Logo options row sits under it, and the icon is in the middle of the code on the right with the modules behind it cleared.",
+    alt: "The Logo group of the playground's Design step after a quick icon is picked: Logo in the center switched on, the Wi-Fi icon picked among the quick icons, brand logos and Upload your logo, the logo options under them, and the icon in the middle of the code on the right with the modules behind it cleared.",
     pages: ["/docs/help/designing/logos"],
     route: "/playground",
-    // Tall enough for the Logo and Logo options rows under the Dots section.
     viewport: TALL,
     steps: async (page) => {
       await playgroundWithLink(page);
-      await page.click("tab", "design", { exact: true });
+      await designStep(page);
       await page.pause(400);
       await openDesignSection(page, "Logo in the center", "Logo");
       // A quick icon as the logo, then the switch if picking one left it off.
@@ -163,10 +216,8 @@ export const JOBS: Job[] = [
       await page.evaluate(
         `() => { const toggle = window.__e2e.byLabel("Logo in the center"); if (toggle && toggle.getAttribute("aria-checked") !== "true") window.__e2e.click(toggle); return true; }`,
       );
-      // The panel from its top, so the Logo row and its options are in view whole.
-      await page.evaluate(
-        `() => { let node = window.__e2e.byText("Logo options"); for (; node; node = node.parentElement) node.scrollTop = 0; return true; }`,
-      );
+      // The Logo group at the top of the panel, its controls in view.
+      await groupToTop(page, "Logo");
       await page.pause(1200);
       await page.waitQuiet(15_000);
     },
@@ -174,42 +225,43 @@ export const JOBS: Job[] = [
   {
     kind: "shot",
     id: "design-frame",
-    look: "focus",
+    look: "window",
     title: "Picking a frame and its label",
-    alt: "The Frame picker of the playground's Design tab: the frame in use, Banner, at the top, a search field with Upload SVG beside it, the groups of frames, and the frames themselves as tiles.",
+    alt: "The Frame and label group of the playground's Design step: the frame in use, Banner, a search field with Upload SVG beside it, the groups of frames and the frames as tiles, then the label, Scan for menu, with ready-made labels and the frame and text colors; the framed code on the right.",
     pages: ["/docs/help/designing/frames"],
     route: "/playground",
     viewport: TALL,
     steps: async (page) => {
       await playgroundWithLink(page);
-      await page.click("tab", "design", { exact: true });
+      await designStep(page);
       await page.pause(400);
-      await openDesignSection(page, "Upload SVG", "Frame");
+      await openDesignSection(page, "Upload SVG", "Frame and label");
       await page.click("button", "Banner", { exact: true });
       await page.pause(500);
       await page.click("button", "Scan for menu", { exact: true });
       await page.pause(800);
-      // Back to the top of the picker's list: the frame picked and the groups.
-      await page.evaluate(
-        `() => { for (const node of document.querySelectorAll('[role="dialog"] *')) if (node.scrollTop > 0) node.scrollTop = 0; return true; }`,
-      );
-      await page.pause(600);
+      // The group from its row: the frame picked, the search and the groups of frames.
+      await groupToTop(page, "Frame and label");
       await page.waitQuiet(15_000);
     },
-    focus: { ...DIALOG, margin: 220 },
   },
   {
     kind: "shot",
     id: "playground-art",
     look: "window",
-    title: "The Art tab of the playground",
-    alt: "The Art tab of the playground, where a prompt or a picture turns the code into AI artwork while it stays scannable.",
+    title: "AI art in the playground",
+    alt: "The Picture in the code group of the playground's Design step with AI art picked: the Code, Scene and Photo modes and a gallery of styles that write the prompt, where a prompt turns the code into AI artwork while it stays scannable.",
     pages: ["/docs/help/designing/art", "/docs/features/art-qr"],
     route: "/playground",
+    viewport: TALL,
     steps: async (page) => {
       await playgroundWithLink(page);
-      await page.click("tab", "art", { exact: true });
-      await page.pause(600);
+      await designStep(page);
+      await page.pause(400);
+      await openDesignSection(page, "Image QR", "Picture in the code");
+      await page.click("button", "AI art", { exact: true });
+      await page.pause(800);
+      await groupToTop(page, "Picture in the code");
     },
   },
   {
@@ -223,6 +275,9 @@ export const JOBS: Job[] = [
     viewport: TALL,
     steps: async (page) => {
       await playgroundWithLink(page);
+      // The styles open the Design step; Browse all is beside them.
+      await designStep(page);
+      await page.pause(400);
       await page.click("button", "Browse all");
       await waitDialog(page);
     },
@@ -241,7 +296,8 @@ export const JOBS: Job[] = [
     route: "/playground",
     steps: async (page) => {
       await playgroundWithLink(page);
-      await page.click("button", "Download", { exact: true });
+      // The editor's main action, named after the chosen format.
+      await page.click("button", "Download PNG", { exact: true });
       await waitDialog(page);
     },
     focus: DIALOG,
@@ -250,8 +306,8 @@ export const JOBS: Job[] = [
     kind: "shot",
     id: "playground-fine-tune",
     look: "window",
-    title: "Fine-tuning colors, dots and the logo",
-    alt: "The Design tab that Fine-tune colors, dots and logo opens: color pickers for the code, its eyes and dots, ready-made palettes, and the dot shape and finish choices, next to the live preview.",
+    title: "Fine-tuning the dots and eyes",
+    alt: "The Fine-tune list of the playground's Design step with Dots and eyes open: the dot shape, the finish and the eye style, next to the live preview.",
     pages: [
       "/docs/help/designing/logos",
       "/docs/features/logos",
@@ -260,8 +316,10 @@ export const JOBS: Job[] = [
     route: "/playground",
     steps: async (page) => {
       await playgroundWithLink(page);
-      await page.click("button", "Fine-tune colors, dots and logo");
-      await page.pause(800);
+      await designStep(page);
+      await page.pause(400);
+      await openDesignSection(page, "Dot shape", "Dots and eyes");
+      await groupToTop(page, "Dots and eyes");
     },
   },
   {
@@ -277,9 +335,10 @@ export const JOBS: Job[] = [
     route: "/playground",
     steps: async (page) => {
       await playgroundWithLink(page);
-      // The checker opens from the Colors section of the Design tab.
-      await page.click("tab", "design", { exact: true });
+      // The checker opens from the Colors group of the Design step.
+      await designStep(page);
       await page.pause(400);
+      await openDesignSection(page, "Contrast Checker", "Colors");
       await page.click("button", "Contrast Checker", { exact: true });
       await waitDialog(page);
     },
@@ -322,7 +381,7 @@ export const JOBS: Job[] = [
     id: "code-overview",
     look: "window",
     title: "A dynamic code's page",
-    alt: "The page of a dynamic code named Loyalty card: its short link, the address it opens, scan totals, the QR image with download buttons, and the options grid.",
+    alt: "The page of a dynamic code named Loyalty card: its short link, the address it opens, scan totals, the QR image with download buttons, and the list of options.",
     pages: [
       "/docs/help/dynamic-codes/change-the-link",
       "/docs/help/dynamic-codes/scans",
@@ -529,6 +588,12 @@ export const JOBS: Job[] = [
     alt: "The Use with NFC page of a code: the link to write to a tag, a copy button, and how taps are counted apart from scans.",
     pages: ["/docs/nfc"],
     route: "{ws}/codes/shots_code_loyalty/nfc",
+    steps: (page) =>
+      codeOnQrdx(
+        page,
+        "Open this page on an Android phone",
+        "{ws}/codes/shots_code_loyalty/nfc",
+      ),
   },
 
   // ─── Pages and forms ────────────────────────────────────────────────────
@@ -653,11 +718,13 @@ export const JOBS: Job[] = [
       await page.fill("Email", "sam@harborlane.example");
       await page.pause(300);
     },
+    // The Pending invitations section follows it (one invitation in the seed).
     capture: {
       kind: "element",
       find: "section",
       name: "Invite people",
       margin: 16,
+      below: 176,
     },
   },
   {
@@ -882,9 +949,9 @@ export const JOBS: Job[] = [
     route: "/settings/account",
     viewport: TALL,
     steps: async (page) => {
-      await page.scrollTo("text", "Two-step verification");
-      await page.scrollWindow(
-        await page.evaluate<number>(`() => window.scrollY - 140`),
+      // The section's heading in the page, not its link in "On this page".
+      await page.evaluate(
+        `() => { const heading = [...document.querySelectorAll("main h2, main h3")].find((h) => window.__e2e.visible(h) && window.__e2e.norm(h.textContent) === "two-step verification"); if (!heading) throw new Error("No Two-step verification heading"); heading.scrollIntoView({ block: "start", behavior: "instant" }); window.scrollBy({ top: -140, behavior: "instant" }); return true; }`,
       );
       await page.pause(300);
     },
@@ -1049,7 +1116,8 @@ export const JOBS: Job[] = [
     route: "/playground",
     steps: async (page) => {
       await playgroundWithLink(page);
-      await page.click("button", "Download", { exact: true });
+      // The editor's main action, named after the chosen format.
+      await page.click("button", "Download PNG", { exact: true });
       await waitDialog(page);
       await page.click("tab", "Print-ready");
       await page.pause(500);
@@ -1090,21 +1158,6 @@ export const JOBS: Job[] = [
     focus: {
       find: "css",
       name: '[role="menu"], [role="dialog"], [role="listbox"]',
-    },
-  },
-  {
-    kind: "shot",
-    id: "playground-dynamic-on",
-    look: "window",
-    title: "Dynamic picked",
-    alt: "The playground after picking Dynamic: where the Static or Dynamic choice was, the Content tab shows the code's short link with a copy button, Link options and Scans & settings, and the preview now encodes the short link.",
-    pages: ["/docs/help/dynamic-codes/create"],
-    route: "/playground",
-    steps: async (page) => {
-      await playgroundWithLink(page);
-      await page.click("button", "Dynamic");
-      await page.pause(1500);
-      await page.waitQuiet();
     },
   },
   {
@@ -1259,7 +1312,7 @@ export const JOBS: Job[] = [
     id: "workspace-switcher",
     look: "focus",
     title: "The workspace switcher",
-    alt: "The workspace switcher at the bottom of the sidebar, open: the person's own workspace and Harbor Lane Coffee, Create workspace, and links to Plan & usage, Team members and Settings.",
+    alt: "The workspace switcher at the top of the sidebar, open: the person's own workspace and Harbor Lane Coffee, Create workspace, and links to Plan & usage, Team members and Settings.",
     pages: ["/docs/teams", "/docs/help/teams/create-and-invite"],
     route: "{ws}",
     steps: async (page) => {
@@ -1298,7 +1351,7 @@ export const JOBS: Job[] = [
     id: "workspace-danger-zone",
     look: "window",
     title: "Leaving or deleting a workspace",
-    alt: "The Danger zone at the bottom of a workspace's General settings for its only owner: the note to make another member an owner before leaving, and the Delete workspace button.",
+    alt: "The Danger zone at the bottom of a workspace's General settings for its only owner: Leave workspace, with the note to make another member an owner first, and Delete workspace, with what deleting does and its button.",
     pages: ["/docs/help/teams/seats"],
     route: "{ws}/settings",
     steps: async (page) => {
@@ -1333,7 +1386,7 @@ export const JOBS: Job[] = [
     id: "pricing-page",
     look: "window",
     title: "The pricing page",
-    alt: "The pricing page in US$: the Monthly and Yearly choice, links to see the prices in rupees or euros, and the Free, Pro, Business and Enterprise plans side by side with Start free, Upgrade to Pro, Upgrade to Business and Contact us.",
+    alt: "The pricing page in US$: the Monthly and Yearly choice, the currency choice of US$, euros for the EU and EEA, or rupees for India, and the Free, Pro, Business and Enterprise plans side by side with Start free, Upgrade to Pro, Upgrade to Business and Contact us.",
     pages: ["/docs/help/account-and-billing/change-plan"],
     // The pricing page belongs to the marketing site, which isn't in this
     // repository (the app redirects /pricing there): the public page, read
@@ -1348,7 +1401,7 @@ export const JOBS: Job[] = [
     id: "sign-in-page",
     look: "window",
     title: "The sign-in page",
-    alt: "The sign-in page: the Google and GitHub buttons, the email field with the Email me a code button, and Continue with passkey.",
+    alt: "The sign-in page: the Google and GitHub buttons, the email field with its Continue button, Sign in with SSO under it, and a QR code for qrdx.dev beside the form.",
     pages: ["/docs/help/account-and-billing/sign-in"],
     route: "/sign-in",
     signedIn: false,
@@ -1363,9 +1416,7 @@ export const JOBS: Job[] = [
     route: "/sign-in",
     signedIn: false,
     steps: async (page) => {
-      await page.waitText("Email me a code", 60_000);
-      await page.fill("Email address", "noor@harborlane.example");
-      await page.click("button", "Email me a code", { exact: true });
+      await requestSignInCode(page, "noor@harborlane.example");
       await page.waitText("Check your email", 30_000);
       await page.pause(400);
     },
@@ -1542,9 +1593,25 @@ export const JOBS: Job[] = [
       await page.waitText("Authorize");
     },
   },
-  // The two below create something (a key, an endpoint) to show the dialog
-  // that follows. They run last; reseed (`shots:db seed`) before the next
-  // full run so the lists are the seed's again.
+  // The three below create something (a dynamic code, a key, an endpoint)
+  // to show the screen that follows. They run last; reseed (`shots:db seed`)
+  // before the next full run so the lists, counts and audit log are the
+  // seed's again.
+  {
+    kind: "shot",
+    id: "playground-dynamic-on",
+    look: "window",
+    title: "Dynamic picked",
+    alt: "The playground's Content step after picking Dynamic: under the Static or Dynamic choice, the code's short link with a copy button, Save design to code, Link options and Scans & settings, and the preview now encodes the short link.",
+    pages: ["/docs/help/dynamic-codes/create"],
+    route: "/playground",
+    steps: async (page) => {
+      await playgroundWithLink(page);
+      await page.click("button", "Dynamic");
+      await page.pause(1500);
+      await page.waitQuiet();
+    },
+  },
   {
     kind: "shot",
     id: "api-key-copy-dialog",
@@ -1602,7 +1669,7 @@ export const JOBS: Job[] = [
     kind: "clip",
     id: "first-code",
     title: "Making a first code in the playground",
-    alt: "In the playground, a website address is typed in, the live preview becomes a real code, a style is picked and the Download button is opened.",
+    alt: "In the playground, a website address is typed in and the live preview becomes a real code, Continue to design opens the styles, two styles are tried, and Download PNG opens the download dialog.",
     pages: [
       "/docs/help/getting-started/first-qr-code",
       "/docs/getting-started",
@@ -1623,11 +1690,14 @@ export const JOBS: Job[] = [
       await page.pointerClick("label", "Website address");
       await page.type("example.com/menu");
       await page.pause(1400);
+      // The three steps in order: the Design step's styles, then the download.
+      await page.click("button", "Continue to design", { exact: true });
+      await page.pause(1200);
       await page.click("button", "Apply the Harbor style");
       await page.pause(1600);
       await page.click("button", "Apply the Modern style");
       await page.pause(1600);
-      await page.click("button", "Download", { exact: true });
+      await page.click("button", "Download PNG", { exact: true });
       await page.pause(2200);
     },
     tail: 1.5,
@@ -1667,7 +1737,6 @@ export const JOBS: Job[] = [
       await waitDialog(page);
       await page.pause(900);
       await page.pointerClick("label", "Destination URL");
-      await page.press("a");
       await page.evaluate(
         `() => { const el = document.activeElement; if (el && "select" in el) el.select(); return true; }`,
       );

@@ -1,12 +1,17 @@
 {
   "name": "@qrdx/chrome-extension",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsup",
+    "build:firefox": "tsup && node scripts/build-firefox.mjs",
     "dev": "tsup --watch",
+    "lint:firefox": "web-ext lint --source-dir dist-firefox",
+    "package": "bun run build:firefox && bun run lint:firefox && node scripts/package.mjs",
+    "verify:firefox-source": "node scripts/verify-firefox-source.mjs",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test \"test/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -20,7 +25,8 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "tsup": "^9.0.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "web-ext": "^10.10.0"
   },
   "engines": {
     "node": ">=22.22.3"

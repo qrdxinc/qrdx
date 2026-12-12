@@ -1,0 +1,3 @@
+# The Firefox build and the store packages (scripts/build-firefox.mjs, scripts/package.mjs)
+dist-firefox/
+release/

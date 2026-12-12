@@ -65,8 +65,9 @@ const FIXED: Advisory[] = [
   { ghsa: "GHSA-4x5r-pxfx-6jf8", pkg: "@babel/core", below: "7.29.1" },
   { ghsa: "GHSA-w5hq-g745-h8pq", pkg: "uuid", below: "11.1.1" },
   // react-email 6.11.9 and @oclif/core 5.1.12 take ^11; ts-morph, eslint,
-  // @eslint/config-array, typescript-eslint and @oclif/core 4.2.8 (which
-  // Adobe's add-on CLI 3.11.0 pins) through parent overrides.
+  // @eslint/config-array, typescript-eslint, @oclif/core 4.2.8 (which
+  // Adobe's add-on CLI 3.11.0 pins) and multimatch 8 (web-ext's) through
+  // parent overrides.
   {
     ghsa: "GHSA-g3hv-75wg-m249",
     pkg: "minimatch",

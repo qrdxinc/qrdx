@@ -28,7 +28,7 @@ const MENU_ITEMS: {
 
 const FALLBACK_WINDOW = { width: 640, height: 600 };
 
-chrome.runtime.onInstalled.addListener(() => {
+function createMenus() {
   chrome.contextMenus.removeAll(() => {
     for (const item of MENU_ITEMS) {
       chrome.contextMenus.create({
@@ -38,7 +38,12 @@ chrome.runtime.onInstalled.addListener(() => {
       });
     }
   });
-});
+}
+
+chrome.runtime.onInstalled.addListener(createMenus);
+// Safari forgets extension menus when it quits, so make them again whenever the
+// browser starts.
+chrome.runtime.onStartup.addListener(createMenus);
 
 function valueFor(
   info: chrome.contextMenus.OnClickData,

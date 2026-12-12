@@ -60,7 +60,18 @@ export const PLUGINS: PluginInfo[] = [
   {
     slug: "chrome",
     kind: "Browser extension",
-    platforms: ["Chrome 120+", "Windows", "macOS", "Linux", "ChromeOS"],
+    // Brave, Edge and Opera run the same build, and the Chrome Web Store
+    // listing offers it to them (checked 12 Dec 2026).
+    platforms: [
+      "Chrome 120+",
+      "Brave",
+      "Edge",
+      "Opera",
+      "Windows",
+      "macOS",
+      "Linux",
+      "ChromeOS",
+    ],
     store: "Chrome Web Store",
     storeUrl: CHROME_WEB_STORE_URL,
     installUrl: `${REPO}/tree/main/plugins/chrome#build-and-load-unpacked`,

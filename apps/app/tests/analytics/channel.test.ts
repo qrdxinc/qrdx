@@ -21,6 +21,11 @@ describe("sign-up channels", () => {
   it("plugin: a plugin's ref tag", () => {
     for (const ref of [
       "chrome-extension",
+      "edge-extension",
+      "brave-extension",
+      "opera-extension",
+      "firefox-extension",
+      "safari-extension",
       "figma-plugin",
       "canva-app",
       "raycast-extension",

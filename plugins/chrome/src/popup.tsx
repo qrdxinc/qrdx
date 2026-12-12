@@ -1,6 +1,15 @@
 import { copyQRCodeToClipboard, downloadQRCode, QRCodeSVG } from "qrdx";
-import { memo, StrictMode, useEffect, useId, useMemo, useState } from "react";
+import {
+  type MouseEvent,
+  memo,
+  StrictMode,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+} from "react";
 import { createRoot } from "react-dom/client";
+import { type BrowserRef, browserRef, playgroundLink } from "./playground-link";
 import {
   buildQRProps,
   byteLength,
@@ -22,16 +31,13 @@ import {
   takePendingValue,
 } from "./storage";
 
-const PLAYGROUND_URL = "https://qrdx.dev/playground?ref=chrome-extension";
-// The playground's limit for a link it opens with (apps/app/lib/playground-links.ts).
-const MAX_LINK_URL_LENGTH = 2048;
 const PREVIEW_SIZE = 192;
 const THUMB_SIZE = 56;
 const THUMB_VALUE = "https://qrdx.dev";
 const LABEL_MAX = 80;
 
 type Source = "page" | PendingValue["source"] | "edited";
-type Action = "png" | "svg" | "copy";
+type Action = "png" | "svg" | "copy" | "open";
 
 const SOURCE_LABELS: Record<Source, string> = {
   page: "This page",
@@ -55,30 +61,54 @@ function fileStem(text: string) {
   return hostname ? `qrdx-${hostname.replace(/^www\./, "")}` : "qrdx-qr-code";
 }
 
+/** The ref tag for this browser, from what it says about itself. */
+function currentBrowserRef(): BrowserRef {
+  const nav = navigator as Navigator & {
+    brave?: unknown;
+    userAgentData?: { brands?: { brand: string }[] };
+  };
+  return browserRef({
+    userAgent: nav.userAgent,
+    brands: nav.userAgentData?.brands,
+    brave: "brave" in nav,
+    protocol: location.protocol,
+  });
+}
+
+const BROWSER_REF = currentBrowserRef();
+
 /**
- * The playground, opened with this code's web address when it is one
- * (http or https, no user name or password). The address goes after the
- * `#`, which browsers never send to a server; selected text and anything
- * else that isn't a web address are never passed.
+ * Opens the link with tabs.create: Safari doesn't follow target="_blank"
+ * links on an extension's pages. Other browsers would; this does the same
+ * there. If tabs.create fails it tries window.open, then calls onBlocked.
  */
-function playgroundLink(text: string) {
-  if (text.length > MAX_LINK_URL_LENGTH || !URL.canParse(text)) {
-    return PLAYGROUND_URL;
-  }
-  const url = new URL(text);
-  const webAddress =
-    (url.protocol === "http:" || url.protocol === "https:") &&
-    url.hostname !== "" &&
-    url.username === "" &&
-    url.password === "";
-  return webAddress
-    ? `${PLAYGROUND_URL}#${new URLSearchParams({ url: url.href })}`
-    : PLAYGROUND_URL;
+function openInNewTab(
+  event: MouseEvent<HTMLAnchorElement>,
+  onBlocked: () => void
+) {
+  if (!chrome.tabs?.create) return;
+  event.preventDefault();
+  const { href } = event.currentTarget;
+  chrome.tabs
+    .create({ url: href })
+    .then(() => window.close())
+    .catch(() => {
+      // Not "noopener": with it, window.open returns null even when it works.
+      const opened = window.open(href, "_blank");
+      if (opened) {
+        opened.opener = null;
+      } else {
+        onBlocked();
+      }
+    });
 }
 
 function errorMessage(action: Action, error: unknown) {
   if (action === "copy") {
     return "Couldn't copy the image. Try downloading it instead.";
+  }
+  if (action === "open") {
+    return "Couldn't open a new tab. Go to qrdx.dev/playground instead.";
   }
   const detail = error instanceof Error ? ` ${error.message}` : "";
   return `Couldn't create the ${action.toUpperCase()}.${detail}`;
@@ -177,7 +207,12 @@ function Generator({
         <h1>QRdx</h1>
         <a
           className="link"
-          href={playgroundLink(text)}
+          href={playgroundLink(text, BROWSER_REF)}
+          onClick={(event) =>
+            openInNewTab(event, () =>
+              setStatus({ tone: "error", text: errorMessage("open", null) })
+            )
+          }
           rel="noreferrer"
           target="_blank"
         >
