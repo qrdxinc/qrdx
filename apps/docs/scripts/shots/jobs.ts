@@ -6,6 +6,7 @@
 //
 // Ids are what pages write in <Shot id="…" />. Keep them stable: renaming
 // one breaks every page that uses it (the build says which).
+import { requestSignInCode } from "./browser";
 import type { Driver, Job } from "./types";
 
 /** The open dialog, whatever its title. */
@@ -1348,7 +1349,7 @@ export const JOBS: Job[] = [
     id: "sign-in-page",
     look: "window",
     title: "The sign-in page",
-    alt: "The sign-in page: the Google and GitHub buttons, the email field with the Email me a code button, and Continue with passkey.",
+    alt: "The sign-in page: the Google and GitHub buttons, the email field with its Continue button, Sign in with SSO under it, and a QR code for qrdx.dev beside the form.",
     pages: ["/docs/help/account-and-billing/sign-in"],
     route: "/sign-in",
     signedIn: false,
@@ -1363,9 +1364,7 @@ export const JOBS: Job[] = [
     route: "/sign-in",
     signedIn: false,
     steps: async (page) => {
-      await page.waitText("Email me a code", 60_000);
-      await page.fill("Email address", "noor@harborlane.example");
-      await page.click("button", "Email me a code", { exact: true });
+      await requestSignInCode(page, "noor@harborlane.example");
       await page.waitText("Check your email", 30_000);
       await page.pause(400);
     },

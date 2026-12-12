@@ -338,7 +338,7 @@
     "light": "/docs-static/shots/dashboard-home.light.webp",
     "dark": "/docs-static/shots/dashboard-home.dark.webp",
     "width": 1800,
-    "height": 1174,
+    "height": 1175,
     "alt": "The QRdx dashboard home for a workspace called Harbor Lane Coffee: counts of dynamic codes, scans and landing pages, and a list of recent codes.",
     "title": "The workspace home after signing in",
     "pages": [
@@ -1224,7 +1224,7 @@
     "light": "/docs-static/shots/sign-in-code-step.light.webp",
     "dark": "/docs-static/shots/sign-in-code-step.dark.webp",
     "width": 1800,
-    "height": 1174,
+    "height": 1175,
     "alt": "The sign-in page after Email me a code: the Check your email step with the six-digit code field and the option to use a different email.",
     "title": "Waiting for the sign-in code",
     "pages": ["/docs/help/troubleshooting/emails"],
@@ -1236,8 +1236,8 @@
     "light": "/docs-static/shots/sign-in-page.light.webp",
     "dark": "/docs-static/shots/sign-in-page.dark.webp",
     "width": 1800,
-    "height": 1174,
-    "alt": "The sign-in page: the Google and GitHub buttons, the email field with the Email me a code button, and Continue with passkey.",
+    "height": 1175,
+    "alt": "The sign-in page: the Google and GitHub buttons, the email field with its Continue button, Sign in with SSO under it, and a QR code for qrdx.dev beside the form.",
     "title": "The sign-in page",
     "pages": ["/docs/help/account-and-billing/sign-in"],
     "job": "sign-in-page"
