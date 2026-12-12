@@ -10,6 +10,7 @@ import {
 } from "@/lib/playground-links";
 import { defaultPresets } from "@/utils/qr-presets";
 import * as canva from "../../../../plugins/canva/src/playground-link";
+import * as browser from "../../../../plugins/chrome/src/playground-link";
 import * as figma from "../../../../plugins/figma/src/playground-link";
 import { PRESETS as FIGMA_PRESETS } from "../../../../plugins/figma/src/presets";
 import * as raycast from "../../../../plugins/raycast/src/playground-link";
@@ -49,6 +50,13 @@ const PLUGINS = [
     link: raycast.playgroundLink,
     webAddress: raycast.webAddress,
   },
+  // One browser extension, tagged with the browser it runs in.
+  ...browser.BROWSER_REFS.map((ref) => ({
+    name: `Browser extension (${ref})`,
+    ref,
+    link: (value: string) => browser.playgroundLink(value, ref),
+    webAddress: browser.webAddress,
+  })),
 ] as const;
 
 // Addresses each copy must judge exactly as parseLinkUrl does.

@@ -75,6 +75,8 @@
     "@eslint/config-array>minimatch": "^11.0.1",
     "eslint>minimatch": "^11.0.1",
     "@oclif/core>minimatch": "^11.0.1",
+    "multimatch>minimatch": "^11.0.1",
+    "web-ext>jose": "6.2.14",
     "@esbuild-kit/core-utils>esbuild": "^0.25.0",
     "@react-email/ui>next": "16.4.5",
     "use-intl": "4.14.9",
