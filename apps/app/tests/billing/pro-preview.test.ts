@@ -228,7 +228,7 @@ describe("who may start one", () => {
 
 describe("the wall: a dynamic-code limit their plan lifts, reached", () => {
   it("their own workspace at Free's limit", async () => {
-    expect(FREE_DYNAMIC_CODES).toBe(10);
+    expect(FREE_DYNAMIC_CODES).toBe(3);
     atTheWall();
     expect(await wall.isAtDynamicCodeWall("u_new")).toBe(true);
   });
@@ -331,19 +331,18 @@ describe("starting it", () => {
     ]);
   });
 
-  it("not at the wall: refused as NOT_AT_LIMIT, nothing written", async () => {
+  it("not at the wall: starts cleanly without a card from any eligible surface", async () => {
     seedMember("u_new", "org_own", "owner");
     seedCodes("org_own", FREE_DYNAMIC_CODES - 1);
     const result = await preview.startProPreview("u_new", {
-      source: "limit_dialog",
+      source: "plan_usage",
       now: NOW,
     });
-    expect(result).toMatchObject({ ok: false, code: "NOT_AT_LIMIT" });
-    expect(fakeDb.rows("proPreview")).toEqual([]);
-    // Still eligible: for a preview once they're there, or the card trial.
-    expect(await preview.getProPreviewState("u_new", NOW)).toEqual({
-      status: "eligible",
-    });
+    const endsAt = new Date(NOW.getTime() + PRO_PREVIEW_DAYS * DAY);
+    expect(result).toEqual({ ok: true, endsAt: endsAt.toISOString() });
+    expect(fakeDb.rows("proPreview")).toEqual([
+      { userId: "u_new", startedAt: NOW, endsAt, source: "plan_usage" },
+    ]);
   });
 
   it("refuses a second start, running or over", async () => {
@@ -454,30 +453,19 @@ describe("POST /api/pro-preview", () => {
     expect(await wall.isAtDynamicCodeWall("u_new")).toBe(false);
   });
 
-  it("eligible but not at the wall: 409 NOT_AT_LIMIT, whatever the button said", async () => {
+  it("eligible and not at the wall: starts it (201) from any surface without a card", async () => {
     state.userId = "u_new";
     seedMember("u_new", "org_own", "owner");
-    seedCodes("org_own", 3);
-    for (const source of ["limit_dialog", "inline_limit", "home_card"]) {
-      const response = await post({ source });
-      expect(response.status).toBe(409);
-      expect(await response.json()).toMatchObject({
-        ok: false,
-        code: "NOT_AT_LIMIT",
-      });
-    }
-    nothingWritten();
-  });
-
-  it("someone else's full workspace isn't their wall: 409 NOT_AT_LIMIT", async () => {
-    state.userId = "u_new";
-    seedMember("u_new", "org_other", "member");
-    seedMember("u_owner", "org_other", "owner");
-    seedCodes("org_other", FREE_DYNAMIC_CODES);
-    const response = await post({ source: "limit_dialog" });
-    expect(response.status).toBe(409);
-    expect(await response.json()).toMatchObject({ code: "NOT_AT_LIMIT" });
-    nothingWritten();
+    seedCodes("org_own", 1);
+    const response = await post({ source: "home_card" });
+    expect(response.status).toBe(201);
+    const body = await response.json();
+    expect(body.ok).toBe(true);
+    expect(new Date(body.endsAt).getTime()).toBeGreaterThan(Date.now());
+    expect(fakeDb.rows("proPreview")).toHaveLength(1);
+    expect(state.tracked).toEqual([
+      { event: "pro_preview_started", props: { source: "home_card" } },
+    ]);
   });
 
   it.each([

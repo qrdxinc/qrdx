@@ -10,6 +10,7 @@ import { AppFrame } from "./app-frame";
 import { CreateProvider } from "./create-actions";
 import { SpotlightProvider } from "./feature-spotlight";
 import { PastDueBanner } from "./past-due-banner";
+import { ProPreviewBanner } from "./pro-preview-banner";
 import { SetupGuide } from "./setup-guide";
 import { getShellData, getShellLimitWarnings } from "./shell-data";
 import { TwoStepPromptGate } from "./two-step-prompt-gate";
@@ -40,9 +41,20 @@ export async function AppShell({ children }: { children: ReactNode }) {
                 limitWarnings={limitWarnings}
                 // A failed payment's banner, streamed: pages never wait on it.
                 notice={
-                  <Suspense fallback={null}>
-                    <PastDueBanner />
-                  </Suspense>
+                  <>
+                    <Suspense fallback={null}>
+                      <PastDueBanner />
+                    </Suspense>
+                    {shell && (
+                      <ProPreviewBanner
+                        canUpgrade={shell.canUpgrade}
+                        checkoutOpen={shell.limits.checkoutOpen}
+                        endsAt={shell.limits.proPreview?.endsAt ?? null}
+                        paidPlan={shell.personalPlan}
+                        usageHref={shell.limits.usageHref}
+                      />
+                    )}
+                  </>
                 }
                 shell={shell}
               >

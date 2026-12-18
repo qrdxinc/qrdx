@@ -682,6 +682,7 @@ describe("copyCommunityTemplate", () => {
 
   it("copies the template into the open workspace as a draft page with no code", async () => {
     const slug = await publishOne();
+    state.plan = "pro";
     state.userId = "u_bob";
     state.scope = { userId: "u_bob", organizationId: TEAM, role: "member" };
 
@@ -716,13 +717,12 @@ describe("copyCommunityTemplate", () => {
 
   it("keeps to the plan's page limit and refuses viewers", async () => {
     const slug = await publishOne();
-    // Free: 3 pages, and the workspace already holds 1 (pg_mine).
-    fakeDb.seed("landingPage", [page("pg_2", OWN), page("pg_3", OWN)]);
+    // Free: 1 page, and the workspace already holds 1 (pg_mine).
     expect(await copyCommunityTemplate({ slug })).toMatchObject({
       ok: false,
       code: "PAGE_LIMIT_REACHED",
     });
-    expect(fakeDb.rows("landingPage")).toHaveLength(5);
+    expect(fakeDb.rows("landingPage")).toHaveLength(3);
 
     state.scope = { userId: "u_ana", organizationId: TEAM, role: "viewer" };
     expect(await copyCommunityTemplate({ slug })).toMatchObject({

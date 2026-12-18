@@ -93,8 +93,8 @@ describe("proOfferAt: which Try Pro free", () => {
     expect(proOfferAt({ ...gate, wall: true })).toBe("preview");
   });
 
-  it("everywhere else: the card trial", () => {
-    expect(proOfferAt({ ...gate, wall: false })).toBe("trial");
+  it("everywhere else: also the no-card preview", () => {
+    expect(proOfferAt({ ...gate, wall: false })).toBe("preview");
   });
 
   it.each([
@@ -189,23 +189,21 @@ describe("the limit card", () => {
     expect(html).not.toContain("Manage billing");
   });
 
-  it("at any other limit Pro lifts: the card trial, with its terms", () => {
+  it("at any other limit Pro lifts: the no-card preview, with its terms", () => {
     const html = card({ proPreview: eligible, id: "landingPages" });
     expect(html).toContain("Upgrade to Pro");
     expect(html).toContain(OFFER);
     expect(html.indexOf("Upgrade to Pro")).toBeLessThan(html.indexOf(OFFER));
-    // On the server the currency isn't read yet: the terms without a number.
-    expect(html).toContain("A card is needed");
-    expect(html).toContain("unless you cancel in Manage billing");
+    expect(html).toContain("No card needed, and nothing is charged");
     expect(html).toContain("AI art and AI chat stay at Free&#x27;s allowance");
-    expect(html).not.toMatch(/no card needed/i);
+    expect(html).not.toContain("A card is needed");
   });
 
-  it("dynamic codes only near the limit: still the card trial", () => {
+  it("dynamic codes only near the limit: also the no-card preview", () => {
     const html = card({ proPreview: eligible, used: 9 });
     expect(html).toContain(OFFER);
-    expect(html).toContain("A card is needed");
-    expect(html).not.toMatch(/no card needed/i);
+    expect(html).toContain("No card needed, and nothing is charged");
+    expect(html).not.toContain("A card is needed");
   });
 
   it("leaves it out for anyone not eligible, or when nobody said", () => {

@@ -480,8 +480,8 @@ describe("bulk actions on codes", () => {
     });
   });
 
-  it("unarchive only into free slots (Free: 10 active codes)", async () => {
-    for (let i = 0; i < 9; i++) seedCode();
+  it("unarchive only into free slots (Free: 3 active codes)", async () => {
+    for (let i = 0; i < 2; i++) seedCode();
     const shelved = [
       seedCode({ archivedAt: NOW }),
       seedCode({ archivedAt: NOW }),
@@ -501,7 +501,7 @@ describe("bulk actions on codes", () => {
 
 describe("trash", () => {
   it("frees the slot; restoring needs one", async () => {
-    const ids = Array.from({ length: 10 }, () => seedCode());
+    const ids = Array.from({ length: 3 }, () => seedCode());
     const [first] = ids as [string];
     expect(await organize.trashCodes(alice, [first])).toEqual({
       updated: 1,
@@ -520,7 +520,7 @@ describe("trash", () => {
   });
 
   it("restores archived codes without needing a slot", async () => {
-    for (let i = 0; i < 10; i++) seedCode();
+    for (let i = 0; i < 3; i++) seedCode();
     const archivedInTrash = seedCode({ archivedAt: NOW, deletedAt: NOW });
     expect(await organize.restoreCodes(alice, [archivedInTrash])).toEqual({
       updated: 1,

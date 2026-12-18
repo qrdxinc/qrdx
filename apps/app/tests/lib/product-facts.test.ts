@@ -133,8 +133,8 @@ describe("PRODUCT_FACTS", () => {
       // lib/scan-history.ts: 184 days, written "6 months"
       freeScanHistoryMonths: 6,
       // lib/free-plan-limits.ts, PLAN_LIMITS.free
-      freeDynamicCodes: 10,
-      freeHostedPages: 3,
+      freeDynamicCodes: 3,
+      freeHostedPages: 1,
       // lib/plan-allowances.ts, PLAN_LIMITS.*.apiRequestsPerDay and aiArtPerMonth
       freeApiRequestsPerDay: "1,000",
       proApiRequestsPerDay: "10,000",
@@ -482,10 +482,10 @@ describe("Free plan allowances in copy", () => {
 
   it("catch a typed allowance, not a competitor's", () => {
     for (const line of [
-      "The Free plan includes 10 dynamic codes and 3 hosted pages.",
-      'qrdx: "10 free; unlimited on Pro"',
-      "QRdx Free has 10 dynamic codes",
-      "| Dynamic QR codes | 10 | Unlimited | Unlimited |",
+      "The Free plan includes 3 dynamic codes and 1 hosted page.",
+      'qrdx: "3 free; unlimited on Pro"',
+      "QRdx Free has 3 dynamic codes",
+      "| Dynamic QR codes | 3 | Unlimited | Unlimited |",
     ]) {
       expect(line).toMatch(HARD_CODED_FREE_LIMIT);
     }

@@ -1,6 +1,4 @@
-import { PRO_TRIAL_REMINDER_DAYS } from "@repo/config";
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import {
   SettingsNotice,
   SettingsStack,
@@ -33,9 +31,8 @@ import {
 } from "@/lib/freeze/rule";
 import { readFreezeStatus } from "@/lib/freeze/server";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
-import { formatPrice, PLAN_NAMES, PRICING } from "@/lib/pricing";
+import { PLAN_NAMES } from "@/lib/pricing";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
-import { chargedCurrency } from "@/lib/region";
 import { workspaceHref } from "@/lib/workspace-paths";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -98,14 +95,12 @@ export default async function UsagePage({
     canLift: usage.canChangePlan,
     plan: upgrade?.plan,
   });
-  // Pro's monthly price after a trial, in the currency checkout charges
-  // (as the upgrade buttons show it: never the display switch).
-  const currency = chargedCurrency(await headers());
-  const trialPrice = formatPrice(
-    PRICING.pro.month.amounts[currency],
-    currency,
-    intl.locale,
-  );
+  const previewDaysLeft =
+    previewEndsAt && previewEndsAt.getTime() > Date.now()
+      ? Math.ceil(
+          (previewEndsAt.getTime() - Date.now()) / (24 * 60 * 60 * 1000),
+        )
+      : null;
   const previewEnds =
     previewEndsAt &&
     new Intl.DateTimeFormat(intl.locale, {
@@ -144,7 +139,12 @@ export default async function UsagePage({
   const planLine = ownPlanApplies
     ? renewalLine(subscription, intl)
     : previewEnds
-      ? t("proPreview.endsOn", { date: previewEnds })
+      ? previewDaysLeft !== null && previewDaysLeft > 0
+        ? t("proPreview.endsInDays", {
+            days: previewDaysLeft,
+            date: previewEnds,
+          })
+        : t("proPreview.endsOn", { date: previewEnds })
       : usage.workspace.isTeam && usage.plan !== "free"
         ? t("teamPlan")
         : usage.workspace.isTeam && !usage.canChangePlan
@@ -205,12 +205,8 @@ export default async function UsagePage({
           note={
             offerPreview && (
               <PlanTrialNote
-                note={tPreview("note", {
-                  price: trialPrice,
-                  interval: "month",
-                  reminderDays: PRO_TRIAL_REMINDER_DAYS,
-                })}
-                whenItEnds={tPreview("whenItEnds", {
+                note={tPreview("preview.note")}
+                whenItEnds={tPreview("preview.whenItEnds", {
                   freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
                 })}
               />

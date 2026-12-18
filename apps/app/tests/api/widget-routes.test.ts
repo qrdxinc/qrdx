@@ -347,10 +347,10 @@ describe("POST /api/playground/codes (the Dynamic toggle)", () => {
     expect(state.audit.length).toBeGreaterThan(0);
   });
 
-  it("the Free plan's 11th active code: the action's LIMIT_REACHED, as a 402", async () => {
+  it("the Free plan's 4th active code: the action's LIMIT_REACHED, as a 402", async () => {
     signIn();
     const limit = getPlanLimits("free").dynamicCodes;
-    expect(limit).toBe(10);
+    expect(limit).toBe(3);
     for (let index = 0; index < limit; index++) {
       const made = await createCode({
         destinationUrl: `https://example.com/${index}`,
@@ -361,7 +361,7 @@ describe("POST /api/playground/codes (the Dynamic toggle)", () => {
     expect(over.status).toBe(402);
     expect((await json(over)).error).toEqual({
       code: "LIMIT_REACHED",
-      message: expect.stringContaining("10 active dynamic QR codes"),
+      message: expect.stringContaining("3 active dynamic QR codes"),
       // Their own workspace, with invites still able to earn codes here
       // (lib/invites): the limit gate adds its invite line.
       invite: true,

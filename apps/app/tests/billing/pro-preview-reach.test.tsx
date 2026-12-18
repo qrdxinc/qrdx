@@ -239,7 +239,7 @@ function expectPreviewStarted(source: string) {
 
 describe("the preview button's events", () => {
   it("records the offer when it renders, once per page view, by its source", async () => {
-    await render(<ProPreviewButton source="plan_usage" />);
+    await render(<ProPreviewButton offer="trial" source="plan_usage" />);
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
       "pro_preview_offer_shown",
       { source: "plan_usage", offer: "trial" },
@@ -254,7 +254,7 @@ describe("the preview button's events", () => {
   });
 
   it("records the press before the request", async () => {
-    await render(<ProPreviewButton source="get_pro_dialog" />);
+    await render(<ProPreviewButton offer="trial" source="get_pro_dialog" />);
     await act(async () => offerButton()?.click());
     expect(analytics.track).toHaveBeenCalledWith("pro_preview_clicked", {
       source: "get_pro_dialog",
@@ -268,7 +268,9 @@ describe("the preview button's events", () => {
   });
 
   it("passes the surface's billing period", async () => {
-    await render(<ProPreviewButton interval="year" source="site_pricing" />);
+    await render(
+      <ProPreviewButton interval="year" offer="trial" source="site_pricing" />,
+    );
     // The note prices the year, too.
     expect(container.textContent).toContain("Pro is $48 a year unless");
     await act(async () => offerButton()?.click());
@@ -276,7 +278,7 @@ describe("the preview button's events", () => {
   });
 
   it("states every term: the card, the price, cancelling, the reminder; then AI and what cancelling means", async () => {
-    await render(<ProPreviewButton source="limit_dialog" />);
+    await render(<ProPreviewButton offer="trial" source="limit_dialog" />);
     const lines = [...container.querySelectorAll("p")];
     expect(lines.map((line) => line.textContent)).toEqual([
       NOTE,
@@ -299,11 +301,11 @@ describe("the preview button's events", () => {
 
   it("prices it in the currency checkout charges, as the upgrade buttons do", async () => {
     state.currency = "INR";
-    await render(<ProPreviewButton source="limit_dialog" />);
+    await render(<ProPreviewButton offer="trial" source="limit_dialog" />);
     expect(container.textContent).toContain("Pro is ₹199 a month unless");
     // Not known yet: the same terms, without a number.
     state.currency = undefined;
-    await render(<ProPreviewButton source="limit_dialog" />);
+    await render(<ProPreviewButton offer="trial" source="limit_dialog" />);
     expect(container.textContent).toContain(
       "After the trial, Pro's price is charged unless you cancel",
     );
@@ -311,7 +313,7 @@ describe("the preview button's events", () => {
 
   it("an account that had a trial, a preview or a subscription is told so, and goes nowhere", async () => {
     state.answer = { error: "…", reason: "trial_used" };
-    await render(<ProPreviewButton source="plan_usage" />);
+    await render(<ProPreviewButton offer="trial" source="plan_usage" />);
     await act(async () => offerButton()?.click());
     expect(toasts.error).toEqual([en.nav.proPreview.errors.alreadyUsed]);
     expect(state.visited).toEqual([]);
@@ -319,7 +321,7 @@ describe("the preview button's events", () => {
 
   it("signed out meanwhile: asks to sign in, never opens a paid checkout", async () => {
     state.answer = { error: "Sign in to upgrade.", reason: "sign_in" };
-    await render(<ProPreviewButton source="plan_usage" />);
+    await render(<ProPreviewButton offer="trial" source="plan_usage" />);
     await act(async () => offerButton()?.click());
     expect(toasts.error).toEqual([en.nav.proPreview.errors.signIn]);
     expect(state.visited).toEqual([]);
@@ -447,14 +449,14 @@ describe('Home\'s "Your code is live" card', () => {
         el.textContent?.trim(),
       ),
     ).toEqual(["See Pro", OFFER]);
-    expect(container.textContent).toContain(NOTE);
+    expect(container.textContent).toContain(PREVIEW_NOTE);
     expect(container.textContent).toContain("choose which to keep");
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
       "pro_preview_offer_shown",
-      { source: "home_card", offer: "trial" },
+      { source: "home_card", offer: "preview" },
     );
     await act(async () => offerButton()?.click());
-    expectTrialCheckout("home_card");
+    expectPreviewStarted("home_card");
   });
 
   it("leaves it out for someone not eligible, or who can't change the plan", async () => {

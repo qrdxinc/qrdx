@@ -5,7 +5,7 @@
 // lib/scan-history.ts gives copy the Free plan's scan history.
 
 /** Active dynamic codes a Free workspace can have. */
-export const FREE_DYNAMIC_CODES = 10;
+export const FREE_DYNAMIC_CODES = 3;
 
 /** Hosted (landing) pages a Free workspace can have. */
-export const FREE_HOSTED_PAGES = 3;
+export const FREE_HOSTED_PAGES = 1;

@@ -148,7 +148,7 @@ describe("thresholds", () => {
 
 describe("sendLimitNotice", () => {
   it("does nothing below 90%", async () => {
-    seedCodes(8);
+    seedCodes(2);
     expect(
       await sendLimitNotice(scope, "dynamicCodes", undefined, NOW),
     ).toEqual({ sent: null, reason: "under" });
@@ -157,8 +157,12 @@ describe("sendLimitNotice", () => {
   });
 
   it("emails the owners once at 90% (counted like Plan & usage), then not again", async () => {
-    seedCodes(9);
-    const first = await sendLimitNotice(scope, "dynamicCodes", undefined, NOW);
+    const first = await sendLimitNotice(
+      scope,
+      "dynamicCodes",
+      { used: 9, limit: 10 },
+      NOW,
+    );
     expect(first).toEqual({ sent: 90 });
     expect(state.sent).toHaveLength(1);
     const email = state.sent[0];
@@ -181,7 +185,7 @@ describe("sendLimitNotice", () => {
     expect(text).toContain("You get this because you're an owner of Acme");
 
     expect(
-      await sendLimitNotice(scope, "dynamicCodes", undefined, NOW),
+      await sendLimitNotice(scope, "dynamicCodes", { used: 9, limit: 10 }, NOW),
     ).toEqual({ sent: null, reason: "already" });
     expect(state.sent).toHaveLength(1);
     expect(fakeDb.rows("limitNotice")).toMatchObject([

@@ -140,7 +140,7 @@ describe("attentionMeters and splitUnlimited", () => {
 describe("resolveMeterCaps", () => {
   it("lifts Free's code cap with Pro's unlimited codes", () => {
     expect(caps("free").dynamicCodes).toEqual({
-      limit: 10,
+      limit: 3,
       lift: { plan: "pro", limit: null },
     });
     expect(caps("pro").dynamicCodes).toEqual({ limit: null, lift: null });
@@ -201,17 +201,17 @@ describe("upgrades respect who can buy and what checkout sells", () => {
 describe("limitCopy", () => {
   it("Free at 10 of 10 codes: names the plan, the fix and the guarantee", () => {
     const copy = limitCopy(
-      meter("dynamicCodes", 10, 10),
+      meter("dynamicCodes", 3, 3),
       context("free", "dynamicCodes"),
       EN_METERS,
     );
     expect(copy).toMatchObject({
       level: "full",
-      value: "10 of 10",
+      value: "3 of 3",
       status: "Limit reached",
       statusSentence: "Limit reached.",
       reason:
-        "Free includes 10 active dynamic codes. Archive one or upgrade to Pro for unlimited codes. Existing codes keep redirecting.",
+        "Free includes 3 active dynamic codes. Archive one or upgrade to Pro for unlimited codes. Existing codes keep redirecting.",
       upgrade: { href: "/pricing", plan: "pro" },
       blocked: true,
     });
@@ -235,25 +235,25 @@ describe("limitCopy", () => {
 
   it("asks a team member to ask an owner, with no button", () => {
     const copy = limitCopy(
-      meter("dynamicCodes", 10, 10),
+      meter("dynamicCodes", 3, 3),
       context("free", "dynamicCodes", { canUpgrade: false }),
       EN_METERS,
     );
     expect(copy?.upgrade).toBeNull();
     expect(copy?.reason).toBe(
-      "Free includes 10 active dynamic codes. Archive one, or ask a workspace owner to upgrade to Pro. Existing codes keep redirecting.",
+      "Free includes 3 active dynamic codes. Archive one, or ask a workspace owner to upgrade to Pro. Existing codes keep redirecting.",
     );
   });
 
   it("doesn't mention an upgrade checkout can't sell", () => {
     const copy = limitCopy(
-      meter("dynamicCodes", 10, 10),
+      meter("dynamicCodes", 3, 3),
       context("free", "dynamicCodes", { checkoutOpen: CLOSED }),
       EN_METERS,
     );
     expect(copy?.upgrade).toBeNull();
     expect(copy?.reason).toBe(
-      "Free includes 10 active dynamic codes. Archive one to make room. Existing codes keep redirecting.",
+      "Free includes 3 active dynamic codes. Archive one to make room. Existing codes keep redirecting.",
     );
   });
 
@@ -385,7 +385,7 @@ describe("pooled AI art", () => {
 
 describe("gating: block only where the server enforces", () => {
   it("blocks a full cap the server refuses past", () => {
-    expect(meterGate(meter("dynamicCodes", 10, 10))).toBe("block");
+    expect(meterGate(meter("dynamicCodes", 3, 3))).toBe("block");
     expect(meterGate(meter("landingPages", 3, 3))).toBe("block");
     expect(meterGate(meter("customDomains", 5, 5))).toBe("block");
   });
@@ -412,8 +412,8 @@ describe("what a LIMIT_REACHED answer shows", () => {
     ).toEqual({
       id: "dynamicCodes",
       label: "Dynamic QR codes",
-      used: 10,
-      limit: 10,
+      used: 3,
+      limit: 3,
       unit: "count",
     });
     expect(

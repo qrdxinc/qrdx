@@ -43,6 +43,7 @@ vi.mock("@/lib/email/new-customer", () => ({
 }));
 
 import { POST } from "@/app/api/webhook/polar/route";
+import { FREE_DYNAMIC_CODES } from "@/lib/free-plan-limits";
 import { FREEZE_EFFECTIVE_AT } from "@/lib/freeze/rule";
 import { fakeDb } from "../support/fake-db";
 
@@ -50,7 +51,7 @@ const SECRET = "test-polar-webhook-secret";
 const DAY = 24 * 60 * 60 * 1000;
 const USER = "u_ana";
 const ORG = ownWorkspaceId(USER);
-const LIMIT = 10;
+const LIMIT = FREE_DYNAMIC_CODES;
 const START = new Date(FREEZE_EFFECTIVE_AT.getTime() - 40 * DAY);
 const at = (days: number) =>
   new Date(FREEZE_EFFECTIVE_AT.getTime() + days * DAY);

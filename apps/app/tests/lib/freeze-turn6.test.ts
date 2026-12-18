@@ -82,7 +82,7 @@ const scope = { userId: USER, organizationId: ORG, role: "owner" } as never;
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = new Date(FREEZE_EFFECTIVE_AT.getTime() + 5 * DAY);
 const AFTER = new Date(FREEZE_EFFECTIVE_AT.getTime() + DAY);
-const LIMIT = 10;
+const LIMIT = 3;
 
 function seedWorkspace(
   movedToFreeAt: Date | null,
@@ -244,7 +244,7 @@ describe("10: an expired code reads as expired", () => {
     const code = await getCode(scope, "code_0");
     expect(code.frozen).toBe(true);
     expect(code.ended).toBe("expired");
-    expect((await getCode(scope, "code_5")).ended).toBeNull();
+    expect((await getCode(scope, "code_2")).ended).toBeNull();
   });
 });
 
@@ -263,18 +263,18 @@ describe("4 and 5: the keep page's dates and budget", () => {
     seedWorkspace(AFTER);
     seedCodes(LIMIT + 2);
     await syncFreeze(scope);
-    await chooseKeptCodes(scope, { keep: ["code_0"], drop: ["code_11"] });
+    await chooseKeptCodes(scope, { keep: ["code_0"], drop: ["code_4"] });
     const again = formatDate(
       new Date(NOW.getTime() + KEPT_COOLDOWN_DAYS * DAY),
     );
     expect(again).toMatch(/^[A-Z][a-z]{2} \d{1,2}, \d{4}$/);
     await expect(
-      chooseKeptCodes(scope, { keep: ["code_11"], drop: ["code_0"] }),
+      chooseKeptCodes(scope, { keep: ["code_4"], drop: ["code_0"] }),
     ).rejects.toThrow(again);
     // The nine other kept codes leave too: the week's budget is used up.
     await chooseKeptCodes(scope, {
       keep: [],
-      drop: Array.from({ length: 9 }, (_, i) => `code_${i + 2}`),
+      drop: Array.from({ length: LIMIT - 1 }, (_, i) => `code_${i + 2}`),
     });
     await expect(
       chooseKeptCodes(scope, { keep: [], drop: ["code_0"] }),
@@ -318,7 +318,7 @@ describe("9: an exempt workspace's two counts", () => {
       exempt: true,
       active: 80,
       counted: 30,
-      frozen: 20,
+      frozen: 30 - LIMIT,
       limit: LIMIT,
     });
   });

@@ -9181,7 +9181,8 @@
               "title": "Pro trial",
               "endsOn": "Ends on {date}.",
               "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. From {freezeFromDate}, if you have more active codes than Free includes when it ends, only that many stay editable, with their analytics, and the rest are frozen, as when a paid plan ends: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the trial.",
-              "buyToKeep": "To keep Pro after that, buy it here."
+              "buyToKeep": "To keep Pro after that, buy it here.",
+              "endsInDays": "{days, plural, one {# day} other {# days}} left — ends on {date}."
             },
             "teamPlan": "This workspace's plan comes from the subscription of an owner or billing member.",
             "askToUpgrade": "Ask a workspace owner or billing member to upgrade.",
@@ -9775,6 +9776,12 @@
         "backupCodes": "You get backup codes for the day your phone or passkey isn't with you.",
         "notNow": "Not now",
         "setUp": "Set up two-step"
+      },
+      "proPreviewBanner": {
+        "titleDaysLeft": "Pro trial: {days, plural, one {# day} other {# days}} left",
+        "titleLastDay": "Pro trial: ends today",
+        "body": "No card was needed and nothing is charged when it ends on {date}. Upgrade to Pro any time to keep your Pro features and limits.",
+        "upgrade": "Upgrade to Pro"
       }
     },
     "workspaces": {

@@ -80,7 +80,7 @@ function useTrialPrice(interval: BillingInterval): string | null {
  */
 export function ProPreviewButton({
   source,
-  offer = "trial",
+  offer = "preview",
   onStarted,
   note = true,
   size = "sm",
@@ -232,7 +232,7 @@ export function ProPreviewNote({
   className,
   interval = "month",
   price,
-  offer = "trial",
+  offer = "preview",
 }: {
   className?: string;
   interval?: BillingInterval;

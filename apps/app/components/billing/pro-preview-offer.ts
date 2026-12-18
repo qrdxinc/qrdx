@@ -55,19 +55,16 @@ export function isDynamicCodeWall(meter: {
 
 /**
  * Which "Try Pro free" a gate offers, or null for none (offersProPreview's
- * rule). At the wall (`wall`: a dynamic-code limit that stopped the person,
- * isDynamicCodeWall) it is the no-card preview (owner decision, 17 Dec
- * 2026); at every other gate, Pro's card trial. The server checks both
- * again: the preview only starts for someone really at that limit
- * (lib/pro-preview-wall.ts).
+ * rule). Every eligible gate offers the frictionless no-card Pro preview
+ * (POST /api/pro-preview).
  */
 export function proOfferAt({
-  wall,
+  wall: _wall,
   ...gate
 }: Parameters<typeof offersProPreview>[0] & {
-  /** The gate is a dynamic-code limit, reached */
-  wall: boolean;
+  /** Kept for callers that pass the wall state; all eligible gates offer preview. */
+  wall?: boolean;
 }): ProOffer | null {
   if (!offersProPreview(gate)) return null;
-  return wall ? "preview" : "trial";
+  return "preview";
 }

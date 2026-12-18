@@ -59,7 +59,7 @@ const scope = { userId: USER, organizationId: ORG, role: "owner" } as never;
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = new Date(FREEZE_EFFECTIVE_AT.getTime() + 5 * DAY);
 const AFTER = new Date(FREEZE_EFFECTIVE_AT.getTime() + DAY);
-const LIMIT = 10;
+const LIMIT = 3;
 
 function seedWorkspace(
   movedToFreeAt: Date | null,
@@ -153,27 +153,27 @@ describe("the 7-day cooldown", () => {
     // The owner keeps the two least scanned instead of the two most scanned.
     await chooseKeptCodes(scope, {
       keep: ["code_0", "code_1"],
-      drop: ["code_11", "code_10"],
+      drop: ["code_4", "code_3"],
     });
-    expect(frozenIds()).toEqual(["code_10", "code_11"]);
+    expect(frozenIds()).toEqual(["code_3", "code_4"]);
   }
 
   it("a code that left the kept set can't rejoin on day 6, and can on day 7", async () => {
     await swapOut();
     const refused = `can't be kept again for ${KEPT_COOLDOWN_DAYS} days`;
     await expect(
-      chooseKeptCodes(scope, { keep: ["code_11"], drop: ["code_0"] }),
+      chooseKeptCodes(scope, { keep: ["code_4"], drop: ["code_0"] }),
     ).rejects.toThrow(refused);
     vi.setSystemTime(new Date(NOW.getTime() + 6 * DAY));
     await expect(
-      chooseKeptCodes(scope, { keep: ["code_11"], drop: ["code_0"] }),
+      chooseKeptCodes(scope, { keep: ["code_4"], drop: ["code_0"] }),
     ).rejects.toThrow(refused);
     const listed = await listKeepableCodes(scope);
-    expect(listed.codes.find((c) => c.id === "code_11")?.canKeepAgainAt).toBe(
+    expect(listed.codes.find((c) => c.id === "code_4")?.canKeepAgainAt).toBe(
       new Date(NOW.getTime() + KEPT_COOLDOWN_DAYS * DAY).toISOString(),
     );
     vi.setSystemTime(new Date(NOW.getTime() + 7 * DAY));
-    await chooseKeptCodes(scope, { keep: ["code_11"], drop: ["code_0"] });
+    await chooseKeptCodes(scope, { keep: ["code_4"], drop: ["code_0"] });
     // code_10's cooldown ended the same day, so it takes a slot again too.
     expect(frozenIds()).toEqual(["code_0", "code_2"]);
   });
@@ -197,11 +197,11 @@ describe("the 7-day cooldown", () => {
     // Round two of the rotation: the codes that just left can't come back.
     await expect(
       chooseKeptCodes(scope, {
-        keep: ["code_10", "code_11"],
+        keep: ["code_3", "code_4"],
         drop: ["code_0", "code_1"],
       }),
     ).rejects.toThrow("can't be kept again");
-    expect(frozenIds()).toEqual(["code_10", "code_11"]);
+    expect(frozenIds()).toEqual(["code_3", "code_4"]);
   });
 
   it("a code in its cooldown takes no slot from the system's pick either", async () => {
@@ -212,7 +212,7 @@ describe("the 7-day cooldown", () => {
       fakeDb.find("qrCode", { id: "code_0" }) as { archivedAt: Date | null }
     ).archivedAt = NOW;
     await syncFreeze(scope);
-    expect(frozenIds()).toEqual(["code_10", "code_11"]);
+    expect(frozenIds()).toEqual(["code_3", "code_4"]);
   });
 
   it("upgrading clears the cooldowns and the choices", async () => {
@@ -235,9 +235,9 @@ describe("the 7-day cooldown", () => {
     fakeDb.missingColumn("qrCode", "keptLeftAt");
     await syncFreeze(scope);
     // Without the column a drop can't take a code out of the system's pick.
-    await chooseKeptCodes(scope, { keep: ["code_0"], drop: ["code_11"] });
+    await chooseKeptCodes(scope, { keep: ["code_0"], drop: ["code_4"] });
     expect(frozenIds()).toEqual(["code_1", "code_2"]);
-    await chooseKeptCodes(scope, { keep: ["code_11"], drop: ["code_0"] });
+    await chooseKeptCodes(scope, { keep: ["code_4"], drop: ["code_0"] });
     expect(frozenIds()).toEqual(["code_0", "code_1"]);
   });
 });
@@ -266,11 +266,11 @@ describe("a workspace on Free and over the limit before the date", () => {
     });
     vi.setSystemTime(new Date(january.getTime() + DAY));
     const status = await syncFreeze(scope);
-    expect(status.frozen).toBe(20);
+    expect(status.frozen).toBe(30 - LIMIT);
     const frozen = frozenIds();
     expect(frozen.every((id) => id.startsWith("new_"))).toBe(true);
     expect(frozen).toEqual(
-      Array.from({ length: 20 }, (_, i) => `new_${i}`).sort(),
+      Array.from({ length: 30 - LIMIT }, (_, i) => `new_${i}`).sort(),
     );
   });
 
@@ -278,7 +278,7 @@ describe("a workspace on Free and over the limit before the date", () => {
     seedWorkspace(january, null);
     seedCodes(50, { createdAt: since2025 });
     vi.setSystemTime(new Date(january.getTime() + DAY));
-    expect((await syncFreeze(scope)).frozen).toBe(40);
+    expect((await syncFreeze(scope)).frozen).toBe(50 - LIMIT);
   });
 
   it("reads as not exempt while the column doesn't exist yet", async () => {
@@ -286,6 +286,6 @@ describe("a workspace on Free and over the limit before the date", () => {
     seedCodes(50, { createdAt: since2025 });
     fakeDb.missingColumn("organization", "freezeExemptAt");
     vi.setSystemTime(new Date(january.getTime() + DAY));
-    expect((await syncFreeze(scope)).frozen).toBe(40);
+    expect((await syncFreeze(scope)).frozen).toBe(50 - LIMIT);
   });
 });

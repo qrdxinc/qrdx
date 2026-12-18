@@ -102,7 +102,7 @@ state.scope = scope;
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = new Date(FREEZE_EFFECTIVE_AT.getTime() + 5 * DAY);
 const AFTER = new Date(FREEZE_EFFECTIVE_AT.getTime() + DAY);
-const LIMIT = 10;
+const LIMIT = 3;
 
 function seedWorkspace(
   movedToFreeAt: Date | null,
@@ -216,67 +216,67 @@ describe("finding 3: rotating every code through the kept set", () => {
     seedWorkspace(AFTER);
     seedCodes(100);
     await syncFreeze(scope);
-    expect(keptIds()).toEqual(ids("code", 90, 100).sort());
+    expect(keptIds()).toEqual(ids("code", 100 - LIMIT, 100).sort());
     const everKept = new Set(keptIds());
 
-    // Pass 1: the ten least scanned in, the ten most scanned out. Allowed.
+    // Pass 1: the LIMIT least scanned in, the LIMIT most scanned out. Allowed.
     await chooseKeptCodes(scope, {
-      keep: ids("code", 0, 10),
-      drop: ids("code", 90, 100),
+      keep: ids("code", 0, LIMIT),
+      drop: ids("code", 100 - LIMIT, 100),
     });
-    expect(keptIds()).toEqual(ids("code", 0, 10).sort());
+    expect(keptIds()).toEqual(ids("code", 0, LIMIT).sort());
     for (const id of keptIds()) everKept.add(id);
 
     // Pass 2, the same day: refused, even one code at a time.
     const refused = /drop at most/;
     await expect(
       chooseKeptCodes(scope, {
-        keep: ids("code", 10, 20),
-        drop: ids("code", 0, 10),
+        keep: ids("code", LIMIT, 2 * LIMIT),
+        drop: ids("code", 0, LIMIT),
       }),
     ).rejects.toThrow(refused);
     await expect(
-      chooseKeptCodes(scope, { keep: ["code_10"], drop: ["code_0"] }),
+      chooseKeptCodes(scope, { keep: ["code_3"], drop: ["code_0"] }),
     ).rejects.toThrow(refused);
-    expect(keptIds()).toEqual(ids("code", 0, 10).sort());
+    expect(keptIds()).toEqual(ids("code", 0, LIMIT).sort());
 
     // Day 6: still refused. Day 7: the budget is back.
     vi.setSystemTime(new Date(NOW.getTime() + 6 * DAY));
     await expect(
-      chooseKeptCodes(scope, { keep: ["code_10"], drop: ["code_0"] }),
+      chooseKeptCodes(scope, { keep: ["code_3"], drop: ["code_0"] }),
     ).rejects.toThrow(refused);
     for (const id of keptIds()) everKept.add(id);
     expect(everKept.size).toBe(2 * LIMIT);
 
     vi.setSystemTime(new Date(NOW.getTime() + KEPT_COOLDOWN_DAYS * DAY));
     await chooseKeptCodes(scope, {
-      keep: ids("code", 10, 20),
-      drop: ids("code", 0, 10),
+      keep: ids("code", LIMIT, 2 * LIMIT),
+      drop: ids("code", 0, LIMIT),
     });
-    expect(keptIds()).toEqual(ids("code", 10, 20).sort());
+    expect(keptIds()).toEqual(ids("code", LIMIT, 2 * LIMIT).sort());
   });
 
   it("says when the next drop is possible, and dropping fewer still counts", async () => {
     seedWorkspace(AFTER);
     seedCodes(LIMIT + 5);
     await syncFreeze(scope);
-    expect(keptIds()).toEqual(ids("code", 5, 15).sort());
-    // Five swapped: five drops left this week.
+    expect(keptIds()).toEqual(ids("code", 5, 5 + LIMIT).sort());
+    // One swapped: two drops left this week.
     await chooseKeptCodes(scope, {
-      keep: ids("code", 0, 5),
-      drop: ids("code", 5, 10),
+      keep: ids("code", 0, 1),
+      drop: ids("code", 5, 6),
     });
     expect(keptIds()).toEqual(
-      [...ids("code", 0, 5), ...ids("code", 10, 15)].sort(),
+      [...ids("code", 0, 1), ...ids("code", 6, 5 + LIMIT)].sort(),
     );
     await expect(
       chooseKeptCodes(scope, {
         keep: [],
-        drop: [...ids("code", 10, 15), "code_0"],
+        drop: [...ids("code", 6, 5 + LIMIT), "code_0"],
       }),
     ).rejects.toThrow(/drop at most/);
-    // Exactly the five left are fine; the message of the next names the day.
-    await chooseKeptCodes(scope, { keep: [], drop: ids("code", 10, 15) });
+    // Exactly the two left are fine; the message of the next names the day.
+    await chooseKeptCodes(scope, { keep: [], drop: ids("code", 6, 5 + LIMIT) });
     const until = new Date(NOW.getTime() + KEPT_COOLDOWN_DAYS * DAY);
     // The date reads like every other date in the dashboard (format.ts).
     await expect(
@@ -297,7 +297,7 @@ describe("finding 9: a keep needs a drop", () => {
     seedWorkspace(AFTER);
     seedCodes(120);
     await syncFreeze(scope);
-    expect(frozenIds()).toHaveLength(110);
+    expect(frozenIds()).toHaveLength(120 - LIMIT);
     // Page 2 lists only frozen codes; the counter shows the whole kept set.
     const page2 = await listKeepableCodes(scope, { limit: 50, offset: 50 });
     expect(page2.kept).toBe(LIMIT);
@@ -305,20 +305,22 @@ describe("finding 9: a keep needs a drop", () => {
     await expect(
       chooseKeptCodes(scope, { keep: ["code_0"], drop: [] }),
     ).rejects.toThrow(`Choose up to ${LIMIT} codes to keep`);
-    expect(keptIds()).toEqual(ids("code", 110, 120).sort());
+    expect(keptIds()).toEqual(ids("code", 120 - LIMIT, 120).sort());
     // With a drop, the slot is free.
     await chooseKeptCodes(scope, { keep: ["code_0"], drop: ["code_119"] });
-    expect(keptIds()).toEqual(["code_0", ...ids("code", 110, 119)].sort());
+    expect(keptIds()).toEqual(
+      ["code_0", ...ids("code", 120 - LIMIT, 119)].sort(),
+    );
   });
 });
 
 describe("finding 10: saving while nothing is frozen", () => {
   it("starts no cooldown and keeps the status unaffected", async () => {
     seedWorkspace(AFTER);
-    seedCodes(5);
+    seedCodes(LIMIT);
     const status = await chooseKeptCodes(scope, {
       keep: ["code_0"],
-      drop: ids("code", 1, 5),
+      drop: ids("code", 1, LIMIT),
     });
     expect(status.affected).toBe(false);
     expect(rows().every((r) => r.keptLeftAt === null)).toBe(true);
@@ -341,11 +343,11 @@ describe("finding 5: a frozen code is never stuck dark", () => {
     const paused = await setCodePaused({ id: "code_0", paused: true });
     expect(paused.success).toBe(true);
     expect(row("code_0").pausedAt).not.toBeNull();
-    expect(await setPaused(scope, ["code_1", "code_5"], false)).toEqual({
+    expect(await setPaused(scope, ["code_1", "code_2"], false)).toEqual({
       updated: 2,
     });
     expect(row("code_1").pausedAt).toBeNull();
-    expect(row("code_5").pausedAt).toBeNull();
+    expect(row("code_2").pausedAt).toBeNull();
     // Still frozen: nothing else about it changed.
     expect(frozenIds()).toEqual(["code_0", "code_1"]);
   });
@@ -385,7 +387,7 @@ describe("finding 6: the keep page of an exempt workspace", () => {
       createdAt: new Date("2026-12-22T00:00:00Z"),
     });
     vi.setSystemTime(new Date(january.getTime() + DAY));
-    expect((await syncFreeze(scope)).frozen).toBe(20);
+    expect((await syncFreeze(scope)).frozen).toBe(30 - LIMIT);
   });
 
   it("lists, counts and limits only the codes made after the date", async () => {
@@ -423,7 +425,7 @@ describe("finding 12: a page shared by a kept and a frozen code", () => {
     seedWorkspace(AFTER);
     seedCodes(LIMIT + 2, { patch: { kind: "page" } });
     row("code_0").pageId = "page_shared";
-    row("code_5").pageId = "page_shared";
+    row("code_2").pageId = "page_shared";
     row("code_1").pageId = "page_frozen";
     await syncFreeze(scope);
     expect(frozenIds()).toEqual(["code_0", "code_1"]);
@@ -484,10 +486,10 @@ describe("finding 13: a move clears the cooldown too", () => {
     seedWorkspace(AFTER);
     seedCodes(LIMIT + 2);
     await syncFreeze(scope);
-    await chooseKeptCodes(scope, { keep: ["code_0"], drop: ["code_11"] });
-    expect(row("code_11").keptLeftAt).not.toBeNull();
-    await clearFreezeMarks(["code_11", "code_0"]);
-    expect(row("code_11")).toMatchObject({
+    await chooseKeptCodes(scope, { keep: ["code_0"], drop: ["code_4"] });
+    expect(row("code_4").keptLeftAt).not.toBeNull();
+    await clearFreezeMarks(["code_4", "code_0"]);
+    expect(row("code_4")).toMatchObject({
       frozenAt: null,
       keptLeftAt: null,
       keptOnFreeAt: null,

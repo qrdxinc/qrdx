@@ -714,35 +714,34 @@ describe("POST /v1/codes", () => {
 
 // ─── Plan limits ────────────────────────────────────────────────────────────
 
-describe("the Free plan's 10 active codes", () => {
+describe("the Free plan's 3 active codes", () => {
   const fill = (count: number, overrides: Record<string, unknown> = {}) =>
     fakeDb.seed(
       "qrCode",
       Array.from({ length: count }, () => code(overrides)),
     );
 
-  it("blocks the 11th active code with 402 LIMIT_REACHED", async () => {
-    fill(9);
+  it("blocks the 4th active code with 402 LIMIT_REACHED", async () => {
+    fill(2);
     expect(
-      (await create({ destinationUrl: "https://example.com/10" }, write))
-        .status,
+      (await create({ destinationUrl: "https://example.com/3" }, write)).status,
     ).toBe(201);
     const response = await create(
-      { destinationUrl: "https://example.com/11" },
+      { destinationUrl: "https://example.com/4" },
       write,
     );
     expect(response.status).toBe(402);
     expect(await errorOf(response)).toMatchObject({
       code: "LIMIT_REACHED",
-      message: expect.stringContaining("10 active dynamic QR codes"),
+      message: expect.stringContaining("3 active dynamic QR codes"),
     });
-    expect(fakeDb.rows("qrCode")).toHaveLength(10);
+    expect(fakeDb.rows("qrCode")).toHaveLength(3);
   });
 
   it("doesn't count archived or trashed codes, or other workspaces' codes", async () => {
     fill(5, { archivedAt: NOW });
     fill(3, { deletedAt: NOW });
-    fill(9);
+    fill(2);
     fill(10, { organizationId: "org_acme" });
     fill(10, { userId: "u_bob" });
     expect(
@@ -751,7 +750,7 @@ describe("the Free plan's 10 active codes", () => {
   });
 
   it("archiving frees a slot, and unarchiving needs one", async () => {
-    fill(10);
+    fill(3);
     expect(
       (await create({ destinationUrl: "https://example.com" }, write)).status,
     ).toBe(402);

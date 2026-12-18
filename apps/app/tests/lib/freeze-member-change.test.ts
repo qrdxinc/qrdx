@@ -37,7 +37,7 @@ const START = new Date(FREEZE_EFFECTIVE_AT.getTime() - 40 * DAY);
 const PAYER = "u_payer";
 const FREE = "u_free";
 const TEAM = "org_team";
-const LIMIT = 10;
+const LIMIT = 3;
 
 function seedTeam() {
   fakeDb.seed("organization", [

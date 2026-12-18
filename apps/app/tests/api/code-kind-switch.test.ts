@@ -370,11 +370,10 @@ describe("website link → hosted page", () => {
 
   it("counts a new page toward the plan's hosted pages", async () => {
     state.plan = "free";
-    seedPage("p1");
-    seedPage("p2");
     const ok = await patch({ kind: "page", page: { type: "links" } });
     expect(ok.status).toBe(200);
-    expect(state.limitNotes).toEqual([{ meter: "landingPages", used: 3 }]);
+    const createdPageId = ok.data.pageId as string;
+    expect(state.limitNotes).toEqual([{ meter: "landingPages", used: 1 }]);
 
     // A second code at the cap: refused, nothing changes or is left behind.
     fakeDb.seed("qrCode", [
@@ -393,17 +392,20 @@ describe("website link → hosted page", () => {
     );
     expect(refused.status).toBe(402);
     expect(refused.error?.code).toBe("LIMIT_REACHED");
-    expect(refused.error?.message).toContain("3 hosted pages");
-    expect(pages()).toHaveLength(3);
+    expect(refused.error?.message).toContain("1 hosted page");
+    expect(pages()).toHaveLength(1);
     expect(
       fakeDb.rows("qrCode").find((row) => row.id === "code_2"),
     ).toMatchObject({ kind: "redirect", pageId: null });
 
     // An existing page adds nothing to the count, so it works at the cap.
-    const reuse = await patch({ kind: "page", pageId: "p1" }, "code_2");
+    const reuse = await patch(
+      { kind: "page", pageId: createdPageId },
+      "code_2",
+    );
     expect(reuse.status).toBe(200);
-    expect(reuse.data).toMatchObject({ kind: "page", pageId: "p1" });
-    expect(pages()).toHaveLength(3);
+    expect(reuse.data).toMatchObject({ kind: "page", pageId: createdPageId });
+    expect(pages()).toHaveLength(1);
   });
 
   it("takes page content as the editor publishes it, with its plan gates", async () => {

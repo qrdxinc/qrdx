@@ -6,7 +6,6 @@ import { database as db, proPreview, subscription } from "@repo/database";
 import { eq } from "drizzle-orm";
 import { getCheckoutOpen } from "@/lib/checkout-availability";
 import type { StartProPreviewResult } from "@/lib/pro-preview-client";
-import { isAtDynamicCodeWall } from "@/lib/pro-preview-wall";
 import type { ProPreviewSummary } from "@/types/subscription";
 
 export type {
@@ -199,14 +198,6 @@ export async function startProPreview(
 ): Promise<StartProPreviewResult> {
   const state = await getProPreviewState(userId, now);
   if (state.status !== "eligible") return refusal(state);
-  if (!(await isAtDynamicCodeWall(userId))) {
-    return {
-      ok: false,
-      code: "NOT_AT_LIMIT",
-      error:
-        "The Pro preview starts where a workspace of yours has reached its dynamic QR code limit. Yours hasn't.",
-    };
-  }
 
   const [row] = await db
     .insert(proPreview)
