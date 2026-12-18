@@ -133,7 +133,7 @@ beforeEach(() => {
   // 8 of Free's 10: the next code reaches 90%.
   fakeDb.seed(
     "qrCode",
-    Array.from({ length: 8 }, (_, i) => ({
+    Array.from({ length: 2 }, (_, i) => ({
       id: `c_${i}`,
       userId: "u_alice",
       organizationId: "org_acme",
@@ -164,7 +164,7 @@ describe("limit notices never fail the write", () => {
     );
     const [created] = await create();
     expect(created?.destinationUrl).toBe("https://example.com/new");
-    expect(fakeDb.rows("qrCode")).toHaveLength(9);
+    expect(fakeDb.rows("qrCode")).toHaveLength(3);
     await vi.waitFor(
       () =>
         expect(
@@ -213,6 +213,7 @@ describe("limit notices never fail the write", () => {
     await vi.waitFor(() => expect(state.sent).toBe(1), WAIT);
     expect(fakeDb.rows("limitNotice")).toMatchObject([
       { organizationId: "org_acme", limitId: "dynamicCodes", threshold: 90 },
+      { organizationId: "org_acme", limitId: "dynamicCodes", threshold: 100 },
     ]);
   });
 });

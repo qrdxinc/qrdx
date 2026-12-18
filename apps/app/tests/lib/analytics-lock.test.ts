@@ -89,7 +89,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const NOW = new Date(FREEZE_EFFECTIVE_AT.getTime() + 5 * DAY);
 const AFTER = new Date(FREEZE_EFFECTIVE_AT.getTime() + DAY);
 const BEFORE = new Date(FREEZE_EFFECTIVE_AT.getTime() - 14 * DAY);
-const LIMIT = 10;
+const LIMIT = 3;
 
 vi.mock("@/lib/scope", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/scope")>()),
@@ -271,7 +271,7 @@ describe("a frozen code's analytics", () => {
       true,
     );
     expect(
-      await isAnalyticsLocked(scope, { id: "code_5", frozen: false }),
+      await isAnalyticsLocked(scope, { id: "code_2", frozen: false }),
     ).toBe(false);
   });
 
@@ -322,10 +322,10 @@ describe("the per-code CSV export", () => {
   });
 
   it("downloads a kept code's scans as before", async () => {
-    const response = await exportCsv("code_5");
+    const response = await exportCsv("code_2");
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("text/csv");
-    expect(state.listed).toEqual(["code_5"]);
+    expect(state.listed).toEqual(["code_2"]);
   });
 });
 
@@ -347,7 +347,7 @@ describe("the per-code Google Sheets export", () => {
   });
 
   it("exports a kept code's scans as before", async () => {
-    const response = await exportSheet("code_5");
+    const response = await exportSheet("code_2");
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({
       url: "https://sheets.example/sheet_1",
@@ -359,7 +359,7 @@ describe("the per-code Google Sheets export", () => {
 describe("workspace-wide reads", () => {
   it("scan streams and exports leave frozen codes' scans out", async () => {
     seedScans("code_0", 2, NOW);
-    seedScans("code_5", 1, NOW);
+    seedScans("code_2", 1, NOW);
     const withoutFrozen = await leavesFrozenOut(scope);
     expect(withoutFrozen).toBe(true);
     const scans = await loadScans(scope, {
@@ -368,7 +368,7 @@ describe("workspace-wide reads", () => {
       limit: 100,
       withoutFrozen,
     });
-    expect(scans.map((scan) => scan.code.id)).toEqual(["code_5"]);
+    expect(scans.map((scan) => scan.code.id)).toEqual(["code_2"]);
     // One frozen code asked for by id gives nothing either.
     expect(
       await loadScans(scope, {
@@ -400,12 +400,12 @@ describe("workspace-wide reads", () => {
     });
     expect(options.map((option) => option.id)).not.toContain("code_0");
     expect(options).toHaveLength(LIMIT);
-    expect(await filterScopeCodeIds(scope, ["code_0", "code_5"], true)).toEqual(
-      ["code_5"],
+    expect(await filterScopeCodeIds(scope, ["code_0", "code_2"], true)).toEqual(
+      ["code_2"],
     );
-    expect(await filterScopeCodeIds(scope, ["code_0", "code_5"])).toEqual([
+    expect(await filterScopeCodeIds(scope, ["code_0", "code_2"])).toEqual([
       "code_0",
-      "code_5",
+      "code_2",
     ]);
   });
 });
@@ -426,7 +426,7 @@ describe("the kept set", () => {
     // Archiving a kept code frees one slot: code_1 (1 scan before its
     // freeze) takes it over code_0 (none before, 50 since).
     seedScans("code_0", 50, new Date(NOW.getTime() + DAY));
-    (row("code_11") as unknown as { archivedAt: Date | null }).archivedAt =
+    (row("code_4") as unknown as { archivedAt: Date | null }).archivedAt =
       new Date(NOW.getTime() + 2 * DAY);
     vi.setSystemTime(new Date(NOW.getTime() + 2 * DAY));
     await syncFreeze(scope);
@@ -437,8 +437,8 @@ describe("the kept set", () => {
 describe("history older than Free's window", () => {
   it("is found, so the pages can show it as locked", async () => {
     const windowStart = rangeStart(SCAN_HISTORY_DAYS.free);
-    expect(await hasScansBefore("code_5", windowStart)).toBe(false);
-    seedScans("code_5", 1, new Date(windowStart.getTime() - DAY));
-    expect(await hasScansBefore("code_5", windowStart)).toBe(true);
+    expect(await hasScansBefore("code_2", windowStart)).toBe(false);
+    seedScans("code_2", 1, new Date(windowStart.getTime() - DAY));
+    expect(await hasScansBefore("code_2", windowStart)).toBe(true);
   });
 });
