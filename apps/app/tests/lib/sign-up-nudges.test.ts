@@ -7,6 +7,7 @@ import {
   designRestoredThisVisit,
   dismissNudge,
   hasStoredDesign,
+  isNudgeCapped,
   isNudgeDismissed,
   markNudgeShown,
   noteEditorVisitStart,
@@ -129,5 +130,18 @@ describe("a design kept from an earlier visit", () => {
   it("never throws when storage is blocked", () => {
     expect(noteEditorVisitStart(blocked, blocked)).toBe(false);
     expect(designRestoredThisVisit()).toBe(false);
+  });
+});
+
+describe("playground nudge cap", () => {
+  it("caps playground nudges to one per visit across after_download and keep_designs", () => {
+    const session = fakeStorage();
+    expect(isNudgeCapped("after_download", session)).toBe(false);
+    expect(isNudgeCapped("keep_designs", session)).toBe(false);
+    markNudgeShown("keep_designs", session);
+    expect(isNudgeCapped("keep_designs", session)).toBe(true);
+    expect(isNudgeCapped("after_download", session)).toBe(true);
+    // Non-playground nudges are unaffected by the playground cap.
+    expect(isNudgeCapped("bulk_done", session)).toBe(false);
   });
 });

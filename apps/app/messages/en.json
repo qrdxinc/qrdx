@@ -67,6 +67,10 @@
         "description": "Agendas, badges and session feedback",
         "short": "Agendas and badges"
       },
+      "teams": {
+        "description": "Workspaces, client portals, SSO and custom domains",
+        "short": "Agencies, print studios, teams"
+      },
       "enterprise": {
         "description": "Single sign-on, audit log and a contract",
         "short": "SSO, audit log, contract"
@@ -192,6 +196,7 @@
     "getProDialog": {
       "upgradeToValue": "Upgrade to {value}",
       "unlocksThis": "Unlocks this",
+      "teamsLink": "Buying for an agency, print studio, or team? See QRdx for Teams →",
       "staticQrCodesStayFree": "Static QR codes stay free, and your codes keep working if you ever cancel. <link>Our guarantee</link>",
       "comparePlansAndPrices": "Compare plans and prices",
       "maybeLater": "Maybe later",
@@ -306,6 +311,7 @@
       "typeWifi": "Wi-Fi",
       "typeVcard": "vCard",
       "typePdf": "PDF",
+      "teams": "Agencies & Teams",
       "enterprise": "Enterprise",
       "agencies": "Agencies",
       "openSource": "Open source",
@@ -2244,8 +2250,8 @@
         "scale": "Scale",
         "transparentBackground": "Transparent background",
         "makeManyFromACsv": "Make many from a CSV with this style",
-        "nudgeDynamic": "Need to change the link after printing, or count scans? Make it dynamic with a free account and download it again. It keeps working whatever happens to your plan.",
-        "nudgeDynamicCta": "Make it dynamic",
+        "nudgeDynamic": "Save & track scans for this code — change the link after printing, free on every plan.",
+        "nudgeDynamicCta": "Save & track scans",
         "nudgeSave": "Save this design to a free account and use it on any device.",
         "nudgeSaveCta": "Save design",
         "scannedFromAbout": "Scanned from about",
@@ -7466,7 +7472,9 @@
           "codesKeepTheDomainThey": "Codes keep the domain they already use.",
           "manageDomainsOnTheDomains": "Manage domains on the <link>Domains</link> page.",
           "movingCodesToACustom": "Moving codes to a custom domain needs {value}. ",
-          "yourPlanDoesntIncludeCustom": "Your plan doesn't include custom domains. "
+          "yourPlanDoesntIncludeCustom": "Your plan doesn't include custom domains. ",
+          "useOwnDomain": "Use your own domain ({plan})",
+          "upgradeForDomains": "Upgrade to {plan}"
         },
         "folderDialogs": {
           "foldersOnlyOrganizeYourList": "Folders only organize your list. Moving a code never changes its link.",
@@ -9307,12 +9315,15 @@
         "codeLiveCard": {
           "title": "Your code is live",
           "body": "It keeps working on Free, with no end date. If it goes on print for a business, Pro adds:",
+          "milestoneTitle": "Your codes hit {count, number}+ scans",
+          "milestoneBody": "Your printed codes are getting real scans. Upgrade to Pro to unlock custom domains, scan alerts, and full history:",
           "customDomain": "Your own domain on the short link",
           "customSlug": "A back-half you choose instead of a random one",
           "scanEmails": "Emails on a code’s first scan and at {first, number}, {second, number} and {third, number} scans, plus a weekly summary",
           "linkControls": "Passwords, start and end dates, and scan limits",
           "fullHistory": "Look back over every scan, not only the last {months, plural, one {month} other {# months}}",
           "price": "Pro is {month} a month or {year} a year.",
+          "upgradeToPro": "Upgrade to Pro",
           "seePro": "See Pro",
           "hide": "Hide",
           "invite": "Or <link>invite a friend</link>: when they make their first dynamic code, you both get {count, number} more."
@@ -9333,6 +9344,13 @@
           "downloadHint": "SVG stays sharp at any print size.",
           "downloadAction": "Download",
           "makeFirstCode": "Make your first dynamic code"
+        },
+        "teamInviteCard": {
+          "title": "Invite your team",
+          "body": "Share dynamic codes, folders, and scan analytics with teammates in this workspace.",
+          "bodyAfterScan": "Your QR codes are getting scans — invite teammates to share analytics and manage codes together.",
+          "cta": "Invite teammates",
+          "hide": "Hide"
         },
         "inviteCard": {
           "title": "Know someone who prints QR codes?",

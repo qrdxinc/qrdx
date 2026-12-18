@@ -164,6 +164,7 @@ describe("the dialog's reason", () => {
       "sign_up",
       {
         method: "google",
+        signup_method: "google",
         reason: "save_design",
         surface: "playground",
       },

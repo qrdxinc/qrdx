@@ -15,6 +15,7 @@ import { openCodeBuilder } from "@/components/code-builder/store";
 import { useShowLimit } from "@/components/limits/limit-dialog";
 import { useWorkspace } from "@/components/workspace-provider";
 import { can, forbiddenMessage } from "@/lib/permissions";
+import { takePlaygroundDraftCarryover } from "@/lib/playground-draft-carryover";
 import { isSettingsPath } from "./nav-config";
 import { usePasteToCreate } from "./paste-to-create";
 import type { ShellData } from "./shell-data";
@@ -74,10 +75,22 @@ export function CreateProvider({
         showLimit("dynamicCodes", { used: codes.used });
         return;
       }
+      const carryover =
+        !destination && codes && codes.used === 0
+          ? takePlaygroundDraftCarryover()
+          : null;
       openCodeBuilder(
         destination
           ? { mode: "create", initial: { destination } }
-          : { mode: "create" },
+          : carryover
+            ? {
+                mode: "create",
+                initial: {
+                  destination: carryover.destination,
+                  style: carryover.style,
+                },
+              }
+            : { mode: "create" },
       );
     },
     [canWrite, codes, refuse, showLimit],

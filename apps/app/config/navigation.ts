@@ -256,6 +256,7 @@ export const HEADER_MENUS: NavMenu[] = [
       {
         label: "company",
         links: [
+          { key: "teams", href: "/teams", icon: People },
           { key: "customers", href: "/customers", icon: Buildings },
           { key: "security", href: "/security", icon: ShieldTick },
           { key: "affiliates", href: "/affiliates", icon: MoneyRecive },
@@ -420,6 +421,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     key: "company",
     links: [
+      { key: "teams", href: "/teams" },
       { key: "customers", href: "/customers" },
       { key: "pricing", href: "/pricing" },
       { key: "security", href: "/security" },

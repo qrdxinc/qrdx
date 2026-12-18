@@ -103,7 +103,7 @@ import {
   scanDistanceUnit,
 } from "@/lib/print-size";
 import { styleEngineOptions } from "@/lib/qr-design/engine-options";
-import { isNudgeDismissed, wasNudgeShown } from "@/lib/sign-up-nudges";
+import { isNudgeCapped, isNudgeDismissed } from "@/lib/sign-up-nudges";
 import { useAuthStore } from "@/store/auth-store";
 import { useQREditorStore } from "@/store/editor-store";
 import { usePreferencesStore } from "@/store/preferences-store";
@@ -298,7 +298,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
     const offerNudge =
       !(sessionPending || session?.user) &&
       !isNudgeDismissed("after_download") &&
-      !wasNudgeShown("after_download");
+      !isNudgeCapped("after_download");
     if (offerNudge) setJustDownloaded(true);
     else onOpenChange(false);
   };

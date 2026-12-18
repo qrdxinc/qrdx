@@ -3,7 +3,10 @@
 // shows, and that their numbers come from the plan limits. Pure; no
 // database, no Polar.
 import { describe, expect, it } from "vitest";
-import { codeLiveCard } from "@/app/(app)/dashboard/_components/home/pro-moments-rules";
+import {
+  codeLiveCard,
+  reachedScanMilestone,
+} from "@/app/(app)/dashboard/_components/home/pro-moments-rules";
 import { showsSidebarUpgrade } from "@/components/app-shell/upgrade-row";
 import { pagePlanLine } from "@/lib/landing/plan-line";
 import { PLAN_LIMITS, type PlanLimits } from "@/lib/plans";
@@ -168,5 +171,16 @@ describe("page editor Free/Pro line", () => {
         canBuy,
       ),
     ).toBeNull();
+  });
+});
+
+describe("contextual scan milestone Pro trigger", () => {
+  it("identifies the highest reached scan milestone >= 10", () => {
+    expect(reachedScanMilestone(0)).toBeNull();
+    expect(reachedScanMilestone(9)).toBeNull();
+    expect(reachedScanMilestone(10)).toBe(10);
+    expect(reachedScanMilestone(99)).toBe(10);
+    expect(reachedScanMilestone(120)).toBe(100);
+    expect(reachedScanMilestone(1000)).toBe(1000);
   });
 });

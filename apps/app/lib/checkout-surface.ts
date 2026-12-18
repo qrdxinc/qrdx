@@ -13,6 +13,8 @@ export const CHECKOUT_SURFACES = [
   // Buttons that open Polar's checkout straight away
   /** The plan cards on this app's /pricing */
   "pricing_page",
+  /** The B2B / agencies & teams landing page (/teams) */
+  "teams_page",
   /** The plan cards on the marketing site's /pricing (it passes this) */
   "site_pricing",
   /** The Get Pro dialog that locked features open */

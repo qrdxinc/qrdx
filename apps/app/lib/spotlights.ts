@@ -20,6 +20,7 @@ export const SPOTLIGHT_IDS = [
   // done once a dynamic code is downloaded from the dashboard.
   "home-first-steps",
   "home-invite",
+  "home-team-invite",
   "where-heard",
   "first-download",
 ] as const;

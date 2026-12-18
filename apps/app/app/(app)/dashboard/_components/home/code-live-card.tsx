@@ -17,6 +17,7 @@ import { usePlanLimits } from "@/components/limits/plan-limits-provider";
 import { pricingHref } from "@/lib/checkout-surface";
 import { SCAN_MILESTONES } from "@/lib/events/types";
 import { INVITE_BONUS_CODES } from "@/lib/invites/terms";
+import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 import type { CodeLiveCard as CodeLiveCardData } from "./pro-moments-rules";
 
 const hiddenKey = (organizationId: string) =>
@@ -58,6 +59,7 @@ export function CodeLiveCard({
   invite?: boolean;
 }) {
   const t = useTranslations("app.dashboard.home.codeLiveCard");
+  const openUpgradeDialog = useGetProDialogStore((s) => s.openUpgradeDialog);
   // The card is about Pro: the trial's offer follows the shell's answer
   // for this person and workspace (components/billing/pro-preview-offer.ts).
   const limits = usePlanLimits();
@@ -90,9 +92,13 @@ export function CodeLiveCard({
           row below keeps See Pro and Try Pro free on one line on phones. */}
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1 space-y-1">
-          <p className="text-sm font-semibold tracking-tight">{t("title")}</p>
+          <p className="text-sm font-semibold tracking-tight">
+            {card.milestoneReached
+              ? t("milestoneTitle", { count: card.milestoneReached })
+              : t("title")}
+          </p>
           <p className="text-muted-foreground text-sm text-pretty">
-            {t("body")}
+            {card.milestoneReached ? t("milestoneBody") : t("body")}
           </p>
         </div>
         <Button
@@ -123,14 +129,27 @@ export function CodeLiveCard({
         {t("price", { month: card.month, year: card.year })}
       </p>
       <div className="flex flex-wrap gap-2">
-        <Button asChild size="sm">
-          <LocaleLink
-            href={pricingHref("home_card")}
-            onClick={() => track("pricing_opened", { surface: "home_card" })}
+        {card.milestoneReached ? (
+          <Button
+            onClick={() => {
+              track("pricing_opened", { surface: "home_card" });
+              openUpgradeDialog("pro", { surface: "home_card" });
+            }}
+            size="sm"
+            type="button"
           >
-            {t("seePro")}
-          </LocaleLink>
-        </Button>
+            {t("upgradeToPro")}
+          </Button>
+        ) : (
+          <Button asChild size="sm">
+            <LocaleLink
+              href={pricingHref("home_card")}
+              onClick={() => track("pricing_opened", { surface: "home_card" })}
+            >
+              {t("seePro")}
+            </LocaleLink>
+          </Button>
+        )}
         {preview && <ProPreviewButton note={false} source="home_card" />}
       </div>
       {preview && <ProPreviewNote />}

@@ -62,11 +62,13 @@ export async function getHomeProMoments(
   {
     plan,
     codesUsed,
+    totalScans = 0,
     currency,
     locale,
   }: {
     plan: Plan;
     codesUsed: number;
+    totalScans?: number;
     currency: PricingCurrency;
     locale: string;
   },
@@ -75,6 +77,7 @@ export async function getHomeProMoments(
   const card = codeLiveCard({
     plan,
     codesUsed,
+    totalScans,
     canUpgrade: canManage,
     checkoutOpen: getCheckoutOpen().pro,
     free: getPlanLimits("free"),

@@ -64,11 +64,12 @@ async function inviteLinkOf(userId: string): Promise<string | null> {
 }
 
 const SEEN: Record<
-  "firstSteps" | "invite" | "whereHeard" | "downloaded",
+  "firstSteps" | "invite" | "teamInvite" | "whereHeard" | "downloaded",
   SpotlightId
 > = {
   firstSteps: "home-first-steps",
   invite: "home-invite",
+  teamInvite: "home-team-invite",
   whereHeard: "where-heard",
   downloaded: "first-download",
 };
@@ -81,6 +82,8 @@ export async function getHomeFirstRun({
   userId,
   codes,
   scans,
+  canInviteTeammates = false,
+  memberCount = 1,
   now = new Date(),
 }: {
   userId: string;
@@ -88,6 +91,10 @@ export async function getHomeFirstRun({
   codes: number;
   /** Scans of the workspace's codes, all time */
   scans: number;
+  /** Whether the signed-in person can invite teammates */
+  canInviteTeammates?: boolean;
+  /** Current workspace member count */
+  memberCount?: number;
   now?: Date;
 }): Promise<HomeFirstRun> {
   try {
@@ -105,8 +112,11 @@ export async function getHomeFirstRun({
       hidden: {
         firstSteps: person.seen.has(SEEN.firstSteps),
         invite: person.seen.has(SEEN.invite),
+        teamInvite: person.seen.has(SEEN.teamInvite),
         whereHeard: person.seen.has(SEEN.whereHeard),
       },
+      canInviteTeammates,
+      memberCount,
       invites: isFeatureAvailable("inviteRewards"),
       asksWhereHeard:
         answered !== null &&

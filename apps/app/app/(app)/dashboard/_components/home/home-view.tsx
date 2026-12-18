@@ -13,6 +13,7 @@ import { FirstCodeButton, FirstStepsCard } from "./first-steps-card";
 import type { HomeData } from "./home-data";
 import { InviteCard } from "./invite-card";
 import type { HomeProMoments } from "./pro-moments";
+import { TeamInviteCard } from "./team-invite-card";
 import { WhereHeardCard } from "./where-heard-card";
 
 /**
@@ -81,7 +82,11 @@ export function HomeView({
           nothing jumps when the cards mount. */}
       <div
         className="qc-home-cols"
-        data-side={firstRun.invite || firstRun.askWhereHeard ? "" : undefined}
+        data-side={
+          firstRun.teamInvite || firstRun.invite || firstRun.askWhereHeard
+            ? ""
+            : undefined
+        }
       >
         <div className="qc-home-main">
           <div className="qc-sum">
@@ -198,6 +203,12 @@ export function HomeView({
         {/* After the visitor's own codes, never ahead of them: beside them
             from 1,280 px, under them below. */}
         <aside className="qc-home-side">
+          {firstRun.teamInvite && (
+            <TeamInviteCard
+              hasScans={data.totalScans > 0}
+              href={href("/settings/team")}
+            />
+          )}
           {firstRun.invite && <InviteCard link={firstRun.invite.link} />}
           {firstRun.askWhereHeard && <WhereHeardCard />}
         </aside>

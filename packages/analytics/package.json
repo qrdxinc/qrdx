@@ -9,6 +9,7 @@
     "./auth-prompt": "./auth-prompt.ts",
     "./automation": "./automation.ts",
     "./config": "./config.ts",
+    "./email-domain": "./email-domain.ts",
     "./events": "./events.ts",
     "./featurebase": "./featurebase.tsx",
     "./featurebase-gate": "./featurebase-gate.tsx",

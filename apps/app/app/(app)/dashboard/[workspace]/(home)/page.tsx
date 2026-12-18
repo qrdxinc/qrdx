@@ -6,6 +6,7 @@ import { HomeView } from "@/app/(app)/dashboard/_components/home/home-view";
 import { getHomeProMoments } from "@/app/(app)/dashboard/_components/home/pro-moments";
 import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
+import { can } from "@/lib/permissions";
 import {
   CURRENCY_COOKIE,
   currencyForRegion,
@@ -50,6 +51,7 @@ export default async function DashboardPage({
     getHomeProMoments(scope, {
       plan: data.plan,
       codesUsed: data.codes.used,
+      totalScans: data.totalScans,
       currency,
       locale,
     }),
@@ -57,6 +59,8 @@ export default async function DashboardPage({
       userId: scope.userId,
       codes: data.codes.used,
       scans: data.totalScans,
+      canInviteTeammates: can(scope.role, "members.manage"),
+      memberCount: data.memberCount,
     }),
   ]);
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@repo/design-system/components/ui/button";
 import { Label } from "@repo/design-system/components/ui/label";
 import {
   Select,
@@ -52,6 +53,7 @@ export function DomainPicker({
   current,
   value,
   onChange,
+  onUpgrade,
   disabled,
   id = "code-domain",
 }: {
@@ -61,6 +63,8 @@ export function DomainPicker({
   /** Selected domain id; null = default short link */
   value: string | null;
   onChange: (domainId: string | null) => void;
+  /** Opens the contextual upgrade dialog when custom domains are locked */
+  onUpgrade?: () => void;
   disabled?: boolean;
   /** The select's id (the code page's form and the builder can be open together) */
   id?: string;
@@ -74,7 +78,32 @@ export function DomainPicker({
   if (current && !domains.some((domain) => domain.id === current.id)) {
     domains.push({ id: current.id, hostname: current.hostname });
   }
-  if (domains.length === 0) return null;
+  if (domains.length === 0) {
+    if (!options.canUse && options.available && onUpgrade) {
+      const planLabel = domainPlan ? PLAN_NAMES[domainPlan] : "Pro";
+      return (
+        <div className="space-y-1.5">
+          <Label htmlFor={id}>{t("shortLinkDomain")}</Label>
+          <div className="border-input bg-muted/30 flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-xs">
+            <span className="text-muted-foreground truncate">
+              {t("defaulthostQDefault", { defaultHost: options.defaultHost })}
+            </span>
+            <Button
+              className="h-6 shrink-0 px-2 text-xs"
+              disabled={disabled}
+              onClick={onUpgrade}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              {t("useOwnDomain", { plan: planLabel })}
+            </Button>
+          </div>
+        </div>
+      );
+    }
+    return null;
+  }
 
   return (
     <div className="space-y-1.5">
@@ -104,13 +133,29 @@ export function DomainPicker({
         </SelectContent>
       </Select>
       {!options.canUse && (
-        <p className="text-muted-foreground text-xs">
-          {options.available &&
-            (domainPlan
-              ? t("movingCodesToACustom", { value: PLAN_NAMES[domainPlan] })
-              : t("yourPlanDoesntIncludeCustom"))}
-          {t("codesKeepTheDomainThey")}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-muted-foreground text-xs">
+            {options.available &&
+              (domainPlan
+                ? t("movingCodesToACustom", { value: PLAN_NAMES[domainPlan] })
+                : t("yourPlanDoesntIncludeCustom"))}
+            {t("codesKeepTheDomainThey")}
+          </p>
+          {options.available && onUpgrade && (
+            <Button
+              className="h-6 shrink-0 px-2 text-xs"
+              disabled={disabled}
+              onClick={onUpgrade}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              {t("upgradeForDomains", {
+                plan: domainPlan ? PLAN_NAMES[domainPlan] : "Pro",
+              })}
+            </Button>
+          )}
+        </div>
       )}
       {options.canUse && (
         <p className="text-muted-foreground text-xs">

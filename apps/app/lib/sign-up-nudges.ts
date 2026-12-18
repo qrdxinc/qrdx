@@ -74,11 +74,38 @@ export function dismissNudge(
 }
 
 /** The line appeared in this tab already (it shows once per visit). */
+/** Playground nudges share a per-visit cap so anonymous visitors aren't spammed. */
+export const PLAYGROUND_NUDGES: ReadonlySet<SignUpNudge> = new Set([
+  "after_download",
+  "keep_designs",
+]);
+
+export const MAX_PLAYGROUND_NUDGES_PER_VISIT = 1;
+
 export function wasNudgeShown(
   id: SignUpNudge,
   storage: StorageLike | null = browserStorage("session"),
 ): boolean {
   return shownHere.has(id) || readSet(storage, SHOWN_KEY).has(id);
+}
+
+/**
+ * Whether showing `id` is capped for this tab: either `id` already appeared
+ * in this visit, or it is a playground nudge and the per-visit playground cap
+ * has already been reached.
+ */
+export function isNudgeCapped(
+  id: SignUpNudge,
+  storage: StorageLike | null = browserStorage("session"),
+): boolean {
+  if (wasNudgeShown(id, storage)) return true;
+  if (!PLAYGROUND_NUDGES.has(id)) return false;
+  const shown = new Set([...shownHere, ...readSet(storage, SHOWN_KEY)]);
+  let playgroundCount = 0;
+  for (const item of shown) {
+    if (PLAYGROUND_NUDGES.has(item as SignUpNudge)) playgroundCount += 1;
+  }
+  return playgroundCount >= MAX_PLAYGROUND_NUDGES_PER_VISIT;
 }
 
 export function markNudgeShown(

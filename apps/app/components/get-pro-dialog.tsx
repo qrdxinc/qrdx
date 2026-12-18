@@ -210,6 +210,15 @@ export function GetProDialog({
                 );
               })}
             </div>
+            <p className="text-muted-foreground px-6 text-xs">
+              <Link
+                className="underline underline-offset-4 hover:text-foreground"
+                href="/teams"
+                onClick={onClose}
+              >
+                {t("teamsLink")}
+              </Link>
+            </p>
 
             {showsPricing && (
               <p className="flex items-start gap-2 px-6 text-sm text-muted-foreground">

@@ -69,6 +69,8 @@ export const SITE_GROUPS = {
   /** The product pages. */
   products: [
     "/dynamic-qr-code",
+    "/free-dynamic-qr-code",
+    "/qr-code-stopped-working-after-free-trial",
     "/qr-code-api",
     "/open-source-qr-code-generator",
     "/custom-domain-qr-codes",

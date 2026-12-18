@@ -562,3 +562,80 @@ describe("person properties", () => {
     posthog.get_distinct_id.mockReturnValue("anonymous-id");
   });
 });
+
+describe("B2B email domain classification and signup_method", () => {
+  it("distinguishes consumer email providers from work domains without keeping the local part", async () => {
+    const { classifyEmailDomain } = await import(
+      "@repo/analytics/email-domain"
+    );
+    expect(classifyEmailDomain("alice@gmail.com")).toEqual({
+      email_domain: "gmail.com",
+      is_work_email: false,
+    });
+    expect(classifyEmailDomain("BOB@Yahoo.com")).toEqual({
+      email_domain: "yahoo.com",
+      is_work_email: false,
+    });
+    expect(classifyEmailDomain("user@outlook.com")).toEqual({
+      email_domain: "outlook.com",
+      is_work_email: false,
+    });
+    expect(classifyEmailDomain("user@icloud.com")).toEqual({
+      email_domain: "icloud.com",
+      is_work_email: false,
+    });
+    expect(classifyEmailDomain("user@proton.me")).toEqual({
+      email_domain: "proton.me",
+      is_work_email: false,
+    });
+    expect(classifyEmailDomain("founder@acme-studio.io")).toEqual({
+      email_domain: "acme-studio.io",
+      is_work_email: true,
+    });
+    expect(classifyEmailDomain("not-an-email")).toBeNull();
+    expect(classifyEmailDomain(null)).toBeNull();
+  });
+
+  it("sets email_domain and is_work_email on PostHog identify and sends signup_method on sign_up", async () => {
+    installBrowser();
+    const a = await load();
+    const { syncAnalyticsSession, toSignupMethod, __resetIdentityForTests } =
+      await import("@repo/analytics/identity");
+    __resetIdentityForTests();
+
+    expect(toSignupMethod("email-otp")).toBe("email_otp");
+    expect(toSignupMethod("google")).toBe("google");
+    expect(toSignupMethod("github")).toBe("github");
+    expect(toSignupMethod("unknown-provider")).toBe("unknown");
+
+    a.setPostHogConsent(true);
+    await settle();
+
+    const now = Date.now();
+    syncAnalyticsSession(
+      {
+        userId: "user_b2b",
+        userCreatedAt: now - 1000,
+        sessionCreatedAt: now - 500,
+        organizationId: "org_1",
+        email: "ops@printstudio.co",
+      },
+      () => "email-otp",
+    );
+
+    expect(posthog.identify).toHaveBeenCalledWith(
+      "user_b2b",
+      expect.objectContaining({
+        email_domain: "printstudio.co",
+        is_work_email: true,
+      }),
+    );
+    expect(posthog.capture).toHaveBeenCalledWith(
+      "sign_up",
+      expect.objectContaining({
+        method: "email-otp",
+        signup_method: "email_otp",
+      }),
+    );
+  });
+});

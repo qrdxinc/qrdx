@@ -1,22 +1,25 @@
 import { takeAuthPrompt } from "./auth-prompt";
-import type { SignInMethod } from "./events";
+import { classifyEmailDomain } from "./email-domain";
+import type { SignInMethod, SignupMethod } from "./events";
 import { setPostHogUser } from "./posthog";
 import { resetAnalytics, track } from "./track";
 
 /**
  * Keeps analytics in step with the Better Auth session: PostHog identifies
- * by user id (never email) with coarse person properties, groups by team,
- * and resets on sign-out. A session that started moments ago is a fresh
- * sign-in (or a sign-up, when the account is as new as the session), which
- * catches social sign-ins after their redirect as well as email codes. It
- * names the dialog it came from (why it opened, and where), when there was
- * one (auth-prompt.ts).
+ * by user id (never email) with coarse person properties (signup day, email
+ * domain, and work-email flag), groups by team, and resets on sign-out. A
+ * session that started moments ago is a fresh sign-in (or a sign-up, when
+ * the account is as new as the session), which catches social sign-ins after
+ * their redirect as well as email codes. It names the dialog it came from
+ * (why it opened, and where), when there was one (auth-prompt.ts).
  */
 export type AnalyticsSession = {
   userId: string;
   userCreatedAt: number;
   sessionCreatedAt: number;
   organizationId: string | null;
+  /** Optional email used only to derive email_domain and is_work_email (never stored raw). */
+  email?: string | null;
 } | null;
 
 const FRESH_SESSION_MS = 2 * 60_000;
@@ -38,6 +41,14 @@ export function toSignInMethod(
   return METHODS.has(method as SignInMethod)
     ? (method as SignInMethod)
     : "unknown";
+}
+
+export function toSignupMethod(
+  method: string | null | undefined
+): SignupMethod {
+  if (method === "email-otp" || method === "email_otp") return "email_otp";
+  const signIn = toSignInMethod(method);
+  return signIn === "email-otp" ? "email_otp" : signIn;
 }
 
 /** sign_up / sign_in for a session that just started, else null. */
@@ -84,10 +95,14 @@ export function syncAnalyticsSession(
     return;
   }
 
+  const emailInfo = classifyEmailDomain(session.email);
   setPostHogUser(
     {
       id: session.userId,
-      properties: { signup_date: isoDay(session.userCreatedAt) },
+      properties: {
+        signup_date: isoDay(session.userCreatedAt),
+        ...(emailInfo ?? {}),
+      },
     },
     session.organizationId
   );
@@ -99,10 +114,23 @@ export function syncAnalyticsSession(
     claimSession(session.sessionCreatedAt)
   ) {
     const prompt = takeAuthPrompt();
-    track(event, {
-      method: toSignInMethod(lastLoginMethod()),
-      ...(prompt && { reason: prompt.reason, surface: prompt.surface }),
-    });
+    const rawMethod = lastLoginMethod();
+    const method = toSignInMethod(rawMethod);
+    const promptProps = prompt
+      ? { reason: prompt.reason, surface: prompt.surface }
+      : {};
+    if (event === "sign_up") {
+      track("sign_up", {
+        method,
+        signup_method: toSignupMethod(rawMethod),
+        ...promptProps,
+      });
+    } else {
+      track("sign_in", {
+        method,
+        ...promptProps,
+      });
+    }
   }
   lastUserId = session.userId;
 }

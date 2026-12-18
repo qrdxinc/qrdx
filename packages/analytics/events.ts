@@ -19,6 +19,15 @@ export type SignInMethod =
   | "sso"
   | "unknown";
 
+/** Normalized signup method for PostHog signup events (snake_case). */
+export type SignupMethod =
+  | "google"
+  | "github"
+  | "email_otp"
+  | "passkey"
+  | "sso"
+  | "unknown";
+
 /** Where a QR was rendered or exported from. */
 export type QrSource =
   | "playground"
@@ -128,6 +137,7 @@ export interface AnalyticsEvents {
    */
   sign_up: {
     method: SignInMethod;
+    signup_method: SignupMethod;
     reason?: AuthPromptReason;
     surface?: string;
   };

@@ -1078,6 +1078,7 @@ export default function CodeBuilderModal({
         current={code?.domain ?? null}
         disabled={isPending}
         onChange={(domainId) => update("domainId", domainId)}
+        onUpgrade={openGetProDialog}
         options={domainOptions}
         value={fields.domainId}
       />

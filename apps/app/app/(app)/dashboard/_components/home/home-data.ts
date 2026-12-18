@@ -1,7 +1,7 @@
 import type { ThemeStyles } from "@/types/theme";
 import "server-only";
 
-import { database as db, qrCode } from "@repo/database";
+import { database as db, member, qrCode } from "@repo/database";
 import { and, eq, isNull, type SQL, sql } from "drizzle-orm";
 import type { QrCodeStatus } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import {
@@ -33,6 +33,8 @@ export interface HomeData {
   pages: number;
   /** Every scan of the workspace's codes (archived included, trash not) */
   totalScans: number;
+  /** Number of members in the workspace */
+  memberCount: number;
   recent: RecentCode[];
 }
 
@@ -57,14 +59,24 @@ async function totalScans(scope: ActiveScope): Promise<number> {
  * Home: counts and the newest codes, from real data. The setup checklist
  * is the app shell's launcher now (lib/setup-guide-server.ts).
  */
+async function workspaceMemberCount(organizationId: string): Promise<number> {
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(member)
+    .where(eq(member.organizationId, organizationId));
+  return Number(row?.count ?? 1);
+}
+
 export async function getHomeData(scope: ActiveScope): Promise<HomeData> {
-  const [codeUsage, pageUsage, scans, recent, team] = await Promise.all([
-    getCodeUsage(scope),
-    getPageUsage(scope),
-    totalScans(scope),
-    listCodes(scope, { limit: 5, sort: "newest" }),
-    getTeam(scope.organizationId),
-  ]);
+  const [codeUsage, pageUsage, scans, recent, team, memberCount] =
+    await Promise.all([
+      getCodeUsage(scope),
+      getPageUsage(scope),
+      totalScans(scope),
+      listCodes(scope, { limit: 5, sort: "newest" }),
+      getTeam(scope.organizationId),
+      workspaceMemberCount(scope.organizationId),
+    ]);
 
   return {
     plan: codeUsage.plan,
@@ -72,6 +84,7 @@ export async function getHomeData(scope: ActiveScope): Promise<HomeData> {
     codes: { used: codeUsage.used, limit: codeUsage.limit },
     pages: pageUsage.used,
     totalScans: scans,
+    memberCount,
     recent: recent.codes.map((code) => ({
       id: code.id,
       title: code.title?.trim() || code.destinationUrl,

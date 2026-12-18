@@ -88,6 +88,7 @@ function AnalyticsIdentity({
 }) {
   const { data, isPending } = authClient.useSession();
   const userId = data?.user.id ?? null;
+  const userEmail = data?.user.email ?? null;
   const userCreatedAt = data ? new Date(data.user.createdAt).getTime() : 0;
   const sessionCreatedAt = data
     ? new Date(data.session.createdAt).getTime()
@@ -100,11 +101,24 @@ function AnalyticsIdentity({
     if (isPending) return;
     syncAnalyticsSession(
       userId
-        ? { userId, userCreatedAt, sessionCreatedAt, organizationId }
+        ? {
+            userId,
+            userCreatedAt,
+            sessionCreatedAt,
+            organizationId,
+            email: userEmail,
+          }
         : null,
       () => authClient.getLastUsedLoginMethod()
     );
-  }, [isPending, userId, userCreatedAt, sessionCreatedAt, organizationId]);
+  }, [
+    isPending,
+    userId,
+    userEmail,
+    userCreatedAt,
+    sessionCreatedAt,
+    organizationId,
+  ]);
 
   // The plan is a PostHog person property, so it is only fetched with consent.
   useEffect(() => {

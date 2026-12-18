@@ -186,3 +186,57 @@ describe("no facts", () => {
     });
   });
 });
+
+describe("team invite prompt", () => {
+  it("shows for solo workspace owners after their first dynamic code or real scan", () => {
+    expect(
+      firstRunCards(
+        facts({ codes: 0, scans: 0, canInviteTeammates: true, memberCount: 1 }),
+      ).teamInvite,
+    ).toBeUndefined();
+    expect(
+      firstRunCards(
+        facts({ codes: 1, scans: 0, canInviteTeammates: true, memberCount: 1 }),
+      ).teamInvite,
+    ).toBe(true);
+    expect(
+      firstRunCards(
+        facts({ codes: 0, scans: 1, canInviteTeammates: true, memberCount: 1 }),
+      ).teamInvite,
+    ).toBe(true);
+  });
+
+  it("hides once teammates exist, when the user cannot invite, or once dismissed", () => {
+    expect(
+      firstRunCards(
+        facts({ codes: 2, scans: 5, canInviteTeammates: true, memberCount: 2 }),
+      ).teamInvite,
+    ).toBeUndefined();
+    expect(
+      firstRunCards(
+        facts({
+          codes: 2,
+          scans: 5,
+          canInviteTeammates: false,
+          memberCount: 1,
+        }),
+      ).teamInvite,
+    ).toBeUndefined();
+    expect(
+      firstRunCards(
+        facts({
+          codes: 2,
+          scans: 5,
+          canInviteTeammates: true,
+          memberCount: 1,
+          hidden: {
+            firstSteps: false,
+            invite: false,
+            whereHeard: false,
+            teamInvite: true,
+          },
+        }),
+      ).teamInvite,
+    ).toBeUndefined();
+  });
+});

@@ -15,10 +15,10 @@ import { useEffect, useState } from "react";
 import { authPromptSurface } from "@/lib/analytics/auth-prompt";
 import {
   dismissNudge,
+  isNudgeCapped,
   isNudgeDismissed,
   markNudgeShown,
   type SignUpNudge as SignUpNudgeId,
-  wasNudgeShown,
 } from "@/lib/sign-up-nudges";
 
 /**
@@ -36,7 +36,7 @@ export function useSignUpNudge(id: SignUpNudgeId, wanted: boolean) {
 
   useEffect(() => {
     if (!(wanted && signedOut) || state !== "unknown") return;
-    setState(isNudgeDismissed(id) || wasNudgeShown(id) ? "blocked" : "allowed");
+    setState(isNudgeDismissed(id) || isNudgeCapped(id) ? "blocked" : "allowed");
   }, [id, wanted, signedOut, state]);
   // Once its moment has passed, it doesn't come back in this tab.
   useEffect(() => {

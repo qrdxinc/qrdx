@@ -35,6 +35,7 @@ const SAMPLE: HomeData = {
   codes: { used: 12, limit: null },
   pages: 2,
   totalScans: 5295,
+  memberCount: 1,
   recent: [
     code(1, "Holiday menu", 40),
     code(2, "Latte art night tickets", 128),

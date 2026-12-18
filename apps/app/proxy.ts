@@ -340,6 +340,8 @@ export const config = {
     "/:prefix([cC][hH][aA][nN][gG][eE][lL][oO][gG][sS])/:path*",
     "/:prefix([tT][oO][oO][lL][sS])/:path*",
     "/:prefix([dD][yY][nN][aA][mM][iI][cC]-[qQ][rR]-[cC][oO][dD][eE])/:path*",
+    "/:prefix([fF][rR][eE][eE]-[dD][yY][nN][aA][mM][iI][cC]-[qQ][rR]-[cC][oO][dD][eE])/:path*",
+    "/:prefix([qQ][rR]-[cC][oO][dD][eE]-[sS][tT][oO][pP][pP][eE][dD]-[wW][oO][rR][kK][iI][nN][gG]-[aA][fF][tT][eE][rR]-[fF][rR][eE][eE]-[tT][rR][iI][aA][lL])/:path*",
     "/:prefix([qQ][rR]-[cC][oO][dD][eE]-[aA][pP][iI])/:path*",
     "/:prefix([oO][pP][eE][nN]-[sS][oO][uU][rR][cC][eE]-[qQ][rR]-[cC][oO][dD][eE]-[gG][eE][nN][eE][rR][aA][tT][oO][rR])/:path*",
     "/:prefix([cC][uU][sS][tT][oO][mM]-[dD][oO][mM][aA][iI][nN]-[qQ][rR]-[cC][oO][dD][eE][sS])/:path*",

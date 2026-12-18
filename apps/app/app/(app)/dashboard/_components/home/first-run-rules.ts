@@ -35,6 +35,8 @@ export interface HomeFirstRun {
   inviteLine: boolean;
   /** Ask "Where did you first hear about QRdx?" */
   askWhereHeard: boolean;
+  /** Prompt workspace owners to invite teammates after first code or scan */
+  teamInvite?: boolean;
 }
 
 export interface FirstRunFacts {
@@ -46,7 +48,16 @@ export interface FirstRunFacts {
   scans: number;
   downloaded: boolean;
   /** The cards the person hid (user.settings.spotlightsSeen) */
-  hidden: { firstSteps: boolean; invite: boolean; whereHeard: boolean };
+  hidden: {
+    firstSteps: boolean;
+    invite: boolean;
+    whereHeard: boolean;
+    teamInvite?: boolean;
+  };
+  /** Whether the signed-in person can invite teammates to this workspace */
+  canInviteTeammates?: boolean;
+  /** Number of members currently in the workspace */
+  memberCount?: number;
   /** Invite rewards run on this deployment */
   invites: boolean;
   /** lib/where-heard.ts asksWhereHeard, false while it can't be stored */
@@ -81,11 +92,18 @@ export function firstRunCards(
   const showSteps =
     !facts.hidden.firstSteps && !allDone && (newAccount || !steps.made);
   const inviteWanted = facts.invites && steps.scanned && !facts.hidden.invite;
+  const teamInvite = Boolean(
+    facts.canInviteTeammates &&
+      (facts.memberCount ?? 1) <= 1 &&
+      (facts.codes > 0 || facts.scans > 0) &&
+      !facts.hidden.teamInvite,
+  );
   return {
     firstSteps: showSteps ? steps : null,
     invite: null,
     inviteLine: facts.invites && !inviteWanted,
     askWhereHeard: facts.asksWhereHeard && !facts.hidden.whereHeard,
+    ...(teamInvite && { teamInvite: true }),
     inviteWanted,
   };
 }
