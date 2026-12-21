@@ -214,35 +214,35 @@ export const PRODUCT_FACTS = {
   // List prices (lib/pricing.ts) with their currency sign, for compare pages,
   // posts and the plans docs: "Pro ({facts.proMonthlyPrice}/mo or
   // {facts.proYearlyPrice}/yr)". The pricing page and checkout read PRICING.
-  /** Pro, a month, in US dollars: "$5". */
+  /** Pro, a month, in US dollars: "$12". */
   proMonthlyPrice: formatPrice(PRICING.pro.month.amounts.USD, "USD"),
-  /** Pro, a year, in US dollars: "$48". */
+  /** Pro, a year, in US dollars: "$96". */
   proYearlyPrice: formatPrice(PRICING.pro.year.amounts.USD, "USD"),
-  /** Business, a month, in US dollars: "$15". */
+  /** Business, a month, in US dollars: "$29". */
   businessMonthlyPrice: formatPrice(PRICING.business.month.amounts.USD, "USD"),
-  /** Business, a year, in US dollars: "$144". */
+  /** Business, a year, in US dollars: "$288". */
   businessYearlyPrice: formatPrice(PRICING.business.year.amounts.USD, "USD"),
-  /** Pro, a month, in rupees (India): "₹199". */
+  /** Pro, a month, in rupees (India): "₹399". */
   proMonthlyPriceInr: formatPrice(PRICING.pro.month.amounts.INR, "INR"),
-  /** Pro, a year, in rupees (India): "₹1,499". */
+  /** Pro, a year, in rupees (India): "₹3,499". */
   proYearlyPriceInr: formatPrice(PRICING.pro.year.amounts.INR, "INR"),
-  /** Business, a month, in rupees (India): "₹599". */
+  /** Business, a month, in rupees (India): "₹999". */
   businessMonthlyPriceInr: formatPrice(
     PRICING.business.month.amounts.INR,
     "INR",
   ),
-  /** Business, a year, in rupees (India): "₹4,999". */
+  /** Business, a year, in rupees (India): "₹8,999". */
   businessYearlyPriceInr: formatPrice(PRICING.business.year.amounts.INR, "INR"),
-  /** Pro, a month, in euros (EU and EEA, once EUR_PRICES is on): "€5". */
+  /** Pro, a month, in euros (EU and EEA, once EUR_PRICES is on): "€12". */
   proMonthlyPriceEur: formatPrice(PRICING.pro.month.amounts.EUR, "EUR"),
-  /** Pro, a year, in euros: "€48". */
+  /** Pro, a year, in euros: "€96". */
   proYearlyPriceEur: formatPrice(PRICING.pro.year.amounts.EUR, "EUR"),
-  /** Business, a month, in euros: "€15". */
+  /** Business, a month, in euros: "€29". */
   businessMonthlyPriceEur: formatPrice(
     PRICING.business.month.amounts.EUR,
     "EUR",
   ),
-  /** Business, a year, in euros: "€144". */
+  /** Business, a year, in euros: "€288". */
   businessYearlyPriceEur: formatPrice(PRICING.business.year.amounts.EUR, "EUR"),
   /**
    * Months of scan history Free shows (lib/scan-history.ts): "6", followed

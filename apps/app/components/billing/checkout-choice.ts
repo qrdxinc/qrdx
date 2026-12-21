@@ -4,6 +4,7 @@
 import {
   BILLING_INTERVALS,
   type BillingInterval,
+  displayPlanAmount,
   formatPrice,
   type PaidPlan,
   type Plan,
@@ -13,8 +14,10 @@ import {
 
 export interface CheckoutOption {
   interval: BillingInterval;
-  /** "$5", "₹199", "€5"; null until the currency is known */
+  /** List price: "$12", "₹399", "€12"; null until the currency is known */
   price: string | null;
+  /** WINTER30 first-cycle price, or null when the sale is off or the currency is unknown */
+  salePrice: string | null;
 }
 
 export type CheckoutChoice =
@@ -106,6 +109,7 @@ export function checkoutChoice({
   currentPlan,
   currency,
   locale,
+  now,
 }: {
   /** The plan the button sells */
   plan: PaidPlan;
@@ -117,6 +121,8 @@ export function checkoutChoice({
   /** The currency checkout would charge them; null while unknown */
   currency: PricingCurrency | null;
   locale?: string;
+  /** Clock for the WINTER30 window; tests pass a fixed instant */
+  now?: Date;
 }): CheckoutChoice {
   if (!(billing && signedIn)) return { kind: "none" };
   if (currentPlan === plan || currentPlan === "business") {
@@ -124,13 +130,20 @@ export function checkoutChoice({
   }
   if (currentPlan === "pro") return { kind: "portal" };
   // Free, or not known yet (checkout itself refuses a second subscription).
+  const at = now ?? new Date();
   const options = BILLING_INTERVALS.filter((interval) =>
     Boolean(PRICING[plan][interval].productId),
-  ).map((interval) => ({
-    interval,
-    price: currency
-      ? formatPrice(PRICING[plan][interval].amounts[currency], currency, locale)
-      : null,
-  }));
+  ).map((interval) => {
+    if (!currency) return { interval, price: null, salePrice: null };
+    const amounts = displayPlanAmount(plan, interval, currency, at);
+    return {
+      interval,
+      price: formatPrice(amounts.list, currency, locale),
+      salePrice:
+        amounts.sale === null
+          ? null
+          : formatPrice(amounts.sale, currency, locale),
+    };
+  });
   return options.length > 0 ? { kind: "checkout", options } : { kind: "none" };
 }

@@ -123,7 +123,7 @@ const { BuilderFormBanner } = await import(
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
 const OFFER = `Try Pro free for ${PRO_PREVIEW_DAYS} days`;
-const NOTE = `A card is needed. After the trial, Pro is $5 a month unless you cancel in Manage billing before it ends, and you get a reminder email ${PRO_TRIAL_REMINDER_DAYS} days before.`;
+const NOTE = `A card is needed. After the trial, Pro is $12 a month unless you cancel in Manage billing before it ends, and you get a reminder email ${PRO_TRIAL_REMINDER_DAYS} days before.`;
 const PREVIEW_NOTE = "No card needed, and nothing is charged when it ends.";
 const realLocation = window.location;
 const realFetch = globalThis.fetch;
@@ -272,7 +272,7 @@ describe("the preview button's events", () => {
       <ProPreviewButton interval="year" offer="trial" source="site_pricing" />,
     );
     // The note prices the year, too.
-    expect(container.textContent).toContain("Pro is $48 a year unless");
+    expect(container.textContent).toContain("Pro is $96 a year unless");
     await act(async () => offerButton()?.click());
     expectTrialCheckout("site_pricing", "year");
   });
@@ -286,7 +286,7 @@ describe("the preview button's events", () => {
     ]);
     const [first, second] = lines.map((line) => line.textContent ?? "");
     expect(first).toContain("A card is needed");
-    expect(first).toContain("$5 a month");
+    expect(first).toContain("$12 a month");
     expect(first).toContain("cancel in Manage billing before it ends");
     expect(first).toContain(
       `reminder email ${PRO_TRIAL_REMINDER_DAYS} days before`,
@@ -302,7 +302,7 @@ describe("the preview button's events", () => {
   it("prices it in the currency checkout charges, as the upgrade buttons do", async () => {
     state.currency = "INR";
     await render(<ProPreviewButton offer="trial" source="limit_dialog" />);
-    expect(container.textContent).toContain("Pro is ₹199 a month unless");
+    expect(container.textContent).toContain("Pro is ₹399 a month unless");
     // Not known yet: the same terms, without a number.
     state.currency = undefined;
     await render(<ProPreviewButton offer="trial" source="limit_dialog" />);
@@ -340,8 +340,8 @@ describe("the button at the wall (the no-card preview)", () => {
       "AI art and AI chat stay at Free's allowance during the preview.",
     );
     expect(container.textContent).not.toContain("A card is needed");
-    expect(container.textContent).toContain("$5");
-    expect(container.textContent).toContain("$48");
+    expect(container.textContent).toContain("$12");
+    expect(container.textContent).toContain("$96");
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
       "pro_preview_offer_shown",
       { source: "limit_dialog", offer: "preview" },
@@ -432,8 +432,8 @@ describe('Home\'s "Your code is live" card', () => {
           card={{
             features: ["customDomain", "customSlug"],
             freeHistoryMonths: 6,
-            month: "$5",
-            year: "$48",
+            month: "$12",
+            year: "$96",
           }}
           organizationId="org_acme"
         />

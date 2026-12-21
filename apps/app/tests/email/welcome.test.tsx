@@ -126,7 +126,7 @@ describe("sendWelcomeEmail", () => {
       "Watch its scans:",
       "Change where it points whenever you like, even after it's printed.",
       "Static codes stay free, and the codes you make keep working if you change plans or stop paying. Free also includes 3 dynamic codes.",
-      "Pro is $5 a month or $48 a year and adds unlimited dynamic codes, 5 custom domains, email alerts at every scan milestone, and a weekly summary if you want one. Local taxes may be added at checkout.",
+      "Pro is $12 a month or $96 a year and adds unlimited dynamic codes, 5 custom domains, email alerts at every scan milestone, and a weekly summary if you want one. Local taxes may be added at checkout.",
       "reply to this email. A person reads every reply.",
       "Ritesh from QRdx",
       "You're getting this because you just made a QRdx account.",
@@ -191,7 +191,7 @@ describe("sendWelcomeEmail", () => {
     expect(html).toContain(new URL("/es/playground", baseUrl).toString());
     expect(text).toContain("Ana");
     // The language picks the format, the country the currency (lib/pricing.ts).
-    expect(text).toMatch(/199\s₹ al mes o 1499\s₹ al año/);
+    expect(text).toMatch(/399\s₹ al mes o 3499\s₹ al año/);
   });
 
   it("skips people who turned notes off, banned accounts, test addresses and unknown ids", async () => {

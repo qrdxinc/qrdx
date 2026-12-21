@@ -7,9 +7,26 @@ import { DEFAULT_EMAIL_EVENTS } from "@/lib/events/types";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { can } from "@/lib/permissions";
 import { getPlanLimits, type Plan } from "@/lib/plans";
-import { formatPrice, PRICING, type PricingCurrency } from "@/lib/pricing";
+import {
+  displayPlanAmount,
+  formatPrice,
+  type PricingCurrency,
+} from "@/lib/pricing";
 import type { ActiveScope } from "@/lib/scope";
 import { type CodeLiveCard, codeLiveCard } from "./pro-moments-rules";
+
+function proPriceLabels(currency: PricingCurrency, locale: string) {
+  const month = displayPlanAmount("pro", "month", currency);
+  const year = displayPlanAmount("pro", "year", currency);
+  return {
+    month: formatPrice(month.list, currency, locale),
+    year: formatPrice(year.list, currency, locale),
+    saleMonth:
+      month.sale === null ? null : formatPrice(month.sale, currency, locale),
+    saleYear:
+      year.sale === null ? null : formatPrice(year.sale, currency, locale),
+  };
+}
 
 /**
  * Whether the person gets scan emails (first scans and milestones) from the
@@ -50,7 +67,14 @@ export async function ownerScanEmailsOn({
 
 export interface HomeProMoments {
   /** "Your code is live", with Pro's price in the visitor's currency */
-  codeLive: (CodeLiveCard & { month: string; year: string }) | null;
+  codeLive:
+    | (CodeLiveCard & {
+        month: string;
+        year: string;
+        saleMonth: string | null;
+        saleYear: string | null;
+      })
+    | null;
 }
 
 /**
@@ -90,8 +114,7 @@ export async function getHomeProMoments(
   return {
     codeLive: card && {
       ...card,
-      month: formatPrice(PRICING.pro.month.amounts[currency], currency, locale),
-      year: formatPrice(PRICING.pro.year.amounts[currency], currency, locale),
+      ...proPriceLabels(currency, locale),
     },
   };
 }

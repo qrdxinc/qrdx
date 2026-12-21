@@ -582,7 +582,7 @@ describe("the invite line", () => {
     expect(text).toContain(
       ": when they make their first dynamic code, you both get 5 more.",
     );
-    expect(text.indexOf("Pro is $5 a month")).toBeLessThan(
+    expect(text.indexOf("Pro is $12 a month")).toBeLessThan(
       text.indexOf("Know someone"),
     );
     // Above the reply line and the signature.

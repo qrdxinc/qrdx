@@ -13,6 +13,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetLanding, VISIT_PARAM } from "@/lib/analytics/landing";
+import { winter30Active } from "@/lib/pricing";
 import en from "@/messages/en.json";
 
 const state = vi.hoisted(() => {
@@ -137,6 +138,29 @@ describe("CheckoutButtons", () => {
       ],
     ]);
     expect(state.visited).toEqual(["https://checkout.example/session"]);
+  });
+
+  it("shows WINTER30 first-cycle prices on the upgrade buttons while the sale is on", () => {
+    act(() =>
+      root.render(
+        <NextIntlClientProvider locale="en" messages={en}>
+          <CheckoutButtons surface="get_pro_dialog" />
+        </NextIntlClientProvider>,
+      ),
+    );
+    const text = container.textContent ?? "";
+    if (winter30Active()) {
+      expect(text).toContain("WINTER30");
+      expect(text).toContain("30% off first cycle");
+      expect(text).toContain("$8.40");
+      expect(text).toContain("$67.20");
+      expect(text).toContain("$12");
+      expect(text).toContain("$96");
+    } else {
+      expect(text).not.toContain("WINTER30");
+      expect(text).toContain("$12");
+      expect(text).toContain("$96");
+    }
   });
 
   it("signed out at checkout: the pricing page, still from this button and on this period, with the visit's start", async () => {

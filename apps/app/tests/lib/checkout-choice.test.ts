@@ -21,12 +21,16 @@ const {
 const { useGetProDialogStore } = await import("@/store/get-pro-dialog-store");
 const { parseBillingInterval } = await import("@/lib/pricing");
 
+const duringSale = new Date("2026-12-21T12:00:00Z");
+const afterSale = new Date("2027-01-01T00:00:00Z");
+
 const base = {
   plan: "pro" as const,
   billing: true,
   signedIn: true,
   currentPlan: "free" as const,
   currency: "USD" as const,
+  now: duringSale,
 };
 
 describe("checkoutChoice", () => {
@@ -34,20 +38,30 @@ describe("checkoutChoice", () => {
     expect(checkoutChoice(base)).toEqual({
       kind: "checkout",
       options: [
-        { interval: "month", price: "$5" },
-        { interval: "year", price: "$48" },
+        { interval: "month", price: "$12", salePrice: "$8.40" },
+        { interval: "year", price: "$96", salePrice: "$67.20" },
       ],
     });
     expect(checkoutChoice({ ...base, currency: "INR" })).toMatchObject({
       options: [
-        { interval: "month", price: "₹199" },
-        { interval: "year", price: "₹1,499" },
+        { interval: "month", price: "₹399", salePrice: "₹279" },
+        { interval: "year", price: "₹3,499", salePrice: "₹2,449" },
       ],
     });
     expect(checkoutChoice({ ...base, currency: "EUR" })).toMatchObject({
       options: [
-        { interval: "month", price: "€5" },
-        { interval: "year", price: "€48" },
+        { interval: "month", price: "€12", salePrice: "€8.40" },
+        { interval: "year", price: "€96", salePrice: "€67.20" },
+      ],
+    });
+  });
+
+  it("drops WINTER30 after 31 December 2026", () => {
+    expect(checkoutChoice({ ...base, now: afterSale })).toEqual({
+      kind: "checkout",
+      options: [
+        { interval: "month", price: "$12", salePrice: null },
+        { interval: "year", price: "$96", salePrice: null },
       ],
     });
   });
@@ -58,8 +72,8 @@ describe("checkoutChoice", () => {
     ).toEqual({
       kind: "checkout",
       options: [
-        { interval: "month", price: null },
-        { interval: "year", price: null },
+        { interval: "month", price: null, salePrice: null },
+        { interval: "year", price: null, salePrice: null },
       ],
     });
   });
@@ -67,7 +81,7 @@ describe("checkoutChoice", () => {
   it("leaves out a billing period checkout can't sell", () => {
     expect(checkoutChoice({ ...base, plan: "business" })).toEqual({
       kind: "checkout",
-      options: [{ interval: "month", price: "$15" }],
+      options: [{ interval: "month", price: "$29", salePrice: "$20.30" }],
     });
   });
 
