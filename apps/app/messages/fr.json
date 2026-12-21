@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
           "notEligible": "L’aperçu Pro est réservé aux comptes n’ayant jamais eu d’abonnement.",
-          "notAtLimit": "L’aperçu Pro démarre lorsqu’un espace de travail que vous payez a atteint sa limite de QR codes dynamiques. Aucun ne l’a atteinte, donc rien n’a été lancé.",
+          "notAtLimit": "L'aperçu Pro démarre lorsque votre compte gratuit a atteint sa limite de codes QR dynamiques. Ce n'est pas le cas, donc rien n'a été démarré.",
           "unavailable": "L’aperçu Pro n’est pas disponible ici pour le moment.",
           "signIn": "Connectez-vous pour démarrer un aperçu Pro.",
           "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",

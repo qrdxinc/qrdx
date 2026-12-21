@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Anda sudah menggunakan pratonton Pro anda.",
           "notEligible": "Pratonton Pro adalah untuk akaun yang belum pernah melanggan.",
-          "notAtLimit": "Pratonton Pro bermula apabila ruang kerja yang anda bayar telah mencapai had kod QR dinamiknya. Tiada ruang kerja yang mencapainya, jadi tiada apa-apa yang dimulakan.",
+          "notAtLimit": "Pratonton Pro bermula apabila akaun Percuma anda mencapai had kod QR dinamik. Had itu belum dicapai, jadi tiada apa yang dimulakan.",
           "unavailable": "Pratonton Pro tidak tersedia di sini buat masa ini.",
           "signIn": "Log masuk untuk memulakan pratonton Pro.",
           "rateLimited": "Terlalu banyak percubaan. Cuba lagi dalam beberapa minit.",

@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Bạn đã dùng thử Pro rồi.",
           "notEligible": "Dùng thử Pro dành cho các tài khoản chưa từng có gói đăng ký.",
-          "notAtLimit": "Bản xem trước Pro bắt đầu khi một không gian làm việc bạn trả phí đạt giới hạn mã QR động. Hiện chưa có không gian nào đạt giới hạn, nên chưa có gì được bắt đầu.",
+          "notAtLimit": "Bản xem trước Pro bắt đầu khi tài khoản Miễn phí của bạn đạt giới hạn mã QR động. Hiện chưa đạt giới hạn, nên chưa có gì được bắt đầu.",
           "unavailable": "Hiện chưa thể dùng thử Pro tại đây.",
           "signIn": "Hãy đăng nhập để bắt đầu dùng thử Pro.",
           "rateLimited": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau vài phút.",

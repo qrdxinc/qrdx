@@ -264,7 +264,7 @@
         "errors": {
           "alreadyUsed": "You've already used your Pro preview.",
           "notEligible": "The Pro preview is for accounts that haven't had a subscription.",
-          "notAtLimit": "The Pro preview starts when a workspace you pay for has reached its dynamic QR code limit. None has, so nothing was started.",
+          "notAtLimit": "The Pro preview starts when your Free account has reached its dynamic QR code limit. It hasn't, so nothing was started.",
           "unavailable": "The Pro preview isn't available here right now.",
           "signIn": "Sign in to start a Pro preview.",
           "rateLimited": "Too many attempts. Try again in a few minutes.",

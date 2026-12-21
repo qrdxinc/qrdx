@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Você já usou seu teste do Pro.",
           "notEligible": "O teste do Pro é para contas que nunca tiveram uma assinatura.",
-          "notAtLimit": "A prévia do Pro começa quando um espaço de trabalho pelo qual você paga atinge o limite de QR codes dinâmicos. Nenhum atingiu, então nada foi iniciado.",
+          "notAtLimit": "A prévia do Pro começa quando sua conta gratuita atinge o limite de códigos QR dinâmicos. Ela ainda não atingiu, então nada foi iniciado.",
           "unavailable": "O teste do Pro não está disponível aqui no momento.",
           "signIn": "Entre na sua conta para iniciar um teste do Pro.",
           "rateLimited": "Muitas tentativas. Tente de novo em alguns minutos.",

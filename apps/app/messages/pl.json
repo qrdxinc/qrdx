@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Podgląd Pro został już przez Ciebie wykorzystany.",
           "notEligible": "Podgląd Pro jest dla kont, które nie miały subskrypcji.",
-          "notAtLimit": "Podgląd Pro rusza, gdy przestrzeń robocza, za którą płacisz, osiągnie limit dynamicznych kodów QR. Żadna go nie osiągnęła, więc nic nie zostało uruchomione.",
+          "notAtLimit": "Podgląd Pro zaczyna się, gdy Twoje darmowe konto osiągnie limit dynamicznych kodów QR. Jeszcze go nie osiągnęło, więc nic nie zostało uruchomione.",
           "unavailable": "Podgląd Pro nie jest teraz tutaj dostępny.",
           "signIn": "Zaloguj się, aby rozpocząć podgląd Pro.",
           "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",

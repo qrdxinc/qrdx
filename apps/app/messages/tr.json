@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Pro denemenizi zaten kullandınız.",
           "notEligible": "Pro denemesi, daha önce aboneliği olmamış hesaplar içindir.",
-          "notAtLimit": "Pro önizlemesi, ödeme yaptığınız bir çalışma alanı dinamik QR kod sınırına ulaştığında başlar. Hiçbiri ulaşmadığı için hiçbir şey başlatılmadı.",
+          "notAtLimit": "Pro önizlemesi, Ücretsiz hesabın dinamik QR kod sınırına ulaştığında başlar. Henüz ulaşmadığı için hiçbir şey başlatılmadı.",
           "unavailable": "Pro denemesi şu anda burada kullanılamıyor.",
           "signIn": "Pro denemesini başlatmak için giriş yapın.",
           "rateLimited": "Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.",

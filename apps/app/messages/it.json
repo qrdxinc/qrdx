@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Hai già usato la tua anteprima Pro.",
           "notEligible": "L’anteprima Pro è riservata agli account che non hanno mai avuto un abbonamento.",
-          "notAtLimit": "L’anteprima Pro inizia quando un workspace a pagamento ha raggiunto il limite di QR code dinamici. Nessuno lo ha raggiunto, quindi non è stato avviato nulla.",
+          "notAtLimit": "L'anteprima Pro parte quando il tuo account gratuito ha raggiunto il limite di codici QR dinamici. Non l'ha raggiunto, quindi non è partito nulla.",
           "unavailable": "In questo momento l’anteprima Pro non è disponibile qui.",
           "signIn": "Accedi per iniziare un’anteprima Pro.",
           "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",

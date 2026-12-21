@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "你已經使用過 Pro 試用。",
           "notEligible": "Pro 試用僅限從未訂閱過的帳號。",
-          "notAtLimit": "Pro 預覽會在你付費的工作區達到動態 QR 碼上限時開始。目前沒有任何工作區達到上限，因此沒有啟動預覽。",
+          "notAtLimit": "Pro 預覽會在你的免費帳戶達到動態 QR 碼上限時開始。目前尚未達到上限，因此沒有啟動預覽。",
           "unavailable": "目前無法在此使用 Pro 試用。",
           "signIn": "請登入以開始 Pro 試用。",
           "rateLimited": "嘗試次數過多，請幾分鐘後再試。",

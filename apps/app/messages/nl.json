@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Je hebt je Pro-preview al gebruikt.",
           "notEligible": "De Pro-preview is voor accounts die nog geen abonnement hebben gehad.",
-          "notAtLimit": "De Pro-preview start zodra een werkruimte waarvoor je betaalt de limiet voor dynamische QR-codes heeft bereikt. Dat is bij geen enkele het geval, dus er is niets gestart.",
+          "notAtLimit": "De Pro-preview start wanneer je gratis account de limiet voor dynamische QR-codes heeft bereikt. Dat is niet zo, dus er is niets gestart.",
           "unavailable": "De Pro-preview is hier nu niet beschikbaar.",
           "signIn": "Log in om een Pro-preview te starten.",
           "rateLimited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",

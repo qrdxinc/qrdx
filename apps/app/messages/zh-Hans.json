@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "你已经使用过 Pro 试用。",
           "notEligible": "Pro 试用仅限从未订阅过的账户。",
-          "notAtLimit": "当你付费的工作区达到动态二维码上限时，Pro 预览才会开始。目前没有任何工作区达到上限，因此未开始预览。",
+          "notAtLimit": "当你的免费账户达到动态二维码上限时，Pro 预览才会开始。目前尚未达到上限，因此未开始预览。",
           "unavailable": "Pro 试用目前在此不可用。",
           "signIn": "请登录后开始 Pro 试用。",
           "rateLimited": "尝试次数过多，请几分钟后再试。",

@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Ya usaste tu prueba de Pro.",
           "notEligible": "La prueba de Pro es para cuentas que nunca han tenido una suscripción.",
-          "notAtLimit": "La vista previa de Pro empieza cuando un espacio de trabajo por el que pagas alcanza su límite de códigos QR dinámicos. Ninguno lo ha alcanzado, así que no se inició nada.",
+          "notAtLimit": "La vista previa de Pro empieza cuando tu cuenta gratuita ha alcanzado el límite de códigos QR dinámicos. No lo ha alcanzado, así que no se inició nada.",
           "unavailable": "La prueba de Pro no está disponible aquí en este momento.",
           "signIn": "Inicia sesión para empezar una prueba de Pro.",
           "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",

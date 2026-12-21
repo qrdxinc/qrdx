@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Du hast deine Pro-Vorschau schon genutzt.",
           "notEligible": "Die Pro-Vorschau gibt es für Konten, die noch kein Abo hatten.",
-          "notAtLimit": "Die Pro-Vorschau startet, wenn ein Workspace, für den du bezahlst, sein Limit für dynamische QR-Codes erreicht hat. Das ist bei keinem der Fall, daher wurde nichts gestartet.",
+          "notAtLimit": "Die Pro-Vorschau startet, wenn dein kostenloses Konto das Limit für dynamische QR-Codes erreicht hat. Das ist nicht der Fall, daher wurde nichts gestartet.",
           "unavailable": "Die Pro-Vorschau ist hier gerade nicht verfügbar.",
           "signIn": "Melde dich an, um eine Pro-Vorschau zu starten.",
           "rateLimited": "Zu viele Versuche. Versuch es in ein paar Minuten noch einmal.",

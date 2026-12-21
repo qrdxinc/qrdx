@@ -253,7 +253,7 @@
         "errors": {
           "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
           "notEligible": "Pratinjau Pro hanya untuk akun yang belum pernah berlangganan.",
-          "notAtLimit": "Pratinjau Pro dimulai saat ruang kerja yang Anda bayar telah mencapai batas kode QR dinamisnya. Belum ada yang mencapainya, jadi tidak ada yang dimulai.",
+          "notAtLimit": "Pratinjau Pro dimulai saat akun Gratis Anda mencapai batas kode QR dinamis. Batas itu belum tercapai, jadi tidak ada yang dimulai.",
           "unavailable": "Pratinjau Pro belum tersedia di sini saat ini.",
           "signIn": "Masuk untuk memulai pratinjau Pro.",
           "rateLimited": "Terlalu banyak percobaan. Coba lagi dalam beberapa menit.",
