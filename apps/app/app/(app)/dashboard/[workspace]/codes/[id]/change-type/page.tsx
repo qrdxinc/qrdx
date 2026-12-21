@@ -77,8 +77,7 @@ export default async function ChangeCodeTypePage({
   // White-label and custom CSS: Business, and the licence key on a
   // self-hosted server (ee/white-label).
   const branding = hostedPageBranding(limits);
-  // The "Made with QRdx" footer: Free and Pro, except Pro subscriptions
-  // from before it moved to Business.
+  // The "Made with QRdx" footer: Free only.
   const footer = await getHostedPageFooter(scope, plan);
   const t = await getAppTranslations("app.dashboard.pages.pageEditor");
 

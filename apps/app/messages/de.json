@@ -247,7 +247,7 @@
         "failed": "Der Checkout wurde nicht geöffnet. Versuche es gleich noch einmal."
       },
       "preview": {
-        "note": "Keine Karte nötig, und am Ende wird nichts abgebucht.",
+        "note": "Keine Karte nötig, und am Ende wird nichts abgebucht. Wenn du danach bei Pro bleibst, kostet es {month} im Monat oder {year} im Jahr.",
         "whenItEnds": "Wenn die Vorschau endet, wechselst du zu Kostenlos und deine Codes leiten weiter. Ab {freezeFromDate} werden Codes über dem Limit von Kostenlos eingefroren, bis du upgradest oder auswählst, welche du behalten möchtest: Sie zeichnen weiterhin Scans auf, aber um diese Scans zu sehen, brauchst du ein Upgrade. KI-Kunst und KI-Chat bleiben während der Vorschau im Kontingent von Kostenlos.",
         "started": "Deine Pro-Vorschau läuft bis {date}.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Skalierung",
         "transparentBackground": "Transparenter Hintergrund",
         "makeManyFromACsv": "Mit diesem Stil viele aus einer CSV erstellen",
-        "nudgeDynamic": "Du willst den Link nach dem Druck ändern oder Scans zählen? Mach ihn mit einem kostenlosen Konto dynamisch und lade ihn erneut herunter. Er funktioniert weiter, egal was mit deinem Tarif passiert.",
-        "nudgeDynamicCta": "Dynamisch machen",
-        "nudgeSave": "Speichere dieses Design in einem kostenlosen Konto und nutze es auf jedem Gerät.",
+        "nudgeDynamic": "Dein Download ist kostenlos und ohne Wasserzeichen. Mit einem kostenlosen Konto kannst du dieses Design speichern und daraus einen dynamischen Code machen, den du bearbeiten und verfolgen kannst. Kostenlos umfasst {dynamic, number} dynamische Codes, {pages, plural, one {# gehostete Seite} other {# gehostete Seiten}} und unbegrenzt statische Codes.",
+        "nudgeDynamicCta": "Speichern und Scans verfolgen",
+        "nudgeSave": "Dein Download ist kostenlos und ohne Wasserzeichen. Ein kostenloses Konto speichert dieses Design auf jedem Gerät. Kostenlos umfasst {dynamic, number} dynamische Codes, {pages, plural, one {# gehostete Seite} other {# gehostete Seiten}} und unbegrenzt statische Codes.",
         "nudgeSaveCta": "Design speichern",
         "scannedFromAbout": "Scanbar ab etwa",
         "setsTheCodeWidthBelow": "Legt unten die Codebreite fest.",
@@ -7711,7 +7711,7 @@
           "editPage": "Seite bearbeiten",
           "shortLinkCopied": "Kurzlink kopiert",
           "couldntCopyTheLink": "Link konnte nicht kopiert werden",
-          "meterNote": "Seiten mit Kostenlos und Pro zeigen eine kleine Fußzeile „Made with QRdx“; mit Business entfällt sie. Bestehende Seiten funktionieren weiterhin in jedem Tarif."
+          "meterNote": "Kostenlose Seiten zeigen eine kleine Fußzeile „Made with QRdx“; Pro und Business entfernen sie. Bestehende Seiten funktionieren in jedem Tarif weiter."
         },
         "pagesSelection": {
           "countSelected": "{count, number} ausgewählt",
@@ -7744,7 +7744,7 @@
           "title": "Branding",
           "footerLabel": "Keine QRdx-Fußzeile (Business)",
           "footerHintOff": "Deine Seite hat keine QRdx-Fußzeile.",
-          "footerHintBadge": "Seiten mit Kostenlos und Pro zeigen unten einen kleinen Link „Made with QRdx“.",
+          "footerHintBadge": "Kostenlose Seiten zeigen unten einen kleinen Link „Made with QRdx“. Pro und Business entfernen ihn.",
           "footerHintKept": "Bleibt in deinem Pro-Tarif erhalten: Dein Abo wurde gestartet, bevor dies Teil von Business wurde.",
           "removeFooter": "Fußzeile mit Business entfernen"
         },

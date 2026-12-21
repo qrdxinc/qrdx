@@ -23,6 +23,10 @@ import {
 } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import {
+  IntentProOffer,
+  intentPreviewAtCount,
+} from "@/components/billing/intent-pro-offer";
 import { ProPreviewButton } from "@/components/billing/pro-preview-button";
 import { useWallPreviewOffer } from "@/components/billing/wall-preview";
 import {
@@ -38,6 +42,7 @@ import { usePostLoginAction } from "@/lib/hooks/use-post-login-action";
 import { INVITE_BONUS_CODES } from "@/lib/invites/terms";
 import {
   createDynamicCode,
+  fetchDynamicCodeUsage,
   updateDynamicCode,
 } from "@/lib/widget-routes/client";
 import { dashboardEntry } from "@/lib/workspace-paths";
@@ -391,6 +396,7 @@ const choiceItemClass =
  */
 export function DynamicLinkToggle() {
   const t = useTranslations("editor.dynamicLinkToggle");
+  const intent = useTranslations("nav.proPreview.intent");
   // The server's messages come in this page's language.
   const locale = useLocale();
   const { data: session, isPending: isSessionPending } =
@@ -415,6 +421,10 @@ export function DynamicLinkToggle() {
   const [isPending, startTransition] = useTransition();
   const [limitMessage, setLimitMessage] = useState<string | null>(null);
   const [limitInvite, setLimitInvite] = useState(false);
+  const [createdUsage, setCreatedUsage] = useState<{
+    used: number;
+    limit: number;
+  } | null>(null);
   const [designSaved, setDesignSaved] = useState(false);
   const [copied, setCopied] = useState(false);
   const [resume, setResume] = useState<unknown>(null);
@@ -500,6 +510,9 @@ export function DynamicLinkToggle() {
       setValue(outcome.code.shortLink);
       emitSound("success");
       track("dynamic_code_created", { source: "playground" });
+      void fetchDynamicCodeUsage().then((usage) => {
+        if (usage) setCreatedUsage(usage);
+      });
       toast.success(t("yourQrCodeIsNow"), {
         description: outcome.trimmed
           ? t("changeWhereItPointsAt")
@@ -544,6 +557,7 @@ export function DynamicLinkToggle() {
 
   const disable = () => {
     unlink();
+    setCreatedUsage(null);
     setValue(url);
     toast("Back to a static QR code", {
       description: t("theDynamicCodeStaysIn"),
@@ -804,6 +818,17 @@ export function DynamicLinkToggle() {
               </Link>
             </Button>
           </div>
+          {createdUsage &&
+            intentPreviewAtCount(createdUsage.used, createdUsage.limit) && (
+              <IntentProOffer
+                body={intent("codeCreated", {
+                  used: createdUsage.used,
+                  limit: createdUsage.limit,
+                })}
+                source="code_created"
+                wanted
+              />
+            )}
         </div>
       )}
     </section>

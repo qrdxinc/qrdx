@@ -247,7 +247,7 @@
         "failed": "Il checkout non si è aperto. Riprova tra un attimo."
       },
       "preview": {
-        "note": "Non serve la carta e non viene addebitato nulla alla fine.",
+        "note": "Non serve la carta e alla fine non viene addebitato nulla. Se resti su Pro dopo, costa {month} al mese o {year} all’anno.",
         "whenItEnds": "Quando l’anteprima termina passi a Gratuito e i tuoi codici continuano a reindirizzare; da {freezeFromDate}, i codici oltre il limite del piano Gratuito vengono congelati finché non fai l’upgrade o scegli quali tenere: continuano a registrare le scansioni, ma per vederle serve un upgrade. Durante l’anteprima, l’arte AI e la chat AI restano alla quota del piano Gratuito.",
         "started": "La tua anteprima Pro è attiva fino al {date}.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Scala",
         "transparentBackground": "Sfondo trasparente",
         "makeManyFromACsv": "Creane molti da un CSV con questo stile",
-        "nudgeDynamic": "Devi cambiare il link dopo la stampa o contare le scansioni? Rendilo dinamico con un account gratuito e scaricalo di nuovo. Continua a funzionare qualunque cosa succeda al tuo piano.",
-        "nudgeDynamicCta": "Rendilo dinamico",
-        "nudgeSave": "Salva questo design in un account gratuito e usalo su qualsiasi dispositivo.",
+        "nudgeDynamic": "Il download è gratuito e senza filigrana. Un account gratuito può salvare questo design e trasformarlo in un codice dinamico modificabile e tracciabile. Il piano gratuito include {dynamic, number} codici dinamici, {pages, plural, one {# pagina ospitata} other {# pagine ospitate}} e codici statici illimitati.",
+        "nudgeDynamicCta": "Salva e traccia le scansioni",
+        "nudgeSave": "Il download è gratuito e senza filigrana. Un account gratuito salva questo design su ogni dispositivo. Il piano gratuito include {dynamic, number} codici dinamici, {pages, plural, one {# pagina ospitata} other {# pagine ospitate}} e codici statici illimitati.",
         "nudgeSaveCta": "Salva il design",
         "scannedFromAbout": "Scansionabile da circa",
         "setsTheCodeWidthBelow": "Imposta la larghezza del codice qui sotto.",
@@ -7711,7 +7711,7 @@
           "editPage": "Modifica pagina",
           "shortLinkCopied": "Link breve copiato",
           "couldntCopyTheLink": "Impossibile copiare il link",
-          "meterNote": "Le pagine Gratuito e Pro mostrano un piccolo footer \"Made with QRdx\"; Business lo rimuove. Le pagine esistenti continuano a funzionare su ogni piano."
+          "meterNote": "Le pagine Free mostrano un piccolo piè di pagina «Made with QRdx»; Pro e Business lo rimuovono. Le pagine esistenti continuano a funzionare su ogni piano."
         },
         "pagesSelection": {
           "countSelected": "{count, number} selezionati",
@@ -7744,7 +7744,7 @@
           "title": "Branding",
           "footerLabel": "Senza footer QRdx (Business)",
           "footerHintOff": "La tua pagina non ha il footer QRdx.",
-          "footerHintBadge": "Le pagine Gratuito e Pro mostrano in fondo un piccolo link \"Made with QRdx\".",
+          "footerHintBadge": "Le pagine Free mostrano in fondo un piccolo link «Made with QRdx». Pro e Business lo rimuovono.",
           "footerHintKept": "Mantenuto sul tuo piano Pro: il tuo abbonamento è iniziato prima che questa opzione diventasse parte di Business.",
           "removeFooter": "Rimuovi il footer con Business"
         },

@@ -24,6 +24,7 @@ vi.mock("@repo/auth/server", () => ({ auth: { api: {} } }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("@/lib/plans", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/plans")>()),
+  getPlan: async () => state.plan,
   getPlanForScope: async () => state.plan,
   getOwnerPlanForOrganization: async () => state.plan,
 }));
@@ -350,7 +351,7 @@ describe("the page editor", () => {
     const html = editor(["whiteLabel"], false);
     expect(html).toContain("Show in search engines");
     // The footer is a plan limit, not an ee feature: its line stays.
-    expect(html).toContain("No QRdx footer (Business)");
+    expect(html).toContain("No QRdx footer (Pro and Business)");
     expect(html).not.toMatch(/Custom CSS|White-label/);
   });
 

@@ -72,6 +72,10 @@ import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { PanelFallback } from "@/app/(app)/dashboard/codes/[id]/_components/routing-panel";
 import type { ShellData } from "@/components/app-shell/shell-data";
 import { useAvailability } from "@/components/availability-provider";
+import {
+  IntentProOffer,
+  intentPreviewAfterCreate,
+} from "@/components/billing/intent-pro-offer";
 import { WallPreviewOffer } from "@/components/billing/wall-preview";
 import { Skeleton } from "@/components/clean/skeleton";
 import { CopyButton } from "@/components/copy-button";
@@ -244,6 +248,7 @@ export default function CodeBuilderModal({
   onChoosePageType: (type: string, style: QRStyle | null) => void;
 }) {
   const t = useTranslations("codeBuilder.codeBuilderModal");
+  const intentT = useTranslations("nav.proPreview.intent");
   const optionText = useTranslations("app.dashboard.codes.codeOptions");
   // The held-code and switched-off wording the Dynamic toggle uses.
   const heldT = useTranslations("editor.dynamicLinkToggle");
@@ -293,6 +298,11 @@ export default function CodeBuilderModal({
     code: QrCodeView;
     copied: boolean;
     warnings: string[];
+  } | null>(null);
+  /** Dynamic-code count before this create, so a later refresh can't shift it. */
+  const [createdCap, setCreatedCap] = useState<{
+    used: number;
+    limit: number;
   } | null>(null);
   const [panel, setPanel] = useState<Panel | null>(null);
   const [error, setError] = useState<FormError | null>(null);
@@ -663,6 +673,11 @@ export default function CodeBuilderModal({
       );
     }
     setCreated({ code: result.code, copied: false, warnings: result.warnings });
+    setCreatedCap(
+      usage
+        ? { used: usage.used, limit: usage.limit }
+        : (builderData?.codes ?? null),
+    );
     setPhase("success");
     setPanel(thenOpen ? { type: "option", option: thenOpen } : null);
     soundEvent("success");
@@ -785,6 +800,7 @@ export default function CodeBuilderModal({
     savedLink.current = "";
     setLoaded(null);
     setCreated(null);
+    setCreatedCap(null);
     setInitial(EMPTY_FIELDS);
     setFields(EMPTY_FIELDS);
     setPanel(null);
@@ -1348,6 +1364,18 @@ export default function CodeBuilderModal({
           ))}
         </ul>
       )}
+      {!editing &&
+        createdCap &&
+        intentPreviewAfterCreate(createdCap.used, createdCap.limit) && (
+          <IntentProOffer
+            body={intentT("codeCreated", {
+              used: createdCap.used + 1,
+              limit: createdCap.limit,
+            })}
+            source="code_created"
+            wanted
+          />
+        )}
       <div className="flex flex-wrap gap-2">
         <Button asChild size="sm" variant="outline">
           <Link

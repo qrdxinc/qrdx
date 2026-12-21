@@ -1,10 +1,7 @@
-// The "Made with QRdx" footer on hosted pages moved from Pro to Business
-// (owner decision, 30 Nov 2026: "new Pro only"). Free and new Pro pages show
-// it, and so do pages on a Pro preview; Business pages don't. Pro
-// subscriptions Polar created before PRO_FOOTER_CUTOFF keep footer-free
-// pages, and a workspace keeps them when one of the members who pay for it
-// (owners, billing members) holds such a subscription. lib/plans.ts
-// getHostedPageFooter decides; /p pages and the editor read it.
+// The "Made with QRdx" footer on hosted pages shows on Free only
+// (21 Dec 2026). Pro and Business pages hide it, including a Pro preview,
+// which counts as Pro while it runs. lib/plans.ts getHostedPageFooter
+// decides; /p pages and the editor read it.
 //
 // The database is the in-memory fake (tests/support/fake-db.ts); nothing
 // connects anywhere.
@@ -102,9 +99,9 @@ beforeEach(() => {
 });
 
 describe("the plans", () => {
-  it("show the footer on Free and Pro, not on Business", () => {
+  it("show the footer on Free, not on Pro or Business", () => {
     expect(PLAN_LIMITS.free.landingPageBadge).toBe(true);
-    expect(PLAN_LIMITS.pro.landingPageBadge).toBe(true);
+    expect(PLAN_LIMITS.pro.landingPageBadge).toBe(false);
     expect(PLAN_LIMITS.business.landingPageBadge).toBe(false);
   });
 });
@@ -118,29 +115,29 @@ describe("a personal scope", () => {
     });
   });
 
-  it("Pro bought from the cutoff on: the footer", async () => {
+  it("Pro bought from the cutoff on: no footer", async () => {
     seedSubscription("u_new", AFTER);
     expect(await footerFor(personal("u_new"))).toEqual({
       plan: "pro",
-      badge: true,
+      badge: false,
       grandfathered: false,
     });
   });
 
-  it("Pro bought at the cutoff itself: the footer", async () => {
+  it("Pro bought at the cutoff itself: no footer", async () => {
     seedSubscription("u_edge", PRO_FOOTER_CUTOFF);
     expect(await footerFor(personal("u_edge"))).toMatchObject({
       plan: "pro",
-      badge: true,
+      badge: false,
     });
   });
 
-  it("Pro bought before the cutoff: no footer, kept by the old promise", async () => {
+  it("Pro bought before the cutoff: no footer", async () => {
     seedSubscription("u_old", BEFORE);
     expect(await footerFor(personal("u_old"))).toEqual({
       plan: "pro",
       badge: false,
-      grandfathered: true,
+      grandfathered: false,
     });
   });
 
@@ -153,12 +150,12 @@ describe("a personal scope", () => {
     });
   });
 
-  it("an old subscription ended, a new Pro one bought after: the footer", async () => {
+  it("an old subscription ended, a new Pro one bought after: no footer", async () => {
     seedSubscription("u_back", BEFORE, { status: "canceled" });
     seedSubscription("u_back", AFTER);
     expect(await footerFor(personal("u_back"))).toEqual({
       plan: "pro",
-      badge: true,
+      badge: false,
       grandfathered: false,
     });
   });
@@ -177,15 +174,15 @@ describe("a personal scope", () => {
     expect(await footerFor(personal("u_late"))).toMatchObject({
       plan: "pro",
       badge: false,
-      grandfathered: true,
+      grandfathered: false,
     });
   });
 
-  it("a Pro preview: Pro, with the footer", async () => {
+  it("a Pro preview: Pro, with no footer", async () => {
     seedPreview("u_preview");
     expect(await footerFor(personal("u_preview"))).toEqual({
       plan: "pro",
-      badge: true,
+      badge: false,
       grandfathered: false,
     });
   });
@@ -214,7 +211,7 @@ describe("a workspace", () => {
     expect(await footerFor(workspace("u_editor"))).toEqual({
       plan: "pro",
       badge: false,
-      grandfathered: true,
+      grandfathered: false,
     });
   });
 
@@ -225,26 +222,26 @@ describe("a workspace", () => {
     expect(await footerFor(workspace("u_owner"))).toMatchObject({
       plan: "pro",
       badge: false,
-      grandfathered: true,
-    });
-  });
-
-  it("on a new Pro owner's plan: the footer", async () => {
-    seedMember("u_owner", ORG, "owner");
-    seedSubscription("u_owner", AFTER);
-    expect(await footerFor(workspace("u_owner"))).toEqual({
-      plan: "pro",
-      badge: true,
       grandfathered: false,
     });
   });
 
-  it("on an owner's Pro preview: the footer", async () => {
+  it("on a new Pro owner's plan: no footer", async () => {
+    seedMember("u_owner", ORG, "owner");
+    seedSubscription("u_owner", AFTER);
+    expect(await footerFor(workspace("u_owner"))).toEqual({
+      plan: "pro",
+      badge: false,
+      grandfathered: false,
+    });
+  });
+
+  it("on an owner's Pro preview: no footer", async () => {
     seedMember("u_owner", ORG, "owner");
     seedPreview("u_owner");
     expect(await footerFor(workspace("u_owner"))).toEqual({
       plan: "pro",
-      badge: true,
+      badge: false,
       grandfathered: false,
     });
   });
@@ -257,7 +254,7 @@ describe("a workspace", () => {
     seedSubscription("u_editor", BEFORE);
     expect(await footerFor(workspace("u_editor"))).toEqual({
       plan: "pro",
-      badge: true,
+      badge: false,
       grandfathered: false,
     });
   });
@@ -270,7 +267,7 @@ describe("a workspace", () => {
     expect(await footerFor(workspace("u_owner"))).toMatchObject({
       plan: "pro",
       badge: false,
-      grandfathered: true,
+      grandfathered: false,
     });
   });
 
@@ -343,16 +340,29 @@ describe("the hosted page (/p)", () => {
   const served = async () =>
     (await loadPublicPage({ slug: "Luna123" }, null))?.branding.badge;
 
-  it("shows the footer for a new Pro subscriber", async () => {
+  it("shows the footer on Free", async () => {
+    seedPage("u_free");
+    expect(await served()).toBe(true);
+  });
+
+  it("hides the footer for a new Pro subscriber", async () => {
     seedPage("u_new");
     seedSubscription("u_new", AFTER);
-    expect(await served()).toBe(true);
+    expect(await served()).toBe(false);
   });
 
   it("leaves it off for an old Pro subscriber", async () => {
     seedPage("u_old");
     seedSubscription("u_old", BEFORE);
     expect(await served()).toBe(false);
+  });
+
+  it("follows the page owner's account, not a teammate's plan", async () => {
+    seedPage("u_free");
+    seedMember("u_owner", "org_cafe", "owner");
+    seedMember("u_free", "org_cafe", "member");
+    seedSubscription("u_owner", AFTER);
+    expect(await served()).toBe(true);
   });
 });
 
@@ -370,16 +380,15 @@ describe("the editor's Branding section", () => {
       </AvailabilityProvider>,
     );
 
-  it("on Free and new Pro: the footer, and Business removes it", () => {
+  it("on Free: the footer, and Pro removes it", () => {
     const html = render({
       badge: true,
       grandfathered: false,
       whiteLabel: false,
     });
-    expect(html).toContain("No QRdx footer (Business)");
-    expect(html).toContain("Free and Pro pages show a small");
-    expect(html).toContain("Remove the footer with Business");
-    expect(html).not.toContain("with Pro");
+    expect(html).toContain("No QRdx footer (Pro and Business)");
+    expect(html).toContain("Free pages show a small");
+    expect(html).toContain("Remove the footer with Pro");
   });
 
   it("on an old Pro: no footer, and says why", () => {

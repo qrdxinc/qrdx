@@ -9,8 +9,8 @@ import { BrandingRow } from "./branding-row";
 
 /**
  * What QRdx branding the page carries on the current plan, with upgrade CTAs.
- * The "Made with QRdx" footer shows on Free and Pro; Business removes it,
- * and Pro subscriptions from before that keep their pages without it
+ * The "Made with QRdx" footer shows on Free; Pro and Business remove it.
+ * Older Pro subscriptions that already had no footer keep that
  * (`grandfathered`, lib/plans.ts getHostedPageFooter). White-label
  * (Business) is ee/white-label: its line and button show only where the
  * server offers it.
@@ -45,7 +45,7 @@ export function BrandingSection({
       </ul>
       {badge ? (
         <Button
-          onClick={() => openUpgradeDialog("business")}
+          onClick={() => openUpgradeDialog("pro")}
           size="sm"
           type="button"
           variant="outline"

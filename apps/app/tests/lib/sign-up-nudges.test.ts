@@ -134,12 +134,14 @@ describe("a design kept from an earlier visit", () => {
 });
 
 describe("playground nudge cap", () => {
-  it("caps playground nudges to one per visit across after_download and keep_designs", () => {
+  it("caps keep_designs to one per visit, and still allows after_download", () => {
     const session = fakeStorage();
     expect(isNudgeCapped("after_download", session)).toBe(false);
     expect(isNudgeCapped("keep_designs", session)).toBe(false);
     markNudgeShown("keep_designs", session);
     expect(isNudgeCapped("keep_designs", session)).toBe(true);
+    expect(isNudgeCapped("after_download", session)).toBe(false);
+    markNudgeShown("after_download", session);
     expect(isNudgeCapped("after_download", session)).toBe(true);
     // Non-playground nudges are unaffected by the playground cap.
     expect(isNudgeCapped("bulk_done", session)).toBe(false);

@@ -251,8 +251,14 @@
         "rateLimited": "Too many attempts. Try again in a few minutes.",
         "failed": "Checkout didn't open. Try again in a moment."
       },
+      "intent": {
+        "codeCreated": "You've made {used, number} of {limit, number} dynamic codes on your Free account. Try Pro free for 14 days, no card needed.",
+        "pagePublished": "Your page is live. A Free account includes 1 hosted page. Try Pro free for 14 days, no card needed, for unlimited pages.",
+        "nearLimit": "You're close to a limit on your Free account. Try Pro free for 14 days, no card needed."
+      },
       "preview": {
-        "note": "No card needed, and nothing is charged when it ends.",
+        "note": "No card needed, and nothing is charged when it ends. If you stay on Pro after that, it's {month} a month or {year} a year.",
+        "noteNoPrice": "No card needed, and nothing is charged when it ends. If you stay on Pro after that, it's $5 a month or $48 a year.",
         "whenItEnds": "When the preview ends you move to Free and your codes keep redirecting; from {freezeFromDate}, codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the preview.",
         "started": "Your Pro preview is on until {date}.",
         "errors": {
@@ -2250,9 +2256,9 @@
         "scale": "Scale",
         "transparentBackground": "Transparent background",
         "makeManyFromACsv": "Make many from a CSV with this style",
-        "nudgeDynamic": "Save & track scans for this code — change the link after printing, free on every plan.",
-        "nudgeDynamicCta": "Save & track scans",
-        "nudgeSave": "Save this design to a free account and use it on any device.",
+        "nudgeDynamic": "Your download is free, with no watermark. A free account can save this design and turn it into a dynamic code you can edit and track. Free includes {dynamic, number} dynamic codes, {pages, plural, one {# hosted page} other {# hosted pages}}, and unlimited static codes.",
+        "nudgeDynamicCta": "Save and track scans",
+        "nudgeSave": "Your download is free, with no watermark. A free account saves this design on every device. Free includes {dynamic, number} dynamic codes, {pages, plural, one {# hosted page} other {# hosted pages}}, and unlimited static codes.",
         "nudgeSaveCta": "Save design",
         "scannedFromAbout": "Scanned from about",
         "setsTheCodeWidthBelow": "Sets the code width below.",
@@ -8121,7 +8127,7 @@
           "editPage": "Edit page",
           "shortLinkCopied": "Short link copied",
           "couldntCopyTheLink": "Couldn't copy the link",
-          "meterNote": "Free and Pro pages show a small \"Made with QRdx\" footer; Business removes it. Existing pages keep working on every plan."
+          "meterNote": "Free pages show a small \"Made with QRdx\" footer; Pro and Business remove it. Existing pages keep working on every plan."
         },
         "pagesSelection": {
           "countSelected": "{count, number} selected",
@@ -8152,11 +8158,11 @@
         },
         "brandingSection": {
           "title": "Branding",
-          "footerLabel": "No QRdx footer (Business)",
+          "footerLabel": "No QRdx footer (Pro and Business)",
           "footerHintOff": "Your page has no QRdx footer.",
-          "footerHintBadge": "Free and Pro pages show a small \"Made with QRdx\" link at the bottom.",
+          "footerHintBadge": "Free pages show a small \"Made with QRdx\" link at the bottom. Pro and Business remove it.",
           "footerHintKept": "Kept on your Pro plan: your subscription started before this became part of Business.",
-          "removeFooter": "Remove the footer with Business"
+          "removeFooter": "Remove the footer with Pro"
         },
         "whiteLabel": {
           "label": "White-label (Business)",

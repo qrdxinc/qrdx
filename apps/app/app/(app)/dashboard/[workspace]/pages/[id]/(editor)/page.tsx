@@ -27,6 +27,7 @@ import { getTemplate } from "@/lib/landing/templates";
 import { can } from "@/lib/permissions";
 import {
   getHostedPageFooter,
+  getPlan,
   getPlanForScope,
   getPlanLimits,
 } from "@/lib/plans";
@@ -47,34 +48,35 @@ export default async function EditLandingPage({
 }) {
   const scope = await requireDashboardScope();
   const { id, workspace } = await params;
-  const [page, plan, savedThemes] = await Promise.all([
+  const [page, plan, accountPlan, savedThemes] = await Promise.all([
     getPageForEdit(scope, id).catch((error: unknown) => {
       if (error instanceof HttpError && error.status === 404) notFound();
       throw error;
     }),
     getPlanForScope(scope),
+    getPlan(scope.userId),
     getSavedThemePalettes(scope),
   ]);
   const limits = getPlanLimits(plan);
   // White-label and custom CSS: Business, and the licence key on a
   // self-hosted server (ee/white-label).
   const branding = hostedPageBranding(limits);
-  // The "Made with QRdx" footer: Free and Pro, except Pro subscriptions
-  // from before it moved to Business.
-  const footer = await getHostedPageFooter(scope, plan);
+  // The "Made with QRdx" footer follows the signed-in account's plan.
+  const footer = await getHostedPageFooter(
+    { userId: scope.userId, organizationId: null },
+    accountPlan,
+  );
   const code =
     page.codes.find((item) => item.status === "active" && !item.inTrash) ??
     page.codes.find((item) => !item.inTrash) ??
     null;
 
-  // Free's page limits next to uploads and after publishing, for people
-  // who can buy Pro here.
+  // Free account limits next to uploads and after publishing, when this
+  // person can buy Pro for their own account.
   const planLine = pagePlanLine(
-    plan,
+    accountPlan,
     { free: getPlanLimits("free"), pro: getPlanLimits("pro") },
-    {
-      canBuyPro: getCheckoutOpen().pro && can(scope.role, "billing.manage"),
-    },
+    { canBuyPro: getCheckoutOpen().pro },
   );
   const planCopy = planLine && (await pagePlanCopy(planLine));
 

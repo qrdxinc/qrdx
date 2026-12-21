@@ -247,7 +247,7 @@
         "failed": "结账页面未能打开。请稍后再试。"
       },
       "preview": {
-        "note": "无需绑定银行卡，到期后也不会扣费。",
+        "note": "无需银行卡，结束时也不会扣费。如果之后继续使用 Pro，则为每月 {month} 或每年 {year}。",
         "whenItEnds": "预览结束后，你将切换到免费版，你的二维码会继续跳转；从 {freezeFromDate} 起，超出免费版上限的二维码会被冻结，直到你升级或选择要保留的二维码：它们仍会记录扫描，但查看这些扫描数据需要升级。预览期间，AI 绘图和 AI 对话仍沿用免费版的额度。",
         "started": "你的 Pro 试用有效期至 {date}。",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "缩放",
         "transparentBackground": "透明背景",
         "makeManyFromACsv": "用此样式从 CSV 批量生成",
-        "nudgeDynamic": "打印后需要更改链接，或者统计扫描次数？用免费账号将它设为动态二维码，然后重新下载即可。无论你的套餐有什么变化，它都会继续有效。",
-        "nudgeDynamicCta": "设为动态二维码",
-        "nudgeSave": "将此设计保存到免费账号，即可在任何设备上使用。",
+        "nudgeDynamic": "下载免费且无水印。免费账户可以保存此设计，并将其变成可编辑、可追踪的动态码。免费方案包含 {dynamic, number} 个动态码、{pages, plural, one {# 个托管页面} other {# 个托管页面}}，以及不限数量的静态码。",
+        "nudgeDynamicCta": "保存并追踪扫描",
+        "nudgeSave": "下载免费且无水印。免费账户会在每台设备上保存此设计。免费方案包含 {dynamic, number} 个动态码、{pages, plural, one {# 个托管页面} other {# 个托管页面}}，以及不限数量的静态码。",
         "nudgeSaveCta": "保存设计",
         "scannedFromAbout": "可扫描距离约",
         "setsTheCodeWidthBelow": "将设置下方的二维码宽度。",
@@ -7711,7 +7711,7 @@
           "editPage": "编辑页面",
           "shortLinkCopied": "短链接已复制",
           "couldntCopyTheLink": "无法复制链接",
-          "meterNote": "免费版和 Pro 的页面会显示小型的“Made with QRdx”页脚；Business 可将其移除。现有页面在所有方案下都能继续使用。"
+          "meterNote": "免费页面会显示一个小的“Made with QRdx”页脚；Pro 和 Business 会去掉它。现有页面在所有方案中都会继续可用。"
         },
         "pagesSelection": {
           "countSelected": "已选择 {count, number} 项",
@@ -7744,7 +7744,7 @@
           "title": "品牌",
           "footerLabel": "无 QRdx 页脚（Business）",
           "footerHintOff": "你的页面没有 QRdx 页脚。",
-          "footerHintBadge": "免费版和 Pro 的页面底部会显示一个小型的“Made with QRdx”链接。",
+          "footerHintBadge": "免费页面底部会显示一个小的“Made with QRdx”链接。Pro 和 Business 会去掉它。",
           "footerHintKept": "已在你的 Pro 方案中保留：你的订阅开始于此功能划入 Business 之前。",
           "removeFooter": "通过 Business 移除页脚"
         },

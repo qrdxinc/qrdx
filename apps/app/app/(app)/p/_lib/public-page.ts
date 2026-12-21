@@ -13,7 +13,7 @@ import { withoutSampleLinks } from "@/lib/landing/samples";
 import { isUnpublishedTemplate } from "@/lib/landing/template-samples";
 import {
   getHostedPageFooter,
-  getPlanForScope,
+  getPlan,
   getPlanLimits,
   type Plan,
 } from "@/lib/plans";
@@ -43,8 +43,7 @@ export interface PublicPage {
   plan: Plan;
   branding: {
     /**
-     * "Made with QRdx" footer: Free and Pro, but not Pro subscriptions
-     * from before it moved to Business (lib/plans.ts getHostedPageFooter)
+     * "Made with QRdx" footer: Free only (lib/plans.ts getHostedPageFooter)
      */
     badge: boolean;
     /**
@@ -138,10 +137,13 @@ export const loadPublicPage = cache(
     // A template's sample links (example.com, a profile link with no
     // profile) never reach visitors, published or not: they'd lead nowhere.
     const content = withoutSampleLinks(parsed.data);
-    const scope = { userId: pageUserId, organizationId: pageOrganizationId };
-    const plan = await getPlanForScope(scope);
+    // Plans sit on the page owner's account, not on the workspace.
+    const plan = await getPlan(pageUserId);
     const limits = getPlanLimits(plan);
-    const footer = await getHostedPageFooter(scope, plan);
+    const footer = await getHostedPageFooter(
+      { userId: pageUserId, organizationId: null },
+      plan,
+    );
 
     return {
       code,

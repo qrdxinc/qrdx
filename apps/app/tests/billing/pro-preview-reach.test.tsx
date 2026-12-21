@@ -340,7 +340,8 @@ describe("the button at the wall (the no-card preview)", () => {
       "AI art and AI chat stay at Free's allowance during the preview.",
     );
     expect(container.textContent).not.toContain("A card is needed");
-    expect(container.textContent).not.toContain("$5");
+    expect(container.textContent).toContain("$5");
+    expect(container.textContent).toContain("$48");
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
       "pro_preview_offer_shown",
       { source: "limit_dialog", offer: "preview" },

@@ -247,7 +247,7 @@
         "failed": "No se abrió el pago. Inténtalo de nuevo en un momento."
       },
       "preview": {
-        "note": "No necesitas tarjeta y no se cobra nada cuando termina.",
+        "note": "No hace falta tarjeta y no se cobra nada cuando termina. Si te quedas en Pro después, son {month} al mes o {year} al año.",
         "whenItEnds": "Cuando termine la vista previa pasarás al plan Gratis y tus códigos seguirán redirigiendo; a partir del {freezeFromDate}, los códigos que superen el límite del plan Gratis quedarán congelados hasta que mejores el plan o elijas cuáles conservar: seguirán registrando escaneos, y para verlos necesitas mejorar el plan. El arte con IA y el chat con IA se mantienen en el cupo del plan Gratis durante la vista previa.",
         "started": "Tu prueba de Pro está activa hasta el {date}.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Escala",
         "transparentBackground": "Fondo transparente",
         "makeManyFromACsv": "Crea muchos desde un CSV con este estilo",
-        "nudgeDynamic": "¿Necesitas cambiar el enlace después de imprimir o contar escaneos? Hazlo dinámico con una cuenta gratuita y vuelve a descargarlo. Seguirá funcionando pase lo que pase con tu plan.",
-        "nudgeDynamicCta": "Hazlo dinámico",
-        "nudgeSave": "Guarda este diseño en una cuenta gratuita y úsalo en cualquier dispositivo.",
+        "nudgeDynamic": "Tu descarga es gratis y sin marca de agua. Una cuenta gratuita puede guardar este diseño y convertirlo en un código dinámico que puedes editar y seguir. Gratis incluye {dynamic, number} códigos dinámicos, {pages, plural, one {# página alojada} other {# páginas alojadas}} y códigos estáticos ilimitados.",
+        "nudgeDynamicCta": "Guardar y seguir escaneos",
+        "nudgeSave": "Tu descarga es gratis y sin marca de agua. Una cuenta gratuita guarda este diseño en todos tus dispositivos. Gratis incluye {dynamic, number} códigos dinámicos, {pages, plural, one {# página alojada} other {# páginas alojadas}} y códigos estáticos ilimitados.",
         "nudgeSaveCta": "Guardar diseño",
         "scannedFromAbout": "Se escanea desde unos",
         "setsTheCodeWidthBelow": "Define el ancho del código abajo.",
@@ -7711,7 +7711,7 @@
           "editPage": "Editar página",
           "shortLinkCopied": "Enlace corto copiado",
           "couldntCopyTheLink": "No se pudo copiar el enlace",
-          "meterNote": "Las páginas Gratis y Pro muestran un pequeño pie de página «Made with QRdx»; Business lo elimina. Las páginas existentes siguen funcionando en todos los planes."
+          "meterNote": "Las páginas Gratis muestran un pequeño pie «Made with QRdx»; Pro y Business lo quitan. Las páginas existentes siguen funcionando en todos los planes."
         },
         "pagesSelection": {
           "countSelected": "{count, number} seleccionados",
@@ -7744,7 +7744,7 @@
           "title": "Marca",
           "footerLabel": "Sin pie de QRdx (Business)",
           "footerHintOff": "Tu página no tiene el pie de QRdx.",
-          "footerHintBadge": "Las páginas Gratis y Pro muestran un pequeño enlace «Made with QRdx» al final.",
+          "footerHintBadge": "Las páginas Gratis muestran un pequeño enlace «Made with QRdx» al final. Pro y Business lo quitan.",
           "footerHintKept": "Se mantiene en tu plan Pro: tu suscripción empezó antes de que esto pasara a formar parte de Business.",
           "removeFooter": "Quita el pie con Business"
         },

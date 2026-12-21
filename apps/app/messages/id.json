@@ -247,7 +247,7 @@
         "failed": "Checkout tidak terbuka. Coba lagi sebentar lagi."
       },
       "preview": {
-        "note": "Tanpa kartu, dan tidak ada biaya saat masa percobaan berakhir.",
+        "note": "Tidak perlu kartu, dan tidak ada biaya saat berakhir. Jika Anda tetap di Pro setelahnya, biayanya {month} per bulan atau {year} per tahun.",
         "whenItEnds": "Saat pratinjau berakhir, Anda beralih ke Gratis dan kode Anda tetap dialihkan; mulai {freezeFromDate}, kode yang melebihi batas paket Gratis dibekukan sampai Anda meningkatkan paket atau memilih kode mana yang dipertahankan: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu Anda perlu meningkatkan paket. Seni AI dan obrolan AI tetap pada jatah paket Gratis selama pratinjau.",
         "started": "Pratinjau Pro Anda aktif hingga {date}.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Skala",
         "transparentBackground": "Latar belakang transparan",
         "makeManyFromACsv": "Buat banyak kode dari CSV dengan gaya ini",
-        "nudgeDynamic": "Perlu mengubah tautan setelah dicetak, atau menghitung pemindaian? Jadikan dinamis dengan akun gratis lalu unduh lagi. Kode ini tetap berfungsi apa pun yang terjadi pada paket Anda.",
-        "nudgeDynamicCta": "Jadikan dinamis",
-        "nudgeSave": "Simpan desain ini ke akun gratis dan gunakan di perangkat mana pun.",
+        "nudgeDynamic": "Unduhan Anda gratis dan tanpa watermark. Akun gratis dapat menyimpan desain ini dan mengubahnya menjadi kode dinamis yang bisa diedit dan dilacak. Paket gratis mencakup {dynamic, number} kode dinamis, {pages, plural, one {# halaman yang dihosting} other {# halaman yang dihosting}}, dan kode statis tanpa batas.",
+        "nudgeDynamicCta": "Simpan dan lacak pemindaian",
+        "nudgeSave": "Unduhan Anda gratis dan tanpa watermark. Akun gratis menyimpan desain ini di setiap perangkat. Paket gratis mencakup {dynamic, number} kode dinamis, {pages, plural, one {# halaman yang dihosting} other {# halaman yang dihosting}}, dan kode statis tanpa batas.",
         "nudgeSaveCta": "Simpan desain",
         "scannedFromAbout": "Dipindai dari sekitar",
         "setsTheCodeWidthBelow": "Menentukan lebar kode di bawah.",
@@ -7711,7 +7711,7 @@
           "editPage": "Edit halaman",
           "shortLinkCopied": "Tautan singkat disalin",
           "couldntCopyTheLink": "Tidak dapat menyalin tautan",
-          "meterNote": "Halaman Gratis dan Pro menampilkan footer kecil \"Made with QRdx\"; Business menghapusnya. Halaman yang sudah ada tetap berfungsi di semua paket."
+          "meterNote": "Halaman gratis menampilkan footer kecil \"Made with QRdx\"; Pro dan Business menghapusnya. Halaman yang ada tetap berfungsi di setiap paket."
         },
         "pagesSelection": {
           "countSelected": "{count, number} dipilih",
@@ -7744,7 +7744,7 @@
           "title": "Branding",
           "footerLabel": "Tanpa footer QRdx (Business)",
           "footerHintOff": "Halaman Anda tidak memiliki footer QRdx.",
-          "footerHintBadge": "Halaman Gratis dan Pro menampilkan tautan kecil \"Made with QRdx\" di bagian bawah.",
+          "footerHintBadge": "Halaman gratis menampilkan tautan kecil \"Made with QRdx\" di bagian bawah. Pro dan Business menghapusnya.",
           "footerHintKept": "Dipertahankan di paket Pro Anda: langganan Anda dimulai sebelum fitur ini menjadi bagian dari Business.",
           "removeFooter": "Hapus footer dengan Business"
         },

@@ -36,6 +36,8 @@ export const WIDGET_ROUTES = {
   enterpriseRequests: "/api/enterprise-requests",
   /** GET: the signed-in visitor's saved themes, for the bulk tool (getThemes) */
   themes: "/api/themes",
+  /** GET: dynamic codes against the plan's cap, after the Dynamic toggle saves one */
+  dynamicCodeUsage: "/api/playground/usage",
 } as const;
 
 /** What the Dynamic toggle reads of a saved code (QrCodeView has more). */
@@ -263,4 +265,36 @@ export async function fetchSavedThemes(): Promise<SavedThemeJson[]> {
     );
   }
   return themes as SavedThemeJson[];
+}
+
+/**
+ * Dynamic codes against the open workspace's cap, or null when signed out,
+ * unlimited, or the read failed. The Dynamic toggle uses this after a save
+ * so a public widget never calls a server action.
+ */
+export async function fetchDynamicCodeUsage(): Promise<{
+  used: number;
+  limit: number;
+} | null> {
+  try {
+    const response = await fetch(WIDGET_ROUTES.dynamicCodeUsage, {
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) return null;
+    const body: unknown = await response.json();
+    if (!isObject(body)) return null;
+    const codes = body.codes;
+    if (codes === null) return null;
+    if (!isObject(codes)) return null;
+    if (typeof codes.used !== "number" || typeof codes.limit !== "number") {
+      return null;
+    }
+    if (!(Number.isFinite(codes.used) && Number.isFinite(codes.limit))) {
+      return null;
+    }
+    return { used: codes.used, limit: codes.limit };
+  } catch {
+    return null;
+  }
 }

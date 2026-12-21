@@ -41,6 +41,7 @@ export const DEVELOPER_REFS = ["cli", "n8n"] as const;
 export const SITE_REFS = [
   "not-found",
   "made-with-qrdx",
+  "hosted-page",
   "template-demo",
 ] as const;
 

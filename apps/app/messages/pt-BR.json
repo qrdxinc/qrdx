@@ -247,7 +247,7 @@
         "failed": "O checkout não abriu. Tente novamente em instantes."
       },
       "preview": {
-        "note": "Não precisa de cartão, e nada é cobrado quando termina.",
+        "note": "Não precisa de cartão e nada é cobrado quando termina. Se você continuar no Pro depois, custa {month} por mês ou {year} por ano.",
         "whenItEnds": "Quando a prévia terminar, você passa para o plano Grátis e seus QR codes continuam redirecionando; a partir de {freezeFromDate}, os códigos acima do limite do Grátis ficam congelados até você fazer upgrade ou escolher quais manter: eles continuam registrando leituras, e ver essas leituras exige upgrade. A arte com IA e o chat com IA ficam na cota do Grátis durante a prévia.",
         "started": "Seu teste do Pro está ativo até {date}.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Escala",
         "transparentBackground": "Fundo transparente",
         "makeManyFromACsv": "Crie vários a partir de um CSV com este estilo",
-        "nudgeDynamic": "Precisa mudar o link depois de imprimir, ou contar leituras? Transforme em dinâmico com uma conta grátis e baixe de novo. Ele continua funcionando aconteça o que acontecer com o seu plano.",
-        "nudgeDynamicCta": "Tornar dinâmico",
-        "nudgeSave": "Salve este design em uma conta grátis e use em qualquer dispositivo.",
+        "nudgeDynamic": "Seu download é grátis e sem marca d’água. Uma conta gratuita pode salvar este design e transformá-lo em um código dinâmico que você pode editar e acompanhar. O plano grátis inclui {dynamic, number} códigos dinâmicos, {pages, plural, one {# página hospedada} other {# páginas hospedadas}} e códigos estáticos ilimitados.",
+        "nudgeDynamicCta": "Salvar e acompanhar leituras",
+        "nudgeSave": "Seu download é grátis e sem marca d’água. Uma conta gratuita salva este design em todos os dispositivos. O plano grátis inclui {dynamic, number} códigos dinâmicos, {pages, plural, one {# página hospedada} other {# páginas hospedadas}} e códigos estáticos ilimitados.",
         "nudgeSaveCta": "Salvar design",
         "scannedFromAbout": "Lido a cerca de",
         "setsTheCodeWidthBelow": "Define a largura do código abaixo.",
@@ -7711,7 +7711,7 @@
           "editPage": "Editar página",
           "shortLinkCopied": "Link curto copiado",
           "couldntCopyTheLink": "Não foi possível copiar o link",
-          "meterNote": "As páginas Grátis e Pro mostram um pequeno rodapé \"Made with QRdx\"; o Business o remove. As páginas existentes continuam funcionando em todos os planos."
+          "meterNote": "Páginas grátis mostram um pequeno rodapé \"Made with QRdx\"; Pro e Business o removem. Páginas existentes continuam funcionando em todos os planos."
         },
         "pagesSelection": {
           "countSelected": "{count, number} selecionadas",
@@ -7744,7 +7744,7 @@
           "title": "Marca",
           "footerLabel": "Sem rodapé QRdx (Business)",
           "footerHintOff": "Sua página não tem rodapé QRdx.",
-          "footerHintBadge": "As páginas Grátis e Pro mostram um pequeno link \"Made with QRdx\" no final.",
+          "footerHintBadge": "Páginas grátis mostram um pequeno link \"Made with QRdx\" no final. Pro e Business o removem.",
           "footerHintKept": "Mantido no seu plano Pro: sua assinatura começou antes de isso passar a fazer parte do Business.",
           "removeFooter": "Remova o rodapé com o Business"
         },

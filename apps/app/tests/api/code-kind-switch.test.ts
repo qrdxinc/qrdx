@@ -60,6 +60,7 @@ vi.mock("@repo/rate-limit", () => ({
 }));
 vi.mock("@/lib/plans", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/plans")>()),
+  getPlan: async () => state.plan,
   getPlanForScope: async () => state.plan,
   getOwnerPlanForOrganization: async () => state.plan,
 }));

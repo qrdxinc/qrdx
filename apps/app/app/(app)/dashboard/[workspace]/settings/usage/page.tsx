@@ -205,7 +205,7 @@ export default async function UsagePage({
           note={
             offerPreview && (
               <PlanTrialNote
-                note={tPreview("preview.note")}
+                note={tPreview("preview.noteNoPrice")}
                 whenItEnds={tPreview("preview.whenItEnds", {
                   freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
                 })}

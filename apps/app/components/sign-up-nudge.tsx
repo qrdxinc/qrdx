@@ -67,6 +67,7 @@ export function SignUpNudge({
   onCta,
   onDismiss,
   stacked = false,
+  prominent = false,
   className,
 }: {
   id: SignUpNudgeId;
@@ -78,6 +79,8 @@ export function SignUpNudge({
   onDismiss: () => void;
   /** The buttons under the text, for a narrow column. */
   stacked?: boolean;
+  /** A clearer banner after a download, still dismissible and not a paywall. */
+  prominent?: boolean;
   className?: string;
 }) {
   const t = useTranslations("auth.nudge");
@@ -93,7 +96,10 @@ export function SignUpNudge({
   return (
     <div
       className={cn(
-        "text-muted-foreground flex gap-3 text-xs text-pretty",
+        "text-muted-foreground flex gap-3 text-pretty",
+        prominent
+          ? "bg-muted/60 rounded-md border px-3 py-3 text-sm"
+          : "text-xs",
         stacked ? "flex-col items-start gap-2" : "items-start",
         className,
       )}
@@ -107,11 +113,11 @@ export function SignUpNudge({
         )}
       >
         <Button
-          className="h-7 px-2.5 text-xs"
+          className={prominent ? "h-8 px-3 text-sm" : "h-7 px-2.5 text-xs"}
           onClick={onCta}
           size="sm"
           type="button"
-          variant="outline"
+          variant={prominent ? "default" : "outline"}
         >
           {cta}
         </Button>

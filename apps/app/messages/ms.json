@@ -247,7 +247,7 @@
         "failed": "Pembayaran tidak dibuka. Cuba lagi sebentar nanti."
       },
       "preview": {
-        "note": "Tidak perlu kad, dan tiada caj dikenakan apabila tamat.",
+        "note": "Kad tidak diperlukan, dan tiada caj apabila ia tamat. Jika anda kekal pada Pro selepas itu, harganya {month} sebulan atau {year} setahun.",
         "whenItEnds": "Apabila pratonton tamat, anda beralih ke Percuma dan kod anda terus mengubah hala; mulai {freezeFromDate}, kod yang melebihi had Percuma akan dibekukan sehingga anda naik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu naik taraf. Seni AI dan sembang AI kekal pada had Percuma sepanjang pratonton.",
         "started": "Pratonton Pro anda aktif sehingga {date}.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Skala",
         "transparentBackground": "Latar belakang telus",
         "makeManyFromACsv": "Hasilkan banyak kod daripada CSV dengan gaya ini",
-        "nudgeDynamic": "Perlu menukar pautan selepas mencetak, atau mengira imbasan? Jadikannya dinamik dengan akaun percuma dan muat turun semula. Kod ini terus berfungsi walau apa pun yang berlaku pada pelan anda.",
-        "nudgeDynamicCta": "Jadikan dinamik",
-        "nudgeSave": "Simpan reka bentuk ini ke akaun percuma dan gunakannya pada mana-mana peranti.",
+        "nudgeDynamic": "Muat turun anda percuma dan tanpa tera air. Akaun percuma boleh menyimpan reka bentuk ini dan menukarnya menjadi kod dinamik yang boleh diedit dan dijejak. Pelan percuma merangkumi {dynamic, number} kod dinamik, {pages, plural, one {# halaman dihoskan} other {# halaman dihoskan}} dan kod statik tanpa had.",
+        "nudgeDynamicCta": "Simpan dan jejak imbasan",
+        "nudgeSave": "Muat turun anda percuma dan tanpa tera air. Akaun percuma menyimpan reka bentuk ini pada setiap peranti. Pelan percuma merangkumi {dynamic, number} kod dinamik, {pages, plural, one {# halaman dihoskan} other {# halaman dihoskan}} dan kod statik tanpa had.",
         "nudgeSaveCta": "Simpan reka bentuk",
         "scannedFromAbout": "Diimbas dari sekitar",
         "setsTheCodeWidthBelow": "Menetapkan lebar kod di bawah.",
@@ -7711,7 +7711,7 @@
           "editPage": "Edit halaman",
           "shortLinkCopied": "Pautan pendek disalin",
           "couldntCopyTheLink": "Tidak dapat menyalin pautan",
-          "meterNote": "Halaman Percuma dan Pro memaparkan pengaki kecil \"Made with QRdx\"; Business membuangnya. Halaman sedia ada terus berfungsi pada setiap pelan."
+          "meterNote": "Halaman percuma menunjukkan pengaki kecil \"Made with QRdx\"; Pro dan Business membuangnya. Halaman sedia ada terus berfungsi pada setiap pelan."
         },
         "pagesSelection": {
           "countSelected": "{count, number} dipilih",
@@ -7744,7 +7744,7 @@
           "title": "Penjenamaan",
           "footerLabel": "Tiada pengaki QRdx (Business)",
           "footerHintOff": "Halaman anda tiada pengaki QRdx.",
-          "footerHintBadge": "Halaman Percuma dan Pro memaparkan pautan kecil \"Made with QRdx\" di bahagian bawah.",
+          "footerHintBadge": "Halaman percuma menunjukkan pautan kecil \"Made with QRdx\" di bahagian bawah. Pro dan Business membuangnya.",
           "footerHintKept": "Dikekalkan pada pelan Pro anda: langganan anda bermula sebelum ciri ini menjadi sebahagian daripada Business.",
           "removeFooter": "Buang pengaki dengan Business"
         },

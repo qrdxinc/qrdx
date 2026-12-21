@@ -72,9 +72,8 @@ export interface PlanLimits {
   /** Hosted landing pages per scope */
   landingPages: number;
   /**
-   * Hosted pages show a "Made with QRdx" footer. Pro subscriptions created
-   * before lib/pro-footer-cutoff.ts's cutoff don't, though Pro has it:
-   * getHostedPageFooter is what pages and the editor read.
+   * Hosted pages show a "Made with QRdx" footer. Free shows it; Pro and
+   * Business hide it. getHostedPageFooter is what pages and the editor read.
    */
   landingPageBadge: boolean;
   /** No QRdx branding on hosted pages */
@@ -231,10 +230,8 @@ export const PLAN_LIMITS: Record<Plan, PlanLimits> = {
   pro: {
     dynamicCodes: UNLIMITED,
     landingPages: UNLIMITED,
-    // The footer stays on Pro since 30 Nov 2026 (owner decision); removing
-    // it is Business's. Older Pro subscriptions keep footer-free pages
-    // (getHostedPageFooter, lib/pro-footer-cutoff.ts).
-    landingPageBadge: true,
+    // Paid plans hide the "Made with QRdx" footer (21 Dec 2026).
+    landingPageBadge: false,
     whiteLabel: false,
     customCss: false,
     storageBytes: FILE_STORAGE_BYTES.pro,
@@ -528,13 +525,12 @@ export interface HostedPageFooter {
 }
 
 /**
- * Whether hosted pages in `scope`, on `plan` (getPlanForScope), show the
- * "Made with QRdx" footer: the plan's limits (Free and Pro show it,
- * Business and a self-hosted licence's white-label don't), except on Pro
- * when whoever pays for the scope holds a subscription created before
- * PRO_FOOTER_CUTOFF. For a workspace that's any of its owners and billing
- * members (payersOf, the members whose plan it gets). A Pro preview has no
- * subscription, so its pages show the footer.
+ * Whether hosted pages for `scope`, on `plan` (the page owner's account
+ * plan, getPlan), show the "Made with QRdx" footer: the plan's limits
+ * (Free shows it; Pro, Business and a self-hosted licence's white-label
+ * don't). On a plan that still shows the footer, a Pro subscription
+ * created before PRO_FOOTER_CUTOFF keeps it off. Pass the account with
+ * organizationId null so the check stays on that account.
  */
 export async function getHostedPageFooter(
   scope: { userId: string; organizationId: string | null },

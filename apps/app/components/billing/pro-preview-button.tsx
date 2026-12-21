@@ -248,9 +248,13 @@ export function ProPreviewNote({
 
 function PreviewNote({ className }: { className?: string }) {
   const t = useTranslations("nav.proPreview.preview");
+  const month = useTrialPrice("month");
+  const year = useTrialPrice("year");
   return (
     <div className={cn(NOTE_CLASS, className)}>
-      <p className="text-muted-foreground text-xs">{t("note")}</p>
+      <p className="text-muted-foreground text-xs">
+        {month && year ? t("note", { month, year }) : t("noteNoPrice")}
+      </p>
       <p className={QUIET_LINE_CLASS}>
         {t("whenItEnds", { freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL })}
       </p>

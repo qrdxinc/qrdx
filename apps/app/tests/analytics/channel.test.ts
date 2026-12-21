@@ -51,7 +51,12 @@ describe("sign-up channels", () => {
   });
 
   it("product: the site's own product links (the badge, a template demo, the 404 page)", () => {
-    for (const ref of ["made-with-qrdx", "template-demo", "not-found"]) {
+    for (const ref of [
+      "made-with-qrdx",
+      "hosted-page",
+      "template-demo",
+      "not-found",
+    ]) {
       expect(channel({ ref }), ref).toBe("product");
       // Before the site the hosted page was opened on, or a search.
       expect(

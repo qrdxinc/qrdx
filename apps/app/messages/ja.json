@@ -247,7 +247,7 @@
         "failed": "チェックアウトを開けませんでした。しばらくしてからもう一度お試しください。"
       },
       "preview": {
-        "note": "カードは不要で、終了時に請求されることもありません。",
+        "note": "カードは不要で、終了時に請求はありません。その後も Pro を続ける場合は、月額 {month} または年額 {year} です。",
         "whenItEnds": "プレビューが終了するとフリーに移行しますが、コードはそのままリダイレクトされます。{freezeFromDate}以降、フリーの上限を超えているコードは、アップグレードするか残すコードを選択するまで凍結されます。凍結されたコードもスキャンの記録は続きますが、そのスキャンを確認するにはアップグレードが必要です。プレビュー中のAIアートとAIチャットは、フリーの利用枠のままです。",
         "started": "Proのプレビューは{date}まで利用できます。",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "倍率",
         "transparentBackground": "背景を透明にする",
         "makeManyFromACsv": "このスタイルでCSVから一括作成",
-        "nudgeDynamic": "印刷後にリンクを変更したい、あるいはスキャン数を数えたい場合は、無料アカウントで動的QRコードにして、もう一度ダウンロードしてください。プランがどうなっても、そのまま使い続けられます。",
-        "nudgeDynamicCta": "動的QRコードにする",
-        "nudgeSave": "このデザインを無料アカウントに保存すれば、どのデバイスでも使えます。",
+        "nudgeDynamic": "ダウンロードは無料で、透かしもありません。無料アカウントならこのデザインを保存し、編集や計測ができる動的コードにできます。無料プランには動的コード {dynamic, number} 件、{pages, plural, one {ホストページ # 件} other {ホストページ # 件}}、無制限の静的コードが含まれます。",
+        "nudgeDynamicCta": "保存してスキャンを計測",
+        "nudgeSave": "ダウンロードは無料で、透かしもありません。無料アカウントならこのデザインをどの端末でも使えます。無料プランには動的コード {dynamic, number} 件、{pages, plural, one {ホストページ # 件} other {ホストページ # 件}}、無制限の静的コードが含まれます。",
         "nudgeSaveCta": "デザインを保存",
         "scannedFromAbout": "スキャン可能な距離の目安",
         "setsTheCodeWidthBelow": "下でコードの幅を設定します。",
@@ -7711,7 +7711,7 @@
           "editPage": "ページを編集",
           "shortLinkCopied": "短縮リンクをコピーしました",
           "couldntCopyTheLink": "リンクをコピーできませんでした",
-          "meterNote": "フリーとProのページには小さな「Made with QRdx」フッターが表示されます。Businessでは非表示にできます。既存のページはどのプランでも引き続き利用できます。"
+          "meterNote": "無料ページには小さな「Made with QRdx」フッターが表示されます。Pro と Business では外れます。既存のページはどのプランでも動き続けます。"
         },
         "pagesSelection": {
           "countSelected": "{count, number}件を選択中",
@@ -7744,7 +7744,7 @@
           "title": "ブランディング",
           "footerLabel": "QRdxフッターなし（Business）",
           "footerHintOff": "ページにQRdxフッターは表示されていません。",
-          "footerHintBadge": "フリーとProのページでは、下部に小さな「Made with QRdx」リンクが表示されます。",
+          "footerHintBadge": "無料ページの下部に小さな「Made with QRdx」リンクが表示されます。Pro と Business では外れます。",
           "footerHintKept": "Proプランのまま維持されています。この機能がBusinessに含まれる前にサブスクリプションを開始されたためです。",
           "removeFooter": "Businessでフッターを削除"
         },

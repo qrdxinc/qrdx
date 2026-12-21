@@ -1,5 +1,4 @@
 import { dashboardEntry } from "@/lib/workspace-paths";
-import { PAGE_TYPE_IDS } from "./page-type-ids";
 
 // URLs for the public template gallery and demos. Kept free of the template
 // registry so the dashboard picker can link to demos without loading it.
@@ -18,20 +17,15 @@ export function gallerySectionPath(type: string): string {
 }
 
 /** The `ref` tag on the "Made with QRdx" badge (lib/analytics/handoff-tags.ts). */
-const MADE_WITH_QRDX_REF = "made-with-qrdx";
-
-const PAGE_TYPES: ReadonlySet<string> = new Set(PAGE_TYPE_IDS);
+const HOSTED_PAGE_REF = "hosted-page";
 
 /**
- * Where a hosted page's "Made with QRdx" badge (Free and Pro) leads: the template
- * gallery, narrowed to the page's own type (its section's hash), so a
- * scanner who wants a page like it sees how to make one. The `ref` tag
- * marks the visit as the badge's. The gallery is English only
- * (packages/i18n/localized-paths.json), so the path has no language.
+ * Where a Free hosted page's "Made with QRdx" badge leads: the QRdx home
+ * page, tagged so the visit counts as the badge's. `type` is kept so
+ * callers stay the same; the home page is the same for every page type.
  */
-export function madeWithQrdxPath(type: string): string {
-  const path = `${TEMPLATES_PATH}?ref=${MADE_WITH_QRDX_REF}`;
-  return PAGE_TYPES.has(type) ? `${path}#${encodeURIComponent(type)}` : path;
+export function madeWithQrdxPath(_type: string): string {
+  return `/?ref=${HOSTED_PAGE_REF}`;
 }
 
 /**

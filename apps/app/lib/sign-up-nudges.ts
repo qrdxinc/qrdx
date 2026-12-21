@@ -74,9 +74,12 @@ export function dismissNudge(
 }
 
 /** The line appeared in this tab already (it shows once per visit). */
-/** Playground nudges share a per-visit cap so anonymous visitors aren't spammed. */
+/**
+ * Playground nudges that share a per-visit cap. `after_download` is left
+ * out: a download is the moment to offer an account, even if the return-
+ * visit "keep your designs" line already showed.
+ */
 export const PLAYGROUND_NUDGES: ReadonlySet<SignUpNudge> = new Set([
-  "after_download",
   "keep_designs",
 ]);
 

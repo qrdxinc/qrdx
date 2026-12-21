@@ -114,9 +114,8 @@ export interface PageEditorProps {
   savedThemes: SavedThemePalette[];
   canUseCustomCss: boolean;
   /**
-   * badge: "Made with QRdx" footer (Free and Pro); grandfathered: no footer
-   * only because a Pro subscription from before it moved to Business keeps
-   * it off (lib/plans.ts getHostedPageFooter); whiteLabel: Business
+   * badge: "Made with QRdx" footer (Free); grandfathered: unused while Pro
+   * hides the footer (lib/plans.ts getHostedPageFooter); whiteLabel: Business
    * (ee/white-label)
    */
   branding: { badge: boolean; grandfathered: boolean; whiteLabel: boolean };

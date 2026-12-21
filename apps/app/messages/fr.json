@@ -247,7 +247,7 @@
         "failed": "Le paiement ne s’est pas ouvert. Réessayez dans un instant."
       },
       "preview": {
-        "note": "Aucune carte requise, et rien n’est débité à la fin.",
+        "note": "Aucune carte n’est demandée, et rien n’est facturé à la fin. Si vous restez sur Pro ensuite, c’est {month} par mois ou {year} par an.",
         "whenItEnds": "Lorsque l’aperçu se termine, vous passez au plan Gratuit et vos codes continuent de rediriger ; à partir de {freezeFromDate}, les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, mais pour consulter ces scans, il faut passer à un plan supérieur. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’aperçu.",
         "started": "Votre aperçu Pro est actif jusqu’au {date}.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Échelle",
         "transparentBackground": "Fond transparent",
         "makeManyFromACsv": "En créer plusieurs à partir d’un CSV avec ce style",
-        "nudgeDynamic": "Besoin de modifier le lien après l’impression, ou de compter les scans ? Rendez-le dynamique avec un compte gratuit et téléchargez-le à nouveau. Il continue de fonctionner, quoi qu’il arrive à votre abonnement.",
-        "nudgeDynamicCta": "Rendre dynamique",
-        "nudgeSave": "Enregistrez ce design dans un compte gratuit et utilisez-le sur n’importe quel appareil.",
+        "nudgeDynamic": "Votre téléchargement est gratuit, sans filigrane. Un compte gratuit peut enregistrer ce design et en faire un code dynamique que vous pouvez modifier et suivre. L’offre gratuite comprend {dynamic, number} codes dynamiques, {pages, plural, one {# page hébergée} other {# pages hébergées}} et des codes statiques illimités.",
+        "nudgeDynamicCta": "Enregistrer et suivre les scans",
+        "nudgeSave": "Votre téléchargement est gratuit, sans filigrane. Un compte gratuit enregistre ce design sur tous vos appareils. L’offre gratuite comprend {dynamic, number} codes dynamiques, {pages, plural, one {# page hébergée} other {# pages hébergées}} et des codes statiques illimités.",
         "nudgeSaveCta": "Enregistrer",
         "scannedFromAbout": "Scannable à environ",
         "setsTheCodeWidthBelow": "Définit la largeur du code ci-dessous.",
@@ -7711,7 +7711,7 @@
           "editPage": "Modifier la page",
           "shortLinkCopied": "Lien court copié",
           "couldntCopyTheLink": "Copie du lien impossible",
-          "meterNote": "Les pages Gratuit et Pro affichent un petit pied de page « Made with QRdx » ; Business le supprime. Les pages existantes continuent de fonctionner avec tous les forfaits."
+          "meterNote": "Les pages gratuites affichent un petit pied de page « Made with QRdx » ; Pro et Business le retirent. Les pages existantes continuent de fonctionner sur tous les plans."
         },
         "pagesSelection": {
           "countSelected": "{count, number} sélectionné(s)",
@@ -7744,7 +7744,7 @@
           "title": "Image de marque",
           "footerLabel": "Sans pied de page QRdx (Business)",
           "footerHintOff": "Votre page n’a pas de pied de page QRdx.",
-          "footerHintBadge": "Les pages Gratuit et Pro affichent un petit lien « Made with QRdx » en bas.",
+          "footerHintBadge": "Les pages gratuites affichent un petit lien « Made with QRdx » en bas. Pro et Business le retirent.",
           "footerHintKept": "Conservé sur votre forfait Pro : votre abonnement a commencé avant que cette option ne fasse partie de Business.",
           "removeFooter": "Supprimer le pied de page avec Business"
         },

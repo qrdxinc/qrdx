@@ -8,6 +8,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createDynamicCode,
+  fetchDynamicCodeUsage,
   fetchSavedThemes,
   requestInvoice,
   requestNonprofitDiscount,
@@ -286,6 +287,22 @@ describe("the pricing page, the enterprise form and the bulk tool", () => {
     );
     fetchMock.mockRejectedValueOnce(new TypeError("Failed to fetch"));
     await expect(fetchSavedThemes()).rejects.toThrow("Failed to fetch");
+  });
+
+  it("fetchDynamicCodeUsage GETs the cap, and returns null on a bad answer", async () => {
+    answer({ codes: { used: 2, limit: 3 } });
+    expect(await fetchDynamicCodeUsage()).toEqual({ used: 2, limit: 3 });
+    const [path, init] = fetchMock.mock.calls[0] ?? [];
+    expect(path).toBe("/api/playground/usage");
+    expect(init?.credentials).toBe("same-origin");
+    fetchMock.mockReset();
+
+    answer({ codes: null });
+    expect(await fetchDynamicCodeUsage()).toBeNull();
+    fetchMock.mockReset();
+
+    answer({ codes: { used: "2", limit: 3 } });
+    expect(await fetchDynamicCodeUsage()).toBeNull();
   });
 
   it("each rejects on a network failure or an answer that isn't its result", async () => {

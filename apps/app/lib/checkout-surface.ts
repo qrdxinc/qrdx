@@ -60,6 +60,10 @@ export const CHECKOUT_SURFACES = [
   "account_menu",
   /** The dashboard home's "your code is live" card */
   "home_card",
+  /** After a Free user creates their 2nd or 3rd dynamic code */
+  "code_created",
+  /** After a Free user publishes a hosted page */
+  "page_published",
   /** Scan history past the plan's range (analytics page, a code's analytics) */
   "analytics_locked",
   /** A code option the workspace's plan doesn't include */

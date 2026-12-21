@@ -247,7 +247,7 @@
         "failed": "結帳頁面未能開啟。請稍後再試一次。"
       },
       "preview": {
-        "note": "無須信用卡，結束時也不會扣款。",
+        "note": "不需要信用卡，結束時也不會扣款。如果之後繼續使用 Pro，則為每月 {month} 或每年 {year}。",
         "whenItEnds": "預覽結束後，你會切換為免費版，你的 QR 碼會繼續重新導向；從 {freezeFromDate} 起，超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些為止：這些 QR 碼仍會記錄掃描，但要查看這些掃描紀錄需要升級。預覽期間，AI 繪圖與 AI 對話維持免費版的額度。",
         "started": "你的 Pro 試用期至 {date}。",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "縮放",
         "transparentBackground": "透明背景",
         "makeManyFromACsv": "以此樣式從 CSV 批次製作",
-        "nudgeDynamic": "列印後需要更改連結，或想統計掃描次數？用免費帳號將它改為動態 QR 碼，再重新下載。不論你的方案之後如何變動，它都能持續運作。",
-        "nudgeDynamicCta": "改為動態 QR 碼",
-        "nudgeSave": "將此設計儲存到免費帳號，即可在任何裝置上使用。",
+        "nudgeDynamic": "下載免費且無浮水印。免費帳戶可以儲存此設計，並把它變成可編輯、可追蹤的動態碼。免費方案包含 {dynamic, number} 個動態碼、{pages, plural, one {# 個託管頁面} other {# 個託管頁面}}，以及不限數量的靜態碼。",
+        "nudgeDynamicCta": "儲存並追蹤掃描",
+        "nudgeSave": "下載免費且無浮水印。免費帳戶會在每部裝置上儲存此設計。免費方案包含 {dynamic, number} 個動態碼、{pages, plural, one {# 個託管頁面} other {# 個託管頁面}}，以及不限數量的靜態碼。",
         "nudgeSaveCta": "儲存設計",
         "scannedFromAbout": "可從約此距離掃描",
         "setsTheCodeWidthBelow": "設定下方的 QR 碼寬度。",
@@ -7711,7 +7711,7 @@
           "editPage": "編輯頁面",
           "shortLinkCopied": "已複製短連結",
           "couldntCopyTheLink": "無法複製連結",
-          "meterNote": "免費版和 Pro 的頁面會在底部顯示小小的「Made with QRdx」標記；Business 可以移除。現有頁面在所有方案中都能照常運作。"
+          "meterNote": "免費頁面會顯示一個小的「Made with QRdx」頁尾；Pro 和 Business 會移除它。現有頁面在所有方案中都會繼續可用。"
         },
         "pagesSelection": {
           "countSelected": "已選取 {count, number} 項",
@@ -7744,7 +7744,7 @@
           "title": "品牌",
           "footerLabel": "不顯示 QRdx 頁尾（Business）",
           "footerHintOff": "你的頁面沒有 QRdx 頁尾。",
-          "footerHintBadge": "免費版和 Pro 的頁面底部會顯示小小的「Made with QRdx」連結。",
+          "footerHintBadge": "免費頁面底部會顯示一個小的「Made with QRdx」連結。Pro 和 Business 會移除它。",
           "footerHintKept": "已在你的 Pro 方案中保留：你的訂閱早於此功能納入 Business 之前開始。",
           "removeFooter": "升級 Business 移除頁尾"
         },

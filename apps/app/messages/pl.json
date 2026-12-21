@@ -247,7 +247,7 @@
         "failed": "Nie udało się otworzyć płatności. Spróbuj ponownie za chwilę."
       },
       "preview": {
-        "note": "Karta nie jest potrzebna, a po zakończeniu nic nie jest pobierane.",
+        "note": "Karta nie jest potrzebna i po zakończeniu nic nie jest pobierane. Jeśli potem zostaniesz na Pro, kosztuje {month} miesięcznie lub {year} rocznie.",
         "whenItEnds": "Gdy podgląd się skończy, przechodzisz na plan Darmowy, a twoje kody nadal przekierowują. Od {freezeFromDate} kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan albo nie wybierzesz, które zachować: nadal rejestrują skany, ale ich podgląd wymaga wyższego planu. Podczas podglądu grafika AI i czat AI zostają w limicie planu Darmowy.",
         "started": "Twój podgląd Pro jest aktywny do {date}.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Skala",
         "transparentBackground": "Przezroczyste tło",
         "makeManyFromACsv": "Utwórz wiele kodów z pliku CSV w tym stylu",
-        "nudgeDynamic": "Musisz zmienić link po wydruku albo liczyć skany? Zrób z niego kod dynamiczny z darmowym kontem i pobierz go ponownie. Będzie działać niezależnie od tego, co stanie się z Twoim planem.",
-        "nudgeDynamicCta": "Zrób dynamiczny",
-        "nudgeSave": "Zapisz ten projekt na darmowym koncie i używaj go na dowolnym urządzeniu.",
+        "nudgeDynamic": "Pobranie jest darmowe i bez znaku wodnego. Darmowe konto może zapisać ten projekt i zamienić go w kod dynamiczny, który możesz edytować i śledzić. Plan darmowy obejmuje {dynamic, number} kody dynamiczne, {pages, plural, one {# stronę hostowaną} other {# strony hostowane}} i nielimitowane kody statyczne.",
+        "nudgeDynamicCta": "Zapisz i śledź skany",
+        "nudgeSave": "Pobranie jest darmowe i bez znaku wodnego. Darmowe konto zapisuje ten projekt na każdym urządzeniu. Plan darmowy obejmuje {dynamic, number} kody dynamiczne, {pages, plural, one {# stronę hostowaną} other {# strony hostowane}} i nielimitowane kody statyczne.",
         "nudgeSaveCta": "Zapisz projekt",
         "scannedFromAbout": "Skan z odległości ok.",
         "setsTheCodeWidthBelow": "Ustawia szerokość kodu poniżej.",
@@ -7711,7 +7711,7 @@
           "editPage": "Edytuj stronę",
           "shortLinkCopied": "Krótki link skopiowany",
           "couldntCopyTheLink": "Nie udało się skopiować linku",
-          "meterNote": "Strony w planach Darmowy i Pro mają małą stopkę „Made with QRdx”, a plan Business ją usuwa. Istniejące strony działają w każdym planie."
+          "meterNote": "Darmowe strony pokazują małą stopkę „Made with QRdx”; Pro i Business ją usuwają. Istniejące strony działają dalej w każdym planie."
         },
         "pagesSelection": {
           "countSelected": "Zaznaczono: {count, number}",
@@ -7744,7 +7744,7 @@
           "title": "Branding",
           "footerLabel": "Bez stopki QRdx (Business)",
           "footerHintOff": "Twoja strona nie ma stopki QRdx.",
-          "footerHintBadge": "Strony w planach Darmowy i Pro mają na dole mały link „Made with QRdx”.",
+          "footerHintBadge": "Darmowe strony pokazują na dole mały link „Made with QRdx”. Pro i Business go usuwają.",
           "footerHintKept": "Zachowane w Twoim planie Pro: subskrypcja zaczęła się, zanim ta opcja trafiła do planu Business.",
           "removeFooter": "Usuń stopkę w planie Business"
         },

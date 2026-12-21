@@ -247,7 +247,7 @@
         "failed": "De checkout kon niet worden geopend. Probeer het zo opnieuw."
       },
       "preview": {
-        "note": "Geen kaart nodig en er wordt niets afgeschreven als het afloopt.",
+        "note": "Geen kaart nodig, en er wordt niets afgeschreven als het eindigt. Als je daarna op Pro blijft, is het {month} per maand of {year} per jaar.",
         "whenItEnds": "Als de preview afloopt, ga je over naar Gratis en blijven je codes doorverwijzen. Vanaf {freezeFromDate} worden codes boven de limiet van Gratis bevroren tot je upgradet of kiest welke je houdt: ze blijven scans registreren, en om die scans te zien heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de preview binnen het tegoed van Gratis.",
         "started": "Je Pro-preview loopt tot {date}.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Schaal",
         "transparentBackground": "Transparante achtergrond",
         "makeManyFromACsv": "Maak er veel van een CSV met deze stijl",
-        "nudgeDynamic": "Moet je de link na het printen kunnen wijzigen of scans tellen? Maak er een dynamische code van met een gratis account en download hem opnieuw. Hij blijft werken, wat er ook met je abonnement gebeurt.",
-        "nudgeDynamicCta": "Maak dynamisch",
-        "nudgeSave": "Sla dit ontwerp op in een gratis account en gebruik het op elk apparaat.",
+        "nudgeDynamic": "Je download is gratis en zonder watermerk. Met een gratis account kun je dit ontwerp bewaren en er een dynamische code van maken die je kunt bewerken en volgen. Gratis omvat {dynamic, number} dynamische codes, {pages, plural, one {# gehoste pagina} other {# gehoste pagina's}} en onbeperkt statische codes.",
+        "nudgeDynamicCta": "Opslaan en scans volgen",
+        "nudgeSave": "Je download is gratis en zonder watermerk. Een gratis account bewaart dit ontwerp op elk apparaat. Gratis omvat {dynamic, number} dynamische codes, {pages, plural, one {# gehoste pagina} other {# gehoste pagina's}} en onbeperkt statische codes.",
         "nudgeSaveCta": "Ontwerp opslaan",
         "scannedFromAbout": "Scanbaar vanaf ongeveer",
         "setsTheCodeWidthBelow": "Bepaalt hieronder de breedte van de code.",
@@ -7711,7 +7711,7 @@
           "editPage": "Pagina bewerken",
           "shortLinkCopied": "Korte link gekopieerd",
           "couldntCopyTheLink": "Link kopiëren mislukt",
-          "meterNote": "Gratis pagina’s en Pro-pagina’s tonen een kleine voettekst “Made with QRdx”; met Business verdwijnt die. Bestaande pagina’s blijven werken op elk abonnement."
+          "meterNote": "Gratis pagina's tonen een kleine voettekst \"Made with QRdx\"; Pro en Business halen die weg. Bestaande pagina's blijven op elk abonnement werken."
         },
         "pagesSelection": {
           "countSelected": "{count, number} geselecteerd",
@@ -7744,7 +7744,7 @@
           "title": "Branding",
           "footerLabel": "Geen QRdx-voettekst (Business)",
           "footerHintOff": "Je pagina heeft geen QRdx-voettekst.",
-          "footerHintBadge": "Gratis pagina’s en Pro-pagina’s tonen onderaan een kleine link “Made with QRdx”.",
+          "footerHintBadge": "Gratis pagina's tonen onderaan een kleine link \"Made with QRdx\". Pro en Business halen die weg.",
           "footerHintKept": "Behouden op je Pro-abonnement: je abonnement is gestart voordat dit onderdeel werd van Business.",
           "removeFooter": "Verwijder de voettekst met Business"
         },

@@ -90,6 +90,7 @@ import { SeeItOnButton } from "@/components/mockups/see-it-on";
 import { SignUpNudge, useSignUpNudge } from "@/components/sign-up-nudge";
 import { downloadLookProps } from "@/lib/analytics/download-look";
 import { DEFAULT_QR_LOGO } from "@/lib/constants";
+import { FREE_DYNAMIC_CODES, FREE_HOSTED_PAGES } from "@/lib/free-plan-limits";
 import { editorMockupCode } from "@/lib/mockups/codes";
 import {
   fromMillimeters,
@@ -1162,8 +1163,20 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                 id="after_download"
                 onCta={startFromNudge}
                 onDismiss={nudge.dismiss}
+                prominent
                 reason="after_download"
-                text={canBeDynamic ? t("nudgeDynamic") : t("nudgeSave")}
+                stacked
+                text={
+                  canBeDynamic
+                    ? t("nudgeDynamic", {
+                        dynamic: FREE_DYNAMIC_CODES,
+                        pages: FREE_HOSTED_PAGES,
+                      })
+                    : t("nudgeSave", {
+                        dynamic: FREE_DYNAMIC_CODES,
+                        pages: FREE_HOSTED_PAGES,
+                      })
+                }
               />
             )}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t px-6 py-3">

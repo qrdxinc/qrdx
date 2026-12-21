@@ -247,7 +247,7 @@
         "failed": "Trang thanh toán chưa mở được. Bạn hãy thử lại sau giây lát."
       },
       "preview": {
-        "note": "Không cần thẻ, và sẽ không bị tính phí khi kết thúc.",
+        "note": "Không cần thẻ và không bị tính phí khi kết thúc. Nếu bạn ở lại Pro sau đó, giá là {month} mỗi tháng hoặc {year} mỗi năm.",
         "whenItEnds": "Khi bản xem trước kết thúc, bạn sẽ chuyển sang gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng. Từ {freezeFromDate}, các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã muốn giữ: các mã này vẫn ghi nhận lượt quét, và bạn cần nâng cấp để xem các lượt quét đó. Ảnh nghệ thuật AI và trò chuyện với AI giữ ở mức cho phép của gói Miễn phí trong thời gian xem trước.",
         "started": "Bạn đang dùng thử Pro đến {date}.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Tỷ lệ",
         "transparentBackground": "Nền trong suốt",
         "makeManyFromACsv": "Tạo hàng loạt từ tệp CSV với kiểu này",
-        "nudgeDynamic": "Cần đổi liên kết sau khi in hoặc đếm lượt quét? Hãy chuyển thành mã động bằng tài khoản miễn phí rồi tải xuống lại. Mã vẫn hoạt động dù gói của bạn thay đổi thế nào.",
-        "nudgeDynamicCta": "Chuyển thành mã động",
-        "nudgeSave": "Lưu thiết kế này vào tài khoản miễn phí và dùng trên mọi thiết bị.",
+        "nudgeDynamic": "Tải xuống miễn phí và không có hình mờ. Tài khoản miễn phí có thể lưu thiết kế này và biến nó thành mã động mà bạn có thể sửa và theo dõi. Gói miễn phí gồm {dynamic, number} mã động, {pages, plural, one {# trang lưu trữ} other {# trang lưu trữ}} và mã tĩnh không giới hạn.",
+        "nudgeDynamicCta": "Lưu và theo dõi lượt quét",
+        "nudgeSave": "Tải xuống miễn phí và không có hình mờ. Tài khoản miễn phí lưu thiết kế này trên mọi thiết bị. Gói miễn phí gồm {dynamic, number} mã động, {pages, plural, one {# trang lưu trữ} other {# trang lưu trữ}} và mã tĩnh không giới hạn.",
         "nudgeSaveCta": "Lưu thiết kế",
         "scannedFromAbout": "Quét được từ khoảng",
         "setsTheCodeWidthBelow": "Đặt chiều rộng mã bên dưới.",
@@ -7711,7 +7711,7 @@
           "editPage": "Sửa trang",
           "shortLinkCopied": "Đã sao chép liên kết rút gọn",
           "couldntCopyTheLink": "Không thể sao chép liên kết",
-          "meterNote": "Các trang Miễn phí và Pro hiển thị một chân trang nhỏ \"Made with QRdx\"; Business sẽ gỡ bỏ chân trang này. Các trang hiện có vẫn hoạt động trên mọi gói."
+          "meterNote": "Trang miễn phí hiện chân trang nhỏ \"Made with QRdx\"; Pro và Business gỡ nó. Các trang hiện có vẫn hoạt động trên mọi gói."
         },
         "pagesSelection": {
           "countSelected": "Đã chọn {count, number}",
@@ -7744,7 +7744,7 @@
           "title": "Thương hiệu",
           "footerLabel": "Không có chân trang QRdx (Business)",
           "footerHintOff": "Trang của bạn không có chân trang QRdx.",
-          "footerHintBadge": "Các trang Miễn phí và Pro hiển thị một liên kết nhỏ \"Made with QRdx\" ở cuối trang.",
+          "footerHintBadge": "Trang miễn phí hiện liên kết nhỏ \"Made with QRdx\" ở cuối trang. Pro và Business gỡ nó.",
           "footerHintKept": "Được giữ lại trên gói Pro của bạn: gói đăng ký của bạn đã bắt đầu trước khi tính năng này thuộc về Business.",
           "removeFooter": "Gỡ chân trang với Business"
         },

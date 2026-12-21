@@ -16,14 +16,17 @@ import {
   type TagRow,
 } from "@/app/(app)/dashboard/codes/_lib/organize";
 import type { FolderRow } from "@/app/(app)/dashboard/codes/_lib/organize-shared";
+import { countUnarchived } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import {
   type DomainOptions,
   getDomainOptions,
 } from "@/app/(app)/dashboard/domains/_lib/domains";
 import { listVisibleThemes } from "@/app/(app)/dashboard/themes/_lib/queries";
 import type { SavedTheme } from "@/app/(app)/dashboard/themes/_lib/theme";
+import { dynamicCodeLimit } from "@/lib/code-limit";
 import { actionText } from "@/lib/i18n/action-locale";
-import { getActiveScope } from "@/lib/scope";
+import { getPlan } from "@/lib/plans";
+import { type ActiveScope, getActiveScope } from "@/lib/scope";
 import { logError } from "@/lib/shared";
 import { UnauthorizedError } from "@/types/errors";
 import {
@@ -41,8 +44,40 @@ export interface CodeBuilderData {
   domains: DomainOptions | null;
   /** user.settings.keyboardShortcuts (on unless switched off) */
   keyboardShortcuts: boolean;
+  /**
+   * Dynamic codes against the plan's cap, read when the builder opens.
+   * Null when the plan has no cap or the count couldn't be read.
+   */
+  codes: { used: number; limit: number } | null;
   /** What couldn't load, in words for the form */
   problems: string[];
+}
+
+/** Dynamic codes in the open workspace, against the signed-in account's cap. */
+export async function getDynamicCodeUsage(): Promise<{
+  used: number;
+  limit: number;
+} | null> {
+  try {
+    return await readDynamicCodeUsage(await getActiveScope());
+  } catch (error) {
+    if (!(error instanceof UnauthorizedError)) {
+      logError(error as Error, { action: "getDynamicCodeUsage" });
+    }
+    return null;
+  }
+}
+
+async function readDynamicCodeUsage(
+  scope: ActiveScope,
+): Promise<{ used: number; limit: number } | null> {
+  if (!(scope.userId && typeof scope.userId === "string")) return null;
+  const plan = await getPlan(scope.userId);
+  const { limit } = await dynamicCodeLimit(scope, plan);
+  if (!(Number.isFinite(limit) && limit > 0)) return null;
+  const used = await countUnarchived(scope);
+  if (!(Number.isFinite(used) && used >= 0)) return null;
+  return { used, limit };
 }
 
 export type CodeBuilderDataResult =
@@ -90,19 +125,27 @@ export async function getCodeBuilderData(
     return { success: false, error: { message: m.loadFailed } };
   }
 
-  const [themes, folders, tags, domains, settings] = await Promise.allSettled([
-    listVisibleThemes(scope),
-    listFolders(scope),
-    listTags(scope),
-    getDomainOptions(scope),
-    getUserSettings(),
-  ] as const);
+  const [themes, folders, tags, domains, settings, codes] =
+    await Promise.allSettled([
+      listVisibleThemes(scope),
+      listFolders(scope),
+      listTags(scope),
+      getDomainOptions(scope),
+      getUserSettings(),
+      readDynamicCodeUsage(scope),
+    ] as const);
   const problems: string[] = [];
   const failed = [themes, folders, tags, domains].some(
     (part) => part.status === "rejected",
   );
   // Read only when a part failed: most opens say nothing.
   const m = failed ? await builderText(pageLocale) : CODE_BUILDER_DATA_MESSAGES;
+  if (codes.status === "rejected") {
+    logError(codes.reason as Error, {
+      action: "getCodeBuilderData",
+      part: "codes",
+    });
+  }
   return {
     success: true,
     data: {
@@ -114,6 +157,7 @@ export async function getCodeBuilderData(
         settings.status === "fulfilled"
           ? (settings.value?.keyboardShortcuts ?? true)
           : true,
+      codes: codes.status === "fulfilled" ? codes.value : null,
       problems,
     },
   };

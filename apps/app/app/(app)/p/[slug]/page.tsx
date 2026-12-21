@@ -184,7 +184,7 @@ export default async function LandingPage({ params, searchParams }: Props) {
     `/report-abuse?slug=${encodeURIComponent(slug)}`,
     baseUrl,
   ).href;
-  // The page templates, open at this page's type (lib/landing/demo-paths.ts).
+  // QRdx's home, tagged as the hosted-page badge (lib/landing/demo-paths.ts).
   const badgeHref = new URL(madeWithQrdxPath(page.page.type), baseUrl).href;
 
   return (

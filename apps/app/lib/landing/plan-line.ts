@@ -14,13 +14,11 @@ export interface PagePlanLine {
 }
 
 /**
- * The line for a page on `plan`: only on Free, only when this person can
- * buy Pro here (checkout sells it and they may change the plan, the rule of
- * Home's card and the sidebar's Upgrade row), and only where Pro does what
- * the line says (removes the page cap, takes bigger files). The line
- * leaves the "Made with QRdx" footer out: Pro keeps it since 30 Nov 2026
- * (removing it is Business's). A server with other limits (self-hosted)
- * gets no line rather than a wrong one.
+ * The line for a page on `plan` (the signed-in account's plan): only on
+ * Free, only when checkout sells Pro for that account, and only where Pro
+ * does what the line says (removes the page cap, takes bigger files). The
+ * line leaves the "Made with QRdx" footer out: Pro removes it. A server
+ * with other limits (self-hosted) gets no line rather than a wrong one.
  */
 export function pagePlanLine(
   plan: Plan,

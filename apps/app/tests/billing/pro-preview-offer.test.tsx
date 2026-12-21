@@ -333,11 +333,17 @@ describe("the copy", () => {
   });
 
   it("the preview at the wall says what it is and promises nothing else", () => {
-    const { note, whenItEnds, started, errors } = en.nav.proPreview.preview;
-    // No card, nothing charged: no price, no cancelling, no reminder.
-    expect(note).toBe("No card needed, and nothing is charged when it ends.");
+    const { note, noteNoPrice, whenItEnds, started, errors } =
+      en.nav.proPreview.preview;
+    // No card, nothing charged during the preview; the price after it is named.
+    expect(note).toContain(
+      "No card needed, and nothing is charged when it ends.",
+    );
+    expect(note).toContain("{month}");
+    expect(note).toContain("{year}");
+    expect(noteNoPrice).toContain("$5 a month or $48 a year");
     for (const text of [note, whenItEnds, started]) {
-      expect(text).not.toMatch(/\{price\}|Manage billing|reminder|trial/i);
+      expect(text).not.toMatch(/Manage billing|reminder|trial/i);
     }
     // How it ends: Free again, codes keep redirecting and recording scans,
     // the ones over Free's limit frozen until an upgrade or a choice.

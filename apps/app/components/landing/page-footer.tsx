@@ -2,7 +2,7 @@ import { LogoMark } from "@repo/design-system/components/brand/brand-marks";
 import { useLocale, useTranslations } from "next-intl";
 
 /**
- * Hosted page footer: the plan's "Made with QRdx" badge (Free and Pro;
+ * Hosted page footer: the plan's "Made with QRdx" badge (Free;
  * lib/plans.ts getHostedPageFooter; QRdx's mark, square like QRdx's own
  * pages, in the page's colours) and the
  * "Report abuse" link every public page carries (white-label pages too).

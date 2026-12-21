@@ -247,7 +247,7 @@
         "failed": "Ödeme sayfası açılmadı. Birazdan tekrar deneyin."
       },
       "preview": {
-        "note": "Kart gerekmez ve süre bittiğinde hiçbir ücret alınmaz.",
+        "note": "Kart gerekmez ve süre bitince ücret alınmaz. Sonra Pro’da kalırsanız ayda {month} veya yılda {year} olur.",
         "whenItEnds": "Önizleme sona erdiğinde Ücretsiz plana geçersiniz ve kodlarınız yönlendirmeye devam eder; {freezeFromDate} tarihinden itibaren Ücretsiz planın sınırını aşan kodlar, yükseltme yapana ya da hangilerini tutacağınızı seçene kadar dondurulmuş olur: tarama kaydetmeye devam ederler, ancak bu taramaları görmek için yükseltme gerekir. Önizleme sırasında yapay zekâ ile sanat ve yapay zekâ sohbeti Ücretsiz planın kotasında kalır.",
         "started": "Pro denemeniz {date} tarihine kadar açık.",
         "errors": {
@@ -1844,9 +1844,9 @@
         "scale": "Ölçek",
         "transparentBackground": "Şeffaf arka plan",
         "makeManyFromACsv": "Bu stille bir CSV’den çok sayıda oluşturun",
-        "nudgeDynamic": "Baskıdan sonra bağlantıyı değiştirmeniz veya taramaları saymanız mı gerekiyor? Ücretsiz bir hesapla dinamik yapın ve yeniden indirin. Planınıza ne olursa olsun çalışmaya devam eder.",
-        "nudgeDynamicCta": "Dinamik yap",
-        "nudgeSave": "Bu tasarımı ücretsiz bir hesaba kaydedin ve her cihazda kullanın.",
+        "nudgeDynamic": "İndirmeniz ücretsiz ve filigransız. Ücretsiz bir hesap bu tasarımı kaydedebilir ve düzenleyip izleyebileceğiniz dinamik bir koda dönüştürebilir. Ücretsiz plan {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod içerir.",
+        "nudgeDynamicCta": "Kaydet ve taramaları izle",
+        "nudgeSave": "İndirmeniz ücretsiz ve filigransız. Ücretsiz bir hesap bu tasarımı her cihazda saklar. Ücretsiz plan {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod içerir.",
         "nudgeSaveCta": "Tasarımı kaydet",
         "scannedFromAbout": "Yaklaşık şu mesafeden taranır",
         "setsTheCodeWidthBelow": "Aşağıdaki kod genişliğini belirler.",
@@ -7711,7 +7711,7 @@
           "editPage": "Sayfayı düzenle",
           "shortLinkCopied": "Kısa bağlantı kopyalandı",
           "couldntCopyTheLink": "Bağlantı kopyalanamadı",
-          "meterNote": "Ücretsiz ve Pro sayfalarda küçük bir \"Made with QRdx\" alt bilgisi görünür; Business bunu kaldırır. Mevcut sayfalar her planda çalışmaya devam eder."
+          "meterNote": "Ücretsiz sayfalar küçük bir \"Made with QRdx\" alt bilgisi gösterir; Pro ve Business bunu kaldırır. Mevcut sayfalar her planda çalışmaya devam eder."
         },
         "pagesSelection": {
           "countSelected": "{count, number} seçildi",
@@ -7744,7 +7744,7 @@
           "title": "Marka",
           "footerLabel": "QRdx alt bilgisi yok (Business)",
           "footerHintOff": "Sayfanızda QRdx alt bilgisi yok.",
-          "footerHintBadge": "Ücretsiz ve Pro sayfaların altında küçük bir \"Made with QRdx\" bağlantısı görünür.",
+          "footerHintBadge": "Ücretsiz sayfalar altta küçük bir \"Made with QRdx\" bağlantısı gösterir. Pro ve Business bunu kaldırır.",
           "footerHintKept": "Pro planınızda korunuyor: aboneliğiniz bunun Business kapsamına girmesinden önce başladı.",
           "removeFooter": "Alt bilgiyi Business ile kaldırın"
         },

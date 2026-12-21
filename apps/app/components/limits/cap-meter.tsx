@@ -12,6 +12,7 @@ import {
   meterValue,
   upgradeTo,
 } from "@/app/(app)/settings/usage/_lib/meters";
+import { IntentProOffer } from "@/components/billing/intent-pro-offer";
 import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
 import { PLAN_NAMES, type Plan } from "@/lib/pricing";
 import { usePlanLimits } from "./plan-limits-provider";
@@ -42,6 +43,7 @@ export function CapMeter({
   surface: KnownCheckoutSurface;
 }) {
   const t = useTranslations("limits.capMeter");
+  const intent = useTranslations("nav.proPreview.intent");
   const intl = useMeterIntl();
   const limits = usePlanLimits();
   const meter: Meter = {
@@ -96,13 +98,23 @@ export function CapMeter({
           {copy ? `${copy.statusSentence} ${copy.reason}` : note}
         </p>
       </div>
-      {upgrade && (
-        <UpgradeButton
-          className="shrink-0 self-start sm:self-center"
-          surface={surface}
-          upgrade={upgrade}
-          variant="outline"
-        />
+      {(upgrade || copy) && (
+        <div className="flex shrink-0 flex-col gap-3 self-start sm:self-center">
+          {upgrade && (
+            <UpgradeButton
+              surface={surface}
+              upgrade={upgrade}
+              variant="outline"
+            />
+          )}
+          {copy && (
+            <IntentProOffer
+              body={intent("nearLimit")}
+              source={surface}
+              wanted
+            />
+          )}
+        </div>
       )}
     </div>
   );
