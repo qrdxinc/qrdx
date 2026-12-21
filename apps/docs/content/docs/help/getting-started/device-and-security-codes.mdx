@@ -1,0 +1,64 @@
+---
+title: Codes for eSIM, 2FA and devices
+description: Make eSIM, 2FA authenticator, Matter, Wi-Fi Easy Connect and Bluetooth audio codes in the playground, and where each one's details come from.
+---
+
+Five QR code types in the [playground](/playground) set something up rather than open a page: an eSIM plan, an account in an authenticator app, a Matter smart-home device, a device joining Wi-Fi, and a Bluetooth audio broadcast. They're under **Devices & security** when you click **Change** on the **QR code type** card.
+
+Each one follows its own standard, so the details have to be the real ones. A code with made-up values scans, but sets nothing up.
+
+All five are static. The details are inside the code, so it works without QRdx and can't be changed after printing. None of them can be a dynamic code.
+
+## eSIM
+
+The phone scans this in its mobile network settings and downloads the plan. The code holds an activation code in the GSMA format (`LPA:1$…`).
+
+Your operator gives you the details. Either enter the **SM-DP+ address** and the **Matching ID** they name, or pick **Paste an activation code** and paste the whole code, starting `LPA:1$`. Turn on **Ask for a confirmation code** only when the operator gives you one: the phone asks for it while it downloads the plan, and the code itself never goes in the QR code.
+
+Most activation codes work once. Print one code per phone, and treat it like a password until it's used.
+
+## 2FA authenticator
+
+An authenticator app scans this to add an account, then makes its sign-in codes. The code holds the account's secret key as an `otpauth://` link.
+
+Enter the **Service name**, the **Account name** (usually an email address) and the **Secret key**, which the service shows on its two-step setup page as Base32 text (the letters A to Z and the digits 2 to 7). If you run the service yourself, **Make a new key** fills in a random one, made in your browser. Keep SHA1, 6 digits and 30 seconds unless the service says otherwise: some apps read nothing else.
+
+Anyone who scans the code can make that account's sign-in codes. Show it only to the account's owner, and don't print it where others can see it.
+
+## Matter
+
+Smart-home apps that support Matter scan this to add the device. Makers print it on the device or its box; making one here helps when that label is lost or worn.
+
+Enter the **Vendor ID** and **Product ID** (hex), the **Discriminator** and the **Setup passcode** from the device's label or its maker, and how the device is found. Or pick **Paste a setup code** and paste the `MT:` text a device's QR code holds. QRdx decodes it and checks its fields, and rejects passcodes the standard forbids, like `12345678`.
+
+The 11-digit manual pairing code can't become a QR code: it leaves out part of the device's details. When you have only that, type it into the smart-home app.
+
+## Wi-Fi Easy Connect
+
+A phone or router that supports Wi-Fi Easy Connect scans this to send the device your Wi-Fi details. The code holds a `DPP:` URI with the device's public key.
+
+These codes usually come with the device, printed on it or shown on its screen, because only the device holds the private key that matches. Making one here helps to reprint a damaged label, or to label devices from a list of their URIs. Paste the whole URI, or enter the **Public key** and whatever else the device gives you: its MAC address, channels, information text or IP address.
+
+## Bluetooth audio
+
+Phones and hearing devices that support Bluetooth LE Audio broadcasts scan this to join a broadcast, like a TV in a waiting room or a talk in a hall. The code holds a `BLUETOOTH:` URI from the Bluetooth SIG's Broadcast Audio URI standard.
+
+Enter the **Broadcast name** and, for a protected broadcast, the **Broadcast code**, exactly as the transmitter sets them. Anyone who scans the code can listen. The transmitter's address and Broadcast ID are optional.
+
+There's no standard QR code for pairing Bluetooth headphones or speakers, so QRdx doesn't make one.
+
+## What stays in your browser
+
+An eSIM activation code and a 2FA secret key are made in your browser and never sent to QRdx. The playground doesn't save them with your other unsaved work, so they're gone when you close the tab. The AI designer and AI art don't take them, and the Get code dialog leaves them out of the MCP example. The QRdx [MCP server](/docs/developers/mcp) doesn't make these two types either.
+
+## Check a code before you print
+
+Open the [scanner](/scan) and scan the code with your phone. It names each of these types and shows its details: the operator's server for an eSIM, the service and account for a 2FA code (never its key), the vendor, product and manual pairing code for a Matter device, the key type for Wi-Fi Easy Connect, and the broadcast's name for Bluetooth audio.
+
+The scanner's history leaves out 2FA and eSIM codes, since they're credentials: the result says so, and nothing of them is kept.
+
+## Related
+
+- [Make your first QR code](/docs/help/getting-started/first-qr-code)
+- [Static or dynamic, which do you need?](/docs/help/getting-started/static-vs-dynamic)
+- [MCP server](/docs/developers/mcp)

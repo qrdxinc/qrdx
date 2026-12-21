@@ -197,6 +197,15 @@ export const CONTENT_TYPE_MARKS: Partial<Record<ContentType, TypeMarkEntry>> = {
   // Added 2026-11-25. A calendar with a plus on red, not the event page's
   // orange Calendar1: they show together in search results.
   "calendar-event": { fill: "#D7263D", glyph: "CalendarAdd" },
+
+  // Devices & security (added 2026-12-21). Simple Icons has no Matter or
+  // Wi-Fi Alliance mark, so those two draw generic glyphs; the Wi-Fi Easy
+  // Connect tile is teal, not the Wi-Fi type's blue: they show together.
+  esim: { fill: "#5B5BD6", glyph: "Simcard" },
+  totp: { fill: "#18AB4D", glyph: "ShieldTick" },
+  matter: { fill: "#292929", glyph: "HomeWifi" },
+  "wifi-dpp": { fill: "#0B7A75", glyph: "Wifi" },
+  "bluetooth-audio": { fill: "#0082FC", glyph: "brand:bluetooth" },
 };
 
 /** Marks for the hosted page types (lib/landing/page-type-ids.ts), by id. */

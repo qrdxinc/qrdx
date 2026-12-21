@@ -148,3 +148,11 @@ export const calendarEvent = (
   }),
   type: "calendar-event",
 });
+
+// Added 2026-12-21
+
+/** Any content, encoded as the editor encodes it. */
+export const sampleOf = (content: QRContentConfig): SampleValue => ({
+  value: encode(content),
+  type: content.type,
+});

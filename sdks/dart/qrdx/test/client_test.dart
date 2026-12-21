@@ -237,6 +237,42 @@ void main() {
     expect(domain.verified, isTrue);
   });
 
+  test('link previews: read from a code, sent on create and update', () async {
+    // The document's Code.linkPreview: an object with these fields, or null.
+    final code =
+        ((openApi['components']! as Map)['schemas']! as Map)['Code']! as Map;
+    final previewSchema =
+        ((code['properties']! as Map)['linkPreview']! as Map)['anyOf']! as List;
+    final object = previewSchema
+        .cast<Map<String, Object?>>()
+        .singleWhere((s) => s['type'] == 'object');
+    expect(((object['properties']! as Map).keys.toList()..sort()),
+        ['description', 'image', 'title']);
+
+    final fetched = await client.getCode('cm5code0spring0menu00001');
+    final example =
+        (fetched.json['linkPreview']! as Map).cast<String, Object?>();
+    expect(fetched.linkPreview, QrdxLinkPreview.fromJson(example));
+    expect(fetched.linkPreview!.title, example['title']);
+    expect(QrdxDynamicCode({...fetched.json, 'linkPreview': null}).linkPreview,
+        isNull);
+
+    const preview = QrdxLinkPreview(
+        title: 'Spring menu', image: 'https://example.com/card.png');
+    await client.createCode(const QrdxCodeInput(
+        destinationUrl: 'https://example.com', linkPreview: preview));
+    expect((log.last.body! as Map)['linkPreview'], {
+      'title': 'Spring menu',
+      'description': null,
+      'image': 'https://example.com/card.png',
+    });
+    await client.updateCode('c1', {'linkPreview': preview.toJson()});
+    expect(log.last.operation.id, 'updateCode');
+    expect((log.last.body! as Map)['linkPreview'], preview.toJson());
+    await client.updateCode('c1', {'linkPreview': null});
+    expect(log.last.body, {'linkPreview': null});
+  });
+
   test('pages through every code', () async {
     var served = 0;
     final pages = MockClient((request) async {

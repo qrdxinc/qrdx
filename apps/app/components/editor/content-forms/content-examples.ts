@@ -279,6 +279,38 @@ export const CONTENT_EXAMPLES: { [T in ContentType]: Example<T> } = {
     location: "Bloom Café, 1 Example St, San Francisco",
     description: "Six dishes from the new spring menu. Free entry.",
   },
+  // Added 2026-12-21 (devices & security). The eSIM code is SGP.22's own
+  // example, the 2FA secret the Key URI format's, the Matter device the
+  // SDK's test device and the DPP key a P-256 test key: none sets up
+  // anything real.
+  esim: {
+    smdpAddress: "SMDP.GSMA.COM",
+    matchingId: "04386-AGYFT-A74Y8-3F815",
+  },
+  totp: {
+    issuer: "Bloom Café",
+    account: "alex@example.com",
+    secret: "JBSWY3DPEHPK3PXP",
+  },
+  matter: {
+    vendorId: "FFF1",
+    productId: "8000",
+    discriminator: "3840",
+    passcode: "20202021",
+    flow: "0",
+    discoveryBle: true,
+  },
+  "wifi-dpp": {
+    channels: "81/1",
+    mac: "5254005828E5",
+    info: "Bloom Cafe sensor 2",
+    publicKey:
+      "MDkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDIgADDmtXPzmajuzLOtw4R/LkHN3pM+HLlA91zaJlyxP56sc=",
+  },
+  "bluetooth-audio": {
+    broadcastName: "Bloom Café TV",
+    broadcastCode: "FilmFlicsA1",
+  },
 };
 
 /** Fields that only pick a mode, so they don't count as entered content. */
@@ -306,6 +338,13 @@ const NEUTRAL_FIELDS = new Set([
   "writeReview",
   // Added 2026-11-25: how a calendar event's times are read
   "timeZone",
+  // Added 2026-12-21 (devices & security): choices with a default
+  "otpType",
+  "algorithm",
+  "digits",
+  "period",
+  "flow",
+  "addressType",
 ]);
 
 /** True when nobody has typed anything into this type's form yet. */

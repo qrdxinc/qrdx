@@ -6,6 +6,7 @@ module QrdxTest
   # Each model and where its schema is in the document.
   MODEL_SCHEMAS = {
     Qrdx::CodeDomain => "#{SCHEMAS}/Code/properties/domain",
+    Qrdx::LinkPreview => "#{SCHEMAS}/Code/properties/linkPreview",
     Qrdx::Code => "#{SCHEMAS}/Code",
     Qrdx::CodeSummary => "#{SCHEMAS}/CodeSummary",
     Qrdx::Deleted => "#/paths/~1barcodes~1{id}/delete/responses/200/content/application~1json/schema/properties/data",

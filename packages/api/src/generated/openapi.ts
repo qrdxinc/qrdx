@@ -175,6 +175,8 @@ export interface paths {
          *
          *     `preciseLocation: true` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](https://qrdx.dev/docs/precise-location).
          *
+         *     `linkPreview` sets the card chat and social apps show when the short link is shared (title up to 70 characters, description up to 200, an https image link); `null` clears it. See [Link previews](https://qrdx.dev/docs/link-previews).
+         *
          *     **Scope:** `codes:write`, for API keys and OAuth tokens alike.
          */
         patch: operations["updateCode"];
@@ -850,6 +852,15 @@ export interface components {
             organizationId: string | null;
             /** @description Whether the code asks scanners for their precise location (Pro and Business; off by default) */
             preciseLocation: boolean;
+            /** @description The card chat and social apps show when the short link is shared, served to their link-preview bots only; null when the code has none (the apps then show the destination's own preview) */
+            linkPreview: {
+                /** @description The card's title */
+                title: string | null;
+                /** @description The card's description */
+                description: string | null;
+                /** @description The card's image link */
+                image: string | null;
+            } | null;
             /** @description Frozen over a Free limit: the code keeps redirecting and recording scans (`scanCount` and `lastScannedAt` stay current), but PATCH answers `402 CODE_FROZEN` for every change except `archived` (pausing and resuming in the dashboard still work), and so does `GET /v1/codes/{id}/scans`, until the workspace upgrades, archives down to the limit or keeps this code instead of another */
             frozen: boolean;
         };
@@ -867,6 +878,14 @@ export interface components {
             }) | null;
             domainId?: string | null;
             slug?: string | null;
+            linkPreview?: {
+                /** @description The card's title, up to 70 characters */
+                title?: string | null;
+                /** @description The card's description, up to 200 characters */
+                description?: string | null;
+                /** @description The card's image: a full https:// link to a public image, such as an uploaded file's link. 1200×630 JPEG or PNG works best. */
+                image?: string | null;
+            } | null;
         };
         /** @description A created code as `POST /codes` returns it with `Prefer: return=minimal`: its id, links, destination, title, status and creation time. It has none of a `Code`'s other fields (no `style`, `scanCount` or `updatedAt`); `GET /codes/{id}` returns the full code */
         CodeSummary: {
@@ -919,6 +938,14 @@ export interface components {
             domainId?: string | null;
             /** @description A custom back-half for the short link, such as spring-menu (Pro and Business) */
             slug?: string;
+            linkPreview?: {
+                /** @description The card's title, up to 70 characters */
+                title?: string | null;
+                /** @description The card's description, up to 200 characters */
+                description?: string | null;
+                /** @description The card's image: a full https:// link to a public image, such as an uploaded file's link. 1200×630 JPEG or PNG works best. */
+                image?: string | null;
+            } | null;
             archived?: boolean;
             /**
              * @description Switch what the code opens, keeping its short link and scans: `redirect` (a website link; send `destinationUrl` with it) or `page` (a hosted page; send `pageId` or `page`)

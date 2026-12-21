@@ -123,6 +123,12 @@ export const CONTENT_TYPE_IDS = [
   "booking-com",
   // Added 2026-11-25
   "calendar-event",
+  // Added 2026-12-21 (devices & security)
+  "esim",
+  "totp",
+  "matter",
+  "wifi-dpp",
+  "bluetooth-audio",
 ] as const satisfies readonly ContentType[];
 
 type NeverListed<T extends never> = T;

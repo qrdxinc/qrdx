@@ -4,6 +4,8 @@
 
 import { z } from "zod";
 import type { HandleLinkType, PastedLinkType } from "@/types/qr-content";
+// Added 2026-12-21 (devices & security)
+import { bluetoothAudioIssue } from "@/utils/bluetooth-audio";
 // Added 2026-11-25
 import { calendarEventIssue } from "@/utils/calendar-event";
 import {
@@ -19,9 +21,12 @@ import {
   xrpIssue,
 } from "@/utils/crypto-payments";
 import { czechSpdIssue } from "@/utils/czech-spd";
+import { esimIssue } from "@/utils/esim-activation";
 import { type LinkType, linkTypeIssue } from "@/utils/link-types";
+import { matterIssue } from "@/utils/matter-setup";
 // Added 2026-11-22 (payments)
 import { meCardIssue } from "@/utils/mecard";
+import { totpIssue } from "@/utils/otpauth";
 import {
   khqrIssue,
   payNowIssue,
@@ -58,6 +63,7 @@ import {
   isOnDomain,
   parseWebUrl,
 } from "@/utils/url-host";
+import { wifiDppIssue } from "@/utils/wifi-dpp";
 
 /** True when `value` is an http(s) address on one of `domains` (or below). */
 const onDomain =
@@ -871,6 +877,76 @@ export const calendarEventSchema = z
     url: optionalText,
   })
   .superRefine(checkedBy((value) => calendarEventIssue(value)));
+
+// ─── Added 2026-12-21 (devices & security) ─────────────────────────────────
+
+const optionalSwitch = z.boolean().optional();
+
+// eSIM activation code (GSMA SGP.22 §4.1): its parts, or a pasted code
+export const esimSchema = z
+  .object({
+    smdpAddress: optionalText,
+    matchingId: optionalText,
+    oid: optionalText,
+    confirmationCode: optionalSwitch,
+    activationCode: optionalText,
+  })
+  .superRefine(checkedBy((value) => esimIssue(value)));
+
+// 2FA authenticator key (otpauth://)
+export const totpSchema = z
+  .object({
+    issuer: optionalText,
+    account: z.string().min(1, "Account name is required"),
+    secret: z.string().min(1, "Secret key is required"),
+    otpType: optionalText,
+    algorithm: optionalText,
+    digits: optionalText,
+    period: optionalText,
+    counter: optionalText,
+  })
+  .superRefine(checkedBy((value) => totpIssue(value)));
+
+// Matter onboarding payload (MT:): the device's details, or a pasted code
+export const matterSchema = z
+  .object({
+    vendorId: optionalText,
+    productId: optionalText,
+    discriminator: optionalText,
+    passcode: optionalText,
+    flow: optionalText,
+    discoveryBle: optionalSwitch,
+    discoverySoftAp: optionalSwitch,
+    discoveryOnNetwork: optionalSwitch,
+    setupCode: optionalText,
+  })
+  .superRefine(checkedBy((value) => matterIssue(value)));
+
+// Wi-Fi Easy Connect (DPP) bootstrapping URI: its fields, or a pasted URI
+export const wifiDppSchema = z
+  .object({
+    publicKey: optionalText,
+    mac: optionalText,
+    channels: optionalText,
+    info: optionalText,
+    version: optionalText,
+    host: optionalText,
+    uri: optionalText,
+  })
+  .superRefine(checkedBy((value) => wifiDppIssue(value)));
+
+// Bluetooth Broadcast Audio URI (BAU 1.0)
+export const bluetoothAudioSchema = z
+  .object({
+    broadcastName: z.string().min(1, "Broadcast name is required"),
+    broadcastCode: optionalText,
+    address: optionalText,
+    addressType: optionalText,
+    broadcastId: optionalText,
+    standardQuality: optionalSwitch,
+    highQuality: optionalSwitch,
+  })
+  .superRefine(checkedBy((value) => bluetoothAudioIssue(value)));
 
 // Export type inference helpers
 export type UrlFormData = z.infer<typeof urlSchema>;

@@ -199,6 +199,16 @@ export const codeSchema = named(
       .describe(
         "Whether the code asks scanners for their precise location (Pro and Business; off by default)",
       ),
+    linkPreview: z
+      .object({
+        title: z.string().nullable().describe("The card's title"),
+        description: z.string().nullable().describe("The card's description"),
+        image: z.string().nullable().describe("The card's image link"),
+      })
+      .nullable()
+      .describe(
+        "The card chat and social apps show when the short link is shared, served to their link-preview bots only; null when the code has none (the apps then show the destination's own preview)",
+      ),
     frozen: z
       .boolean()
       .describe(

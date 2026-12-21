@@ -73,8 +73,29 @@ public sealed record Code : CodeSummary
     /// <summary>Whether the code asks scanners for their precise location (Pro and Business).</summary>
     public required bool PreciseLocation { get; init; }
 
+    /// <summary>The card chat and social apps show when the short link is shared; <see langword="null"/> when the code has none.</summary>
+    public required LinkPreview? LinkPreview { get; init; }
+
     /// <summary>Frozen over a Free limit: the code keeps redirecting, but every change except archiving answers <c>402 CODE_FROZEN</c> and its scans aren't recorded until the workspace upgrades or archives codes.</summary>
     public required bool Frozen { get; init; }
+}
+
+/// <summary>
+/// The card chat and social apps show when a code's short link is shared, served to their
+/// link-preview bots only: people still go straight to the destination. A <see langword="null"/>
+/// field is left off the card. Send one in <see cref="CodeInput.LinkPreview"/> or
+/// <see cref="CodeUpdate.LinkPreview"/>.
+/// </summary>
+public sealed record LinkPreview
+{
+    /// <summary>The card's title, up to 70 characters.</summary>
+    public string? Title { get; init; }
+
+    /// <summary>The card's description, up to 200 characters.</summary>
+    public string? Description { get; init; }
+
+    /// <summary>A full https:// link to a public image; 1200×630 JPEG or PNG works best.</summary>
+    public string? Image { get; init; }
 }
 
 /// <summary>A custom domain.</summary>
@@ -107,6 +128,9 @@ public sealed record CodeInput
 
     /// <summary>A custom back-half for the short link (Pro and Business); generated when left out.</summary>
     public string? Slug { get; init; }
+
+    /// <summary>The card chat and social apps show when the short link is shared.</summary>
+    public LinkPreview? LinkPreview { get; init; }
 }
 
 /// <summary>Changes to a dynamic code. Only what you set is sent.</summary>
@@ -130,6 +154,11 @@ public sealed record CodeUpdate
 
     /// <summary>A custom back-half for the short link, such as <c>spring-menu</c> (Pro and Business).</summary>
     public string? Slug { get; init; }
+
+    /// <summary>A new card for chat and social apps, replacing the whole card; <see langword="null"/> removes it.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    [JsonConverter(typeof(OmittableLinkPreviewJsonConverter))]
+    public Omittable<LinkPreview?> LinkPreview { get; init; }
 
     /// <summary>True stops redirects and frees a plan slot; false restores the code.</summary>
     public bool? Archived { get; init; }

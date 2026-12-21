@@ -236,7 +236,7 @@
       "start": "Wypróbuj Pro za darmo przez {days, number} dni",
       "note": "Wymagana jest karta. Po okresie próbnym Pro kosztuje {interval, select, year {{price} rocznie} other {{price} miesięcznie}}, chyba że anulujesz w Manage billing przed jego końcem. {reminderDays, number} dni przed końcem dostaniesz e-mail z przypomnieniem.",
       "noteNoPrice": "Wymagana jest karta. Po okresie próbnym zostanie pobrana opłata za Pro, chyba że anulujesz w Manage billing przed jego końcem. {reminderDays, number} dni przed końcem dostaniesz e-mail z przypomnieniem.",
-      "whenItEnds": "Grafiki AI i czat AI mieszczą się w okresie próbnym w limicie planu Darmowy. Jeśli anulujesz, przechodzisz na plan Darmowy, a twoje kody nadal przekierowują. Od {freezeFromDate} kody ponad limitem planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan albo nie wybierzesz, które zachować. Nadal rejestrują skany, ale ich podgląd wymaga wyższego planu.",
+      "whenItEnds": "Podczas okresu próbnego sztuczna inteligencja do grafik i czat z AI mają limit planu Darmowy. Jeśli anulujesz, przejdziesz na plan Darmowy, a Twoje kody nadal będą przekierowywać; kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan lub nie wybierzesz, które zachować: nadal zapisują skany, a ich podgląd wymaga wyższego planu.",
       "started": "Twój okres próbny Pro trwa do {date}. Potem {interval, select, year {{price} rocznie} other {{price} miesięcznie}}, chyba że wcześniej anulujesz w Manage billing.",
       "errors": {
         "alreadyUsed": "To konto korzystało już z darmowego okresu próbnego, podglądu Pro lub subskrypcji, więc nie może rozpocząć okresu próbnego. Nadal możesz przejść na Pro.",
@@ -248,7 +248,7 @@
       },
       "preview": {
         "note": "Karta nie jest potrzebna i po zakończeniu nic nie jest pobierane. Jeśli potem zostaniesz na Pro, kosztuje {month} miesięcznie lub {year} rocznie.",
-        "whenItEnds": "Gdy podgląd się skończy, przechodzisz na plan Darmowy, a twoje kody nadal przekierowują. Od {freezeFromDate} kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan albo nie wybierzesz, które zachować: nadal rejestrują skany, ale ich podgląd wymaga wyższego planu. Podczas podglądu grafika AI i czat AI zostają w limicie planu Darmowy.",
+        "whenItEnds": "Gdy podgląd się skończy, przejdziesz na plan Darmowy, a Twoje kody nadal będą przekierowywać; kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan lub nie wybierzesz, które zachować: nadal zapisują skany, a ich podgląd wymaga wyższego planu. Podczas podglądu sztuczna inteligencja do grafik i czat z AI mają limit planu Darmowy.",
         "started": "Twój podgląd Pro jest aktywny do {date}.",
         "errors": {
           "alreadyUsed": "Podgląd Pro został już przez Ciebie wykorzystany.",
@@ -7308,7 +7308,7 @@
           "link": "Link",
           "hostedPage": "Hostowana strona",
           "usedLimitPagesValue": "{used, number} / {limit, number} stron ({value})",
-          "yourPlanIncludesLimitHosted": "Twój plan obejmuje liczbę hostowanych stron: {limit, number}. Istniejące strony nadal działają.",
+          "yourPlanIncludesLimitHosted": "Twój plan obejmuje {limit, plural, one {# hostowaną stronę} few {# hostowane strony} many {# hostowanych stron} other {# hostowanej strony}}. Istniejące strony nadal działają.",
           "upgradeForUnlimited": "Przejdź na plan bez limitu",
           "nameOptionalOnlyYouSee": "Nazwa <span>(opcjonalna, widoczna tylko dla Ciebie)</span>",
           "upgrade": "Ulepsz",
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Wersja próbna Pro",
               "endsOn": "Kończy się {date}.",
-              "whenItEnds": "Gdy się skończy, Twoje kody nadal będą przekierowywać, a nowe elementy znów będą wliczane do limitów planu Darmowy. Od {freezeFromDate}, jeśli po jego zakończeniu masz więcej aktywnych kodów, niż obejmuje plan Darmowy, edytowalnych pozostanie tylko tyle, wraz z ich analityką, a reszta zostanie zamrożona, tak jak po zakończeniu płatnego planu: nadal rejestrują skany, a ich wyświetlenie wymaga ulepszenia planu. Grafika AI i czat AI w okresie próbnym pozostają przy limicie planu Darmowy.",
+              "whenItEnds": "Gdy się skończy, Twoje kody nadal będą przekierowywać, a nowe elementy znów będą wliczane do limitów planu Darmowy. Jeśli w chwili zakończenia będziesz mieć więcej aktywnych kodów, niż obejmuje plan Darmowy, edytowalnych pozostanie tylko tyle kodów, wraz z ich analityką, a pozostałe zostaną zamrożone, tak jak po zakończeniu płatnego planu: nadal będą rejestrować skany, ale żeby zobaczyć te skany, trzeba przejść na wyższy plan. Grafika AI i czat AI mają w okresie próbnym limit planu Darmowy.",
               "buyToKeep": "Aby zachować Pro po tym terminie, kup go tutaj."
             },
             "teamPlan": "Plan tego obszaru roboczego pochodzi z subskrypcji właściciela lub członka odpowiedzialnego za płatności.",

@@ -40,6 +40,7 @@ from .types import (
     Deleted,
     Hook,
     HookEvent,
+    LinkPreview,
     PathAlias,
     Profile,
     QRImageFormat,
@@ -218,15 +219,20 @@ class Codes(_Resource):
         style: Mapping[str, Any] | None = UNSET,
         domain_id: str | None = UNSET,
         slug: str | None = UNSET,
+        link_preview: LinkPreview | Mapping[str, Any] | None = UNSET,
         idempotency_key: str | None = None,
     ) -> Code:
         """Creates a dynamic code (``POST /codes``). Its ``shortLink`` is what the QR code encodes.
 
-        Each call sends an ``Idempotency-Key`` (``idempotency_key``, or a new
-        UUID), so a retry after a timeout returns the code the first try made.
+        ``link_preview`` is the card chat and social apps show when the short
+        link is shared (``title``, ``description``, ``image``). Each call sends
+        an ``Idempotency-Key`` (``idempotency_key``, or a new UUID), so a retry
+        after a timeout returns the code the first try made.
         """
         return self._send(
-            _api.create_code(destination_url, title, style, domain_id, slug, idempotency_key)
+            _api.create_code(
+                destination_url, title, style, domain_id, slug, idempotency_key, link_preview
+            )
         )
 
     def create_many(
@@ -259,19 +265,24 @@ class Codes(_Resource):
         style: Mapping[str, Any] = UNSET,
         domain_id: str | None = UNSET,
         slug: str = UNSET,
+        link_preview: LinkPreview | Mapping[str, Any] | None = UNSET,
         archived: bool = UNSET,
         kind: str = UNSET,
         page_id: str = UNSET,
         page: Mapping[str, Any] = UNSET,
         precise_location: bool = UNSET,
     ) -> Code:
-        """Changes a code (``PATCH /codes/{id}``): only the fields you pass are sent."""
+        """Changes a code (``PATCH /codes/{id}``): only the fields you pass are sent.
+
+        ``link_preview`` replaces the whole card; None removes it.
+        """
         fields = _api.fields(
             destinationUrl=destination_url,
             title=title,
             style=style,
             domainId=domain_id,
             slug=slug,
+            linkPreview=link_preview,
             archived=archived,
             kind=kind,
             pageId=page_id,

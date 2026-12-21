@@ -249,10 +249,16 @@ export const PRODUCT_FACTS = {
    * by "months". Pro and Business keep all of it, which copy writes as words.
    */
   freeScanHistoryMonths: FREE_SCAN_HISTORY_MONTHS,
-  /** Dynamic codes on Free (lib/free-plan-limits.ts): "10". */
+  /** Dynamic codes on Free (lib/free-plan-limits.ts): "3". */
   freeDynamicCodes: FREE_DYNAMIC_CODES,
-  /** Hosted pages on Free (lib/free-plan-limits.ts): "3". */
+  /** Hosted pages on Free (lib/free-plan-limits.ts): "1". */
   freeHostedPages: FREE_HOSTED_PAGES,
+  /**
+   * The noun that follows freeHostedPages in a sentence, so copy never reads
+   * "1 hosted pages": "page" for one, "pages" otherwise. Write
+   * `{facts.freeHostedPages} hosted {facts.freeHostedPagesNoun}`.
+   */
+  freeHostedPagesNoun: FREE_HOSTED_PAGES === 1 ? "page" : "pages",
   /** REST API requests a day (lib/plan-allowances.ts): "1,000", "10,000", "100,000". */
   freeApiRequestsPerDay: formatCount(API_REQUESTS_PER_DAY.free),
   proApiRequestsPerDay: formatCount(API_REQUESTS_PER_DAY.pro),

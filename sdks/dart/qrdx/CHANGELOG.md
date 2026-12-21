@@ -1,3 +1,7 @@
+## Unreleased
+
+- `QrdxDynamicCode.linkPreview` and `QrdxCodeInput.linkPreview`: the card chat and social apps show when a code's short link is shared (`QrdxLinkPreview`: `title`, `description`, `image`). `updateCode` takes it as `{'linkPreview': preview.toJson()}`, or `null` to remove it.
+
 ## 0.0.1
 
 First release.

@@ -16,14 +16,20 @@ import {
 } from "@/components/sections/ai-art/config";
 import { findArtLook } from "@/components/sections/ai-art/looks";
 import { ART_SUPPORTS_SEED } from "@/lib/ai/art-models";
+import { isSecretPayload } from "@/lib/secret-payloads";
 import type { AIArtDraft } from "@/store/art-session-store";
 
-/** Why the content can't be painted as it is, or null when it can. */
-export type ArtPayloadIssue = "empty" | "too-long" | null;
+/**
+ * Why the content can't be painted as it is, or null when it can. "secret":
+ * a 2FA key or an eSIM code, which would reach QRdx's servers to be
+ * painted, so AI art doesn't take them (lib/secret-payloads.ts).
+ */
+export type ArtPayloadIssue = "empty" | "too-long" | "secret" | null;
 
 export function artPayloadIssue(payload: string): ArtPayloadIssue {
   const text = payload.trim();
   if (!text) return "empty";
+  if (isSecretPayload(text)) return "secret";
   if (text.length > ART_TEXT_MAX_LENGTH) return "too-long";
   return null;
 }

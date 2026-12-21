@@ -1657,6 +1657,12 @@ export const customDomain = pgTable(
     verified: boolean("verified").notNull().default(false),
     // Provider verification state (DNS records to show, last check, ...)
     verification: json("verification").$type<Record<string, unknown>>(),
+    // App links (iOS Universal Links, Android App Links): the apps that may
+    // open this domain's links, served as /.well-known/apple-app-site-association
+    // and /.well-known/assetlinks.json on the domain. Validated by the app
+    // (apps/app/lib/app-links) on read and write. NULL = none (every domain
+    // before 21 Dec 2026).
+    appLinks: json("app_links").$type<unknown>(),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at")
       .notNull()
@@ -1726,6 +1732,12 @@ export const qrCode = pgTable(
     routing: json("routing").$type<unknown>(),
     utm: json("utm").$type<unknown>(),
     pixels: json("pixels").$type<unknown>(),
+    // The card chat and social apps show when the short link is shared
+    // (title, description, image): served to their link-preview bots only
+    // (apps/app/lib/link-preview). Validated by the app on read and write.
+    // NULL = none: the bots follow the redirect as before (every code before
+    // 21 Dec 2026).
+    linkPreview: json("link_preview").$type<unknown>(),
     // Moved to the trash (restorable)
     deletedAt: timestamp("deleted_at"),
     // Large batches: set when the

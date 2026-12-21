@@ -236,7 +236,7 @@
       "start": "Teste o Pro grátis por {days, number} dias",
       "note": "É necessário um cartão. Depois do período de teste, o Pro custa {interval, select, year {{price} por ano} other {{price} por mês}}, a menos que você cancele em Manage billing antes do fim, e você recebe um e-mail de lembrete {reminderDays, number} dias antes.",
       "noteNoPrice": "É necessário um cartão. Depois do período de teste, o preço do Pro será cobrado, a menos que você cancele em Manage billing antes do fim, e você recebe um e-mail de lembrete {reminderDays, number} dias antes.",
-      "whenItEnds": "Durante o teste, a arte com IA e o chat com IA ficam dentro do limite do plano Grátis. Se você cancelar, passa para o Grátis e seus códigos continuam redirecionando; a partir de {freezeFromDate}, os códigos acima do limite do Grátis ficam congelados até você fazer upgrade ou escolher quais manter: eles continuam registrando leituras, e para ver essas leituras é preciso fazer upgrade.",
+      "whenItEnds": "Durante o período de teste, a arte com IA e o chat com IA ficam na cota do Grátis. Se você cancelar, passa para o Grátis e seus códigos continuam redirecionando; os códigos acima do limite do Grátis ficam congelados até você fazer upgrade ou escolher quais manter: eles continuam registrando leituras, e para ver essas leituras é preciso fazer upgrade.",
       "started": "Seu teste do Pro vai até {date}. Depois, {interval, select, year {{price} por ano} other {{price} por mês}}, a menos que você cancele em Manage billing antes disso.",
       "errors": {
         "alreadyUsed": "Esta conta já teve um teste grátis, uma prévia do Pro ou uma assinatura, então não pode iniciar um teste. Você ainda pode fazer upgrade para o Pro.",
@@ -248,7 +248,7 @@
       },
       "preview": {
         "note": "Não precisa de cartão e nada é cobrado quando termina. Se você continuar no Pro depois, custa {month} por mês ou {year} por ano.",
-        "whenItEnds": "Quando a prévia terminar, você passa para o plano Grátis e seus QR codes continuam redirecionando; a partir de {freezeFromDate}, os códigos acima do limite do Grátis ficam congelados até você fazer upgrade ou escolher quais manter: eles continuam registrando leituras, e ver essas leituras exige upgrade. A arte com IA e o chat com IA ficam na cota do Grátis durante a prévia.",
+        "whenItEnds": "Quando a prévia terminar, você passa para o Grátis e seus códigos continuam redirecionando; os códigos acima do limite do Grátis ficam congelados até você fazer upgrade ou escolher quais manter: eles continuam registrando leituras, e para ver essas leituras é preciso fazer upgrade. Durante a prévia, a arte com IA e o chat com IA ficam na cota do Grátis.",
         "started": "Seu teste do Pro está ativo até {date}.",
         "errors": {
           "alreadyUsed": "Você já usou seu teste do Pro.",
@@ -7308,7 +7308,7 @@
           "link": "Link",
           "hostedPage": "Página hospedada",
           "usedLimitPagesValue": "{used, number} / {limit, number} páginas ({value})",
-          "yourPlanIncludesLimitHosted": "Seu plano inclui {limit, number} páginas hospedadas. As páginas existentes continuam funcionando.",
+          "yourPlanIncludesLimitHosted": "Seu plano inclui {limit, plural, one {# página hospedada} other {# páginas hospedadas}}. As páginas existentes continuam funcionando.",
           "upgradeForUnlimited": "Faça upgrade para ilimitado",
           "nameOptionalOnlyYouSee": "Nome <span>(opcional, só você vê)</span>",
           "upgrade": "Upgrade",
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Teste do Pro",
               "endsOn": "Termina em {date}.",
-              "whenItEnds": "Quando acabar, seus códigos continuam redirecionando e as novidades voltam a contar nos limites do plano Grátis. A partir de {freezeFromDate}, se você tiver mais códigos ativos do que o Grátis inclui quando acabar, só essa quantidade continua editável, com as análises, e os demais ficam congelados, como quando um plano pago termina: continuam registrando leituras, e ver essas leituras exige upgrade. Arte com IA e chat com IA ficam no limite do plano Grátis durante o teste.",
+              "whenItEnds": "Quando acabar, seus códigos continuam redirecionando e o que você criar de novo volta a contar nos limites do plano Grátis. Se, quando acabar, você tiver mais códigos ativos do que o Grátis inclui, só essa quantidade continua editável, com as análises, e o restante fica congelado, como quando um plano pago termina: eles continuam registrando leituras, e para ver essas leituras é preciso fazer upgrade. A arte com IA e o chat com IA ficam na cota do Grátis durante o teste.",
               "buyToKeep": "Para continuar com o Pro depois disso, compre aqui."
             },
             "teamPlan": "O plano deste workspace vem da assinatura de um proprietário ou de um membro de cobrança.",

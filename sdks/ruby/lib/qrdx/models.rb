@@ -4,13 +4,18 @@ module Qrdx
   # The custom domain a code lives on.
   CodeDomain = Model.define("id", "hostname", "verified")
 
+  # The card chat and social apps show when a code's short link is shared, served to their
+  # link-preview bots only (people still go straight to the destination). A nil field is left off
+  # the card. +codes.create+ and +codes.update+ take one as +link_preview:+.
+  LinkPreview = Model.define("title", "description", "image")
+
   # A dynamic QR code. +short_link+ is what the QR code encodes; +style+ is its design (a Hash in
   # the API's camelCase shape, which +codes.create+ and +render+ take back as it is).
   Code = Model.define(
     "id", "slug", "shortLink", "defaultShortLink", "nfcLink", "destinationUrl", "title", "contentType",
     "kind", "pageId", "status", "style", "scanCount", "lastScannedAt", "archivedAt", "createdAt", "updatedAt",
     "organizationId", "preciseLocation", "frozen",
-    domain: CodeDomain
+    domain: CodeDomain, linkPreview: LinkPreview
   )
 
   # A created code as +codes.create_many_minimal+ returns it (+Prefer: return=minimal+): these

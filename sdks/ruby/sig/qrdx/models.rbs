@@ -17,6 +17,23 @@ module Qrdx
     attr_reader verified: bool
   end
 
+  class LinkPreview < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> LinkPreview
+    def self.new: (title: String?, description: String?, image: String?, ?raw: Hash[String, untyped]?) -> LinkPreview
+    def initialize: (title: String?, description: String?, image: String?, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> LinkPreview
+
+    attr_reader title: String?
+    attr_reader description: String?
+    attr_reader image: String?
+  end
+
   class Code < Data
     include Model
     extend Model::ClassMethods
@@ -25,8 +42,8 @@ module Qrdx
     TYPES: Hash[Symbol, untyped]
 
     def self.from_api: (Hash[String, untyped] hash) -> Code
-    def self.new: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, content_type: String, kind: String, page_id: String?, status: String, style: Hash[String, untyped]?, scan_count: Integer, last_scanned_at: String?, archived_at: String?, created_at: String, updated_at: String, organization_id: String?, precise_location: bool, frozen: bool, domain: CodeDomain?, ?raw: Hash[String, untyped]?) -> Code
-    def initialize: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, content_type: String, kind: String, page_id: String?, status: String, style: Hash[String, untyped]?, scan_count: Integer, last_scanned_at: String?, archived_at: String?, created_at: String, updated_at: String, organization_id: String?, precise_location: bool, frozen: bool, domain: CodeDomain?, ?raw: Hash[String, untyped]?) -> void
+    def self.new: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, content_type: String, kind: String, page_id: String?, status: String, style: Hash[String, untyped]?, scan_count: Integer, last_scanned_at: String?, archived_at: String?, created_at: String, updated_at: String, organization_id: String?, precise_location: bool, frozen: bool, domain: CodeDomain?, link_preview: LinkPreview?, ?raw: Hash[String, untyped]?) -> Code
+    def initialize: (id: String, slug: String, short_link: String, default_short_link: String?, nfc_link: String, destination_url: String, title: String?, content_type: String, kind: String, page_id: String?, status: String, style: Hash[String, untyped]?, scan_count: Integer, last_scanned_at: String?, archived_at: String?, created_at: String, updated_at: String, organization_id: String?, precise_location: bool, frozen: bool, domain: CodeDomain?, link_preview: LinkPreview?, ?raw: Hash[String, untyped]?) -> void
     def with: (**untyped changes) -> Code
 
     attr_reader id: String
@@ -50,6 +67,7 @@ module Qrdx
     attr_reader precise_location: bool
     attr_reader frozen: bool
     attr_reader domain: CodeDomain?
+    attr_reader link_preview: LinkPreview?
   end
 
   class CodeSummary < Data

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `Model\LinkPreview` and `Code::$linkPreview`: the card chat and social apps show when a code's short link is shared (`title`, `description`, `image`). `codes->create(linkPreview: …)`, `createMany()` rows and `codes->update(linkPreview: …)` send it; `null` in an update removes it.
+
 ## 0.0.1
 
 The first version, not yet on Packagist.

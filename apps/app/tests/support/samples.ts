@@ -320,4 +320,42 @@ export const SAMPLES: {
     description: "Doors at 7.\nBring a friend.",
     url: "https://example.com/launch",
   },
+  // Added 2026-12-21 (devices & security): each standard's own examples
+  esim: {
+    type: "esim",
+    smdpAddress: "smdp.gsma.com",
+    matchingId: "04386-AGYFT-A74Y8-3F815",
+    oid: "1.3.6.1.4.1.31746",
+    confirmationCode: true,
+  },
+  totp: {
+    type: "totp",
+    issuer: "ACME Co",
+    account: "john.doe@email.com",
+    secret: "HXDMVJECJJWSRB3HWIZR4IFUGFTMXBOZ",
+  },
+  matter: {
+    type: "matter",
+    vendorId: "FFF1",
+    productId: "8001",
+    discriminator: "3840",
+    passcode: "20202021",
+    discoveryOnNetwork: true,
+  },
+  "wifi-dpp": {
+    type: "wifi-dpp",
+    channels: "81/1,115/36",
+    mac: "52:54:00:58:28:e5",
+    info: "SN=4774LH2b4044",
+    publicKey:
+      "MDkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDIgADDmtXPzmajuzLOtw4R/LkHN3pM+HLlA91zaJlyxP56sc=",
+  },
+  "bluetooth-audio": {
+    type: "bluetooth-audio",
+    broadcastName: "Hockey",
+    address: "AA:BB:CC:00:11:22",
+    addressType: "0",
+    broadcastId: "DE51E9",
+    standardQuality: true,
+  },
 };

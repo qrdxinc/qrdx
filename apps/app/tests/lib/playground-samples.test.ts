@@ -135,6 +135,13 @@ const NEVER_SAMPLED: ContentType[] = [
   "booking-com",
   // Added 2026-11-25: an event, which only its organiser has
   "calendar-event",
+  // Added 2026-12-21: device setup codes and credentials, which only the
+  // device or the account's owner has
+  "esim",
+  "totp",
+  "matter",
+  "wifi-dpp",
+  "bluetooth-audio",
 ];
 
 const sampled = Object.entries(PLAYGROUND_SAMPLES) as [

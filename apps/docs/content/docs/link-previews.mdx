@@ -1,0 +1,32 @@
+---
+title: Link previews
+description: Choose the card chat and social apps show when someone shares a dynamic QR code's short link.
+---
+
+When someone pastes a [dynamic QR code](/docs/dynamic-qr-codes)'s short link into a chat or a post, the app fetches the link to build a preview card. Without a link preview of your own, the app follows the redirect and shows whatever the destination's page says about itself. With one, it shows your title, description and image instead.
+
+## Set one up
+
+Open the code in the dashboard, go to its **Settings** tab and fill in **Link preview**:
+
+- **Title**: up to 70 characters.
+- **Description**: up to 200 characters.
+- **Image**: a full `https://` link to a public image, or upload one (uploads use your workspace's [files](/docs/files), with the same size and type limits). 1200×630 JPEG or PNG works best in most apps.
+
+Every field is optional: leave one empty and the card goes without it. **Remove preview** takes the card away. The panel shows a card drawn from what you typed, so you can check the length of your words before saving; each app lays out its own card a little differently.
+
+You can also set it through the [REST API](/docs/developers/api/update-code) (`linkPreview` on create and update).
+
+## Who sees it
+
+Only the preview fetchers of chat and social apps get the card: Slack, WhatsApp, X, Facebook and Messenger, Apple Messages, LinkedIn, Telegram, Discord, Pinterest and Applebot. They get a small page with the card's Open Graph and X card tags. Search engines and everyone else get the redirect exactly as before, with no added wait.
+
+- **People are never shown the card.** Tapping or scanning the link sends them straight to the destination, and their visits count as scans as before. The apps' fetches don't count as scans.
+- **Password-protected codes** show your card, but it never names where the code goes.
+- **Paused, expired or scheduled codes, and codes over their scan limit**, show no card: the apps get what any visitor gets in that state.
+
+## Limits
+
+- Each app keeps the card it fetched for a while. A change can take hours, sometimes longer, to show in a link shared before it; some apps let you ask for a fresh fetch in their developer tools.
+- Apps decide whether to show an image at all, and how large. Some skip WebP and AVIF images or very large files.
+- The card is per code, on every short link the code has: the qrdx.dev link and its [custom domain](/docs/custom-domains) link alike.

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@repo/design-system/components/ui/button";
 import { Input } from "@repo/design-system/components/ui/input";
 import { Label } from "@repo/design-system/components/ui/label";
 import {
@@ -54,6 +55,8 @@ export interface FormField {
    * alone in its row, a field takes the full width.
    */
   row?: string;
+  /** A button by the label that fills the field (a new random secret) */
+  fill?: { label: string; value: () => string };
 }
 
 /**
@@ -243,7 +246,11 @@ export function SchemaForm({
       Object.fromEntries(
         Object.entries(current).map(([name, value]) => [
           name,
-          modeFields.has(name) && !keep.has(name) ? "" : value,
+          modeFields.has(name) && !keep.has(name)
+            ? typeof value === "boolean"
+              ? false
+              : ""
+            : value,
         ]),
       ),
     );
@@ -289,12 +296,31 @@ export function SchemaForm({
       );
     }
 
+    const label = (
+      <Label className="text-xs" htmlFor={fieldId}>
+        {copy(field.label)}
+        {field.required ? " *" : ""}
+      </Label>
+    );
+
     return (
       <div className="space-y-2" key={field.name}>
-        <Label className="text-xs" htmlFor={fieldId}>
-          {copy(field.label)}
-          {field.required ? " *" : ""}
-        </Label>
+        {field.fill ? (
+          <div className="flex items-center justify-between gap-3">
+            {label}
+            <Button
+              className="h-6 px-2 text-xs"
+              onClick={() => update(field, field.fill?.value() ?? "")}
+              size="sm"
+              type="button"
+              variant="ghost"
+            >
+              {copy(field.fill.label)}
+            </Button>
+          </div>
+        ) : (
+          label
+        )}
         {field.kind === "select" ? (
           <Select
             onValueChange={(next) => update(field, next)}

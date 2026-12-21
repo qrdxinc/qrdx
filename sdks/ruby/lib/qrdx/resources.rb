@@ -69,8 +69,16 @@ module Qrdx
     #
     # Each call sends an +Idempotency-Key+ (+idempotency_key+, or a new UUID), so a retry after a
     # timeout returns the code the first try made.
-    def create(destination_url:, title: OMIT, style: OMIT, domain_id: OMIT, slug: OMIT, idempotency_key: nil)
-      body = fields(destinationUrl: destination_url, title:, style: style_of(style), domainId: domain_id, slug:)
+    #
+    # +link_preview:+ is the card chat and social apps show when the short link is shared: a
+    # LinkPreview or a Hash with +title+, +description+ and +image+.
+    def create(
+      destination_url:, title: OMIT, style: OMIT, domain_id: OMIT, slug: OMIT, link_preview: OMIT, idempotency_key: nil
+    )
+      body = fields(
+        destinationUrl: destination_url, title:, style: style_of(style), domainId: domain_id, slug:,
+        linkPreview: link_preview_of(link_preview)
+      )
       perform(
         "POST", "/codes", Parse.data(Code),
         body:, headers: create_headers(idempotency_key, false), retry_safe: true
@@ -94,15 +102,16 @@ module Qrdx
       perform("GET", "/codes/#{segment(id)}", Parse.data(Code))
     end
 
-    # Changes a code (+PATCH /codes/{id}+): only the fields you pass are sent.
+    # Changes a code (+PATCH /codes/{id}+): only the fields you pass are sent. +link_preview:+
+    # replaces the whole card; +nil+ removes it.
     def update(
       id, destination_url: OMIT, title: OMIT, style: OMIT, domain_id: OMIT, slug: OMIT, archived: OMIT, kind: OMIT,
-      page_id: OMIT, page: OMIT, precise_location: OMIT
+      page_id: OMIT, page: OMIT, precise_location: OMIT, link_preview: OMIT
     )
       page = page.to_h { |key, value| [Style.camel(key), value] } if page.is_a?(Hash)
       body = fields(
         destinationUrl: destination_url, title:, style: style_of(style), domainId: domain_id, slug:, archived:, kind:,
-        pageId: page_id, page:, preciseLocation: precise_location
+        pageId: page_id, page:, preciseLocation: precise_location, linkPreview: link_preview_of(link_preview)
       )
       raise ArgumentError, "update needs at least one field to change" if body.empty?
 
@@ -156,7 +165,16 @@ module Qrdx
 
       row = code.to_h { |key, value| [Style.camel(key), value] }
       row["style"] = Style.camelize(row["style"]) if row["style"].is_a?(Hash)
+      row["linkPreview"] = link_preview_of(row["linkPreview"]) if row.key?("linkPreview")
       row
+    end
+
+    def link_preview_of(preview)
+      case preview
+      when Model then preview.raw
+      when Hash then preview.to_h { |key, value| [key.to_s, value] }
+      else preview
+      end
     end
   end
 

@@ -83,7 +83,13 @@ export type ContentType =
   | "google-play"
   | "trustpilot"
   // Added 2026-11-25
-  | "calendar-event";
+  | "calendar-event"
+  // Added 2026-12-21 (devices & security)
+  | "esim"
+  | "totp"
+  | "matter"
+  | "wifi-dpp"
+  | "bluetooth-audio";
 
 /**
  * URL/Plain Text Content
@@ -885,6 +891,113 @@ export interface CalendarEventContent {
   url?: string;
 }
 
+// ─── Added 2026-12-21 (devices & security) ─────────────────────────────────
+
+/**
+ * An eSIM activation code (GSMA SGP.22 §4.1), written as "LPA:1$…": typed
+ * as its parts, or pasted whole (`activationCode`).
+ */
+export interface EsimContent {
+  type: "esim";
+  /** SM-DP+ address, a host name */
+  smdpAddress?: string;
+  /** Matching ID (AC_Token); may be empty */
+  matchingId?: string;
+  /** SM-DP+ OID, dotted digits */
+  oid?: string;
+  /** The operator gives a confirmation code to type during download */
+  confirmationCode?: boolean;
+  /** A whole activation code, "LPA:1$…" or "1$…" */
+  activationCode?: string;
+}
+
+/**
+ * A 2FA authenticator key (the Key URI format, otpauth://). The secret is a
+ * credential: this type is static only and never leaves the browser
+ * (store/editor-store.ts, lib/secret-payloads.ts).
+ */
+export interface TotpContent {
+  type: "totp";
+  /** Service name */
+  issuer?: string;
+  /** Account name, usually an email address */
+  account: string;
+  /** Base32 secret */
+  secret: string;
+  /** "totp" (default) or "hotp" */
+  otpType?: string;
+  /** SHA1 (default), SHA256 or SHA512 */
+  algorithm?: string;
+  /** "6" (default) or "8" */
+  digits?: string;
+  /** Seconds a code lasts, default 30 (totp) */
+  period?: string;
+  /** Starting counter (hotp) */
+  counter?: string;
+}
+
+/**
+ * A Matter onboarding payload ("MT:…", Matter Core specification §5.1.3):
+ * typed as its fields, or a pasted setup code (`setupCode`).
+ */
+export interface MatterContent {
+  type: "matter";
+  /** Hex, e.g. FFF1 */
+  vendorId?: string;
+  /** Hex, e.g. 8000 */
+  productId?: string;
+  /** 0 to 4095 */
+  discriminator?: string;
+  /** 8 digits */
+  passcode?: string;
+  /** "0" standard, "1" user action, "2" custom */
+  flow?: string;
+  discoveryBle?: boolean;
+  discoverySoftAp?: boolean;
+  discoveryOnNetwork?: boolean;
+  /** A pasted "MT:…" code */
+  setupCode?: string;
+}
+
+/**
+ * A Wi-Fi Easy Connect (DPP) bootstrapping URI ("DPP:…;;"): typed as its
+ * fields, or pasted whole (`uri`).
+ */
+export interface WifiDppContent {
+  type: "wifi-dpp";
+  /** K: base64 of the device's DER public key */
+  publicKey?: string;
+  /** M: the device's MAC address */
+  mac?: string;
+  /** C: channels, "81/1,115/36" */
+  channels?: string;
+  /** I: information, such as a serial number */
+  info?: string;
+  /** V: "1", "2" or "3" */
+  version?: string;
+  /** H: the device's IP address (Easy Connect over TCP) */
+  host?: string;
+  /** A whole "DPP:…;;" URI */
+  uri?: string;
+}
+
+/** A Bluetooth Broadcast Audio URI (Bluetooth SIG BAU 1.0) to join a broadcast. */
+export interface BluetoothAudioContent {
+  type: "bluetooth-audio";
+  /** Broadcast name, 4 to 32 characters */
+  broadcastName: string;
+  /** Broadcast code (the stream's password), 4 to 16 bytes */
+  broadcastCode?: string;
+  /** The transmitter's public or static random address */
+  address?: string;
+  /** "0" public, "1" random static */
+  addressType?: string;
+  /** 3-byte Broadcast ID, hex */
+  broadcastId?: string;
+  standardQuality?: boolean;
+  highQuality?: boolean;
+}
+
 /**
  * Union type for all content configurations
  */
@@ -967,7 +1080,13 @@ export type QRContentConfig =
   | GooglePlayContent
   | TrustpilotContent
   // Added 2026-11-25
-  | CalendarEventContent;
+  | CalendarEventContent
+  // Added 2026-12-21 (devices & security)
+  | EsimContent
+  | TotpContent
+  | MatterContent
+  | WifiDppContent
+  | BluetoothAudioContent;
 
 /**
  * Content type metadata for UI rendering
@@ -1882,6 +2001,85 @@ export const CONTENT_TYPES_METADATA: ContentTypeMetadata[] = [
       "vevent",
     ],
   },
+  // ─── Added 2026-12-21 (devices & security) ───────────────────────────────
+  {
+    type: "esim",
+    label: "eSIM",
+    icon: "Simcard",
+    description: "Install a mobile plan on a phone",
+    keywords: [
+      "esim",
+      "sim",
+      "lpa",
+      "activation code",
+      "sm-dp+",
+      "mobile plan",
+      "carrier",
+      "travel",
+    ],
+  },
+  {
+    type: "totp",
+    label: "2FA authenticator",
+    icon: "ShieldTick",
+    description: "Add an account to an authenticator app",
+    keywords: [
+      "2fa",
+      "totp",
+      "hotp",
+      "otp",
+      "otpauth",
+      "authenticator",
+      "two-factor",
+      "mfa",
+      "one-time password",
+    ],
+  },
+  {
+    type: "matter",
+    label: "Matter",
+    icon: "HomeWifi",
+    description: "Set up a Matter smart-home device",
+    keywords: [
+      "matter",
+      "smart home",
+      "setup code",
+      "pairing code",
+      "thread",
+      "iot",
+      "mt:",
+    ],
+  },
+  {
+    type: "wifi-dpp",
+    label: "Wi-Fi Easy Connect",
+    icon: "Wifi",
+    description: "Connect a device to Wi-Fi with its DPP code",
+    keywords: [
+      "dpp",
+      "easy connect",
+      "wi-fi",
+      "wifi",
+      "bootstrapping",
+      "iot",
+      "wpa3",
+    ],
+  },
+  {
+    type: "bluetooth-audio",
+    label: "Bluetooth audio",
+    icon: "brand:bluetooth-audio",
+    description: "Join a Bluetooth audio broadcast",
+    keywords: [
+      "bluetooth",
+      "auracast",
+      "le audio",
+      "broadcast",
+      "hearing",
+      "earbuds",
+      "assistive listening",
+    ],
+  },
 ];
 
 /**
@@ -2082,5 +2280,12 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     label: "Shopping",
     icon: "ShoppingCart",
     types: ["amazon", "flipkart", "etsy"],
+  },
+  // Added 2026-12-21
+  {
+    id: "devices",
+    label: "Devices & security",
+    icon: "Cpu",
+    types: ["esim", "totp", "matter", "wifi-dpp", "bluetooth-audio"],
   },
 ];

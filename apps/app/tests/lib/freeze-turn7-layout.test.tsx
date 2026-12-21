@@ -71,7 +71,6 @@ const { UsageMeters } = await import(
 const { CodesCards } = await import(
   "@/app/(app)/dashboard/codes/_components/codes-cards"
 );
-const { FREEZE_EFFECTIVE_DATE_LABEL } = await import("@/lib/freeze/rule");
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -111,9 +110,7 @@ const NOTE = t("nav.proPreview.note", {
   interval: "month",
   reminderDays: 3,
 });
-const WHEN_IT_ENDS = t("nav.proPreview.whenItEnds", {
-  freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
-});
+const WHEN_IT_ENDS = t("nav.proPreview.whenItEnds");
 
 describe("the Free plan card on Plan & usage (1)", () => {
   // As the page composes it for a Free workspace that may start a preview:
@@ -173,7 +170,7 @@ describe("the Free plan card on Plan & usage (1)", () => {
     expect(foot?.textContent).not.toContain("Codes you already have");
   });
 
-  it("says the trial's terms: card, price, cancelling, reminder, AI, the date", async () => {
+  it("says the trial's terms: card, price, cancelling, reminder, AI, no past date", async () => {
     await block();
     expect(text(container.querySelector("h2"))).toBe("Free plan");
     expect(container.textContent).toContain(
@@ -184,7 +181,7 @@ describe("the Free plan card on Plan & usage (1)", () => {
     expect(NOTE).toContain("cancel in Manage billing before it ends");
     expect(NOTE).toContain("reminder email 3 days before");
     expect(NOTE).not.toMatch(/no card|nothing is charged/i);
-    expect(WHEN_IT_ENDS).toContain("from 15 December 2026");
+    expect(WHEN_IT_ENDS).not.toMatch(/from \d+ December/);
     expect(WHEN_IT_ENDS).toContain("choose which to keep");
     expect(WHEN_IT_ENDS).toContain("stay at Free's allowance");
     expect(container.textContent).toContain(NOTE);

@@ -4,12 +4,14 @@
 // (field formats, WPA password length, payload size), then encoded exactly
 // as the editor encodes it.
 import { z } from "zod";
+import { SECRET_CONTENT_TYPES } from "@/lib/secret-payloads";
 import {
   amazonSchema,
   attendanceSchema,
   bitcoincashSchema,
   bitcoinSchema,
   blueskySchema,
+  bluetoothAudioSchema,
   calcomSchema,
   calendarEventSchema,
   cardanoSchema,
@@ -19,6 +21,7 @@ import {
   dogecoinSchema,
   dubshSchema,
   emailSchema,
+  esimSchema,
   ethereumSchema,
   etsySchema,
   facebookSchema,
@@ -35,6 +38,7 @@ import {
   litecoinSchema,
   mapsSchema,
   mastodonSchema,
+  matterSchema,
   mecardSchema,
   moneroSchema,
   paynowSchema,
@@ -60,6 +64,7 @@ import {
   threadsSchema,
   tiktokSchema,
   tonSchema,
+  totpSchema,
   tronSchema,
   twitchSchema,
   twitterSchema,
@@ -70,6 +75,7 @@ import {
   vietqrSchema,
   wazeSchema,
   whatsappSchema,
+  wifiDppSchema,
   wifiSchema,
   xrpSchema,
   youtubeSchema,
@@ -157,6 +163,12 @@ export const CONTENT_FORM_SCHEMAS = {
   ...LINK_TYPE_SCHEMAS,
   // Added 2026-11-25
   "calendar-event": calendarEventSchema,
+  // Added 2026-12-21 (devices & security)
+  esim: esimSchema,
+  totp: totpSchema,
+  matter: matterSchema,
+  "wifi-dpp": wifiDppSchema,
+  "bluetooth-audio": bluetoothAudioSchema,
 } satisfies Record<ContentType, z.ZodType>;
 
 export const CONTENT_TYPE_IDS = Object.keys(CONTENT_FORM_SCHEMAS) as [
@@ -257,42 +269,95 @@ export const ENTERPRISE_WIFI_FIELDS: ReadonlySet<string> = new Set([
 /** Wi-Fi's enterprise security value, which the MCP tools don't offer. */
 export const ENTERPRISE_WIFI_ENCRYPTION = "WPA2-EAP";
 
-/** contentCatalog() as the MCP tools describe it: Wi-Fi without its enterprise fields. */
-export function mcpContentCatalog() {
-  return contentCatalog().map((entry) =>
-    entry.type === "wifi"
-      ? {
-          ...entry,
-          fields: entry.fields
-            .filter((field) => !ENTERPRISE_WIFI_FIELDS.has(field.name))
-            .map((field) =>
-              field.values
-                ? {
-                    ...field,
-                    values: field.values.filter(
-                      (value) => value !== ENTERPRISE_WIFI_ENCRYPTION,
-                    ),
-                  }
-                : field,
-            ),
-        }
-      : entry,
+/**
+ * Content types the MCP tools don't make: 2FA keys and eSIM activation codes
+ * are credentials (lib/secret-payloads.ts), which app directories don't
+ * allow tools to collect, as with enterprise Wi-Fi. The editor makes them,
+ * in the browser.
+ */
+export const MCP_OMITTED_TYPES: ReadonlySet<ContentType> = new Set(
+  SECRET_CONTENT_TYPES,
+);
+
+/**
+ * Content types design_qr doesn't list yet: adding them changes its
+ * definition, which tool directories review (the pin in
+ * tests/api/mcp-design-result.test.ts). generate_qr_code makes their
+ * payloads meanwhile, and the in-app AI designer takes them.
+ */
+export const MCP_HELD_TYPES: ReadonlySet<ContentType> = new Set<ContentType>([
+  "matter",
+  "wifi-dpp",
+  "bluetooth-audio",
+]);
+
+/** The fields only the given types have. */
+function fieldsOnlyIn(types: ReadonlySet<ContentType>): ReadonlySet<string> {
+  const kept = new Set(
+    CONTENT_TYPE_IDS.filter((type) => !types.has(type)).flatMap((type) =>
+      CONTENT_FIELDS[type].map((field) => field.name),
+    ),
   );
+  return new Set(
+    [...types].flatMap((type) =>
+      CONTENT_FIELDS[type]
+        .map((field) => field.name)
+        .filter((name) => !kept.has(name)),
+    ),
+  );
+}
+
+/** Fields only the credential types have, so no AI schema asks for them. */
+const MCP_OMITTED_FIELDS = fieldsOnlyIn(MCP_OMITTED_TYPES);
+
+const MCP_LEFT_OUT_TYPES: ReadonlySet<ContentType> = new Set([
+  ...MCP_OMITTED_TYPES,
+  ...MCP_HELD_TYPES,
+]);
+
+/**
+ * contentCatalog() as the MCP tools describe it: Wi-Fi without its
+ * enterprise fields, and without MCP_OMITTED_TYPES and MCP_HELD_TYPES.
+ */
+export function mcpContentCatalog() {
+  return contentCatalog()
+    .filter((entry) => !MCP_LEFT_OUT_TYPES.has(entry.type))
+    .map((entry) =>
+      entry.type === "wifi"
+        ? {
+            ...entry,
+            fields: entry.fields
+              .filter((field) => !ENTERPRISE_WIFI_FIELDS.has(field.name))
+              .map((field) =>
+                field.values
+                  ? {
+                      ...field,
+                      values: field.values.filter(
+                        (value) => value !== ENTERPRISE_WIFI_ENCRYPTION,
+                      ),
+                    }
+                  : field,
+              ),
+          }
+        : entry,
+    );
 }
 
 /** One line per type: `wifi (WiFi): ssid*, password, encryption=WPA|WEP|nopass|SAE|WPA2-EAP, hidden, …` */
 export function contentFieldGuide(): string {
-  return CONTENT_TYPE_IDS.map((type) => {
-    const fields = CONTENT_FIELDS[type]
-      .map(
-        (field) =>
-          `${field.name}${field.required ? "*" : ""}${
-            field.values ? `=${field.values.join("|")}` : ""
-          }${field.kind === "boolean" ? " (true/false)" : ""}`,
-      )
-      .join(", ");
-    return `${type} (${contentTypeLabel(type)}): ${fields}`;
-  }).join("\n");
+  return CONTENT_TYPE_IDS.filter((type) => !MCP_OMITTED_TYPES.has(type))
+    .map((type) => {
+      const fields = CONTENT_FIELDS[type]
+        .map(
+          (field) =>
+            `${field.name}${field.required ? "*" : ""}${
+              field.values ? `=${field.values.join("|")}` : ""
+            }${field.kind === "boolean" ? " (true/false)" : ""}`,
+        )
+        .join(", ");
+      return `${type} (${contentTypeLabel(type)}): ${fields}`;
+    })
+    .join("\n");
 }
 
 const ALL_FIELD_NAMES = [
@@ -447,6 +512,44 @@ const FIELD_DESCRIPTIONS: Record<string, string> = {
   formUrl: "Google Form URL",
   productUrl: "Product page URL",
   bookingUrl: "Cal.com booking URL",
+  // Added 2026-12-21 (devices & security)
+  smdpAddress:
+    "SM-DP+ address, a host name like smdp.example.com (esim, editor only)",
+  matchingId: "Matching ID from the operator, may be empty (esim, editor only)",
+  oid: "SM-DP+ OID, dotted digits (esim, editor only)",
+  confirmationCode:
+    "The operator gives a confirmation code to type during download (esim, editor only)",
+  activationCode: "A whole activation code, LPA:1$... (esim, editor only)",
+  issuer: "Service name (totp, editor only)",
+  secret: "Base32 secret key (totp, editor only)",
+  otpType: "totp (default) or hotp (totp, editor only)",
+  algorithm: "SHA1 (default), SHA256 or SHA512 (totp, editor only)",
+  digits: "6 (default) or 8 (totp, editor only)",
+  period: "Seconds a code lasts, default 30 (totp, editor only)",
+  counter: "Starting counter for hotp (totp, editor only)",
+  vendorId: "Matter vendor ID in hex, e.g. FFF1 (matter)",
+  productId: "Matter product ID in hex, e.g. 8000 (matter)",
+  discriminator: "Matter discriminator, 0 to 4095 (matter)",
+  passcode:
+    "Matter setup passcode, 8 digits; 0, repeated digits, 12345678 and 87654321 aren't allowed (matter)",
+  flow: "How pairing starts: 0 standard (default), 1 user action, 2 custom (matter)",
+  discoveryBle: "Found over Bluetooth LE (matter)",
+  discoverySoftAp: "Found over its own Wi-Fi access point (matter)",
+  discoveryOnNetwork: "Found on the IP network it's already on (matter)",
+  setupCode: "A whole Matter setup code, MT:... (matter)",
+  publicKey: "The device's DPP bootstrapping public key, base64 DER (wifi-dpp)",
+  mac: "The device's MAC address (wifi-dpp)",
+  channels: "Channels it listens on, class/channel like 81/1,6,11 (wifi-dpp)",
+  info: "Information such as a serial number, no ';' (wifi-dpp)",
+  version: "DPP version 1, 2 or 3 (wifi-dpp)",
+  host: "The device's IP address, for Easy Connect over TCP (wifi-dpp)",
+  broadcastName: "Broadcast name, 4 to 32 characters (bluetooth-audio)",
+  broadcastCode:
+    "Broadcast code (the stream's password), 4 to 16 bytes (bluetooth-audio)",
+  addressType: "0 public, 1 random static (bluetooth-audio, with address)",
+  broadcastId: "3-byte Broadcast ID in hex, e.g. DE51E9 (bluetooth-audio)",
+  standardQuality: "The stream offers standard quality (bluetooth-audio)",
+  highQuality: "The stream offers high quality (bluetooth-audio)",
 };
 
 /**
@@ -469,13 +572,24 @@ const MCP_FIELD_DESCRIPTIONS: Record<string, string> = {
   accountNumber: "Bank account number (vietqr)",
 };
 
+/**
+ * Shared fields' wording for the device types, for the in-app AI designer
+ * only, so design_qr's pinned definition keeps its words (MCP_HELD_TYPES).
+ */
+const DEVICE_FIELD_DESCRIPTIONS: Record<string, string> = {
+  address:
+    "Contact street address, or a crypto wallet address; the transmitter's public or static random Bluetooth address, 12 hex digits (bluetooth-audio)",
+  uri: "Spotify URI or URL; a whole Wi-Fi Easy Connect URI, DPP:...;; (wifi-dpp)",
+};
+
 function buildContentInputSchema(
   descriptions: Record<string, string>,
   without: ReadonlySet<string> = new Set(),
+  types: readonly ContentType[] = CONTENT_TYPE_IDS,
 ): z.ZodType<ContentInput> {
   return z.object({
     type: z
-      .enum(CONTENT_TYPE_IDS)
+      .enum(types as [ContentType, ...ContentType[]])
       .describe("What the code opens. Fields per type are in the description."),
     ...Object.fromEntries(
       ALL_FIELD_NAMES.filter((name) => !without.has(name)).map((name) => [
@@ -493,15 +607,22 @@ function buildContentInputSchema(
  * Flat on purpose: no unions or records, so every model provider's tool
  * schema format accepts it. Each type's own schema validates it after.
  */
-export const contentInputSchema = buildContentInputSchema(FIELD_DESCRIPTIONS);
+export const contentInputSchema = buildContentInputSchema(
+  { ...FIELD_DESCRIPTIONS, ...DEVICE_FIELD_DESCRIPTIONS },
+  // The AI designer doesn't ask for 2FA keys or eSIM codes either.
+  MCP_OMITTED_FIELDS,
+  CONTENT_TYPE_IDS.filter((type) => !MCP_OMITTED_TYPES.has(type)),
+);
 
 /**
  * The same, as the MCP tools (design_qr) describe it: MCP_FIELD_DESCRIPTIONS,
- * and no enterprise Wi-Fi fields (ENTERPRISE_WIFI_FIELDS).
+ * no enterprise Wi-Fi fields (ENTERPRISE_WIFI_FIELDS), and none of the types
+ * or fields of MCP_OMITTED_TYPES and MCP_HELD_TYPES.
  */
 export const mcpContentInputSchema = buildContentInputSchema(
   { ...FIELD_DESCRIPTIONS, ...MCP_FIELD_DESCRIPTIONS },
-  ENTERPRISE_WIFI_FIELDS,
+  new Set([...ENTERPRISE_WIFI_FIELDS, ...fieldsOnlyIn(MCP_LEFT_OUT_TYPES)]),
+  CONTENT_TYPE_IDS.filter((type) => !MCP_LEFT_OUT_TYPES.has(type)),
 );
 
 export type ContentInput = { type: ContentType } & Record<
@@ -605,6 +726,16 @@ export function describeContent(content: QRContentConfig): string {
         return content.name ?? "";
       case "swish":
         return "";
+      // Added 2026-12-21: never the secret, the code or the passcode
+      case "totp":
+        return content.issuer ?? "";
+      case "esim":
+      case "matter":
+        return "";
+      case "wifi-dpp":
+        return content.info ?? "";
+      case "bluetooth-audio":
+        return content.broadcastName;
       case "paynow":
         return content.name ?? "";
       case "promptpay":

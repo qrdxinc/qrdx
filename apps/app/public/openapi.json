@@ -966,6 +966,11 @@
                           "updatedAt": "2026-01-05T09:30:00.000Z",
                           "organizationId": null,
                           "preciseLocation": false,
+                          "linkPreview": {
+                            "title": "Spring menu",
+                            "description": "Seasonal dishes, served until June",
+                            "image": "https://example.com/spring-menu.png"
+                          },
                           "frozen": false
                         }
                       ],
@@ -1178,6 +1183,11 @@
                         "updatedAt": "2026-01-05T09:30:00.000Z",
                         "organizationId": null,
                         "preciseLocation": false,
+                        "linkPreview": {
+                          "title": "Spring menu",
+                          "description": "Seasonal dishes, served until June",
+                          "image": "https://example.com/spring-menu.png"
+                        },
                         "frozen": false
                       }
                     }
@@ -1212,6 +1222,11 @@
                           "updatedAt": "2026-01-05T09:30:00.000Z",
                           "organizationId": null,
                           "preciseLocation": false,
+                          "linkPreview": {
+                            "title": "Spring menu",
+                            "description": "Seasonal dishes, served until June",
+                            "image": "https://example.com/spring-menu.png"
+                          },
                           "frozen": false
                         }
                       ]
@@ -1375,6 +1390,11 @@
                         "updatedAt": "2026-01-05T09:30:00.000Z",
                         "organizationId": null,
                         "preciseLocation": false,
+                        "linkPreview": {
+                          "title": "Spring menu",
+                          "description": "Seasonal dishes, served until June",
+                          "image": "https://example.com/spring-menu.png"
+                        },
                         "frozen": false
                       }
                     }
@@ -1415,7 +1435,7 @@
             "oauth2": ["codes:write"]
           }
         ],
-        "description": "Changes a code's destination, title, design, domain or back-half, switches what it opens, or archives it.\n\nSend only the fields to change. `archived: true` stops redirects and frees a plan slot; `false` restores the code. The destination, title and design stay editable on every plan, with one exception: a code whose `frozen` is true (its workspace moved to Free with more active codes than Free includes) answers `402 CODE_FROZEN` to every change but `archived` (pausing and resuming in the dashboard still work), until the workspace upgrades, archives down to the limit or keeps this code instead of another.\n\nTo change what a printed code opens, send `kind`. `\"kind\": \"page\"` with `page` makes a hosted page from a template (or from the `content` you send) and points the code at it; with `pageId` it opens a page the workspace already has, such as one it opened before. `\"kind\": \"redirect\"` with `destinationUrl` makes it a website link again. The short link, scans, design and link controls stay. A page the code stops opening stays in the workspace, and counts toward the plan's hosted pages until it's deleted. Routing, A/B tests, UTM parameters and conversion tracking only apply to website links, and tracking pixels only to hosted pages: they're kept and apply again after switching back.\n\n`preciseLocation: true` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](https://qrdx.dev/docs/precise-location).\n\n**Scope:** `codes:write`, for API keys and OAuth tokens alike.",
+        "description": "Changes a code's destination, title, design, domain or back-half, switches what it opens, or archives it.\n\nSend only the fields to change. `archived: true` stops redirects and frees a plan slot; `false` restores the code. The destination, title and design stay editable on every plan, with one exception: a code whose `frozen` is true (its workspace moved to Free with more active codes than Free includes) answers `402 CODE_FROZEN` to every change but `archived` (pausing and resuming in the dashboard still work), until the workspace upgrades, archives down to the limit or keeps this code instead of another.\n\nTo change what a printed code opens, send `kind`. `\"kind\": \"page\"` with `page` makes a hosted page from a template (or from the `content` you send) and points the code at it; with `pageId` it opens a page the workspace already has, such as one it opened before. `\"kind\": \"redirect\"` with `destinationUrl` makes it a website link again. The short link, scans, design and link controls stay. A page the code stops opening stays in the workspace, and counts toward the plan's hosted pages until it's deleted. Routing, A/B tests, UTM parameters and conversion tracking only apply to website links, and tracking pixels only to hosted pages: they're kept and apply again after switching back.\n\n`preciseLocation: true` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](https://qrdx.dev/docs/precise-location).\n\n`linkPreview` sets the card chat and social apps show when the short link is shared (title up to 70 characters, description up to 200, an https image link); `null` clears it. See [Link previews](https://qrdx.dev/docs/link-previews).\n\n**Scope:** `codes:write`, for API keys and OAuth tokens alike.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1518,6 +1538,11 @@
                         "updatedAt": "2026-01-05T09:30:00.000Z",
                         "organizationId": null,
                         "preciseLocation": false,
+                        "linkPreview": {
+                          "title": "Spring menu",
+                          "description": "Seasonal dishes, served until June",
+                          "image": "https://example.com/spring-menu.png"
+                        },
                         "frozen": false
                       }
                     }
@@ -6778,6 +6803,32 @@
             "type": "boolean",
             "description": "Whether the code asks scanners for their precise location (Pro and Business; off by default)"
           },
+          "linkPreview": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "description": "The card's title",
+                    "type": ["string", "null"]
+                  },
+                  "description": {
+                    "description": "The card's description",
+                    "type": ["string", "null"]
+                  },
+                  "image": {
+                    "description": "The card's image link",
+                    "type": ["string", "null"]
+                  }
+                },
+                "required": ["title", "description", "image"]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The card chat and social apps show when the short link is shared, served to their link-preview bots only; null when the code has none (the apps then show the destination's own preview)"
+          },
           "frozen": {
             "type": "boolean",
             "description": "Frozen over a Free limit: the code keeps redirecting and recording scans (`scanCount` and `lastScannedAt` stay current), but PATCH answers `402 CODE_FROZEN` for every change except `archived` (pausing and resuming in the dashboard still work), and so does `GET /v1/codes/{id}/scans`, until the workspace upgrades, archives down to the limit or keeps this code instead of another"
@@ -6804,6 +6855,7 @@
           "updatedAt",
           "organizationId",
           "preciseLocation",
+          "linkPreview",
           "frozen"
         ],
         "description": "A dynamic QR code"
@@ -6877,6 +6929,56 @@
               {
                 "type": "string",
                 "description": "A custom back-half for the short link, such as spring-menu (Pro and Business)"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "linkPreview": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "description": "The card's title, up to 70 characters",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 70
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "description": {
+                    "description": "The card's description, up to 200 characters",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "image": {
+                    "description": "The card's image: a full https:// link to a public image, such as an uploaded file's link. 1200×630 JPEG or PNG works best.",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2048
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The card chat and social apps (Slack, WhatsApp, X, LinkedIn and others) show when the short link is shared: title, description and image. People who open the link still go straight to the destination. null clears it."
               },
               {
                 "type": "null"
@@ -7013,6 +7115,56 @@
           "slug": {
             "type": "string",
             "description": "A custom back-half for the short link, such as spring-menu (Pro and Business)"
+          },
+          "linkPreview": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "description": "The card's title, up to 70 characters",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 70
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "description": {
+                    "description": "The card's description, up to 200 characters",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "image": {
+                    "description": "The card's image: a full https:// link to a public image, such as an uploaded file's link. 1200×630 JPEG or PNG works best.",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2048
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The card chat and social apps (Slack, WhatsApp, X, LinkedIn and others) show when the short link is shared: title, description and image. People who open the link still go straight to the destination. null clears it."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "archived": {
             "type": "boolean"

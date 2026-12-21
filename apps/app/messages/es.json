@@ -236,7 +236,7 @@
       "start": "Prueba Pro gratis durante {days, number} días",
       "note": "Se necesita una tarjeta. Después de la prueba, Pro cuesta {interval, select, year {{price} al año} other {{price} al mes}} salvo que canceles en Manage billing antes de que termine, y recibirás un correo de recordatorio {reminderDays, number} días antes.",
       "noteNoPrice": "Se necesita una tarjeta. Después de la prueba, se cobra el precio de Pro salvo que canceles en Manage billing antes de que termine, y recibirás un correo de recordatorio {reminderDays, number} días antes.",
-      "whenItEnds": "El arte con IA y el chat con IA se mantienen en la cuota de Gratis durante la prueba. Si cancelas, pasas a Gratis y tus códigos siguen redirigiendo; desde el {freezeFromDate}, los códigos que superen el límite de Gratis quedan congelados hasta que mejores tu plan o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas mejorar tu plan.",
+      "whenItEnds": "El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba. Si cancelas, pasas a Gratis y tus códigos siguen redirigiendo; los códigos que superen el límite de Gratis quedan congelados hasta que actualices o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas actualizar.",
       "started": "Tu prueba de Pro dura hasta el {date}. Después, {interval, select, year {{price} al año} other {{price} al mes}}, salvo que canceles en Manage billing antes.",
       "errors": {
         "alreadyUsed": "Esta cuenta ya ha tenido una prueba gratuita, una vista previa de Pro o una suscripción, así que no puede iniciar una prueba. Aún puedes mejorar a Pro.",
@@ -248,7 +248,7 @@
       },
       "preview": {
         "note": "No hace falta tarjeta y no se cobra nada cuando termina. Si te quedas en Pro después, son {month} al mes o {year} al año.",
-        "whenItEnds": "Cuando termine la vista previa pasarás al plan Gratis y tus códigos seguirán redirigiendo; a partir del {freezeFromDate}, los códigos que superen el límite del plan Gratis quedarán congelados hasta que mejores el plan o elijas cuáles conservar: seguirán registrando escaneos, y para verlos necesitas mejorar el plan. El arte con IA y el chat con IA se mantienen en el cupo del plan Gratis durante la vista previa.",
+        "whenItEnds": "Cuando termine la vista previa pasarás a Gratis y tus códigos seguirán redirigiendo; los códigos que superen el límite de Gratis quedan congelados hasta que actualices o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas actualizar. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la vista previa.",
         "started": "Tu prueba de Pro está activa hasta el {date}.",
         "errors": {
           "alreadyUsed": "Ya usaste tu prueba de Pro.",
@@ -7308,7 +7308,7 @@
           "link": "Enlace",
           "hostedPage": "Página alojada",
           "usedLimitPagesValue": "{used, number} / {limit, number} páginas ({value})",
-          "yourPlanIncludesLimitHosted": "Tu plan incluye {limit, number} páginas alojadas. Las páginas existentes siguen funcionando.",
+          "yourPlanIncludesLimitHosted": "Tu plan incluye {limit, plural, one {# página alojada} other {# páginas alojadas}}. Las páginas existentes siguen funcionando.",
           "upgradeForUnlimited": "Mejora para tener ilimitadas",
           "nameOptionalOnlyYouSee": "Nombre <span>(opcional, solo tú lo ves)</span>",
           "upgrade": "Mejorar",
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Prueba Pro",
               "endsOn": "Termina el {date}.",
-              "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites de Gratis. A partir del {freezeFromDate}, si tienes más códigos activos de los que incluye Gratis cuando termine, solo esa cantidad seguirá siendo editable, con sus analíticas, y el resto quedará congelado, igual que cuando termina un plan de pago: seguirán registrando escaneos, y para ver esos escaneos hay que mejorar el plan. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
+              "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites del plan Gratis. Si al terminar tienes más códigos activos de los que incluye Gratis, solo ese número seguirá siendo editable, con sus analíticas, y el resto quedará congelado, como cuando termina un plan de pago: seguirán registrando escaneos, y para ver esos escaneos hace falta mejorar de plan. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
               "buyToKeep": "Para conservar Pro después, cómpralo aquí."
             },
             "teamPlan": "El plan de este espacio de trabajo procede de la suscripción de un propietario o de un miembro de facturación.",

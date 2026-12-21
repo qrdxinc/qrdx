@@ -109,6 +109,22 @@ class CodeDomain(TypedDict):
     verified: bool
 
 
+class LinkPreview(TypedDict, total=False):
+    """The card chat and social apps show when a code's short link is shared.
+
+    Served to their link-preview bots only: people still go straight to the
+    destination. A key left out or None is left off the card. The API always
+    answers all three keys.
+    """
+
+    title: str | None
+    """Up to 70 characters."""
+    description: str | None
+    """Up to 200 characters."""
+    image: str | None
+    """A full https:// link to a public image; 1200x630 JPEG or PNG works best."""
+
+
 class Code(TypedDict):
     """A dynamic code."""
 
@@ -132,6 +148,7 @@ class Code(TypedDict):
     updatedAt: str
     organizationId: str | None
     preciseLocation: bool
+    linkPreview: LinkPreview | None
     frozen: bool
 
 
@@ -163,6 +180,7 @@ class CodeInput(_CodeInput, total=False):
     style: Style | None
     domainId: str | None
     slug: str | None
+    linkPreview: LinkPreview | None
 
 
 class Deleted(TypedDict):

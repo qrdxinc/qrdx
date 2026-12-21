@@ -69,7 +69,7 @@ const HOME_SLOTS: [Slot[], Slot[]][] = [
   ],
   [
     ["type-snapchat", "type-threads", "logo-qrdx", "type-attendance"],
-    ["type-etsy", "type-google-drive", "page-apps", "type-dubsh"],
+    ["type-etsy", "type-google-drive", "page-apps", "type-bluetooth-audio"],
   ],
   [
     ["type-calcom:tall", "type-amazon:wide", "page-event", "print"],

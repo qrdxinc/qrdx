@@ -1,6 +1,7 @@
 // The effective date of the freeze (lib/freeze/rule.ts) reaches copy from
-// the one constant: MDX reads {facts.freezeFromDate}, and the app's strings
-// take {freezeFromDate}. No English string may write the date by hand.
+// the one constant: MDX reads {facts.freezeFromDate}. The offer's strings no
+// longer name it: the date has passed, so "from 15 December 2026" under a
+// button read as a mistake. No English string may write the date by hand.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -26,13 +27,13 @@ describe("the freeze's effective date in copy", () => {
     expect(literal.map(([key]) => key)).toEqual([]);
   });
 
-  it("reaches the app's strings as {freezeFromDate}", () => {
+  it("is left out of the offer's strings now that it has passed", () => {
     const byKey = new Map(strings(en));
     for (const key of [
       "nav.proPreview.whenItEnds",
       "app.dashboard.settings.usage.page.proPreview.whenItEnds",
     ]) {
-      expect(byKey.get(key), key).toContain("{freezeFromDate}");
+      expect(byKey.get(key), key).not.toContain("{freezeFromDate}");
     }
   });
 });

@@ -149,6 +149,23 @@ public sealed class OperationsTests
     }
 
     [Fact]
+    public async Task Link_previews_are_sent_on_create_and_update_and_null_removes_one()
+    {
+        var mock = new MockApi();
+        using var client = MockApi.Client(mock);
+        var preview = new LinkPreview { Title = "Menu", Image = "https://example.com/card.png" };
+
+        await client.Codes.CreateAsync(new CodeInput { DestinationUrl = "https://example.com", LinkPreview = preview }, cancellationToken: Ct);
+        await client.Codes.UpdateAsync("cmc1code", new CodeUpdate { LinkPreview = preview }, Ct);
+        await client.Codes.UpdateAsync("cmc1code", new CodeUpdate { LinkPreview = null }, Ct);
+
+        var requests = mock.Requests;
+        Assert.Equal("""{"destinationUrl":"https://example.com","linkPreview":{"title":"Menu","image":"https://example.com/card.png"}}""", requests[0].Body);
+        Assert.Equal("""{"linkPreview":{"title":"Menu","description":null,"image":"https://example.com/card.png"}}""", requests[1].Body);
+        Assert.Equal("""{"linkPreview":null}""", requests[2].Body);
+    }
+
+    [Fact]
     public async Task An_update_with_nothing_to_change_fails_before_sending()
     {
         var mock = new MockApi();

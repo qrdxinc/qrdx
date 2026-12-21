@@ -69,6 +69,7 @@ import {
 } from "@/lib/qr-api/style";
 import { CONTENT_FIELDS } from "@/lib/qr-design/content";
 import { styleEngineOptions } from "@/lib/qr-design/engine-options";
+import { holdsSecret } from "@/lib/secret-payloads";
 import type { ContentType, QRContentConfig } from "@/types/qr-content";
 import type { ThemeStyles } from "@/types/theme";
 
@@ -251,6 +252,8 @@ export const LEFT_OUT = {
   longContent: "Content over 2,048 characters (the image API's limit)",
   privateContent:
     "Your content (image URLs reach a server, so only web addresses go in)",
+  secretContent:
+    "Your 2FA key or eSIM code (an assistant would send it on to a server, so the sample stands in)",
 } as const;
 
 const shapeLeftOut = (part: "dot" | "eye" | "eye center", value: string) =>
@@ -1111,8 +1114,14 @@ export function mcpSnippet(input: SnippetInput): Snippet {
     }),
   );
 
+  // A credential never goes in arguments an assistant sends on.
+  const secret = holdsSecret(input.contentType, input.value);
+  if (secret) notes.add(LEFT_OUT.secretContent);
   return {
-    code: formatJson({ content: mcpContent(input), style: design }),
+    code: formatJson({
+      content: secret ? { type: "url", url: SAMPLE_VALUE } : mcpContent(input),
+      style: design,
+    }),
     omitted: notes.list,
   };
 }

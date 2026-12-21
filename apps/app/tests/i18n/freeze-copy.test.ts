@@ -26,12 +26,12 @@ const docs = (file: string) =>
   readFileSync(join(__dirname, "../../../docs/content/docs", file), "utf8");
 
 describe("the Pro preview's copy", () => {
-  it("says a preview that ends counts as a move to Free, with the date", () => {
+  it("says a preview that ends counts as a move to Free, without a start date now that it has passed", () => {
     for (const key of [
       "app.dashboard.settings.usage.page.proPreview.whenItEnds",
       "nav.proPreview.whenItEnds",
     ]) {
-      expect(at(key), key).toContain("{freezeFromDate}");
+      expect(at(key), key).not.toContain("{freezeFromDate}");
       expect(at(key), key).toMatch(/frozen/);
     }
     expect(at("emails.proPreviewEnding.overLimit")).toMatch(/frozen/);

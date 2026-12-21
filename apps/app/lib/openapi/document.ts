@@ -522,6 +522,11 @@ const exampleCode = {
   updatedAt: EXAMPLE_TIME,
   organizationId: null,
   preciseLocation: false,
+  linkPreview: {
+    title: "Spring menu",
+    description: "Seasonal dishes, served until June",
+    image: "https://example.com/spring-menu.png",
+  },
   frozen: false,
 };
 
@@ -1033,7 +1038,9 @@ Send only the fields to change. \`archived: true\` stops redirects and frees a p
 
 To change what a printed code opens, send \`kind\`. \`"kind": "page"\` with \`page\` makes a hosted page from a template (or from the \`content\` you send) and points the code at it; with \`pageId\` it opens a page the workspace already has, such as one it opened before. \`"kind": "redirect"\` with \`destinationUrl\` makes it a website link again. The short link, scans, design and link controls stay. A page the code stops opening stays in the workspace, and counts toward the plan's hosted pages until it's deleted. Routing, A/B tests, UTM parameters and conversion tracking only apply to website links, and tracking pixels only to hosted pages: they're kept and apply again after switching back.
 
-\`preciseLocation: true\` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](${docs("precise-location")}).`,
+\`preciseLocation: true\` asks scanners for their precise location (Pro and Business), see [Precise location and geofencing](${docs("precise-location")}).
+
+\`linkPreview\` sets the card chat and social apps show when the short link is shared (title up to 70 characters, description up to 200, an https image link); \`null\` clears it. See [Link previews](${docs("link-previews")}).`,
         requestBody: {
           required: true,
           content: {

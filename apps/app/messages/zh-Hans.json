@@ -236,7 +236,7 @@
       "start": "免费试用 Pro {days, number} 天",
       "note": "需要绑定银行卡。试用结束后，Pro 将按{interval, select, year {每年 {price}} other {每月 {price}}}收费，除非您在试用结束前于“Manage billing”中取消；到期前 {reminderDays, number} 天，您会收到一封提醒邮件。",
       "noteNoPrice": "需要绑定银行卡。试用结束后，将收取 Pro 的费用，除非您在试用结束前于“Manage billing”中取消；到期前 {reminderDays, number} 天，您会收到一封提醒邮件。",
-      "whenItEnds": "试用期间，AI 绘图和 AI 对话仅享有免费版的额度。如果你取消，将转为免费版，你的二维码仍会继续跳转；从 {freezeFromDate} 起，超出免费版上限的二维码将被冻结，直到你升级或选择要保留的二维码为止。这些二维码仍会记录扫描，但查看这些扫描需要升级。",
+      "whenItEnds": "试用期间，AI 绘图和 AI 对话保持免费版额度。如果你取消，将转为免费版，你的二维码会继续跳转；超出免费版上限的二维码会被冻结，直到你升级或选择保留哪些二维码：它们仍会记录扫描，但查看这些扫描记录需要升级。",
       "started": "您的 Pro 试用将持续到 {date}。之后按{interval, select, year {每年 {price}} other {每月 {price}}}收费，除非您在此之前于“Manage billing”中取消。",
       "errors": {
         "alreadyUsed": "此账户已使用过免费试用、Pro 预览或订阅，因此无法开始试用。您仍可以升级到 Pro。",
@@ -248,7 +248,7 @@
       },
       "preview": {
         "note": "无需银行卡，结束时也不会扣费。如果之后继续使用 Pro，则为每月 {month} 或每年 {year}。",
-        "whenItEnds": "预览结束后，你将切换到免费版，你的二维码会继续跳转；从 {freezeFromDate} 起，超出免费版上限的二维码会被冻结，直到你升级或选择要保留的二维码：它们仍会记录扫描，但查看这些扫描数据需要升级。预览期间，AI 绘图和 AI 对话仍沿用免费版的额度。",
+        "whenItEnds": "预览结束后，你将转为免费版，你的二维码会继续跳转；超出免费版上限的二维码会被冻结，直到你升级或选择保留哪些二维码：它们仍会记录扫描，但查看这些扫描记录需要升级。预览期间，AI 绘图和 AI 对话保持免费版额度。",
         "started": "你的 Pro 试用有效期至 {date}。",
         "errors": {
           "alreadyUsed": "你已经使用过 Pro 试用。",
@@ -7308,7 +7308,7 @@
           "link": "链接",
           "hostedPage": "托管页面",
           "usedLimitPagesValue": "{used, number} / {limit, number} 个页面（{value}）",
-          "yourPlanIncludesLimitHosted": "你的套餐包含 {limit, number} 个托管页面。现有页面仍可正常使用。",
+          "yourPlanIncludesLimitHosted": "您的套餐包含 {limit, plural, other {# 个托管页面}}。现有页面可继续使用。",
           "upgradeForUnlimited": "升级以获得无限量",
           "nameOptionalOnlyYouSee": "名称 <span>（可选，仅你可见）</span>",
           "upgrade": "升级",
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Pro 试用",
               "endsOn": "结束于 {date}。",
-              "whenItEnds": "试用结束后，您的二维码仍会继续跳转，新增内容将重新计入免费版的限额。从 {freezeFromDate} 起，如果试用结束时您的活跃二维码数量超过免费版所含数量，则只有相应数量的二维码保持可编辑并保留其数据分析，其余二维码将被冻结，与付费套餐结束时相同：它们仍会记录扫描，但需升级后才能查看这些扫描。试用期间，AI 绘图和 AI 对话仍维持免费版的额度。",
+              "whenItEnds": "试用结束后，你的二维码会继续跳转，新建的内容将重新计入免费版的限额。如果试用结束时你的活跃二维码数量超过免费版包含的数量，则只有对应数量的二维码仍可编辑并保留其分析数据，其余的会被冻结，与付费方案到期时一样：它们仍会记录扫描，但查看这些扫描数据需要升级。试用期间，AI 绘图和 AI 对话的额度与免费版相同。",
               "buyToKeep": "如需在试用结束后继续使用 Pro，请在此购买。"
             },
             "teamPlan": "此工作区的方案取决于所有者或账单成员的订阅。",

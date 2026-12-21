@@ -12,6 +12,7 @@ use Qrdx\Model\Code;
 use Qrdx\Model\CodeSummary;
 use Qrdx\Model\Deleted;
 use Qrdx\Model\Hook;
+use Qrdx\Model\LinkPreview;
 use Qrdx\Model\ScanEvent;
 use Qrdx\Tests\Support\OpenApi;
 
@@ -118,6 +119,17 @@ final class OperationsTest extends TestCase
 
         $client->codes->update('cm5code0spring0menu00001', kind: 'page', page: ['type' => 'links', 'title' => 'Spring menu']);
         self::assertSame(['kind' => 'page', 'page' => ['type' => 'links', 'title' => 'Spring menu']], $this->lastBody());
+
+        self::assertEquals(new LinkPreview('Spring menu', 'Seasonal dishes, served until June', 'https://example.com/spring-menu.png'), $created->linkPreview);
+        $preview = new LinkPreview('Spring menu', image: 'https://example.com/card.png');
+        $client->codes->create('https://example.com/menu', linkPreview: $preview);
+        self::assertSame(['destinationUrl' => 'https://example.com/menu', 'linkPreview' => ['title' => 'Spring menu', 'description' => null, 'image' => 'https://example.com/card.png']], $this->lastBody());
+        $client->codes->createMany([['destinationUrl' => 'https://example.com/a', 'linkPreview' => $preview]]);
+        self::assertSame([['destinationUrl' => 'https://example.com/a', 'linkPreview' => $preview->toArray()]], $this->lastBody());
+        $client->codes->update('cm5code0spring0menu00001', linkPreview: $preview);
+        self::assertSame(['linkPreview' => $preview->toArray()], $this->lastBody());
+        $client->codes->update('cm5code0spring0menu00001', linkPreview: null);
+        self::assertSame(['linkPreview' => null], $this->lastBody(), 'null removes the preview');
 
         $deleted = $client->codes->delete('cm5code0spring0menu00001');
         self::assertEquals(new Deleted('cm5code0spring0menu00001', true), $deleted);

@@ -7,17 +7,22 @@ import {
   Calendar1 as CalendarDays,
   CalendarAdd as CalendarPlus,
   Personalcard as Contact,
+  Cpu,
   Import as Download,
   Eye,
   EyeSlash as EyeOff,
+  HomeWifi,
   Link2,
   type Icon as LucideIcon,
   Sms as Mail,
   Location as MapPin,
   MessageSquare,
+  Music,
   Box as Package,
   Call as Phone,
   SearchNormal1 as Search,
+  ShieldTick,
+  Simcard,
   Text as Type,
   Video,
   Wallet,
@@ -30,6 +35,7 @@ import { parseLinkUrl, playgroundHref } from "@/lib/playground-links";
 import { OpenButton } from "./confirm-open";
 import { formatLabel } from "./detector";
 import { downloadText, fileSlug } from "./download";
+import { keepInHistory } from "./history";
 import { LinkPreview } from "./link-preview";
 import {
   type CalendarEvent,
@@ -55,6 +61,12 @@ export const KIND_ICONS: Record<ScanKind, LucideIcon> = {
   gs1: Package,
   product: Barcode,
   text: Type,
+  // Added 2026-12-21 (devices & security)
+  esim: Simcard,
+  otp: ShieldTick,
+  matter: HomeWifi,
+  dpp: Cpu,
+  audio: Music,
 };
 
 const PAYMENT_NAMES: Record<PaymentScheme, string> = {
@@ -637,6 +649,198 @@ function Details({ parsed }: { parsed: ParsedScan }) {
           </div>
         </div>
       );
+    // Added 2026-12-21 (devices & security)
+    case "esim":
+      return (
+        <div className="flex flex-col gap-3">
+          <FieldList
+            fields={[
+              {
+                label: t("smdpAddress"),
+                value: parsed.smdpAddress,
+                mono: true,
+              },
+              ...(parsed.matchingId
+                ? [
+                    {
+                      label: t("matchingId"),
+                      value: parsed.matchingId,
+                      mono: true,
+                    },
+                  ]
+                : []),
+              ...(parsed.oid
+                ? [{ label: t("smdpOid"), value: parsed.oid, mono: true }]
+                : []),
+              ...(parsed.confirmationCode
+                ? [
+                    {
+                      label: t("confirmationCode"),
+                      value: t("confirmationCodeAsked"),
+                    },
+                  ]
+                : []),
+            ]}
+          />
+          <p className="text-muted-foreground text-xs">{t("esimHow")}</p>
+        </div>
+      );
+    case "otp":
+      return (
+        <div className="flex flex-col gap-3">
+          <FieldList
+            fields={[
+              ...(parsed.issuer
+                ? [{ label: t("service"), value: parsed.issuer }]
+                : []),
+              { label: t("account"), value: parsed.account },
+              {
+                label: t("otpCodes"),
+                value:
+                  parsed.otpType === "hotp"
+                    ? t("otpCounted", {
+                        digits: parsed.digits,
+                        counter: parsed.counter ?? "0",
+                        algorithm: parsed.algorithm,
+                      })
+                    : t("otpTimed", {
+                        digits: parsed.digits,
+                        period: parsed.period ?? "30",
+                        algorithm: parsed.algorithm,
+                      }),
+              },
+            ]}
+          />
+          <p className="text-muted-foreground text-xs">{t("otpHow")}</p>
+        </div>
+      );
+    case "matter": {
+      const hex = (id: number) =>
+        id.toString(16).toUpperCase().padStart(4, "0");
+      const found = [
+        parsed.discovery & 2 ? "Bluetooth LE" : null,
+        parsed.discovery & 1 ? "Wi-Fi (SoftAP)" : null,
+        parsed.discovery & 4 ? t("ipNetwork") : null,
+      ].filter(Boolean);
+      return (
+        <div className="flex flex-col gap-3">
+          <FieldList
+            fields={[
+              {
+                label: t("vendorProduct"),
+                value: `${hex(parsed.vendorId)} / ${hex(parsed.productId)}`,
+                mono: true,
+              },
+              {
+                label: t("discriminator"),
+                value: String(parsed.discriminator),
+                mono: true,
+              },
+              ...(found.length > 0
+                ? [{ label: t("foundOver"), value: found.join(", ") }]
+                : []),
+              {
+                label: t("manualCode"),
+                value: parsed.manualCode.replace(
+                  /^(\d{4})(\d{3})(\d{4})/,
+                  "$1-$2-$3",
+                ),
+                mono: true,
+              },
+            ]}
+          />
+          <p className="text-muted-foreground text-xs">{t("matterHow")}</p>
+          <div>
+            <CopyButton label={t("copyManualCode")} value={parsed.manualCode} />
+          </div>
+        </div>
+      );
+    }
+    case "dpp":
+      return (
+        <div className="flex flex-col gap-3">
+          <FieldList
+            fields={[
+              ...(parsed.info
+                ? [{ label: t("information"), value: parsed.info }]
+                : []),
+              ...(parsed.mac
+                ? [{ label: t("macAddress"), value: parsed.mac, mono: true }]
+                : []),
+              ...(parsed.channels
+                ? [
+                    {
+                      label: t("channels"),
+                      value: parsed.channels,
+                      mono: true,
+                    },
+                  ]
+                : []),
+              ...(parsed.version
+                ? [{ label: t("dppVersion"), value: parsed.version }]
+                : []),
+              ...(parsed.host
+                ? [{ label: t("ipAddress"), value: parsed.host, mono: true }]
+                : []),
+              ...(parsed.curve
+                ? [{ label: t("publicKey"), value: parsed.curve }]
+                : []),
+            ]}
+          />
+          <p className="text-muted-foreground text-xs">{t("dppHow")}</p>
+        </div>
+      );
+    case "audio":
+      return (
+        <div className="flex flex-col gap-3">
+          <FieldList
+            fields={[
+              { label: t("broadcastName"), value: parsed.name },
+              ...(parsed.code
+                ? [
+                    {
+                      label: t("broadcastCode"),
+                      value: parsed.code,
+                      mono: true,
+                    },
+                  ]
+                : []),
+              ...(parsed.address
+                ? [
+                    {
+                      label: t("transmitter"),
+                      value: parsed.address,
+                      mono: true,
+                    },
+                  ]
+                : []),
+              ...(parsed.broadcastId
+                ? [
+                    {
+                      label: t("broadcastId"),
+                      value: parsed.broadcastId,
+                      mono: true,
+                    },
+                  ]
+                : []),
+              ...(parsed.standardQuality || parsed.highQuality
+                ? [
+                    {
+                      label: t("quality"),
+                      value: [
+                        parsed.standardQuality ? t("qualityStandard") : null,
+                        parsed.highQuality ? t("qualityHigh") : null,
+                      ]
+                        .filter(Boolean)
+                        .join(", "),
+                    },
+                  ]
+                : []),
+            ]}
+          />
+          <p className="text-muted-foreground text-xs">{t("audioHow")}</p>
+        </div>
+      );
     case "text":
       return (
         <div className="flex flex-col gap-3">
@@ -681,7 +885,13 @@ export function ResultCard({
         )}
       </header>
       <Details parsed={parsed} />
-      {parsed.kind !== "text" && (
+      {!keepInHistory({ value }) && (
+        <p className="text-muted-foreground text-xs">
+          {t("result.notSavedCredential")}
+        </p>
+      )}
+      {/* A 2FA code's raw text is its secret key: never on screen. */}
+      {parsed.kind !== "text" && parsed.kind !== "otp" && (
         <details className="text-sm">
           <summary className="text-muted-foreground cursor-pointer">
             {t("result.raw")}

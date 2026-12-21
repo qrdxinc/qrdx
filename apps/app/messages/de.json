@@ -236,7 +236,7 @@
       "start": "Pro {days, number} Tage kostenlos testen",
       "note": "Eine Karte ist erforderlich. Nach der Testphase kostet Pro {interval, select, year {{price} pro Jahr} other {{price} pro Monat}}, es sei denn, du kündigst vor dem Ende unter „Abrechnung verwalten“. {reminderDays, number} Tage vorher bekommst du eine Erinnerungs-E-Mail.",
       "noteNoPrice": "Eine Karte ist erforderlich. Nach der Testphase wird der Preis für Pro abgebucht, es sei denn, du kündigst vor dem Ende unter „Abrechnung verwalten“. {reminderDays, number} Tage vorher bekommst du eine Erinnerungs-E-Mail.",
-      "whenItEnds": "KI-Art und KI-Chat bleiben während der Testphase im Rahmen des Kostenlos-Kontingents. Wenn du kündigst, wechselst du zu Kostenlos und deine Codes leiten weiter; ab dem {freezeFromDate} werden Codes über dem Limit von Kostenlos eingefroren, bis du upgradest oder auswählst, welche du behalten willst: Sie zeichnen weiterhin Scans auf, und um diese Scans zu sehen, brauchst du ein Upgrade.",
+      "whenItEnds": "KI-Kunst und KI-Chat bleiben während der Testphase im Kontingent von Kostenlos. Wenn du kündigst, wechselst du zu Kostenlos und deine Codes leiten weiterhin weiter; Codes über dem Limit von Kostenlos sind eingefroren, bis du upgradest oder auswählst, welche du behalten möchtest: Sie erfassen weiterhin Scans, und um diese Scans zu sehen, brauchst du ein Upgrade.",
       "started": "Deine Pro-Testphase läuft bis zum {date}. Danach kostet es {interval, select, year {{price} pro Jahr} other {{price} pro Monat}}, es sei denn, du kündigst vorher unter „Abrechnung verwalten“.",
       "errors": {
         "alreadyUsed": "Dieses Konto hatte bereits eine kostenlose Testphase, eine Pro-Vorschau oder ein Abo und kann daher keine Testphase starten. Du kannst aber weiterhin auf Pro upgraden.",
@@ -248,7 +248,7 @@
       },
       "preview": {
         "note": "Keine Karte nötig, und am Ende wird nichts abgebucht. Wenn du danach bei Pro bleibst, kostet es {month} im Monat oder {year} im Jahr.",
-        "whenItEnds": "Wenn die Vorschau endet, wechselst du zu Kostenlos und deine Codes leiten weiter. Ab {freezeFromDate} werden Codes über dem Limit von Kostenlos eingefroren, bis du upgradest oder auswählst, welche du behalten möchtest: Sie zeichnen weiterhin Scans auf, aber um diese Scans zu sehen, brauchst du ein Upgrade. KI-Kunst und KI-Chat bleiben während der Vorschau im Kontingent von Kostenlos.",
+        "whenItEnds": "Wenn die Vorschau endet, wechselst du zu Kostenlos und deine Codes leiten weiterhin weiter; Codes über dem Limit von Kostenlos sind eingefroren, bis du upgradest oder auswählst, welche du behalten möchtest: Sie erfassen weiterhin Scans, und um diese Scans zu sehen, brauchst du ein Upgrade. KI-Kunst und KI-Chat bleiben während der Vorschau im Kontingent von Kostenlos.",
         "started": "Deine Pro-Vorschau läuft bis {date}.",
         "errors": {
           "alreadyUsed": "Du hast deine Pro-Vorschau schon genutzt.",
@@ -7308,7 +7308,7 @@
           "link": "Link",
           "hostedPage": "Gehostete Seite",
           "usedLimitPagesValue": "{used, number} / {limit, number} Seiten ({value})",
-          "yourPlanIncludesLimitHosted": "Dein Tarif enthält {limit, number} gehostete Seiten. Bestehende Seiten funktionieren weiter.",
+          "yourPlanIncludesLimitHosted": "Dein Tarif enthält {limit, plural, one {# gehostete Seite} other {# gehostete Seiten}}. Bestehende Seiten funktionieren weiterhin.",
           "upgradeForUnlimited": "Upgrade für unbegrenzt",
           "nameOptionalOnlyYouSee": "Name <span>(optional, nur für dich sichtbar)</span>",
           "upgrade": "Upgrade",
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Pro-Test",
               "endsOn": "Endet am {date}.",
-              "whenItEnds": "Wenn sie endet, leiten deine Codes weiter und Neues zählt wieder auf die Limits von Kostenlos. Hast du bei Ende mehr aktive Codes, als Kostenlos enthält, bleiben ab {freezeFromDate} nur so viele bearbeitbar, samt Analysen, und die übrigen werden eingefroren, wie wenn ein bezahlter Tarif endet: Sie erfassen weiter Scans, und zum Ansehen dieser Scans ist ein Upgrade nötig. KI-Kunst und KI-Chat bleiben während der Testphase beim Kontingent von Kostenlos.",
+              "whenItEnds": "Wenn sie endet, leiten deine Codes weiter und neue Inhalte zählen wieder auf die Limits von Kostenlos. Hast du dann mehr aktive Codes, als Kostenlos enthält, bleiben nur so viele bearbeitbar, samt ihrer Analytics, und die übrigen sind eingefroren, wie wenn ein bezahlter Plan endet: Sie erfassen weiterhin Scans, aber um diese Scans zu sehen, brauchst du ein Upgrade. KI-Kunst und KI-Chat bleiben während der Testphase beim Kontingent von Kostenlos.",
               "buyToKeep": "Um Pro danach zu behalten, kaufe es hier."
             },
             "teamPlan": "Der Tarif dieses Workspaces stammt vom Abo eines Inhabers oder Abrechnungsmitglieds.",

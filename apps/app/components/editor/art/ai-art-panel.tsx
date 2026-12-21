@@ -386,6 +386,14 @@ function EncodesNote({
       </div>
     );
   }
+  if (issue === "secret") {
+    return (
+      <p className={cn(box, "text-muted-foreground")} role="status">
+        <InfoCircle aria-hidden className="mt-px size-4 shrink-0" />
+        {t("aiArtSkipsSecrets")}
+      </p>
+    );
+  }
   if (issue === "too-long") {
     return (
       <p className={cn(box, "text-muted-foreground")} role="status">

@@ -2,6 +2,7 @@
 // Pure (no DOM), so it runs in tests and on the server alike.
 
 import { vietQrBank } from "@/lib/vietqr-banks";
+import { parseBluetoothAudio } from "@/utils/bluetooth-audio";
 import { base58CheckDecode, XRPL_ALPHABET } from "@/utils/crypto-checksums";
 import {
   evmNetwork,
@@ -9,6 +10,10 @@ import {
   lightningRequest,
 } from "@/utils/crypto-payments";
 import { emvTemplate, parseEmvPayload } from "@/utils/emv-qr";
+import { parseEsimActivationCode } from "@/utils/esim-activation";
+import { matterManualCode, parseMatterQr } from "@/utils/matter-setup";
+import { parseOtpauth } from "@/utils/otpauth";
+import { dppKeyCurve, parseDppUri } from "@/utils/wifi-dpp";
 
 export interface Field {
   label: string;
@@ -121,6 +126,52 @@ export type ParsedScan =
     }
   | { kind: "gs1"; data: Gs1Data }
   | { kind: "product"; code: string; checkDigitValid: boolean | null }
+  // Added 2026-12-21 (devices & security). A 2FA key's secret is never
+  // part of what the scanner shows.
+  | {
+      kind: "esim";
+      smdpAddress: string;
+      matchingId: string;
+      oid?: string;
+      confirmationCode: boolean;
+    }
+  | {
+      kind: "otp";
+      otpType: string;
+      issuer?: string;
+      account: string;
+      algorithm: string;
+      digits: string;
+      period?: string;
+      counter?: string;
+    }
+  | {
+      kind: "matter";
+      vendorId: number;
+      productId: number;
+      discriminator: number;
+      flow: number;
+      discovery: number;
+      manualCode: string;
+    }
+  | {
+      kind: "dpp";
+      mac?: string;
+      channels?: string;
+      info?: string;
+      version?: string;
+      host?: string;
+      curve: string | null;
+    }
+  | {
+      kind: "audio";
+      name: string;
+      code?: string;
+      address?: string;
+      broadcastId?: string;
+      standardQuality: boolean;
+      highQuality: boolean;
+    }
   | { kind: "text"; text: string };
 
 export type ScanKind = ParsedScan["kind"];
@@ -138,6 +189,11 @@ export const KIND_LABELS: Record<ScanKind, string> = {
   payment: "Payment",
   gs1: "GS1 product data",
   product: "Product barcode",
+  esim: "eSIM",
+  otp: "2FA account",
+  matter: "Matter device",
+  dpp: "Wi-Fi Easy Connect",
+  audio: "Bluetooth audio broadcast",
   text: "Text",
 };
 
@@ -178,6 +234,9 @@ export function parseScan(raw: string, format?: string): ParsedScan {
     return parseEvent(value) ?? text(raw);
   }
   if (lower.startsWith("geo:")) return parseGeo(value) ?? text(raw);
+  // Added 2026-12-21 (devices & security)
+  const device = parseDevice(value, lower);
+  if (device) return device;
   // Added 2026-11-22 (links)
   const faceTime = /^facetime(-audio)?:(?:\/\/)?(.+)$/i.exec(value);
   if (faceTime) {
@@ -1671,5 +1730,94 @@ export function summarizeScan(parsed: ParsedScan): string {
       return parsed.code;
     case "text":
       return parsed.text;
+    // Added 2026-12-21 (devices & security); never a 2FA key.
+    case "esim":
+      return parsed.smdpAddress;
+    case "otp":
+      return parsed.issuer
+        ? `${parsed.issuer} · ${parsed.account}`
+        : parsed.account;
+    case "matter":
+      return parsed.manualCode;
+    case "dpp":
+      return parsed.info ?? parsed.mac ?? "";
+    case "audio":
+      return parsed.name;
   }
+}
+
+// ─── Added 2026-12-21 (devices & security) ─────────────────────────────────
+
+/** eSIM, 2FA, Matter, Wi-Fi Easy Connect and Bluetooth audio codes. */
+function parseDevice(value: string, lower: string): ParsedScan | null {
+  if (lower.startsWith("lpa:")) {
+    const parts = parseEsimActivationCode(value);
+    return parts
+      ? {
+          kind: "esim",
+          smdpAddress: parts.smdpAddress,
+          matchingId: parts.matchingId,
+          ...(parts.oid && { oid: parts.oid }),
+          confirmationCode: parts.confirmationCode,
+        }
+      : null;
+  }
+  if (lower.startsWith("otpauth://")) {
+    const otp = parseOtpauth(value);
+    if (!otp) return null;
+    return {
+      kind: "otp",
+      otpType: otp.otpType === "hotp" ? "hotp" : "totp",
+      ...(otp.issuer && { issuer: otp.issuer }),
+      account: otp.account,
+      algorithm: otp.algorithm ?? "SHA1",
+      digits: otp.digits ?? "6",
+      ...(otp.otpType === "hotp"
+        ? otp.counter !== undefined && { counter: otp.counter }
+        : { period: otp.period ?? "30" }),
+    };
+  }
+  if (lower.startsWith("mt:")) {
+    const payload = parseMatterQr(value);
+    return payload
+      ? {
+          kind: "matter",
+          vendorId: payload.vendorId,
+          productId: payload.productId,
+          discriminator: payload.discriminator,
+          flow: payload.flow,
+          discovery: payload.discovery,
+          manualCode: matterManualCode(payload),
+        }
+      : null;
+  }
+  if (value.startsWith("DPP:")) {
+    const fields = parseDppUri(value);
+    return fields
+      ? {
+          kind: "dpp",
+          ...(fields.mac && { mac: fields.mac }),
+          ...(fields.channels && { channels: fields.channels }),
+          ...(fields.info && { info: fields.info }),
+          ...(fields.version && { version: fields.version }),
+          ...(fields.host && { host: fields.host }),
+          curve: dppKeyCurve(fields.publicKey),
+        }
+      : null;
+  }
+  if (lower.startsWith("bluetooth:")) {
+    const audio = parseBluetoothAudio(value);
+    return audio
+      ? {
+          kind: "audio",
+          name: audio.broadcastName,
+          ...(audio.broadcastCode && { code: audio.broadcastCode }),
+          ...(audio.address && { address: audio.address }),
+          ...(audio.broadcastId && { broadcastId: audio.broadcastId }),
+          standardQuality: audio.standardQuality,
+          highQuality: audio.highQuality,
+        }
+      : null;
+  }
+  return null;
 }

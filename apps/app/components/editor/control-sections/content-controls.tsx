@@ -15,6 +15,7 @@ import {
   BitcoinCashForm,
   BitcoinForm,
   BlueskyForm,
+  BluetoothAudioForm,
   CalcomForm,
   CalendarEventForm,
   CardanoForm,
@@ -24,6 +25,7 @@ import {
   DogecoinForm,
   DubshForm,
   EmailForm,
+  EsimForm,
   EthereumForm,
   EtsyForm,
   FacebookForm,
@@ -40,6 +42,7 @@ import {
   LitecoinForm,
   MapsForm,
   MastodonForm,
+  MatterForm,
   MeCardForm,
   MoneroForm,
   PayNowForm,
@@ -65,6 +68,7 @@ import {
   ThreadsForm,
   TikTokForm,
   TonForm,
+  TotpForm,
   TronForm,
   TwitchForm,
   TwitterForm,
@@ -75,6 +79,7 @@ import {
   VietQrForm,
   WazeForm,
   WhatsAppForm,
+  WifiDppForm,
   WifiForm,
   XrpForm,
   YouTubeForm,
@@ -165,6 +170,12 @@ export const FORMS: Record<ContentType, React.ComponentType> = {
   ...LINK_TYPE_FORM_COMPONENTS,
   // Added 2026-11-25
   "calendar-event": CalendarEventForm,
+  // Added 2026-12-21 (devices & security)
+  esim: EsimForm,
+  totp: TotpForm,
+  matter: MatterForm,
+  "wifi-dpp": WifiDppForm,
+  "bluetooth-audio": BluetoothAudioForm,
 };
 
 const QUICK_STYLE_COUNT = 8;

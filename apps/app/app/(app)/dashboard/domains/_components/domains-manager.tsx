@@ -62,6 +62,7 @@ import type {
 import type { ConnectReturn } from "@/lib/domain-connect/return";
 import { dateTimeFormat } from "@/lib/i18n/intl-locale";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
+import { AppLinksSection } from "./app-links-section";
 import { DnsRecords } from "./dns-records";
 
 const NO_OFFERS: DomainConnectOffers = {};
@@ -109,6 +110,7 @@ function DomainCard({
   offer,
   onVerify,
   onRemove,
+  onAppLinksSaved,
 }: {
   domain: CustomDomainView;
   canManage: boolean;
@@ -119,6 +121,7 @@ function DomainCard({
   offer: DomainConnectOffer | null;
   onVerify: () => void;
   onRemove: () => void;
+  onAppLinksSaved: () => void;
 }) {
   const locale = useLocale();
   const t = useTranslations("app.dashboard.domains.domainsManager");
@@ -244,6 +247,10 @@ function DomainCard({
           )}
         </div>
       </div>
+      {/* iOS and Android app links (lib/app-links): verified domains only. */}
+      {canManage && domain.verified && (
+        <AppLinksSection domain={domain} onSaved={onAppLinksSaved} />
+      )}
     </li>
   );
 }
@@ -408,6 +415,7 @@ export function DomainsManager({
           domain={domain}
           key={domain.id}
           offer={offers[domain.id] ?? null}
+          onAppLinksSaved={() => router.refresh()}
           onRemove={() => setRemoving(domain)}
           onVerify={() => verify(domain)}
           verifying={busyId === domain.id}

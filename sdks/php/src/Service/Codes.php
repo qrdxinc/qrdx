@@ -12,6 +12,7 @@ use Qrdx\Internal\Transport;
 use Qrdx\Model\Code;
 use Qrdx\Model\CodeSummary;
 use Qrdx\Model\Deleted;
+use Qrdx\Model\LinkPreview;
 use Qrdx\Model\ScanAnalytics;
 use Qrdx\Model\ScanEvent;
 use Qrdx\Omit;
@@ -69,6 +70,7 @@ final readonly class Codes
      * of creating a second one.
      *
      * @param array<string, mixed>|null $style the design, in the API's JSON shape (a theme's or the editor's style)
+     * @param LinkPreview|null $linkPreview the card chat and social apps show when the short link is shared
      */
     public function create(
         string $destinationUrl,
@@ -77,6 +79,7 @@ final readonly class Codes
         ?string $domainId = null,
         ?string $slug = null,
         ?string $idempotencyKey = null,
+        ?LinkPreview $linkPreview = null,
     ): Code {
         $body = array_filter(
             [
@@ -85,6 +88,7 @@ final readonly class Codes
                 'style' => $style === null ? null : Request::object($style),
                 'domainId' => $domainId,
                 'slug' => $slug,
+                'linkPreview' => $linkPreview?->toArray(),
             ],
             static fn(mixed $value): bool => $value !== null,
         );
@@ -96,7 +100,7 @@ final readonly class Codes
      * Creates up to 1,000 codes in one request, all or nothing (Pro). The
      * codes come back in the order sent.
      *
-     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null}> $codes
+     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null, linkPreview?: LinkPreview|array<string, string|null>|null}> $codes
      *
      * @return list<Code>
      */
@@ -111,7 +115,7 @@ final readonly class Codes
      * instead of a full Code, so a large batch answers faster and stays under
      * the 4 MB a response can carry. get() returns a code in full.
      *
-     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null}> $codes
+     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null, linkPreview?: LinkPreview|array<string, string|null>|null}> $codes
      *
      * @return list<CodeSummary>
      */
@@ -121,7 +125,7 @@ final readonly class Codes
     }
 
     /**
-     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null}> $codes
+     * @param list<array{destinationUrl: string, title?: string|null, style?: array<string, mixed>|null, domainId?: string|null, slug?: string|null, linkPreview?: LinkPreview|array<string, string|null>|null}> $codes
      *
      * @return list<array<string, mixed>>
      */
@@ -134,6 +138,9 @@ final readonly class Codes
         foreach ($codes as $row) {
             if (isset($row['style'])) {
                 $row['style'] = Request::object($row['style']);
+            }
+            if (($row['linkPreview'] ?? null) instanceof LinkPreview) {
+                $row['linkPreview'] = $row['linkPreview']->toArray();
             }
             $rows[] = $row;
         }
@@ -150,12 +157,13 @@ final readonly class Codes
 
     /**
      * Changes a code (PATCH /codes/{id}). Only the arguments you pass are
-     * sent; null clears the title or the custom domain.
+     * sent; null clears the title, the custom domain or the link preview.
      *
      * @param array<string, mixed>|Omit $style the whole new design
      * @param string|Omit $kind "redirect" or "page"
      * @param string|Omit $pageId with kind "page": one of the workspace's hosted pages
      * @param array{type: string, variantId?: string|null, title?: string|null, content?: mixed}|Omit $page with kind "page": a new hosted page from a template
+     * @param LinkPreview|Omit|null $linkPreview the card chat and social apps show when the short link is shared: replaces the whole card
      */
     public function update(
         string $id,
@@ -169,6 +177,7 @@ final readonly class Codes
         string|Omit $pageId = Omit::Field,
         array|Omit $page = Omit::Field,
         bool|Omit $preciseLocation = Omit::Field,
+        LinkPreview|Omit|null $linkPreview = Omit::Field,
     ): Code {
         $fields = array_filter(
             [
@@ -182,6 +191,7 @@ final readonly class Codes
                 'pageId' => $pageId,
                 'page' => $page,
                 'preciseLocation' => $preciseLocation,
+                'linkPreview' => $linkPreview instanceof LinkPreview ? $linkPreview->toArray() : $linkPreview,
             ],
             static fn(mixed $value): bool => $value !== Omit::Field,
         );

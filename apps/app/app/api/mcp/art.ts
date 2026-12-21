@@ -30,6 +30,7 @@ import {
   ENTERPRISE_WIFI_REFUSAL,
   isEnterpriseWifiPayload,
 } from "./enterprise-wifi";
+import { isSecretPayload, SECRET_CONTENT_REFUSAL } from "./secret-content";
 
 // The MCP server's AI art tool: generate_ai_art makes one image, like
 // POST /v1/art, on the monthly AI art allowance of the API key's workspace.
@@ -187,6 +188,10 @@ export function registerArtTools(server: McpServer) {
       // A person's Wi-Fi sign-in typed out as text (./enterprise-wifi.ts).
       if (input.text !== undefined && isEnterpriseWifiPayload(input.text)) {
         return { isError: true, content: [text(ENTERPRISE_WIFI_REFUSAL)] };
+      }
+      // A 2FA key or an eSIM code (./secret-content.ts).
+      if (input.text !== undefined && isSecretPayload(input.text)) {
+        return { isError: true, content: [text(SECRET_CONTENT_REFUSAL)] };
       }
       try {
         // Before the key, so a server without AI art uses none of the quota.

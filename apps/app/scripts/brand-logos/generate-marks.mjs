@@ -26,6 +26,7 @@ export const UI_SLUGS = [
   "bitcoin",
   "bitcoincash",
   "bluesky",
+  "bluetooth",
   "bookingdotcom",
   "buymeacoffee",
   "caldotcom",

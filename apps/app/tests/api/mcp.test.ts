@@ -5,6 +5,10 @@
 // requests; the rendered codes are decoded back to check what they encode.
 import { describe, expect, it, vi } from "vitest";
 import {
+  buildDevicePayload,
+  devicePayloadSchema,
+} from "@/app/api/mcp/payloads";
+import {
   decodeQR,
   rasterizeSvg,
 } from "../../../../packages/qrdx/tests/support/raster";
@@ -293,6 +297,46 @@ describe("MCP over Streamable HTTP", () => {
     expect(geo.message?.result.content[0]?.text).toMatch(
       /^geo:48\.8584,2\.2945/,
     );
+  });
+
+  it("builds device payloads from each standard's own example, and never takes a credential", () => {
+    // qr_payload_device is held out of the tool list (./tools.ts) until the
+    // app directories' review clears; its builder is ready and checked here.
+    const build = (input: unknown) =>
+      buildDevicePayload(devicePayloadSchema.parse(input));
+    // Matter Core §5.1.3's test vector.
+    expect(
+      build({
+        kind: "matter",
+        vendorId: "FFF1",
+        productId: "8001",
+        discriminator: "3840",
+        passcode: "20202021",
+        discoveryOnNetwork: true,
+      }),
+    ).toEqual({ ok: true, value: "MT:-24J0AFN00KA0648G00" });
+    const dpp = build({
+      kind: "wifi-dpp",
+      channels: "81/1",
+      publicKey:
+        "MDkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDIgADDmtXPzmajuzLOtw4R/LkHN3pM+HLlA91zaJlyxP56sc=",
+    });
+    expect(dpp.ok && dpp.value).toMatch(/^DPP:C:81\/1;K:MDkw.+;;$/);
+    expect(build({ kind: "bluetooth-audio", broadcastName: "Hockey" })).toEqual(
+      { ok: true, value: "BLUETOOTH:UUID:184F;BN:SG9ja2V5;;" },
+    );
+    expect(
+      build({
+        kind: "matter",
+        vendorId: "FFF1",
+        productId: "8001",
+        discriminator: "3840",
+        passcode: "12345678",
+      }).ok,
+    ).toBe(false);
+    for (const kind of ["totp", "esim"]) {
+      expect(devicePayloadSchema.safeParse({ kind }).success, kind).toBe(false);
+    }
   });
 
   it("design_qr validates content, repairs the style to Great and returns JSON, PNG and SVG", async () => {

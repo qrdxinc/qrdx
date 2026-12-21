@@ -323,7 +323,7 @@ describe("the copy", () => {
     expect(en.nav.proPreview.note).toContain("{price}");
     expect(en.nav.proPreview.whenItEnds).toContain("you move to Free");
     expect(en.nav.proPreview.whenItEnds).toContain("codes keep redirecting");
-    expect(en.nav.proPreview.whenItEnds).toContain("{freezeFromDate}");
+    expect(en.nav.proPreview.whenItEnds).not.toContain("{freezeFromDate}");
     expect(en.nav.proPreview.whenItEnds).toContain("frozen");
     expect(en.nav.proPreview.whenItEnds).toContain("choose which to keep");
     expect(en.nav.proPreview.whenItEnds).toContain("stay at Free's allowance");
@@ -349,7 +349,7 @@ describe("the copy", () => {
     // the ones over Free's limit frozen until an upgrade or a choice.
     expect(whenItEnds).toContain("you move to Free");
     expect(whenItEnds).toContain("codes keep redirecting");
-    expect(whenItEnds).toContain("{freezeFromDate}");
+    expect(whenItEnds).not.toContain("{freezeFromDate}");
     expect(whenItEnds).toContain("codes over Free's limit are frozen");
     expect(whenItEnds).toContain("until you upgrade or choose which to keep");
     expect(whenItEnds).toContain("keep recording scans");

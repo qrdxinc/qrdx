@@ -26,6 +26,12 @@ import { snapshotCodeVersion } from "@/lib/code-versions";
 import { HttpError } from "@/lib/error-response";
 import { isFeatureAvailable } from "@/lib/feature-availability";
 import { assertNotFrozen } from "@/lib/freeze/server";
+import {
+  type LinkPreview,
+  linkPreviewSchema,
+  normalizeLinkPreview,
+  parseLinkPreview,
+} from "@/lib/link-preview/shared";
 import { baseUrl } from "@/lib/metadata";
 import { assertCan } from "@/lib/permissions-server";
 import {
@@ -91,6 +97,8 @@ export interface CodeMarketingSettings {
   routing: RoutingConfig | null;
   utm: UtmConfig | null;
   pixels: PixelConfig | null;
+  /** The card chat and social apps' link-preview bots get (lib/link-preview) */
+  linkPreview: LinkPreview | null;
   /** For the conversion snippet */
   origin: string;
 }
@@ -218,6 +226,7 @@ const codeColumns = {
   routing: qrCode.routing,
   utm: qrCode.utm,
   pixels: qrCode.pixels,
+  linkPreview: qrCode.linkPreview,
   // Frozen over a Free limit (lib/freeze): no setting of it changes.
   frozenAt: qrCode.frozenAt,
 };
@@ -267,6 +276,7 @@ async function toSettings(
     routing: parseRoutingConfig(row.routing),
     utm: parseUtmConfig(row.utm),
     pixels: parsePixelConfig(row.pixels),
+    linkPreview: parseLinkPreview(row.linkPreview),
     origin: baseUrl.origin,
   };
 }
@@ -399,7 +409,10 @@ async function saveColumn(
   scope: ActiveScope,
   row: CodeRow,
   values: Partial<
-    Pick<typeof qrCode.$inferInsert, "routing" | "utm" | "pixels" | "isActive">
+    Pick<
+      typeof qrCode.$inferInsert,
+      "routing" | "utm" | "pixels" | "linkPreview" | "isActive"
+    >
   >,
 ): Promise<CodeMarketingSettings> {
   // Frozen over a Free limit (lib/freeze): routing, UTM and pixels stay.
@@ -570,6 +583,29 @@ export async function saveCodePreciseLocation(input: {
       pixels: withPreciseLocation(previous, enabled),
     });
   });
+}
+
+/**
+ * The card link-preview bots get for the short link (lib/link-preview): on
+ * every plan, for whoever may edit the code. null, or all fields empty,
+ * removes it.
+ */
+export async function saveCodeLinkPreview(
+  input: { id: string; linkPreview: unknown },
+  pageLocale?: string,
+): Promise<MarketingActionResult<CodeMarketingSettings>> {
+  return run(
+    "saveCodeLinkPreview",
+    async (scope) => {
+      await enforceSaveLimit(scope.userId);
+      const row = await loadCode(scope, input.id);
+      const parsed = parse(linkPreviewSchema.nullable(), input.linkPreview);
+      return saveColumn(scope, row, {
+        linkPreview: normalizeLinkPreview(parsed),
+      });
+    },
+    { pageLocale },
+  );
 }
 
 // ─── Rule tester ─────────────────────────────────────────────────────────────

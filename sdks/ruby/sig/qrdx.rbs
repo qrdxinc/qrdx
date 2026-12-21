@@ -4,6 +4,7 @@ module Qrdx
 
   # A design: the API's camelCase keys, or snake_case Symbols and Strings
   type style = Hash[String | Symbol, untyped]
+  type link_preview = Hash[String | Symbol, String?] | LinkPreview
 
   type seconds = Float | Integer
 
@@ -318,7 +319,7 @@ module Qrdx
     def each: (?status: String?, ?q: String?, ?page_size: Integer) { (Code) -> void } -> void
             | (?status: String?, ?q: String?, ?page_size: Integer) -> Enumerator[Code, void]
 
-    def create: (destination_url: String, ?title: String?, ?style: style?, ?domain_id: String?, ?slug: String?, ?idempotency_key: String?) -> Code
+    def create: (destination_url: String, ?title: String?, ?style: style?, ?domain_id: String?, ?slug: String?, ?link_preview: link_preview?, ?idempotency_key: String?) -> Code
 
     def create_many: (Array[Hash[String | Symbol, untyped]] codes, ?idempotency_key: String?) -> Array[Code]
 
@@ -326,7 +327,7 @@ module Qrdx
 
     def get: (String id) -> Code
 
-    def update: (String id, ?destination_url: String, ?title: String?, ?style: style, ?domain_id: String?, ?slug: String, ?archived: bool, ?kind: String, ?page_id: String, ?page: Hash[String | Symbol, untyped], ?precise_location: bool) -> Code
+    def update: (String id, ?destination_url: String, ?title: String?, ?style: style, ?domain_id: String?, ?slug: String, ?archived: bool, ?kind: String, ?page_id: String, ?page: Hash[String | Symbol, untyped], ?precise_location: bool, ?link_preview: link_preview?) -> Code
 
     def delete: (String id) -> Deleted
 
@@ -342,6 +343,8 @@ module Qrdx
     def create_headers: (String? idempotency_key, bool minimal) -> Hash[String, String?]
 
     def code_row: (untyped code) -> Hash[String, untyped]
+
+    def link_preview_of: (untyped preview) -> untyped
   end
 
   class Aliases < Resource

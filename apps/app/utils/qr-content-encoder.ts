@@ -54,6 +54,8 @@ import type {
   YouTubeContent,
   ZoomContent,
 } from "@/types/qr-content";
+// Added 2026-12-21 (devices & security)
+import { bluetoothAudioIssue, encodeBluetoothAudio } from "./bluetooth-audio";
 // Added 2026-11-25
 import { calendarEventIssue, encodeCalendarEvent } from "./calendar-event";
 import {
@@ -77,9 +79,12 @@ import {
   xrpIssue,
 } from "./crypto-payments";
 import { czechSpdIssue, encodeCzechSpd } from "./czech-spd";
+import { encodeEsim, esimIssue } from "./esim-activation";
 import { encodeLinkType, isLinkTypeContent, linkTypeIssue } from "./link-types";
+import { encodeMatter, matterIssue } from "./matter-setup";
 // Added 2026-11-22 (payments)
 import { encodeMeCard, meCardIssue } from "./mecard";
+import { encodeTotp, totpIssue } from "./otpauth";
 import {
   encodeKhqr,
   encodePayNow,
@@ -96,6 +101,7 @@ import {
 } from "./payment-qr-codes";
 import { encodeSwish, swishIssue } from "./swish";
 import { encodeSwissQrBill, swissQrBillContentIssue } from "./swiss-qr-bill";
+import { encodeWifiDpp, wifiDppIssue } from "./wifi-dpp";
 
 /** Largest payload a QR code holds (version 40-L, byte mode). */
 export const MAX_QR_PAYLOAD_BYTES = 2953;
@@ -1545,6 +1551,17 @@ export function encodeQRContent(content: QRContentConfig | null): string {
     // Added 2026-11-25
     case "calendar-event":
       return encodeCalendarEvent(content);
+    // Added 2026-12-21 (devices & security)
+    case "esim":
+      return encodeEsim(content);
+    case "totp":
+      return encodeTotp(content);
+    case "matter":
+      return encodeMatter(content);
+    case "wifi-dpp":
+      return encodeWifiDpp(content);
+    case "bluetooth-audio":
+      return encodeBluetoothAudio(content);
     default:
       return "";
   }
@@ -1939,6 +1956,17 @@ function validateFields(content: QRContentConfig): Validation {
     // Added 2026-11-25
     case "calendar-event":
       return fromIssue(calendarEventIssue(content));
+    // Added 2026-12-21 (devices & security)
+    case "esim":
+      return fromIssue(esimIssue(content));
+    case "totp":
+      return fromIssue(totpIssue(content));
+    case "matter":
+      return fromIssue(matterIssue(content));
+    case "wifi-dpp":
+      return fromIssue(wifiDppIssue(content));
+    case "bluetooth-audio":
+      return fromIssue(bluetoothAudioIssue(content));
 
     default:
       return { valid: false, error: "Unknown content type" };

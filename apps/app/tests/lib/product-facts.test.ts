@@ -135,6 +135,7 @@ describe("PRODUCT_FACTS", () => {
       // lib/free-plan-limits.ts, PLAN_LIMITS.free
       freeDynamicCodes: 3,
       freeHostedPages: 1,
+      freeHostedPagesNoun: "page",
       // lib/plan-allowances.ts, PLAN_LIMITS.*.apiRequestsPerDay and aiArtPerMonth
       freeApiRequestsPerDay: "1,000",
       proApiRequestsPerDay: "10,000",

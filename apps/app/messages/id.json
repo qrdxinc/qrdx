@@ -236,7 +236,7 @@
       "start": "Coba Pro gratis selama {days, number} hari",
       "note": "Diperlukan kartu. Setelah masa uji coba, Pro dikenai biaya {interval, select, year {{price} per tahun} other {{price} per bulan}} kecuali Anda membatalkannya di Manage billing sebelum masa uji coba berakhir, dan Anda akan menerima email pengingat {reminderDays, number} hari sebelumnya.",
       "noteNoPrice": "Diperlukan kartu. Setelah masa uji coba, harga Pro akan ditagihkan kecuali Anda membatalkannya di Manage billing sebelum masa uji coba berakhir, dan Anda akan menerima email pengingat {reminderDays, number} hari sebelumnya.",
-      "whenItEnds": "Seni AI dan chat AI tetap pada jatah paket Gratis selama masa uji coba. Jika Anda membatalkan, Anda beralih ke Gratis dan kode Anda tetap mengarahkan ulang; mulai {freezeFromDate}, kode yang melebihi batas paket Gratis akan dibekukan sampai Anda upgrade atau memilih kode mana yang dipertahankan: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu Anda perlu upgrade.",
+      "whenItEnds": "Seni AI dan obrolan AI tetap pada jatah paket Gratis selama masa uji coba. Jika Anda membatalkan, Anda beralih ke Gratis dan kode Anda tetap dialihkan; kode yang melebihi batas Gratis dibekukan sampai Anda meningkatkan paket atau memilih kode yang dipertahankan: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu Anda perlu meningkatkan paket.",
       "started": "Uji coba Pro Anda berlaku hingga {date}. Setelah itu {interval, select, year {{price} per tahun} other {{price} per bulan}}, kecuali Anda membatalkannya di Manage billing sebelum itu.",
       "errors": {
         "alreadyUsed": "Akun ini pernah memakai uji coba gratis, pratinjau Pro, atau langganan, sehingga tidak dapat memulai uji coba. Anda tetap dapat upgrade ke Pro.",
@@ -248,7 +248,7 @@
       },
       "preview": {
         "note": "Tidak perlu kartu, dan tidak ada biaya saat berakhir. Jika Anda tetap di Pro setelahnya, biayanya {month} per bulan atau {year} per tahun.",
-        "whenItEnds": "Saat pratinjau berakhir, Anda beralih ke Gratis dan kode Anda tetap dialihkan; mulai {freezeFromDate}, kode yang melebihi batas paket Gratis dibekukan sampai Anda meningkatkan paket atau memilih kode mana yang dipertahankan: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu Anda perlu meningkatkan paket. Seni AI dan obrolan AI tetap pada jatah paket Gratis selama pratinjau.",
+        "whenItEnds": "Saat masa pratinjau berakhir, Anda beralih ke Gratis dan kode Anda tetap dialihkan; kode yang melebihi batas Gratis dibekukan sampai Anda meningkatkan paket atau memilih kode yang dipertahankan: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu Anda perlu meningkatkan paket. Seni AI dan obrolan AI tetap pada jatah paket Gratis selama masa pratinjau.",
         "started": "Pratinjau Pro Anda aktif hingga {date}.",
         "errors": {
           "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
@@ -7308,7 +7308,7 @@
           "link": "Tautan",
           "hostedPage": "Halaman yang di-hosting",
           "usedLimitPagesValue": "{used, number} / {limit, number} halaman ({value})",
-          "yourPlanIncludesLimitHosted": "Paket Anda mencakup {limit, number} halaman yang di-hosting. Halaman yang ada tetap berfungsi.",
+          "yourPlanIncludesLimitHosted": "Paket Anda mencakup {limit, plural, other {# halaman yang di-hosting}}. Halaman yang sudah ada tetap berfungsi.",
           "upgradeForUnlimited": "Upgrade untuk tanpa batas",
           "nameOptionalOnlyYouSee": "Nama <span>(opsional, hanya Anda yang melihatnya)</span>",
           "upgrade": "Upgrade",
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Uji coba Pro",
               "endsOn": "Berakhir pada {date}.",
-              "whenItEnds": "Setelah berakhir, kode Anda tetap mengarahkan dan hal-hal baru kembali dihitung terhadap batas Gratis. Mulai {freezeFromDate}, jika Anda memiliki kode aktif lebih banyak daripada yang disertakan paket Gratis saat masa ini berakhir, hanya sejumlah itu yang tetap dapat diubah, beserta analitiknya, dan sisanya dibekukan, seperti saat paket berbayar berakhir: kode tetap mencatat pemindaian, dan untuk melihat pemindaian tersebut diperlukan upgrade. AI art dan AI chat tetap pada jatah paket Gratis selama masa uji coba.",
+              "whenItEnds": "Setelah berakhir, kode Anda tetap mengalihkan dan hal-hal baru kembali dihitung terhadap batas paket Gratis. Jika saat itu Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis, hanya sejumlah itu yang tetap dapat diedit, lengkap dengan analitiknya, dan sisanya dibekukan, seperti saat paket berbayar berakhir: kode tersebut tetap merekam pemindaian, tetapi untuk melihat pemindaian itu Anda perlu upgrade. Seni AI dan obrolan AI tetap mengikuti jatah paket Gratis selama masa uji coba.",
               "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini."
             },
             "teamPlan": "Paket workspace ini berasal dari langganan pemilik atau anggota penagihan.",

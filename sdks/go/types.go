@@ -34,6 +34,9 @@ type Code struct {
 	OrganizationID *string    `json:"organizationId"`
 	// PreciseLocation asks scanners to share their GPS position.
 	PreciseLocation bool `json:"preciseLocation"`
+	// LinkPreview is the card chat and social apps show when the short link
+	// is shared; nil when the code has none.
+	LinkPreview *LinkPreview `json:"linkPreview"`
 	// Frozen codes are over the plan's limit and don't redirect.
 	Frozen bool `json:"frozen"`
 }
@@ -72,6 +75,20 @@ type CodeInput struct {
 	DomainID string `json:"domainId,omitempty"`
 	// Slug is the short link's back half, when you choose it.
 	Slug string `json:"slug,omitempty"`
+	// LinkPreview sets the card chat and social apps show for the short link.
+	LinkPreview *LinkPreview `json:"linkPreview,omitempty"`
+}
+
+// LinkPreview is the card chat and social apps show when a code's short
+// link is shared: served to their link-preview bots only. Empty fields are
+// left out of the card.
+type LinkPreview struct {
+	// Title is up to 70 characters.
+	Title *string `json:"title"`
+	// Description is up to 200 characters.
+	Description *string `json:"description"`
+	// Image is an https link to the card's image.
+	Image *string `json:"image"`
 }
 
 // CodeUpdate changes a code: only the fields that are set are sent.
@@ -93,6 +110,8 @@ type CodeUpdate struct {
 	// Page creates a hosted page for the code.
 	Page            *CodePage `json:"page,omitempty"`
 	PreciseLocation *bool     `json:"preciseLocation,omitempty"`
+	// LinkPreview: [Set] a new card, or [Clear] it.
+	LinkPreview Nullable[LinkPreview] `json:"linkPreview,omitzero"`
 }
 
 // CodePage is a hosted page to create for a code.

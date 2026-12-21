@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `ScanRange.MONTHS_6` (`6m`), six calendar months: all of the Free plan's scan history.
+- `Code.linkPreview`, `CodeInput.linkPreview` and `CodeUpdate.Builder.linkPreview`: the card chat and social apps show when a code's short link is shared (`LinkPreview`: title, description, image). Null in an update removes it.
 
 ## 0.0.1
 

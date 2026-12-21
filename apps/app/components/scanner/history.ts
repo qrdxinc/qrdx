@@ -1,6 +1,7 @@
 // Scan history lives only in this browser's IndexedDB. Nothing is sent anywhere.
 
 import { createStore, get, set, type UseStore, update } from "idb-keyval";
+import { isSecretPayload } from "@/lib/secret-payloads";
 
 export interface HistoryEntry {
   id: string;
@@ -32,9 +33,18 @@ export async function loadHistory(): Promise<HistoryEntry[]> {
 }
 
 /** Adds entries (newest first) and returns the stored list. */
+/**
+ * Whether a scan goes into the history: not a 2FA key (otpauth:) or an eSIM
+ * activation code (LPA:), which are credentials (lib/secret-payloads.ts).
+ */
+export const keepInHistory = (entry: Pick<HistoryEntry, "value">): boolean =>
+  !isSecretPayload(entry.value);
+
 export async function addToHistory(
-  entries: HistoryEntry[],
+  scanned: HistoryEntry[],
 ): Promise<HistoryEntry[] | null> {
+  const entries = scanned.filter(keepInHistory);
+  if (entries.length === 0) return null;
   let next: HistoryEntry[] = [];
   try {
     await update<HistoryEntry[]>(

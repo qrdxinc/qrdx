@@ -236,7 +236,7 @@
       "start": "Prova Pro gratis per {days, number} giorni",
       "note": "Serve una carta. Dopo la prova, Pro costa {interval, select, year {{price} all’anno} other {{price} al mese}} a meno che tu non annulli da Manage billing prima della fine, e ricevi un’email di promemoria {reminderDays, number} giorni prima.",
       "noteNoPrice": "Serve una carta. Dopo la prova, viene addebitato il prezzo di Pro a meno che tu non annulli da Manage billing prima della fine, e ricevi un’email di promemoria {reminderDays, number} giorni prima.",
-      "whenItEnds": "Durante la prova, l’arte AI e la chat AI restano entro la quota del piano Gratuito. Se annulli, passi al piano Gratuito e i tuoi codici continuano a reindirizzare; dal {freezeFromDate}, i codici oltre il limite del piano Gratuito vengono congelati finché non fai l’upgrade o scegli quali tenere: continuano a registrare le scansioni, ma per vederle serve un upgrade.",
+      "whenItEnds": "Durante la prova, l’arte AI e la chat AI restano al limite del piano Gratuito. Se annulli, passi al piano Gratuito e i tuoi codici continuano a reindirizzare; i codici oltre il limite del piano Gratuito vengono congelati finché non fai l’upgrade o scegli quali tenere: continuano a registrare le scansioni, ma per vederle serve un upgrade.",
       "started": "La tua prova di Pro dura fino al {date}. Poi {interval, select, year {{price} all’anno} other {{price} al mese}}, a meno che tu non annulli da Manage billing prima di quella data.",
       "errors": {
         "alreadyUsed": "Questo account ha già avuto una prova gratuita, un’anteprima di Pro o un abbonamento, quindi non può avviare una prova. Puoi comunque passare a Pro.",
@@ -248,7 +248,7 @@
       },
       "preview": {
         "note": "Non serve la carta e alla fine non viene addebitato nulla. Se resti su Pro dopo, costa {month} al mese o {year} all’anno.",
-        "whenItEnds": "Quando l’anteprima termina passi a Gratuito e i tuoi codici continuano a reindirizzare; da {freezeFromDate}, i codici oltre il limite del piano Gratuito vengono congelati finché non fai l’upgrade o scegli quali tenere: continuano a registrare le scansioni, ma per vederle serve un upgrade. Durante l’anteprima, l’arte AI e la chat AI restano alla quota del piano Gratuito.",
+        "whenItEnds": "Quando l’anteprima finisce, passi al piano Gratuito e i tuoi codici continuano a reindirizzare; i codici oltre il limite del piano Gratuito vengono congelati finché non fai l’upgrade o scegli quali tenere: continuano a registrare le scansioni, ma per vederle serve un upgrade. Durante l’anteprima, l’arte AI e la chat AI restano al limite del piano Gratuito.",
         "started": "La tua anteprima Pro è attiva fino al {date}.",
         "errors": {
           "alreadyUsed": "Hai già usato la tua anteprima Pro.",
@@ -7308,7 +7308,7 @@
           "link": "Link",
           "hostedPage": "Pagina ospitata",
           "usedLimitPagesValue": "{used, number} / {limit, number} pagine ({value})",
-          "yourPlanIncludesLimitHosted": "Il tuo piano include {limit, number} pagine ospitate. Le pagine esistenti continuano a funzionare.",
+          "yourPlanIncludesLimitHosted": "Il tuo piano include {limit, plural, one {# pagina ospitata} other {# pagine ospitate}}. Le pagine esistenti continuano a funzionare.",
           "upgradeForUnlimited": "Passa al piano illimitato",
           "nameOptionalOnlyYouSee": "Nome <span>(facoltativo, lo vedi solo tu)</span>",
           "upgrade": "Fai upgrade",
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Prova Pro",
               "endsOn": "Termina il {date}.",
-              "whenItEnds": "Alla scadenza, i tuoi codici continuano a reindirizzare e le nuove risorse tornano a contare nei limiti del piano Gratuito. Dal {freezeFromDate}, se alla scadenza hai più codici attivi di quelli inclusi nel piano Gratuito, solo quel numero resta modificabile, con le relative analisi, e gli altri vengono congelati, come quando termina un piano a pagamento: continuano a registrare le scansioni, ma per vederle serve un upgrade. Arte AI e chat AI restano alla quota del piano Gratuito durante la prova.",
+              "whenItEnds": "Quando termina, i tuoi codici continuano a reindirizzare e le nuove creazioni tornano a rientrare nei limiti del piano Gratuito. Se alla fine hai più codici attivi di quelli inclusi nel piano Gratuito, solo quel numero resta modificabile, con le relative statistiche, e gli altri vengono congelati, come quando termina un piano a pagamento: continuano a registrare le scansioni, ma per vederle serve un upgrade. Arte AI e chat AI restano alla quota del piano Gratuito durante la prova.",
               "buyToKeep": "Per mantenere Pro dopo questa data, acquistalo qui."
             },
             "teamPlan": "Il piano di questo workspace deriva dall’abbonamento di un proprietario o di un membro con accesso alla fatturazione.",

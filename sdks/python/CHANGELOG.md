@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `ScanRange` has `"6m"`, six calendar months: all of the Free plan's scan history.
+- `codes.create(link_preview=…)`, `codes.update(link_preview=…)` and `CodeInput`'s `link_preview`: the card chat and social apps show when a code's short link is shared (`LinkPreview`: `title`, `description`, `image`); `Code` has `linkPreview`. `link_preview=None` in an update removes it.
 - `ENGINE_VERSION` is `"0.0.70"`: the conformance corpus of engine 0.0.70, whose cases are byte for byte those of 0.0.69's (only the version in `manifest.json` changed).
 
 ## 0.0.1

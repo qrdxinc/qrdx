@@ -236,7 +236,7 @@
       "start": "Essayez Pro gratuitement pendant {days, number} jours",
       "note": "Une carte est nécessaire. Après l’essai, Pro est facturé {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant la fin de l’essai. Vous recevez un e-mail de rappel {reminderDays, number} jours avant.",
       "noteNoPrice": "Une carte est nécessaire. Après l’essai, le prix de Pro est facturé, sauf si vous résiliez dans Gérer la facturation avant la fin de l’essai. Vous recevez un e-mail de rappel {reminderDays, number} jours avant.",
-      "whenItEnds": "Pendant l’essai, l’art IA et le chat IA restent limités au quota du plan Gratuit. Si vous annulez, vous passez au plan Gratuit et vos codes continuent de rediriger ; à partir du {freezeFromDate}, les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, mais pour les consulter, il faut passer à un plan supérieur.",
+      "whenItEnds": "L’art IA et le chat IA restent limités au quota du plan Gratuit pendant l’essai. Si vous annulez, vous passez au plan Gratuit et vos codes continuent de rediriger ; les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, et pour voir ces scans, il faut passer à un plan supérieur.",
       "started": "Votre essai de Pro court jusqu’au {date}. Ensuite, {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant cette date.",
       "errors": {
         "alreadyUsed": "Ce compte a déjà bénéficié d’un essai gratuit, d’un aperçu de Pro ou d’un abonnement, il ne peut donc pas démarrer d’essai. Vous pouvez toujours passer à Pro.",
@@ -248,7 +248,7 @@
       },
       "preview": {
         "note": "Aucune carte n’est demandée, et rien n’est facturé à la fin. Si vous restez sur Pro ensuite, c’est {month} par mois ou {year} par an.",
-        "whenItEnds": "Lorsque l’aperçu se termine, vous passez au plan Gratuit et vos codes continuent de rediriger ; à partir de {freezeFromDate}, les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, mais pour consulter ces scans, il faut passer à un plan supérieur. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’aperçu.",
+        "whenItEnds": "À la fin de l’aperçu, vous passez au plan Gratuit et vos codes continuent de rediriger ; les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, et pour voir ces scans, il faut passer à un plan supérieur. L’art IA et le chat IA restent limités au quota du plan Gratuit pendant l’aperçu.",
         "started": "Votre aperçu Pro est actif jusqu’au {date}.",
         "errors": {
           "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
@@ -7308,7 +7308,7 @@
           "link": "Lien",
           "hostedPage": "Page hébergée",
           "usedLimitPagesValue": "{used, number} / {limit, number} pages ({value})",
-          "yourPlanIncludesLimitHosted": "Votre offre inclut {limit, number} pages hébergées. Les pages existantes continuent de fonctionner.",
+          "yourPlanIncludesLimitHosted": "Votre offre inclut {limit, plural, one {# page hébergée} other {# pages hébergées}}. Les pages existantes continuent de fonctionner.",
           "upgradeForUnlimited": "Passer à l’illimité",
           "nameOptionalOnlyYouSee": "Nom <span>(facultatif, visible par vous seul)</span>",
           "upgrade": "Passer à Pro",
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Essai Pro",
               "endsOn": "Se termine le {date}.",
-              "whenItEnds": "À la fin, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites de l’offre Gratuit. À partir du {freezeFromDate}, si vous avez plus de codes actifs que l’offre Gratuit n’en inclut à la fin, seul ce nombre reste modifiable, avec leurs statistiques, et les autres sont gelés, comme à la fin d’une offre payante : ils continuent d’enregistrer les scans, et pour les consulter, il faut passer à une offre supérieure. L’art IA et le chat IA restent au quota de l’offre Gratuit pendant l’essai.",
+              "whenItEnds": "À la fin, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites du plan Gratuit. Si vous avez alors plus de codes actifs que le plan Gratuit n’en inclut, seuls ce nombre de codes restent modifiables, avec leurs statistiques, et les autres sont gelés, comme à la fin d’un plan payant : ils continuent d’enregistrer les scans, mais pour consulter ces scans, il faut passer à un plan supérieur. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’essai.",
               "buyToKeep": "Pour conserver Pro ensuite, achetez-le ici."
             },
             "teamPlan": "Le forfait de cet espace de travail provient de l’abonnement d’un propriétaire ou d’un membre chargé de la facturation.",

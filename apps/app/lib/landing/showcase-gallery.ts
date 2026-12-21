@@ -1225,6 +1225,55 @@ const CONTENT: Record<ContentType, ContentSpec> = {
     },
     preset: "sunset",
   },
+  // ── Added 2026-12-21 (devices & security). Sample values from each
+  // standard's own examples: none sets up anything real. ──
+  esim: {
+    label: "eSIM",
+    config: {
+      type: "esim",
+      smdpAddress: "SMDP.GSMA.COM",
+      matchingId: "04386-AGYFT-A74Y8-3F815",
+    },
+    preset: "ice",
+  },
+  totp: {
+    label: "2FA authenticator",
+    config: {
+      type: "totp",
+      issuer: "Example",
+      account: "alice@example.com",
+      secret: "JBSWY3DPEHPK3PXP",
+    },
+    preset: "folio",
+  },
+  matter: {
+    label: "Matter",
+    config: {
+      type: "matter",
+      vendorId: "FFF1",
+      productId: "8000",
+      discriminator: "3840",
+      passcode: "20202021",
+      discoveryBle: true,
+    },
+    preset: "classic",
+  },
+  "wifi-dpp": {
+    label: "Wi-Fi Easy Connect",
+    config: {
+      type: "wifi-dpp",
+      channels: "81/1",
+      publicKey:
+        "MDkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDIgADDmtXPzmajuzLOtw4R/LkHN3pM+HLlA91zaJlyxP56sc=",
+    },
+    preset: "royal",
+  },
+  "bluetooth-audio": {
+    label: "Bluetooth audio",
+    config: { type: "bluetooth-audio", broadcastName: "Sample Café TV" },
+    // The look of the link tile it replaces on the home wall.
+    preset: "twinkle",
+  },
 };
 
 /** Hosted pages, each opening its live demo on qrdx.dev. */

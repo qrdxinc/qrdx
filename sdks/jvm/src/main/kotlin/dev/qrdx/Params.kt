@@ -115,6 +115,8 @@ public data class CodeInput
         val domainId: String? = null,
         /** A back-half of your own, such as `spring-menu` (Pro and Business). */
         val slug: String? = null,
+        /** The card chat and social apps show when the short link is shared. */
+        val linkPreview: LinkPreview? = null,
     ) {
         internal fun toJson(): JsonObject =
             jsonObjectOf(
@@ -123,6 +125,7 @@ public data class CodeInput
                 "style" to style?.json,
                 "domainId" to domainId?.let(::JsonPrimitive),
                 "slug" to slug?.let(::JsonPrimitive),
+                "linkPreview" to linkPreview?.toJson(),
             )
 
         public class Builder internal constructor(
@@ -138,6 +141,9 @@ public data class CodeInput
 
             public fun slug(slug: String?): Builder = apply { input = input.copy(slug = slug) }
 
+            public fun linkPreview(linkPreview: LinkPreview?): Builder =
+                apply { input = input.copy(linkPreview = linkPreview) }
+
             public fun build(): CodeInput = input
         }
 
@@ -149,7 +155,7 @@ public data class CodeInput
 
 /**
  * Changes to a code (`codes().update(…)`): only what you set is sent. Passing
- * null to [Builder.title] or [Builder.domainId] clears the field.
+ * null to [Builder.title], [Builder.domainId] or [Builder.linkPreview] clears the field.
  *
  * Java: `CodeUpdate.builder().destinationUrl("https://example.com/new").build()`.
  * Kotlin: `CodeUpdate { destinationUrl("https://example.com/new"); title(null) }`.
@@ -180,6 +186,10 @@ public class CodeUpdate private constructor(
         public fun domainId(domainId: String?): Builder = put("domainId", domainId?.let(::JsonPrimitive) ?: JsonNull)
 
         public fun slug(slug: String): Builder = put("slug", JsonPrimitive(slug))
+
+        /** The card chat and social apps show for the short link; it replaces the whole card. Null removes it. */
+        public fun linkPreview(linkPreview: LinkPreview?): Builder =
+            put("linkPreview", linkPreview?.toJson() ?: JsonNull)
 
         /** True archives the code (it stops redirecting and frees a plan slot); false restores it. */
         public fun archived(archived: Boolean): Builder = put("archived", JsonPrimitive(archived))

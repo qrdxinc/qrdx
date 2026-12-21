@@ -19,6 +19,7 @@ public sealed class ModelsTests
         { nameof(Code), Schemas + "Code", "", "" },
         { nameof(CodeSummary), Schemas + "CodeSummary", "", "" },
         { nameof(CodeDomain), Schemas + "Code/properties/domain/anyOf/0", "", "" },
+        { nameof(LinkPreview), Schemas + "Code/properties/linkPreview/anyOf/0", "", "" },
         { nameof(Style), Schemas + "Style", "logoIcon logoFileId", "" },
         { nameof(Frame), Schemas + "Style/properties/frame/oneOf/1", "", "" },
         { nameof(StyleArt), Schemas + "Style/properties/art", "", "" },

@@ -13,6 +13,11 @@ import { refusedPaymentKey } from "./payment-keys";
 // - Email: mailto: URI, RFC 6068
 // - SMS: sms: URI, RFC 5724 (or the common SMSTO: form)
 // - Location: geo: URI, RFC 5870
+// - Devices (2026-12-21): a Matter onboarding payload (MT:, Matter Core
+//   §5.1.3), a Wi-Fi Easy Connect URI (DPP:, Wi-Fi Alliance DPP §5.2.1) or a
+//   Bluetooth Broadcast Audio URI (BLUETOOTH:, Bluetooth SIG BAU 1.0). Not
+//   2FA keys or eSIM activation codes, which are credentials
+//   (./secret-content.ts)
 
 const utf8Length = (value: string) => new TextEncoder().encode(value).length;
 
@@ -496,4 +501,101 @@ export function buildPaymentPayload(
   const refused = refusedPaymentKey({ type: scheme, ...fields });
   if (refused) return { ok: false, message: refused };
   return fromDesignContent(validateDesignContent({ type: scheme, ...fields }));
+}
+
+// ── Devices (2026-12-21) ──
+
+export const DEVICE_KINDS = ["matter", "wifi-dpp", "bluetooth-audio"] as const;
+
+export const devicePayloadSchema = z.object({
+  kind: z
+    .enum(DEVICE_KINDS)
+    .describe(
+      "matter (a Matter smart-home setup code, MT:), wifi-dpp (a Wi-Fi Easy Connect URI, DPP:) or bluetooth-audio (a Bluetooth LE Audio broadcast, BLUETOOTH:)",
+    ),
+  vendorId: optionalField(
+    "matter: vendor ID, 4 hex digits like FFF1 (required)",
+  ),
+  productId: optionalField(
+    "matter: product ID, 4 hex digits like 8000 (required)",
+  ),
+  discriminator: optionalField(
+    "matter: 12-bit discriminator, 0 to 4095 (required)",
+  ),
+  passcode: optionalField(
+    "matter: 8-digit setup passcode, 00000001 to 99999998, not a trivial one like 12345678 (required)",
+  ),
+  flow: z
+    .enum(["0", "1", "2"])
+    .optional()
+    .describe(
+      "matter: commissioning flow, 0 standard (default), 1 user action first, 2 custom",
+    ),
+  discoveryBle: z
+    .boolean()
+    .optional()
+    .describe("matter: the device is found over Bluetooth LE"),
+  discoverySoftAp: z
+    .boolean()
+    .optional()
+    .describe("matter: the device opens its own Wi-Fi access point"),
+  discoveryOnNetwork: z
+    .boolean()
+    .optional()
+    .describe("matter: the device is already on the network"),
+  publicKey: optionalField(
+    "wifi-dpp: the device's bootstrapping public key, base64 DER (required). It comes from the device: printed on it or shown by it",
+  ),
+  mac: optionalField("wifi-dpp: the device's MAC address"),
+  channels: optionalField(
+    "wifi-dpp: operating class/channel pairs, like 81/1,115/36",
+  ),
+  info: optionalField("wifi-dpp: information, plain ASCII text without ;"),
+  version: z
+    .enum(["1", "2", "3"])
+    .optional()
+    .describe("wifi-dpp: the DPP version the device supports"),
+  host: optionalField("wifi-dpp: the device's IP address, for DPP over TCP"),
+  broadcastName: optionalField(
+    "bluetooth-audio: the broadcast's name (required)",
+  ),
+  broadcastCode: optionalField(
+    "bluetooth-audio: the code a protected broadcast needs, up to 16 bytes",
+  ),
+  address: optionalField(
+    "bluetooth-audio: the transmitter's public or static random Bluetooth address, 12 hex digits",
+  ),
+  addressType: z
+    .enum(["0", "1"])
+    .optional()
+    .describe("bluetooth-audio: 0 public, 1 random static (with address)"),
+  broadcastId: optionalField(
+    "bluetooth-audio: the 24-bit Broadcast ID, 6 hex digits",
+  ),
+  standardQuality: z
+    .boolean()
+    .optional()
+    .describe("bluetooth-audio: the broadcast has standard-quality audio"),
+  highQuality: z
+    .boolean()
+    .optional()
+    .describe("bluetooth-audio: the broadcast has high-quality audio"),
+});
+
+/**
+ * qr_payload_device, for when it's registered (HELD in ./tools.ts until the
+ * app directories' review of the tool list clears).
+ */
+export const DEVICE_PAYLOAD_TOOL = {
+  name: "qr_payload_device",
+  title: "Device setup QR payload",
+  description:
+    "Build a device payload: a Matter setup code (MT:, Matter Core §5.1.3) from the vendor and product IDs, discriminator and passcode; a Wi-Fi Easy Connect URI (DPP:) from the device's public key, which comes from the device itself; or a Bluetooth LE Audio broadcast URI (BLUETOOTH:, Broadcast Audio URI 1.0) that joins a broadcast. Fields depend on the kind. Not for 2FA keys or eSIM activation codes, which the tools never take. Pass the result as `data` to generate_qr_code.",
+} as const;
+
+export function buildDevicePayload(
+  input: z.output<typeof devicePayloadSchema>,
+): PaymentPayloadResult {
+  const { kind, ...fields } = input;
+  return fromDesignContent(validateDesignContent({ type: kind, ...fields }));
 }

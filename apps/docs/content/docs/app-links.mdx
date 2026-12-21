@@ -1,0 +1,32 @@
+---
+title: App links on custom domains
+description: Let your own iOS or Android app open the short links on your custom domain, with Universal Links and App Links.
+---
+
+If your company has its own iOS or Android app, a [custom domain](/docs/custom-domains) can tell phones that the app may open the domain's short links. This uses Apple's Universal Links and Android's App Links: your domain serves the two files the phones check, `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json`, built from the settings below.
+
+## What happens on a scan
+
+- **The app is installed and claims the link**: the phone opens your app directly with the link, without reaching QRdx. Your app decides what to show. That visit isn't counted as a scan, because QRdx never sees it.
+- **The app isn't installed, or doesn't claim that link**: the link opens in the browser and redirects to the code's destination as always, and the scan is counted.
+
+QRdx doesn't send people without the app to the App Store or Google Play on its own. To do that, point the code at your store page.
+
+Your app has to declare the domain too: the Associated Domains entitlement (`applinks:go.yourbrand.com`) on iOS, and an intent filter with `android:autoVerify="true"` for the domain on Android. Without that, the files alone change nothing.
+
+## Set it up
+
+In **Settings → Custom domains**, open **App links** on a verified domain (owners and admins of a team):
+
+- **Apple app IDs**: one per line, your Team ID, a dot, then the bundle ID, such as `ABCDE12345.com.yourbrand.app`.
+- **Paths to open in the app**: one per line, `*` matches anything, such as `/menu-*`. Left empty, the app claims every short link on the domain, but not hosted pages (`/p/…`).
+- **Android package names**: one per line, such as `com.yourbrand.app`.
+- **SHA-256 certificate fingerprints**: one per line, from your app signing key (in Google Play Console under App integrity). Every package gets each fingerprint.
+
+A file for a platform with nothing set answers 404. qrdx.dev itself never serves these files.
+
+## Limits
+
+- Apple fetches the file through its own CDN, and phones read it when your app is installed or updated, so a change can take a day or more to reach phones that already have the app.
+- Android checks the file when the app is installed or updated.
+- Both files follow your settings within about a minute on QRdx's side.

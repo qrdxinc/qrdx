@@ -12,6 +12,14 @@ export {
   MoneroForm,
   SolanaForm,
 } from "./crypto-forms";
+// Added 2026-12-21 (devices & security)
+export {
+  BluetoothAudioForm,
+  EsimForm,
+  MatterForm,
+  TotpForm,
+  WifiDppForm,
+} from "./device-forms";
 export { DubshForm } from "./dubsh-form";
 export { EmailForm } from "./email-form";
 export { EthereumForm } from "./ethereum-form";

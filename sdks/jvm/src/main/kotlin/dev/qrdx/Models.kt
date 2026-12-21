@@ -2,6 +2,8 @@ package dev.qrdx
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 
 // What the API answers, as immutable classes (https://qrdx.dev/openapi.json).
 // A field the API may leave out or send as null is nullable. Times are the
@@ -44,6 +46,8 @@ public data class Code(
     val organizationId: String? = null,
     /** Whether the code asks scanners for their precise location. */
     val preciseLocation: Boolean,
+    /** The card chat and social apps show when the short link is shared; null when the code has none. */
+    val linkPreview: LinkPreview? = null,
     /** Over a Free limit: it keeps redirecting, but changes other than `archived` answer `402 CODE_FROZEN`. */
     val frozen: Boolean,
 )
@@ -71,6 +75,31 @@ public data class CodeSummary(
     val status: String,
     val createdAt: String,
 )
+
+/**
+ * The card chat and social apps show when a code's short link is shared,
+ * served to their link-preview bots only (people still go straight to the
+ * destination). A field left null is left off the card. Send one with
+ * [CodeInput.linkPreview] or [CodeUpdate.Builder.linkPreview].
+ */
+@Serializable
+public data class LinkPreview
+    @JvmOverloads
+    constructor(
+        /** Up to 70 characters. */
+        val title: String? = null,
+        /** Up to 200 characters. */
+        val description: String? = null,
+        /** A full https:// link to a public image; 1200×630 JPEG or PNG works best. */
+        val image: String? = null,
+    ) {
+        internal fun toJson(): JsonObject =
+            jsonObjectOf(
+                "title" to title?.let(::JsonPrimitive),
+                "description" to description?.let(::JsonPrimitive),
+                "image" to image?.let(::JsonPrimitive),
+            )
+    }
 
 /** A code's custom domain. */
 @Serializable

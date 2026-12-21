@@ -3325,6 +3325,191 @@ export const QR_TYPES: QrTypeContent[] = [
     ],
     related: ["calendly", "calcom", "google-meet", "maps"],
     hosted: "invitation",
+  }, // ─── Added 2026-12-21 (devices & security) ────────────────────────────────
+  {
+    type: "esim",
+    name: "eSIM",
+    group: "utilities",
+    summary: "Install a mobile plan by scanning an activation code.",
+    metaDescription:
+      "Make an eSIM QR code from an activation code: the SM-DP+ address and matching ID in the GSMA format phones scan to download a mobile plan. Made in your browser.",
+    intro: [
+      "An eSIM QR code holds an activation code: the address of the operator's SM-DP+ server and a matching ID for one plan. A phone with eSIM scans it in its mobile network settings and downloads the plan.",
+      "Operators send these codes by email or print them on cards. Making one here helps when you have the code as text, or need to print it again. Most activation codes work once, so print one per phone.",
+    ],
+    steps: [
+      "Enter the SM-DP+ address and matching ID from your operator, or paste the whole activation code.",
+      "Turn on the confirmation code switch if the operator gave you one: the phone asks for it while it downloads.",
+      "Download the code and scan it from the phone's mobile network settings.",
+    ],
+    payload: {
+      format: "LPA:1$<SM-DP+ address>$<matching ID>[$<OID>[$1]]",
+      example: "LPA:1$SMDP.GSMA.COM$04386-AGYFT-A74Y8-3F815",
+      notes: [
+        "The format is GSMA SGP.22's activation code with the LPA: prefix it asks for in a QR code.",
+        "The SM-DP+ address is written in capitals, as SGP.22 asks; host names aren't case-sensitive.",
+        "A final $1 tells the phone to ask for a confirmation code. The code itself is never in the QR code.",
+      ],
+    },
+    faqs: [
+      {
+        question: "Is the activation code sent to QRdx?",
+        answer:
+          "No. The code is made in your browser, and QRdx doesn't keep it: it isn't saved in this browser either, and the AI tools don't see it.",
+      },
+      {
+        question: "Can I use the code on two phones?",
+        answer:
+          "Usually not: operators make most activation codes for one download. Ask your operator for a code per phone.",
+      },
+    ],
+    related: ["text", "wifi", "totp"],
+  },
+  {
+    type: "totp",
+    name: "2FA Authenticator",
+    group: "utilities",
+    summary: "Add an account to an authenticator app with one scan.",
+    metaDescription:
+      "Make a 2FA QR code: an otpauth:// key for authenticator apps, with the service, account and Base32 secret. Made in your browser and never sent to QRdx.",
+    intro: [
+      "A 2FA QR code holds an authenticator key: the service's name, the account and a secret key in the otpauth:// format authenticator apps scan. The app then makes the six-digit sign-in codes for that account.",
+      "It's useful when you run the service, or when a team shares an account and the key has to reach each person's app. The secret is a credential: anyone who scans the code can make the sign-in codes, so share it only with the account's owner.",
+    ],
+    steps: [
+      "Enter the service name and the account, usually an email address.",
+      "Paste the Base32 secret key from the service's 2FA setup, or press Make a new key for a random 160-bit key.",
+      "Keep SHA1, 6 digits and 30 seconds unless the service says otherwise.",
+      "Scan the preview with the authenticator app and check that its code matches the service's.",
+    ],
+    payload: {
+      format:
+        "otpauth://totp/<service>:<account>?secret=<Base32>&issuer=<service>",
+      example:
+        "otpauth://totp/Example:alice@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example",
+      notes: [
+        "Algorithm, digits and period are written only when they differ from SHA1, 6 and 30: some apps read nothing else.",
+        "Counter-based keys (HOTP) are written as otpauth://hotp/ with the starting counter.",
+        "A new key comes from the browser's own random source (Web Crypto), 20 bytes as RFC 4226 suggests.",
+      ],
+    },
+    faqs: [
+      {
+        question: "Is the secret key sent to QRdx?",
+        answer:
+          "No. The code is made in your browser. The key isn't saved in this browser, the AI chat and AI art don't take it, and QRdx's MCP tools refuse 2FA codes.",
+      },
+      {
+        question: "Can a 2FA code be dynamic?",
+        answer:
+          "No. A dynamic code would keep the key on a server, so 2FA codes are always static.",
+      },
+    ],
+    related: ["text", "esim", "url"],
+  },
+  {
+    type: "matter",
+    name: "Matter",
+    group: "utilities",
+    summary: "Print a smart-home device's Matter setup code again.",
+    metaDescription:
+      "Make a Matter setup QR code from a device's vendor ID, product ID, discriminator and passcode, or from its MT: code. Shows the manual pairing code too.",
+    intro: [
+      "A Matter setup code holds what a smart-home app needs to add a device: its vendor and product IDs, a discriminator that tells it apart from others nearby, its setup passcode and how it can be found. Apps that support Matter, such as Apple Home and Google Home, scan it to pair.",
+      "Makers print this code on the device or its box. Making one helps when that label is lost or worn and you still have the device's details, or the MT: text. A code with other values than the device's own won't pair.",
+    ],
+    steps: [
+      "Enter the vendor and product IDs in hex, the discriminator and the 8-digit passcode, or paste the MT: code.",
+      "Pick how pairing starts and how the device can be found (most new devices use Bluetooth LE).",
+      "Scan the preview with your smart-home app to check it finds the device.",
+    ],
+    payload: {
+      format:
+        "MT:<Base-38 of 88 bits: version, vendor, product, flow, discovery, discriminator, passcode>",
+      example: "MT:-24J0AFN00KA0648G00",
+      notes: [
+        "The bits and the Base-38 alphabet are the Matter Core specification's; the example is its test device (vendor FFF1, discriminator 3840, passcode 20202021).",
+        "Matter doesn't allow some passcodes: 0, 11111111 to 99999999 with one repeated digit, 12345678 and 87654321.",
+        "The 11-digit manual pairing code leaves out part of the discriminator and the discovery flags, so it can't be turned into the QR code. The scanner shows it for a scanned code.",
+      ],
+    },
+    faqs: [
+      {
+        question: "Can I make a code for a device I don't have the details of?",
+        answer:
+          "No. The passcode and discriminator come from the device; a code with other values won't pair.",
+      },
+    ],
+    related: ["wifi-dpp", "wifi", "bluetooth-audio"],
+  },
+  {
+    type: "wifi-dpp",
+    name: "Wi-Fi Easy Connect",
+    group: "utilities",
+    summary: "Label a device with its Wi-Fi Easy Connect (DPP) code.",
+    metaDescription:
+      "Make a Wi-Fi Easy Connect QR code: a DPP: bootstrapping URI with the device's public key, MAC address and channels, as the Wi-Fi Alliance defines it.",
+    intro: [
+      "A Wi-Fi Easy Connect code (DPP) holds a device's bootstrapping URI: its public key, and often its MAC address and the channels it listens on. A phone or router that supports Easy Connect scans it and sends the device your Wi-Fi details, with no password typed on the device.",
+      "These codes usually come with the device, printed on it or shown on its screen, because only the device holds the matching private key. Making one helps to reprint a damaged label, or to label devices from a list of their URIs. This is not the code that shares your network's password: that's the Wi-Fi type.",
+    ],
+    steps: [
+      "Paste the device's DPP: URI, or enter its public key and the other fields you have.",
+      "Check the key: the form accepts base64 DER keys on the curves Easy Connect uses.",
+      "Scan the preview with a phone or router that supports Easy Connect.",
+    ],
+    payload: {
+      format:
+        "DPP:[C:<class>/<channel>;][M:<MAC>;][I:<info>;][V:<version>;]K:<public key>;;",
+      example:
+        "DPP:C:81/1;M:5254005828e5;K:MDkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDIgAD…;;",
+      notes: [
+        "K: is base64 of a DER public key on P-256, P-384, P-521 or a brainpool curve; QRdx checks its shape, not that the device holds it.",
+        "Fields are written in the order hostap writes them, and the URI ends with ;;.",
+      ],
+    },
+    faqs: [
+      {
+        question: "How is this different from a Wi-Fi QR code?",
+        answer:
+          "A Wi-Fi code gives your network's name and password to a phone. An Easy Connect code identifies a device, so a phone or router can send that device the network's details.",
+      },
+    ],
+    related: ["wifi", "matter", "text"],
+  },
+  {
+    type: "bluetooth-audio",
+    name: "Bluetooth Audio Broadcast",
+    group: "utilities",
+    summary: "Join a Bluetooth LE Audio broadcast with one scan.",
+    metaDescription:
+      "Make a Bluetooth audio broadcast QR code: the Bluetooth SIG's Broadcast Audio URI with the stream's name and code, for phones and hearing devices to join.",
+    intro: [
+      "A Bluetooth audio broadcast code holds a Broadcast Audio URI: the name of a Bluetooth LE Audio broadcast and, for a protected one, its broadcast code. Phones and hearing devices that support LE Audio broadcasts join the stream from it, as at a gym's TVs, a gate's announcements or a venue's assistive listening.",
+      "The transmitter sets the broadcast's name and code, so enter them exactly as it does. Support is still new: many phones can't join broadcasts yet.",
+    ],
+    steps: [
+      "Enter the broadcast name as the transmitter shows it.",
+      "Add the broadcast code for a protected broadcast, and the transmitter's address and Broadcast ID if you have them.",
+      "Scan the preview with a phone that supports LE Audio broadcasts.",
+    ],
+    payload: {
+      format: "BLUETOOTH:UUID:184F;BN:<base64 name>;[BC:<base64 code>;]…;;",
+      example:
+        "BLUETOOTH:UUID:184F;BN:SG9ja2V5;SQ:1;AT:0;AD:AABBCC001122;BI:DE51E9;;",
+      notes: [
+        "The format is the Bluetooth SIG's Broadcast Audio URI 1.0; the example is a shortened form of the one in that specification.",
+        "Text fields are UTF-8 in base64. Only a public or static random transmitter address belongs in a printed code.",
+      ],
+    },
+    faqs: [
+      {
+        question: "Can I pair Bluetooth headphones with a QR code?",
+        answer:
+          "There's no standard QR code for pairing Bluetooth devices, so QRdx doesn't make one. This type joins an audio broadcast, which the Bluetooth SIG did standardize.",
+      },
+    ],
+    related: ["matter", "wifi-dpp", "url"],
   },
 ];
 

@@ -236,7 +236,7 @@
       "start": "Probeer Pro {days, number} dagen gratis",
       "note": "Een kaart is nodig. Na de proefperiode kost Pro {interval, select, year {{price} per jaar} other {{price} per maand}}, tenzij je opzegt via Manage billing voordat de proefperiode eindigt. Je krijgt {reminderDays, number} dagen van tevoren een herinneringsmail.",
       "noteNoPrice": "Een kaart is nodig. Na de proefperiode wordt de prijs van Pro in rekening gebracht, tenzij je opzegt via Manage billing voordat de proefperiode eindigt. Je krijgt {reminderDays, number} dagen van tevoren een herinneringsmail.",
-      "whenItEnds": "AI-kunst en AI-chat blijven tijdens de proefperiode op het niveau van Gratis. Als je opzegt, ga je terug naar Gratis en blijven je codes doorverwijzen. Vanaf {freezeFromDate} worden codes boven de limiet van Gratis bevroren totdat je upgradet of kiest welke je houdt: ze blijven scans registreren, maar om die scans te zien heb je een upgrade nodig.",
+      "whenItEnds": "AI-kunst en AI-chat blijven tijdens de proefperiode op de limiet van Gratis. Als je opzegt, ga je terug naar Gratis en blijven je codes doorsturen; codes boven de limiet van Gratis zijn bevroren totdat je upgradet of kiest welke je houdt: ze blijven scans registreren, en om die scans te bekijken heb je een upgrade nodig.",
       "started": "Je Pro-proefperiode loopt tot {date}. Daarna betaal je {interval, select, year {{price} per jaar} other {{price} per maand}}, tenzij je eerder opzegt via Manage billing.",
       "errors": {
         "alreadyUsed": "Dit account heeft al eens een gratis proefperiode, een Pro-preview of een abonnement gehad, dus je kunt geen proefperiode starten. Je kunt nog wel upgraden naar Pro.",
@@ -248,7 +248,7 @@
       },
       "preview": {
         "note": "Geen kaart nodig, en er wordt niets afgeschreven als het eindigt. Als je daarna op Pro blijft, is het {month} per maand of {year} per jaar.",
-        "whenItEnds": "Als de preview afloopt, ga je over naar Gratis en blijven je codes doorverwijzen. Vanaf {freezeFromDate} worden codes boven de limiet van Gratis bevroren tot je upgradet of kiest welke je houdt: ze blijven scans registreren, en om die scans te zien heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de preview binnen het tegoed van Gratis.",
+        "whenItEnds": "Als de preview afloopt, ga je terug naar Gratis en blijven je codes doorsturen; codes boven de limiet van Gratis zijn bevroren totdat je upgradet of kiest welke je houdt: ze blijven scans registreren, en om die scans te bekijken heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de preview op de limiet van Gratis.",
         "started": "Je Pro-preview loopt tot {date}.",
         "errors": {
           "alreadyUsed": "Je hebt je Pro-preview al gebruikt.",
@@ -7308,7 +7308,7 @@
           "link": "Link",
           "hostedPage": "Gehoste pagina",
           "usedLimitPagesValue": "{used, number} / {limit, number} pagina’s ({value})",
-          "yourPlanIncludesLimitHosted": "Je abonnement bevat {limit, number} gehoste pagina’s. Bestaande pagina’s blijven werken.",
+          "yourPlanIncludesLimitHosted": "Je abonnement bevat {limit, plural, one {# gehoste pagina} other {# gehoste pagina’s}}. Bestaande pagina’s blijven werken.",
           "upgradeForUnlimited": "Upgrade voor onbeperkt",
           "nameOptionalOnlyYouSee": "Naam <span>(optioneel, alleen jij ziet hem)</span>",
           "upgrade": "Upgraden",
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Pro-proefperiode",
               "endsOn": "Eindigt op {date}.",
-              "whenItEnds": "Als de proefperiode afloopt, blijven je codes doorsturen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Vanaf {freezeFromDate} blijven er, als je dan meer actieve codes hebt dan Gratis bevat, alleen zoveel bewerkbaar, met hun analytics, en de rest wordt bevroren, net als wanneer een betaald abonnement eindigt: ze blijven scans vastleggen, maar voor het bekijken van die scans is een upgrade nodig. AI-kunst en AI-chat blijven tijdens de proefperiode op het niveau van Gratis.",
+              "whenItEnds": "Als het afloopt, blijven je codes doorverwijzen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Heb je dan meer actieve codes dan Gratis bevat, dan blijven alleen zoveel codes bewerkbaar, met hun analytics, en wordt de rest bevroren, net als wanneer een betaald abonnement afloopt: ze blijven scans registreren, maar om die scans te zien heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de proefperiode binnen het tegoed van Gratis.",
               "buyToKeep": "Wil je Pro daarna houden? Koop het hier."
             },
             "teamPlan": "Het abonnement van deze workspace komt van het abonnement van een eigenaar of factureringslid.",

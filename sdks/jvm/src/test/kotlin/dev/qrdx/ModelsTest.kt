@@ -38,6 +38,7 @@ class ModelsTest {
             Code.serializer().descriptor to "/components/schemas/Code",
             CodeSummary.serializer().descriptor to "/components/schemas/CodeSummary",
             CodeDomain.serializer().descriptor to "/components/schemas/Code/properties/domain/anyOf/0",
+            LinkPreview.serializer().descriptor to "/components/schemas/Code/properties/linkPreview/anyOf/0",
             Deleted.serializer().descriptor to responseSchema("deleteCode", "200", "properties", "data"),
             BarcodeDeleted.serializer().descriptor to responseSchema("deleteBarcode", "200", "properties", "data"),
             ScanAnalytics.serializer().descriptor to "/components/schemas/ScanAnalytics",
@@ -189,8 +190,18 @@ class ModelsTest {
                 )!!.jsonObject.keys
             }
 
-        val code = CodeInput("https://example.com", "Menu", style, "dom_1", "menu").toJson()
+        val preview = LinkPreview("Spring menu", "Seasonal dishes", "https://example.com/card.png")
+        val code = CodeInput("https://example.com", "Menu", style, "dom_1", "menu", preview).toJson()
         assertEquals(body("createCodes"), code.keys)
+        val previewSchema =
+            Spec
+                .resolve(
+                    schema("/components/schemas/CodeInput/properties/linkPreview").getValue("anyOf").jsonArray[0].jsonObject,
+                    "",
+                ).first
+                .getValue("properties")
+                .jsonObject.keys
+        assertEquals(previewSchema, preview.toJson().keys)
 
         val update =
             CodeUpdate
@@ -200,6 +211,7 @@ class ModelsTest {
                 .style(style)
                 .domainId("d")
                 .slug("s")
+                .linkPreview(preview)
                 .archived(true)
                 .kind("page")
                 .pageId("p")

@@ -25,14 +25,10 @@ import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { knownCheckoutSurface, withSurface } from "@/lib/checkout-surface";
-import {
-  FREEZE_EFFECTIVE_AT,
-  FREEZE_EFFECTIVE_DATE_LABEL,
-} from "@/lib/freeze/rule";
+import { FREEZE_EFFECTIVE_AT } from "@/lib/freeze/rule";
 import { readFreezeStatus } from "@/lib/freeze/server";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { PLAN_NAMES } from "@/lib/pricing";
-import { PRODUCT_FACTS } from "@/lib/product-facts";
 import { workspaceHref } from "@/lib/workspace-paths";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -206,9 +202,7 @@ export default async function UsagePage({
             offerPreview && (
               <PlanTrialNote
                 note={tPreview("preview.noteNoPrice")}
-                whenItEnds={tPreview("preview.whenItEnds", {
-                  freezeFromDate: FREEZE_EFFECTIVE_DATE_LABEL,
-                })}
+                whenItEnds={tPreview("preview.whenItEnds")}
               />
             )
           }
@@ -221,9 +215,7 @@ export default async function UsagePage({
           {previewEnds && (
             <div className="space-y-3 py-5 text-sm">
               <p className="text-muted-foreground text-pretty">
-                {t("proPreview.whenItEnds", {
-                  freezeFromDate: PRODUCT_FACTS.freezeFromDate,
-                })}
+                {t("proPreview.whenItEnds")}
               </p>
               {usage.checkoutOpen.pro && (
                 <>

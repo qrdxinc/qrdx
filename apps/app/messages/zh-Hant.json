@@ -236,7 +236,7 @@
       "start": "免費試用 Pro {days, number} 天",
       "note": "需要提供信用卡。試用結束後，Pro 將以{interval, select, year {每年 {price}} other {每月 {price}}}計費，除非你在試用結束前於「管理帳單」取消；結束前 {reminderDays, number} 天，你會收到提醒電子郵件。",
       "noteNoPrice": "需要提供信用卡。試用結束後，除非你在試用結束前於「管理帳單」取消，否則將收取 Pro 的費用；結束前 {reminderDays, number} 天，你會收到提醒電子郵件。",
-      "whenItEnds": "試用期間，AI 藝術與 AI 聊天維持在免費版的額度。若你取消，會轉為免費版，你的 QR 碼仍會持續重新導向；自 {freezeFromDate} 起，超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些 QR 碼。這些 QR 碼仍會記錄掃描，但查看掃描資料需要升級。",
+      "whenItEnds": "試用期間，AI 藝術與 AI 對話的用量維持在免費版的額度。若你取消，會轉為免費版，你的 QR 碼仍會持續重新導向；超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些：這些 QR 碼仍會持續記錄掃描，但要查看這些掃描資料需要升級。",
       "started": "你的 Pro 試用將持續到 {date}。之後為{interval, select, year {每年 {price}} other {每月 {price}}}，除非你在此之前於「管理帳單」取消。",
       "errors": {
         "alreadyUsed": "此帳號先前已使用過免費試用、Pro 預覽或訂閱，因此無法開始試用。你仍可升級至 Pro。",
@@ -248,7 +248,7 @@
       },
       "preview": {
         "note": "不需要信用卡，結束時也不會扣款。如果之後繼續使用 Pro，則為每月 {month} 或每年 {year}。",
-        "whenItEnds": "預覽結束後，你會切換為免費版，你的 QR 碼會繼續重新導向；從 {freezeFromDate} 起，超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些為止：這些 QR 碼仍會記錄掃描，但要查看這些掃描紀錄需要升級。預覽期間，AI 繪圖與 AI 對話維持免費版的額度。",
+        "whenItEnds": "預覽結束後，你會轉為免費版，你的 QR 碼仍會持續重新導向；超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些：這些 QR 碼仍會持續記錄掃描，但要查看這些掃描資料需要升級。預覽期間，AI 藝術與 AI 對話的用量維持在免費版的額度。",
         "started": "你的 Pro 試用期至 {date}。",
         "errors": {
           "alreadyUsed": "你已經使用過 Pro 試用。",
@@ -7308,7 +7308,7 @@
           "link": "連結",
           "hostedPage": "託管頁面",
           "usedLimitPagesValue": "{used, number} / {limit, number} 個頁面（{value}）",
-          "yourPlanIncludesLimitHosted": "你的方案包含 {limit, number} 個託管頁面。現有頁面仍可正常使用。",
+          "yourPlanIncludesLimitHosted": "您的方案包含 {limit, plural, one {# 個託管頁面} other {# 個託管頁面}}。既有頁面仍可正常運作。",
           "upgradeForUnlimited": "升級即可無限使用",
           "nameOptionalOnlyYouSee": "名稱 <span>（選填，僅你自己看得到）</span>",
           "upgrade": "升級",
@@ -8778,7 +8778,7 @@
             "proPreview": {
               "title": "Pro 試用",
               "endsOn": "結束於 {date}。",
-              "whenItEnds": "結束後，你的 QR 碼仍會繼續重新導向，新的項目也會再次計入免費版的上限。從 {freezeFromDate} 起，若結束時啟用中的 QR 碼數量超過免費版的額度，只有該數量的 QR 碼會維持可編輯並保留其分析，其餘的會被凍結，如同付費方案結束時一樣：它們仍會記錄掃描，但查看這些掃描需要升級。試用期間，AI 繪圖與 AI 聊天維持免費版的額度。",
+              "whenItEnds": "試用結束後，你的 QR 碼仍會持續重新導向，新建立的項目也會再次計入免費版的限制。若結束時你的啟用中 QR 碼數量超過免費版所含的數量，只有該數量的 QR 碼可繼續編輯並保留分析資料，其餘會被凍結，如同付費方案結束時一樣：它們仍會記錄掃描，但要查看這些掃描需要升級。試用期間，AI 藝術與 AI 聊天維持免費版的額度。",
               "buyToKeep": "想在之後繼續使用 Pro，請在這裡購買。"
             },
             "teamPlan": "此工作區的方案來自擁有者或帳務成員的訂閱。",

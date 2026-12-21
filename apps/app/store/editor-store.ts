@@ -9,6 +9,7 @@ import {
   trackGestures,
 } from "@/lib/editor-gestures";
 import { withTemplateAsFrame } from "@/lib/qr-design/legacy-template";
+import { isSecretPayload, withoutSecretConfigs } from "@/lib/secret-payloads";
 import { noteEditorVisitStart } from "@/lib/sign-up-nudges";
 import { isShuffleId } from "@/lib/themes/shuffle";
 import { isDeepEqual } from "@/lib/utils";
@@ -433,9 +434,13 @@ export const useQREditorStore = create<QREditorStore>()(
     {
       name: "editor-storage",
       // Everything is saved but the history's gesture ids, which belong to
-      // this page load: a new visit's first gesture must not merge into them
+      // this page load: a new visit's first gesture must not merge into them.
+      // 2FA keys and eSIM codes aren't saved either (lib/secret-payloads.ts):
+      // they stay in this tab's memory.
       partialize: (state) => ({
         ...state,
+        value: isSecretPayload(state.value) ? "" : state.value,
+        contentConfigs: withoutSecretConfigs(state.contentConfigs),
         history: state.history.map(withoutGesture),
         future: state.future.map(withoutGesture),
       }),

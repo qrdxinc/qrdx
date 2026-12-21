@@ -84,6 +84,11 @@ import {
   refusedEnterpriseWifi,
 } from "./enterprise-wifi";
 import { refusedPaymentKey } from "./payment-keys";
+import {
+  isSecretPayload,
+  refusedSecretContent,
+  SECRET_CONTENT_REFUSAL,
+} from "./secret-content";
 
 // The MCP design_qr tool: the same content validation, style vocabulary and
 // score-and-repair loop as the editor's AI chat, without a model on QRdx's
@@ -566,12 +571,18 @@ async function design(
   // Payment keys and a person's Wi-Fi sign-in, which app directories don't
   // allow tools to ask for (./payment-keys.ts, ./enterprise-wifi.ts).
   const refused =
-    refusedPaymentKey(input.content) ?? refusedEnterpriseWifi(input.content);
+    refusedPaymentKey(input.content) ??
+    refusedEnterpriseWifi(input.content) ??
+    refusedSecretContent(input.content);
   if (refused) return { ok: false, message: refused };
   const content = validateDesignContent(input.content);
   if (content.ok && isEnterpriseWifiPayload(content.value)) {
     // The same network typed out as text.
     return { ok: false, message: ENTERPRISE_WIFI_REFUSAL };
+  }
+  if (content.ok && isSecretPayload(content.value)) {
+    // A 2FA key or an eSIM code typed out as text (./secret-content.ts).
+    return { ok: false, message: SECRET_CONTENT_REFUSAL };
   }
   if (!content.ok) {
     return {

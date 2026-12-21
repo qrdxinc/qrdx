@@ -29,7 +29,7 @@ from spec import (
 
 import qrdx
 from qrdx import _http
-from qrdx.types import CodeSummary
+from qrdx.types import Code, CodeInput, CodeSummary, LinkPreview
 
 
 @dataclass(frozen=True)
@@ -426,6 +426,47 @@ def test_create_converts_snake_case_and_sends_an_idempotency_key(mock: respx.Moc
     assert "prefer" not in first.headers
     assert second.headers["idempotency-key"] == "batch-1"
     assert "prefer" not in second.headers
+
+
+def test_link_preview_on_create_and_update(mock: respx.MockRouter) -> None:
+    preview = {
+        "title": "Spring menu",
+        "description": "Seasonal dishes",
+        "image": "https://example.com/card.png",
+    }
+    created = mock.post(f"{BASE_URL}/codes").mock(
+        return_value=httpx.Response(201, json=_json("createCodes", "201"))
+    )
+    updated = mock.patch(f"{BASE_URL}/codes/c1").mock(
+        return_value=httpx.Response(200, json=_json("updateCode"))
+    )
+    with qrdx.Client(FAKE_KEY, base_url=BASE_URL) as client:
+        client.codes.create("https://example.com", link_preview=preview)
+        client.codes.create_many([{"destination_url": "https://e.com/a", "link_preview": preview}])
+        client.codes.update("c1", link_preview=preview)
+        client.codes.update("c1", link_preview=None)
+    single, batch = (call.request for call in created.calls)
+    check_request("createCodes", single)
+    check_request("createCodes", batch)
+    assert json.loads(single.content)["linkPreview"] == preview
+    assert json.loads(batch.content)[0]["linkPreview"] == preview
+    replace, remove = (call.request for call in updated.calls)
+    check_request("updateCode", replace)
+    check_request("updateCode", remove)
+    assert json.loads(replace.content) == {"linkPreview": preview}
+    assert json.loads(remove.content) == {"linkPreview": None}
+
+
+def test_code_type_has_the_documents_fields() -> None:
+    schemas = document()["components"]["schemas"]
+
+    def keys(typed: Any) -> set[str]:
+        return set(typed.__required_keys__ | typed.__optional_keys__)
+
+    assert keys(Code) == set(schemas["Code"]["properties"])
+    assert keys(CodeInput) == set(schemas["CodeInput"]["properties"])
+    preview = schemas["Code"]["properties"]["linkPreview"]["anyOf"][0]
+    assert keys(LinkPreview) == set(preview["properties"])
 
 
 def test_create_many_sends_an_array(mock: respx.MockRouter) -> None:

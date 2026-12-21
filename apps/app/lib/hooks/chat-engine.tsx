@@ -30,6 +30,7 @@ import type {
 import { parseAiSdkTransportError } from "@/lib/ai/parse-ai-sdk-transport-error";
 import { handleUnauthorized } from "@/lib/handle-unauthorized";
 import { withoutImageFills } from "@/lib/paint/image-fills";
+import { holdsSecret } from "@/lib/secret-payloads";
 import { isDeepEqual } from "@/lib/utils";
 import { useAIChatStore } from "@/store/ai-chat-store";
 import { useQREditorStore } from "@/store/editor-store";
@@ -78,6 +79,9 @@ export function editorContext(): EditorContextInput {
     | (QRContentConfig & Record<string, unknown>)
     | undefined;
   const { type: _type, ...content } = config ?? { type: contentType };
+  // A 2FA key or an eSIM code stays in the browser (lib/secret-payloads.ts):
+  // the chat sees only the type, as if the editor had no content yet.
+  const secret = holdsSecret(contentType, value);
   // Image fills and a traced silhouette stay in the browser: the chat sees
   // the fills' underlay colors and only whether there is a silhouette. A
   // custom frame goes along (the server tells an official one from the
@@ -85,8 +89,8 @@ export function editorContext(): EditorContextInput {
   const { customLogo, art, ...style } = withoutImageFills(themeState.styles);
   return {
     contentType,
-    ...(config ? { content } : {}),
-    value,
+    ...(config && !secret ? { content } : {}),
+    value: secret ? "" : value,
     style,
     ...(style.showLogo &&
     customLogo &&

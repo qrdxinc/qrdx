@@ -11,8 +11,10 @@ import {
   CardSend,
   Coin,
   Coin1,
+  Cpu,
   Flash,
   Hashtag,
+  HomeWifi,
   type Icon,
   Link,
   Link2,
@@ -26,8 +28,10 @@ import {
   People,
   Personalcard,
   ReceiptText,
+  ShieldTick,
   Shop,
   ShoppingCart,
+  Simcard,
   Sms,
   Task,
   TaskSquare,
@@ -91,6 +95,11 @@ const ICONS: Record<string, AnyIcon> = {
   Video,
   // Added 2026-11-25
   CalendarAdd,
+  // Added 2026-12-21 (devices & security)
+  Cpu,
+  HomeWifi,
+  ShieldTick,
+  Simcard,
   ...Object.fromEntries(
     Object.entries(CONTENT_TYPE_BRANDS).map(([type, slug]) => [
       `brand:${type}`,

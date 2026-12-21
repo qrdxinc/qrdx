@@ -38,6 +38,8 @@ final readonly class Code
         public \DateTimeImmutable $updatedAt,
         public ?string $organizationId,
         public bool $preciseLocation,
+        /** The card chat and social apps show when the short link is shared; null when the code has none */
+        public ?LinkPreview $linkPreview,
         public bool $frozen,
     ) {}
 
@@ -45,6 +47,7 @@ final readonly class Code
     public static function from(Fields $f): self
     {
         $domain = $f->nullableFields('domain');
+        $linkPreview = $f->nullableFields('linkPreview');
 
         return new self(
             id: $f->string('id'),
@@ -67,6 +70,7 @@ final readonly class Code
             updatedAt: $f->dateTime('updatedAt'),
             organizationId: $f->nullableString('organizationId'),
             preciseLocation: $f->bool('preciseLocation'),
+            linkPreview: $linkPreview === null ? null : LinkPreview::from($linkPreview),
             frozen: $f->bool('frozen'),
         );
     }

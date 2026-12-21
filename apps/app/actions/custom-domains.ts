@@ -10,8 +10,10 @@ import {
   getDomainOptions,
   MAX_HOSTNAME_INPUT,
   removeDomain,
+  setDomainAppLinks,
   verifyDomain,
 } from "@/app/(app)/dashboard/domains/_lib/domains";
+import { appLinksSchema } from "@/lib/app-links/shared";
 import { CODE_ACTION_MESSAGES, ownMessage } from "@/lib/code-actions/messages";
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { HttpError } from "@/lib/error-response";
@@ -157,6 +159,20 @@ export async function verifyCustomDomain(
 ): Promise<CustomDomainActionResult<CustomDomainView>> {
   return mutate("verifyCustomDomain", (scope) =>
     verifyDomain(scope, parse(idInputSchema, input).id),
+  );
+}
+
+/** A domain's iOS and Android app links (lib/app-links); null clears them. */
+export async function saveCustomDomainAppLinks(input: {
+  id: string;
+  appLinks: unknown;
+}): Promise<CustomDomainActionResult<CustomDomainView>> {
+  return mutate("saveCustomDomainAppLinks", (scope) =>
+    setDomainAppLinks(
+      scope,
+      parse(idInputSchema, { id: input.id }).id,
+      parse(appLinksSchema.nullable(), input.appLinks),
+    ),
   );
 }
 

@@ -156,8 +156,65 @@ class QrdxDynamicCode extends QrdxCodeSummary {
   /// Whether scanners are asked for their precise location.
   bool get preciseLocation => _bool('preciseLocation');
 
+  /// The card chat and social apps show when the short link is shared, or
+  /// null when the code has none.
+  QrdxLinkPreview? get linkPreview {
+    final value = json['linkPreview'];
+    return value is Map
+        ? QrdxLinkPreview.fromJson(value.cast<String, Object?>())
+        : null;
+  }
+
   /// Frozen over a Free limit: redirects, but can't be changed.
   bool get frozen => _bool('frozen');
+}
+
+/// The card chat and social apps show when a code's short link is shared
+/// (the API's `linkPreview`), served to their link-preview bots only: people
+/// still go straight to the destination. A null field is left off the card.
+///
+/// Send one with [QrdxCodeInput.linkPreview], or in [QrdxClient.updateCode]
+/// as `{'linkPreview': preview.toJson()}` (`{'linkPreview': null}` removes it).
+class QrdxLinkPreview {
+  /// A link preview.
+  const QrdxLinkPreview({this.title, this.description, this.image});
+
+  /// A link preview from the API's JSON.
+  factory QrdxLinkPreview.fromJson(Map<String, Object?> json) =>
+      QrdxLinkPreview(
+        title: json['title'] as String?,
+        description: json['description'] as String?,
+        image: json['image'] as String?,
+      );
+
+  /// The card's title, up to 70 characters.
+  final String? title;
+
+  /// The card's description, up to 200 characters.
+  final String? description;
+
+  /// A full https:// link to a public image; 1200×630 JPEG or PNG works best.
+  final String? image;
+
+  /// The JSON the API takes.
+  Map<String, Object?> toJson() => {
+        'title': title,
+        'description': description,
+        'image': image,
+      };
+
+  @override
+  bool operator ==(Object other) =>
+      other is QrdxLinkPreview &&
+      other.title == title &&
+      other.description == description &&
+      other.image == image;
+
+  @override
+  int get hashCode => Object.hash(title, description, image);
+
+  @override
+  String toString() => 'QrdxLinkPreview(${jsonEncode(toJson())})';
 }
 
 /// A new dynamic code for [QrdxClient.createCode].
@@ -169,6 +226,7 @@ class QrdxCodeInput {
     this.style,
     this.domainId,
     this.slug,
+    this.linkPreview,
   });
 
   /// A full http(s) URL, up to 2,048 characters.
@@ -186,6 +244,9 @@ class QrdxCodeInput {
   /// A custom back-half (Pro and Business).
   final String? slug;
 
+  /// The card chat and social apps show when the short link is shared.
+  final QrdxLinkPreview? linkPreview;
+
   /// The request body.
   Map<String, Object?> toJson() => {
         'destinationUrl': destinationUrl,
@@ -193,6 +254,7 @@ class QrdxCodeInput {
         if (style != null) 'style': style,
         if (domainId != null) 'domainId': domainId,
         if (slug != null) 'slug': slug,
+        if (linkPreview != null) 'linkPreview': linkPreview!.toJson(),
       };
 }
 

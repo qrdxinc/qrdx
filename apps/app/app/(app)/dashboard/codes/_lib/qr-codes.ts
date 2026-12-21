@@ -49,6 +49,12 @@ import { assertNotFrozen, resyncFreeze } from "@/lib/freeze/server";
 import { canStillEarnFromInvites } from "@/lib/invites/bonus";
 import { noteDynamicCodesCreated } from "@/lib/invites/qualify";
 import { noteLimitUsage } from "@/lib/limit-notices";
+import {
+  type LinkPreview,
+  linkPreviewSchema,
+  normalizeLinkPreview,
+  parseLinkPreview,
+} from "@/lib/link-preview/shared";
 import { baseUrl } from "@/lib/metadata";
 import { can } from "@/lib/permissions";
 import { assertCan } from "@/lib/permissions-server";
@@ -213,6 +219,13 @@ export const slugSchema = z
     "A custom back-half for the short link, such as spring-menu (Pro and Business)",
   );
 
+/** The card chat and social apps show for the short link (lib/link-preview). */
+function linkPreviewDescribed() {
+  return linkPreviewSchema.describe(
+    "The card chat and social apps (Slack, WhatsApp, X, LinkedIn and others) show when the short link is shared: title, description and image. People who open the link still go straight to the destination. null clears it.",
+  );
+}
+
 export const createCodeSchema = z.object({
   destinationUrl: destinationUrlSchema,
   title: titleSchema,
@@ -220,6 +233,7 @@ export const createCodeSchema = z.object({
   domainId: domainIdSchema.nullish(),
   /** Omitted or null = a generated 7-character slug */
   slug: slugSchema.nullish(),
+  linkPreview: linkPreviewDescribed().nullish(),
 });
 
 /** Editable fields, all optional (extend this, not the refined schema). */
@@ -229,6 +243,7 @@ export const updateCodeFields = z.object({
   style: styleSchema.optional(),
   domainId: domainIdSchema.nullable().optional(),
   slug: slugSchema.optional(),
+  linkPreview: linkPreviewDescribed().nullable().optional(),
 });
 
 export const hasAnyField = (patch: Record<string, unknown>) =>
@@ -275,6 +290,8 @@ export interface QrCodeView {
   createdBy: string;
   /** Asks scanners for precise location (pixels.preciseLocation, lib/scan-location) */
   preciseLocation?: boolean;
+  /** The card link-preview bots get (lib/link-preview); null = none */
+  linkPreview?: LinkPreview | null;
   /**
    * Paused by its owner (lib/redirect/lifecycle.ts): status stays "active",
    * but scans go to the fallback URL or a "paused" page until it's resumed.
@@ -340,6 +357,7 @@ export function toCodeView(
     organizationId: row.organizationId,
     createdBy: row.userId,
     preciseLocation: asksPreciseLocation(row.pixels),
+    linkPreview: parseLinkPreview(row.linkPreview),
     paused: row.pausedAt !== null,
     ended: endedReason({ ...row, pausedAt: null }) as EndedState | null,
     frozen: Boolean(row.frozenAt),
@@ -1280,6 +1298,7 @@ export async function createCodesBatch(
         title: input.title ?? null,
         style: input.style ?? defaultStyle,
         domainId: input.domainId ?? null,
+        linkPreview: normalizeLinkPreview(input.linkPreview),
         ...(input.pageId && { kind: "page" as const, pageId: input.pageId }),
         ...(via && { createdVia: via }),
         createdAt: now,
@@ -1445,6 +1464,9 @@ export async function updateCode(
   }
   if (patch.title !== undefined) values.title = patch.title;
   if (patch.style !== undefined) values.style = patch.style;
+  if (patch.linkPreview !== undefined) {
+    values.linkPreview = normalizeLinkPreview(patch.linkPreview);
+  }
   let domainId = current.domainId;
   if (patch.domainId !== undefined && patch.domainId !== current.domainId) {
     if (patch.domainId) await assertBindableDomains(scope, [patch.domainId]);

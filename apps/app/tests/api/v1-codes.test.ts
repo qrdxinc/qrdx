@@ -423,6 +423,7 @@ describe("GET /v1/codes", () => {
         "id",
         "kind",
         "lastScannedAt",
+        "linkPreview",
         "nfcLink",
         "organizationId",
         "pageId",
@@ -443,6 +444,7 @@ describe("GET /v1/codes", () => {
       // NFC (feat/nfc): the short link with ?nfc
       nfcLink: `${ORIGIN}/q/Code001?nfc`,
       domain: null,
+      linkPreview: null,
       status: "active",
       createdAt: new Date(NOW.getTime() - 1000).toISOString(),
     });

@@ -1,6 +1,13 @@
 import { customDomain, database as db } from "@repo/database";
 import { eq } from "drizzle-orm";
 import { type NextRequest, NextResponse } from "next/server";
+import {
+  APPLE_APP_SITE_ASSOCIATION_PATH,
+  ASSET_LINKS_PATH,
+  appleAppSiteAssociation,
+  assetLinks,
+  parseAppLinks,
+} from "@/lib/app-links/shared";
 import { GS1_PATH } from "@/lib/gs1/digital-link";
 import { baseUrl } from "@/lib/metadata";
 import { NFC_PARAM } from "@/lib/nfc/links";
@@ -90,6 +97,53 @@ const lookupCustomHost = cachedLookup(async (hostname) => {
     .limit(1);
   return (row ?? null) as CustomHost | null;
 });
+
+/**
+ * A domain's app links by domain id (custom_domain.app_links), cached like
+ * the host itself. Its own query, so the host lookup every short link waits
+ * on never reads the column.
+ */
+const lookupAppLinks = cachedLookup(async (domainId) => {
+  const [row] = await db
+    .select({ appLinks: customDomain.appLinks })
+    .from(customDomain)
+    .where(eq(customDomain.id, domainId))
+    .limit(1);
+  return parseAppLinks(row?.appLinks ?? null);
+});
+
+/**
+ * /.well-known/apple-app-site-association or /.well-known/assetlinks.json
+ * from the domain's app links: JSON, no redirect, 404 when that platform
+ * has no app set (or the lookup failed).
+ */
+async function appLinksFile(domainId: string, pathname: string) {
+  let body: unknown = null;
+  try {
+    const links = await lookupAppLinks(domainId);
+    body =
+      pathname === ASSET_LINKS_PATH
+        ? assetLinks(links)
+        : appleAppSiteAssociation(links);
+  } catch (error) {
+    console.error("App links lookup failed:", error);
+  }
+  if (!body) {
+    return new Response("Not found", {
+      status: 404,
+      headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+    });
+  }
+  return new Response(JSON.stringify(body), {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json",
+      // Apple and Google cache it on their side for longer anyway.
+      "Cache-Control": "public, max-age=300",
+      "X-Robots-Tag": "noindex",
+    },
+  });
+}
 
 /**
  * Whether a domain has path aliases, by domain id (a domain's first alias
@@ -207,6 +261,14 @@ export async function routeCustomDomain(
       hostname,
       "This domain hosts QR code links. Scan a QR code to open its page.",
     );
+  }
+
+  // App links (iOS Universal Links, Android App Links) for the domain's apps.
+  if (
+    pathname === APPLE_APP_SITE_ASSOCIATION_PATH ||
+    pathname === ASSET_LINKS_PATH
+  ) {
+    return appLinksFile(host.id, pathname);
   }
 
   // Endpoints hosted pages call same-origin (forms, events, vCard, .ics).

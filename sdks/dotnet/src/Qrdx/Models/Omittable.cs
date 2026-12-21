@@ -83,3 +83,68 @@ internal sealed class OmittableStringJsonConverter : JsonConverter<Omittable<str
     // Null reaches Read, so a JSON null becomes a set-to-null omittable
     public override bool HandleNull => true;
 }
+
+/// <summary>Writes an <see cref="Omittable{T}"/> of a <see cref="LinkPreview"/> as the object or <c>null</c>; unset ones are skipped by their property's <c>JsonIgnore</c>.</summary>
+internal sealed class OmittableLinkPreviewJsonConverter : JsonConverter<Omittable<LinkPreview?>>
+{
+    public override Omittable<LinkPreview?> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        if (reader.TokenType == JsonTokenType.Null)
+        {
+            return new Omittable<LinkPreview?>(null);
+        }
+
+        if (reader.TokenType != JsonTokenType.StartObject)
+        {
+            throw new JsonException($"Expected an object or null, got {reader.TokenType}.");
+        }
+
+        string? title = null;
+        string? description = null;
+        string? image = null;
+        while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+        {
+            var name = reader.GetString();
+            reader.Read();
+            if (reader.TokenType is JsonTokenType.StartObject or JsonTokenType.StartArray)
+            {
+                reader.Skip();
+                continue;
+            }
+
+            var value = reader.TokenType == JsonTokenType.Null ? null : reader.GetString();
+            switch (name)
+            {
+                case "title":
+                    title = value;
+                    break;
+                case "description":
+                    description = value;
+                    break;
+                case "image":
+                    image = value;
+                    break;
+            }
+        }
+
+        return new Omittable<LinkPreview?>(new LinkPreview { Title = title, Description = description, Image = image });
+    }
+
+    public override void Write(Utf8JsonWriter writer, Omittable<LinkPreview?> value, JsonSerializerOptions options)
+    {
+        if (value.Value is not { } preview)
+        {
+            writer.WriteNullValue();
+            return;
+        }
+
+        writer.WriteStartObject();
+        writer.WriteString("title", preview.Title);
+        writer.WriteString("description", preview.Description);
+        writer.WriteString("image", preview.Image);
+        writer.WriteEndObject();
+    }
+
+    // Null reaches Read, so a JSON null becomes a set-to-null omittable
+    public override bool HandleNull => true;
+}

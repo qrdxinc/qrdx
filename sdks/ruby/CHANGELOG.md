@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `Qrdx::LinkPreview` and `Code#link_preview`: the card chat and social apps show when a code's short link is shared (`title`, `description`, `image`). `codes.create(link_preview:)`, `create_many` rows and `codes.update(link_preview:)` take a `LinkPreview` or a Hash; `nil` in an update removes it.
+
 ## 0.0.1
 
 The first version, not yet published.

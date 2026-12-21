@@ -96,4 +96,7 @@ export const CONTENT_TYPE_BRANDS = {
   yelp: "yelp",
   airbnb: "airbnb",
   "booking-com": "bookingdotcom",
+  // Added 2026-12-21. Matter has no mark in Simple Icons (its "matterdotjs"
+  // is another project), so the Matter type keeps a generic glyph.
+  "bluetooth-audio": "bluetooth",
 } as const satisfies Partial<Record<ContentType, BrandMarkSlug>>;

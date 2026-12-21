@@ -141,6 +141,14 @@ export const STATIC_ONLY_TYPES = [
   "facetime",
   // Added 2026-11-25: an iCalendar VEVENT
   "calendar-event",
+  // Added 2026-12-21 (devices & security): read by the device's own setup
+  // flow, never by a browser. 2FA keys and eSIM codes are credentials and
+  // stay in the browser (lib/secret-payloads.ts): never dynamic.
+  "esim",
+  "totp",
+  "matter",
+  "wifi-dpp",
+  "bluetooth-audio",
 ] as const satisfies readonly ContentType[];
 
 /**

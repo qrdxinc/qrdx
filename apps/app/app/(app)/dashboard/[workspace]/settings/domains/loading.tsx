@@ -57,6 +57,7 @@ export default function DomainsLoading() {
               checkedAt: daysAgo(1),
               createdAt: daysAgo(30),
               codeCount: 4,
+              appLinks: null,
             },
           ]}
           limit={limit}

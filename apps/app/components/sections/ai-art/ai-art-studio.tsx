@@ -23,6 +23,7 @@ import { LocaleLink } from "@/components/i18n/locale-link";
 import { ART_MODEL_LABEL, ART_SUPPORTS_SEED } from "@/lib/ai/art-models";
 import { useTrackEditorOpened } from "@/lib/analytics/react";
 import { playgroundHref } from "@/lib/playground-links";
+import { isSecretPayload } from "@/lib/secret-payloads";
 import { useAuthStore } from "@/store/auth-store";
 import { AIArtComingSoon } from "./ai-art-coming-soon";
 import { AIArtPresetGallery } from "./ai-art-preset-gallery";
@@ -135,8 +136,11 @@ export function AIArtStudio({
   const notEnoughCredits = art.lacksCredits(variations);
   // A blank description is written for you; a typed one needs a few words.
   const promptLength = prompt.trim().length;
+  // A 2FA key or an eSIM code would reach the server: not painted.
+  const secret = isSecretPayload(text);
   const canSubmit =
     text.trim().length > 0 &&
+    !secret &&
     (promptLength === 0 || promptLength >= ART_PROMPT_MIN_LENGTH) &&
     !seedInvalid &&
     (mode !== "photo" || Boolean(photo)) &&
@@ -209,7 +213,9 @@ export function AIArtStudio({
             value={text}
           />
           <p className="text-muted-foreground text-xs">
-            {t("shorterContentMeansFewerLarger")}
+            {secret
+              ? t("noArtForSecrets")
+              : t("shorterContentMeansFewerLarger")}
           </p>
         </div>
 

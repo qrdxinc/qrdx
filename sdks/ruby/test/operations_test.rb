@@ -136,6 +136,29 @@ class OperationsTest < Minitest::Test
     assert_equal "PATCH", mock.last.verb
   end
 
+  def test_link_preview_is_read_and_sent
+    preview = client.codes.get("cm1").link_preview
+
+    assert_instance_of Qrdx::LinkPreview, preview
+    assert_equal "Spring menu", preview.title
+
+    client.codes.create(destination_url: "https://example.com", link_preview: { title: "Menu", image: nil })
+
+    assert_equal({ "title" => "Menu", "image" => nil }, mock.last.json["linkPreview"])
+
+    client.codes.create_many([{ destination_url: "https://example.com/a", link_preview: preview }])
+
+    assert_equal preview.raw, mock.last.json.first["linkPreview"]
+
+    client.codes.update("cm1", link_preview: preview)
+
+    assert_equal({ "linkPreview" => preview.raw }, mock.last.json)
+
+    client.codes.update("cm1", link_preview: nil)
+
+    assert_equal({ "linkPreview" => nil }, mock.last.json)
+  end
+
   def test_barcode_options_in_snake_case_or_as_read
     client.barcodes.create(format: "ean13", value: "4006381333931", options: { show_text: false, bar_height_mm: 15 })
 

@@ -144,7 +144,7 @@ For the second, it calls `qr_payload_wifi`, which returns `WIFI:T:WPA;S:Office G
 
 | Tool | What it does |
 | --- | --- |
-| `design_qr` | Designs a code for any content type with the style your assistant chooses, or starting from a built-in theme or a community item, checks its scan score and repairs the style until it is Great. Returns the score, what it changed, the style JSON, a playground link, a PNG and the SVG |
+| `design_qr` | Designs a code for the content types `list_options` lists (2FA and eSIM codes are made only in the playground) with the style your assistant chooses, or starting from a built-in theme or a community item, checks its scan score and repairs the style until it is Great. Returns the score, what it changed, the style JSON, a playground link, a PNG and the SVG |
 | `list_options` | Lists every value `design_qr` accepts: content types and their fields, colors and gradients, shapes, frames (with the ids of QRdx's official frames), logo icons and brand logos, built-in themes, error correction levels and limits |
 | `generate_qr_code` | Renders a QR code with the editor's styles. Returns a PNG image and public [image API](/docs/developers/image-api) URLs (SVG, PNG, lossless WebP, GIF, BMP, ICO, TIFF and vector EPS) ready for Markdown, HTML or print, plus the SVG markup on request |
 | `list_qr_styles` | Lists body patterns, corner eye and eye dot shapes, frames (the built-in styles), logo icons, error correction levels, defaults and limits |

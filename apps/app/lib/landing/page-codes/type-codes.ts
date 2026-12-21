@@ -12,6 +12,7 @@ import {
   place,
   SAMPLE_PHONES,
   type SampleValue,
+  sampleOf,
   site,
   sms,
   text,
@@ -1665,6 +1666,243 @@ const TYPE_TILES: Record<ContentType, TileSpec[]> = {
         end: "16:00",
       }),
       "folio",
+      null,
+    ),
+  ],
+  // Added 2026-12-21 (devices & security): each standard's own examples
+  esim: [
+    tile(
+      "Travel plan card",
+      sampleOf({
+        type: "esim",
+        smdpAddress: "SMDP.GSMA.COM",
+        matchingId: "04386-AGYFT-A74Y8-3F815",
+      }),
+      "ice",
+      null,
+    ),
+    tile(
+      "Shop receipt",
+      sampleOf({
+        type: "esim",
+        smdpAddress: "SMDP.GSMA.COM",
+        matchingId: "04386-AGYFT-A74Y8-3F815",
+        confirmationCode: true,
+      }),
+      "royal",
+      null,
+    ),
+    tile(
+      "Welcome letter",
+      sampleOf({
+        type: "esim",
+        smdpAddress: "SMDP.GSMA.COM",
+        matchingId: "04386-AGYFT-A74Y8-3F815",
+        oid: "1.3.6.1.4.1.31746",
+      }),
+      "fog",
+      null,
+    ),
+    tile(
+      "Kiosk screen",
+      sampleOf({
+        type: "esim",
+        smdpAddress: "smdp.example.com",
+        matchingId: "QRDX-SAMPLE-2027",
+      }),
+      "emerald",
+      null,
+    ),
+  ],
+  totp: [
+    tile(
+      "Setup sheet",
+      sampleOf({
+        type: "totp",
+        issuer: "Example",
+        account: "alice@example.com",
+        secret: "JBSWY3DPEHPK3PXP",
+      }),
+      "folio",
+      null,
+    ),
+    tile(
+      "Shared account",
+      sampleOf({
+        type: "totp",
+        issuer: "ACME Co",
+        account: "sample@example.com",
+        secret: "HXDMVJECJJWSRB3HWIZR4IFUGFTMXBOZ",
+      }),
+      "caffeine",
+      null,
+    ),
+    tile(
+      "Office handout",
+      sampleOf({
+        type: "totp",
+        issuer: "Sample Co",
+        account: "team@example.com",
+        secret: "JBSWY3DPEHPK3PXP",
+        digits: "8",
+      }),
+      "guestWifi",
+      null,
+    ),
+    tile(
+      "Hardware token sheet",
+      sampleOf({
+        type: "totp",
+        issuer: "Sample Co",
+        account: "desk@example.com",
+        secret: "JBSWY3DPEHPK3PXP",
+        otpType: "hotp",
+        counter: "0",
+      }),
+      "royal",
+      null,
+    ),
+  ],
+  matter: [
+    tile(
+      "Device label",
+      sampleOf({
+        type: "matter",
+        vendorId: "FFF1",
+        productId: "8000",
+        discriminator: "3840",
+        passcode: "20202021",
+        discoveryBle: true,
+      }),
+      "guestWifi",
+      null,
+    ),
+    tile(
+      "Replacement sticker",
+      sampleOf({
+        type: "matter",
+        vendorId: "FFF1",
+        productId: "8001",
+        discriminator: "3840",
+        passcode: "20202021",
+        discoveryOnNetwork: true,
+      }),
+      "ice",
+      null,
+    ),
+    tile(
+      "Box insert",
+      sampleOf({
+        type: "matter",
+        vendorId: "FFF1",
+        productId: "8002",
+        discriminator: "3841",
+        passcode: "20202021",
+        discoveryBle: true,
+        discoveryOnNetwork: true,
+      }),
+      "amberMinimal",
+      null,
+    ),
+    tile(
+      "Installer sheet",
+      sampleOf({
+        type: "matter",
+        vendorId: "FFF1",
+        productId: "8000",
+        discriminator: "3840",
+        passcode: "20202021",
+        flow: "1",
+        discoverySoftAp: true,
+      }),
+      "butter",
+      null,
+    ),
+  ],
+  "wifi-dpp": [
+    tile(
+      "Device label",
+      sampleOf({
+        type: "wifi-dpp",
+        channels: "81/1",
+        publicKey:
+          "MDkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDIgADDmtXPzmajuzLOtw4R/LkHN3pM+HLlA91zaJlyxP56sc=",
+      }),
+      "royal",
+      null,
+    ),
+    tile(
+      "Inventory sheet",
+      sampleOf({
+        type: "wifi-dpp",
+        info: "SN=4774LH2b4044",
+        publicKey:
+          "MDkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDIgADDmtXPzmajuzLOtw4R/LkHN3pM+HLlA91zaJlyxP56sc=",
+      }),
+      "caffeine",
+      null,
+    ),
+    tile(
+      "Setup card",
+      sampleOf({
+        type: "wifi-dpp",
+        channels: "81/1,115/36",
+        publicKey:
+          "MDkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDIgADDmtXPzmajuzLOtw4R/LkHN3pM+HLlA91zaJlyxP56sc=",
+      }),
+      "emerald",
+      null,
+    ),
+    tile(
+      "Router box",
+      sampleOf({
+        type: "wifi-dpp",
+        mac: "52:54:00:58:28:e5",
+        version: "2",
+        publicKey:
+          "MDkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDIgADDmtXPzmajuzLOtw4R/LkHN3pM+HLlA91zaJlyxP56sc=",
+      }),
+      "fog",
+      null,
+    ),
+  ],
+  "bluetooth-audio": [
+    tile(
+      "Venue sign",
+      sampleOf({ type: "bluetooth-audio", broadcastName: "Sample Café TV" }),
+      "caffeine",
+      null,
+    ),
+    tile(
+      "Hearing loop sign",
+      sampleOf({
+        type: "bluetooth-audio",
+        broadcastName: "Sample Hall",
+        broadcastCode: "FilmFlicsA1",
+      }),
+      "guestWifi",
+      null,
+    ),
+    tile(
+      "Gate screen",
+      sampleOf({
+        type: "bluetooth-audio",
+        broadcastName: "Sample Gate 12",
+        address: "AABBCC001122",
+        addressType: "0",
+      }),
+      "classic",
+      null,
+    ),
+    tile(
+      "Classroom",
+      sampleOf({
+        type: "bluetooth-audio",
+        broadcastName: "Sample Room 4",
+        broadcastId: "DE51E9",
+        standardQuality: true,
+      }),
+      "amberMinimal",
       null,
     ),
   ],

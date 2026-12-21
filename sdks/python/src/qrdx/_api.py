@@ -144,6 +144,7 @@ def create_code(
     domain_id: str | Unset | None,
     slug: str | Unset | None,
     idempotency_key: str | None,
+    link_preview: Mapping[str, Any] | Unset | None = UNSET,
 ) -> Request[Code]:
     body = fields(
         destinationUrl=destination_url,
@@ -151,6 +152,7 @@ def create_code(
         style=style if isinstance(style, Unset) else _style(style),
         domainId=domain_id,
         slug=slug,
+        linkPreview=link_preview,
     )
     return request(
         "POST",
