@@ -82,6 +82,40 @@ const resolve = (
     ...options,
   });
 
+describe("Dodo return", () => {
+  it("shows processing until the webhook writes the subscription", async () => {
+    const outcome = await resolveCheckoutOutcome({
+      checkoutId: null,
+      dodoSubscriptionId: "sub_dodo_1",
+      userId: USER,
+      client: null,
+      subscriptions: [],
+      planOf,
+    });
+    expect(outcome).toEqual({ kind: "processing" });
+  });
+
+  it("shows the plan once the Dodo subscription row is entitled", async () => {
+    const outcome = await resolveCheckoutOutcome({
+      checkoutId: null,
+      dodoSubscriptionId: "sub_dodo_1",
+      userId: USER,
+      client: null,
+      subscriptions: [
+        {
+          id: "sub_dodo_1",
+          checkoutId: "cks_1",
+          customerId: "cus_dodo_1",
+          productId: PRO_PRODUCT,
+          status: "active",
+        },
+      ],
+      planOf,
+    });
+    expect(outcome).toEqual({ kind: "active", plan: "pro" });
+  });
+});
+
 describe("checkoutIdFrom", () => {
   it("takes a Polar checkout id (a UUID) and nothing else", () => {
     expect(checkoutIdFrom(CHECKOUT)).toBe(CHECKOUT);

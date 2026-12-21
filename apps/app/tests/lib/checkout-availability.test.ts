@@ -18,6 +18,7 @@ vi.mock("@/lib/polar", () => ({
 }));
 vi.mock("@/lib/pricing", () => ({
   BILLING_INTERVALS: ["month", "year"],
+  dodoProductIdFor: () => null,
   get PRICING() {
     return {
       pro: {

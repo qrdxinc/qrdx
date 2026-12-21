@@ -4,10 +4,15 @@ import {
   EmailChangedEmail,
   emailChangedSubject,
 } from "@repo/email/templates/email-change";
+import { isDodoConfigured, isPolarConfigured } from "@/lib/billing-provider";
 import { isOutboundDeliveryAllowed } from "@/lib/delivery-guard";
+import {
+  dodoCustomerIdForUser,
+  updateDodoCustomerEmail,
+} from "@/lib/dodo-customer";
 import { sendEmail } from "@/lib/email/send";
 import { emailIntlForUser } from "@/lib/i18n/email-locale";
-import { isBillingConfigured, polar } from "@/lib/polar";
+import { polar } from "@/lib/polar";
 import { currentRequestDetails } from "@/lib/security/request-details";
 import { deliverEmailChangedNotice } from "./email-change";
 
@@ -34,7 +39,7 @@ async function updatePolarCustomerEmail(
   userId: string,
   email: string,
 ): Promise<"updated" | "no-customer" | "not-configured" | "failed"> {
-  if (!isBillingConfigured) return "not-configured";
+  if (!isPolarConfigured()) return "not-configured";
   try {
     await polar.customers.updateExternal(userId, { email });
     return "updated";
@@ -99,6 +104,14 @@ export async function afterEmailChanged({
     ),
     updatePolarCustomerEmail(userId, newEmail),
   ]);
+  if (isDodoConfigured()) {
+    // Dodo still has the previous address until this update lands.
+    const customerId = await dodoCustomerIdForUser({
+      userId,
+      email: previousEmail,
+    });
+    if (customerId) await updateDodoCustomerEmail(customerId, newEmail);
+  }
   log(notice === "not-sent" ? "warn" : "info", {
     notice,
     polar: polarCustomer,

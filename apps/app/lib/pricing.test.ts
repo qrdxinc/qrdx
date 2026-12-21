@@ -77,6 +77,13 @@ describe("planForProductId", () => {
     assert.equal(pricing.planForProductId(null), null);
     assert.equal(pricing.planForProductId(undefined), null);
   });
+
+  it("maps Dodo product ids to the same plans", () => {
+    process.env.DODO_PRO_MONTHLY_PRODUCT_ID = "pdt_pro_month";
+    process.env.DODO_BUSINESS_YEARLY_PRODUCT_ID = "pdt_biz_year";
+    assert.equal(pricing.planForProductId("pdt_pro_month"), "pro");
+    assert.equal(pricing.planForProductId("pdt_biz_year"), "business");
+  });
 });
 
 describe("display helpers", () => {

@@ -96,6 +96,7 @@ const onPayload: WebhooksConfig["onPayload"] = async ({ data, type }) => {
           : null,
         userId: userId as string | null,
         pastDueSince,
+        provider: "polar" as const,
       };
 
       const plansBefore = await plansBeforeBillingChange(userId);
@@ -136,6 +137,7 @@ const onPayload: WebhooksConfig["onPayload"] = async ({ data, type }) => {
             customFieldData: subscriptionData.customFieldData,
             userId: sql`coalesce(excluded.user_id, ${subscription.userId})`,
             pastDueSince: subscriptionData.pastDueSince,
+            provider: subscriptionData.provider,
           },
         })
         // Nothing when an older snapshot was left alone.

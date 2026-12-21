@@ -27,6 +27,8 @@ export interface CheckoutRecord {
   surface: CheckoutSurface;
   /** The currency checkout was asked to charge ("usd"), if one was */
   currency?: string;
+  /** Who opened it: "polar" (default) or "dodo" */
+  provider?: "polar" | "dodo";
   now?: Date;
 }
 
@@ -52,6 +54,7 @@ export async function addCheckout(
         interval: record.interval,
         surface: record.surface,
         currency: record.currency ?? null,
+        provider: record.provider ?? "polar",
         createdAt: record.now ?? new Date(),
       })
       .onConflictDoNothing({ target: checkoutSession.id })

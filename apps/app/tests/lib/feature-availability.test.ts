@@ -671,6 +671,25 @@ describe("billing", () => {
       false,
     );
   });
+
+  it("is Dodo's API key when BILLING_PROVIDER=dodo", () => {
+    expect(
+      computeFeatures(
+        ctx({
+          BILLING_PROVIDER: "dodo",
+          DODO_PAYMENTS_API_KEY: FAKE,
+        }),
+      ).billing,
+    ).toBe(true);
+    expect(
+      computeFeatures(
+        ctx({ BILLING_PROVIDER: "dodo", POLAR_ACCESS_TOKEN: FAKE }),
+      ).billing,
+    ).toBe(false);
+    expect(computeFeatures(ctx({ DODO_PAYMENTS_API_KEY: FAKE })).billing).toBe(
+      false,
+    );
+  });
 });
 
 describe("the ee features on every plan", () => {

@@ -24,6 +24,7 @@
         "@aws-sdk/client-s3": "^3.1161.0",
         "@aws-sdk/s3-request-presigner": "^3.1161.0",
         "@bwip-js/browser": "4.11.4",
+        "@dodopayments/nextjs": "^0.4.1",
         "@hookform/resolvers": "^7.0.0",
         "@modelcontextprotocol/server": "^2.4.0",
         "@neondatabase/serverless": "^1.2.0",
@@ -63,6 +64,7 @@
         "class-variance-authority": "^0.7.1",
         "country-flag-icons": "1.6.20",
         "cuid": "^3.0.0",
+        "dodopayments": "^2.68.0",
         "drizzle-orm": "^0.45.4",
         "dub": "^0.75.0",
         "facehash": "^0.1.0",
@@ -1277,6 +1279,10 @@
     "@dimforge/rapier3d-compat": ["@dimforge/rapier3d-compat@0.12.0", "", {}, "sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow=="],
 
     "@discoveryjs/json-ext": ["@discoveryjs/json-ext@1.1.0", "", {}, "sha512-Xc3VhU02wqZ1HvHRJUwL09HkZSTvidqY5Ya0NXBSYOxAp+Ln9dcJr9fySI+CkONzP3PekQo9WdzCv0PGER/mOA=="],
+
+    "@dodopayments/core": ["@dodopayments/core@1.1.0", "", { "dependencies": { "dodopayments": "^2.67.0", "standardwebhooks": "^1.0.0" }, "peerDependencies": { "zod": "^3.25.0 || ^4.0.0" } }, "sha512-wUw+wB7rCzVKu52ovOzkLceBIgPYqqugD0onbwGzncP8AtM/2CaPvnp49dxoA54RUpk3GKBvFITf9RhS9qxYPg=="],
+
+    "@dodopayments/nextjs": ["@dodopayments/nextjs@0.4.1", "", { "dependencies": { "@dodopayments/core": "^1.0.0" }, "peerDependencies": { "next": "^14.0.0 || ^15.0.0 || ^16.0.0", "zod": "^3.25.0 || ^4.0.0" } }, "sha512-RnsLGagymPTtS1IFTf+pz+Xejg7N/n0zR+T4HM5uA2t7hjWWzWDdTdEmtGQY6TWokXjJ6K4yRQlMDlkjoTFKQw=="],
 
     "@drizzle-team/brocli": ["@drizzle-team/brocli@0.10.2", "", {}, "sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w=="],
 
@@ -3411,6 +3417,8 @@
     "dns-packet": ["dns-packet@5.6.1", "", { "dependencies": { "@leichtgewicht/ip-codec": "2.0.5" } }, "sha512-l4gcSouhcgIKRvyy99RNVOgxXiicE+2jZoNmaNmZ6JXiGajBOJAesk1OBlJuM5k2c+eudGdLxDqXuPCKIj6kpw=="],
 
     "docs": ["docs@workspace:apps/docs"],
+
+    "dodopayments": ["dodopayments@2.68.0", "", { "dependencies": { "standardwebhooks": "^1.0.0" }, "bin": { "dodopayments": "bin/cli" } }, "sha512-tuGO+cKV/UOrg6wWgbXPyPHZN2QZdyeMsLoVTbh6wJeKXbiJURzuNvXFd646GMvja424UFvoY43Csmj7riFmhQ=="],
 
     "dom-helpers": ["dom-helpers@5.2.1", "", { "dependencies": { "@babel/runtime": "7.29.10", "csstype": "3.2.3" } }, "sha512-nRCa7CK3VTrM2NmGkIy4cbK7IZlgBE/PYMn55rrXefr5xXDP0LdtfPnblFDoVdcAfslJ7or6iqAUnx0CCGIWQA=="],
 

@@ -45,11 +45,13 @@ import {
 import "@/ee/audit-log/auth-changes";
 import { scheduleWorkspaceAuditCleanup } from "@/ee/audit-log/retention";
 import { anonymiseAffiliatePayouts } from "@/lib/affiliates/program";
+import { isDodoConfigured, isPolarConfigured } from "@/lib/billing-provider";
 import { isMissingSchemaError } from "@/lib/community/tables";
 import {
   getCustomDomainMode,
   removeVercelProjectDomain,
 } from "@/lib/custom-domains";
+import { dodo } from "@/lib/dodo";
 import { planForSubscriptionProduct } from "@/lib/plans";
 import { isBillingConfigured, polar } from "@/lib/polar";
 import { PLAN_NAMES } from "@/lib/pricing";
@@ -291,8 +293,12 @@ export async function loadDeletionFacts(
 }
 
 function isNotFound(error: unknown): boolean {
-  const { statusCode, name } = error as { statusCode?: number; name?: string };
-  return statusCode === 404 || name === "ResourceNotFound";
+  const { statusCode, status, name } = error as {
+    statusCode?: number;
+    status?: number;
+    name?: string;
+  };
+  return statusCode === 404 || status === 404 || name === "ResourceNotFound";
 }
 
 /**
@@ -302,7 +308,7 @@ function isNotFound(error: unknown): boolean {
  * it stops the deletion, so nobody keeps paying for a deleted account.
  */
 async function deletePolarCustomer(userId: string, subscribed: boolean) {
-  if (!isBillingConfigured) return;
+  if (!isPolarConfigured()) return;
   try {
     await polar.customers.deleteExternal(userId);
   } catch (error) {
@@ -315,6 +321,61 @@ async function deletePolarCustomer(userId: string, subscribed: boolean) {
       );
     }
     logError(error as Error, { action: "deleteAccount.deletePolarCustomer" });
+  }
+}
+
+/**
+ * Cancels every Dodo subscription on the account. Dodo keeps the customer
+ * for compliance, so deletion only stops the charges. A failure with a live
+ * subscription stops the deletion, as Polar's does.
+ */
+async function cancelDodoSubscriptions(userId: string, subscribed: boolean) {
+  const rows = await db
+    .select({
+      id: subscription.id,
+      status: subscription.status,
+      provider: subscription.provider,
+    })
+    .from(subscription)
+    .where(eq(subscription.userId, userId));
+  const dodoRows = rows.filter((row) => row.provider === "dodo");
+  if (dodoRows.length === 0) return;
+  const DODO_CANCEL_LIMIT = 50;
+  if (!isDodoConfigured()) {
+    if (subscribed) {
+      throw new AccountDeletionError(
+        `We couldn't cancel your subscription, so your account wasn't deleted. Please try again in a few minutes, or email ${SUPPORT_EMAIL}.`,
+        { kind: "subscription" },
+      );
+    }
+    return;
+  }
+  let cancelled = 0;
+  for (const row of dodoRows) {
+    cancelled += 1;
+    if (cancelled > DODO_CANCEL_LIMIT) break;
+    if (
+      row.status === "canceled" ||
+      row.status === "incomplete_expired" ||
+      row.status === "unpaid"
+    ) {
+      continue;
+    }
+    try {
+      await dodo.subscriptions.update(row.id, {
+        status: "cancelled",
+        cancel_reason: "cancelled_by_merchant",
+      });
+    } catch (error) {
+      if (isNotFound(error)) continue;
+      logError(error as Error, { action: "deleteAccount.cancelDodo" });
+      if (subscribed) {
+        throw new AccountDeletionError(
+          `We couldn't cancel your subscription, so your account wasn't deleted. Please try again in a few minutes, or email ${SUPPORT_EMAIL}.`,
+          { kind: "subscription" },
+        );
+      }
+    }
   }
 }
 
@@ -381,8 +442,11 @@ export async function executeAccountDeletion({
     ),
   );
 
-  // 3. Paying customers are cancelled before anything is deleted.
+  // 3. Paying customers are cancelled before anything is deleted. Polar
+  //    customers are removed; Dodo subscriptions are cancelled (Dodo keeps
+  //    the customer record).
   await deletePolarCustomer(userId, Boolean(plan.subscription));
+  await cancelDodoSubscriptions(userId, Boolean(plan.subscription));
 
   // 4. Teams with nobody else in them go too (their content becomes personal
   //    and is deleted with the account).

@@ -23,11 +23,12 @@ import type { ReactNode } from "react";
 import { ownerScanEmailsOn } from "@/app/(app)/dashboard/_components/home/pro-moments";
 import { Row } from "@/components/clean/parts";
 import { SoundCue } from "@/components/sound/sound-cue";
+import { isPolarConfigured } from "@/lib/billing-provider";
 import { isPricingLinked } from "@/lib/checkout-availability";
 import { pricingHref } from "@/lib/checkout-surface";
 import { isPathAvailable } from "@/lib/feature-availability";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
-import { isBillingConfigured, polar } from "@/lib/polar";
+import { polar } from "@/lib/polar";
 import {
   formatChargedAmount,
   PLAN_NAMES,
@@ -95,6 +96,7 @@ async function signedInUserId(): Promise<string | null> {
 async function subscriptionsOf(userId: string) {
   return db
     .select({
+      id: subscription.id,
       checkoutId: subscription.checkoutId,
       customerId: subscription.customerId,
       productId: subscription.productId,
@@ -119,12 +121,21 @@ async function subscriptionsOf(userId: string) {
 export default async function SuccessPage({
   searchParams,
 }: PageProps<"/success">) {
-  const checkoutId = checkoutIdFrom((await searchParams).checkout_id);
+  const params = await searchParams;
+  const checkoutId = checkoutIdFrom(params.checkout_id);
+  const rawSubscriptionId = Array.isArray(params.subscription_id)
+    ? params.subscription_id[0]
+    : params.subscription_id;
+  const dodoSubscriptionId =
+    typeof rawSubscriptionId === "string" && rawSubscriptionId.trim()
+      ? rawSubscriptionId.trim()
+      : null;
   const userId = await signedInUserId();
   const outcome = await resolveVisitOutcome({
     checkoutId,
+    dodoSubscriptionId,
     userId,
-    client: isBillingConfigured ? (polar as CheckoutClient) : null,
+    client: isPolarConfigured() ? (polar as CheckoutClient) : null,
     load: subscriptionsOf,
     planOf: planForProductId,
     allowLookup: async () =>
@@ -148,7 +159,9 @@ export default async function SuccessPage({
   const locale = await getAppLocale();
   const here = checkoutId
     ? `/success?checkout_id=${encodeURIComponent(checkoutId)}`
-    : "/success";
+    : dodoSubscriptionId
+      ? `/success?subscription_id=${encodeURIComponent(dodoSubscriptionId)}`
+      : "/success";
   const own = userId ? ownWorkspaceId(userId) : null;
   // Scan emails are on by default on paid plans (lib/events/types.ts
   // DEFAULT_EMAIL_EVENTS): say so, unless they turned them off. Their own

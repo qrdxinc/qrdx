@@ -63,6 +63,7 @@ describe("checkout_session", () => {
         interval: "year",
         surface: "limit_dialog",
         currency: "inr",
+        provider: "polar",
         createdAt: AT,
       },
     ]);

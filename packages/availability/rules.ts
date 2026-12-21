@@ -69,8 +69,11 @@ export const FEATURE_IDS = [
 
 export type FeatureId = (typeof FEATURE_IDS)[number];
 
-/** The variable that turns billing on (FEATURE_RULES.billing). */
+/** The variable that turns Polar billing on (FEATURE_RULES.billing). */
 export const BILLING_ENV = "POLAR_ACCESS_TOKEN";
+
+/** The variable that turns Dodo Payments billing on. */
+export const DODO_BILLING_ENV = "DODO_PAYMENTS_API_KEY";
 
 export interface FeatureContext {
   /** Environment variables by name. Only whether each is set is read. */
@@ -406,12 +409,18 @@ export const FEATURE_RULES: Record<FeatureId, FeatureRule> = {
     ],
   },
   billing: {
-    // Selling plans through Polar (lib/polar.ts): checkout, the billing
-    // portal and the subscriptions the webhook records. Without it nothing
-    // is sold, and every account keeps the plan its subscription rows give
-    // it: Free on a new self-hosted server (lib/plans.ts).
-    name: "Billing (Polar)",
-    requires: () => [BILLING_ENV],
+    // Selling plans: Polar by default (lib/polar.ts), or Dodo Payments when
+    // BILLING_PROVIDER=dodo (lib/dodo.ts). Checkout, the billing portal and
+    // the subscriptions the webhooks record. Without the active provider's
+    // key nothing new is sold, and every account keeps the plan its
+    // subscription rows give it: Free on a new self-hosted server
+    // (lib/plans.ts). Polar stays configured during the switch so existing
+    // Polar subscriptions keep renewing.
+    name: "Billing (Polar or Dodo Payments)",
+    requires: (ctx) =>
+      ctx.env.BILLING_PROVIDER?.trim() === "dodo"
+        ? [DODO_BILLING_ENV]
+        : [BILLING_ENV],
   },
   invoiceRequests: {
     // Paying Business yearly by invoice (lib/invoice-requests.ts). Polar's

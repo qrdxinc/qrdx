@@ -456,11 +456,15 @@ export const subscription = pgTable(
     customerCancellationComment: text("customer_cancellation_comment"),
     metadata: text("metadata"), // JSON string
     customFieldData: text("custom_field_data"), // JSON string
+    // The paying user account. Plans are per person, never per workspace.
     userId: text("user_id").references(() => user.id),
     // When the subscription last changed to past_due (a payment failed),
     // from the webhook (app/api/webhook/polar); null otherwise. Paid
     // features keep working for 7 days from it (apps/app/lib/subscription.ts).
     pastDueSince: timestamp("past_due_since"),
+    // Who bills this row: "polar" (existing subscriptions) or "dodo".
+    // Defaulted so Polar rows already stored keep working without a backfill.
+    provider: text("provider").notNull().default("polar"),
   },
   (table) => [
     index("subscription_status_idx").on(table.status),
@@ -491,6 +495,9 @@ export const checkoutSession = pgTable(
     surface: text("surface").notNull(),
     currency: text("currency"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
+    // Who opened the checkout: "polar" or "dodo". Defaulted for rows
+    // written before Dodo checkouts existed.
+    provider: text("provider").notNull().default("polar"),
   },
   (table) => [
     index("checkout_session_user_id_idx").on(table.userId),

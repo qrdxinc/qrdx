@@ -51,6 +51,7 @@ export interface CheckoutClient {
 
 /** A `subscription` row of the signed-in person, as the webhook wrote it. */
 export interface SubscriptionView {
+  id?: string;
   checkoutId: string;
   customerId: string;
   productId: string;
@@ -116,6 +117,8 @@ const isNotFound = (error: unknown) =>
 
 export interface ResolveOutcomeOptions {
   checkoutId: string | null;
+  /** Dodo's return URL names the subscription (`subscription_id`). */
+  dodoSubscriptionId?: string | null;
   /** Null when signed out */
   userId: string | null;
   /** Null when this deployment has no Polar access token */
@@ -146,6 +149,7 @@ export interface PolarLookupFailure {
 /** Never throws, except when `allowLookup` does. */
 export async function resolveCheckoutOutcome({
   checkoutId,
+  dodoSubscriptionId = null,
   userId,
   client,
   subscriptions,
@@ -168,6 +172,16 @@ export async function resolveCheckoutOutcome({
   const otherwise = (outcome: CheckoutOutcome) =>
     current ? active(current) : outcome;
 
+  if (dodoSubscriptionId) {
+    const row = subscriptions.find((item) => item.id === dodoSubscriptionId);
+    if (row) {
+      if (entitled(row)) return active(row);
+      return otherwise(
+        STARTING.has(row.status) ? { kind: "processing" } : { kind: "ended" },
+      );
+    }
+    return otherwise({ kind: "processing" });
+  }
   if (checkoutId) {
     // The webhook has written this checkout's subscription: it's the answer.
     const row = subscriptions.find((item) => item.checkoutId === checkoutId);

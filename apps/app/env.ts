@@ -50,9 +50,21 @@ export const env = validateTogether(() =>
         .regex(/^[1-9]\d*$/)
         .optional(),
 
-      // Payments - Polar
+      // Payments - Polar (kept during the Dodo switch so existing
+      // subscriptions keep renewing)
       POLAR_ACCESS_TOKEN: z.string().min(1).optional(),
       POLAR_WEBHOOK_SECRET: z.string().min(1).optional(),
+
+      // Payments - which provider opens new checkouts. Unset is Polar.
+      // Existing subscriptions keep the provider stored on their row.
+      BILLING_PROVIDER: z.enum(["polar", "dodo"]).optional(),
+      DODO_PAYMENTS_API_KEY: z.string().min(1).optional(),
+      DODO_PAYMENTS_WEBHOOK_SECRET: z.string().min(1).optional(),
+      DODO_PAYMENTS_ENVIRONMENT: z.enum(["test_mode", "live_mode"]).optional(),
+      DODO_PRO_MONTHLY_PRODUCT_ID: z.string().min(1).optional(),
+      DODO_PRO_YEARLY_PRODUCT_ID: z.string().min(1).optional(),
+      DODO_BUSINESS_MONTHLY_PRODUCT_ID: z.string().min(1).optional(),
+      DODO_BUSINESS_YEARLY_PRODUCT_ID: z.string().min(1).optional(),
 
       // Integrations - Dub
       DUB_CLIENT_ID: z.string().min(1).optional(),
@@ -296,6 +308,16 @@ export const env = validateTogether(() =>
       DOCS_CHAT_DAILY_LIMIT: process.env.DOCS_CHAT_DAILY_LIMIT,
       POLAR_ACCESS_TOKEN: process.env.POLAR_ACCESS_TOKEN,
       POLAR_WEBHOOK_SECRET: process.env.POLAR_WEBHOOK_SECRET,
+      BILLING_PROVIDER: process.env.BILLING_PROVIDER,
+      DODO_PAYMENTS_API_KEY: process.env.DODO_PAYMENTS_API_KEY,
+      DODO_PAYMENTS_WEBHOOK_SECRET: process.env.DODO_PAYMENTS_WEBHOOK_SECRET,
+      DODO_PAYMENTS_ENVIRONMENT: process.env.DODO_PAYMENTS_ENVIRONMENT,
+      DODO_PRO_MONTHLY_PRODUCT_ID: process.env.DODO_PRO_MONTHLY_PRODUCT_ID,
+      DODO_PRO_YEARLY_PRODUCT_ID: process.env.DODO_PRO_YEARLY_PRODUCT_ID,
+      DODO_BUSINESS_MONTHLY_PRODUCT_ID:
+        process.env.DODO_BUSINESS_MONTHLY_PRODUCT_ID,
+      DODO_BUSINESS_YEARLY_PRODUCT_ID:
+        process.env.DODO_BUSINESS_YEARLY_PRODUCT_ID,
       DUB_CLIENT_ID: process.env.DUB_CLIENT_ID,
       DUB_CLIENT_SECRET: process.env.DUB_CLIENT_SECRET,
       DUB_REDIRECT_URI: process.env.DUB_REDIRECT_URI,

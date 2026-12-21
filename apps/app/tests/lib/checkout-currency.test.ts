@@ -163,6 +163,7 @@ describe("the checkout record", () => {
         interval: "month",
         surface: "limit_dialog",
         currency: "inr",
+        provider: "polar",
       },
     ]);
   });

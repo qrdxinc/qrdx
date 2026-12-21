@@ -268,7 +268,28 @@ export function localPricesNote(
   ].join("; ");
 }
 
-/** Paid plan a Polar product id belongs to, or null for other products. */
+/** Server-only Dodo product ids (checkout reads them; the browser never does). */
+const DODO_PRODUCT_ENV = {
+  pro: {
+    month: "DODO_PRO_MONTHLY_PRODUCT_ID",
+    year: "DODO_PRO_YEARLY_PRODUCT_ID",
+  },
+  business: {
+    month: "DODO_BUSINESS_MONTHLY_PRODUCT_ID",
+    year: "DODO_BUSINESS_YEARLY_PRODUCT_ID",
+  },
+} as const;
+
+function dodoProductId(
+  plan: PaidPlan,
+  interval: BillingInterval,
+): string | null {
+  const name = DODO_PRODUCT_ENV[plan][interval];
+  const value = process.env[name];
+  return value?.trim() ? value.trim() : null;
+}
+
+/** Paid plan a Polar or Dodo product id belongs to, or null for other products. */
 export function planForProductId(
   productId: string | null | undefined,
 ): PaidPlan | null {
@@ -276,7 +297,16 @@ export function planForProductId(
   for (const plan of PAID_PLANS) {
     for (const interval of BILLING_INTERVALS) {
       if (PRICING[plan][interval].productId === productId) return plan;
+      if (dodoProductId(plan, interval) === productId) return plan;
     }
   }
   return null;
+}
+
+/** The Dodo product id for a plan and interval, or null when unset. */
+export function dodoProductIdFor(
+  plan: PaidPlan,
+  interval: BillingInterval,
+): string | null {
+  return dodoProductId(plan, interval);
 }
