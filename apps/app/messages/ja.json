@@ -2029,6 +2029,34 @@
           "previewPrint": "正面から見た3Dプリント用モデル",
           "pictureFormat": "3D画像 · {file}",
           "totalHeight": "高さ"
+        },
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
         }
       },
       "editButton": {

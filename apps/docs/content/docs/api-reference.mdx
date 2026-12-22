@@ -112,6 +112,10 @@ A logo bigger than the code can repair is shrunk around its center (`capImageSet
 | `getQRAsWebP(props, { quality? })` | `Promise<Blob>` | Lossless unless `quality` is set; encodes itself where the browser cannot |
 | `getQRAsBMP(props)` | `Promise<Blob>` | A 24-bit BMP; a transparent background comes out white. Written by the library in every browser |
 | `getQRAsGIF(props)` | `Promise<Blob>` | A GIF of at most 256 colors, with a transparent background kept as the one transparent color. A design that needs more colors is reduced, and throws a `GIFScanError` when the reduced image would no longer scan. Written by the library in every browser |
+| `getQRAsAnimatedGIF(props, { preset })` | `Promise<Blob>` | A looping animated GIF. Presets: `cta-pulse`, `frame-entrance`, `gradient-shimmer`, `module-wave`, `tv-lower-third`. Finder patterns and the quiet zone stay locked |
+| `getQRAsWebM(props, { preset })` | `Promise<Blob>` | The same animation as WebM, in a browser that can record it |
+| `getQRAsMP4(props, { preset })` | `Promise<Blob>` | The same animation as MP4, with WebCodecs or MediaRecorder |
+| `getQRAsLottie(props, { preset })` | `Promise<Blob>` | Lottie JSON with each frame as an embedded PNG |
 | `getQRAsICO(props, sizes?)` | `Promise<Blob>` | A favicon: the code at 16, 32, 48 and 256 px (or `sizes`, up to 256), each a PNG in the ICO. Transparency kept, a frame left out |
 | `getQRAsTIFF(props, { colorMode?, dpi? })` | `Promise<Blob>` | A TIFF at 300 dpi (or `dpi`): RGBA with transparency, or `colorMode: "cmyk"` for print (black as K only, transparency over white, no ICC profile). Written by the library in every browser |
 | `copyQRCodeToClipboard(props, size?)` | `Promise<void>` | A PNG on the clipboard. Call it from a user gesture |

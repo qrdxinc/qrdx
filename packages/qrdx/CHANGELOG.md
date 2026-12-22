@@ -2,6 +2,11 @@
 
 Release notes for earlier versions are at [qrdx.dev/changelog](https://qrdx.dev/changelog).
 
+## Unreleased: animated QR codes
+
+- **Scan-safe animation presets** (`ANIMATION_PRESETS`): `cta-pulse`, `frame-entrance`, `gradient-shimmer`, `module-wave` and `tv-lower-third`. Finder patterns, the quiet zone and contrast stay locked on every keyframe. `renderAnimationFrames(props, options)` returns the RGBA frames; `assertAnimationScans` decodes sampled frames and checks `getScanScoreFromPixels`.
+- **Animated export:** `getQRAsAnimatedGIF`, `getQRAsWebM`, `getQRAsMP4`, `getQRAsLottie` and `downloadAnimatedQR`. GIF and Lottie are written by the library; WebM and MP4 use the browser's MediaRecorder or WebCodecs. The playground download dialog has an Animated tab.
+
 ## 0.0.70: a 3D picture of a code, 3D print files, and getQRSymbol
 
 ### A 3D picture of a code

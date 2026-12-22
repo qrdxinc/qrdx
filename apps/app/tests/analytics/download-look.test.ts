@@ -313,11 +313,11 @@ describe("downloadLookProps: privacy", () => {
         `${file} sends downloadLookProps`,
       ).toBe(calls);
     }
-    // All three of the playground dialog's downloads (image file, print, 3D)
+    // All four of the playground dialog's downloads (image file, animated, print, 3D)
     const dialog = readFileSync(
       join(root, "components/editor/action-bar/download-dialog.tsx"),
       "utf8",
     );
-    expect(dialog.match(/\.\.\.downloadedProps\(\)/g)).toHaveLength(3);
+    expect(dialog.match(/\.\.\.downloadedProps\(\)/g)).toHaveLength(4);
   });
 });

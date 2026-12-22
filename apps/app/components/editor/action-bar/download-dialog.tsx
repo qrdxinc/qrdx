@@ -52,8 +52,11 @@ import {
 } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import {
+  type AnimationExportFormat,
+  type AnimationPreset,
   DOWNLOAD_FORMATS,
   type DownloadSize,
+  downloadAnimatedQR,
   downloadPrintEPS,
   downloadPrintPDF,
   downloadPrintSVG,
@@ -123,6 +126,11 @@ import {
   threeDFilename,
   threeDPrintProblem,
 } from "./download-3d";
+import {
+  AnimationOptions,
+  AnimationPreview,
+  animationFilename,
+} from "./download-animation";
 import { useDownloadDialogStore } from "./download-dialog-store";
 import { BULK_FROM_EDITOR_HREF } from "./more-menu";
 
@@ -267,7 +275,11 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
   const { downloadOptions, updateDownloadOption } = usePreferencesStore();
   const [isDownloading, setIsDownloading] = React.useState(false);
   const [svgCopied, setSvgCopied] = React.useState(false);
-  const [tab, setTab] = React.useState<"image" | "print">("image");
+  const [tab, setTab] = React.useState<"image" | "print" | "animated">("image");
+  const [animationPreset, setAnimationPreset] =
+    React.useState<AnimationPreset>("cta-pulse");
+  const [animationFormat, setAnimationFormat] =
+    React.useState<AnimationExportFormat>("gif");
   const [printUnit, setPrintUnit] = React.useState<PrintUnit>("mm");
   const [printSize, setPrintSize] = React.useState(40);
   const [printBleed, setPrintBleed] = React.useState(0);
@@ -541,6 +553,35 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
     }
   };
 
+  const animationName = animationFilename(animationPreset, animationFormat);
+
+  const handleAnimationDownload = async () => {
+    setIsDownloading(true);
+    try {
+      await downloadAnimatedQR(
+        qrProps,
+        animationFormat,
+        { preset: animationPreset, size: 480 },
+        animationName,
+      );
+      emitSound("download");
+      track("qr_downloaded", {
+        format: animationFormat,
+        source: "playground",
+        ...downloadedProps(),
+      });
+      toast.success(t("downloadedFilename", { filename: animationName }));
+      afterDownload();
+    } catch (error) {
+      console.error("Error downloading animated QR code:", error);
+      toast.error(
+        error instanceof Error ? error.message : t("failedToDownloadQrCode"),
+      );
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
   const handlePrintDownload = async (printFormat: PrintFormat) => {
     const { layout } = printLayout;
     if (!layout) {
@@ -651,6 +692,8 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
       >
         {value && tab === "image" && threeD ? (
           <ThreeDPreview props={printProps} settings={threeDSettings} />
+        ) : value && tab === "animated" ? (
+          <AnimationPreview preset={animationPreset} props={qrProps} />
         ) : value ? (
           <QRCodeSVG {...(tab === "print" ? printProps : qrProps)} size={220} />
         ) : (
@@ -662,6 +705,19 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
       <dl className="text-muted-foreground grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-xs">
         {tab === "image" && threeD ? (
           <ThreeDSummary props={printProps} settings={threeDSettings} />
+        ) : tab === "animated" ? (
+          <>
+            <dt>{t("animation.preset")}</dt>
+            <dd className="text-foreground text-end">
+              {t(`animation.presets.${animationPreset}`)}
+            </dd>
+            <dt>{t("format")}</dt>
+            <dd className="text-foreground text-end">
+              {animationFormat === "lottie"
+                ? "Lottie"
+                : animationFormat.toUpperCase()}
+            </dd>
+          </>
         ) : tab === "image" ? (
           <>
             <dt>{t("format")}</dt>
@@ -729,7 +785,9 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
               <ResponsiveDialogDescription>
                 {tab === "print"
                   ? t("vectorPdfOrEpsAt")
-                  : t("pickAFormatAndSize")}
+                  : tab === "animated"
+                    ? t("animationSummary")
+                    : t("pickAFormatAndSize")}
               </ResponsiveDialogDescription>
             </div>
             <DialogCloseButton className="-mt-1 -me-2 hidden sm:inline-flex" />
@@ -737,14 +795,20 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
 
           <Tabs
             className="flex min-h-0 flex-1 flex-col gap-0"
-            onValueChange={(next) => setTab(next as "image" | "print")}
+            onValueChange={(next) =>
+              setTab(next as "image" | "print" | "animated")
+            }
             value={tab}
           >
             <div className="px-6 pt-5">
-              <TabsList className="grid w-full grid-cols-2 sm:w-72">
+              <TabsList className="grid w-full grid-cols-3 sm:w-96">
                 <TabsTrigger value="image">
                   <Gallery className="size-4" />
                   {t("imageFile")}
+                </TabsTrigger>
+                <TabsTrigger value="animated">
+                  <Layer className="size-4" />
+                  {t("animated")}
                 </TabsTrigger>
                 <TabsTrigger value="print">
                   <Printer className="size-4" />
@@ -1065,6 +1129,15 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                 )}
               </TabsContent>
 
+              <TabsContent className="mt-0 min-w-0" value="animated">
+                <AnimationOptions
+                  format={animationFormat}
+                  onFormatChange={setAnimationFormat}
+                  onPresetChange={setAnimationPreset}
+                  preset={animationPreset}
+                />
+              </TabsContent>
+
               <TabsContent className="mt-0 min-w-0" value="print">
                 <PrintOptions
                   bleed={printBleed}
@@ -1101,6 +1174,19 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                     {isDownloading
                       ? t("preparing")
                       : t("downloadFilename", { filename: threeDName })}
+                  </span>
+                </Button>
+              ) : tab === "animated" ? (
+                <Button
+                  className="min-w-0 sm:flex-1"
+                  disabled={isDownloading || !value}
+                  onClick={handleAnimationDownload}
+                >
+                  {isDownloading ? <ModuleOrbit aria-hidden /> : <Import />}
+                  <span className="truncate">
+                    {isDownloading
+                      ? t("preparing")
+                      : t("downloadFilename", { filename: animationName })}
                   </span>
                 </Button>
               ) : tab === "image" ? (

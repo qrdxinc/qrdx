@@ -85,6 +85,19 @@ try {
 
 `canvasToGIF(canvas, expected?)` does the same for any canvas, `pixelsToGIF(pixels, expected?)` for RGBA pixels with no DOM, and `encodeGIF(image)` writes an image you have already reduced to a palette (`quantizeRGBA` does that step).
 
+### Animated QR codes
+
+`getQRAsAnimatedGIF`, `getQRAsWebM`, `getQRAsMP4` and `getQRAsLottie` export a looping animation. Presets are `cta-pulse`, `frame-entrance`, `gradient-shimmer`, `module-wave` and `tv-lower-third`. Finder patterns and the quiet zone stay locked on every frame, and sampled frames are scanned before the file is returned. GIF and Lottie are written by the library. WebM and MP4 need a browser recorder.
+
+```ts title="lib/animated-qr.ts"
+import { getQRAsAnimatedGIF } from "qrdx";
+
+const gif = await getQRAsAnimatedGIF(
+  { value: "https://example.com", size: 480, margin: 2 },
+  { preset: "cta-pulse" }
+);
+```
+
 ### BMP
 
 BMP is for the legacy systems and embedded tools that only take it. The file is an uncompressed 24-bit bitmap, so it is much larger than the same code as PNG. 24-bit BMP has no alpha channel, so a transparent background comes out white.

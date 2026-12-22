@@ -630,3 +630,214 @@ export function isGIFFile(bytes: Uint8Array): boolean {
   }
   return false;
 }
+
+/** One indexed frame of an animated GIF, with its delay in hundredths of a second. */
+export interface AnimatedGIFFrame {
+  image: IndexedImage;
+  /** Display time, 2 to 100 (20 ms to 1 s). Values under 2 play as 10 in many viewers. */
+  delayCs: number;
+}
+
+const MAX_ANIMATION_FRAMES = 120;
+const MIN_DELAY_CS = 2;
+const MAX_DELAY_CS = 100;
+
+const validateIndexed = (image: IndexedImage): number => {
+  const { width, height, palette, indices, transparentIndex } = image;
+  validateSize(width, height);
+  const colors = palette.length / 3;
+  if (!Number.isInteger(colors) || colors < 1 || colors > GIF_MAX_COLORS) {
+    throw new RangeError(
+      `A GIF palette holds 1 to ${GIF_MAX_COLORS} colors, got ${palette.length} bytes`
+    );
+  }
+  if (indices.length !== width * height) {
+    throw new RangeError(
+      `Expected ${width * height} palette indices for ${width} x ${height}, got ${indices.length}`
+    );
+  }
+  if (
+    transparentIndex !== null &&
+    !(
+      Number.isInteger(transparentIndex) &&
+      transparentIndex >= 0 &&
+      transparentIndex < colors
+    )
+  ) {
+    throw new RangeError(
+      `The transparent index ${transparentIndex} isn't in a palette of ${colors} colors`
+    );
+  }
+  for (let at = 0; at < indices.length; at++) {
+    if ((indices[at] as number) >= colors) {
+      throw new RangeError(
+        `Pixel ${at} points at color ${indices[at]}, past the palette of ${colors}`
+      );
+    }
+  }
+  return colors;
+};
+
+const writeLocalFrame = (
+  out: ByteWriter,
+  image: IndexedImage,
+  delayCs: number
+): void => {
+  const colors = validateIndexed(image);
+  const tableBits = tableBitsFor(colors);
+  const tableSize = 1 << tableBits;
+  const minCodeSize = Math.max(2, tableBits);
+  const delay = Math.min(MAX_DELAY_CS, Math.max(MIN_DELAY_CS, delayCs));
+  const transparent = image.transparentIndex;
+  // Graphic control: disposal 1 (leave), delay, optional transparent index
+  const packed = transparent === null ? 0x04 : 0x05;
+  out.push(0x21, 0xf9, 4, packed, delay & 255, (delay >> 8) & 255);
+  out.push(transparent ?? 0, 0);
+  out.push(0x2c);
+  out.u16(0);
+  out.u16(0);
+  out.u16(image.width);
+  out.u16(image.height);
+  // Local color table present, same size field as a global table
+  out.push(0x80 | (tableBits - 1));
+  out.bytes(image.palette);
+  out.bytes(new Uint8Array((tableSize - colors) * 3));
+  out.push(minCodeSize);
+  out.bytes(lzwEncode(image.indices, minCodeSize));
+  out.push(0);
+};
+
+/**
+ * Indexed frames as a looping GIF89a. Each frame carries its own color table
+ * so a shimmer or overlay can change colors without a shared 256-color
+ * palette. `loop` is 0 for forever, or 1 to 65 535 plays. Throws a RangeError
+ * for an empty list, more than 120 frames, mixed sizes, or a bad frame.
+ */
+export function encodeAnimatedGIF(
+  frames: readonly AnimatedGIFFrame[],
+  loop = 0
+): Uint8Array {
+  if (frames.length < 1 || frames.length > MAX_ANIMATION_FRAMES) {
+    throw new RangeError(
+      `An animated GIF holds 1 to ${MAX_ANIMATION_FRAMES} frames, got ${frames.length}`
+    );
+  }
+  if (!(Number.isInteger(loop) && loop >= 0 && loop <= 65_535)) {
+    throw new RangeError(`GIF loop count must be 0 to 65535, got ${loop}`);
+  }
+  const first = frames[0] as AnimatedGIFFrame;
+  const { width, height } = first.image;
+  validateIndexed(first.image);
+  for (let index = 1; index < frames.length; index++) {
+    const frame = frames[index] as AnimatedGIFFrame;
+    if (frame.image.width !== width || frame.image.height !== height) {
+      throw new RangeError(
+        `Frame ${index} is ${frame.image.width} x ${frame.image.height}, not ${width} x ${height}`
+      );
+    }
+    validateIndexed(frame.image);
+  }
+
+  const out = new ByteWriter();
+  out.ascii("GIF89a");
+  out.u16(width);
+  out.u16(height);
+  // Global color table: 2 entries, unused (each frame has a local table)
+  out.push(0x80 | (7 << 4) | 0, 0, 0);
+  out.bytes(Uint8Array.of(0, 0, 0, 255, 255, 255));
+  // NETSCAPE2.0 loop
+  out.push(0x21, 0xff, 0x0b);
+  out.ascii("NETSCAPE2.0");
+  out.push(0x03, 0x01, loop & 255, (loop >> 8) & 255, 0);
+
+  for (const frame of frames) {
+    writeLocalFrame(out, frame.image, frame.delayCs);
+  }
+  out.push(0x3b);
+  return out.result();
+}
+
+/**
+ * True when `bytes` is a GIF89a with two or more images, a logical screen,
+ * and a trailer. Used before an animated GIF is saved.
+ */
+export function isAnimatedGIFFile(bytes: Uint8Array): boolean {
+  if (bytes.length < 13 + 6 + 10 + 3) {
+    return false;
+  }
+  for (let index = 0; index < SIGNATURE.length; index++) {
+    if (bytes[index] !== SIGNATURE.charCodeAt(index)) {
+      return false;
+    }
+  }
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const width = view.getUint16(6, true);
+  const height = view.getUint16(8, true);
+  const packed = bytes[10] as number;
+  if (width < 1 || height < 1 || !(packed & 0x80)) {
+    return false;
+  }
+  let at = 13 + 3 * (1 << ((packed & 7) + 1));
+  if (bytes.length < at) {
+    return false;
+  }
+
+  const skipBlocks = (from: number): number => {
+    let position = from;
+    let guard = 0;
+    while (position < bytes.length && guard < bytes.length) {
+      guard += 1;
+      const length = bytes[position] as number;
+      position += 1;
+      if (length === 0) {
+        return position;
+      }
+      position += length;
+    }
+    return -1;
+  };
+
+  let images = 0;
+  let steps = 0;
+  while (at < bytes.length && steps < bytes.length) {
+    steps += 1;
+    const marker = bytes[at] as number;
+    if (marker === 0x3b) {
+      return images >= 2 && at === bytes.length - 1;
+    }
+    if (marker === 0x21) {
+      at = skipBlocks(at + 2);
+    } else if (marker === 0x2c) {
+      if (at + 10 > bytes.length) {
+        return false;
+      }
+      if (
+        view.getUint16(at + 5, true) !== width ||
+        view.getUint16(at + 7, true) !== height
+      ) {
+        return false;
+      }
+      const local = ((bytes[at + 9] as number) & 0x80) !== 0;
+      let dataAt = at + 10;
+      if (local) {
+        const localBits = ((bytes[at + 9] as number) & 7) + 1;
+        dataAt += 3 * (1 << localBits);
+      }
+      if (dataAt >= bytes.length) {
+        return false;
+      }
+      const minCodeSize = bytes[dataAt] as number;
+      if (minCodeSize < 2 || minCodeSize > 8) {
+        return false;
+      }
+      images += 1;
+      at = skipBlocks(dataAt + 1);
+    } else {
+      return false;
+    }
+    if (at === -1) {
+      return false;
+    }
+  }
+  return false;
+}

@@ -65,6 +65,31 @@ export {
   templateDefinitionBaseSchema,
 } from "../types/schemas";
 export {
+  ANIMATION_DEFAULTS,
+  ANIMATION_LIMITS,
+  ANIMATION_PRESETS,
+  type AnimationFrameSet,
+  type AnimationOptions,
+  type AnimationPreset,
+  AnimationScanError,
+  assertAnimationScans,
+  isAnimationPreset,
+  renderAnimationFrames,
+} from "./animation";
+export {
+  ANIMATED_GIF_MIME,
+  AnimationExportError,
+  type AnimationExportFormat,
+  downloadAnimatedQR,
+  getQRAsAnimatedGIF,
+  getQRAsLottie,
+  getQRAsMP4,
+  getQRAsWebM,
+  LOTTIE_MIME,
+  MP4_MIME,
+  WEBM_MIME,
+} from "./animation-export";
+export {
   createQRArtImage,
   DEFAULT_ART_INTENSITY,
   getQRArtColorIssue,

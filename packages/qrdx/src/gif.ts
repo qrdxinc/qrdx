@@ -9,9 +9,19 @@
 // against the original, so a GIF that no longer reads is refused, not saved.
 
 import type { QRArtPixels } from "./art";
-import { encodeGIFFromRGBA, indexedToRGBA, isGIFFile } from "./utils/gif";
+import {
+  type AnimatedGIFFrame,
+  encodeAnimatedGIF,
+  encodeGIFFromRGBA,
+  indexedToRGBA,
+  isAnimatedGIFFile,
+  isGIFFile,
+  quantizeRGBA,
+} from "./utils/gif";
 
 export {
+  type AnimatedGIFFrame,
+  encodeAnimatedGIF,
   encodeGIF,
   encodeGIFFromRGBA,
   GIF_ALPHA_THRESHOLD,
@@ -19,6 +29,7 @@ export {
   GIF_MAX_DIMENSION,
   type IndexedImage,
   indexedToRGBA,
+  isAnimatedGIFFile,
   isGIFFile,
   type QuantizedImage,
   quantizeRGBA,
@@ -185,4 +196,41 @@ export async function canvasToGIF(
     expected
   );
   return new Blob([file as BlobPart], { type: GIF_MIME });
+}
+
+/**
+ * RGBA frames as a looping animated GIF. Each frame is quantized on its own.
+ * When `expected` is given, every reduced frame that had to lose colors is
+ * scanned against the original, and a GIFScanError is thrown if it no longer
+ * reads.
+ */
+export async function pixelsToAnimatedGIF(
+  frames: readonly QRArtPixels[],
+  delayCs: number,
+  expected?: string
+): Promise<Uint8Array> {
+  if (frames.length < 2) {
+    throw new RangeError("An animated GIF needs at least two frames");
+  }
+  const encoded: AnimatedGIFFrame[] = [];
+  for (const pixels of frames) {
+    const image = quantizeRGBA(pixels.data, pixels.width, pixels.height);
+    if (expected !== undefined && !image.lossless) {
+      await assertGIFStillScans(
+        pixels,
+        {
+          data: indexedToRGBA(image),
+          width: pixels.width,
+          height: pixels.height,
+        },
+        expected
+      );
+    }
+    encoded.push({ image, delayCs });
+  }
+  const file = encodeAnimatedGIF(encoded, 0);
+  if (!isAnimatedGIFFile(file)) {
+    throw new Error("Could not write an animated GIF file");
+  }
+  return file;
 }
