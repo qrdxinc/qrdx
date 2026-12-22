@@ -431,11 +431,11 @@ describe("a Pro trial (Polar's trialing)", () => {
         price: formatChargedAmount(amount, currency, "en"),
         interval,
       });
-    expect(line(500, "usd", "month")).toBe(
-      "Your Pro trial runs until December 27, 2026. Then $5 a month, unless you cancel in Manage billing before then.",
+    expect(line(700, "usd", "month")).toBe(
+      "Your Pro trial runs until December 27, 2026. Then $7 a month, unless you cancel in Manage billing before then.",
     );
-    expect(line(149_900, "inr", "year")).toBe(
-      "Your Pro trial runs until December 27, 2026. Then ₹1,499 a year, unless you cancel in Manage billing before then.",
+    expect(line(214_900, "inr", "year")).toBe(
+      "Your Pro trial runs until December 27, 2026. Then ₹2,149 a year, unless you cancel in Manage billing before then.",
     );
     expect(t("app.success.trialTitle", { plan: "Pro" })).toBe(
       "Your Pro trial has started",

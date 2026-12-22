@@ -44,7 +44,7 @@ export interface WelcomeEmailProps {
   freeDynamicCodes: number;
   /** Pro's custom domains (lib/plans.ts) */
   proCustomDomains: number;
-  /** Pro's prices in the person's currency: "$5", "$48" */
+  /** Pro's prices in the person's currency: "$7", "$69" */
   proMonthly: string;
   proYearly: string;
   /** Turns notes from the team off in one click */
@@ -127,10 +127,10 @@ WelcomeEmail.PreviewProps = {
   senderName: "Ritesh from QRdx",
   newCodeUrl: "https://qrdx.dev/playground",
   scansUrl: "https://qrdx.dev/dashboard?to=analytics",
-  freeDynamicCodes: 10,
+  freeDynamicCodes: 3,
   proCustomDomains: 5,
-  proMonthly: "$5",
-  proYearly: "$48",
+  proMonthly: "$7",
+  proYearly: "$69",
   unsubscribeUrl: "https://qrdx.dev/api/email/unsubscribe?token=preview.token",
   invite: { url: "https://qrdx.dev/settings/invite", count: 5, both: true },
   recipient: "sam@example.com",

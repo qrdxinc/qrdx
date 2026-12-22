@@ -19,22 +19,40 @@ import {
   PRO_TEAM_MEMBERS,
 } from "@/lib/plan-allowances";
 import { playgroundHref } from "@/lib/playground-links";
-import { formatPrice, MONEY_BACK_DAYS, PRICING } from "@/lib/pricing";
+import {
+  displayPlanAmount,
+  formatPrice,
+  MONEY_BACK_DAYS,
+  WINTER30_CODE,
+  WINTER30_PERCENT,
+  winter30Active,
+} from "@/lib/pricing";
 
-const businessYearUsd = formatPrice(
-  PRICING.business.year.amounts.USD,
-  "USD",
-  "en",
-);
-const businessMonthUsd = formatPrice(
-  PRICING.business.month.amounts.USD,
-  "USD",
-  "en",
-);
+const businessYear = displayPlanAmount("business", "year", "USD");
+const businessMonth = displayPlanAmount("business", "month", "USD");
+const businessYearUsd = formatPrice(businessYear.list, "USD", "en");
+const businessMonthUsd = formatPrice(businessMonth.list, "USD", "en");
+const saleOn = winter30Active();
+const businessYearSaleUsd =
+  businessYear.sale === null
+    ? null
+    : formatPrice(businessYear.sale, "USD", "en");
+const businessMonthSaleUsd =
+  businessMonth.sale === null
+    ? null
+    : formatPrice(businessMonth.sale, "USD", "en");
+const businessYearOffer =
+  saleOn && businessYearSaleUsd
+    ? `${businessYearSaleUsd}/year for the first cycle with ${WINTER30_CODE} (then ${businessYearUsd}/year)`
+    : `${businessYearUsd}/year`;
+const businessYearCta =
+  saleOn && businessYearSaleUsd
+    ? `${businessYearSaleUsd}/yr`
+    : `${businessYearUsd}/yr`;
 
 export const metadata: Metadata = createMetadata({
   title: "QRdx for Agencies, Print Studios & Teams",
-  description: `Team workspaces, read-only client portals, SSO, up to ${CUSTOM_DOMAINS.business} custom domains, and dynamic QR codes that keep redirecting even after cancellation. Business is ${businessYearUsd}/year.`,
+  description: `Team workspaces, read-only client portals, SSO, up to ${CUSTOM_DOMAINS.business} custom domains, and dynamic QR codes that keep redirecting even after cancellation. Business is ${businessYearOffer}.`,
   path: "/teams",
 });
 
@@ -89,7 +107,10 @@ const audiences = [
 const included: { term: string; detail: string }[] = [
   {
     term: "Business yearly",
-    detail: `${businessYearUsd}/year (or ${businessMonthUsd}/month billed monthly), with unlimited team members in one workspace and a ${MONEY_BACK_DAYS}-day money-back guarantee.`,
+    detail:
+      saleOn && businessYearSaleUsd && businessMonthSaleUsd
+        ? `${businessYearSaleUsd}/year for the first cycle with ${WINTER30_CODE} (${WINTER30_PERCENT}% off, then ${businessYearUsd}/year), or ${businessMonthSaleUsd}/month billed monthly (then ${businessMonthUsd}/month), with unlimited team members in one workspace and a ${MONEY_BACK_DAYS}-day money-back guarantee.`
+        : `${businessYearUsd}/year (or ${businessMonthUsd}/month billed monthly), with unlimited team members in one workspace and a ${MONEY_BACK_DAYS}-day money-back guarantee.`,
   },
   {
     term: "Custom domains",
@@ -116,7 +137,7 @@ export default function TeamsPage() {
           { name: "Home", path: "/" },
           { name: "Agencies & Teams", path: "/teams" },
         ]}
-        lede={`Built for agencies, print studios, and marketing teams that ship QR codes on real print. Team workspaces, client portals, SSO, custom domains, and dynamic codes that never go hostage — ${businessYearUsd}/year for the whole team.`}
+        lede={`Built for agencies, print studios, and marketing teams that ship QR codes on real print. Team workspaces, client portals, SSO, custom domains, and dynamic codes that never go hostage — ${businessYearOffer} for the whole team.`}
         title="QR codes built for agencies, print studios, and teams"
       >
         <div className="hc-btns">
@@ -124,7 +145,7 @@ export default function TeamsPage() {
             Try the playground
           </Link>
           <a className="hc-b pri" href={businessPricingUrl}>
-            Get Business ({businessYearUsd}/yr)
+            Get Business ({businessYearCta})
             <ArrowRight aria-hidden className="hc-ix go" />
           </a>
         </div>
@@ -175,7 +196,11 @@ export default function TeamsPage() {
               read our <a href="/guarantee">never-hostage guarantee</a>.
             </>
           }
-          title={`Business at ${businessYearUsd}/year`}
+          title={
+            saleOn && businessYearSaleUsd
+              ? `Business at ${businessYearSaleUsd}/year with ${WINTER30_CODE}`
+              : `Business at ${businessYearUsd}/year`
+          }
         />
         <Row>
           <dl className="qx-terms">
@@ -188,7 +213,7 @@ export default function TeamsPage() {
           </dl>
           <div className="hc-btns mt-8">
             <a className="hc-b pri" href={businessPricingUrl}>
-              Start Business ({businessYearUsd}/yr)
+              Start Business ({businessYearCta})
               <ArrowRight aria-hidden className="hc-ix go" />
             </a>
             <a className="hc-b sec" href="/docs/help/contact">

@@ -100,7 +100,7 @@ describe("pay by invoice", () => {
   it("is for Business, billed yearly", () => {
     expect(invoicePlan()).toEqual({
       plan: "business",
-      label: "Business, billed yearly ($120 a year)",
+      label: "Business, billed yearly ($169 a year)",
     });
   });
 

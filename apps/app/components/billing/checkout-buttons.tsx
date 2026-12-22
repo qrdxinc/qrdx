@@ -4,6 +4,7 @@ import { track } from "@repo/analytics";
 import { authClient } from "@repo/auth/client";
 import { toast } from "@repo/design-system";
 import { ModuleOrbit } from "@repo/design-system/components/loaders";
+import { Badge } from "@repo/design-system/components/ui/badge";
 import { Button } from "@repo/design-system/components/ui/button";
 import { cn } from "@repo/design-system/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
@@ -17,7 +18,14 @@ import { useAvailability } from "@/components/availability-provider";
 import { visitHref } from "@/lib/analytics/landing";
 import { type KnownCheckoutSurface, pricingHref } from "@/lib/checkout-surface";
 import { useSubscription } from "@/lib/hooks/use-subscription";
-import { type BillingInterval, type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
+import {
+  type BillingInterval,
+  type PaidPlan,
+  PLAN_NAMES,
+  WINTER30_CODE,
+  WINTER30_PERCENT,
+  winter30Active,
+} from "@/lib/pricing";
 import { startCheckout } from "@/lib/widget-routes/client";
 import type { UpgradePayer } from "@/store/get-pro-dialog-store";
 import {
@@ -184,11 +192,27 @@ export function CheckoutButtons({
     }
   };
 
+  const saleOn = winter30Active();
+
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
+      {saleOn && (
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline">
+            {t("winter30Badge", {
+              code: WINTER30_CODE,
+              percent: WINTER30_PERCENT,
+            })}
+          </Badge>
+          <p className="text-muted-foreground text-xs">{t("winter30Note")}</p>
+        </div>
+      )}
       <div className="flex flex-wrap gap-2">
         {choice.options.map(
-          ({ interval, price, compareAt, savingsPercent }, index) => (
+          (
+            { interval, price, salePrice, compareAt, savingsPercent },
+            index,
+          ) => (
             <Button
               className="grow"
               disabled={held || waiting || pending !== null}
@@ -199,11 +223,21 @@ export function CheckoutButtons({
               variant={index === 0 ? "default" : "outline"}
             >
               {pending === interval && <ModuleOrbit aria-hidden />}
-              {price &&
-              interval === "year" &&
-              compareAt &&
-              savingsPercent !== null &&
-              savingsPercent > 0 ? (
+              {price && salePrice ? (
+                <span className="inline-flex items-baseline gap-1.5">
+                  <span>{PLAN_NAMES[plan]} · </span>
+                  <s className="opacity-70">{price}</s>
+                  <span>
+                    {t(interval === "month" ? "saleMonth" : "saleYear", {
+                      price: salePrice,
+                    })}
+                  </span>
+                </span>
+              ) : price &&
+                interval === "year" &&
+                compareAt &&
+                savingsPercent !== null &&
+                savingsPercent > 0 ? (
                 <span className="inline-flex flex-wrap items-baseline gap-1.5">
                   <span>{PLAN_NAMES[plan]} · </span>
                   <s className="opacity-70">{compareAt}</s>

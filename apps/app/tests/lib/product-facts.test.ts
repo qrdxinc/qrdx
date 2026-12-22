@@ -118,18 +118,18 @@ describe("PRODUCT_FACTS", () => {
       proPreviewDays: 14,
       proTrialReminderDays: 3,
       // lib/pricing.ts PRICING, with the currency sign
-      proMonthlyPrice: "$5",
-      proYearlyPrice: "$48",
-      businessMonthlyPrice: "$15",
-      businessYearlyPrice: "$120",
-      proMonthlyPriceInr: "₹199",
-      proYearlyPriceInr: "₹1,499",
-      businessMonthlyPriceInr: "₹599",
-      businessYearlyPriceInr: "₹4,299",
-      proMonthlyPriceEur: "€5",
-      proYearlyPriceEur: "€48",
-      businessMonthlyPriceEur: "€15",
-      businessYearlyPriceEur: "€120",
+      proMonthlyPrice: "$7",
+      proYearlyPrice: "$69",
+      businessMonthlyPrice: "$22",
+      businessYearlyPrice: "$169",
+      proMonthlyPriceInr: "₹299",
+      proYearlyPriceInr: "₹2,149",
+      businessMonthlyPriceInr: "₹849",
+      businessYearlyPriceInr: "₹6,149",
+      proMonthlyPriceEur: "€7",
+      proYearlyPriceEur: "€69",
+      businessMonthlyPriceEur: "€22",
+      businessYearlyPriceEur: "€169",
       // lib/scan-history.ts: 184 days, written "6 months"
       freeScanHistoryMonths: 6,
       // lib/free-plan-limits.ts, PLAN_LIMITS.free
@@ -271,8 +271,8 @@ function filesUnder(dir: string, extensions: RegExp): string[] {
     .map((file) => path.join(dir, file));
 }
 
-// QRdx's own list prices as copy would type them ("$5", "US$15", "₹1,499",
-// "€48"), from PRICING, so a changed price can't be missed in content.
+// QRdx's own list prices as copy would type them ("$7", "US$22", "₹2,149",
+// "€69"), from PRICING, so a changed price can't be missed in content.
 const PLAN_PRICES = Object.values(PRICING).flatMap((plan) =>
   Object.values(plan),
 );
@@ -332,10 +332,10 @@ describe("plan prices in copy", () => {
 
   it("catch a typed price", () => {
     for (const line of [
-      "Pro ($5/mo or $48/yr)",
-      "Pro costs US$5 a month.",
-      "Business is ₹4,299 a year",
-      "Pro is €48/year",
+      "Pro ($7/mo or $69/yr)",
+      "Pro costs US$7 a month.",
+      "Business is ₹6,149 a year",
+      "Pro is €69/year",
     ]) {
       expect(line).toMatch(HARD_CODED_PRICE);
     }

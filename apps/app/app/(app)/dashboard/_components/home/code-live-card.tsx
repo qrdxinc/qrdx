@@ -55,7 +55,12 @@ export function CodeLiveCard({
   invite = false,
 }: {
   organizationId: string;
-  card: CodeLiveCardData & { month: string; year: string };
+  card: CodeLiveCardData & {
+    month: string;
+    year: string;
+    saleMonth?: string | null;
+    saleYear?: string | null;
+  };
   invite?: boolean;
 }) {
   const t = useTranslations("app.dashboard.home.codeLiveCard");
@@ -126,7 +131,14 @@ export function CodeLiveCard({
         ))}
       </ul>
       <p className="text-muted-foreground text-sm">
-        {t("price", { month: card.month, year: card.year })}
+        {card.saleMonth && card.saleYear
+          ? t("priceSale", {
+              month: card.month,
+              year: card.year,
+              saleMonth: card.saleMonth,
+              saleYear: card.saleYear,
+            })
+          : t("price", { month: card.month, year: card.year })}
       </p>
       <div className="flex flex-wrap gap-2">
         {card.milestoneReached ? (

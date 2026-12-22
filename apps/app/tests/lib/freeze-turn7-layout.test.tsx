@@ -106,7 +106,7 @@ const hasClass = (el: Element | null, name: string) =>
 
 const t = createTranslator({ locale: "en", messages: en });
 const NOTE = t("nav.proPreview.note", {
-  price: "$5",
+  price: "$7",
   interval: "month",
   reminderDays: 3,
 });
@@ -177,7 +177,7 @@ describe("the Free plan card on Plan & usage (1)", () => {
       "Your static codes are free and never expire.",
     );
     expect(NOTE).toContain("A card is needed");
-    expect(NOTE).toContain("$5 a month");
+    expect(NOTE).toContain("$7 a month");
     expect(NOTE).toContain("cancel in Manage billing before it ends");
     expect(NOTE).toContain("reminder email 3 days before");
     expect(NOTE).not.toMatch(/no card|nothing is charged/i);

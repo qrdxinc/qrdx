@@ -21,21 +21,21 @@ before(async () => {
 describe("PRICING", () => {
   it("matches the approved USD, INR and EUR display prices", () => {
     const { PRICING } = pricing;
-    assert.deepEqual(PRICING.pro.month.amounts, { USD: 5, INR: 199, EUR: 5 });
+    assert.deepEqual(PRICING.pro.month.amounts, { USD: 7, INR: 299, EUR: 7 });
     assert.deepEqual(PRICING.pro.year.amounts, {
-      USD: 48,
-      INR: 1499,
-      EUR: 48,
+      USD: 69,
+      INR: 2149,
+      EUR: 69,
     });
     assert.deepEqual(PRICING.business.month.amounts, {
-      USD: 15,
-      INR: 599,
-      EUR: 15,
+      USD: 22,
+      INR: 849,
+      EUR: 22,
     });
     assert.deepEqual(PRICING.business.year.amounts, {
-      USD: 120,
-      INR: 4299,
-      EUR: 120,
+      USD: 169,
+      INR: 6149,
+      EUR: 169,
     });
   });
 
@@ -107,20 +107,23 @@ describe("display helpers", () => {
   });
 
   it("formats whole amounts without decimals", () => {
-    assert.equal(pricing.formatPrice(5, "USD"), "$5");
-    assert.equal(pricing.formatPrice(120, "USD"), "$120");
-    assert.equal(pricing.formatPrice(1499, "INR"), "₹1,499");
-    assert.equal(pricing.formatPrice(4299, "INR"), "₹4,299");
-    assert.equal(pricing.formatPrice(4.5, "USD"), "$4.50");
-    assert.equal(pricing.formatPrice(5, "EUR"), "€5");
-    assert.equal(pricing.formatPrice(120, "EUR"), "€120");
-    assert.match(pricing.formatPrice(48, "EUR", "de"), /^48\s€$/);
+    assert.equal(pricing.formatPrice(7, "USD"), "$7");
+    assert.equal(pricing.formatPrice(169, "USD"), "$169");
+    assert.equal(pricing.formatPrice(2149, "INR"), "₹2,149");
+    assert.equal(pricing.formatPrice(6149, "INR"), "₹6,149");
+    assert.equal(pricing.formatPrice(4.9, "USD"), "$4.90");
+    assert.equal(pricing.formatPrice(7, "EUR"), "€7");
+    assert.equal(pricing.formatPrice(169, "EUR"), "€169");
+    assert.match(pricing.formatPrice(69, "EUR", "de"), /^69\s€$/);
   });
 
   it("keeps the guarantee and the non-profit discount in one place", () => {
     assert.equal(pricing.MONEY_BACK_DAYS, 30);
     assert.equal(pricing.SWITCHER_MONEY_BACK_DAYS, 60);
     assert.equal(pricing.NONPROFIT_DISCOUNT_PERCENT, 50);
+    assert.equal(pricing.WINTER30_CODE, "WINTER30");
+    assert.equal(pricing.WINTER30_PERCENT, 30);
+    assert.equal(pricing.WINTER30_ENDS_AT, "2026-12-31T23:59:59Z");
   });
 
   it("names every plan", () => {
@@ -132,22 +135,60 @@ describe("display helpers", () => {
   });
 });
 
+describe("WINTER30", () => {
+  const during = new Date("2026-12-21T12:00:00Z");
+  const lastInstant = new Date("2026-12-31T23:59:59Z");
+  const after = new Date("2027-01-01T00:00:00Z");
+
+  it("is on through 31 December 2026 UTC and off after that", () => {
+    assert.equal(pricing.winter30Active(during), true);
+    assert.equal(pricing.winter30Active(lastInstant), true);
+    assert.equal(pricing.winter30Active(after), false);
+  });
+
+  it("takes 30% off the first cycle, matching the approved sale prices", () => {
+    assert.equal(pricing.winter30Amount(7, "USD"), 4.9);
+    assert.equal(pricing.winter30Amount(69, "USD"), 48.3);
+    assert.equal(pricing.winter30Amount(22, "USD"), 15.4);
+    assert.equal(pricing.winter30Amount(169, "USD"), 118.3);
+    assert.equal(pricing.winter30Amount(7, "EUR"), 4.9);
+    assert.equal(pricing.winter30Amount(69, "EUR"), 48.3);
+    assert.equal(pricing.winter30Amount(22, "EUR"), 15.4);
+    assert.equal(pricing.winter30Amount(169, "EUR"), 118.3);
+    assert.equal(pricing.winter30Amount(299, "INR"), 209);
+    assert.equal(pricing.winter30Amount(2149, "INR"), 1504);
+    assert.equal(pricing.winter30Amount(849, "INR"), 594);
+    assert.equal(pricing.winter30Amount(6149, "INR"), 4304);
+  });
+
+  it("shows the sale price only while WINTER30 is active", () => {
+    assert.deepEqual(pricing.displayPlanAmount("pro", "month", "USD", during), {
+      list: 7,
+      sale: 4.9,
+    });
+    assert.deepEqual(pricing.displayPlanAmount("pro", "month", "USD", after), {
+      list: 7,
+      sale: null,
+    });
+  });
+});
+
 describe("yearly savings versus twelve months of monthly", () => {
   it("compares Yearly with the monthly list price times twelve", () => {
-    assert.equal(pricing.annualizedMonthlyAmount("pro", "USD"), 60);
-    assert.equal(pricing.annualizedMonthlyAmount("pro", "EUR"), 60);
-    assert.equal(pricing.annualizedMonthlyAmount("pro", "INR"), 2388);
-    assert.equal(pricing.annualizedMonthlyAmount("business", "USD"), 180);
-    assert.equal(pricing.annualizedMonthlyAmount("business", "EUR"), 180);
-    assert.equal(pricing.annualizedMonthlyAmount("business", "INR"), 7188);
+    assert.equal(pricing.annualizedMonthlyAmount("pro", "USD"), 84);
+    assert.equal(pricing.annualizedMonthlyAmount("pro", "EUR"), 84);
+    assert.equal(pricing.annualizedMonthlyAmount("pro", "INR"), 3588);
+    assert.equal(pricing.annualizedMonthlyAmount("business", "USD"), 264);
+    assert.equal(pricing.annualizedMonthlyAmount("business", "EUR"), 264);
+    assert.equal(pricing.annualizedMonthlyAmount("business", "INR"), 10_188);
   });
 
   it("reports the genuine Yearly savings in whole percent", () => {
-    assert.equal(pricing.yearlySavingsPercent("pro", "USD"), 20);
-    assert.equal(pricing.yearlySavingsPercent("pro", "EUR"), 20);
-    assert.equal(pricing.yearlySavingsPercent("pro", "INR"), 37);
-    assert.equal(pricing.yearlySavingsPercent("business", "USD"), 33);
-    assert.equal(pricing.yearlySavingsPercent("business", "EUR"), 33);
+    assert.equal(pricing.yearlySavingsPercent("pro", "USD"), 18);
+    assert.equal(pricing.yearlySavingsPercent("pro", "EUR"), 18);
+    assert.equal(pricing.yearlySavingsPercent("pro", "INR"), 40);
+    assert.equal(pricing.yearlySavingsPercent("business", "USD"), 36);
+    assert.equal(pricing.yearlySavingsPercent("business", "EUR"), 36);
     assert.equal(pricing.yearlySavingsPercent("business", "INR"), 40);
   });
 });

@@ -53,9 +53,9 @@ describe("the owner's numbers", () => {
 
 describe("commission maths", () => {
   it("is 30% of the amount, in minor units", () => {
-    expect(commissionFor(500)).toBe(150); // US$5 Pro month → US$1.50
-    expect(commissionFor(12_000)).toBe(3_600); // US$120 Business year
-    expect(commissionFor(19_900)).toBe(5_970); // ₹199 Pro month
+    expect(commissionFor(700)).toBe(210); // US$7 Pro month → US$2.10
+    expect(commissionFor(16_900)).toBe(5_070); // US$169 Business year
+    expect(commissionFor(29_900)).toBe(8_970); // ₹299 Pro month
   });
 
   it("rounds down to a whole minor unit", () => {
