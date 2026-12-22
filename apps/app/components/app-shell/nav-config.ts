@@ -7,6 +7,7 @@ import {
   ProfileCircle as CircleUser,
   Code1 as CodeXml,
   Colorfilter,
+  DocumentText,
   FolderOpen,
   Speedometer as Gauge,
   Gift,
@@ -163,6 +164,12 @@ export function settingsNav(slug: string): AppNavGroup[] {
           label: "Brand Kit",
           icon: Colorfilter,
           keywords: ["brand", "colors", "logo", "lock", "scan score"],
+        },
+        {
+          href: workspaceHref(slug, "/settings/reports"),
+          label: "Scheduled reports",
+          icon: DocumentText,
+          keywords: ["reports", "pdf", "csv", "weekly", "monthly", "email"],
         },
         {
           // Agency tools (Business): read-only access for clients

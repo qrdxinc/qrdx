@@ -101,6 +101,7 @@ const DATA_OUT = [
   "klaviyo",
   "mailchimp",
   "pipedrive",
+  "salesforce",
   "zoho-crm",
 ];
 
@@ -127,6 +128,7 @@ test("covers Slack and the data-out syncs, and nothing else", () => {
   for (const provider of DATA_OUT) {
     expect(connectSendsDataOut(provider), provider).toBe(true);
   }
+  expect(connectSendsDataOut("marketo")).toBe(true);
   for (const provider of ["dub", "bitly", "google-drive", "calendly"]) {
     expect(connectSendsDataOut(provider), provider).toBe(false);
   }

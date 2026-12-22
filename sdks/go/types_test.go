@@ -239,6 +239,9 @@ func TestExamplesRoundTrip(t *testing.T) {
 		"createHook":         whole[CreatedHook],
 		"getHook":            data[Hook],
 		"getHookSamples":     whole[[]WebhookEvent],
+		"getTriggerSamples":  whole[[]WebhookEvent],
+		"subscribeTrigger":   whole[CreatedHook],
+		"runAction":          data[map[string]any],
 		"getProfile":         data[Profile],
 		"listThemes":         data[[]Theme],
 		"getTheme":           data[Theme],
@@ -293,7 +296,7 @@ func TestExamplesRoundTrip(t *testing.T) {
 // subject is the part of an answer the Go type reads.
 func subject(example any, op string) any {
 	switch op {
-	case "createConversion", "createHook", "getHookSamples", "createArt":
+	case "createConversion", "createHook", "getHookSamples", "getTriggerSamples", "subscribeTrigger", "createArt":
 		return example
 	}
 	return example.(map[string]any)["data"]

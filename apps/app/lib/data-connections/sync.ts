@@ -35,10 +35,20 @@ import {
   syncResponsesToMailchimp,
 } from "@repo/integrations/src/integrations/mailchimp";
 import {
+  createMarketoClient,
+  sendScansToMarketo,
+  upsertResponsesToMarketo,
+} from "@repo/integrations/src/integrations/marketo";
+import {
   createPipedriveClient,
   type PipedriveSettings,
   syncResponsesToPipedrive,
 } from "@repo/integrations/src/integrations/pipedrive";
+import {
+  createSalesforceClient,
+  sendScansToSalesforce,
+  upsertResponsesToSalesforce,
+} from "@repo/integrations/src/integrations/salesforce";
 import {
   createSegmentClient,
   readSegmentSettings,
@@ -61,11 +71,10 @@ import {
 } from "@repo/integrations/src/sinks/state";
 import { and, eq, inArray, or, sql } from "drizzle-orm";
 import { after } from "next/server";
-import { getConnection } from "@/lib/connected-accounts/server";
 import { scheduleWorkerRun } from "@/lib/events/worker-due";
 import { leavesFrozenOut } from "@/lib/freeze/server";
 import { loadResponses, loadScans, syncPauseReason } from "./data";
-import { dataCallsAllowed } from "./server";
+import { dataCallsAllowed, getFreshConnection } from "./server";
 
 // Data-out worker. Each sink integration keeps its stream state in
 // integration.metadata (no extra tables): a (time, id) cursor, failed
@@ -344,6 +353,79 @@ async function deliverToSegment(
   };
 }
 
+/** Salesforce / Marketo: scans as attribution events, responses as leads. */
+async function deliverToCrm(
+  row: SinkRow,
+  stream: SinkStream,
+  state: SyncState,
+  accessToken: string,
+): Promise<BatchOutcome> {
+  const scope = { userId: row.userId, organizationId: state.organizationId };
+  const settings = settingsOf(row.metadata);
+  if (stream === "scans") {
+    const scans = await loadScans(scope, {
+      codeId: null,
+      cursor: state.cursor,
+      limit: SYNC_BATCH_SIZE,
+      withoutFrozen: await leavesFrozenOut(scope),
+    });
+    if (scans.length === 0) return NOTHING_READ;
+    if (row.provider === "salesforce") {
+      return {
+        result: await sendScansToSalesforce(
+          createSalesforceClient(
+            accessToken,
+            String(row.metadata.instanceUrl ?? ""),
+          ),
+          scans,
+        ),
+        read: scans.length,
+      };
+    }
+    const activityTypeId = Number(settings.activityTypeId ?? 0);
+    return {
+      result: await sendScansToMarketo(
+        createMarketoClient(accessToken, String(row.metadata.munchkinId ?? "")),
+        scans,
+        activityTypeId,
+      ),
+      read: scans.length,
+    };
+  }
+  const responseSettings = settings as unknown as ResponseSinkSettings;
+  const responses = await loadResponses(scope, {
+    pageIds: responseSettings.pageIds ?? null,
+    cursor: state.cursor,
+    limit: SYNC_BATCH_SIZE,
+  });
+  if (responses.length === 0) return NOTHING_READ;
+  const mapped = {
+    pageIds: responseSettings.pageIds ?? null,
+    forms: responseSettings.forms ?? {},
+  };
+  if (row.provider === "salesforce") {
+    return {
+      result: await upsertResponsesToSalesforce(
+        createSalesforceClient(
+          accessToken,
+          String(row.metadata.instanceUrl ?? ""),
+        ),
+        mapped,
+        responses,
+      ),
+      read: responses.length,
+    };
+  }
+  return {
+    result: await upsertResponsesToMarketo(
+      createMarketoClient(accessToken, String(row.metadata.munchkinId ?? "")),
+      mapped,
+      responses,
+    ),
+    read: responses.length,
+  };
+}
+
 /** Delivers one batch for the stream. */
 async function deliverBatch(
   row: SinkRow,
@@ -357,6 +439,10 @@ async function deliverBatch(
 
   if (row.provider === "segment") {
     return deliverToSegment(row, slot.stream, state, accessToken);
+  }
+
+  if (row.provider === "salesforce" || row.provider === "marketo") {
+    return deliverToCrm(row, slot.stream, state, accessToken);
   }
 
   if (row.provider === "google-sheets") {
@@ -559,7 +645,7 @@ async function syncOne(
       });
       return "failed";
     }
-    const connection = await getConnection(row.userId, row.provider);
+    const connection = await getFreshConnection(row.userId, row.provider);
     if (connection?.status !== "active") {
       await release({
         ...state,

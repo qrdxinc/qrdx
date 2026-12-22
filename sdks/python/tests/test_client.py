@@ -200,6 +200,36 @@ CASES = [
         expected=_json("getHookSamples"),
     ),
     Case(
+        "getTriggerSamples",
+        lambda c: c.hooks.trigger_samples("new_scan"),
+        response=_json("getTriggerSamples"),
+        expected=_json("getTriggerSamples"),
+    ),
+    Case(
+        "subscribeTrigger",
+        lambda c: c.hooks.subscribe_trigger("new_scan", "https://hooks.example.com/qrdx"),
+        status=201,
+        response=_json("subscribeTrigger", "201"),
+        expected=_json("subscribeTrigger", "201"),
+    ),
+    Case(
+        "unsubscribeTrigger",
+        lambda c: c.hooks.unsubscribe_trigger("new_scan", "cm5hook"),
+        status=204,
+        response=None,
+        expected=None,
+    ),
+    Case(
+        "runAction",
+        lambda c: c.actions.run(
+            "create_dynamic_code",
+            {"destinationUrl": "https://example.com/menu", "title": "Spring menu"},
+        ),
+        status=201,
+        response=_json("runAction", "201"),
+        expected=_json("runAction", "201")["data"],
+    ),
+    Case(
         "getProfile",
         lambda c: c.me(),
         response=_json("getProfile"),
@@ -327,7 +357,7 @@ def _assert_sent(case: Case, route: respx.Route) -> None:
 
 def test_every_operation_has_a_case() -> None:
     assert sorted(case.operation_id for case in CASES) == sorted(operations())
-    assert len(operations()) == 32
+    assert len(operations()) == 36
 
 
 @pytest.mark.parametrize("case", CASES, ids=[case.operation_id for case in CASES])

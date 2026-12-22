@@ -20,10 +20,15 @@ import { revokeGoogleToken } from "../integrations/google-sheets/client";
 import { revokeHubSpotToken } from "../integrations/hubspot/client";
 import { revokeKlaviyoToken } from "../integrations/klaviyo/client";
 import { getMailchimpMetadata } from "../integrations/mailchimp/client";
+import { verifyMarketoCredentials } from "../integrations/marketo/client";
 import {
   parsePipedriveApiDomain,
   revokePipedriveToken,
 } from "../integrations/pipedrive/client";
+import {
+  parseSalesforceInstanceUrl,
+  revokeSalesforceToken,
+} from "../integrations/salesforce/client";
 import {
   createShopifyClient,
   mintShopifyToken,
@@ -154,6 +159,12 @@ export type SourceKeyInput =
       accessToken?: string;
       clientId?: string;
       clientSecret?: string;
+    }
+  | {
+      provider: "marketo";
+      munchkinId: string;
+      clientId: string;
+      clientSecret: string;
     };
 
 /**
@@ -245,6 +256,29 @@ export async function verifyContentSourceCredentials(
         },
       };
     }
+    case "marketo": {
+      const verified = await verifyMarketoCredentials({
+        munchkinId: input.munchkinId,
+        clientId: input.clientId,
+        clientSecret: input.clientSecret,
+      });
+      return {
+        accessToken: verified.accessToken,
+        // Kept (encrypted) to remint the hour-long token.
+        refreshToken: JSON.stringify({
+          munchkinId: verified.munchkinId,
+          clientId: input.clientId.trim(),
+          clientSecret: input.clientSecret.trim(),
+        }),
+        expiresAt: null,
+        metadata: {
+          name: `Marketo (${verified.munchkinId})`,
+          munchkinId: verified.munchkinId,
+          connectedWith: "client-credentials",
+          tokenExpiresAt: verified.expiresAt.toISOString(),
+        },
+      };
+    }
     default:
       throw new IntegrationApiError({
         provider: "unknown",
@@ -333,6 +367,23 @@ export async function fetchDataAccountMetadata(
       const company = new URL(apiDomain).hostname.split(".")[0];
       return { name: `Pipedrive ${company}`, apiDomain };
     }
+    case "salesforce": {
+      const instanceUrl = parseSalesforceInstanceUrl(
+        tokenResponse?.instance_url
+      );
+      if (!instanceUrl) {
+        throw new IntegrationApiError({
+          provider: "salesforce",
+          status: 400,
+          code: "bad_request",
+          message: "Salesforce didn't name a valid account address.",
+        });
+      }
+      return {
+        name: `Salesforce (${new URL(instanceUrl).hostname})`,
+        instanceUrl,
+      };
+    }
     case "zoho-crm": {
       // Every API call goes to the data centre the token response names, so
       // it must be one QRdx connects to (data-centres.ts)
@@ -371,6 +422,7 @@ export const DATA_REVOCABLE_PROVIDERS = [
   "hubspot",
   "klaviyo",
   "pipedrive",
+  "salesforce",
   "slack",
   "zoho-crm",
 ] as const;
@@ -415,6 +467,9 @@ export async function revokeDataProviderToken(
       return true;
     case "slack":
       await revokeSlackToken(tokens.accessToken);
+      return true;
+    case "salesforce":
+      await revokeSalesforceToken(tokens.refreshToken ?? tokens.accessToken);
       return true;
     case "zoho-crm":
       // Zoho Accounts' revoke takes the refresh token and the app's credentials

@@ -2,6 +2,28 @@ using System.Text.Json.Nodes;
 
 namespace Qrdx;
 
+/// <summary>The body of a Zapier or Make action (<c>POST /actions/{action}</c>).</summary>
+public sealed class ActionInput
+{
+    /// <summary>Where the code sends scans (<c>create_dynamic_code</c> and <c>update_dynamic_code</c>).</summary>
+    public string? DestinationUrl { get; init; }
+
+    /// <summary>The code's title.</summary>
+    public string? Title { get; init; }
+
+    /// <summary>The code to update (<c>update_dynamic_code</c>).</summary>
+    public string? Id { get; init; }
+
+    /// <summary>What the QR image encodes (<c>generate_qr_image</c>).</summary>
+    public string? Data { get; init; }
+
+    /// <summary>The image size in pixels.</summary>
+    public int? Size { get; init; }
+
+    /// <summary><c>png</c> or <c>svg</c>.</summary>
+    public string? Format { get; init; }
+}
+
 /// <summary>A QR code for <see cref="QrdxClient.RenderAsync"/> to draw through <c>GET /qr</c>.</summary>
 public sealed record RenderOptions
 {

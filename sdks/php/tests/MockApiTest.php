@@ -71,7 +71,17 @@ final class MockApiTest extends TestCase
             $content = OpenApi::map(OpenApi::map($api->resolve($operation['operation']['requestBody'] ?? null)['content'] ?? null)['application/json'] ?? null);
             $examples = isset($content['examples']) ? array_keys(OpenApi::map($content['examples'])) : (isset($content['example']) ? [null] : []);
             foreach ($examples as $name) {
-                $path = (string) preg_replace('/\{[A-Za-z]+\}/', 'cm5code0spring0menu00001', $operation['path']);
+                $path = $operation['path'];
+                $item = OpenApi::map($api->document['paths'][$operation['path']] ?? null);
+                $parameters = [...($item['parameters'] ?? []), ...($operation['operation']['parameters'] ?? [])];
+                foreach ($parameters as $parameter) {
+                    $parameter = $api->resolve($parameter);
+                    if (($parameter['in'] ?? null) !== 'path') {
+                        continue;
+                    }
+                    $example = $parameter['example'] ?? 'cm5code0spring0menu00001';
+                    $path = str_replace('{' . $parameter['name'] . '}', (string) $example, $path);
+                }
                 $request = $this->api->factory->createRequest($operation['method'], MockApi::BASE_URL . $path)
                     ->withHeader('Content-Type', 'application/json')
                     ->withBody($this->api->factory->createStream(json_encode($api->example($content, $name), JSON_THROW_ON_ERROR)));

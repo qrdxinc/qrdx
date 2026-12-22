@@ -287,6 +287,48 @@ public class HooksService internal constructor(
             ApiRequest("GET", listOf("hooks", "sample"), query("event" to event)),
             ListSerializer(WebhookEvent.serializer()),
         )
+
+    /** Sample payloads for a named Zapier or Make trigger. */
+    public fun triggerSamples(trigger: String): List<WebhookEvent> =
+        transport.json(
+            ApiRequest("GET", listOf("hooks", "triggers", segment(trigger))),
+            ListSerializer(WebhookEvent.serializer()),
+        )
+
+    /** Subscribes [targetUrl] to one named trigger; the answer has the signing secret, shown once. */
+    public fun subscribeTrigger(
+        trigger: String,
+        targetUrl: String,
+    ): CreatedHook {
+        require(targetUrl.isNotEmpty()) { "a trigger subscription needs a target URL" }
+        val body = buildJsonObject { put("target_url", targetUrl) }
+        return transport.json(
+            ApiRequest("POST", listOf("hooks", "triggers", segment(trigger)), body = body, retrySafe = false),
+            CreatedHook.serializer(),
+        )
+    }
+
+    public fun unsubscribeTrigger(
+        trigger: String,
+        id: String,
+    ) {
+        transport.nothing(ApiRequest("DELETE", listOf("hooks", "triggers", segment(trigger), segment(id))))
+    }
+}
+
+/** Zapier and Make actions: `client.actions()`. */
+public class ActionsService internal constructor(
+    private val transport: Transport,
+) {
+    /** Runs one named action (`POST /actions/{action}`). */
+    public fun run(
+        action: String,
+        body: JsonObject,
+    ): JsonObject =
+        transport.data(
+            ApiRequest("POST", listOf("actions", segment(action)), body = body, retrySafe = false),
+            JsonObject.serializer(),
+        )
 }
 
 /** Saved themes: `client.themes()`. */
