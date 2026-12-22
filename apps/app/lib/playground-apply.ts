@@ -402,9 +402,15 @@ function applyDynamicOpen(context: ApplyContext): {
   const access = context.codeBuilder;
   if (!access) return { applied: false, picked: false, notice: null };
   const editor = useQREditorStore.getState();
-  const blocked = dynamicBlockedReason(editor.contentType);
+  const blocked = dynamicBlockedReason(editor.contentType, editor.pageDraft);
   if (blocked) return { applied: false, picked: false, notice: blocked };
   if (!(context.signedIn && access.userId)) {
+    usePlaygroundFocusStore.getState().pickDynamic();
+    return { applied: true, picked: true, notice: null };
+  }
+  // Non-URL types use the Dynamic switch (hosted page or redirect), not the
+  // URL builder.
+  if (editor.contentType !== "url" || editor.pageDraft) {
     usePlaygroundFocusStore.getState().pickDynamic();
     return { applied: true, picked: true, notice: null };
   }

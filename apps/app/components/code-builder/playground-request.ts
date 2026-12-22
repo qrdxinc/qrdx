@@ -4,6 +4,10 @@
 // lib/playground-apply.ts and the tests can use it as is.
 
 import { FILE_PAGE_TYPES } from "@/lib/landing/file-page-types";
+import {
+  type PlaygroundPageDraft,
+  playgroundDynamicBlockedReason,
+} from "@/lib/playground-dynamic";
 import type { ContentType } from "@/types/qr-content";
 import type { QRStyle } from "@/types/theme";
 import type { CodeBuilderRequest } from "./store";
@@ -15,33 +19,16 @@ export interface LinkedCodeRef {
   userId: string;
 }
 
-/** Why a content type can't become a dynamic code, by type. */
-const STORED_IN_CODE: Partial<Record<ContentType, string>> = {
-  wifi: "Wi-Fi details are stored in the code itself.",
-  vcard: "Contact details are stored in the code itself.",
-  phone: "The phone number is stored in the code itself.",
-  email: "The email is stored in the code itself.",
-  sms: "The text message is stored in the code itself.",
-  text: "The text is stored in the code itself.",
-  upi: "Payment details are stored in the code itself.",
-  bitcoin: "Payment details are stored in the code itself.",
-  ethereum: "Payment details are stored in the code itself.",
-};
-
 /**
- * Null when the type can become a dynamic code (only the URL type can), or
- * a short reason. The other link types encode a web address too, but the
- * builder makes URL codes, so they're pointed there.
+ * Null when the type can become a dynamic code, or a short reason. URL and
+ * other web-address types become a redirect; vCard, Wi-Fi, events and store
+ * links become a hosted page. Hosted page drafts are never blocked here.
  */
-export function dynamicBlockedReason(type: ContentType): string | null {
-  if (type === "url") return null;
-  if (type === "dubsh") {
-    return "Dub links are already dynamic. Change where they point in Dub.";
-  }
-  return (
-    STORED_IN_CODE[type] ??
-    "Only URL codes can be dynamic. Use the URL type for this link."
-  );
+export function dynamicBlockedReason(
+  type: ContentType,
+  pageDraft: PlaygroundPageDraft | null = null,
+): string | null {
+  return playgroundDynamicBlockedReason(type, pageDraft);
 }
 
 export type PlaygroundBuilderRequest = Extract<
@@ -63,12 +50,18 @@ export function builderRequestFor(state: {
 }):
   | { ok: true; request: PlaygroundBuilderRequest }
   | { ok: false; reason: string } {
-  const reason = dynamicBlockedReason(state.contentType);
-  if (reason) return { ok: false, reason };
   if (state.linked && state.userId && state.linked.userId === state.userId) {
     return {
       ok: true,
       request: { mode: "edit", codeId: state.linked.id, origin: "playground" },
+    };
+  }
+  const reason = dynamicBlockedReason(state.contentType);
+  if (reason) return { ok: false, reason };
+  if (state.contentType !== "url") {
+    return {
+      ok: false,
+      reason: "Use the Dynamic switch to make this code dynamic.",
     };
   }
   return {

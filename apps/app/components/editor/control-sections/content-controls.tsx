@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { QRCodeSVG } from "qrdx";
 import type * as React from "react";
 import { useMemo, useState } from "react";
+import { dynamicBlockedReason } from "@/components/code-builder/playground-request";
 import {
   AmazonForm,
   AttendanceForm,
@@ -86,7 +87,9 @@ import {
   ZoomForm,
 } from "@/components/editor/content-forms";
 import { ExampleForm } from "@/components/editor/content-forms/example-form";
+import { PageDraftForm } from "@/components/editor/content-forms/page-draft-form";
 import { ContentTypeSelector } from "@/components/editor/content-type-selector";
+import { DynamicLinkToggle } from "@/components/editor/dynamic-link-toggle";
 import { ThemeGallery } from "@/components/editor/theme-gallery";
 import { seasonalPresetsFirst } from "@/components/seasonal/preset-order";
 import { soundEvent } from "@/lib/sound/emit";
@@ -284,14 +287,24 @@ function QuickStyles() {
  */
 export function ContentControls() {
   const contentType = useQREditorStore((state) => state.contentType);
+  const pageDraft = useQREditorStore((state) => state.pageDraft);
   const Form = FORMS[contentType];
+  const showToggle =
+    Boolean(pageDraft) ||
+    (contentType !== "url" &&
+      dynamicBlockedReason(contentType, pageDraft) === null);
 
   return (
     <div>
       <div className="space-y-6 p-4">
         <div className="space-y-5">
           <ContentTypeSelector />
-          <ExampleForm Form={Form} key={contentType} type={contentType} />
+          {pageDraft ? (
+            <PageDraftForm />
+          ) : (
+            <ExampleForm Form={Form} key={contentType} type={contentType} />
+          )}
+          {showToggle && <DynamicLinkToggle />}
         </div>
 
         <div className="border-t pt-5">

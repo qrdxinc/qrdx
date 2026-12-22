@@ -3763,7 +3763,53 @@
     "contentTypeSelector": {
       "qrCodeType": "QR code type",
       "change": "Change",
-      "chooseAType": "Choose a type"
+      "chooseAType": "Choose a type",
+      "pageTypes": {
+        "vcard": {
+          "label": "vCard Plus",
+          "description": "Digital business card with a Save contact button"
+        },
+        "menu": {
+          "label": "Menu",
+          "description": "A digital menu with prices, allergens, opening hours and Wi-Fi"
+        },
+        "pdf": {
+          "label": "PDF",
+          "description": "A menu, brochure or manual people can read and download"
+        },
+        "event": {
+          "label": "Event",
+          "description": "Date, venue, tickets and add-to-calendar for an event"
+        },
+        "apps": {
+          "label": "App download",
+          "description": "One code for the App Store, Google Play and the web"
+        },
+        "feedback": {
+          "label": "Feedback & forms",
+          "description": "Ratings, NPS surveys and sign-up forms with a response inbox"
+        },
+        "form": {
+          "label": "Contact form",
+          "description": "A contact or enquiry form with the fields you pick; replies reach your inbox"
+        },
+        "wifi": {
+          "label": "Guest Wi-Fi page",
+          "description": "Network name, a password to copy and how to join on iPhone and Android"
+        },
+        "coupon": {
+          "label": "Coupon",
+          "description": "A discount code with barcode, validity dates and a redeem button"
+        },
+        "links": {
+          "label": "Link list",
+          "description": "All your links, socials and latest work on one page"
+        },
+        "social": {
+          "label": "Social media",
+          "description": "All your social profiles on one page, with your handles"
+        }
+      }
     },
     "contrastChecker": {
       "contrastChecker": "Contrast Checker",
@@ -4174,7 +4220,31 @@
       "destinationUpdated": "Destination updated",
       "designSavedToTheCode": "Design saved to the code",
       "couldntCopyTheShortLink": "Couldn't copy the short link",
-      "inviteForMore": "Or <link>invite a friend</link>: when they make their first dynamic code, you both get {count, number} more."
+      "inviteForMore": "Or <link>invite a friend</link>: when they make their first dynamic code, you both get {count, number} more.",
+      "changeThePageAnyTime": "Edit the hosted page any time from your dashboard. Printed copies keep working.",
+      "densityModules": "Static uses {staticModules, number} modules; Dynamic uses {dynamicModules, number}. Fewer modules scan more easily.",
+      "densityWithScore": "Static uses {staticModules, number} modules (scan score {staticScore, number}); Dynamic uses {dynamicModules, number} (scan score {dynamicScore, number})."
+    },
+    "pageDraftForm": {
+      "hostedPageHint": "Dynamic publishes a hosted page from these fields. The QR code keeps this design and encodes a short link.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "organization": "Organization",
+      "phone": "Phone",
+      "email": "Email",
+      "url": "Link",
+      "title": "Title",
+      "items": "Items, one per line (name | price)",
+      "start": "Start",
+      "location": "Location",
+      "description": "Description",
+      "appStoreUrl": "App Store link",
+      "playStoreUrl": "Google Play link",
+      "ssid": "Network name",
+      "password": "Password",
+      "headline": "Headline",
+      "code": "Coupon code",
+      "label": "Label"
     },
     "frameInline": {
       "frameTextMenu": {

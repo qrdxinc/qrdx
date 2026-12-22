@@ -690,7 +690,7 @@ describe("open=dynamic", () => {
     });
   });
 
-  it("another type opens nothing and says why, signed in or out", () => {
+  it("a Wi-Fi code picks Dynamic on the content tab instead of the URL builder", () => {
     for (const userId of ["u_alice", null]) {
       const codeBuilder = builder(userId);
       const outcome = apply("/playground?type=wifi&open=dynamic", {
@@ -698,11 +698,9 @@ describe("open=dynamic", () => {
         codeBuilder,
       });
       expect(codeBuilder.open).not.toHaveBeenCalled();
-      expect(usePlaygroundFocusStore.getState().dynamicPick).toBe(false);
-      expect(outcome.applied).toEqual(["type"]);
-      expect(outcome.notice).toBe(
-        "Wi-Fi details are stored in the code itself.",
-      );
+      expect(usePlaygroundFocusStore.getState().dynamicPick).toBe(true);
+      expect(outcome.applied).toEqual(["type", "open"]);
+      expect(outcome.notice).toBeNull();
     }
   });
 

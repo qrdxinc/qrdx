@@ -8,6 +8,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createDynamicCode,
+  createDynamicPage,
   fetchDynamicCodeUsage,
   fetchSavedThemes,
   requestInvoice,
@@ -69,6 +70,34 @@ describe("what each call sends", () => {
         "Content-Type": "application/json",
       },
       body: { destinationUrl: VIEW.destinationUrl, style },
+    });
+  });
+
+  it("createDynamicPage posts the page type, fields and design", async () => {
+    answer({ success: true, data: { ...VIEW, pageId: "page_1" } }, 201);
+    const style = { fgColor: "#000000", bgColor: "#ffffff" };
+    expect(
+      await createDynamicPage({
+        type: "vcard",
+        title: "Alex Rivera",
+        style: style as never,
+        fields: { firstName: "Alex" },
+      }),
+    ).toEqual({ success: true, data: { ...VIEW, pageId: "page_1" } });
+    expect(sent()).toEqual({
+      path: "/api/playground/pages",
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: {
+        type: "vcard",
+        title: "Alex Rivera",
+        style,
+        fields: { firstName: "Alex" },
+      },
     });
   });
 

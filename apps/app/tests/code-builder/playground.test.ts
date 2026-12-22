@@ -31,6 +31,7 @@ vi.mock("@/actions/qr-codes", () => actions);
 // createQrCode via "playground" (tests/api/widget-routes.test.ts): fakes too.
 const routes = vi.hoisted(() => ({
   createDynamicCode: vi.fn(),
+  createDynamicPage: vi.fn(),
   updateDynamicCode: vi.fn(),
 }));
 vi.mock("@/lib/widget-routes/client", () => routes);
@@ -46,7 +47,8 @@ vi.mock("@repo/design-system", async (importOriginal) => ({
 const { defaultThemeState } = await import("@/config/qr");
 const { useQREditorStore } = await import("@/store/editor-store");
 const toggle = await import("@/components/editor/dynamic-link-toggle");
-const { useDynamicLinkStore, makeDynamic, DynamicLimitCard } = toggle;
+const { useDynamicLinkStore, makeDynamic, makeDynamicPage, DynamicLimitCard } =
+  toggle;
 const inPlace = await import("@/components/code-builder/in-place");
 const {
   bindCreatedCode,
@@ -167,22 +169,23 @@ beforeEach(() => {
   actions.createQrCode.mockReset();
   actions.updateQrCode.mockReset();
   routes.createDynamicCode.mockReset();
+  routes.createDynamicPage.mockReset();
   routes.updateDynamicCode.mockReset();
   toast.mockClear();
   toast.error.mockClear();
 });
 
 describe("which codes can be dynamic", () => {
-  it("only the URL type, with the reason for the others", () => {
+  it("lets URL, page and web-address types go dynamic, and blocks the rest", () => {
     expect(dynamicBlockedReason("url")).toBeNull();
-    expect(dynamicBlockedReason("wifi")).toBe(
-      "Wi-Fi details are stored in the code itself.",
-    );
-    expect(dynamicBlockedReason("vcard")).toMatch(/Contact details/);
+    expect(dynamicBlockedReason("wifi")).toBeNull();
+    expect(dynamicBlockedReason("vcard")).toBeNull();
+    expect(dynamicBlockedReason("instagram")).toBeNull();
     expect(dynamicBlockedReason("bitcoin")).toMatch(/Payment details/);
-    // Link types encode a web address, but the builder makes URL codes.
-    expect(dynamicBlockedReason("instagram")).toMatch(/Use the URL type/);
     expect(dynamicBlockedReason("dubsh")).toMatch(/already dynamic/);
+    expect(
+      dynamicBlockedReason("url", { type: "menu", fields: { title: "Lunch" } }),
+    ).toBeNull();
   });
 
   it("asks to create one with the address and design, or edits the linked code", () => {
@@ -217,7 +220,7 @@ describe("which codes can be dynamic", () => {
       builderRequestFor({ ...base, contentType: "wifi", linked: null }),
     ).toEqual({
       ok: false,
-      reason: "Wi-Fi details are stored in the code itself.",
+      reason: "Use the Dynamic switch to make this code dynamic.",
     });
   });
 
@@ -241,7 +244,16 @@ describe("which codes can be dynamic", () => {
       request: { mode: "edit", codeId: "code_1" },
     });
     editor().setContentType("wifi");
-    expect(currentBuilderRequest("u_alice")).toMatchObject({ ok: false });
+    // Still bound to the code made for the URL: Link options edits it.
+    expect(currentBuilderRequest("u_alice")).toMatchObject({
+      ok: true,
+      request: { mode: "edit", codeId: "code_1" },
+    });
+    useDynamicLinkStore.getState().unlink();
+    expect(currentBuilderRequest("u_alice")).toMatchObject({
+      ok: false,
+      reason: "Use the Dynamic switch to make this code dynamic.",
+    });
   });
 });
 
@@ -315,6 +327,44 @@ describe("one-click Dynamic (the toggle)", () => {
         id: "code_1",
         shortLink: "https://qrdx.dev/q/abc1234",
         destinationUrl: "https://example.com/menu",
+        userId: "u_alice",
+      },
+    });
+  });
+
+  it("scaffolds a hosted page for a non-URL type, with the same design", async () => {
+    routes.createDynamicPage.mockResolvedValue({
+      success: true,
+      data: {
+        ...view(),
+        destinationUrl: "https://qrdx.dev/p/alex",
+        pageId: "page_1",
+      },
+    });
+    const outcome = await makeDynamicPage({
+      type: "vcard",
+      title: "Alex Rivera",
+      fields: { firstName: "Alex", lastName: "Rivera" },
+      styles: MY_STYLE,
+      userId: "u_alice",
+      locale: "es",
+    });
+    expect(routes.createDynamicPage).toHaveBeenCalledWith(
+      {
+        type: "vcard",
+        title: "Alex Rivera",
+        style: MY_STYLE,
+        fields: { firstName: "Alex", lastName: "Rivera" },
+      },
+      "es",
+    );
+    expect(outcome).toMatchObject({
+      kind: "linked",
+      trimmed: false,
+      code: {
+        id: "code_1",
+        shortLink: "https://qrdx.dev/q/abc1234",
+        destinationUrl: "https://qrdx.dev/p/alex",
         userId: "u_alice",
       },
     });

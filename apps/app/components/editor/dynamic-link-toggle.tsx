@@ -23,6 +23,7 @@ import {
 } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useAvailability } from "@/components/availability-provider";
 import {
   IntentProOffer,
   intentPreviewAtCount,
@@ -41,7 +42,14 @@ import { markProgrammaticQrContent } from "@/lib/analytics/react";
 import { usePostLoginAction } from "@/lib/hooks/use-post-login-action";
 import { INVITE_BONUS_CODES } from "@/lib/invites/terms";
 import {
+  playgroundDynamicBlockedReason,
+  playgroundDynamicKey,
+  playgroundDynamicPlan,
+  staticPlaygroundValue,
+} from "@/lib/playground-dynamic";
+import {
   createDynamicCode,
+  createDynamicPage,
   fetchDynamicCodeUsage,
   updateDynamicCode,
 } from "@/lib/widget-routes/client";
@@ -53,6 +61,7 @@ import { usePlaygroundFocusStore } from "@/store/playground-focus-store";
 import type { QrCodeActionResult } from "@/types/action-results";
 import type { UrlContent } from "@/types/qr-content";
 import type { ThemeStyles } from "@/types/theme";
+import { DynamicDensityFeedback } from "./dynamic-density-feedback";
 import {
   claimDynamicResume,
   shouldResumeDynamic,
@@ -65,6 +74,11 @@ export interface LinkedDynamicCode {
   destinationUrl: string;
   /** The account that linked it, so another sign-in on this browser never inherits it */
   userId: string;
+  /**
+   * Fingerprint of the Playground fields when Dynamic was turned on
+   * (hosted pages: the page URL is not that fingerprint).
+   */
+  resumeKey?: string;
 }
 
 interface DynamicLinkStore {
@@ -111,10 +125,11 @@ export function heldFor(
   userId: string | null,
   destination: string | null,
 ): LinkedDynamicCode | null {
+  const heldKey = held?.resumeKey ?? held?.destinationUrl;
   return held &&
     userId !== null &&
     held.userId === userId &&
-    held.destinationUrl === destination
+    heldKey === destination
     ? held
     : null;
 }
@@ -260,6 +275,51 @@ export async function makeDynamic(
   return { kind: "linked", trimmed, code };
 }
 
+/** Hosted page + dynamic code for a non-URL Playground type. */
+export async function makeDynamicPage(
+  input: {
+    type: string;
+    title: string | null;
+    fields: Record<string, string>;
+    styles: ThemeStyles;
+    userId: string;
+    locale: string;
+  },
+  create: typeof createDynamicPage = createDynamicPage,
+): Promise<MakeDynamicOutcome> {
+  const { style, trimmed } = styleForCode(input.styles);
+  const result = await safely(() =>
+    create(
+      {
+        type: input.type,
+        title: input.title,
+        style,
+        fields: input.fields,
+      },
+      input.locale,
+    ),
+  );
+  if (!result.success) {
+    if (result.error.code === "LIMIT_REACHED") {
+      return {
+        kind: "limit",
+        message: result.error.message,
+        ...(result.error.invite ? { invite: true as const } : {}),
+      };
+    }
+    if (result.error.code === "UNAUTHORIZED") return { kind: "signin" };
+    return { kind: "error", message: result.error.message };
+  }
+  const code = {
+    id: result.data.id,
+    shortLink: result.data.shortLink,
+    destinationUrl: result.data.destinationUrl,
+    userId: input.userId,
+  };
+  if (result.data.status === "disabled") return { kind: "held", code };
+  return { kind: "linked", trimmed, code };
+}
+
 /**
  * A code saved switched off until QRdx checks its address: say so, and that
  * it shouldn't be printed yet. It's in the dashboard.
@@ -384,15 +444,15 @@ const choiceItemClass =
   "hover:bg-foreground/5 hover:text-foreground data-[state=on]:bg-foreground/5 data-[state=on]:text-foreground data-[state=on]:ring-2 data-[state=on]:ring-foreground/80 h-auto flex-col items-start gap-0.5 rounded-lg px-3 py-2 text-start whitespace-normal";
 
 /**
- * Static or Dynamic, under a valid website address. Static encodes the
- * address itself; Dynamic saves a dynamic code and encodes its short link.
- * Signed out, Dynamic asks for sign-in and picks up again afterwards (the
- * "MAKE_DYNAMIC" post-login action, see dynamic-resume.ts), with the same
- * design and content, which the editor store keeps. Signed in, "Link
- * options…" opens the code builder over the editor for the domain,
- * back-half, folder and tags (creating the code, or editing the linked one).
- * Signed out, the choice shows from the start, with one line on what
- * Dynamic needs and the guarantee, so the option isn't a surprise later.
+ * Static or Dynamic. URL and other web-address types save a redirect;
+ * vCard, Wi-Fi, events, store links and hosted-page drafts scaffold a
+ * page. Static encodes the payload itself; Dynamic saves a code and
+ * encodes its short link, keeping the current design. Signed out, Dynamic
+ * asks for sign-in and picks up again afterwards (the "MAKE_DYNAMIC"
+ * post-login action, see dynamic-resume.ts). Signed in, "Link options…"
+ * opens the code builder over the editor for the domain, back-half,
+ * folder and tags. Signed out, the choice shows from the start, with one
+ * line on what Dynamic needs and the Never-Hostage guarantee.
  */
 export function DynamicLinkToggle() {
   const t = useTranslations("editor.dynamicLinkToggle");
@@ -402,10 +462,14 @@ export function DynamicLinkToggle() {
   const { data: session, isPending: isSessionPending } =
     authClient.useSession();
   const userId = session?.user?.id ?? null;
+  const availability = useAvailability();
 
   const url = useQREditorStore(
     (state) => (state.contentConfigs.url as UrlContent | undefined)?.url ?? "",
   );
+  const contentType = useQREditorStore((state) => state.contentType);
+  const contentConfigs = useQREditorStore((state) => state.contentConfigs);
+  const pageDraft = useQREditorStore((state) => state.pageDraft);
   const value = useQREditorStore((state) => state.value);
   const setValue = useQREditorStore((state) => state.setValue);
   const code = useDynamicLinkStore((state) => state.code);
@@ -438,22 +502,52 @@ export function DynamicLinkToggle() {
     (isSessionPending ? true : userId !== null && code.userId === userId)
       ? code
       : null;
-  const destination = dynamicDestination(url);
+  const urlOnly = contentType === "url" && !pageDraft;
+  const plan = urlOnly
+    ? (() => {
+        const next = dynamicDestination(url);
+        return next
+          ? ({ kind: "redirect", destination: next } as const)
+          : ({
+              kind: "incomplete",
+              reason: t("addYourAddressFirst"),
+            } as const);
+      })()
+    : playgroundDynamicPlan({
+        contentType,
+        config: contentConfigs[contentType],
+        pageDraft,
+        fileStorage: availability.has("fileStorage"),
+      });
+  const destination = urlOnly
+    ? dynamicDestination(url)
+    : playgroundDynamicKey(plan);
+  const ready = plan.kind === "redirect" || plan.kind === "page";
+  const canOffer =
+    playgroundDynamicBlockedReason(contentType, pageDraft) === null;
+  const staticValue = staticPlaygroundValue({
+    contentType,
+    config: contentConfigs[contentType],
+    pageDraft,
+  });
   // Saved switched off for this address: Dynamic waits for another address.
   const held = linked ? null : heldFor(heldCode, userId, destination);
   const destinationChanged =
     linked !== null &&
+    plan.kind === "redirect" &&
     destination !== null &&
     destination !== linked.destinationUrl;
 
-  // Signed out or a different account: forget the link and show the plain URL again.
+  // Signed out or a different account: forget the link and show the static payload again.
   useEffect(() => {
     if (isSessionPending || !code || code.userId === userId) return;
     unlink();
-    if (useQREditorStore.getState().value === code.shortLink) setValue(url);
-  }, [isSessionPending, code, userId, unlink, setValue, url]);
+    if (useQREditorStore.getState().value === code.shortLink) {
+      setValue(staticValue);
+    }
+  }, [isSessionPending, code, userId, unlink, setValue, staticValue]);
 
-  // The URL form rewrites the value as you type; put the short link back before paint.
+  // Forms rewrite the value as you type; put the short link back before paint.
   useLayoutEffect(() => {
     if (linked && value !== linked.shortLink) {
       markProgrammaticQrContent(linked.shortLink);
@@ -463,14 +557,14 @@ export function DynamicLinkToggle() {
 
   const forgetMissingCode = () => {
     unlink();
-    setValue(url);
+    setValue(staticValue);
     toast.error(t("thisDynamicCodeIsNo"), {
       description: t("theQrCodeShowsYour"),
     });
   };
 
   const enable = () => {
-    if (!destination || held) return;
+    if (!destination || !ready || held) return;
     if (!userId) {
       signInToMakeDynamic(openAuthDialog, destination);
       return;
@@ -479,12 +573,24 @@ export function DynamicLinkToggle() {
     setLimitMessage(null);
     setHeld(null);
     startTransition(async () => {
-      const outcome = await makeDynamic({
-        destination,
-        styles: useQREditorStore.getState().themeState.styles,
-        userId,
-        locale,
-      });
+      const styles = useQREditorStore.getState().themeState.styles;
+      const outcome =
+        plan.kind === "page"
+          ? await makeDynamicPage({
+              type: plan.pageType,
+              title: plan.title,
+              fields: plan.fields,
+              styles,
+              userId,
+              locale,
+            })
+          : await makeDynamic({
+              destination:
+                plan.kind === "redirect" ? plan.destination : destination,
+              styles,
+              userId,
+              locale,
+            });
       if (outcome.kind === "limit") {
         setLimitMessage(outcome.message);
         setLimitInvite(outcome.invite === true);
@@ -499,12 +605,12 @@ export function DynamicLinkToggle() {
         return;
       }
       if (outcome.kind === "held") {
-        setHeld(outcome.code);
+        setHeld({ ...outcome.code, resumeKey: destination });
         return;
       }
 
       usePlaygroundFocusStore.getState().setDynamicPick(false);
-      link(outcome.code);
+      link({ ...outcome.code, resumeKey: destination });
       // The short link isn't a code the visitor typed: no qr_generated.
       markProgrammaticQrContent(outcome.code.shortLink);
       setValue(outcome.code.shortLink);
@@ -516,13 +622,23 @@ export function DynamicLinkToggle() {
       toast.success(t("yourQrCodeIsNow"), {
         description: outcome.trimmed
           ? t("changeWhereItPointsAt")
-          : t("changeWhereItPointsAt2"),
+          : plan.kind === "page"
+            ? t("changeThePageAnyTime")
+            : t("changeWhereItPointsAt2"),
       });
     });
   };
 
   // The builder over the editor: domain, back-half, folder, tags, routing.
   const openLinkOptions = () => {
+    if (linked && userId) {
+      openPlaygroundBuilder({
+        mode: "edit",
+        codeId: linked.id,
+        origin: "playground",
+      });
+      return;
+    }
     const next = currentBuilderRequest(userId);
     if (next.ok) openPlaygroundBuilder(next.request);
     else toast(next.reason);
@@ -539,7 +655,7 @@ export function DynamicLinkToggle() {
     setResume(null);
     if (linked) return;
     if (!shouldResumeDynamic(intent, destination)) {
-      // The address changed meanwhile or the pick is too old: say so, rather
+      // The fields changed meanwhile or the pick is too old: say so, rather
       // than leave a static code where a dynamic one was asked for.
       toast(t("resumeDroppedTitle"), {
         description: t("resumeDroppedBody"),
@@ -558,7 +674,7 @@ export function DynamicLinkToggle() {
   const disable = () => {
     unlink();
     setCreatedUsage(null);
-    setValue(url);
+    setValue(staticValue);
     toast("Back to a static QR code", {
       description: t("theDynamicCodeStaysIn"),
     });
@@ -634,11 +750,10 @@ export function DynamicLinkToggle() {
     }
   };
 
-  // Only a real website can become dynamic. Signed in, there's no choice
-  // until there's one; signed out, the choice shows (Dynamic waits for an
-  // address), so visitors see it before they print.
+  // Signed in, the choice waits until the form is ready; signed out, it
+  // shows for any type that can become Dynamic, so visitors see it first.
   const signedOut = !(isSessionPending || userId);
-  if (!(linked || destination || signedOut)) return null;
+  if (!(linked || ready || (signedOut && canOffer))) return null;
 
   const creating = isPending && !linked;
 
@@ -671,7 +786,7 @@ export function DynamicLinkToggle() {
             disabled={
               isPending ||
               (isSessionPending && !linked) ||
-              !(linked || destination) ||
+              !(linked || ready) ||
               held !== null
             }
             value="dynamic"
@@ -699,24 +814,39 @@ export function DynamicLinkToggle() {
         <div className="space-y-1.5">
           <Button
             className="w-full"
-            disabled={isPending || !destination || held !== null}
+            disabled={isPending || !ready || held !== null}
             onClick={enable}
           >
             <Flash variant="Bold" />
             {t("createDynamicCode")}
           </Button>
-          {!destination && (
+          {!ready && (
             <p className="text-muted-foreground text-xs text-pretty">
-              {t("addYourAddressFirst")}
+              {plan.kind === "incomplete" || plan.kind === "blocked"
+                ? plan.reason
+                : t("addYourAddressFirst")}
             </p>
           )}
         </div>
+      )}
+
+      {!linked && !ready && plan.kind === "incomplete" && !signedOut && (
+        <p className="text-muted-foreground text-xs text-pretty">
+          {plan.reason}
+        </p>
       )}
 
       {signedOut && !linked && (
         <p className="text-muted-foreground text-xs text-pretty">
           {t("signedOutNote")}
         </p>
+      )}
+
+      {canOffer && staticValue && (
+        <DynamicDensityFeedback
+          dynamicValue={linked?.shortLink ?? ""}
+          staticValue={staticValue}
+        />
       )}
 
       {limitMessage && !linked && (
@@ -730,7 +860,7 @@ export function DynamicLinkToggle() {
 
       {held && <DynamicHeldCard codeId={held.id} />}
 
-      {userId && !linked && (
+      {userId && !linked && urlOnly && (
         <Button
           className="text-muted-foreground hover:text-foreground -ms-2 h-7 px-2 text-xs"
           disabled={isPending}
