@@ -64,7 +64,7 @@ export const SITE_GROUPS = {
   legal: ["/legal"],
   /** The changelog: /changelogs (its pictures stay here, at /changelog/…). */
   changelog: ["/changelogs"],
-  /** The free tools: /tools and its tools (bulk, print size, scan checker). */
+  /** The free tools: /tools and its tools (bulk, print size, scan checker, migrate, decoder, Wi-Fi poster, UTM builder). */
   tools: ["/tools"],
   /** The product pages. */
   products: [

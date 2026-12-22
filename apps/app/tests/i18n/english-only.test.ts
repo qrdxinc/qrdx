@@ -73,6 +73,23 @@ describe("next.config.ts, English-only marketing pages", () => {
     ["https://qrdx.dev/es/pricing", "https://qrdx.dev/pricing"],
     ["https://qrdx.dev/pt-br/enterprise", "https://qrdx.dev/enterprise"],
     ["https://qrdx.dev/ja/tools/bulk", "https://qrdx.dev/tools/bulk"],
+    ["https://qrdx.dev/ja/tools/migrate", "https://qrdx.dev/tools/migrate"],
+    [
+      "https://qrdx.dev/pt-br/tools/qr-decoder",
+      "https://qrdx.dev/tools/qr-decoder",
+    ],
+    [
+      "https://qrdx.dev/es/tools/qr-decoder/trace",
+      "https://qrdx.dev/tools/qr-decoder/trace",
+    ],
+    [
+      "https://qrdx.dev/de/tools/wifi-qr-poster",
+      "https://qrdx.dev/tools/wifi-qr-poster",
+    ],
+    [
+      "https://qrdx.dev/fr/tools/utm-qr-builder",
+      "https://qrdx.dev/tools/utm-qr-builder",
+    ],
     ["https://qrdx.dev/zh-hans/compare", "https://qrdx.dev/compare"],
     ["https://qrdx.dev/de/qr-code-api", "https://qrdx.dev/qr-code-api"],
     // Dynamic segments.

@@ -158,6 +158,11 @@ describe("paths", () => {
       "/pricing",
       "/qr-code-generator/wifi",
       "/tools/bulk",
+      "/tools/migrate",
+      "/tools/qr-decoder",
+      "/tools/qr-decoder/trace",
+      "/tools/wifi-qr-poster",
+      "/tools/utm-qr-builder",
       "/integrations/zapier",
     ]) {
       expect(localizePath(path, "ja"), path).toBe(path);
