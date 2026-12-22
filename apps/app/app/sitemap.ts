@@ -13,7 +13,7 @@ import {
   fileLastModified,
   latestDate as latest,
 } from "@/lib/seo-dates";
-import { PAGE_SOURCES } from "@/lib/seo-page-sources";
+import { PAGE_SOURCES, STYLE_PAGE_SOURCES } from "@/lib/seo-page-sources";
 import { siteServes } from "@/lib/site-zone-on";
 
 export const revalidate = false;
@@ -61,9 +61,15 @@ function entries(docs: Entry[]): Entry[] {
 
   // TypeScript-written pages: the last change to the file that holds the
   // copy (git, or the recorded date when the build's clone is shallow).
-  const fileDates = fileLastModified(Object.values(PAGE_SOURCES).flat());
+  const fileDates = fileLastModified([
+    ...Object.values(PAGE_SOURCES).flat(),
+    ...STYLE_PAGE_SOURCES,
+  ]);
   const pageDate = (path: string) =>
     latest((PAGE_SOURCES[path] ?? []).map((file) => fileDates.get(file)));
+  const styleDate = latest(
+    STYLE_PAGE_SOURCES.map((file) => fileDates.get(file)),
+  );
 
   // The legal pages' content stays here, so this app lists them unless the
   // marketing site serves them (its /sitemap-site.xml lists them then).
@@ -72,6 +78,7 @@ function entries(docs: Entry[]): Entry[] {
   return [
     {
       url: url("/playground"),
+      lastModified: pageDate("/playground"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -91,6 +98,7 @@ function entries(docs: Entry[]): Entry[] {
       ? [
           {
             url: url("/ai"),
+            lastModified: pageDate("/ai"),
             changeFrequency: "weekly",
             priority: 0.9,
           } satisfies Entry,
@@ -100,6 +108,7 @@ function entries(docs: Entry[]): Entry[] {
       ? [
           {
             url: url("/ai/art"),
+            lastModified: pageDate("/ai/art"),
             changeFrequency: "monthly",
             priority: 0.8,
           } satisfies Entry,
@@ -109,6 +118,7 @@ function entries(docs: Entry[]): Entry[] {
             ({ path, images }) =>
               ({
                 url: url(path),
+                lastModified: styleDate,
                 changeFrequency: "monthly",
                 priority: 0.6,
                 ...(images.length > 0 && { images: images.map(url) }),
@@ -118,6 +128,7 @@ function entries(docs: Entry[]): Entry[] {
       : []),
     {
       url: url("/community"),
+      lastModified: pageDate("/community"),
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -128,12 +139,14 @@ function entries(docs: Entry[]): Entry[] {
       (segment) =>
         ({
           url: url(`/community/${segment}`),
+          lastModified: pageDate(`/community/${segment}`),
           changeFrequency: "weekly",
           priority: 0.6,
         }) satisfies Entry,
     ),
     {
       url: url("/community/made-with-qrdx"),
+      lastModified: pageDate("/community/made-with-qrdx"),
       changeFrequency: "monthly",
       priority: 0.6,
     },

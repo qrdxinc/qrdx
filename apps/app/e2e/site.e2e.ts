@@ -738,7 +738,7 @@ async function testSeo() {
         problems.push(`doesn't disallow ${path}`);
     }
     const sitemap = text.match(/^sitemap: (\S+)$/im)?.[1];
-    if (!sitemap?.match(/^https?:\/\/[^/]+\/sitemap\.xml$/))
+    if (!sitemap?.match(/^https?:\/\/[^/]+\/sitemap(?:-index)?\.xml$/))
       problems.push(`sitemap line: ${sitemap ?? "missing"}`);
     // Without the site, this app's own sitemaps alone (none of the site's).
     if (await withoutSite()) {

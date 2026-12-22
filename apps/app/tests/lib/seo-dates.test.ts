@@ -26,7 +26,7 @@ import {
   withoutGitEnv,
 } from "@/lib/seo-dates";
 import recorded from "@/lib/seo-file-dates.json";
-import { PAGE_SOURCES } from "@/lib/seo-page-sources";
+import { PAGE_SOURCES, STYLE_PAGE_SOURCES } from "@/lib/seo-page-sources";
 
 describe("parseGitLog", () => {
   it("keeps the newest date per file", () => {
@@ -152,7 +152,10 @@ describe("recorded file dates (lib/seo-file-dates.json)", () => {
 
   it("dates the sitemap's source files", () => {
     // The docs' pages are the docs site's (apps/docs/lib/seo-file-dates.json).
-    for (const file of Object.values(PAGE_SOURCES).flat()) {
+    for (const file of [
+      ...Object.values(PAGE_SOURCES).flat(),
+      ...STYLE_PAGE_SOURCES,
+    ]) {
       expect(recorded, file).toHaveProperty([file]);
     }
   });
@@ -165,9 +168,12 @@ describe("recorded file dates (lib/seo-file-dates.json)", () => {
 });
 
 describe("sitemap source files", () => {
-  it.each(Object.values(PAGE_SOURCES).flat())("%s exists", (file) => {
-    expect(existsSync(join(import.meta.dirname, "../..", file))).toBe(true);
-  });
+  it.each([...Object.values(PAGE_SOURCES).flat(), ...STYLE_PAGE_SOURCES])(
+    "%s exists",
+    (file) => {
+      expect(existsSync(join(import.meta.dirname, "../..", file))).toBe(true);
+    },
+  );
 });
 
 function hasGit(): boolean {

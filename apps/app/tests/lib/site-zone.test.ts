@@ -119,6 +119,7 @@ const NEW_GROUP_URLS = [
   "/index.md",
   "/pricing.md",
   "/sitemap-site.xml",
+  "/sitemap-index.xml",
   "/ai-agent-instructions",
   "/ai-agent-instructions.md",
 ];
@@ -129,6 +130,7 @@ const AGENT_FILES = [
   "/index.md",
   "/pricing.md",
   "/sitemap-site.xml",
+  "/sitemap-index.xml",
   "/ai-agent-instructions.md",
 ];
 
@@ -311,6 +313,7 @@ describe("siteZoneRewrites", () => {
       "/index.md",
       "/pricing.md",
       "/sitemap-site.xml",
+      "/sitemap-index.xml",
       "/ai-agent-instructions",
       "/ai-agent-instructions.md",
       "/site-static/:path*",
@@ -364,6 +367,7 @@ describe("siteZoneRewrites", () => {
       "/robots.txt",
       "/sitemap.xml",
       "/sitemap-site.xml/x",
+      "/sitemap-index.xml/x",
       "/dashboard",
       "/playground",
       "/q/x",
@@ -571,6 +575,7 @@ describe("site paths", () => {
     ["/index.md", "agents"],
     ["/pricing.md", "agents"],
     ["/sitemap-site.xml", "agents"],
+    ["/sitemap-index.xml", "agents"],
     ["/LLMS.TXT", "agents"],
     ["/Index.md", "agents"],
     ["/enterprise", "enterprise"],
@@ -622,6 +627,7 @@ describe("site paths", () => {
     "/robots.txt",
     "/sitemap.xml",
     "/sitemap-site.xml/x",
+    "/sitemap-index.xml/x",
     "/llms.txt/x",
     "/llms-full.txt",
     "/llms.mdx",
@@ -752,6 +758,7 @@ describe("lowerCasedSitePrefix (proxy.ts)", () => {
     ["/Index.md", "/index.md"],
     ["/Pricing.MD", "/pricing.md"],
     ["/Sitemap-Site.xml", "/sitemap-site.xml"],
+    ["/Sitemap-Index.xml", "/sitemap-index.xml"],
   ])("sends %s to %s", (pathname, expected) => {
     expect(lowerCasedSitePrefix(pathname)).toBe(expected);
   });
@@ -1004,6 +1011,7 @@ describe("next.config.ts", () => {
     "/web-app-manifest-192x192.png",
     "/robots.txt",
     "/sitemap.xml",
+    "/sitemap-index.xml",
     "/llms.txt",
     "/logo.png",
     "/blogx",
@@ -2825,6 +2833,7 @@ describe("proxy.ts", () => {
       ["/Index.md", "/index.md"],
       ["/Pricing.MD", "/pricing.md"],
       ["/Sitemap-Site.XML", "/sitemap-site.xml"],
+      ["/Sitemap-Index.XML", "/sitemap-index.xml"],
       ["/Customers/flam?ref=x", "/customers/flam?ref=x"],
       ["/SLACK", "/slack"],
     ])(

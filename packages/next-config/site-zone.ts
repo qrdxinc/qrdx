@@ -196,20 +196,22 @@ export const SITE_GROUPS = {
    * The files for agents and search engines that describe the marketing
    * pages: /llms.txt and /index.md (the same text), /pricing.md, the
    * site's sitemap of the pages no other site sitemap lists
-   * (/sitemap-site.xml, SITE_SITEMAPS), and /ai-agent-instructions, the
-   * page of verified facts written for AI assistants, with its Markdown
-   * copy (/ai-agent-instructions.md). Each path alone. While it's on,
-   * next.config.ts also sends agents that ask for Markdown on / and
-   * /pricing straight to the site's /index.md and /pricing.md. Opt-in
-   * (SITE_OPT_IN_GROUPS), like press. Off with SITE_ORIGIN set, this app
-   * answers /llms.txt and /index.md itself, and /pricing.md and
-   * /sitemap-site.xml are 404s.
+   * (/sitemap-site.xml, SITE_SITEMAPS), the sitemap index of every
+   * sitemap qrdx.dev publishes (/sitemap-index.xml), and
+   * /ai-agent-instructions, the page of verified facts written for AI
+   * assistants, with its Markdown copy (/ai-agent-instructions.md). Each
+   * path alone. While it's on, next.config.ts also sends agents that ask
+   * for Markdown on / and /pricing straight to the site's /index.md and
+   * /pricing.md. Opt-in (SITE_OPT_IN_GROUPS), like press. Off with
+   * SITE_ORIGIN set, this app answers /llms.txt and /index.md itself, and
+   * /pricing.md, /sitemap-site.xml and /sitemap-index.xml are 404s.
    */
   agents: [
     { path: "/llms.txt" },
     { path: "/index.md" },
     { path: "/pricing.md" },
     { path: "/sitemap-site.xml" },
+    { path: "/sitemap-index.xml" },
     { path: "/ai-agent-instructions" },
     { path: "/ai-agent-instructions.md" },
   ],
@@ -551,7 +553,8 @@ const KEPT_WITHOUT_SITE: readonly SiteGroup[] = ["home", "legal"];
 /**
  * Paths of the other groups such a deployment keeps answering itself:
  * /llms.txt and /index.md, its own description of what it runs. The site's
- * /pricing.md and /sitemap-site.xml go to qrdx.dev with the rest.
+ * /pricing.md, /sitemap-site.xml and /sitemap-index.xml go to qrdx.dev
+ * with the rest.
  */
 const PATHS_KEPT_WITHOUT_SITE: readonly string[] = ["/llms.txt", "/index.md"];
 

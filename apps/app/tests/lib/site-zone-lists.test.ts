@@ -4,7 +4,8 @@
 // /report-abuse, the docs, and the legal pages unless the site serves them),
 // whatever the site serves. robots.txt names the site's own sitemaps for the groups it
 // serves: /sitemap-site.xml (in `agents`) lists the home page, pricing, the
-// tools and its other pages no group sitemap lists. llms.txt describes this
+// tools and its other pages no group sitemap lists. While `agents` is on,
+// robots.txt names /sitemap-index.xml first. llms.txt describes this
 // app and never asks the site for anything.
 import {
   isSiteOnlyPagePath,
@@ -110,6 +111,9 @@ describe("the sitemap", () => {
     // Nothing a deployment without the site sends to qrdx.dev
     // (siteOriginRedirects): the legal pages stay here.
     expect(listed.filter(isSiteOnlyPagePath)).toEqual([]);
+    for (const entry of await sitemap()) {
+      expect(entry.lastModified, entry.url).toBeDefined();
+    }
     // Not the home page, pricing or any other marketing page.
     for (const path of ["/", "/pricing", "/tools", "/blog", "/customers"]) {
       expect(listed, path).not.toContain(path);
@@ -153,6 +157,7 @@ describe("robots.txt", () => {
     ]);
     zone.groups = new Set(SITE_GROUP_NAMES);
     expect(sitemaps()).toEqual([
+      "/sitemap-index.xml",
       "/sitemap.xml",
       "/community/sitemap.xml",
       "/ready-art/sitemap.xml",
@@ -161,10 +166,11 @@ describe("robots.txt", () => {
     expect(sitemaps()).toContain("/sitemap-site.xml");
   });
 
-  it("names /sitemap-site.xml while the site serves agents, and only then", () => {
+  it("names /sitemap-index.xml and /sitemap-site.xml while the site serves agents, and only then", () => {
     expect(SITE_SITEMAPS.agents).toBe("/sitemap-site.xml");
     zone.groups = new Set(["agents"]);
     expect(sitemaps()).toEqual([
+      "/sitemap-index.xml",
       "/sitemap.xml",
       "/community/sitemap.xml",
       "/ready-art/sitemap.xml",
@@ -172,6 +178,7 @@ describe("robots.txt", () => {
     ]);
     zone.groups = new Set(allBut("agents"));
     expect(sitemaps()).not.toContain("/sitemap-site.xml");
+    expect(sitemaps()).not.toContain("/sitemap-index.xml");
   });
 
   it("names no sitemap for a group that has none of its own", () => {

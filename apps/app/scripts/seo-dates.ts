@@ -11,7 +11,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { gitLastModified, withoutGitEnv } from "@/lib/seo-dates";
-import { PAGE_SOURCES } from "@/lib/seo-page-sources";
+import { PAGE_SOURCES, STYLE_PAGE_SOURCES } from "@/lib/seo-page-sources";
 
 const app = path.resolve(import.meta.dirname, "..");
 const out = path.join(app, "lib/seo-file-dates.json");
@@ -38,7 +38,11 @@ const content = git(["ls-files", "content/legal"])
   .split("\n")
   .filter((file) => file.endsWith(".mdx"));
 
-const listed = [...Object.values(PAGE_SOURCES).flat(), ...content];
+const listed = [
+  ...Object.values(PAGE_SOURCES).flat(),
+  ...STYLE_PAGE_SOURCES,
+  ...content,
+];
 
 // A file can hold the copy of more than one page.
 const files = [...new Set(listed)];

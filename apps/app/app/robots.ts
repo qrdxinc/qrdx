@@ -15,11 +15,16 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: DISALLOW,
     })),
-    // This app's own pages (app/sitemap.ts), then the marketing site's
-    // sitemaps for the groups it serves here: its pages are listed there
-    // only (/sitemap-site.xml, in `agents`, has the ones no group sitemap
-    // lists).
+    // The sitemap index first, while the site serves it (`agents`): search
+    // engines that read robots.txt then find every child sitemap from one
+    // URL. This app's own pages (app/sitemap.ts) and the community and
+    // ready-art sitemaps follow, then the marketing site's sitemaps for
+    // the groups it serves here (/sitemap-site.xml, in `agents`, has the
+    // pages no group sitemap lists).
     sitemap: [
+      ...(siteServes("agents")
+        ? [new URL("/sitemap-index.xml", baseUrl).toString()]
+        : []),
       new URL("/sitemap.xml", baseUrl).toString(),
       // The community's item pages and profiles
       // (app/(app)/(home)/community/sitemap.ts).
