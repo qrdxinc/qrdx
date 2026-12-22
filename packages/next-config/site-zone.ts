@@ -75,6 +75,11 @@ export const SITE_GROUPS = {
     "/open-source-qr-code-generator",
     "/custom-domain-qr-codes",
     "/white-label-qr-code-generator",
+    "/qr-code-with-logo",
+    "/qr-code-frames",
+    "/custom-qr-code",
+    "/qr-code-no-expiration",
+    "/static-qr-code",
     "/qr-code-tracking",
   ],
   /** /enterprise and its contact form (which posts to this app's API). */
