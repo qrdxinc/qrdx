@@ -121,8 +121,8 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
         "Scan with a camera or from an image, with a safe-link preview; installs as an app that works offline and, on Android, scans screenshots shared to it",
     },
     {
-      title: "3D QR code scenes",
-      url: "/qr-scenes",
+      title: "QR Sekai (3D QR code scenes)",
+      url: "/sekai",
       description:
         "A small 3D scene that turns to face you as a static QR code for your link, exactly as typed; no account, nothing stored",
     },

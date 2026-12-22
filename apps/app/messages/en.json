@@ -39,6 +39,10 @@
         "description": "A scannable code painted into artwork",
         "short": "Codes painted into art"
       },
+      "qrScenes": {
+        "description": "3D scenes that turn into working QR codes",
+        "short": "Scenes that turn into codes"
+      },
       "barcode": {
         "description": "EAN, UPC, Code 128 and more",
         "short": "EAN, UPC, Code 128"
@@ -304,6 +308,7 @@
       "playground": "QR code generator",
       "dynamicCodes": "Dynamic QR codes",
       "aiArt": "AI QR art",
+      "qrScenes": "QR Sekai",
       "aiThemes": "AI themes",
       "barcode": "Barcodes",
       "bulk": "Bulk generator",
@@ -1985,70 +1990,892 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D QR Code Scenes",
-    "metaDescription": "Paste a link, pick a small 3D scene and turn it to face you: its parts line up into a working QR code for your link. Free, with no account, and nothing is stored.",
-    "crumb": "QR code scenes",
-    "title": "3D QR code scenes",
-    "intro1": "Paste a link and pick a small 3D scene. At an angle it's a scene; turn it to face you and its parts line up into a working QR code for your link.",
-    "intro2": "Share it, or download the picture to post. It's free, there's no account, and nothing you type is stored.",
-    "toolLabel": "QR code scene maker",
-    "howTitle": "How it works",
-    "howSub": "The scene is built from your code, so the code is there all along: you only see it once the scene faces you.",
-    "steps": {
-      "linkTitle": "Paste a link",
-      "linkText": "Any web link that starts with https:// or http://, up to {max, number} characters. It goes into the code exactly as you typed it: no short link, no redirect.",
-      "sceneTitle": "Pick a scene",
-      "sceneText": "Each part of the scene sits on a run of the code's dark squares, and the ground is the light ones. Walls, windows, page edges and ribbons are on the sides.",
-      "turnTitle": "Turn it to face you",
-      "turnText": "Click or tap the scene, press Space, or drag across it. Seen straight on, the sides vanish and the tops of the parts are the code, so a phone camera can read it.",
-      "shareTitle": "Share or download it",
-      "shareText": "The share link keeps your link after the # in the address, a part browsers never send to a server, so it stays in the browser. Nothing is stored, and there's no account."
-    },
-    "facts": {
-      "static": "A plain static code for your link, exactly as typed",
-      "stored": "Nothing is stored, and there's no account",
-      "hash": "The share link keeps your link after the #, so it stays in the browser"
-    },
-    "faqTitle": "QR code scenes FAQ",
-    "faq": {
-      "scanQuestion": "Does the code in the scene really scan?",
-      "scanAnswer": "Yes, once the scene faces you. The tops of its parts are exactly the code's dark squares, so a phone camera can read it from the screen or from a picture you downloaded while it faced you. At an angle it's a scene, not a code.",
-      "privateQuestion": "Is my link stored or sent anywhere?",
-      "privateAnswer": "No. The scene is drawn in your browser, and your link isn't sent to QRdx or saved. The share link carries it after the # in the address, a part browsers never send to a server.",
-      "codeQuestion": "What does the code hold?",
-      "codeAnswer": "Your link exactly as you typed it: no short link, no redirect and no tracking. It's a static code, so it keeps working as long as the link does, and its scans aren't counted.",
-      "changeQuestion": "Can I change the link later?",
-      "changeAnswer": "No. The link is in the code itself, so a new link means a new scene. To change where a code points after you've shared it, use a dynamic QR code, which needs a QRdx account.",
-      "downloadQuestion": "What can I download?",
-      "downloadAnswer": "The scene as it is on screen, as a {size, number} × {size, number} pixel PNG, and the plain code for the same link as a PNG or an SVG. Turn the scene to face you before you download the picture if it should scan.",
-      "linksQuestion": "Which links can I use?",
-      "linksAnswer": "Web links that start with https:// or http://, up to {max, number} characters. A longer link makes a denser code with smaller parts, which is harder to read as a scene.",
-      "webglQuestion": "Why can't I see the scene?",
-      "webglAnswer": "The scenes are drawn with WebGL, which some browsers and devices turn off. Without it, the page shows your plain code and a still picture of the scene drawn for {host}."
-    },
+    "metaTitle": "QR Sekai: 3D QR Code Scenes",
+    "metaDescription": "Paste a link and pick a 3D scene. Turn it to face you and it lines up into a working QR code for your link. Free, with no account, and nothing is stored.",
+    "title": "QR Sekai",
     "scenes": {
-      "rooftops": {
-        "name": "Rooftops",
-        "line": "A village under snow; the slate roofs are the code."
+      "village": {
+        "name": "Hill village",
+        "line": "A hill village. From straight above it is a plain code: the squares round the hilltop in its roofs' colour, the rest in meadow greens. At an angle the squares pale to stone and a green hill stands on them, a path winding up it to a few plastered houses with tiled roofs, round trees and small firs among them, every leaf risen from its own square, grass and flowers round its foot and smoke rising from the chimneys. As it turns, the hill and the houses fold down into the code and every leaf settles onto its square."
       },
-      "towers": {
-        "name": "Towers",
-        "line": "A city block in the evening; the tower roofs are the code."
+      "cake": {
+        "name": "Celebration cake",
+        "line": "A celebration cake. From straight above it is a plain code: the squares under the cake in the icing's deep colour, the rest a shade apart. At an angle the squares pale to stone and a checked cloth lies on them with a white cake stand in the middle: three round tiers, each narrower, iced and glazed with drips, a piped border round each tier's foot, rosettes of cream round each top edge and berries heaped on the top, a cupcake in each finder eye, and macarons, strawberries, berries and mint leaves on the cloth. As it turns, the cloth, the stand and the tiers fold down into the code and every rosette, berry and macaron settles onto its square."
       },
-      "books": {
-        "name": "Books",
-        "line": "Stacks of books on a reading table; the covers are the code."
+      "flowers": {
+        "name": "Flower garden",
+        "line": "A flower garden. From above it is a plain code: each bed's squares in its flowers' deep colour, the hedges and lawn in deep greens. At an angle the squares pale to paving and the garden stands on them: a deep border curving round the back, full of tall spires of hollyhocks, delphiniums and foxgloves, a round bed with a standard rose in the middle, a smaller standard rose either side of the open paving in front, low clipped hedges, grass in the corners and butterflies in the air, each flower risen from its own square. Rose, lilac or sunset."
       },
-      "gifts": {
-        "name": "Gifts",
-        "line": "Wrapped boxes on white paper; the lids are the code."
+      "lighthouse": {
+        "name": "Lighthouse island",
+        "line": "A lighthouse on a rocky islet. From straight above it is a plain code: the squares under the islet in rock and moss tones, the sea's in deep blue. At an angle the squares pale to stone under a gently moving sea, and a striped lighthouse stands on a grassy islet with leafy bushes, sea thrift, a keeper's cottage and rocks round its shore, a wooden jetty with a small sailing boat at its end, and buoys on the water, with one in each of two finder eyes. With motion on, its light turns slowly, gulls circle and the boat rocks. As it turns, the sea fades, the islet folds down into the code and every buoy, bush and flower settles onto its square. Red, teal or coral bands."
+      },
+      "samosa": {
+        "name": "Samosa plate",
+        "line": "A tray of samosas. From straight above it is a plain code: the squares under the samosas in a deep golden brown, the rest in the tray's colour. At an angle the squares pale to stone and a metal tray stands on them with four golden, crimped samosas on a piece of banana leaf, two broken open to show the potato and peas, bowls of green and tamarind chutney in two finder eyes, sliced onion rings, green chillies and coriander round them, and a little steam rising. As it turns, the tray and the samosas fold down into the code and every ring, chilli and leaf settles onto its square."
+      },
+      "pizza": {
+        "name": "Pizza",
+        "line": "A pizza on its board on a pizzeria counter, a wood-fired oven glowing behind it. Its top is the code, and all of it is pizza: the dark squares are tomato sauce with pepperoni slices, black olive rings, basil leaves, sausage, peppers and red onion on it, the light squares melted mozzarella with browned bubbles, mushroom slices, onion rings, fresh mozzarella and drops of oil. Each finder eye is a square of overlapping pepperoni round a ring of mozzarella, with a heap of black olives or a stack of pepperoni in its middle; lines of olive rings link them, and pepperoni rosettes mark the small squares. Round the code the pizza runs on, with more toppings, to a puffed golden crust, charred in spots, with steam rising off it. Round it on the counter stand a crate of tomatoes and tomatoes on the vine, a wedge of cheese, a bowl of olives, a flour sack with its scoop, a pot of basil, chilli flakes, a pizza cutter and firewood, lit by the oven's fire and a window. As it turns, the view rises until it looks straight down on the code. Day, golden hour or night light; tomato, basil or truffle colours; the backdrop picks the counter, the board and the wall."
+      },
+      "diwali": {
+        "name": "Diwali lamps",
+        "line": "A town square lit up for Diwali. Its top is the code: the dark squares are a deep courtyard floor with clay lamps, lanterns, bronze bowls of lamps on water, neem trees, potted shrubs and houses under dark roofs, the light squares a pale sandstone floor with pale rangoli, pale houses, sweet stalls and plates of sweets. Each finder eye is a haveli lit window by window round a pale courtyard, under small domes and a domed pavilion; lanterns and low walls lined with lamps link them, and rings of lamps stand round tiered lamp stands in the small squares. Round the square an old town goes on up the hill: bending lanes, houses with arched windows, balconies, roof terraces, water tanks and now and then a domed pavilion, marigold garlands over the doors, paper lanterns, rangoli before the doors and strings of lights across the street. At night lanterns rise from the roofs and fireworks burst far behind it. As it turns, the view rises until it looks straight down on the code. Night, day or golden hour light; kumkum, peacock (a blue town) or marigold (a golden one) colours."
+      },
+      "bengaluru": {
+        "name": "Bengaluru",
+        "line": "A formal garden seen from above, drawn with the code's own squares in one colour family, the light squares its lawn, with a glasshouse across the middle under a dome, four curved beds of flowers and a ring path round it, and flowering trees in the park outside; at an angle the glasshouse stands as a hall of glass and the trees on their trunks."
+      },
+      "backwaters": {
+        "name": "Kerala backwaters",
+        "line": "A Kerala backwater. From straight above it is a plain code: the squares under the canal in its water's colour, the rest in the banks' greens. At an angle the squares pale to stone and a canal runs between two raised green banks: a long houseboat under its woven roof with a canoe beside it, lily pads and a few lotus flowers by the banks, coconut palms leaning out over the water, and a tiled house, banana plants and leafy trees on the far bank. With motion on the water ripples and the palms sway. As it turns, the palms shrink into their feet, the banks fold down and every leaf settles onto its square. Monsoon teal, lagoon blue or paddy green."
+      },
+      "bonsai": {
+        "name": "Bonsai",
+        "line": "An old, wide bonsai in a shallow glazed pot. From above it is a plain code: the squares under the pot and the foliage in the foliage's colour, the rest in the moss's. At an angle the squares pale to paving and the pot stands on them, moss on its soil and a gnarled trunk leaning out of it, its branches carrying flat pads of foliage, each leaf risen from its own square. Juniper, a red maple or a tree in blossom."
+      },
+      "biryani": {
+        "name": "Biryani",
+        "line": "Biryani on a woven mat. From straight above it is a plain code: the squares under the pot in a deep masala brown, the rest a shade apart. At an angle the squares pale to stone and the mat lies on them with a handi in the middle, its rice heaped above the rim with saffron streaks and fried onion, pieces of chicken, halves of egg and mint on top, the lid leaning beside it, raita and salan in the side finder eyes, and onion rings, green chillies, cinnamon and bay leaves on the mat, with a little steam rising off the rice. As it turns, the mat and the pot fold down into the code and every piece settles onto its square."
+      },
+      "dosa": {
+        "name": "Masala dosa",
+        "line": "A masala dosa on a wooden board. From straight above it is a plain code: the squares along the dosa in a deep golden brown, the rest a shade apart. At an angle the squares pale to stone and the board stands on them with a big piece of banana leaf, a long golden dosa rolled across it with potato showing at its ends, two vadas, sambar in a steel bowl in the back finder eye, tomato and coconut chutney in the side ones, a tumbler of filter coffee in its dabara, and curry leaves and dried red chillies on the leaf, with a little steam rising. As it turns, the board, the leaf and the dosa fold down into the code and every leaf and chilli settles onto its square."
+      },
+      "chai": {
+        "name": "Chai",
+        "line": "Chai on a wooden board. From straight above it is a plain code: the squares under the tea things in a deep chai brown, the rest in the board's wood. At an angle the squares pale to stone and the board stands on them with a round metal tray in the middle holding a small kettle, two clay kulhads of chai and a plate of round biscuits, a kulhad in each side finder eye, and cardamom, cinnamon, sugar cubes, biscuits and tea leaves on the board, with a little steam rising off the chai. As it turns, the board and the tea things fold down into the code and every biscuit, pod and leaf settles onto its square."
+      },
+      "burger": {
+        "name": "Burger",
+        "line": "A burger on a wooden board. From straight above it is a plain code: the squares under the burger and the fries in a deep toasted brown, the rest a shade apart. At an angle the squares pale to stone and the board stands on them with a tall burger in the middle (a toasted bun, a seared patty, a slice of cheese hanging over it, tomato, a frill of lettuce and a seeded top bun), a cup of fries beside it, mustard and ketchup in the side finder eyes and a dip in the back one, and fries, pickles, onion rings, cherry tomatoes and lettuce leaves on the board. As it turns, the board and the burger fold down into the code and every fry and slice settles onto its square."
+      },
+      "ramen": {
+        "name": "Ramen",
+        "line": "A bowl of ramen on a wooden board. From straight above it is a plain code: the squares under the bowl in a deep broth brown, the rest a shade apart. At an angle the squares pale to stone and the board stands on them with a deep bowl in the middle: broth with a heap of noodles, halves of soft egg, slices of pork and fish cake, spring onion and greens, two sheets of seaweed at the back of the rim and chopsticks across it, a cup of green tea and a dish of soy sauce in the side finder eyes, a ceramic spoon, and a plate of gyoza, with a little steam rising off the broth. As it turns, the board and the bowl fold down into the code and every topping settles onto its square."
+      },
+      "sweets": {
+        "name": "Thali of sweets",
+        "line": "A thali of Indian sweets on a printed cloth. From straight above it is a plain code: the squares under the thali a little lighter and warmer than the rest. At an angle the squares pale to stone and the cloth lies on them with a metal thali on it holding a pyramid of laddoos, diamonds of barfi with silver leaf, a heap of jalebi coils and a few pedas; gulab jamun and rasgulla in little bowls in the side finder eyes and chopped pistachio in the back one, and marigold heads and leaves on the cloth. As it turns, the cloth and the thali fold down into the code and every sweet and flower settles onto its square."
+      },
+      "holi": {
+        "name": "Holi colours",
+        "line": "Holi colours on a paved yard. From above it is a plain code: the squares under the plate in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving splashed with thrown colour, and a wide brass plate stands on them heaped with pink, yellow, green, blue, orange and violet powder, with clay bowls of powder in two finder eyes, a brass water gun in the third, water balloons and rose and marigold petals on the floor. With motion on, soft puffs of colour rise off the heaps. Gulal pink, sunshine yellow or teal."
+      },
+      "eid": {
+        "name": "Eid lanterns",
+        "line": "An Eid table set among glowing lanterns. From above it is a plain code: the squares under the table in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a patterned rug on them, and on the rug a low table with a brass tray top holds a plate of dates, a plate of small sweets, bowls of sheer khurma and a coffee pot, with floor cushions at its sides. Tall brass lanterns with crescents cut in their glass stand in the side finder eyes, each with two small ones at its foot, a cord between them carries little lanterns and star lights, small lanterns with star cut-outs ring the rug, and cups wait on a tray in the back eye. With motion on the lanterns glow and the lights sway. Sapphire, turquoise or amethyst."
+      },
+      "pongal": {
+        "name": "Pongal pot",
+        "line": "A Pongal pot boiling over on a paved yard. From above it is a plain code: the squares round the pot in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a kolam drawn in rice flour round a clay pot on three hearth stones over a small fire, froth spilling down its sides and turmeric leaves tied round its neck. Bundles of purple sugarcane stand in two finder eyes, marigolds ring the kolam, and at the front a banana leaf holds sweet pongal, with coconuts and pieces of cane beside it. With motion on the fire flickers and steam rises. Terracotta, turmeric or leaf green."
+      },
+      "onam": {
+        "name": "Onam flower carpet",
+        "line": "A pookalam, the flower carpet laid for Onam. From above it is a plain code: inside the carpet each square takes a deep tone of the ring of flowers it lies in, the rest the ground's. At an angle the squares pale to paving and the carpet is a low mound of flower heads, ring over ring: marigolds round a tall brass lamp with five small flames, then a star of white flowers, red, purple and a scalloped edge of leaves, each flower risen from its own square. Banana plants stand in one corner, marigolds are strung round the other two, loose flowers lie on the paving and now and then a petal drifts down. Marigold, chethi red or vadamalli purple."
+      },
+      "lunar": {
+        "name": "Lunar New Year",
+        "line": "A Lunar New Year table under paper lanterns. From above it is a plain code: the squares under the table in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a round red rug of gold coins and clouds, and on it a red lacquer table with a bamboo steamer of dumplings, a plate of mandarins, a teapot and red envelopes. Two plum trees in blossom stand in the side finder eyes with strings of firecrackers hanging from them, big red lanterns hang on a cord between them, a bowl of mandarins and gold ingots sits in the back eye, and small lanterns, envelopes, oranges and ingots lie about. With motion on the lanterns glow and sway and blossom drifts down. Crimson, amber or jade."
+      },
+      "halloween": {
+        "name": "Halloween pumpkins",
+        "line": "A pumpkin patch on Halloween. From above it is a plain code: the squares under the patch in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a round patch of dark earth and straw on them, and in it one great pumpkin among pumpkins of every size in orange, cream and green, with no faces, curling vines and broad leaves between them. A shock of dried corn stands in one side finder eye, a hay bale with candles and a pumpkin in the other, and a black cauldron of green brew in the back eye with small pumpkins round it. Candles in purple, black, orange and cream burn at the patch's edge and autumn leaves lie about. With motion on the flames flicker, the brew steams, a few bats fly over and leaves drift down. Pumpkin, midnight or moss."
+      },
+      "wedding": {
+        "name": "Wedding mandap",
+        "line": "A wedding mandap strung with flowers. From above it is a plain code: the squares under the canopy in the look's deep colour, the rest a shade apart. At an angle the squares pale to paving with a patterned carpet on them, and on it stands a mandap: a cloth canopy on four brass posts wound with marigolds, marigold strings down its ridges, a scalloped band hung with mango leaves round its edge, swags of marigold and jasmine along its sides with strings of them hanging down, and a young banana plant tied to each post. Under it two cushioned seats wait behind a brass plate with two garlands. A tall brass lamp burns in one side finder eye, gift boxes stand in the other, a brass platter heaped with marigolds sits in the back eye, small brass lamps ring the carpet, and rose petals and marigolds lie about. With motion on the flames flicker and rose petals drift down. Rose, marigold, or ivory and gold."
+      },
+      "balloons": {
+        "name": "Party balloons",
+        "line": "Party balloons over a stack of gifts. From straight above it is a plain code: the squares round the gifts in the look's deep colour, the lawn's in deep green. At an angle the squares pale to stone under a soft lawn edged with tall grass, and a stack of wrapped gifts with ribbons and bows stands in the middle with a big bunch of glossy balloons tied to it, with small bunches tied to gifts in two finder eyes, more gifts in the third, and confetti and flowers on the grass. With motion on, the balloons bob gently on their ribbons. As it turns, the balloons sink into the gifts, the lawn and gifts fold down into the code and every piece of confetti settles onto its square. Candy, ocean or citrus colours."
+      },
+      "monsoon": {
+        "name": "Monsoon",
+        "line": "A rain tree in the monsoon. From above it is a plain code: the squares under the crown in its deep wet green, the rest in the wet ground's tone. At an angle the squares pale to wet paving and the tree stands on them: a broad, low, umbrella-like crown of small dark leaves on a dark trunk, each leaf risen from its own square, banana plants under its open side, lush grass along the edges and puddles on the paving with a paper boat on one. Rain falls, rings spread on the puddles and a low mist drifts by. Rain green, emerald or slate."
+      },
+      "beach": {
+        "name": "Summer beach",
+        "line": "A summer beach by a gentle sea. From straight above it is a plain code: the squares under the sand in the look's deep colour, the sea's in deep blue. At an angle soft sand covers it, rising to grassy dunes along two edges and running down to the water along the third: a striped parasol leans over a striped towel with a deckchair beside it, a sandcastle with four bucket towers and a keep stands in its little moat with a bucket and spade by it, an orange surfboard is stuck in the sand, a beach ball lies by the towel, footprints lead up from the water and two palms lean out from the dunes. Shells and starfish dot the sand, shrubs, spiky plants, grass and flowers cover the dunes, a beach ball sits in the finder eye on the dunes and a swim ring floats in each of the two in the sea. With motion on, the waves roll, foam slides up the sand and back, the palms sway and gulls circle over the water. As it turns, the sea fades, the beach folds down into the code and every shell, starfish, ball, ring, leaf and flower settles onto its square. Lagoon, coral or deep sea colours."
+      },
+      "sunflower": {
+        "name": "Sunflower field",
+        "line": "A field of tall sunflowers. From straight above it is a plain code in the look's deep colour. At an angle the field rises over it: rows of sunflowers on green stems with broad drooping leaves, their big heads, a ring of petals round a brown disc of seeds in spirals, turned toward you and taller at the back, over dark soil in rows with grass between. A rustic fence runs along the two near edges with wildflowers in the grass, a straw beehive stands in one finder eye and leafy bushes fill the other two. With motion on, the heads turn a little and bees bumble over the field. As it turns, the field folds down into the code and every leaf, flower and the hive settle onto their squares. Meadow, gold or sky colours."
+      },
+      "lotus": {
+        "name": "Lotus pond",
+        "line": "A still lotus pond. From straight above it is a plain code in the look's deep colour. At an angle the pond lies over it, ringed by grassy banks that widen into reed beds along the two far edges: lotus flowers stand open on tall stalks, pale at the foot and coloured at the tips round a yellow seed head, with a few closed buds, wide flat pads and round leaves held up out of the water, a frog sits on a pad and koi swim just under the surface. Bulrushes, mossy stones, bushes, grass and wildflowers line the banks, smaller pads float on the squares, some with a flower, and a lotus in bloom floats on a pad in each finder eye. With motion on, the water ripples, the koi swim and dragonflies dart over the pond. As it turns, the water fades, the banks and plants fold down into the code and every pad settles onto its square. Teal, jade or dusk colours."
+      },
+      "cactus": {
+        "name": "Cactus garden",
+        "line": "A wide terracotta bowl of cacti on sandy paving. From above it is a plain code: the squares inside the bowl in the cacti's deep green, those under its rim in the bowl's colour, the rest in the sand's deep brown. At an angle the squares pale to sand-coloured paving and the bowl stands on them: a tall ribbed column with two arms, a shorter one beside it, a round barrel cactus crowned with flowers and a prickly pear of flat pads with flowers on its top pads, pebbles on the gravel, small rosettes and dry grass round it. Desert, sage or sunset."
+      },
+      "banyan": {
+        "name": "Banyan",
+        "line": "A great banyan tree. From above it is a plain code: the squares under its crown in the leaves' colour, the rest in the ground's. At an angle the squares pale to paving and the tree stands on them: a very wide, low crown of broad leaves on a thick trunk, thin aerial roots hanging from it in soft curves, a few reaching the ground as new trunks, each leaf risen from its own square."
+      },
+      "rajasthan": {
+        "name": "Rajasthan hill fort",
+        "line": "A made-up Rajasthan hill fort. From straight above it is a plain code: the squares under the hill in the fort's stone colour, the rest in the desert's umber. At an angle the squares pale to stone under wind-rippled sand, and a rocky hill rises in two tiers: a golden sandstone wall runs round its top with round bastions, arched merlons and a gatehouse, steps lead down from the gate, and a palace stands inside with rows of small windows, balconies and domed kiosks. A stepped water tank sits at the foot, camels in red saddle cloths walk past, and thorny trees, shrubs and stones stand on the sand. As it turns, the camels shrink into their feet, the hill and the fort fold down and every shrub, stone and leaf settles onto its square. Sandstone, rose stone, or with the palace washed blue."
+      },
+      "kashmir": {
+        "name": "Kashmir chinars",
+        "line": "Two old chinar trees in autumn. From above it is a plain code: the squares under the crowns in the leaves' colour, the rest in the ground's. At an angle the squares pale to paving and the trees stand on them side by side: broad domed crowns of five-lobed leaves on pale, mottled trunks, the paving carpeted with fallen leaves, grass along the edges and now and then a leaf drifting down, each leaf of the crowns risen from its own square. Saffron, a deep dawn red, or summer green."
+      },
+      "goa": {
+        "name": "Goa beach",
+        "line": "A Goa beach. From straight above it is a plain code: the squares under the sea in the sea's colour, the rest in the sand's brown. At an angle the squares pale to stone, pale sand runs across the back and the sea across the front, with a curving white surf line and paler shallows between them. A wooden fishing boat with its outrigger float lies in the shallows, a small canoe floats further out and dark rocks stand off the right; on the sand are a thatched shack, striped umbrellas over two loungers and coconut palms leaning towards the water, with shells by the water and beach grass at the back. With motion on the sea ripples, the surf washes up and back, a wave rolls in and the palms sway. As it turns, the palms and umbrellas shrink into their feet, the beach, shack and boats fold down and every shell, stone and tuft settles onto its square. Sea blue, lagoon, or palm green."
+      },
+      "gujarat": {
+        "name": "Gujarat stepwell",
+        "line": "A Gujarat stepwell. From straight above it is a plain code: the squares over the well in its stone colour, the rest in the field's green. At an angle the squares pale to stone under a raised grassy field, and the well is cut down into it, square inside square, in pale stone steps to green water, with small flights of stairs zigzagging down its sides, a low parapet round its mouth and a domed kiosk at each corner; a trodden path crosses the grass to it. At one side a cloth canopy embroidered and set with small round mirrors stands on four posts over a striped rug with brass pots and spools of kite string, and kites fly over the back on long strings, with two neem trees, bougainvillea bushes and grass about. With motion on the kites bob on their strings and the water ripples. As it turns, the kites shrink down their strings, the field, the well and the canopy fold down and every tuft, bush and leaf settles onto its square. Sandstone with a red canopy, indigo, or rose."
+      },
+      "tamil-nadu": {
+        "name": "Tamil Nadu kolam and tank",
+        "line": "A Tamil Nadu house and tank. From straight above it is a plain code: the squares under the kolam in its colour, the rest in the ground's. At an angle the squares pale to stone under swept red earth, and a square kolam of white rice-flour loops round a grid of dots lies on it, a coloured band at its edge and a lotus in each corner; a square tank of pale granite stands in its middle, cut down in steps to green water, with brass pots by its edge. Behind it is a Chettinad house front: a raised verandah on a row of dark pillars under a sloping tiled roof, the house behind washed in the look's colour with a carved door and shuttered windows under a hipped tiled roof. Banana plants and coconut palms stand at the sides, marigolds lie on the kolam and grass grows at the edges. With motion on the water ripples and the palms sway. As it turns, the palms and bananas shrink into their feet, the tank and the house fold down and every flower and tuft settles onto its square. Red earth, indigo, or banana leaf."
+      },
+      "punjab": {
+        "name": "Punjab mustard fields",
+        "line": "A Punjab farm in mustard season. From straight above it is a plain code: the squares under the fields in the look's colour, the rest in the lanes' green. At an angle the squares pale to ploughed soil in ridges, and mustard in flower stands along them in rows, yellow heads over green stalks; a round brick well with a beam on two posts and a bucket stands among them, its water running off down a brick-edged channel. A red tractor stands in a cleared patch, a string bed with an embroidered phulkari cloth on it stands beside three haystacks, and a tree grows at the back. With motion on the mustard sways and the water ripples. As it turns, the mustard shrinks into its feet, the well, tractor, haystacks and bed fold down, the soil and water fade and every tuft, stone and leaf settles onto its square. Soil, indigo, or phulkari pink."
+      },
+      "sikkim-tea": {
+        "name": "Sikkim tea hill",
+        "line": "A tea garden on a hill. From above it is a plain code: the squares under the rows of tea in the tea's deep green, the rest in the earth's. At an angle the squares pale to paving and the hill stands on them: terraces of earth climbing round it, each planted with a row of clipped tea bushes, stone steps straight up its front, tall shade trees on the top and to either side, and a light mist drifting over it, each leaf risen from its own square. Tea green, mist blue or rhododendrons in flower."
+      },
+      "himachal": {
+        "name": "Himachal firs",
+        "line": "A stand of firs on a mountain slope. From above it is a plain code: the squares under the firs in their needles' deep green, the rest in the meadow's. At an angle the squares pale to paving and the slope rises from them towards the back, tall firs of several sizes standing on it, the tallest behind, with grey boulders and grass on the meadow, each sprig of needles risen from its own square. Pine green in summer, snow on the slope and on the firs' tiers, or an autumn meadow turned gold."
+      },
+      "delhi": {
+        "name": "Delhi garden",
+        "line": "A formal garden seen from above as a plan, drawn with the code's own squares in one colour family, the light squares pale lawn: two channels of water cross at a square pool and cut the lawn in four inside a red stone wall, with flower beds, a fort gate with a turret at each end in the far wall, a tall fluted tower in one quarter and a cycle-rickshaw outside; at an angle the gate stands over its open arch, the tower rises in three stages and cypresses line the lawns."
+      },
+      "west-bengal": {
+        "name": "Bengal courtyard",
+        "line": "A Bengal courtyard. From straight above it is a plain code: the squares under the round floor in the look's colour, the rest in the ground's. At an angle it is a grassy yard, and a round red floor a step up in its middle carries a white alpana: a lotus at its heart, a ring of pointed leaves with curls between them, a scalloped edge and a band of the look's colour. Behind it stands a mud hut, cream over a red skirting, its door and shutters in the look's colour, with a bamboo verandah under a tiled roof that bows up to its ridge and droops to its corners, and clay pots on its plinth. At the side a small pond with brick steps down to it holds lotus pads, pink lotuses and three white ducks, a coconut palm leaning over it; banana plants, two trees, hibiscus bushes and grass grow about. Along the near edge a yellow tram of two cars stands on its track under its wire. With motion on the tram rolls along its track and back, the ducks paddle round the pond, the water ripples and the palm sways. As it turns, the palm, the bananas and the trees shrink into their feet, the floor, the hut, the steps and the tram fold down, the grass, the painting and the water fade and every pad, flower, bush, tuft and leaf settles onto its square. Courtyard green, indigo, or pond teal."
+      },
+      "mumbai": {
+        "name": "Mumbai sea front",
+        "line": "A bay seen from above, drawn with the code's own squares in one colour family, the light squares pale water: the sea fills the near corner, a sand-coloured promenade curves round it with a string of lamps, a road outside that with a black taxi under a yellow roof, pastel blocks in an arc behind, a stone arch gateway on its apron in the water and a local train on its track along the far edge; at an angle the blocks step up to a middle fin, the gateway stands over its open arch and the lamps stand on their posts."
+      },
+      "jaipur": {
+        "name": "Jaipur palace front",
+        "line": "A pink palace front of many small windows seen from above as a picture, drawn with the code's own squares in one colour family, the light squares pale pink: five floors, each narrower than the one below, a small window in every bay and a gold dome on the top one, a printed cloth before it, paper kites lying about the sky and block-print flowers on the ground; at an angle the floors step up one behind the other to the crown."
+      },
+      "paris": {
+        "name": "Paris garden",
+        "line": "An iron lattice tower seen from above as its plan, drawn with the code's own squares in one colour family: four legs running in from the corners to two platforms and the spire's point, on a round formal garden of four lawns between gravel walks, ringed by plane trees in autumn gold, with a café table and two chairs; at an angle the tower stands tall on its four legs and the trees on their trunks."
+      },
+      "new-york": {
+        "name": "New York block",
+        "line": "A city block seen from above, drawn with the code's own squares in one colour family: a green park with a pond in the middle and towers round it whose setbacks show as squares inside squares, in limestone, pink brick and blue steel, with lower brick houses, a wooden water tank on one roof and a yellow cab in the street; at an angle the towers step up storey by storey and the tank stands on its legs."
+      },
+      "tokyo": {
+        "name": "Tokyo garden",
+        "line": "A red pagoda seen from above, drawn with the code's own squares in one colour family: its five roofs as squares nested inside squares with four ridges running to a gold point, on a round moss garden among blossom trees, with stepping stones to its door and a white bullet train on a viaduct along the near edge; at an angle the pagoda rises tier by tier, each white storey under its red roof."
+      },
+      "london": {
+        "name": "London river",
+        "line": "A clock tower beside a river seen from above, drawn with the code's own squares in one colour family: the tower's square roof and gold point at the end of a long hall on the paved bank, a bridge over the river with a red double-decker bus on it, a red phone box, trees on the far lawn and raindrops on the ground all round; at an angle the tower rises with its clock face towards you and the bus rides the bridge on its piers."
+      },
+      "carousel": {
+        "name": "Carousel",
+        "line": "A fairground carousel on a lawn. From straight above it is a plain code: the squares under the carousel in the look's deep colour, the lawn's in deep green. At an angle the squares pale to stone under a soft lawn edged with tall grass and flowers, and a carousel stands on a round platform of wooden boards: a striped canopy with a scalloped edge and a ring of lights round its rim, on a turned gold post and a panelled drum, with six painted horses on twisted poles, and a clipped round bush in each finder eye. With motion on, the carousel turns slowly, the horses rise and fall and the lights chase round. As it turns, the carousel folds down into the code and every leaf and flower settles onto its square. Ruby, lagoon or plum colours."
+      },
+      "hot-air-balloons": {
+        "name": "Hot-air balloons",
+        "line": "Three hot-air balloons over a patchwork of fields. From straight above it is a plain code: the squares under the balloons in the look's deep colour, the fields' in deep green. At an angle the code is a soft rolling patchwork of meadow, pasture, wheat, ploughed earth, crop rows and lavender parted by hedges, with round trees at the field corners, sheep in the pastures, hay bales on the stubble and in two finder eyes, and tall grass and flowers round the edge; over it float three patterned balloons, each with a wicker basket on its ropes. With motion on, the balloons rise and drift a little and their burners flicker. As it turns, the balloons shrink away, the fields fold down into the code and every leaf, sheep and bale settles onto its square. Sky, dawn or harvest colours."
+      },
+      "castle": {
+        "name": "Castle",
+        "line": "Three castles on an island floating over the clouds. Its top is the code: the dark squares are a dark lawn with pines, oaks, hedges, boulders, ponds and houses under dark roofs, the light squares pale paths and meadow with pale cottages, blossom trees, sheep, market stalls and windmills. The ground rises in terraces to the back, and each finder eye is a castle inside a pale moat: dark walls with battlements, four corner towers and a keep under a tall spire. Walls link the castles and hedge gardens fill the small squares. Under the island hangs a cliff in layers with vines and glowing crystals, three streams pour off its edge, and balloons, birds and little floating rocks drift round it. With motion on, the leaves sway, the windmills turn and the water falls. As it turns, the view rises until it looks straight down on the code. Day, golden hour or night light; royal, rose or teal colours."
+      },
+      "rocket": {
+        "name": "Rocket",
+        "line": "A stubby rocket on its launch pad in a meadow. From straight above it is a plain code: the squares under the pad in the look's deep colour, the meadow's in deep green. At an angle a round rocket stands on its fins on a round concrete pad: a cream body with a coloured nose, fins and band, two round windows in gold rims and a dark nozzle, beside a lattice gantry with two arms reaching to it and a light on top, soft clouds of steam round its foot. A service road runs to the edge, round trees stand in the meadow, fuel tanks in two finder eyes and a bush in the third, and tall grass and flowers edge it all. No names, logos or flags. With motion on, the steam swells and drifts, the gantry's light blinks, and stars and planets on sticks stand round the meadow and sway. As it turns, the stars and planets go, the rocket, gantry and pad fold down into the code and every leaf, flower and tank settles onto its square. Night, mars or nebula colours."
+      },
+      "treasure-island": {
+        "name": "Treasure island",
+        "line": "A small made-up island in a gentle sea. From straight above it is a plain code: the squares under the island in warm sandy browns, the sea's in the look's deep colour. At an angle the squares pale under the water, and a sandy island rises from it with a green middle: four leaning palms, broad leaves and round bushes, an open treasure chest heaped with gold coins, gems and pearls at the edge of the grass with coins spilled on the sand, a spade in a sand heap by a fresh hole, a rowing boat pulled up on the beach with its oars inside and a winding path of stepping stones from the boat to the chest. Rocks sit round the shore, a little sandbar with its own palm lies in one finder eye, a barrel floats in each of the other two, and shells and starfish dot the sand. With motion on, the waves roll, the palms sway and gulls circle. As it turns, the sea fades, the island folds down into the code and every shell, starfish, barrel, leaf and flower settles onto its square. Lagoon, ocean or sunset colours."
+      },
+      "seasons": {
+        "name": "Four seasons",
+        "line": "One tree through the year. From above it is a plain code: the squares under the crown in the crown's colour, the rest in the ground's. At an angle the squares pale to paving and the tree stands on them, its crown made of small leaves that rise from their own squares, with grass along the edges. Spring is in blossom, summer is green, autumn turns in the rain and winter is a fir with ornaments, lights and snow."
       }
+    },
+    "editor": {
+      "tabsLabel": "Scene settings",
+      "tabs": {
+        "link": "Link",
+        "scene": "Scene",
+        "style": "Style"
+      },
+      "scansOpen": "Scans open {host}",
+      "shuffle": "Shuffle",
+      "combinations": "{count, number} combinations",
+      "seeCode": "See the code",
+      "backToEditor": "QR code editor",
+      "colour": "Colour",
+      "light": "Light",
+      "frame": "Frame",
+      "sky": "In the air",
+      "backdrop": "Backdrop",
+      "lights": {
+        "day": "Day",
+        "golden": "Golden hour",
+        "night": "Night"
+      },
+      "skies": {
+        "none": "Nothing",
+        "snow": "Snow",
+        "petals": "Petals",
+        "leaves": "Leaves",
+        "fireflies": "Fireflies"
+      },
+      "backdrops": {
+        "paper": "Paper",
+        "mist": "Mist",
+        "blush": "Blush",
+        "sage": "Sage",
+        "dusk": "Dusk",
+        "night": "Night"
+      },
+      "colours": {
+        "village": {
+          "mixed": "Mixed",
+          "slate": "Slate",
+          "terracotta": "Terracotta",
+          "forest": "Forest",
+          "midnight": "Midnight",
+          "heather": "Heather"
+        },
+        "cake": {
+          "chocolate": "Chocolate",
+          "berry": "Berry",
+          "blueberry": "Blueberry",
+          "pistachio": "Pistachio",
+          "caramel": "Caramel",
+          "plum": "Plum"
+        },
+        "flowers": {
+          "rose": "Rose",
+          "lilac": "Lilac",
+          "sunset": "Sunset"
+        },
+        "lighthouse": {
+          "classic": "Classic",
+          "teal": "Teal",
+          "navy": "Navy",
+          "sunset": "Sunset",
+          "sage": "Sage",
+          "storm": "Storm"
+        },
+        "samosa": {
+          "brass": "Brass",
+          "chutney": "Chutney",
+          "tamarind": "Tamarind",
+          "indigo": "Indigo",
+          "masala": "Masala",
+          "plum": "Plum"
+        },
+        "pizza": {
+          "tomato": "Tomato",
+          "basil": "Basil",
+          "paprika": "Paprika",
+          "beet": "Beet",
+          "truffle": "Truffle",
+          "charcoal": "Charcoal"
+        },
+        "diwali": {
+          "kumkum": "Kumkum",
+          "peacock": "Peacock",
+          "marigold": "Marigold",
+          "jewel": "Jewel",
+          "indigo": "Indigo",
+          "emerald": "Emerald"
+        },
+        "bengaluru": {
+          "raintree": "Rain tree green",
+          "gulmohar": "Gulmohar red",
+          "jacaranda": "Jacaranda",
+          "tabebuia": "Pink trumpet",
+          "lake": "Lake",
+          "dusk": "Dusk"
+        },
+        "backwaters": {
+          "monsoon": "Monsoon",
+          "paddy": "Paddy green",
+          "lagoon": "Lagoon",
+          "lotus": "Lotus pink",
+          "dusk": "Dusk",
+          "coir": "Coir"
+        },
+        "bonsai": {
+          "juniper": "Juniper",
+          "maple": "Maple red",
+          "blossom": "Blossom pink"
+        },
+        "biryani": {
+          "saffron": "Saffron",
+          "mint": "Mint",
+          "masala": "Masala",
+          "kokum": "Kokum",
+          "clove": "Clove",
+          "coal": "Coal"
+        },
+        "dosa": {
+          "ghee": "Ghee roast",
+          "leaf": "Banana leaf",
+          "chilli": "Red chilli",
+          "coffee": "Filter coffee",
+          "tamarind": "Tamarind",
+          "steel": "Steel"
+        },
+        "chai": {
+          "masala": "Masala",
+          "elaichi": "Cardamom",
+          "kulhad": "Clay cup",
+          "monsoon": "Monsoon",
+          "rose": "Rose",
+          "coal": "Coal"
+        },
+        "burger": {
+          "classic": "Classic",
+          "garden": "Garden",
+          "ketchup": "Ketchup",
+          "smoky": "Smoky",
+          "mustard": "Mustard",
+          "berry": "Berry"
+        },
+        "ramen": {
+          "shoyu": "Shoyu",
+          "miso": "Miso",
+          "matcha": "Matcha",
+          "spicy": "Spicy",
+          "beni": "Pickled ginger",
+          "kuro": "Black garlic"
+        },
+        "sweets": {
+          "kesar": "Saffron",
+          "pista": "Pistachio",
+          "rose": "Rose",
+          "chocolate": "Chocolate",
+          "jamun": "Jamun",
+          "midnight": "Midnight"
+        },
+        "holi": {
+          "gulal": "Gulal",
+          "sunshine": "Sunshine",
+          "teal": "Teal",
+          "violet": "Violet",
+          "indigo": "Indigo",
+          "leaf": "Leaf"
+        },
+        "eid": {
+          "sapphire": "Sapphire",
+          "turquoise": "Turquoise",
+          "amethyst": "Amethyst",
+          "rose": "Rose",
+          "bronze": "Bronze",
+          "slate": "Slate"
+        },
+        "pongal": {
+          "terracotta": "Terracotta",
+          "turmeric": "Turmeric",
+          "leaf": "Leaf green",
+          "kumkum": "Kumkum red",
+          "cane": "Sugarcane",
+          "indigo": "Indigo"
+        },
+        "onam": {
+          "marigold": "Marigold",
+          "chethi": "Chethi red",
+          "leaf": "Leaf green",
+          "vadamalli": "Vadamalli purple",
+          "lotus": "Lotus pink",
+          "peacock": "Peacock"
+        },
+        "lunar": {
+          "crimson": "Crimson",
+          "amber": "Amber",
+          "jade": "Jade",
+          "plum": "Plum",
+          "indigo": "Indigo",
+          "rosewood": "Rosewood"
+        },
+        "halloween": {
+          "pumpkin": "Pumpkin",
+          "midnight": "Midnight",
+          "moss": "Moss",
+          "blood": "Blood",
+          "plum": "Plum",
+          "ink": "Ink"
+        },
+        "wedding": {
+          "rose": "Rose",
+          "marigold": "Marigold",
+          "ivory": "Ivory and gold",
+          "peacock": "Peacock",
+          "emerald": "Emerald",
+          "plum": "Plum"
+        },
+        "balloons": {
+          "candy": "Candy",
+          "ocean": "Ocean",
+          "citrus": "Citrus",
+          "grape": "Grape",
+          "mint": "Mint",
+          "midnight": "Midnight"
+        },
+        "monsoon": {
+          "emerald": "Emerald",
+          "indigo": "Indigo",
+          "slate": "Slate",
+          "plum": "Plum",
+          "rain": "Rain",
+          "dusk": "Dusk"
+        },
+        "beach": {
+          "lagoon": "Lagoon",
+          "coral": "Coral",
+          "sunset": "Sunset",
+          "palm": "Palm",
+          "deep": "Deep sea",
+          "dusk": "Dusk"
+        },
+        "sunflower": {
+          "gold": "Gold",
+          "flame": "Flame",
+          "cocoa": "Cocoa",
+          "meadow": "Meadow",
+          "sky": "Sky",
+          "dusk": "Dusk"
+        },
+        "lotus": {
+          "teal": "Teal",
+          "jade": "Jade",
+          "lagoon": "Lagoon",
+          "dusk": "Dusk",
+          "moss": "Moss",
+          "ink": "Ink"
+        },
+        "cactus": {
+          "sage": "Sage",
+          "sunset": "Sunset",
+          "desert": "Desert"
+        },
+        "banyan": {
+          "forest": "Forest",
+          "olive": "Olive",
+          "rust": "Rust"
+        },
+        "rajasthan": {
+          "sandstone": "Sandstone",
+          "rose": "Rose city",
+          "indigo": "Blue city",
+          "saffron": "Saffron",
+          "emerald": "Emerald",
+          "dusk": "Dusk"
+        },
+        "kashmir": {
+          "lake": "Lake blue",
+          "dawn": "Dawn",
+          "pine": "Pine",
+          "saffron": "Saffron",
+          "dusk": "Dusk",
+          "teal": "Teal",
+          "summer": "Summer green"
+        },
+        "goa": {
+          "sea": "Sea blue",
+          "sunset": "Sunset",
+          "palm": "Palm green",
+          "coral": "Coral",
+          "night": "Night",
+          "lagoon": "Lagoon"
+        },
+        "gujarat": {
+          "sandstone": "Sandstone",
+          "indigo": "Indigo",
+          "rose": "Rose",
+          "emerald": "Emerald",
+          "saffron": "Saffron",
+          "dusk": "Dusk"
+        },
+        "tamil-nadu": {
+          "earth": "Red earth",
+          "indigo": "Indigo",
+          "leaf": "Banana leaf",
+          "plum": "Plum",
+          "teal": "Teal",
+          "saffron": "Saffron"
+        },
+        "punjab": {
+          "soil": "Soil",
+          "indigo": "Indigo",
+          "phulkari": "Phulkari pink",
+          "leaf": "Leaf green",
+          "brick": "Brick",
+          "dusk": "Dusk"
+        },
+        "sikkim-tea": {
+          "tea": "Tea green",
+          "mist": "Mist blue",
+          "earth": "Earth",
+          "rhododendron": "Rhododendron",
+          "dusk": "Dusk",
+          "teal": "Teal"
+        },
+        "himachal": {
+          "pine": "Pine green",
+          "sky": "Sky blue",
+          "apple": "Apple red",
+          "earth": "Earth",
+          "dusk": "Dusk",
+          "teal": "Teal",
+          "snow": "Snow",
+          "autumn": "Autumn gold"
+        },
+        "delhi": {
+          "sandstone": "Red sandstone",
+          "lawn": "Lawn green",
+          "indigo": "Indigo",
+          "dusk": "Dusk",
+          "winter": "Winter teal",
+          "marigold": "Marigold"
+        },
+        "west-bengal": {
+          "leaf": "Courtyard green",
+          "indigo": "Indigo",
+          "plum": "Plum",
+          "teal": "Pond teal",
+          "mustard": "Mustard",
+          "slate": "Monsoon slate"
+        },
+        "mumbai": {
+          "dusk": "Dusk plum",
+          "slate": "Monsoon slate",
+          "palm": "Palm green",
+          "coral": "Coral",
+          "ochre": "Ochre",
+          "teal": "Teal"
+        },
+        "jaipur": {
+          "sky": "Sky blue",
+          "indigo": "Indigo",
+          "teal": "Teal",
+          "emerald": "Emerald",
+          "saffron": "Saffron",
+          "plum": "Plum"
+        },
+        "paris": {
+          "slate": "Slate blue",
+          "garden": "Garden green",
+          "bordeaux": "Bordeaux",
+          "bronze": "Bronze",
+          "plum": "Plum",
+          "teal": "Teal"
+        },
+        "new-york": {
+          "midnight": "Midnight blue",
+          "brownstone": "Brownstone",
+          "hudson": "River teal",
+          "park": "Park green",
+          "theatre": "Theatre red",
+          "dusk": "Dusk"
+        },
+        "tokyo": {
+          "indigo": "Indigo",
+          "matcha": "Matcha green",
+          "sakura": "Blossom",
+          "persimmon": "Persimmon",
+          "wisteria": "Wisteria",
+          "celadon": "Celadon"
+        },
+        "london": {
+          "thames": "River teal",
+          "rain": "Rain blue",
+          "brick": "Brick red",
+          "park": "Park green",
+          "ale": "Ale brown",
+          "dusk": "Dusk"
+        },
+        "carousel": {
+          "plum": "Plum",
+          "ruby": "Ruby",
+          "night": "Night blue",
+          "meadow": "Meadow green",
+          "lagoon": "Lagoon",
+          "toffee": "Toffee"
+        },
+        "hot-air-balloons": {
+          "meadow": "Meadow green",
+          "sky": "Sky blue",
+          "dawn": "Dawn",
+          "harvest": "Harvest",
+          "dusk": "Dusk",
+          "lake": "Lake teal"
+        },
+        "castle": {
+          "moss": "Moss green",
+          "royal": "Royal blue",
+          "rose": "Rose",
+          "amber": "Amber",
+          "plum": "Plum",
+          "teal": "Teal"
+        },
+        "rocket": {
+          "night": "Night blue",
+          "steel": "Steel teal",
+          "mars": "Mars brown",
+          "nebula": "Nebula",
+          "ember": "Ember red",
+          "field": "Field green"
+        },
+        "treasure-island": {
+          "lagoon": "Lagoon teal",
+          "ocean": "Ocean blue",
+          "jungle": "Jungle green",
+          "rum": "Rum brown",
+          "sunset": "Sunset",
+          "dusk": "Dusk"
+        },
+        "seasons": {
+          "spring": "Spring",
+          "summer": "Summer",
+          "autumn": "Autumn",
+          "winter": "Winter"
+        }
+      },
+      "frames": {
+        "village": {
+          "wall": "Stone wall",
+          "garland": "Pine garland",
+          "moat": "Frozen moat",
+          "plain": "Plain floor"
+        },
+        "cake": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "flowers": {
+          "plain": "Plain floor"
+        },
+        "lighthouse": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "samosa": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "pizza": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "diwali": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "bengaluru": {
+          "fine": "Fine border"
+        },
+        "backwaters": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "bonsai": {
+          "plain": "Plain floor"
+        },
+        "biryani": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "dosa": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "chai": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "burger": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "ramen": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "sweets": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "holi": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "eid": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "pongal": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "onam": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "lunar": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "halloween": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "wedding": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "balloons": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "monsoon": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "beach": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "sunflower": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "lotus": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "cactus": {
+          "plain": "Plain floor"
+        },
+        "banyan": {
+          "plain": "Plain floor"
+        },
+        "rajasthan": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "kashmir": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "goa": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "gujarat": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "tamil-nadu": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "punjab": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "sikkim-tea": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "himachal": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "delhi": {
+          "fine": "Fine border"
+        },
+        "west-bengal": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "mumbai": {
+          "fine": "Fine border"
+        },
+        "jaipur": {
+          "fine": "Fine border"
+        },
+        "paris": {
+          "fine": "Fine border"
+        },
+        "new-york": {
+          "fine": "Fine border"
+        },
+        "tokyo": {
+          "fine": "Fine border"
+        },
+        "london": {
+          "fine": "Fine border"
+        },
+        "carousel": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "hot-air-balloons": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "castle": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "rocket": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "treasure-island": {
+          "fine": "Fine border",
+          "plain": "Plain floor"
+        },
+        "seasons": {
+          "plain": "Plain floor"
+        }
+      }
+    },
+    "share": {
+      "title": "Share or download",
+      "intro": "Everything here is made in your browser from the scene on the screen.",
+      "link": "Link to this scene",
+      "linkNote": "Opens this scene with your link for anyone you send it to",
+      "faced": "Picture, facing you",
+      "facedNote": "PNG, {size, number} × {size, number} px. It scans.",
+      "larger": "{size, number} px",
+      "angled": "Picture, at an angle",
+      "angledNote": "PNG, {size, number} × {size, number} px. For posts; it doesn't scan.",
+      "video": "Video of the turn",
+      "videoNote": "{format}, {size, number} × {size, number} px, about {seconds, number} seconds",
+      "recording": "Recording the turn…",
+      "videoFailed": "The video couldn't be recorded in this browser.",
+      "code": "The plain code",
+      "codeNote": "Your link as a plain QR code: PNG {size, number} px, or SVG",
+      "embed": "Embed on your site",
+      "embedNote": "An iframe of this scene that turns to its code when it's clicked",
+      "copyCode": "Copy code",
+      "codeCopied": "Code copied",
+      "fileSize": "About {size}",
+      "embedTitle": "A 3D scene that turns into a QR code",
+      "madeWith": "Made with QRdx",
+      "download": "Download"
     },
     "tool": {
       "linkLabel": "Your link",
       "linkPlaceholder": "https://",
       "linkHint": "A web link starting with https:// or http://, up to {max, number} characters.",
-      "draw": "Make the scene",
       "example": "Showing an example for {host}. Paste your link to make your own.",
       "errors": {
         "empty": "Paste or type a link first.",
@@ -2056,31 +2883,75 @@
         "notHttp": "Only web links (https:// or http://) can go in a scene.",
         "tooLong": "That link is too long for a scene. Use one of up to {max, number} characters."
       },
-      "sceneLegend": "Scene",
       "canvasLabel": "{scene} scene. Turn it to face you",
       "loading": "Drawing the scene",
-      "stateAngle": "At an angle",
-      "stateTurning": "Turning",
-      "stateFacing": "Facing you: scan it",
       "turn": "Turn to face you",
       "turnBack": "Turn back",
-      "turnHint": "Click or tap the scene, press Space, or drag across it.",
-      "shareLegend": "Share",
+      "hint": "Click the scene or press Space to see the code",
+      "hintTouch": "Tap the scene to see the code",
+      "scanNow": "Scan it now",
       "copyLink": "Copy link",
       "copied": "Copied",
       "copyFailed": "Couldn't copy the link. Copy it from the address bar instead.",
       "share": "Share",
+      "shareDevice": "Share with an app",
       "shareTitle": "A QR code scene",
       "shareFailed": "Sharing didn't open. Copy the link instead.",
-      "downloadLegend": "Download",
-      "downloadPicture": "Picture",
-      "downloadPictureNote": "What you see now, {size, number} × {size, number} pixels",
-      "downloadCodePng": "Plain code PNG",
-      "downloadCodeSvg": "Plain code SVG",
       "downloadFailed": "The download didn't work. Try again.",
       "fallbackNote": "This browser can't draw 3D scenes (WebGL is off or missing), so here's your plain code and a picture of the scene.",
       "fallbackCode": "Your plain code",
-      "fallbackExample": "Example: this scene drawn for {host}"
+      "fallbackExample": "Example: this scene drawn for {host}",
+      "fallbackNoteGenerated": "{named, select, yes {This browser can't draw 3D scenes (WebGL is off or missing), so here's your plain code instead of “{name}”.} other {This browser can't draw 3D scenes (WebGL is off or missing), so here's your plain code.}}"
+    },
+    "generate": {
+      "title": "Generate a scene",
+      "label": "Describe your scene",
+      "placeholder": "For example: a maple tree in autumn",
+      "examples": {
+        "a": "A snowy fir tree with red baubles",
+        "b": "A three tier strawberry birthday cake",
+        "c": "A margherita pizza fresh from the oven"
+      },
+      "submit": "Generate",
+      "generating": "Building your scene…",
+      "checking": "Checking that it scans…",
+      "cancel": "Cancel",
+      "counter": "{count, number}/{max, number}",
+      "left": "{left, number} of {limit, number} left this month in {workspace}. More on {date}.",
+      "usedUp": "You've used all {limit, number} this month. More on {date}.",
+      "businessHint": "Business includes {business, number} a month.",
+      "madeWithAi": "Made with AI from a description",
+      "paused": "Generate is paused until {date}. The built-in scenes work as always.",
+      "forbidden": "Only owners, admins and members of {workspace} can generate scenes.",
+      "signIn": "Sign in",
+      "gate": {
+        "title": "Generate your own 3D scenes",
+        "body": "Describe a scene and AI builds it for your code. Pro includes {pro, number} a month, Business {business, number}.",
+        "bodyTrial": "It starts with your first payment.",
+        "action": "Upgrade to generate"
+      },
+      "errors": {
+        "content": "We can't build that. Scenes can't show religious figures or places of worship, flags, logos or brand names, text, real people, maps or skulls. Nothing was used from your allowance.",
+        "cantDraw": "We can't draw that yet. Try a tree, a fir, a cake, a pizza or a pie, a flower bed, hedges or a pumpkin patch. Nothing was used from your allowance.",
+        "notScannable": "That one didn't come out right, so it wasn't kept. Nothing was used from your allowance. Try again or describe it another way.",
+        "failed": "That one didn't come out right, so it wasn't kept. Nothing was used from your allowance. Try again or describe it another way.",
+        "timeout": "It took too long, so it wasn't kept. Nothing was used from your allowance. Try again or describe it another way.",
+        "attempts": "That's a lot of tries today. Try again tomorrow.",
+        "rateLimited": "Wait a moment before generating again.",
+        "cantShow": "This scene can't be shown right now. Reload the page to try again.",
+        "missing": "This scene can't be found. It may have been deleted."
+      },
+      "yours": {
+        "title": "Your scenes",
+        "options": "Options for {name}",
+        "delete": "Delete",
+        "deleteTitle": "Delete this scene?",
+        "deleteConfirm": "Share links to it will open a built-in scene with the same link, and embeds of it will show the plain code. It doesn't give back your allowance.",
+        "keep": "Keep it",
+        "deleted": "This scene was deleted.",
+        "deleteFailed": "The scene wasn't deleted. Try again.",
+        "more": "Show more"
+      }
     }
   },
   "ai": {
@@ -5032,6 +5903,7 @@
   },
   "playground": {
     "heading": "Custom QR code designer",
+    "tryScenes": "Try 3D scenes",
     "loading": "Loading Playground...",
     "metaTitle": "Custom QR Code Designer: Logo, Colors, Frames",
     "metaDescription": "Design a custom QR code with your logo, colors, gradients, dot patterns and frames, then download PNG, SVG, PDF or EPS. Free, no signup, no watermark.",
@@ -12124,7 +12996,7 @@
       "footer": "Free · Open source · No account or API key"
     },
     "qrScenes": {
-      "label": "QR scenes",
+      "label": "QR Sekai",
       "title": "A 3D scene that turns into your QR code",
       "description": "Paste a link, pick a scene and turn it to face you: its parts line up into a working QR code.",
       "footer": "Free · No account · Nothing stored"

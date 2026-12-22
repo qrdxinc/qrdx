@@ -114,6 +114,24 @@ describe("UpgradeGate", () => {
     expect(state.surface).toBe("analytics_locked");
   });
 
+  it("carries the scenes page's Generate surface to the dialog", () => {
+    render(
+      gate({
+        action: "Upgrade to generate",
+        surface: "scenes_generate",
+        title: "Generate your own 3D scenes",
+      }),
+    );
+    const button = [...container.querySelectorAll("button")].find(
+      (b) => b.textContent === "Upgrade to generate",
+    ) as HTMLButtonElement;
+    act(() => button.click());
+    const state = useGetProDialogStore.getState();
+    expect(state.isOpen).toBe(true);
+    expect(state.plan).toBe("pro");
+    expect(state.surface).toBe("scenes_generate");
+  });
+
   it("draws the preview as a picture: hidden, inert, not selectable", () => {
     render(gate());
     const picture = preview();

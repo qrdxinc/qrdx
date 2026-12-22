@@ -39,6 +39,10 @@
         "description": "Un code scannable peint dans une œuvre",
         "short": "Des codes peints dans l’art"
       },
+      "qrScenes": {
+        "description": "Des scènes 3D qui se transforment en QR codes fonctionnels",
+        "short": "Des scènes qui deviennent des codes"
+      },
       "barcode": {
         "description": "EAN, UPC, Code 128 et autres",
         "short": "EAN, UPC, Code 128"
@@ -304,6 +308,7 @@
       "playground": "Générateur de QR code",
       "dynamicCodes": "QR codes dynamiques",
       "aiArt": "QR art par IA",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Thèmes IA",
       "barcode": "Codes-barres",
       "bulk": "Générateur en masse",
@@ -488,6 +493,9 @@
         "formatTiff": "TIFF (image, pour l’impression)",
         "formatTiffCmyk": "TIFF CMYK (pour l’impression)",
         "formatSvg": "SVG (vectoriel, pour l’impression)",
+        "formatLabelSheetCmyk": "PDF CMYK (planches d’étiquettes Avery / A4 multi-étiquettes)",
+        "labelSheetPreset": "Grille de planche",
+        "labelCutGrid": "Tracer de fins repères de découpe autour de chaque étiquette",
         "size": "Taille du {format}",
         "quietZone": "Ajouter une zone de silence de {modules, number} modules (recommandé pour l’impression)",
         "empty": "Importez un CSV pour prévisualiser le premier code.",
@@ -1582,70 +1590,892 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "Scènes QR code en 3D",
-    "metaDescription": "Collez un lien, choisissez une petite scène 3D et tournez-la face à vous : ses éléments s’alignent en un QR code fonctionnel pour votre lien. Gratuit, sans compte, et rien n’est stocké.",
-    "crumb": "Scènes QR code",
-    "title": "Scènes QR code en 3D",
-    "intro1": "Collez un lien et choisissez une petite scène 3D. En biais, c’est une scène ; tournez-la face à vous et ses éléments s’alignent en un QR code fonctionnel pour votre lien.",
-    "intro2": "Partagez-la, ou téléchargez l’image pour la publier. C’est gratuit, sans compte, et rien de ce que vous saisissez n’est stocké.",
-    "toolLabel": "Créateur de scènes QR code",
-    "howTitle": "Comment ça marche",
-    "howSub": "La scène est construite à partir de votre code, donc le code est présent depuis le début : vous ne le voyez que lorsque la scène est face à vous.",
-    "steps": {
-      "linkTitle": "Collez un lien",
-      "linkText": "Tout lien web commençant par https:// ou http://, jusqu’à {max, number} caractères. Il est placé dans le code exactement tel que vous l’avez saisi : ni lien court, ni redirection.",
-      "sceneTitle": "Choisissez une scène",
-      "sceneText": "Chaque élément de la scène repose sur une suite de carrés sombres du code, et le sol correspond aux carrés clairs. Les murs, les fenêtres, les tranches des pages et les rubans se trouvent sur les côtés.",
-      "turnTitle": "Tournez-la face à vous",
-      "turnText": "Cliquez ou touchez la scène, appuyez sur Espace, ou faites glisser dessus. Vue de face, les côtés disparaissent et le dessus des éléments forme le code : un appareil photo de téléphone peut alors le lire.",
-      "shareTitle": "Partagez ou téléchargez",
-      "shareText": "Le lien de partage conserve votre lien après le # dans l’adresse, une partie que les navigateurs n’envoient jamais à un serveur : il reste donc dans le navigateur. Rien n’est stocké, et il n’y a pas de compte."
-    },
-    "facts": {
-      "static": "Un simple QR code statique pour votre lien, exactement tel que saisi",
-      "stored": "Rien n’est stocké, et il n’y a pas de compte",
-      "hash": "Le lien de partage conserve votre lien après le #, il reste donc dans le navigateur"
-    },
-    "faqTitle": "FAQ sur les scènes QR code",
-    "faq": {
-      "scanQuestion": "Le code de la scène est-il vraiment scannable ?",
-      "scanAnswer": "Oui, une fois la scène face à vous. Le dessus des éléments correspond exactement aux carrés sombres du code : un appareil photo de téléphone peut donc le lire à l’écran ou sur une image téléchargée lorsque la scène était face à vous. En biais, c’est une scène, pas un code.",
-      "privateQuestion": "Mon lien est-il stocké ou envoyé quelque part ?",
-      "privateAnswer": "Non. La scène est dessinée dans votre navigateur, et votre lien n’est ni envoyé à QRdx ni enregistré. Le lien de partage le transporte après le # dans l’adresse, une partie que les navigateurs n’envoient jamais à un serveur.",
-      "codeQuestion": "Que contient le code ?",
-      "codeAnswer": "Votre lien exactement tel que vous l’avez saisi : ni lien court, ni redirection, ni suivi. C’est un QR code statique : il fonctionne tant que le lien fonctionne, et ses scans ne sont pas comptés.",
-      "changeQuestion": "Puis-je changer le lien plus tard ?",
-      "changeAnswer": "Non. Le lien est dans le code lui-même : un nouveau lien nécessite donc une nouvelle scène. Pour modifier la destination d’un code après l’avoir partagé, utilisez un QR code dynamique, qui nécessite un compte QRdx.",
-      "downloadQuestion": "Que puis-je télécharger ?",
-      "downloadAnswer": "La scène telle qu’elle apparaît à l’écran, en PNG de {size, number} × {size, number} pixels, et le code simple du même lien en PNG ou en SVG. Tournez la scène face à vous avant de télécharger l’image si elle doit être scannée.",
-      "linksQuestion": "Quels liens puis-je utiliser ?",
-      "linksAnswer": "Les liens web qui commencent par https:// ou http://, jusqu’à {max, number} caractères. Un lien plus long donne un code plus dense, avec des éléments plus petits, plus difficile à lire en tant que scène.",
-      "webglQuestion": "Pourquoi la scène ne s’affiche-t-elle pas ?",
-      "webglAnswer": "Les scènes sont dessinées avec WebGL, que certains navigateurs et appareils désactivent. Sans lui, la page affiche votre code simple et une image fixe de la scène dessinée pour {host}."
-    },
+    "metaTitle": "QR Sekai : scènes de QR code en 3D",
+    "metaDescription": "Collez un lien et choisissez une scène 3D. Tournez-la face à vous et elle s’aligne en un QR code fonctionnel pour votre lien. Gratuit, sans compte, et rien n’est stocké.",
+    "title": "QR Sekai",
     "scenes": {
-      "rooftops": {
-        "name": "Toits",
-        "line": "Un village sous la neige ; les toits d’ardoise forment le code."
+      "village": {
+        "name": "Village perché",
+        "line": "Un village perché sur une colline. Vu d’en haut à la verticale, c’est un code tout simple : les carrés autour du sommet de la colline ont la couleur de ses toits, les autres des verts de prairie. En biais, les carrés pâlissent en pierre et une colline verte s’y dresse, un chemin y serpentant jusqu’à quelques maisons crépies aux toits de tuiles, avec parmi elles des arbres ronds et de petits sapins, chaque feuille sortie de son propre carré, de l’herbe et des fleurs à leur pied et de la fumée qui s’élève des cheminées. Quand on le tourne, la colline et les maisons se replient dans le code et chaque feuille se pose sur son carré."
       },
-      "towers": {
-        "name": "Tours",
-        "line": "Un quartier de ville le soir ; les toits des tours forment le code."
+      "cake": {
+        "name": "Gâteau de fête",
+        "line": "Un gâteau de fête. Vu d’en haut à la verticale, c’est un code tout simple : les carrés sous le gâteau dans la couleur profonde du glaçage, les autres dans une nuance à part. En biais, les carrés pâlissent en pierre et une nappe à carreaux y est posée, avec au milieu un présentoir à gâteau blanc : trois étages ronds, chacun plus étroit, glacés et nappés de coulures, une bordure à la poche au pied de chaque étage, des rosettes de crème autour du bord supérieur de chacun et des baies amoncelées au sommet, un cupcake dans chaque œil de repère, et des macarons, des fraises, des baies et des feuilles de menthe sur la nappe. Quand on le tourne, la nappe, le présentoir et les étages se replient dans le code et chaque rosette, baie et macaron se pose sur son carré."
       },
-      "books": {
-        "name": "Livres",
-        "line": "Des piles de livres sur une table de lecture ; les couvertures forment le code."
+      "flowers": {
+        "name": "Jardin fleuri",
+        "line": "Un jardin fleuri. Vu d’en haut, c’est un code tout simple : les carrés de chaque massif dans la couleur profonde de ses fleurs, les haies et la pelouse dans des verts profonds. En biais, les carrés pâlissent en dallage et le jardin s’y dresse : une bordure profonde qui s’incurve à l’arrière, pleine de hautes hampes de roses trémières, de delphiniums et de digitales, un massif rond avec un rosier tige au centre, un rosier tige plus petit de chaque côté du dallage dégagé à l’avant, des haies basses taillées, de l’herbe dans les coins et des papillons dans l’air, chaque fleur sortie de son propre carré. Rose, lilas ou coucher de soleil."
       },
-      "gifts": {
-        "name": "Cadeaux",
-        "line": "Des boîtes emballées sur du papier blanc ; les couvercles forment le code."
+      "lighthouse": {
+        "name": "Île au phare",
+        "line": "Un phare sur un îlot rocheux. Vu d’en haut à la verticale, c’est un code tout simple : les carrés sous l’îlot dans des tons de roche et de mousse, ceux de la mer en bleu profond. En biais, les carrés pâlissent en pierre sous une mer doucement agitée, et un phare rayé se dresse sur un îlot herbeux avec des buissons feuillus, des armérias maritimes, une maison de gardien et des rochers sur son rivage, un ponton en bois avec un petit voilier à son extrémité, et des bouées sur l’eau, dont une dans chacun de deux yeux de repère. Avec le mouvement activé, sa lumière tourne lentement, des mouettes tournoient et le bateau tangue. Quand on le tourne, la mer s’efface, l’îlot se replie dans le code et chaque bouée, buisson et fleur se pose sur son carré. Bandes rouges, bleu-vert ou corail."
+      },
+      "samosa": {
+        "name": "Plat de samosas",
+        "line": "Un plateau de samosas. Vu d’en haut à la verticale, c’est un code tout simple : les carrés sous les samosas dans un brun doré profond, les autres dans la couleur du plateau. En biais, les carrés pâlissent en pierre et un plateau en métal s’y dresse, avec quatre samosas dorés aux bords pincés sur un morceau de feuille de bananier, deux ouverts pour montrer la pomme de terre et les petits pois, des bols de chutney vert et de chutney de tamarin dans deux yeux de repère, des rondelles d’oignon, des piments verts et de la coriandre autour, et un peu de vapeur qui s’élève. Quand on le tourne, le plateau et les samosas se replient dans le code et chaque rondelle, piment et feuille se pose sur son carré."
+      },
+      "pizza": {
+        "name": "Pizza",
+        "line": "Une pizza sur sa planche, posée sur le comptoir d’une pizzeria, avec un four à bois rougeoyant derrière elle. Sa surface est le code, et tout y est pizza : les carrés sombres sont de la sauce tomate garnie de rondelles de pepperoni, de rondelles d’olives noires, de feuilles de basilic, de saucisse, de poivrons et d’oignon rouge ; les carrés clairs sont de la mozzarella fondue aux bulles brunies, des lamelles de champignon, des rondelles d’oignon, de la mozzarella fraîche et des gouttes d’huile. Chaque œil de repérage est un carré de pepperoni qui se chevauchent autour d’un anneau de mozzarella, avec au centre un tas d’olives noires ou une pile de pepperoni ; des lignes de rondelles d’olive les relient, et des rosaces de pepperoni marquent les petits carrés. Autour du code, la pizza se prolonge, avec d’autres garnitures, jusqu’à une croûte dorée et gonflée, brûlée par endroits, d’où monte de la vapeur. Autour d’elle, sur le comptoir, se tiennent une caisse de tomates et des tomates en grappe, un morceau de fromage, un bol d’olives, un sac de farine avec sa pelle, un pot de basilic, des flocons de piment, une roulette à pizza et du bois de chauffage, éclairés par le feu du four et par une fenêtre. Quand elle tourne, la vue s’élève jusqu’à surplomber le code à la verticale. Lumière du jour, de l’heure dorée ou de la nuit ; couleurs tomate, basilic ou truffe ; le fond détermine le comptoir, la planche et le mur."
+      },
+      "diwali": {
+        "name": "Lampes de Diwali",
+        "line": "Une place de ville illuminée pour Diwali. Son dessus est le code : les carrés sombres sont un sol de cour profond avec des lampes en argile, des lanternes, des bols en bronze de lampes sur l’eau, des margousiers, des arbustes en pot et des maisons sous des toits sombres, les carrés clairs un sol en grès pâle avec des rangoli pâles, des maisons claires, des étals de douceurs et des assiettes de sucreries. Chaque œil de repère est une haveli éclairée fenêtre par fenêtre autour d’une cour pâle, sous de petits dômes et un pavillon à dôme ; des lanternes et des murets bordés de lampes les relient, et des cercles de lampes entourent des supports de lampes à étages dans les petits carrés. Autour de la place, une vieille ville monte sur la colline : ruelles sinueuses, maisons aux fenêtres en arc, balcons, toits-terrasses, réservoirs d’eau et, de temps à autre, un pavillon à dôme, guirlandes de soucis au-dessus des portes, lanternes en papier, rangoli devant les portes et guirlandes lumineuses en travers de la rue. La nuit, des lanternes s’élèvent des toits et des feux d’artifice éclatent loin derrière. Quand on la tourne, la vue monte jusqu’à plonger droit sur le code. Lumière de nuit, de jour ou d’heure dorée ; couleurs kumkum, paon (une ville bleue) ou souci (une ville dorée)."
+      },
+      "bengaluru": {
+        "name": "Bengaluru",
+        "line": "Un jardin à la française vu d’en haut, dessiné avec les propres carrés du code dans une seule famille de couleurs, les carrés clairs formant sa pelouse, avec une serre en travers du milieu sous un dôme, quatre massifs de fleurs courbes et une allée circulaire autour, et des arbres en fleurs dans le parc à l’extérieur ; en biais, la serre se dresse comme une halle de verre et les arbres sur leurs troncs."
+      },
+      "backwaters": {
+        "name": "Backwaters du Kerala",
+        "line": "Un backwater du Kerala. Vu d’en haut à la verticale, c’est un code tout simple : les carrés sous le canal dans la couleur de son eau, les autres dans les verts des berges. En biais, les carrés pâlissent en pierre et un canal court entre deux berges vertes surélevées : une longue péniche sous son toit tressé avec une pirogue à côté, des feuilles de nénuphar et quelques fleurs de lotus près des berges, des cocotiers penchés au-dessus de l’eau, et une maison à toit de tuiles, des bananiers et des arbres feuillus sur la berge d’en face. Avec le mouvement activé, l’eau ondule et les palmiers se balancent. Quand on le tourne, les palmiers rétrécissent jusqu’à leur pied, les berges se replient et chaque feuille se pose sur son carré. Bleu-vert de mousson, bleu de lagune ou vert de rizière."
+      },
+      "bonsai": {
+        "name": "Bonsaï",
+        "line": "Un vieux bonsaï large dans un pot émaillé peu profond. Vu d’en haut, c’est un code tout simple : les carrés sous le pot et le feuillage dans la couleur du feuillage, les autres dans celle de la mousse. En biais, les carrés pâlissent en dallage et le pot s’y dresse, de la mousse sur sa terre et un tronc noueux qui s’en échappe en penchant, ses branches portant des plateaux plats de feuillage, chaque feuille sortie de son propre carré. Genévrier, érable rouge ou arbre en fleurs."
+      },
+      "biryani": {
+        "name": "Biryani",
+        "line": "Un biryani sur une natte tissée. Vu d’en haut, c’est un code ordinaire : les carrés sous la marmite en brun masala profond, les autres d’une teinte à peine différente. En biais, les carrés pâlissent jusqu’à la pierre et la natte repose dessus, avec un handi au milieu, son riz en dôme au-dessus du bord, des filaments de safran et de l’oignon frit, des morceaux de poulet, des moitiés d’œuf et de la menthe par-dessus, le couvercle posé contre lui, du raita et du salan dans les yeux de repérage latéraux, et sur la natte des rondelles d’oignon, des piments verts, de la cannelle et des feuilles de laurier, avec un peu de vapeur qui monte du riz. Quand le code pivote, la natte et la marmite se replient dans le code et chaque élément se pose sur son carré."
+      },
+      "dosa": {
+        "name": "Masala dosa",
+        "line": "Un masala dosa sur une planche en bois. Vu d’en haut, c’est un code ordinaire : les carrés le long du dosa en brun doré profond, les autres d’une teinte à peine différente. En biais, les carrés pâlissent jusqu’à la pierre et la planche repose dessus, avec un grand morceau de feuille de bananier, un long dosa doré roulé en travers dont les extrémités laissent voir la pomme de terre, deux vadas, du sambar dans un bol en acier dans l’œil de repérage du fond, des chutneys de tomate et de coco dans ceux des côtés, un verre de café filtre dans son dabara, et des feuilles de curry et des piments rouges séchés sur la feuille, avec un peu de vapeur qui monte. Quand le code pivote, la planche, la feuille et le dosa se replient dans le code et chaque feuille et chaque piment se pose sur son carré."
+      },
+      "chai": {
+        "name": "Chai",
+        "line": "Un chai sur une planche en bois. Vu d’en haut, c’est un code ordinaire : les carrés sous le service à thé en brun chai profond, les autres dans le bois de la planche. En biais, les carrés pâlissent jusqu’à la pierre et la planche repose dessus, avec un plateau rond en métal au milieu portant une petite bouilloire, deux kulhads en terre cuite remplis de chai et une assiette de biscuits ronds, un kulhad dans chaque œil de repérage latéral, et sur la planche de la cardamome, de la cannelle, des morceaux de sucre, des biscuits et des feuilles de thé, avec un peu de vapeur qui monte du chai. Quand le code pivote, la planche et le service à thé se replient dans le code et chaque biscuit, chaque gousse et chaque feuille se pose sur son carré."
+      },
+      "burger": {
+        "name": "Burger",
+        "line": "Un burger sur une planche en bois. Vu d’en haut, c’est un code ordinaire : les carrés sous le burger et les frites en brun grillé profond, les autres d’une teinte à peine différente. En biais, les carrés pâlissent jusqu’à la pierre et la planche repose dessus, avec un grand burger au milieu (un pain grillé, un steak saisi, une tranche de fromage qui déborde, de la tomate, une collerette de salade et un pain du dessus aux graines), un cornet de frites à côté, de la moutarde et du ketchup dans les yeux de repérage latéraux et une sauce dans celui du fond, et sur la planche des frites, des cornichons, des rondelles d’oignon, des tomates cerises et des feuilles de salade. Quand le code pivote, la planche et le burger se replient dans le code et chaque frite et chaque tranche se pose sur son carré."
+      },
+      "ramen": {
+        "name": "Ramen",
+        "line": "Un bol de ramen sur une planche en bois. Vu d’en haut, c’est un code ordinaire : les carrés sous le bol en brun bouillon profond, les autres d’une teinte à peine différente. En biais, les carrés pâlissent jusqu’à la pierre et la planche repose dessus, avec un bol profond au milieu : du bouillon avec un tas de nouilles, des moitiés d’œuf mollet, des tranches de porc et de kamaboko, de l’oignon nouveau et des légumes verts, deux feuilles d’algue au fond du bord et des baguettes posées en travers, une tasse de thé vert et un petit plat de sauce soja dans les yeux de repérage latéraux, une cuillère en céramique et une assiette de gyoza, avec un peu de vapeur qui monte du bouillon. Quand le code pivote, la planche et le bol se replient dans le code et chaque garniture se pose sur son carré."
+      },
+      "sweets": {
+        "name": "Thali de douceurs",
+        "line": "Un thali de douceurs indiennes sur un tissu imprimé. Vu d’en haut, c’est un code ordinaire : les carrés sous le thali un peu plus clairs et plus chauds que les autres. En biais, les carrés pâlissent jusqu’à la pierre et le tissu repose dessus, avec un thali en métal qui porte une pyramide de laddoos, des losanges de barfi à la feuille d’argent, un tas de spirales de jalebi et quelques pedas ; des gulab jamun et des rasgulla dans de petits bols dans les yeux de repérage latéraux et de la pistache hachée dans celui du fond, et des fleurs et des feuilles de souci sur le tissu. Quand le code pivote, le tissu et le thali se replient dans le code et chaque douceur et chaque fleur se pose sur son carré."
+      },
+      "holi": {
+        "name": "Couleurs de Holi",
+        "line": "Les couleurs de Holi dans une cour pavée. Vu d’en haut, c’est un code ordinaire : les carrés sous le plat dans la couleur profonde du thème, les autres d’une teinte à peine différente. En biais, les carrés pâlissent jusqu’à un pavage éclaboussé de couleurs lancées, et un large plat en laiton se dresse dessus, garni de poudre rose, jaune, verte, bleue, orange et violette, avec des bols en terre cuite remplis de poudre dans deux yeux de repérage, un pistolet à eau en laiton dans le troisième, des ballons d’eau et des pétales de rose et de souci au sol. Avec l’animation, de légers nuages de couleur s’élèvent des tas. Rose gulal, jaune soleil ou bleu-vert."
+      },
+      "eid": {
+        "name": "Lanternes de l’Aïd",
+        "line": "Une table de l’Aïd dressée parmi des lanternes lumineuses. Vu d’en haut, c’est un code ordinaire : les carrés sous la table dans la couleur profonde du thème, les autres d’une teinte à peine différente. En biais, les carrés pâlissent jusqu’au pavage couvert d’un tapis à motifs, et sur le tapis une table basse au plateau de laiton porte une assiette de dattes, une assiette de petites douceurs, des bols de sheer khurma et une cafetière, avec des coussins posés au sol de chaque côté. De hautes lanternes en laiton aux croissants découpés dans le verre se dressent dans les yeux de repérage latéraux, chacune avec deux petites à son pied ; une corde tendue entre elles porte de petites lanternes et des lumières en étoile, de petites lanternes ajourées d’étoiles entourent le tapis, et des tasses attendent sur un plateau dans l’œil du fond. Avec l’animation, les lanternes brillent et les lumières se balancent. Saphir, turquoise ou améthyste."
+      },
+      "pongal": {
+        "name": "Pot de Pongal",
+        "line": "Un pot de Pongal qui déborde dans une cour pavée. Vu d’en haut, c’est un code ordinaire : les carrés autour du pot dans la couleur profonde du thème, les autres d’une teinte à peine différente. En biais, les carrés pâlissent jusqu’au pavage orné d’un kolam tracé à la farine de riz autour d’un pot en terre cuite posé sur trois pierres de foyer au-dessus d’un petit feu, la mousse coulant le long de ses parois et des feuilles de curcuma nouées autour de son col. Des bottes de canne à sucre violette se dressent dans deux yeux de repérage, des soucis entourent le kolam, et à l’avant une feuille de bananier porte du pongal sucré, avec des noix de coco et des morceaux de canne à côté. Avec l’animation, le feu vacille et la vapeur monte. Terre cuite, curcuma ou vert feuille."
+      },
+      "onam": {
+        "name": "Tapis de fleurs d’Onam",
+        "line": "Un pookalam, le tapis de fleurs dressé pour Onam. Vu d’en haut, c’est un code ordinaire : à l’intérieur du tapis, chaque carré prend un ton profond de l’anneau de fleurs où il se trouve, les autres celui du sol. En biais, les carrés pâlissent jusqu’au pavage et le tapis devient un bas monticule de têtes de fleurs, anneau après anneau : des soucis autour d’une haute lampe en laiton à cinq petites flammes, puis une étoile de fleurs blanches, du rouge, du violet et un bord festonné de feuilles, chaque fleur sortie de son propre carré. Des bananiers se dressent dans un coin, des soucis sont enguirlandés autour des deux autres, des fleurs détachées jonchent le pavage et de temps en temps un pétale retombe en tournoyant. Souci, rouge chethi ou violet vadamalli."
+      },
+      "lunar": {
+        "name": "Nouvel An lunaire",
+        "line": "Une table du Nouvel An lunaire sous des lanternes en papier. Vu de dessus, c’est un code ordinaire : les carrés sous la table dans la couleur foncée du style, les autres dans une nuance à part. En biais, les carrés pâlissent en dallage avec un tapis rond rouge orné de pièces d’or et de nuages, et dessus une table en laque rouge avec un panier vapeur en bambou rempli de raviolis, une assiette de mandarines, une théière et des enveloppes rouges. Deux pruniers en fleurs se dressent dans les yeux de repère latéraux, avec des chapelets de pétards suspendus, de grandes lanternes rouges pendent à une cordelette entre eux, un bol de mandarines et de lingots d’or se trouve dans l’œil du fond, et de petites lanternes, des enveloppes, des oranges et des lingots sont éparpillés. Avec le mouvement, les lanternes brillent et se balancent et les fleurs tombent en voltigeant. Cramoisi, ambre ou jade."
+      },
+      "halloween": {
+        "name": "Citrouilles d’Halloween",
+        "line": "Un champ de citrouilles à Halloween. Vu de dessus, c’est un code ordinaire : les carrés sous le champ dans la couleur foncée du style, les autres dans une nuance à part. En biais, les carrés pâlissent en dallage avec un carré de terre sombre et de paille posé dessus, et dedans une grande citrouille parmi des citrouilles de toutes tailles, orange, crème et vertes, sans visage, avec des vrilles enroulées et de larges feuilles entre elles. Une botte de maïs séché se dresse dans un œil de repère latéral, une balle de foin avec des bougies et une citrouille dans l’autre, et un chaudron noir de potion verte dans l’œil du fond, entouré de petites citrouilles. Des bougies violettes, noires, orange et crème brûlent au bord du champ et des feuilles d’automne sont éparpillées. Avec le mouvement, les flammes vacillent, la potion fume, quelques chauves-souris passent au-dessus et les feuilles tombent en voltigeant. Citrouille, minuit ou mousse."
+      },
+      "wedding": {
+        "name": "Mandap de mariage",
+        "line": "Un mandap de mariage orné de fleurs. Vu de dessus, c’est un code ordinaire : les carrés sous le baldaquin dans la couleur foncée du style, les autres dans une nuance à part. En biais, les carrés pâlissent en dallage avec un tapis à motifs posé dessus, et sur lui se dresse un mandap : un baldaquin de tissu sur quatre poteaux en laiton enroulés d’œillets d’Inde, des guirlandes d’œillets d’Inde le long de ses arêtes, une bande festonnée ornée de feuilles de manguier sur son pourtour, des festons d’œillets d’Inde et de jasmin sur ses côtés avec des guirlandes qui pendent, et un jeune bananier attaché à chaque poteau. Dessous, deux sièges à coussins attendent derrière un plateau en laiton avec deux guirlandes de fleurs. Une grande lampe en laiton brûle dans un œil de repère latéral, des boîtes cadeaux se trouvent dans l’autre, un plat en laiton rempli d’œillets d’Inde est posé dans l’œil du fond, de petites lampes en laiton entourent le tapis, et des pétales de rose et des œillets d’Inde sont éparpillés. Avec le mouvement, les flammes vacillent et les pétales de rose tombent en voltigeant. Rose, souci, ou ivoire et or."
+      },
+      "balloons": {
+        "name": "Ballons de fête",
+        "line": "Des ballons de fête au-dessus d’une pile de cadeaux. Vu de face et de dessus, c’est un code ordinaire : les carrés autour des cadeaux dans la couleur foncée du style, ceux de la pelouse en vert foncé. En biais, les carrés pâlissent en pierre sous une pelouse douce bordée de hautes herbes, et une pile de cadeaux emballés avec rubans et nœuds se dresse au milieu, avec un gros bouquet de ballons brillants attaché dessus, de petits bouquets attachés à des cadeaux dans deux yeux de repère, d’autres cadeaux dans le troisième, et des confettis et des fleurs sur l’herbe. Avec le mouvement, les ballons se balancent doucement au bout de leurs rubans. Pendant la rotation, les ballons s’enfoncent dans les cadeaux, la pelouse et les cadeaux se replient dans le code et chaque confetti se pose sur son carré. Couleurs bonbon, océan ou agrumes."
+      },
+      "monsoon": {
+        "name": "Mousson",
+        "line": "Un arbre à pluie pendant la mousson. Vu de dessus, c’est un code ordinaire : les carrés sous la couronne dans son vert foncé détrempé, les autres dans le ton du sol mouillé. En biais, les carrés pâlissent en dallage mouillé et l’arbre se dresse dessus : une couronne large, basse, en forme de parasol, de petites feuilles sombres sur un tronc sombre, chaque feuille sortie de son propre carré, des bananiers sous son côté ouvert, une herbe luxuriante le long des bords et des flaques sur le dallage, avec un bateau en papier sur l’une d’elles. La pluie tombe, des ronds s’étendent sur les flaques et une brume basse passe. Vert pluie, émeraude ou ardoise."
+      },
+      "beach": {
+        "name": "Plage d’été",
+        "line": "Une plage d’été au bord d’une mer calme. Vu de face et de dessus, c’est un code ordinaire : les carrés sous le sable dans la couleur foncée du style, ceux de la mer en bleu foncé. En biais, un sable doux le recouvre, s’élevant en dunes herbeuses sur deux bords et descendant vers l’eau sur le troisième : un parasol rayé penche sur une serviette rayée avec un transat à côté, un château de sable à quatre tours de seau et un donjon se dresse dans ses petits douves avec un seau et une pelle à côté, une planche de surf orange est plantée dans le sable, un ballon de plage est posé près de la serviette, des traces de pas remontent de l’eau et deux palmiers se penchent depuis les dunes. Des coquillages et des étoiles de mer parsèment le sable, des arbustes, des plantes épineuses, de l’herbe et des fleurs couvrent les dunes, un ballon de plage se trouve dans l’œil de repère sur les dunes et une bouée flotte dans chacun des deux yeux dans la mer. Avec le mouvement, les vagues roulent, l’écume remonte sur le sable puis redescend, les palmiers se balancent et des mouettes tournent au-dessus de l’eau. Pendant la rotation, la mer s’efface, la plage se replie dans le code et chaque coquillage, étoile de mer, ballon, bouée, feuille et fleur se pose sur son carré. Couleurs lagon, corail ou grands fonds."
+      },
+      "sunflower": {
+        "name": "Champ de tournesols",
+        "line": "Un champ de grands tournesols. Vu de face et de dessus, c’est un code ordinaire dans la couleur foncée du style. En biais, le champ s’élève au-dessus : des rangées de tournesols sur des tiges vertes avec de larges feuilles retombantes, leurs grosses têtes, un cercle de pétales autour d’un disque brun de graines en spirales, tournées vers vous et plus hautes à l’arrière, au-dessus d’une terre sombre en rangs avec de l’herbe entre eux. Une clôture rustique longe les deux bords proches avec des fleurs sauvages dans l’herbe, une ruche en paille se dresse dans un œil de repère et des buissons feuillus remplissent les deux autres. Avec le mouvement, les têtes se tournent un peu et des abeilles bourdonnent au-dessus du champ. Pendant la rotation, le champ se replie dans le code et chaque feuille, chaque fleur et la ruche se posent sur leurs carrés. Couleurs prairie, or ou ciel."
+      },
+      "lotus": {
+        "name": "Étang de lotus",
+        "line": "Un étang de lotus paisible. Vu de face et de dessus, c’est un code ordinaire dans la couleur foncée du style. En biais, l’étang s’étend au-dessus, entouré de berges herbeuses qui s’élargissent en roselières sur les deux bords éloignés : des fleurs de lotus s’ouvrent sur de hautes tiges, pâles à la base et colorées à la pointe autour d’un cœur jaune, avec quelques boutons fermés, de larges feuilles plates et des feuilles rondes dressées hors de l’eau, une grenouille est assise sur une feuille et des carpes koï nagent juste sous la surface. Des massettes, des pierres moussues, des buissons, de l’herbe et des fleurs sauvages bordent les berges, de plus petites feuilles flottent sur les carrés, certaines avec une fleur, et un lotus en fleur flotte sur une feuille dans chaque œil de repère. Avec le mouvement, l’eau ondule, les koï nagent et des libellules filent au-dessus de l’étang. Pendant la rotation, l’eau s’efface, les berges et les plantes se replient dans le code et chaque feuille se pose sur son carré. Couleurs sarcelle, jade ou crépuscule."
+      },
+      "cactus": {
+        "name": "Jardin de cactus",
+        "line": "Un large bol en terre cuite rempli de cactus sur un dallage sableux. Vu de dessus, c’est un code ordinaire : les carrés à l’intérieur du bol dans le vert foncé des cactus, ceux sous son rebord dans la couleur du bol, les autres dans le brun foncé du sable. En biais, les carrés pâlissent en dallage couleur sable et le bol se dresse dessus : une haute colonne côtelée à deux bras, une plus petite à côté, un cactus tonneau rond couronné de fleurs et un figuier de Barbarie aux raquettes plates avec des fleurs sur les raquettes du haut, des cailloux sur le gravier, de petites rosettes et de l’herbe sèche autour. Désert, sauge ou coucher de soleil."
+      },
+      "banyan": {
+        "name": "Banian",
+        "line": "Un grand banian. Vu d’en haut, c’est un code ordinaire : les carrés sous sa couronne ont la couleur des feuilles, les autres celle du sol. En perspective, les carrés pâlissent en dallage et l’arbre se dresse dessus : une couronne très large et basse de grandes feuilles sur un tronc épais, de fines racines aériennes qui pendent en courbes douces, quelques-unes touchant le sol comme de nouveaux troncs, chaque feuille surgie de son propre carré."
+      },
+      "rajasthan": {
+        "name": "Fort de colline du Rajasthan",
+        "line": "Un fort de colline imaginaire du Rajasthan. Vu d’en haut, c’est un code ordinaire : les carrés sous la colline ont la couleur de la pierre du fort, les autres la terre d’ombre du désert. En perspective, les carrés pâlissent en pierre sous un sable ridé par le vent, et une colline rocheuse s’élève sur deux niveaux : un mur de grès doré court autour de son sommet avec des bastions ronds, des merlons arqués et un corps de garde, des marches descendent depuis la porte, et un palais se dresse à l’intérieur avec des rangées de petites fenêtres, des balcons et des kiosques à dôme. Un bassin à degrés se trouve au pied, des chameaux aux selles rouges passent, et des arbres épineux, des arbustes et des pierres se dressent sur le sable. Quand il tourne, les chameaux rétrécissent jusque dans leurs pieds, la colline et le fort s’aplatissent et chaque arbuste, pierre et feuille se pose sur son carré. Grès, pierre rose, ou palais lavé de bleu."
+      },
+      "kashmir": {
+        "name": "Chinars du Cachemire",
+        "line": "Deux vieux chinars en automne. Vu d’en haut, c’est un code ordinaire : les carrés sous les couronnes ont la couleur des feuilles, les autres celle du sol. En perspective, les carrés pâlissent en dallage et les arbres se dressent dessus côte à côte : de larges couronnes en dôme de feuilles à cinq lobes sur des troncs clairs et tachetés, le dallage couvert de feuilles tombées, de l’herbe sur les bords et, de temps à autre, une feuille qui descend en tournoyant, chaque feuille des couronnes surgie de son propre carré. Safran, rouge profond de l’aube, ou vert d’été."
+      },
+      "goa": {
+        "name": "Plage de Goa",
+        "line": "Une plage de Goa. Vu d’en haut, c’est un code ordinaire : les carrés sous la mer ont la couleur de la mer, les autres le brun du sable. En perspective, les carrés pâlissent en pierre, le sable clair s’étend à l’arrière et la mer à l’avant, avec une ligne d’écume blanche en courbe et des hauts-fonds plus pâles entre les deux. Un bateau de pêche en bois avec son flotteur de balancier repose dans les hauts-fonds, une petite pirogue flotte plus au large et des rochers sombres se dressent sur la droite ; sur le sable se trouvent une paillote, des parasols rayés au-dessus de deux transats et des cocotiers penchés vers l’eau, avec des coquillages au bord de l’eau et de l’herbe de plage à l’arrière. Avec le mouvement, la mer ondule, l’écume monte et redescend, une vague arrive et les palmiers se balancent. Quand il tourne, les palmiers et les parasols rétrécissent jusque dans leurs pieds, la plage, la paillote et les bateaux s’aplatissent et chaque coquillage, pierre et touffe se pose sur son carré. Bleu mer, lagon, ou vert palmier."
+      },
+      "gujarat": {
+        "name": "Puits à degrés, Gujarat",
+        "line": "Un puits à degrés du Gujarat. Vu d’en haut, c’est un code ordinaire : les carrés au-dessus du puits ont la couleur de sa pierre, les autres le vert du champ. En perspective, les carrés pâlissent en pierre sous un champ herbeux surélevé, et le puits y est creusé, carré dans le carré, en degrés de pierre claire jusqu’à l’eau verte, avec de petits escaliers en zigzag sur ses côtés, un parapet bas autour de son ouverture et un kiosque à dôme à chaque angle ; un sentier battu traverse l’herbe jusqu’à lui. D’un côté, un dais de tissu brodé et orné de petits miroirs ronds se dresse sur quatre poteaux au-dessus d’un tapis rayé avec des pots en laiton et des bobines de fil de cerf-volant, et des cerfs-volants volent à l’arrière au bout de longs fils, avec deux margousiers, des buissons de bougainvillées et de l’herbe alentour. Avec le mouvement, les cerfs-volants se balancent au bout de leurs fils et l’eau ondule. Quand il tourne, les cerfs-volants rétrécissent le long de leurs fils, le champ, le puits et le dais s’aplatissent et chaque touffe, buisson et feuille se pose sur son carré. Grès avec dais rouge, indigo, ou rose."
+      },
+      "tamil-nadu": {
+        "name": "Kolam et bassin du Tamil Nadu",
+        "line": "Une maison et un bassin du Tamil Nadu. Vu d’en haut, c’est un code ordinaire : les carrés sous le kolam ont sa couleur, les autres celle du sol. En perspective, les carrés pâlissent en pierre sous une terre rouge balayée, sur laquelle repose un kolam carré de farine de riz blanche en boucles autour d’une grille de points, avec une bande colorée sur son bord et un lotus à chaque angle ; un bassin carré de granit clair se trouve en son milieu, creusé en degrés jusqu’à l’eau verte, avec des pots en laiton sur son bord. Derrière, la façade d’une maison chettinad : une véranda surélevée sur une rangée de piliers sombres sous un toit de tuiles en pente, la maison derrière lavée de la couleur du style, avec une porte sculptée et des fenêtres à volets sous un toit de tuiles à quatre pans. Des bananiers et des cocotiers se dressent sur les côtés, des soucis couvrent le kolam et l’herbe pousse sur les bords. Avec le mouvement, l’eau ondule et les palmiers se balancent. Quand il tourne, les palmiers et les bananiers rétrécissent jusque dans leurs pieds, le bassin et la maison s’aplatissent et chaque fleur et touffe se pose sur son carré. Terre rouge, indigo, ou feuille de bananier."
+      },
+      "punjab": {
+        "name": "Champs de moutarde du Pendjab",
+        "line": "Une ferme du Pendjab en pleine saison de la moutarde. Vu d’en haut, c’est un code ordinaire : les carrés sous les champs ont la couleur du style, les autres le vert des chemins. En perspective, les carrés pâlissent en terre labourée en sillons, et la moutarde en fleur s’y dresse en rangs, des têtes jaunes sur des tiges vertes ; un puits rond en brique, avec un balancier sur deux poteaux et un seau, se dresse parmi elles, son eau s’écoulant dans un canal bordé de brique. Un tracteur rouge se tient dans une clairière, un lit de cordes couvert d’un tissu phulkari brodé se trouve près de trois meules de foin, et un arbre pousse à l’arrière. Avec le mouvement, la moutarde ondule et l’eau frémit. Quand il tourne, la moutarde rétrécit jusque dans ses pieds, le puits, le tracteur, les meules et le lit s’aplatissent, la terre et l’eau s’effacent et chaque touffe, pierre et feuille se pose sur son carré. Terre, indigo, ou rose phulkari."
+      },
+      "sikkim-tea": {
+        "name": "Colline à thé du Sikkim",
+        "line": "Un jardin de thé sur une colline. Vu d’en haut, c’est un code ordinaire : les carrés sous les rangs de thé ont le vert profond du thé, les autres celui de la terre. En perspective, les carrés pâlissent en dallage et la colline se dresse dessus : des terrasses de terre qui l’entourent en montant, chacune plantée d’un rang de théiers taillés, des marches de pierre qui montent tout droit sur son devant, de grands arbres d’ombrage au sommet et de chaque côté, et une légère brume qui flotte au-dessus, chaque feuille surgie de son propre carré. Vert thé, bleu brume ou rhododendrons en fleur."
+      },
+      "himachal": {
+        "name": "Sapins de l’Himachal",
+        "line": "Un bouquet de sapins sur un versant de montagne. Vu d’en haut, c’est un code ordinaire : les carrés sous les sapins ont le vert profond de leurs aiguilles, les autres celui de la prairie. En perspective, les carrés pâlissent en dallage et le versant s’élève depuis eux vers l’arrière, avec de grands sapins de plusieurs tailles, les plus hauts derrière, des rochers gris et de l’herbe sur la prairie, chaque brin d’aiguilles surgi de son propre carré. Vert pin en été, neige sur le versant et sur les étages des sapins, ou prairie d’automne dorée."
+      },
+      "delhi": {
+        "name": "Jardin de Delhi",
+        "line": "Un jardin à la française vu d’en haut comme un plan, dessiné avec les propres carrés du code dans une même famille de couleurs, les carrés clairs figurant la pelouse pâle : deux canaux d’eau se croisent au niveau d’un bassin carré et découpent la pelouse en quatre à l’intérieur d’un mur de pierre rouge, avec des parterres de fleurs, une porte de fort flanquée d’une tourelle à chaque extrémité dans le mur du fond, une haute tour cannelée dans un quartier et un cyclo-pousse à l’extérieur ; en perspective, la porte se dresse au-dessus de son arche ouverte, la tour s’élève en trois étages et des cyprès bordent les pelouses."
+      },
+      "west-bengal": {
+        "name": "Cour du Bengale",
+        "line": "Une cour bengalie. Vue de dessus, c’est un code simple : les carrés sous le sol rond dans la couleur du style, les autres dans celle du fond. En perspective, c’est une cour herbeuse, et un sol rond rouge, surélevé d’une marche en son milieu, porte une alpana blanche : un lotus en son cœur, une couronne de feuilles pointues avec des volutes entre elles, un bord festonné et une bande de la couleur du style. Derrière se dresse une hutte en terre, crème au-dessus d’un soubassement rouge, sa porte et ses volets dans la couleur du style, avec une véranda en bambou sous un toit de tuiles qui s’incurve vers le faîte et retombe aux angles, et des pots en argile sur son socle. Sur le côté, un petit étang avec des marches de brique qui y descendent contient des feuilles de lotus, des lotus roses et trois canards blancs, un cocotier penché au-dessus ; des bananiers, deux arbres, des buissons d’hibiscus et de l’herbe poussent alentour. Le long du bord proche, un tramway jaune de deux voitures se tient sur sa voie, sous son fil. Avec l’animation activée, le tramway roule sur sa voie, aller et retour, les canards nagent autour de l’étang, l’eau ondule et le cocotier se balance. Au fil de la rotation, le cocotier, les bananiers et les arbres se rétractent dans leur pied, le sol, la hutte, les marches et le tramway s’aplatissent, l’herbe, la peinture et l’eau s’estompent, et chaque feuille de lotus, fleur, buisson, touffe et feuille se pose sur son carré. Vert cour, indigo ou bleu-vert étang."
+      },
+      "mumbai": {
+        "name": "Front de mer de Mumbai",
+        "line": "Une baie vue du dessus, dessinée avec les propres carrés du code dans une même famille de couleurs, les carrés clairs figurant une eau pâle : la mer occupe le coin proche, une promenade couleur sable l’entoure en courbe avec un chapelet de lampadaires, puis une route avec un taxi noir au toit jaune, des immeubles pastel en arc derrière, une porte monumentale en pierre sur son quai dans l’eau et un train de banlieue sur sa voie le long du bord éloigné ; en perspective, les immeubles s’étagent jusqu’à une ailette centrale, la porte se dresse au-dessus de son arche ouverte et les lampadaires se tiennent sur leurs poteaux."
+      },
+      "jaipur": {
+        "name": "Façade du palais de Jaipur",
+        "line": "Une façade de palais rose aux nombreuses petites fenêtres, vue du dessus comme un tableau, dessinée avec les propres carrés du code dans une même famille de couleurs, les carrés clairs étant d’un rose pâle : cinq étages, chacun plus étroit que celui du dessous, une petite fenêtre dans chaque travée et un dôme doré sur le dernier, une étoffe imprimée devant, des cerfs-volants en papier éparpillés dans le ciel et des fleurs imprimées au bloc sur le sol ; en perspective, les étages s’échelonnent l’un derrière l’autre jusqu’au couronnement."
+      },
+      "paris": {
+        "name": "Jardin de Paris",
+        "line": "Une tour à treillis de fer vue du dessus comme son plan, dessinée avec les propres carrés du code dans une même famille de couleurs : quatre pieds partant des angles vers deux plateformes et la pointe de la flèche, sur un jardin à la française circulaire de quatre pelouses entre des allées de gravier, entouré de platanes aux couleurs dorées de l’automne, avec une table de café et deux chaises ; en perspective, la tour se dresse haut sur ses quatre pieds et les arbres sur leurs troncs."
+      },
+      "new-york": {
+        "name": "Pâté de maisons de New York",
+        "line": "Un pâté de maisons vu du dessus, dessiné avec les propres carrés du code dans une même famille de couleurs : un parc vert avec un étang au milieu et des tours tout autour, dont les retraits apparaissent comme des carrés dans des carrés, en pierre calcaire, brique rose et acier bleu, avec des maisons de brique plus basses, un château d’eau en bois sur un toit et un taxi jaune dans la rue ; en perspective, les tours s’élèvent étage par étage et le château d’eau se dresse sur ses pieds."
+      },
+      "tokyo": {
+        "name": "Jardin de Tokyo",
+        "line": "Une pagode rouge vue du dessus, dessinée avec les propres carrés du code dans une même famille de couleurs : ses cinq toits en carrés emboîtés les uns dans les autres, avec quatre arêtes qui montent vers une pointe dorée, sur un jardin de mousse circulaire parmi des arbres en fleurs, avec des pas japonais jusqu’à sa porte et un train à grande vitesse blanc sur un viaduc le long du bord proche ; en perspective, la pagode s’élève niveau par niveau, chaque étage blanc sous son toit rouge."
+      },
+      "london": {
+        "name": "Fleuve de Londres",
+        "line": "Une tour d’horloge au bord d’un fleuve, vue du dessus, dessinée avec les propres carrés du code dans une même famille de couleurs : le toit carré de la tour et sa pointe dorée au bout d’une longue salle sur la rive pavée, un pont sur le fleuve avec un bus rouge à impériale, une cabine téléphonique rouge, des arbres sur la pelouse lointaine et des gouttes de pluie sur le sol tout autour ; en perspective, la tour s’élève avec son cadran tourné vers vous et le bus roule sur le pont, porté par ses piles."
+      },
+      "carousel": {
+        "name": "Manège",
+        "line": "Un manège de fête foraine sur une pelouse. Vu de dessus, c’est un code simple : les carrés sous le manège dans la couleur foncée du style, ceux de la pelouse dans un vert foncé. En perspective, les carrés pâlissent en pierre sous une pelouse douce bordée de hautes herbes et de fleurs, et un manège se dresse sur une plateforme ronde en planches de bois : un auvent rayé au bord festonné et une couronne de lumières sur son pourtour, sur un mât doré tourné et un tambour à panneaux, avec six chevaux peints sur des barres torsadées, et un buisson rond taillé dans chaque œil du repère. Avec l’animation activée, le manège tourne lentement, les chevaux montent et descendent et les lumières se poursuivent en rond. Au fil de la rotation, le manège s’aplatit dans le code et chaque feuille et chaque fleur se pose sur son carré. Couleurs rubis, lagon ou prune."
+      },
+      "hot-air-balloons": {
+        "name": "Montgolfières",
+        "line": "Trois montgolfières au-dessus d’une mosaïque de champs. Vu de dessus, c’est un code simple : les carrés sous les montgolfières dans la couleur foncée du style, ceux des champs dans un vert foncé. En perspective, le code est une douce mosaïque vallonnée de prairie, pâturage, blé, terre labourée, rangs de cultures et lavande séparés par des haies, avec des arbres ronds aux coins des champs, des moutons dans les pâturages, des bottes de foin sur le chaume et dans deux yeux du repère, et de hautes herbes et des fleurs sur le pourtour ; au-dessus flottent trois montgolfières à motifs, chacune avec sa nacelle en osier suspendue à ses cordes. Avec l’animation activée, les montgolfières s’élèvent et dérivent un peu, et leurs brûleurs vacillent. Au fil de la rotation, les montgolfières rapetissent jusqu’à disparaître, les champs s’aplatissent dans le code et chaque feuille, mouton et botte se pose sur son carré. Couleurs ciel, aube ou moisson."
+      },
+      "castle": {
+        "name": "Château",
+        "line": "Trois châteaux sur une île flottant au-dessus des nuages. Son sommet est le code : les carrés foncés forment une pelouse sombre avec des pins, des chênes, des haies, des rochers, des étangs et des maisons sous des toits sombres, les carrés clairs des chemins pâles et une prairie avec des chaumières claires, des arbres en fleurs, des moutons, des étals de marché et des moulins à vent. Le terrain s’élève en terrasses vers l’arrière, et chaque œil du repère est un château dans des douves pâles : des murs sombres à créneaux, quatre tours d’angle et un donjon sous une haute flèche. Des remparts relient les châteaux et des jardins de haies remplissent les petits carrés. Sous l’île pend une falaise en strates avec des vignes et des cristaux lumineux, trois cascades se déversent de son bord, et des ballons, des oiseaux et de petits rochers flottants dérivent autour. Avec l’animation activée, les feuilles se balancent, les moulins tournent et l’eau tombe. Au fil de la rotation, la vue s’élève jusqu’à plonger directement sur le code. Lumière du jour, de l’heure dorée ou de la nuit ; couleurs royales, rose ou bleu-vert."
+      },
+      "rocket": {
+        "name": "Fusée",
+        "line": "Une fusée trapue sur son pas de tir, dans une prairie. Vue de dessus, c’est un code tout simple : les carrés sous le pas de tir prennent la couleur foncée du style, ceux de la prairie un vert profond. En perspective, une fusée ronde se dresse sur ses ailerons, sur un pas de tir rond en béton : un corps crème avec une pointe, des ailerons et une bande colorés, deux hublots ronds aux cadres dorés et une tuyère sombre, à côté d’une tour en treillis dont deux bras la rejoignent, avec un feu au sommet, de doux nuages de vapeur autour de sa base. Une route de service mène jusqu’au bord, des arbres ronds se dressent dans la prairie, des réservoirs de carburant occupent deux yeux de repérage et un buisson le troisième, et de hautes herbes et des fleurs bordent le tout. Ni noms, ni logos, ni drapeaux. Avec le mouvement activé, la vapeur gonfle et dérive, le feu de la tour clignote, et des étoiles et des planètes sur des tiges entourent la prairie en se balançant. Quand la scène pivote, les étoiles et les planètes disparaissent, la fusée, la tour et le pas de tir se replient dans le code, et chaque feuille, chaque fleur et chaque réservoir se pose sur son carré. Couleurs nuit, mars ou nébuleuse."
+      },
+      "treasure-island": {
+        "name": "Île au trésor",
+        "line": "Une petite île imaginaire dans une mer paisible. Vue de dessus, c’est un code tout simple : les carrés sous l’île dans des bruns sableux chauds, ceux de la mer dans la couleur foncée du style. En perspective, les carrés pâlissent sous l’eau et une île de sable en émerge, avec un centre verdoyant : quatre palmiers penchés, de larges feuilles et des buissons ronds, un coffre au trésor ouvert débordant de pièces d’or, de gemmes et de perles au bord de l’herbe, avec des pièces répandues sur le sable, une pelle plantée dans un tas de sable près d’un trou frais, une barque tirée sur la plage avec ses rames à l’intérieur et un chemin sinueux de pas japonais de la barque jusqu’au coffre. Des rochers entourent le rivage, un petit banc de sable avec son propre palmier occupe un œil de repérage, un tonneau flotte dans chacun des deux autres, et des coquillages et des étoiles de mer parsèment le sable. Avec le mouvement activé, les vagues roulent, les palmiers se balancent et les mouettes tournoient. Quand la scène pivote, la mer s’efface, l’île se replie dans le code et chaque coquillage, étoile de mer, tonneau, feuille et fleur se pose sur son carré. Couleurs lagon, océan ou coucher de soleil."
+      },
+      "seasons": {
+        "name": "Quatre saisons",
+        "line": "Un arbre au fil de l’année. Vu de dessus, c’est un code tout simple : les carrés sous la couronne prennent la couleur de la couronne, les autres celle du sol. En perspective, les carrés pâlissent en dallage et l’arbre s’y dresse, sa couronne faite de petites feuilles qui s’élèvent de leurs propres carrés, avec de l’herbe le long des bords. Le printemps est en fleurs, l’été est vert, l’automne vire sous la pluie et l’hiver est un sapin avec des ornements, des guirlandes lumineuses et de la neige."
       }
+    },
+    "editor": {
+      "tabsLabel": "Réglages de la scène",
+      "tabs": {
+        "link": "Lien",
+        "scene": "Scène",
+        "style": "Style"
+      },
+      "scansOpen": "Le scan ouvre {host}",
+      "shuffle": "Aléatoire",
+      "combinations": "{count, number} combinaisons",
+      "seeCode": "Voir le code",
+      "backToEditor": "Éditeur de QR code",
+      "colour": "Couleur",
+      "light": "Lumière",
+      "frame": "Cadre",
+      "sky": "Dans l’air",
+      "backdrop": "Arrière-plan",
+      "lights": {
+        "day": "Jour",
+        "golden": "Heure dorée",
+        "night": "Nuit"
+      },
+      "skies": {
+        "none": "Rien",
+        "snow": "Neige",
+        "petals": "Pétales",
+        "leaves": "Feuilles",
+        "fireflies": "Lucioles"
+      },
+      "backdrops": {
+        "paper": "Papier",
+        "mist": "Brume",
+        "blush": "Rose pâle",
+        "sage": "Sauge",
+        "dusk": "Crépuscule",
+        "night": "Nuit"
+      },
+      "colours": {
+        "village": {
+          "mixed": "Mixte",
+          "slate": "Ardoise",
+          "terracotta": "Terre cuite",
+          "forest": "Forêt",
+          "midnight": "Minuit",
+          "heather": "Bruyère"
+        },
+        "cake": {
+          "chocolate": "Chocolat",
+          "berry": "Baies",
+          "blueberry": "Myrtille",
+          "pistachio": "Pistache",
+          "caramel": "Caramel",
+          "plum": "Prune"
+        },
+        "flowers": {
+          "rose": "Rose",
+          "lilac": "Lilas",
+          "sunset": "Coucher de soleil"
+        },
+        "lighthouse": {
+          "classic": "Classique",
+          "teal": "Sarcelle",
+          "navy": "Marine",
+          "sunset": "Coucher de soleil",
+          "sage": "Sauge",
+          "storm": "Orage"
+        },
+        "samosa": {
+          "brass": "Laiton",
+          "chutney": "Chutney",
+          "tamarind": "Tamarin",
+          "indigo": "Indigo",
+          "masala": "Masala",
+          "plum": "Prune"
+        },
+        "pizza": {
+          "tomato": "Tomate",
+          "basil": "Basilic",
+          "paprika": "Paprika",
+          "beet": "Betterave",
+          "truffle": "Truffe",
+          "charcoal": "Charbon"
+        },
+        "diwali": {
+          "kumkum": "Kumkum",
+          "peacock": "Paon",
+          "marigold": "Souci",
+          "jewel": "Joyau",
+          "indigo": "Indigo",
+          "emerald": "Émeraude"
+        },
+        "bengaluru": {
+          "raintree": "Vert samanea",
+          "gulmohar": "Rouge gulmohar",
+          "jacaranda": "Jacaranda",
+          "tabebuia": "Trompette rose",
+          "lake": "Lac",
+          "dusk": "Crépuscule"
+        },
+        "backwaters": {
+          "monsoon": "Mousson",
+          "paddy": "Vert rizière",
+          "lagoon": "Lagune",
+          "lotus": "Rose lotus",
+          "dusk": "Crépuscule",
+          "coir": "Coco"
+        },
+        "bonsai": {
+          "juniper": "Genévrier",
+          "maple": "Rouge érable",
+          "blossom": "Rose fleur"
+        },
+        "biryani": {
+          "saffron": "Safran",
+          "mint": "Menthe",
+          "masala": "Masala",
+          "kokum": "Kokum",
+          "clove": "Girofle",
+          "coal": "Braise"
+        },
+        "dosa": {
+          "ghee": "Ghee grillé",
+          "leaf": "Feuille de bananier",
+          "chilli": "Piment rouge",
+          "coffee": "Café filtre",
+          "tamarind": "Tamarin",
+          "steel": "Acier"
+        },
+        "chai": {
+          "masala": "Masala",
+          "elaichi": "Cardamome",
+          "kulhad": "Tasse en argile",
+          "monsoon": "Mousson",
+          "rose": "Rose",
+          "coal": "Braise"
+        },
+        "burger": {
+          "classic": "Classique",
+          "garden": "Jardin",
+          "ketchup": "Ketchup",
+          "smoky": "Fumé",
+          "mustard": "Moutarde",
+          "berry": "Baie"
+        },
+        "ramen": {
+          "shoyu": "Shoyu",
+          "miso": "Miso",
+          "matcha": "Matcha",
+          "spicy": "Épicé",
+          "beni": "Gingembre mariné",
+          "kuro": "Ail noir"
+        },
+        "sweets": {
+          "kesar": "Safran",
+          "pista": "Pistache",
+          "rose": "Rose",
+          "chocolate": "Chocolat",
+          "jamun": "Jamun",
+          "midnight": "Minuit"
+        },
+        "holi": {
+          "gulal": "Gulal",
+          "sunshine": "Soleil",
+          "teal": "Sarcelle",
+          "violet": "Violet",
+          "indigo": "Indigo",
+          "leaf": "Feuille"
+        },
+        "eid": {
+          "sapphire": "Saphir",
+          "turquoise": "Turquoise",
+          "amethyst": "Améthyste",
+          "rose": "Rose",
+          "bronze": "Bronze",
+          "slate": "Ardoise"
+        },
+        "pongal": {
+          "terracotta": "Terre cuite",
+          "turmeric": "Curcuma",
+          "leaf": "Vert feuille",
+          "kumkum": "Rouge kumkum",
+          "cane": "Canne à sucre",
+          "indigo": "Indigo"
+        },
+        "onam": {
+          "marigold": "Souci",
+          "chethi": "Rouge chethi",
+          "leaf": "Vert feuille",
+          "vadamalli": "Violet vadamalli",
+          "lotus": "Rose lotus",
+          "peacock": "Paon"
+        },
+        "lunar": {
+          "crimson": "Carmin",
+          "amber": "Ambre",
+          "jade": "Jade",
+          "plum": "Prune",
+          "indigo": "Indigo",
+          "rosewood": "Palissandre"
+        },
+        "halloween": {
+          "pumpkin": "Citrouille",
+          "midnight": "Minuit",
+          "moss": "Mousse",
+          "blood": "Sang",
+          "plum": "Prune",
+          "ink": "Encre"
+        },
+        "wedding": {
+          "rose": "Rose",
+          "marigold": "Souci",
+          "ivory": "Ivoire et or",
+          "peacock": "Paon",
+          "emerald": "Émeraude",
+          "plum": "Prune"
+        },
+        "balloons": {
+          "candy": "Bonbon",
+          "ocean": "Océan",
+          "citrus": "Agrume",
+          "grape": "Raisin",
+          "mint": "Menthe",
+          "midnight": "Minuit"
+        },
+        "monsoon": {
+          "emerald": "Émeraude",
+          "indigo": "Indigo",
+          "slate": "Ardoise",
+          "plum": "Prune",
+          "rain": "Pluie",
+          "dusk": "Crépuscule"
+        },
+        "beach": {
+          "lagoon": "Lagon",
+          "coral": "Corail",
+          "sunset": "Couchant",
+          "palm": "Palmier",
+          "deep": "Mer profonde",
+          "dusk": "Crépuscule"
+        },
+        "sunflower": {
+          "gold": "Or",
+          "flame": "Flamme",
+          "cocoa": "Cacao",
+          "meadow": "Prairie",
+          "sky": "Ciel",
+          "dusk": "Crépuscule"
+        },
+        "lotus": {
+          "teal": "Sarcelle",
+          "jade": "Jade",
+          "lagoon": "Lagon",
+          "dusk": "Crépuscule",
+          "moss": "Mousse",
+          "ink": "Encre"
+        },
+        "cactus": {
+          "sage": "Sauge",
+          "sunset": "Coucher",
+          "desert": "Désert"
+        },
+        "banyan": {
+          "forest": "Forêt",
+          "olive": "Olive",
+          "rust": "Rouille"
+        },
+        "rajasthan": {
+          "sandstone": "Grès",
+          "rose": "Ville rose",
+          "indigo": "Ville bleue",
+          "saffron": "Safran",
+          "emerald": "Émeraude",
+          "dusk": "Crépuscule"
+        },
+        "kashmir": {
+          "lake": "Bleu lac",
+          "dawn": "Aube",
+          "pine": "Pin",
+          "saffron": "Safran",
+          "dusk": "Crépuscule",
+          "teal": "Sarcelle",
+          "summer": "Vert d’été"
+        },
+        "goa": {
+          "sea": "Bleu mer",
+          "sunset": "Coucher",
+          "palm": "Vert palmier",
+          "coral": "Corail",
+          "night": "Nuit",
+          "lagoon": "Lagon"
+        },
+        "gujarat": {
+          "sandstone": "Grès",
+          "indigo": "Indigo",
+          "rose": "Rose",
+          "emerald": "Émeraude",
+          "saffron": "Safran",
+          "dusk": "Crépuscule"
+        },
+        "tamil-nadu": {
+          "earth": "Terre rouge",
+          "indigo": "Indigo",
+          "leaf": "Feuille banane",
+          "plum": "Prune",
+          "teal": "Sarcelle",
+          "saffron": "Safran"
+        },
+        "punjab": {
+          "soil": "Terre",
+          "indigo": "Indigo",
+          "phulkari": "Rose phulkari",
+          "leaf": "Vert feuille",
+          "brick": "Brique",
+          "dusk": "Crépuscule"
+        },
+        "sikkim-tea": {
+          "tea": "Vert thé",
+          "mist": "Bleu brume",
+          "earth": "Terre",
+          "rhododendron": "Rhododendron",
+          "dusk": "Crépuscule",
+          "teal": "Sarcelle"
+        },
+        "himachal": {
+          "pine": "Vert pin",
+          "sky": "Bleu ciel",
+          "apple": "Rouge pomme",
+          "earth": "Terre",
+          "dusk": "Crépuscule",
+          "teal": "Sarcelle",
+          "snow": "Neige",
+          "autumn": "Or d’automne"
+        },
+        "delhi": {
+          "sandstone": "Grès rouge",
+          "lawn": "Vert pelouse",
+          "indigo": "Indigo",
+          "dusk": "Crépuscule",
+          "winter": "Sarcelle hiver",
+          "marigold": "Souci"
+        },
+        "west-bengal": {
+          "leaf": "Vert de cour",
+          "indigo": "Indigo",
+          "plum": "Prune",
+          "teal": "Sarcelle étang",
+          "mustard": "Moutarde",
+          "slate": "Ardoise mousson"
+        },
+        "mumbai": {
+          "dusk": "Prune du soir",
+          "slate": "Ardoise mousson",
+          "palm": "Vert palmier",
+          "coral": "Corail",
+          "ochre": "Ocre",
+          "teal": "Sarcelle"
+        },
+        "jaipur": {
+          "sky": "Bleu ciel",
+          "indigo": "Indigo",
+          "teal": "Sarcelle",
+          "emerald": "Émeraude",
+          "saffron": "Safran",
+          "plum": "Prune"
+        },
+        "paris": {
+          "slate": "Bleu ardoise",
+          "garden": "Vert jardin",
+          "bordeaux": "Bordeaux",
+          "bronze": "Bronze",
+          "plum": "Prune",
+          "teal": "Sarcelle"
+        },
+        "new-york": {
+          "midnight": "Bleu nuit",
+          "brownstone": "Grès brun",
+          "hudson": "Sarcelle fleuve",
+          "park": "Vert parc",
+          "theatre": "Rouge théâtre",
+          "dusk": "Crépuscule"
+        },
+        "tokyo": {
+          "indigo": "Indigo",
+          "matcha": "Vert matcha",
+          "sakura": "Cerisier",
+          "persimmon": "Kaki",
+          "wisteria": "Glycine",
+          "celadon": "Céladon"
+        },
+        "london": {
+          "thames": "Sarcelle fleuve",
+          "rain": "Bleu pluie",
+          "brick": "Rouge brique",
+          "park": "Vert parc",
+          "ale": "Brun bière",
+          "dusk": "Crépuscule"
+        },
+        "carousel": {
+          "plum": "Prune",
+          "ruby": "Rubis",
+          "night": "Bleu nuit",
+          "meadow": "Vert prairie",
+          "lagoon": "Lagon",
+          "toffee": "Caramel"
+        },
+        "hot-air-balloons": {
+          "meadow": "Vert prairie",
+          "sky": "Bleu ciel",
+          "dawn": "Aube",
+          "harvest": "Moisson",
+          "dusk": "Crépuscule",
+          "lake": "Sarcelle lac"
+        },
+        "castle": {
+          "moss": "Vert mousse",
+          "royal": "Bleu roi",
+          "rose": "Rose",
+          "amber": "Ambre",
+          "plum": "Prune",
+          "teal": "Sarcelle"
+        },
+        "rocket": {
+          "night": "Bleu nuit",
+          "steel": "Sarcelle acier",
+          "mars": "Brun Mars",
+          "nebula": "Nébuleuse",
+          "ember": "Rouge braise",
+          "field": "Vert champ"
+        },
+        "treasure-island": {
+          "lagoon": "Sarcelle lagon",
+          "ocean": "Bleu océan",
+          "jungle": "Vert jungle",
+          "rum": "Brun rhum",
+          "sunset": "Coucher de soleil",
+          "dusk": "Crépuscule"
+        },
+        "seasons": {
+          "spring": "Printemps",
+          "summer": "Été",
+          "autumn": "Automne",
+          "winter": "Hiver"
+        }
+      },
+      "frames": {
+        "village": {
+          "wall": "Mur de pierre",
+          "garland": "Guirlande de pin",
+          "moat": "Douves gelées",
+          "plain": "Sol uni"
+        },
+        "cake": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "flowers": {
+          "plain": "Sol uni"
+        },
+        "lighthouse": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "samosa": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "pizza": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "diwali": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "bengaluru": {
+          "fine": "Bordure fine"
+        },
+        "backwaters": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "bonsai": {
+          "plain": "Sol uni"
+        },
+        "biryani": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "dosa": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "chai": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "burger": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "ramen": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "sweets": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "holi": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "eid": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "pongal": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "onam": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "lunar": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "halloween": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "wedding": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "balloons": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "monsoon": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "beach": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "sunflower": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "lotus": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "cactus": {
+          "plain": "Sol uni"
+        },
+        "banyan": {
+          "plain": "Sol uni"
+        },
+        "rajasthan": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "kashmir": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "goa": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "gujarat": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "tamil-nadu": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "punjab": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "sikkim-tea": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "himachal": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "delhi": {
+          "fine": "Bordure fine"
+        },
+        "west-bengal": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "mumbai": {
+          "fine": "Bordure fine"
+        },
+        "jaipur": {
+          "fine": "Bordure fine"
+        },
+        "paris": {
+          "fine": "Bordure fine"
+        },
+        "new-york": {
+          "fine": "Bordure fine"
+        },
+        "tokyo": {
+          "fine": "Bordure fine"
+        },
+        "london": {
+          "fine": "Bordure fine"
+        },
+        "carousel": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "hot-air-balloons": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "castle": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "rocket": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "treasure-island": {
+          "fine": "Bordure fine",
+          "plain": "Sol uni"
+        },
+        "seasons": {
+          "plain": "Sol uni"
+        }
+      }
+    },
+    "share": {
+      "title": "Partager ou télécharger",
+      "intro": "Tout est créé dans votre navigateur à partir de la scène affichée à l’écran.",
+      "link": "Lien vers cette scène",
+      "linkNote": "Ouvre cette scène avec votre lien pour toute personne à qui vous l’envoyez",
+      "faced": "Image, de face",
+      "facedNote": "PNG, {size, number} × {size, number} px. Il se scanne.",
+      "larger": "{size, number} px",
+      "angled": "Image, en perspective",
+      "angledNote": "PNG, {size, number} × {size, number} px. Pour les publications ; il ne se scanne pas.",
+      "video": "Vidéo de la rotation",
+      "videoNote": "{format}, {size, number} × {size, number} px, environ {seconds, number} secondes",
+      "recording": "Enregistrement en cours…",
+      "videoFailed": "La vidéo n’a pas pu être enregistrée dans ce navigateur.",
+      "code": "Le code seul",
+      "codeNote": "Votre lien sous forme de QR code simple : PNG {size, number} px, ou SVG",
+      "embed": "Intégrer à votre site",
+      "embedNote": "Une iframe de cette scène qui se transforme en son code au clic",
+      "copyCode": "Copier le code",
+      "codeCopied": "Code copié",
+      "fileSize": "Environ {size}",
+      "embedTitle": "Une scène 3D qui se transforme en QR code",
+      "madeWith": "Créé avec QRdx",
+      "download": "Télécharger"
     },
     "tool": {
       "linkLabel": "Votre lien",
       "linkPlaceholder": "https://",
       "linkHint": "Un lien web commençant par https:// ou http://, jusqu’à {max, number} caractères.",
-      "draw": "Créer la scène",
       "example": "Exemple affiché pour {host}. Collez votre lien pour créer la vôtre.",
       "errors": {
         "empty": "Collez ou saisissez d’abord un lien.",
@@ -1653,31 +2483,75 @@
         "notHttp": "Seuls les liens web (https:// ou http://) peuvent figurer dans une scène.",
         "tooLong": "Ce lien est trop long pour une scène. Utilisez-en un de {max, number} caractères maximum."
       },
-      "sceneLegend": "Scène",
       "canvasLabel": "Scène {scene}. Tournez-la face à vous",
       "loading": "Dessin de la scène",
-      "stateAngle": "En biais",
-      "stateTurning": "Rotation",
-      "stateFacing": "Face à vous : scannez-le",
       "turn": "Tourner face à moi",
       "turnBack": "Revenir",
-      "turnHint": "Cliquez ou touchez la scène, appuyez sur Espace, ou faites glisser votre doigt ou le curseur dessus.",
-      "shareLegend": "Partager",
+      "hint": "Cliquez sur la scène ou appuyez sur la barre d’espace pour voir le code",
+      "hintTouch": "Touchez la scène pour voir le code",
+      "scanNow": "Scannez-le",
       "copyLink": "Copier le lien",
       "copied": "Copié",
       "copyFailed": "Impossible de copier le lien. Copiez-le plutôt depuis la barre d’adresse.",
       "share": "Partager",
+      "shareDevice": "Partager avec une appli",
       "shareTitle": "Une scène de QR code",
       "shareFailed": "Le partage ne s’est pas ouvert. Copiez plutôt le lien.",
-      "downloadLegend": "Télécharger",
-      "downloadPicture": "Image",
-      "downloadPictureNote": "Ce que vous voyez maintenant, {size, number} × {size, number} pixels",
-      "downloadCodePng": "QR code simple en PNG",
-      "downloadCodeSvg": "QR code simple en SVG",
       "downloadFailed": "Le téléchargement a échoué. Réessayez.",
       "fallbackNote": "Ce navigateur ne peut pas afficher les scènes 3D (WebGL est désactivé ou absent). Voici donc votre QR code simple et une image de la scène.",
       "fallbackCode": "Votre QR code simple",
-      "fallbackExample": "Exemple : cette scène dessinée pour {host}"
+      "fallbackExample": "Exemple : cette scène dessinée pour {host}",
+      "fallbackNoteGenerated": "{named, select, yes {Ce navigateur ne peut pas afficher les scènes 3D (WebGL est désactivé ou absent), voici donc votre code simple à la place de « {name} ».} other {Ce navigateur ne peut pas afficher les scènes 3D (WebGL est désactivé ou absent), voici donc votre code simple.}}"
+    },
+    "generate": {
+      "title": "Générer une scène",
+      "label": "Décrivez votre scène",
+      "placeholder": "Par exemple : un érable en automne",
+      "examples": {
+        "a": "Un sapin enneigé avec des boules rouges",
+        "b": "Un gâteau d’anniversaire à la fraise à trois étages",
+        "c": "Une pizza margherita à la sortie du four"
+      },
+      "submit": "Générer",
+      "generating": "Création de votre scène…",
+      "checking": "Vérification du scan…",
+      "cancel": "Annuler",
+      "counter": "{count, number}/{max, number}",
+      "left": "Il vous en reste {left, number} sur {limit, number} ce mois-ci dans {workspace}. Nouveau quota le {date}.",
+      "usedUp": "Vous avez utilisé la totalité des {limit, number} de ce mois-ci. Nouveau quota le {date}.",
+      "businessHint": "Business en inclut {business, number} par mois.",
+      "madeWithAi": "Créé par IA à partir d’une description",
+      "paused": "La génération est suspendue jusqu’au {date}. Les scènes intégrées fonctionnent comme d’habitude.",
+      "forbidden": "Seuls les propriétaires, les administrateurs et les membres de {workspace} peuvent générer des scènes.",
+      "signIn": "Connexion",
+      "gate": {
+        "title": "Générez vos propres scènes 3D",
+        "body": "Décrivez une scène et l’IA la crée pour votre code. Pro en inclut {pro, number} par mois, Business {business, number}.",
+        "bodyTrial": "Cela commence avec votre premier paiement.",
+        "action": "Mettre à niveau pour générer"
+      },
+      "errors": {
+        "content": "Nous ne pouvons pas créer cela. Les scènes ne peuvent pas montrer de figures religieuses ni de lieux de culte, de drapeaux, de logos ou de noms de marque, de texte, de personnes réelles, de cartes ou de crânes. Rien n’a été décompté de votre quota.",
+        "cantDraw": "Nous ne savons pas encore dessiner cela. Essayez un arbre, un sapin, un gâteau, une pizza ou une tarte, un parterre de fleurs, des haies ou un champ de citrouilles. Rien n’a été décompté de votre quota.",
+        "notScannable": "Le résultat n’était pas satisfaisant, il n’a donc pas été conservé. Rien n’a été décompté de votre quota. Réessayez ou décrivez-le autrement.",
+        "failed": "Le résultat n’était pas satisfaisant, il n’a donc pas été conservé. Rien n’a été décompté de votre quota. Réessayez ou décrivez-le autrement.",
+        "timeout": "Cela a pris trop de temps, il n’a donc pas été conservé. Rien n’a été décompté de votre quota. Réessayez ou décrivez-le autrement.",
+        "attempts": "Vous avez fait beaucoup d’essais aujourd’hui. Réessayez demain.",
+        "rateLimited": "Patientez un instant avant de générer à nouveau.",
+        "cantShow": "Cette scène ne peut pas être affichée pour le moment. Rechargez la page pour réessayer.",
+        "missing": "Cette scène est introuvable. Elle a peut-être été supprimée."
+      },
+      "yours": {
+        "title": "Vos scènes",
+        "options": "Options pour {name}",
+        "delete": "Supprimer",
+        "deleteTitle": "Supprimer cette scène ?",
+        "deleteConfirm": "Les liens de partage renverront vers une scène intégrée avec le même lien, et ses intégrations afficheront le QR code simple. Cela ne restitue pas votre quota.",
+        "keep": "Conserver",
+        "deleted": "Cette scène a été supprimée.",
+        "deleteFailed": "La scène n’a pas été supprimée. Réessayez.",
+        "more": "Afficher plus"
+      }
     }
   },
   "ai": {
@@ -1947,6 +2821,7 @@
         "scale": "Échelle",
         "transparentBackground": "Fond transparent",
         "makeManyFromACsv": "En créer plusieurs à partir d’un CSV avec ce style",
+        "openPrintStudio": "Print Studio (chevalets, affiches et étiquettes)",
         "nudgeDynamic": "Votre téléchargement est gratuit, sans filigrane. Un compte gratuit permet d’enregistrer ce design et de le transformer en QR code dynamique que vous pouvez modifier et suivre. L’offre Gratuit comprend {dynamic, number} QR codes dynamiques, {pages, plural, one {# page hébergée} other {# pages hébergées}} et des QR codes statiques illimités.",
         "nudgeDynamicCta": "Enregistrer et suivre les scans",
         "nudgeSave": "Votre téléchargement est gratuit, sans filigrane. Un compte gratuit enregistre ce design sur tous vos appareils. L’offre Gratuit comprend {dynamic, number} QR codes dynamiques, {pages, plural, one {# page hébergée} other {# pages hébergées}} et des QR codes statiques illimités.",
@@ -4557,6 +5432,7 @@
   },
   "playground": {
     "heading": "Créateur de QR code personnalisé",
+    "tryScenes": "Essayer les scènes 3D",
     "loading": "Chargement de Playground...",
     "metaTitle": "Créateur de QR code personnalisé : logo, couleurs, cadres",
     "metaDescription": "Créez un QR code personnalisé avec votre logo, vos couleurs, dégradés, motifs de points et cadres, puis téléchargez-le en PNG, SVG, PDF ou EPS. Gratuit, sans inscription, sans filigrane.",
@@ -11570,7 +12446,7 @@
       "footer": "Gratuit · Open source · Sans compte ni clé API"
     },
     "qrScenes": {
-      "label": "Scènes QR",
+      "label": "QR Sekai",
       "title": "Une scène 3D qui se transforme en votre QR code",
       "description": "Collez un lien, choisissez une scène et tournez-la face à vous : ses éléments s’alignent pour former un QR code fonctionnel.",
       "footer": "Gratuit · Sans compte · Rien n’est stocké"

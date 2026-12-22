@@ -23,7 +23,7 @@ import {
   describeContent,
   validateDesignContent,
 } from "@/lib/qr-design/content";
-import { isDrawableLogo, resolveLogo } from "@/lib/qr-design/logo";
+import { isDrawableLogo, logoNamedIn, resolveLogo } from "@/lib/qr-design/logo";
 import {
   isOfficialFrame,
   OFFICIAL_FRAME_COUNT,
@@ -44,6 +44,7 @@ import {
   designerOutputSchema,
   designStyleSchema,
   isLogoChoice,
+  overlongColor,
   type StyleSources,
   sanitizeDesignStyle,
   toDesignerView,
@@ -394,15 +395,24 @@ async function designStyle(request: DesignerRequest): Promise<DesignStyle> {
           ? `Start from the current style and change only what is asked: ${JSON.stringify(toDesignerView(base.style))}`
           : `This is a new design. The current style, for reference only: ${JSON.stringify(toDesignerView(base.style))}`,
         `The code ${base.hasLogo ? "shows a logo now (logo keep keeps it)" : "has no logo now"}.`,
+        // Reworded as a rule ("The style must include every choice the brief
+        // names."), notes after a color and runaways both rose: 42 and 16 in
+        // 75 answers, against 34 and 11 (21 Dec). Kept as a check.
         "Before you answer, check that the style has every choice the brief names. Return the complete style.",
       ].filter(Boolean);
   // A complete style is a few hundred tokens. The cap and the timeout stop a
-  // runaway generation (the model has looped inside a string field before).
+  // runaway generation (the model has looped inside a string field before),
+  // and a color that runs on into a long note stops it as soon as it's seen
+  // (overlongColor): Gemini writes notes after "#FFFFFF" in frame.textColor,
+  // and about 1 answer in 10 goes on to the cap, 5 to 6 s later.
   const timeout = AbortSignal.timeout(DESIGNER_TIMEOUT_MS);
+  const runaway = new AbortController();
   const { partialOutputStream, output } = streamText({
-    abortSignal: request.abortSignal
-      ? AbortSignal.any([request.abortSignal, timeout])
-      : timeout,
+    abortSignal: AbortSignal.any([
+      timeout,
+      runaway.signal,
+      ...(request.abortSignal ? [request.abortSignal] : []),
+    ]),
     maxOutputTokens: DESIGNER_MAX_OUTPUT_TOKENS,
     model: languageModel("qr-theme-generation"),
     providerOptions: textProviderOptions("qr-theme-generation"),
@@ -413,15 +423,25 @@ async function designStyle(request: DesignerRequest): Promise<DesignStyle> {
       { role: "user", content: lines.join("\n") },
     ],
   });
-  if (request.onPartial) {
-    let sent = 0;
-    for await (const partial of partialOutputStream) {
-      // A preview, not a transcript: a few updates a second, strings clipped.
-      if (Date.now() - sent < PARTIAL_INTERVAL_MS) continue;
-      sent = Date.now();
-      request.onPartial(clipPartial(partial as Partial<DesignStyle>));
+  let latest: unknown;
+  let sent = 0;
+  for await (const partial of partialOutputStream) {
+    latest = partial;
+    if (overlongColor(partial)) {
+      runaway.abort();
+      break;
     }
+    // A preview, not a transcript: a few updates a second, strings clipped.
+    if (!request.onPartial || Date.now() - sent < PARTIAL_INTERVAL_MS) continue;
+    sent = Date.now();
+    request.onPartial(clipPartial(partial as Partial<DesignStyle>));
   }
+  // Stopped at a runaway color: the answer is what arrived, read like one
+  // cut off at the cap (sanitizeDesignStyle keeps the color's #RRGGBB and
+  // takes what never came from the style it started from). The stopped
+  // request's own error is expected, not reported.
+  const stopped = runaway.signal.aborted && isAnswer(latest);
+  if (runaway.signal.aborted) Promise.resolve(output).catch(() => undefined);
   // Colors, labels and looks made valid, then checked against the strict
   // schema. A look the answer leaves out stays as it was when changing a
   // code or revising a candidate; a new design starts without it.
@@ -429,18 +449,33 @@ async function designStyle(request: DesignerRequest): Promise<DesignStyle> {
   const inherit =
     revision?.style ??
     (request.startFrom === "current" ? base.style : undefined);
-  const style = sanitizeDesignStyle(await answerOf(output), fallback, {
+  const answer = stopped ? (latest as DesignerOutput) : await answerOf(output);
+  const style = sanitizeDesignStyle(answer, fallback, {
     ...(inherit ? { inherit } : {}),
     isOfficialFrame,
     hasOwnFrame: Boolean(base.sources.ownFrame),
+    // An official frame keeps its own colors (onOfficialFrame below)
+    frameColor: !(request.frameId && isOfficialFrame(request.frameId)),
   });
   // A first candidate gets every look the user named; a revision may drop
-  // one to fix a scan.
-  const complete = revision ? style : withAskedLooks(style, request.asked);
+  // one to fix a scan. A stop comes inside the frame, before the logo the
+  // model writes after it: a logo the brief names is put back (a revision's
+  // missing logo is already the candidate's).
+  const named =
+    stopped && !revision && !("logo" in (latest as object))
+      ? logoNamedIn(request.brief)
+      : undefined;
+  const complete = revision
+    ? style
+    : withAskedLooks(named ? { ...style, logo: named } : style, request.asked);
   return designStyleSchema.parse(
     onOfficialFrame(withDrawableLogo(complete, fallback), request.frameId),
   );
 }
+
+/** A partial answer worth reading: an object (not an array or nothing). */
+const isAnswer = (value: unknown): value is object =>
+  Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
 /**
  * The designer's answer. One it cut off at the token cap (it has looped

@@ -2,6 +2,7 @@
 // @repo/next-config/csp): what each policy allows, which paths get which policy
 // (next.config.ts headers, proxy.ts nonces) and the violation report parser.
 
+import { TRANSLATED_SEGMENT } from "@repo/i18n/routing";
 import {
   appCsp,
   appCspDirectives,
@@ -162,6 +163,15 @@ describe("app policy (nonce routes)", () => {
     });
     const { "script-src": _b, ...prerendered } = appCspDirectives(PROD);
     expect(withNonce).toEqual(prerendered);
+  });
+
+  it("lets any site frame the 3D scenes' embed, and nothing else changes", () => {
+    const embed = appCspDirectives(PROD, { embed: true });
+    const app = appCspDirectives(PROD);
+    expect(embed["frame-ancestors"]).toEqual(["*"]);
+    const { "frame-ancestors": _a, ...embedRest } = embed;
+    const { "frame-ancestors": _b, ...appRest } = app;
+    expect(embedRest).toEqual(appRest);
   });
 
   it("never lets the OAuth consent screen be framed, and lets it redirect to the app", () => {
@@ -341,9 +351,49 @@ describe("next.config.ts headers", () => {
     expect(valueFor("/:path*", "Strict-Transport-Security")).toBe(
       "max-age=63072000",
     );
-    expect(valueFor("/:path((?!p/|q/|api/).*)", "X-Frame-Options")).toBe(
-      "SAMEORIGIN",
+    // The one page any site may frame, QR Sekai's embed in every language:
+    // no X-Frame-Options rule covers it
+    const frameRule = rules.find((rule) =>
+      rule.headers.some((header) => header.key === "X-Frame-Options"),
     );
+    expect(
+      frameRule?.headers.find((header) => header.key === "X-Frame-Options")
+        ?.value,
+    ).toBe("SAMEORIGIN");
+    const covering = pathToRegexp(frameRule?.source ?? "", [], {
+      strict: true,
+    });
+    for (const path of [
+      "/sekai/embed",
+      "/es/sekai/embed",
+      "/zh-hans/sekai/embed",
+    ]) {
+      expect(covering.test(path), path).toBe(false);
+    }
+    for (const path of [
+      "/sekai",
+      "/es/sekai",
+      "/sekai/embedded",
+      "/xx/sekai/embed",
+      "/playground",
+      "/playground/scenes/embed",
+    ]) {
+      expect(covering.test(path), path).toBe(true);
+    }
+    // Its own policy, after the prerendered pages' rule so it wins: any
+    // site may frame it, everything else as the app's
+    const order = rules.map((rule) => rule.source);
+    for (const source of [
+      "/sekai/embed",
+      `/${TRANSLATED_SEGMENT}/sekai/embed`,
+    ]) {
+      const embedPolicy = valueFor(source, "Content-Security-Policy");
+      expect(embedPolicy, source).toContain("frame-ancestors *");
+      expect(embedPolicy, source).toContain("object-src 'none'");
+      expect(order.lastIndexOf(source), source).toBeGreaterThan(
+        order.indexOf(prerenderedPagesSource()),
+      );
+    }
     expect(valueFor("/oauth/:path*", "X-Frame-Options")).toBe("DENY");
   });
 });

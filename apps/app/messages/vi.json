@@ -39,6 +39,10 @@
         "description": "Mã quét được, vẽ hòa vào tác phẩm nghệ thuật",
         "short": "Mã được vẽ vào tranh"
       },
+      "qrScenes": {
+        "description": "Các cảnh 3D biến thành mã QR dùng được",
+        "short": "Cảnh biến thành mã QR"
+      },
       "barcode": {
         "description": "EAN, UPC, Code 128 và nhiều loại khác",
         "short": "EAN, UPC, Code 128"
@@ -304,6 +308,7 @@
       "playground": "Trình tạo mã QR",
       "dynamicCodes": "Mã QR động",
       "aiArt": "Nghệ thuật QR AI",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Chủ đề AI",
       "barcode": "Mã vạch",
       "bulk": "Tạo hàng loạt",
@@ -488,6 +493,9 @@
         "formatTiff": "TIFF (hình ảnh, để in)",
         "formatTiffCmyk": "CMYK TIFF (để in)",
         "formatSvg": "SVG (vector, để in)",
+        "formatLabelSheetCmyk": "PDF CMYK (tờ nhãn Avery / A4 nhiều mã trên một trang)",
+        "labelSheetPreset": "Lưới tờ nhãn",
+        "labelCutGrid": "Vẽ đường viền lưới cắt mờ quanh mỗi nhãn",
         "size": "Kích thước {format}",
         "quietZone": "Thêm vùng trống {modules, number} module (nên dùng khi in)",
         "empty": "Tải lên tệp CSV để xem trước mã đầu tiên.",
@@ -1582,70 +1590,892 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "Cảnh mã QR 3D",
-    "metaDescription": "Dán một liên kết, chọn một cảnh 3D nhỏ rồi xoay cảnh về phía bạn: các phần của cảnh sẽ xếp thẳng hàng thành mã QR hoạt động được cho liên kết của bạn. Miễn phí, không cần tài khoản và không lưu trữ gì cả.",
-    "crumb": "Cảnh mã QR",
-    "title": "Cảnh mã QR 3D",
-    "intro1": "Dán một liên kết và chọn một cảnh 3D nhỏ. Nhìn nghiêng thì đó là một cảnh; xoay về phía bạn, các phần của cảnh sẽ xếp thẳng hàng thành mã QR hoạt động được cho liên kết của bạn.",
-    "intro2": "Hãy chia sẻ, hoặc tải ảnh về để đăng. Dịch vụ miễn phí, không cần tài khoản và những gì bạn nhập đều không được lưu trữ.",
-    "toolLabel": "Trình tạo cảnh mã QR",
-    "howTitle": "Cách hoạt động",
-    "howSub": "Cảnh được dựng từ mã của bạn nên mã luôn có sẵn trong đó: bạn chỉ nhìn thấy mã khi cảnh hướng thẳng về phía bạn.",
-    "steps": {
-      "linkTitle": "Dán liên kết",
-      "linkText": "Bất kỳ liên kết web nào bắt đầu bằng https:// hoặc http://, tối đa {max, number} ký tự. Liên kết được đưa vào mã đúng như bạn nhập: không rút gọn, không chuyển hướng.",
-      "sceneTitle": "Chọn một cảnh",
-      "sceneText": "Mỗi phần của cảnh nằm trên một dãy ô tối của mã, còn nền là các ô sáng. Tường, cửa sổ, mép trang và dải ruy băng nằm ở các mặt bên.",
-      "turnTitle": "Xoay về phía bạn",
-      "turnText": "Nhấp hoặc chạm vào cảnh, nhấn phím Space, hoặc kéo ngang qua cảnh. Khi nhìn thẳng, các mặt bên biến mất và phần đỉnh của các bộ phận chính là mã, nên camera điện thoại có thể đọc được.",
-      "shareTitle": "Chia sẻ hoặc tải về",
-      "shareText": "Liên kết chia sẻ giữ liên kết của bạn sau dấu # trong địa chỉ, phần mà trình duyệt không bao giờ gửi đến máy chủ, nên nó chỉ nằm trong trình duyệt. Không có gì được lưu trữ và không cần tài khoản."
-    },
-    "facts": {
-      "static": "Một mã QR tĩnh đơn giản cho liên kết của bạn, đúng như bạn nhập",
-      "stored": "Không lưu trữ gì cả và không cần tài khoản",
-      "hash": "Liên kết chia sẻ giữ liên kết của bạn sau dấu #, nên nó chỉ nằm trong trình duyệt"
-    },
-    "faqTitle": "Câu hỏi thường gặp về cảnh mã QR",
-    "faq": {
-      "scanQuestion": "Mã trong cảnh có thật sự quét được không?",
-      "scanAnswer": "Có, khi cảnh hướng thẳng về phía bạn. Phần đỉnh của các bộ phận chính là các ô tối của mã, nên camera điện thoại có thể đọc từ màn hình hoặc từ ảnh bạn tải về khi cảnh đang hướng về phía bạn. Nhìn nghiêng thì đó chỉ là một cảnh, không phải mã.",
-      "privateQuestion": "Liên kết của tôi có được lưu hoặc gửi đi đâu không?",
-      "privateAnswer": "Không. Cảnh được vẽ ngay trong trình duyệt của bạn, và liên kết không được gửi đến QRdx hay lưu lại. Liên kết chia sẻ mang nó sau dấu # trong địa chỉ, phần mà trình duyệt không bao giờ gửi đến máy chủ.",
-      "codeQuestion": "Mã chứa những gì?",
-      "codeAnswer": "Liên kết của bạn đúng như bạn nhập: không rút gọn, không chuyển hướng và không theo dõi. Đây là mã QR tĩnh nên vẫn dùng được chừng nào liên kết còn hoạt động, và các lượt quét không được đếm.",
-      "changeQuestion": "Tôi có thể đổi liên kết sau không?",
-      "changeAnswer": "Không. Liên kết nằm ngay trong mã, nên liên kết mới nghĩa là một cảnh mới. Để đổi nơi mã trỏ tới sau khi đã chia sẻ, hãy dùng mã QR động, loại này cần có tài khoản QRdx.",
-      "downloadQuestion": "Tôi có thể tải về gì?",
-      "downloadAnswer": "Cảnh như đang hiển thị trên màn hình, dưới dạng PNG {size, number} × {size, number} pixel, cùng mã thường cho cùng liên kết đó dưới dạng PNG hoặc SVG. Hãy xoay cảnh về phía bạn trước khi tải ảnh xuống nếu muốn quét được.",
-      "linksQuestion": "Tôi dùng được liên kết nào?",
-      "linksAnswer": "Liên kết web bắt đầu bằng https:// hoặc http://, tối đa {max, number} ký tự. Liên kết càng dài thì mã càng dày với các phần nhỏ hơn, nên càng khó đọc khi ở dạng cảnh.",
-      "webglQuestion": "Sao tôi không thấy cảnh?",
-      "webglAnswer": "Các cảnh được vẽ bằng WebGL, một số trình duyệt và thiết bị có tắt tính năng này. Khi không có WebGL, trang sẽ hiển thị mã thường của bạn và một ảnh tĩnh của cảnh được vẽ cho {host}."
-    },
+    "metaTitle": "QR Sekai: Cảnh mã QR 3D",
+    "metaDescription": "Dán một liên kết và chọn một cảnh 3D. Xoay cảnh về phía bạn, nó sẽ xếp thành một mã QR hoạt động được cho liên kết của bạn. Miễn phí, không cần tài khoản và không lưu trữ gì cả.",
+    "title": "QR Sekai",
     "scenes": {
-      "rooftops": {
-        "name": "Mái nhà",
-        "line": "Một ngôi làng dưới tuyết; những mái ngói đá phiến chính là mã."
+      "village": {
+        "name": "Làng trên đồi",
+        "line": "Một ngôi làng trên đồi. Nhìn thẳng từ trên xuống, đây là một mã thông thường: các ô quanh đỉnh đồi mang màu mái nhà, các ô còn lại là sắc xanh của đồng cỏ. Khi nhìn nghiêng, các ô nhạt dần thành màu đá và một ngọn đồi xanh mọc lên trên đó, con đường uốn lượn dẫn lên vài ngôi nhà trát vữa mái ngói, giữa những hàng cây tròn và cây linh sam nhỏ, mỗi chiếc lá nhô lên từ chính ô vuông của nó, cỏ và hoa quanh chân đồi, khói bay lên từ các ống khói. Khi xoay đi, ngọn đồi và các ngôi nhà gập xuống mã và mỗi chiếc lá trở về đúng ô vuông của mình."
       },
-      "towers": {
-        "name": "Tòa tháp",
-        "line": "Một khu phố vào buổi tối; những mái tháp chính là mã."
+      "cake": {
+        "name": "Bánh kem ngày lễ",
+        "line": "Một chiếc bánh kem ngày lễ. Nhìn thẳng từ trên xuống, đây là một mã thông thường: các ô dưới chiếc bánh mang màu đậm của lớp kem phủ, các ô còn lại nhạt hơn một sắc độ. Khi nhìn nghiêng, các ô nhạt dần thành màu đá và một tấm khăn caro trải trên đó, giữa là chiếc đế bánh màu trắng: ba tầng bánh tròn, tầng sau nhỏ hơn tầng trước, phủ kem và rưới lớp men chảy thành giọt, viền kem bơm quanh chân mỗi tầng, những bông kem hoa hồng quanh mép trên của mỗi tầng và quả mọng chất đầy trên đỉnh, một chiếc cupcake trong mỗi mắt định vị, cùng bánh macaron, dâu tây, quả mọng và lá bạc hà trên khăn. Khi xoay đi, tấm khăn, đế bánh và các tầng bánh gập xuống mã và mỗi bông kem, quả mọng và chiếc macaron trở về đúng ô vuông của mình."
       },
-      "books": {
-        "name": "Sách",
-        "line": "Những chồng sách trên bàn đọc; các bìa sách chính là mã."
+      "flowers": {
+        "name": "Vườn hoa",
+        "line": "Một khu vườn hoa. Nhìn từ trên xuống, đây là một mã thông thường: các ô của mỗi luống mang màu đậm của loài hoa trong đó, hàng rào cây và bãi cỏ có sắc xanh đậm. Khi nhìn nghiêng, các ô nhạt dần thành lối lát đá và khu vườn mọc lên trên đó: một luống hoa sâu uốn cong phía sau, đầy những cây thục quỳ, phi yến và mao địa hoàng cao vút, một luống tròn với cây hồng thân đứng ở giữa, một cây hồng thân đứng nhỏ hơn ở mỗi bên khoảng lát đá trống phía trước, những hàng rào cây thấp được tỉa gọn, cỏ ở các góc và bướm bay trong không khí, mỗi bông hoa nhô lên từ chính ô vuông của nó. Màu hồng, tím oải hương hoặc hoàng hôn."
       },
-      "gifts": {
-        "name": "Quà tặng",
-        "line": "Những hộp quà được gói trên nền giấy trắng; các nắp hộp chính là mã."
+      "lighthouse": {
+        "name": "Đảo hải đăng",
+        "line": "Một ngọn hải đăng trên hòn đảo nhỏ đầy đá. Nhìn thẳng từ trên xuống, đây là một mã thông thường: các ô dưới hòn đảo mang sắc đá và rêu, các ô của biển có màu xanh đậm. Khi nhìn nghiêng, các ô nhạt dần thành màu đá dưới mặt biển khẽ chuyển động, và một ngọn hải đăng sọc đứng trên hòn đảo phủ cỏ với những bụi cây lá xanh, hoa cỏ biển, một căn nhà của người gác đèn và đá quanh bờ, một cầu tàu gỗ với chiếc thuyền buồm nhỏ ở cuối, cùng các phao trên mặt nước, trong đó có một phao ở mỗi mắt trong hai mắt định vị. Khi bật chuyển động, ánh đèn quay chậm, hải âu lượn vòng và con thuyền đung đưa. Khi xoay đi, biển mờ dần, hòn đảo gập xuống mã và mỗi chiếc phao, bụi cây và bông hoa trở về đúng ô vuông của mình. Các dải màu đỏ, xanh mòng két hoặc san hô."
+      },
+      "samosa": {
+        "name": "Đĩa samosa",
+        "line": "Một khay samosa. Nhìn thẳng từ trên xuống, đây là một mã thông thường: các ô dưới những chiếc samosa mang màu nâu vàng đậm, các ô còn lại mang màu của khay. Khi nhìn nghiêng, các ô nhạt dần thành màu đá và một chiếc khay kim loại đặt trên đó với bốn chiếc samosa vàng giòn, mép xếp nếp, đặt trên một miếng lá chuối, hai chiếc bẻ đôi để lộ khoai tây và đậu Hà Lan, những bát tương xanh và tương me trong hai mắt định vị, hành tây thái khoanh, ớt xanh và rau mùi xung quanh, cùng một làn hơi nước nhẹ bay lên. Khi xoay đi, khay và các chiếc samosa gập xuống mã và mỗi khoanh hành, quả ớt và chiếc lá trở về đúng ô vuông của mình."
+      },
+      "pizza": {
+        "name": "Pizza",
+        "line": "Một chiếc pizza trên thớt gỗ đặt trên quầy tiệm pizza, phía sau là lò nướng củi rực lửa. Mặt pizza chính là mã QR, và tất cả đều là pizza: các ô tối là sốt cà chua với lát pepperoni, vòng ô liu đen, lá húng quế, xúc xích, ớt chuông và hành tím phủ lên trên; các ô sáng là mozzarella tan chảy với những bọt khí vàng nâu, lát nấm, vòng hành, mozzarella tươi và những giọt dầu. Mỗi mắt định vị là một ô vuông gồm các lát pepperoni xếp chồng quanh một vòng mozzarella, ở giữa là một đống ô liu đen hoặc một chồng pepperoni; các hàng vòng ô liu nối chúng với nhau, còn các hoa pepperoni đánh dấu những ô vuông nhỏ. Quanh mã QR, chiếc pizza tiếp tục với thêm nhiều topping, rồi đến lớp vỏ vàng phồng, cháy xém vài chỗ, với hơi nước bốc lên. Xung quanh trên quầy có một thùng cà chua và những chùm cà chua còn cuống, một miếng phô mai, một bát ô liu, một bao bột mì với chiếc muỗng xúc, một chậu húng quế, ớt khô xay, một dao cắt pizza và củi, được chiếu sáng bởi lửa lò nướng và ánh sáng từ cửa sổ. Khi xoay, góc nhìn nâng dần lên cho đến khi nhìn thẳng xuống mã QR. Ánh sáng ban ngày, giờ vàng hoặc ban đêm; tông màu cà chua, húng quế hoặc nấm truffle; phông nền sẽ quyết định quầy, thớt và bức tường."
+      },
+      "diwali": {
+        "name": "Đèn Diwali",
+        "line": "Một quảng trường thị trấn lung linh trong lễ Diwali. Mặt trên của nó chính là mã: các ô tối là nền sân đậm màu với đèn đất nung, đèn lồng, những bát đồng đựng đèn thả trên nước, cây neem, cây bụi trong chậu và những ngôi nhà mái tối, các ô sáng là nền đá sa thạch nhạt với rangoli nhạt, nhà màu nhạt, quầy bánh kẹo và các đĩa bánh kẹo. Mỗi mắt định vị là một haveli sáng đèn từng ô cửa quanh một sân trong nhạt màu, dưới những mái vòm nhỏ và một đình mái vòm; đèn lồng và các bức tường thấp xếp đèn nối chúng với nhau, còn những vòng đèn đặt quanh các giá đèn nhiều tầng trong các ô nhỏ. Quanh quảng trường, một khu phố cổ trải dài lên sườn đồi: những con ngõ uốn lượn, nhà có cửa sổ vòm, ban công, sân thượng, bồn nước và thỉnh thoảng có một đình mái vòm, vòng hoa vạn thọ treo trên cửa, đèn lồng giấy, rangoli trước cửa và những dây đèn giăng ngang phố. Về đêm, đèn lồng bay lên từ các mái nhà và pháo hoa nổ xa phía sau. Khi xoay đi, góc nhìn nâng lên cho đến khi nhìn thẳng xuống mã. Ánh sáng ban đêm, ban ngày hoặc giờ vàng; màu kumkum, công (một thị trấn màu xanh) hoặc vạn thọ (một thị trấn màu vàng)."
+      },
+      "bengaluru": {
+        "name": "Bengaluru",
+        "line": "Một khu vườn trang trọng nhìn từ trên xuống, được vẽ bằng chính các ô vuông của mã trong cùng một gam màu, các ô sáng là bãi cỏ, với một nhà kính trải ngang giữa dưới một mái vòm, bốn luống hoa cong và một con đường vòng quanh, cùng những cây ra hoa trong công viên bên ngoài; khi nhìn nghiêng, nhà kính hiện lên như một đại sảnh bằng kính và cây đứng trên thân của chúng."
+      },
+      "backwaters": {
+        "name": "Vùng nước Kerala",
+        "line": "Một vùng nước ngược dòng ở Kerala. Nhìn thẳng từ trên xuống, đây là một mã thông thường: các ô dưới con kênh mang màu của nước, các ô còn lại là sắc xanh của bờ. Khi nhìn nghiêng, các ô nhạt dần thành màu đá và một con kênh chảy giữa hai bờ xanh nhô cao: một chiếc thuyền nhà dài dưới mái đan, bên cạnh có một chiếc xuồng, lá súng và vài bông sen ở gần bờ, những cây dừa nghiêng ra mặt nước, cùng một ngôi nhà ngói, cây chuối và cây lá xanh ở bờ bên kia. Khi bật chuyển động, mặt nước gợn sóng và những cây dừa đung đưa. Khi xoay đi, cây dừa co lại về gốc, hai bờ gập xuống và mỗi chiếc lá trở về đúng ô vuông của mình. Xanh mòng két mùa mưa, xanh đầm phá hoặc xanh ruộng lúa."
+      },
+      "bonsai": {
+        "name": "Bonsai",
+        "line": "Một cây bonsai già, tán rộng, trong chậu men nông. Nhìn từ trên xuống, đây là một mã thông thường: các ô dưới chậu và tán lá mang màu của tán lá, các ô còn lại mang màu của rêu. Khi nhìn nghiêng, các ô nhạt dần thành lối lát đá và chiếc chậu đặt trên đó, rêu phủ trên lớp đất và một thân cây xù xì nghiêng ra, cành mang những mảng lá phẳng, mỗi chiếc lá nhô lên từ chính ô vuông của nó. Cây bách xù, cây phong đỏ hoặc một cây đang nở hoa."
+      },
+      "biryani": {
+        "name": "Biryani",
+        "line": "Biryani trên một tấm chiếu đan. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới nồi có màu nâu masala đậm, phần còn lại khác đi một sắc độ. Khi nhìn nghiêng, các ô vuông nhạt dần thành màu đá và tấm chiếu nằm trên đó, với một chiếc handi ở giữa, cơm đầy cao hơn miệng nồi với những vệt nghệ tây và hành phi, các miếng thịt gà, nửa quả trứng và bạc hà ở trên cùng, chiếc nắp dựa bên cạnh, raita và salan trong các mắt định vị hai bên, cùng vòng hành, ớt xanh, quế và lá nguyệt quế trên chiếu, với chút hơi nước bốc lên từ cơm. Khi xoay, tấm chiếu và chiếc nồi gập xuống vào mã và từng món đều yên vị trên ô vuông của nó."
+      },
+      "dosa": {
+        "name": "Masala dosa",
+        "line": "Một chiếc masala dosa trên tấm ván gỗ. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dọc theo chiếc dosa có màu nâu vàng đậm, phần còn lại khác đi một sắc độ. Khi nhìn nghiêng, các ô vuông nhạt dần thành màu đá và tấm ván đứng trên đó cùng một miếng lá chuối lớn, một chiếc dosa vàng dài cuộn ngang qua với khoai tây lộ ra ở hai đầu, hai chiếc vada, sambar trong bát thép ở mắt định vị phía sau, chutney cà chua và dừa ở các mắt hai bên, một cốc cà phê phin trong dabara, cùng lá cà ri và ớt đỏ khô trên lá, với chút hơi nước bốc lên. Khi xoay, tấm ván, chiếc lá và chiếc dosa gập xuống vào mã và từng chiếc lá, từng quả ớt đều yên vị trên ô vuông của nó."
+      },
+      "chai": {
+        "name": "Chai",
+        "line": "Chai trên một tấm ván gỗ. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới bộ đồ trà có màu nâu chai đậm, phần còn lại mang màu gỗ của tấm ván. Khi nhìn nghiêng, các ô vuông nhạt dần thành màu đá và tấm ván đứng trên đó cùng một khay kim loại tròn ở giữa đặt một ấm nhỏ, hai chiếc kulhad bằng đất nung đựng chai và một đĩa bánh quy tròn, mỗi mắt định vị hai bên có một chiếc kulhad, cùng bạch đậu khấu, quế, đường viên, bánh quy và lá trà trên ván, với chút hơi nước bốc lên từ chai. Khi xoay, tấm ván và bộ đồ trà gập xuống vào mã và từng chiếc bánh quy, vỏ quả và lá trà đều yên vị trên ô vuông của nó."
+      },
+      "burger": {
+        "name": "Burger",
+        "line": "Một chiếc burger trên tấm ván gỗ. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới burger và khoai tây chiên có màu nâu nướng đậm, phần còn lại khác đi một sắc độ. Khi nhìn nghiêng, các ô vuông nhạt dần thành màu đá và tấm ván đứng trên đó cùng một chiếc burger cao ở giữa (vỏ bánh nướng, miếng thịt áp chảo, một lát phô mai phủ xuống, cà chua, một nếp xà lách và nửa bánh trên rắc mè), một cốc khoai tây chiên bên cạnh, mù tạt và tương cà trong các mắt định vị hai bên và một loại sốt chấm ở mắt phía sau, cùng khoai tây chiên, dưa chuột muối, vòng hành, cà chua bi và lá xà lách trên ván. Khi xoay, tấm ván và chiếc burger gập xuống vào mã và từng miếng khoai, từng lát nguyên liệu đều yên vị trên ô vuông của nó."
+      },
+      "ramen": {
+        "name": "Ramen",
+        "line": "Một bát ramen trên tấm ván gỗ. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới chiếc bát có màu nâu nước dùng đậm, phần còn lại khác đi một sắc độ. Khi nhìn nghiêng, các ô vuông nhạt dần thành màu đá và tấm ván đứng trên đó cùng một chiếc bát sâu ở giữa: nước dùng với một nắm mì, nửa quả trứng lòng đào, lát thịt heo và chả cá, hành lá và rau xanh, hai miếng rong biển ở phía sau miệng bát và đôi đũa gác ngang, một tách trà xanh và một đĩa nước tương trong các mắt định vị hai bên, một chiếc thìa sứ, và một đĩa gyoza, với chút hơi nước bốc lên từ nước dùng. Khi xoay, tấm ván và chiếc bát gập xuống vào mã và từng món ăn kèm đều yên vị trên ô vuông của nó."
+      },
+      "sweets": {
+        "name": "Mâm thali đồ ngọt",
+        "line": "Một mâm thali đồ ngọt Ấn Độ trên tấm vải in hoa văn. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới mâm thali sáng và ấm hơn phần còn lại một chút. Khi nhìn nghiêng, các ô vuông nhạt dần thành màu đá và tấm vải nằm trên đó, với một mâm thali kim loại đặt trên, đựng một tháp laddoo, những miếng barfi hình thoi phủ lá bạc, một đống jalebi xoắn và vài chiếc peda; gulab jamun và rasgulla trong những chiếc bát nhỏ ở các mắt định vị hai bên, hạt dẻ cười cắt nhỏ ở mắt phía sau, cùng những bông và lá cúc vạn thọ trên vải. Khi xoay, tấm vải và mâm thali gập xuống vào mã và từng món ngọt, từng bông hoa đều yên vị trên ô vuông của nó."
+      },
+      "holi": {
+        "name": "Màu sắc Holi",
+        "line": "Màu sắc Holi trên một sân lát gạch. Nhìn từ trên xuống, đó là một mã thông thường: các ô vuông dưới chiếc đĩa mang màu đậm của tông màu đã chọn, phần còn lại khác đi một sắc độ. Khi nhìn nghiêng, các ô vuông nhạt dần thành nền lát gạch loang màu bột tung, và một chiếc đĩa đồng rộng đứng trên đó, chất đầy bột màu hồng, vàng, xanh lá, xanh dương, cam và tím, với những chiếc bát đất nung đựng bột ở hai mắt định vị, một khẩu súng nước bằng đồng ở mắt thứ ba, cùng bóng nước và cánh hoa hồng, hoa cúc vạn thọ trên nền. Khi bật chuyển động, những làn màu mềm bay lên từ các đống bột. Hồng gulal, vàng nắng hoặc xanh mòng két."
+      },
+      "eid": {
+        "name": "Đèn lồng Eid",
+        "line": "Một bàn tiệc Eid bày giữa những chiếc đèn lồng rực sáng. Nhìn từ trên xuống, đó là một mã thông thường: các ô vuông dưới chiếc bàn mang màu đậm của tông màu đã chọn, phần còn lại khác đi một sắc độ. Khi nhìn nghiêng, các ô vuông nhạt dần thành nền lát gạch với một tấm thảm hoa văn trải trên đó, và trên thảm là một chiếc bàn thấp mặt khay đồng đặt một đĩa chà là, một đĩa bánh ngọt nhỏ, những bát sheer khurma và một bình cà phê, với đệm ngồi trên sàn ở hai bên. Những chiếc đèn lồng đồng cao có hình trăng lưỡi liềm khắc trên kính đứng trong các mắt định vị hai bên, mỗi chiếc có hai chiếc nhỏ ở chân, một sợi dây giữa chúng treo những chiếc đèn lồng nhỏ và đèn sao, những chiếc đèn lồng nhỏ khoét hình ngôi sao vây quanh tấm thảm, và những chiếc tách chờ sẵn trên khay ở mắt phía sau. Khi bật chuyển động, các chiếc đèn lồng tỏa sáng và những ngọn đèn đung đưa. Xanh sapphire, ngọc lam hoặc thạch anh tím."
+      },
+      "pongal": {
+        "name": "Nồi Pongal",
+        "line": "Một nồi Pongal sôi trào trên sân lát gạch. Nhìn từ trên xuống, đó là một mã thông thường: các ô vuông quanh chiếc nồi mang màu đậm của tông màu đã chọn, phần còn lại khác đi một sắc độ. Khi nhìn nghiêng, các ô vuông nhạt dần thành nền lát gạch với một kolam vẽ bằng bột gạo quanh chiếc nồi đất nung đặt trên ba hòn đá bếp trên một đống lửa nhỏ, bọt trào xuống thành nồi và lá nghệ buộc quanh cổ nồi. Những bó mía tím đứng ở hai mắt định vị, hoa cúc vạn thọ vây quanh kolam, và ở phía trước có một lá chuối đựng sweet pongal, cùng những quả dừa và các khúc mía bên cạnh. Khi bật chuyển động, lửa chập chờn và hơi nước bốc lên. Đất nung, nghệ hoặc xanh lá."
+      },
+      "onam": {
+        "name": "Thảm hoa Onam",
+        "line": "Một pookalam, tấm thảm hoa được trải cho lễ Onam. Nhìn từ trên xuống, đó là một mã thông thường: bên trong tấm thảm, mỗi ô vuông lấy một sắc đậm của vòng hoa mà nó nằm trong, phần còn lại mang màu nền. Khi nhìn nghiêng, các ô vuông nhạt dần thành nền lát gạch và tấm thảm là một gò thấp những bông hoa, hết vòng này đến vòng khác: hoa cúc vạn thọ quanh một chiếc đèn đồng cao có năm ngọn lửa nhỏ, rồi một ngôi sao hoa trắng, hoa đỏ, hoa tím và một viền lá hình vỏ sò, mỗi bông hoa nhô lên từ chính ô vuông của nó. Những cây chuối đứng ở một góc, hoa cúc vạn thọ được xâu quanh hai góc còn lại, hoa rời nằm trên nền và thỉnh thoảng một cánh hoa lả tả rơi xuống. Cúc vạn thọ, đỏ chethi hoặc tím vadamalli."
+      },
+      "lunar": {
+        "name": "Tết Âm lịch",
+        "line": "Một bàn tiệc Tết Nguyên đán dưới những chiếc đèn lồng giấy. Nhìn từ trên xuống, đây là một mã thông thường: các ô dưới bàn mang màu đậm của giao diện, phần còn lại nhạt hơn một sắc. Khi nhìn nghiêng, các ô nhạt dần thành nền lát, trên đó có tấm thảm đỏ tròn với đồng vàng và mây, và một chiếc bàn sơn mài đỏ với xửng tre đựng bánh bao, đĩa quýt, ấm trà và những phong bao lì xì. Hai cây mận đang nở hoa đứng trong các ô định vị hai bên, treo những xâu pháo, những chiếc đèn lồng đỏ lớn treo trên sợi dây giữa hai cây, một bát quýt và các thỏi vàng nằm trong ô định vị phía sau, còn đèn lồng nhỏ, phong bao, cam và thỏi vàng nằm rải rác xung quanh. Khi bật chuyển động, đèn lồng sáng lung linh và đung đưa, hoa rơi xuống. Màu đỏ thẫm, hổ phách hoặc ngọc bích."
+      },
+      "halloween": {
+        "name": "Bí ngô Halloween",
+        "line": "Một vườn bí ngô vào dịp Halloween. Nhìn từ trên xuống, đây là một mã thông thường: các ô dưới vườn bí mang màu đậm của giao diện, phần còn lại nhạt hơn một sắc. Khi nhìn nghiêng, các ô nhạt dần thành nền lát, trên đó là một mảng đất tối phủ rơm, và giữa đó có một quả bí ngô khổng lồ cùng những quả bí đủ kích cỡ màu cam, kem và xanh lá, không khắc mặt, xen giữa là dây leo uốn cong và lá to bản. Một bó ngô khô đứng trong một ô định vị bên cạnh, một bó rơm có nến và một quả bí ở ô còn lại, và một chiếc vạc đen đựng thứ nước xanh lục nằm trong ô định vị phía sau, xung quanh có những quả bí nhỏ. Những ngọn nến màu tím, đen, cam và kem cháy ở rìa vườn, lá mùa thu nằm rải rác. Khi bật chuyển động, ngọn lửa chập chờn, nước trong vạc bốc hơi, vài con dơi bay qua và lá rơi xuống. Màu bí ngô, nửa đêm hoặc rêu."
+      },
+      "wedding": {
+        "name": "Mandap đám cưới",
+        "line": "Một mandap đám cưới giăng đầy hoa. Nhìn từ trên xuống, đây là một mã thông thường: các ô dưới mái che mang màu đậm của giao diện, phần còn lại nhạt hơn một sắc. Khi nhìn nghiêng, các ô nhạt dần thành nền lát, trên đó có tấm thảm hoa văn, và trên thảm là một mandap: mái vải trên bốn cột đồng quấn hoa vạn thọ, dây hoa vạn thọ chạy dọc các đường gờ, một dải viền lượn sóng treo lá xoài quanh mép, những vòng hoa vạn thọ và hoa nhài dọc hai bên với các chuỗi hoa buông xuống, và một cây chuối non buộc vào mỗi cột. Bên dưới, hai chiếc ghế đệm chờ sau một chiếc đĩa đồng đặt hai vòng hoa. Một ngọn đèn đồng cao cháy trong một ô định vị bên cạnh, những hộp quà đặt ở ô kia, một khay đồng chất đầy hoa vạn thọ nằm trong ô định vị phía sau, những ngọn đèn đồng nhỏ vây quanh tấm thảm, còn cánh hồng và hoa vạn thọ nằm rải rác. Khi bật chuyển động, ngọn lửa chập chờn và cánh hồng rơi xuống. Màu hồng, vạn thọ, hoặc ngà và vàng."
+      },
+      "balloons": {
+        "name": "Bóng bay tiệc tùng",
+        "line": "Những quả bóng bay dự tiệc phía trên một chồng quà. Nhìn thẳng từ trên xuống, đây là một mã thông thường: các ô quanh những món quà mang màu đậm của giao diện, các ô của bãi cỏ màu xanh lá đậm. Khi nhìn nghiêng, các ô nhạt dần thành đá lát dưới bãi cỏ mềm viền cỏ cao, và một chồng quà được gói với ruy băng và nơ đứng ở giữa, buộc một chùm bóng bay bóng loáng lớn, cùng những chùm nhỏ buộc vào quà ở hai ô định vị, thêm quà ở ô thứ ba, và giấy kim tuyến cùng hoa trên cỏ. Khi bật chuyển động, bóng bay nhấp nhô nhẹ nhàng trên dây ruy băng. Khi xoay, bóng bay chìm xuống những món quà, bãi cỏ và quà gập xuống vào mã và từng mảnh giấy kim tuyến đáp xuống ô của nó. Màu kẹo ngọt, đại dương hoặc cam chanh."
+      },
+      "monsoon": {
+        "name": "Mùa mưa",
+        "line": "Một cây mưa trong mùa gió mùa. Nhìn từ trên xuống, đây là một mã thông thường: các ô dưới tán cây mang màu xanh đậm ẩm ướt của cây, phần còn lại mang tông màu của mặt đất ẩm. Khi nhìn nghiêng, các ô nhạt dần thành nền lát ẩm ướt và cây đứng trên đó: một tán rộng, thấp như chiếc ô gồm những chiếc lá nhỏ sẫm màu trên thân cây sẫm, mỗi chiếc lá mọc lên từ ô riêng của nó, những cây chuối dưới phần thoáng của tán, cỏ tươi tốt dọc các mép và những vũng nước trên nền lát, trong đó một vũng có chiếc thuyền giấy. Mưa rơi, những vòng sóng lan ra trên các vũng nước và một làn sương thấp trôi qua. Màu xanh mưa, ngọc lục bảo hoặc xám đá."
+      },
+      "beach": {
+        "name": "Bãi biển mùa hè",
+        "line": "Một bãi biển mùa hè bên làn nước biển hiền hòa. Nhìn thẳng từ trên xuống, đây là một mã thông thường: các ô dưới cát mang màu đậm của giao diện, các ô của biển màu xanh lam đậm. Khi nhìn nghiêng, cát mềm phủ lên, dâng lên thành những cồn cỏ dọc hai mép và trải xuống mặt nước ở mép thứ ba: một chiếc dù sọc nghiêng trên tấm khăn sọc với chiếc ghế xếp bên cạnh, một lâu đài cát có bốn tháp xô và một tòa chính đứng trong con hào nhỏ với một chiếc xô và xẻng bên cạnh, một tấm ván lướt sóng màu cam cắm trên cát, một quả bóng bãi biển nằm cạnh tấm khăn, dấu chân dẫn lên từ mặt nước và hai cây cọ nghiêng ra từ các cồn cát. Vỏ sò và sao biển rải rác trên cát, bụi cây, cây gai, cỏ và hoa phủ các cồn cát, một quả bóng bãi biển nằm trong ô định vị trên cồn cát và một chiếc phao bơi nổi trong mỗi ô trong số hai ô ở biển. Khi bật chuyển động, sóng cuộn, bọt biển trườn lên cát rồi rút lại, cọ đung đưa và mòng biển lượn trên mặt nước. Khi xoay, biển mờ dần, bãi biển gập xuống vào mã và từng vỏ sò, sao biển, quả bóng, chiếc phao, chiếc lá và bông hoa đáp xuống ô của nó. Màu đầm phá, san hô hoặc biển sâu."
+      },
+      "sunflower": {
+        "name": "Cánh đồng hướng dương",
+        "line": "Một cánh đồng hướng dương cao lớn. Nhìn thẳng từ trên xuống, đây là một mã thông thường mang màu đậm của giao diện. Khi nhìn nghiêng, cánh đồng trồi lên trên mã: những hàng hướng dương trên thân xanh với lá to rủ xuống, những bông hoa lớn, một vòng cánh quanh đĩa hạt nâu xếp thành xoắn ốc, hướng về phía bạn và cao hơn ở phía sau, trên nền đất sẫm thành luống với cỏ xen giữa. Một hàng rào mộc mạc chạy dọc hai mép gần với hoa dại trong cỏ, một tổ ong bằng rơm đứng trong một ô định vị và những bụi cây rậm lá lấp đầy hai ô còn lại. Khi bật chuyển động, những bông hoa xoay nhẹ và ong vo ve trên cánh đồng. Khi xoay, cánh đồng gập xuống vào mã và từng chiếc lá, bông hoa cùng tổ ong đáp xuống ô của chúng. Màu đồng cỏ, vàng hoặc bầu trời."
+      },
+      "lotus": {
+        "name": "Ao sen",
+        "line": "Một ao sen tĩnh lặng. Nhìn thẳng từ trên xuống, đây là một mã thông thường mang màu đậm của giao diện. Khi nhìn nghiêng, ao trải trên mã, được bao quanh bởi những bờ cỏ mở rộng thành bãi lau sậy dọc hai mép xa: hoa sen nở trên những cuống cao, nhạt ở gốc và có màu ở đầu cánh quanh gương sen vàng, cùng vài nụ chưa nở, những lá phẳng rộng và lá tròn nhô lên khỏi mặt nước, một chú ếch ngồi trên lá và cá koi bơi ngay dưới mặt nước. Cỏ nến, đá phủ rêu, bụi cây, cỏ và hoa dại viền các bờ, những lá nhỏ hơn nổi trên các ô, một số có hoa, và một bông sen nở nổi trên lá ở mỗi ô định vị. Khi bật chuyển động, mặt nước gợn sóng, cá koi bơi và chuồn chuồn lướt trên ao. Khi xoay, nước mờ dần, các bờ và cây cối gập xuống vào mã và từng chiếc lá đáp xuống ô của nó. Màu xanh mòng két, ngọc bích hoặc hoàng hôn."
+      },
+      "cactus": {
+        "name": "Vườn xương rồng",
+        "line": "Một chậu đất nung rộng đựng xương rồng trên nền lát cát. Nhìn từ trên xuống, đây là một mã thông thường: các ô bên trong chậu mang màu xanh đậm của xương rồng, các ô dưới vành chậu mang màu của chậu, phần còn lại mang màu nâu đậm của cát. Khi nhìn nghiêng, các ô nhạt dần thành nền lát màu cát và chiếc chậu đứng trên đó: một cột cao có gân với hai nhánh, một cây thấp hơn bên cạnh, một cây xương rồng thùng tròn đội vương miện hoa và một cây xương rồng bà gồm các thân dẹt với hoa trên những thân trên cùng, sỏi trên lớp đá dăm, những cụm lá nhỏ và cỏ khô xung quanh. Màu sa mạc, xô thơm hoặc hoàng hôn."
+      },
+      "banyan": {
+        "name": "Cây đa",
+        "line": "Một cây đa khổng lồ. Nhìn từ trên xuống, đó là một mã thông thường: các ô vuông dưới tán cây mang màu của lá, phần còn lại mang màu của nền đất. Khi nhìn nghiêng, các ô vuông nhạt dần thành nền lát và cây đứng trên đó: một tán rất rộng và thấp gồm những chiếc lá to trên thân cây dày, những rễ khí sinh mảnh buông xuống thành các đường cong mềm mại, vài rễ chạm đất thành thân mới, mỗi chiếc lá mọc lên từ chính ô vuông của nó."
+      },
+      "rajasthan": {
+        "name": "Pháo đài đồi Rajasthan",
+        "line": "Một pháo đài trên đồi ở Rajasthan do tưởng tượng mà ra. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới ngọn đồi mang màu đá của pháo đài, phần còn lại mang màu đất nâu sẫm của sa mạc. Khi nhìn nghiêng, các ô vuông nhạt dần thành đá dưới lớp cát gợn sóng vì gió, và một ngọn đồi đá nhô lên thành hai tầng: tường đá sa thạch vàng chạy quanh đỉnh đồi với các pháo đài tròn, các lỗ châu mai hình vòm và một cổng thành, bậc thang dẫn xuống từ cổng, và bên trong có một cung điện với những hàng cửa sổ nhỏ, ban công và các tiểu đình mái vòm. Một bể nước bậc thang nằm dưới chân đồi, những chú lạc đà phủ yên vải đỏ đi ngang qua, còn cây gai, bụi cây và đá nằm rải trên cát. Khi xoay, lạc đà co lại vào chân của chúng, ngọn đồi và pháo đài gập xuống, và mọi bụi cây, hòn đá, chiếc lá đều trở về ô vuông của mình. Sa thạch, đá hồng, hoặc cung điện nhuộm xanh."
+      },
+      "kashmir": {
+        "name": "Cây chinar Kashmir",
+        "line": "Hai cây chinar cổ thụ vào mùa thu. Nhìn từ trên xuống, đó là một mã thông thường: các ô vuông dưới tán cây mang màu của lá, phần còn lại mang màu của nền đất. Khi nhìn nghiêng, các ô vuông nhạt dần thành nền lát và hai cây đứng cạnh nhau trên đó: những tán tròn rộng gồm lá năm thùy trên thân cây loang màu nhạt, nền lát phủ đầy lá rụng, cỏ mọc dọc các mép và thỉnh thoảng một chiếc lá lả tả rơi xuống, mỗi chiếc lá trên tán mọc lên từ chính ô vuông của nó. Màu nghệ tây, đỏ thẫm của bình minh, hoặc xanh mùa hè."
+      },
+      "goa": {
+        "name": "Bãi biển Goa",
+        "line": "Một bãi biển ở Goa. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới biển mang màu của biển, phần còn lại mang màu nâu của cát. Khi nhìn nghiêng, các ô vuông nhạt dần thành đá, cát nhạt trải dài ở phía sau còn biển ở phía trước, giữa chúng là đường sóng bạc đầu uốn cong và vùng nước nông nhạt màu hơn. Một chiếc thuyền đánh cá bằng gỗ có phao cân bằng nằm ở vùng nước nông, một chiếc xuồng nhỏ nổi xa hơn và những tảng đá sẫm màu nằm lệch về bên phải; trên cát có một túp lều lợp lá, những chiếc ô sọc che hai chiếc ghế dài và các cây dừa nghiêng về phía mặt nước, với vỏ sò gần mép nước và cỏ biển ở phía sau. Khi có chuyển động, mặt biển gợn sóng, sóng tràn lên rồi rút xuống, một con sóng cuộn vào và các cây dừa đung đưa. Khi xoay, cây dừa và ô co lại vào chân của chúng, bãi biển, túp lều và các con thuyền gập xuống, và mọi vỏ sò, hòn đá, cụm cỏ đều trở về ô vuông của mình. Xanh biển, xanh đầm phá, hoặc xanh lá dừa."
+      },
+      "gujarat": {
+        "name": "Giếng bậc thang Gujarat",
+        "line": "Một giếng bậc thang ở Gujarat. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông phía trên giếng mang màu đá của giếng, phần còn lại mang màu xanh của cánh đồng. Khi nhìn nghiêng, các ô vuông nhạt dần thành đá dưới một cánh đồng cỏ nhô cao, và giếng được khoét xuống trong đó, ô vuông lồng trong ô vuông, bằng những bậc đá nhạt dẫn tới làn nước xanh, với những cầu thang nhỏ uốn ngoằn ngoèo dọc hai bên thành giếng, một lan can thấp quanh miệng giếng và một tiểu đình mái vòm ở mỗi góc; một lối mòn băng qua đám cỏ dẫn tới giếng. Ở một bên, một mái che bằng vải thêu và đính những chiếc gương tròn nhỏ dựng trên bốn cột, phủ lên tấm thảm sọc với những chiếc bình đồng và các ống cuộn dây diều, và những con diều bay phía sau trên các sợi dây dài, cùng hai cây neem, các bụi hoa giấy và cỏ xung quanh. Khi có chuyển động, những con diều chao nhẹ trên dây và mặt nước gợn sóng. Khi xoay, những con diều co lại dọc theo dây của chúng, cánh đồng, giếng và mái che gập xuống, và mọi cụm cỏ, bụi cây, chiếc lá đều trở về ô vuông của mình. Sa thạch với mái che đỏ, chàm, hoặc hồng."
+      },
+      "tamil-nadu": {
+        "name": "Kolam và hồ nước Tamil Nadu",
+        "line": "Một ngôi nhà và hồ nước ở Tamil Nadu. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới kolam mang màu của kolam, phần còn lại mang màu của nền đất. Khi nhìn nghiêng, các ô vuông nhạt dần thành đá dưới lớp đất đỏ đã được quét sạch, trên đó là một kolam vuông bằng bột gạo trắng với những đường uốn quanh một lưới chấm, có một dải màu ở mép và một bông sen ở mỗi góc; giữa kolam là một hồ nước vuông bằng đá granit nhạt, khoét xuống thành các bậc tới làn nước xanh, với những chiếc bình đồng bên mép. Phía sau là mặt tiền một ngôi nhà kiểu Chettinad: hiên nhà nâng cao trên một hàng cột sẫm màu dưới mái ngói dốc, ngôi nhà phía sau được quét màu của phong cách đang chọn, với cửa chạm khắc và cửa sổ có chớp dưới mái ngói bốn mái. Cây chuối và cây dừa đứng hai bên, hoa vạn thọ nằm trên kolam và cỏ mọc ở các mép. Khi có chuyển động, mặt nước gợn sóng và các cây dừa đung đưa. Khi xoay, cây dừa và cây chuối co lại vào chân của chúng, hồ nước và ngôi nhà gập xuống, và mọi bông hoa, cụm cỏ đều trở về ô vuông của mình. Đất đỏ, chàm, hoặc lá chuối."
+      },
+      "punjab": {
+        "name": "Cánh đồng cải Punjab",
+        "line": "Một trang trại ở Punjab vào mùa hoa cải. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới những cánh đồng mang màu của phong cách đang chọn, phần còn lại mang màu xanh của các lối đi. Khi nhìn nghiêng, các ô vuông nhạt dần thành đất cày thành luống, và cải đang nở hoa mọc dọc theo đó thành hàng, những bông vàng trên thân xanh; một cái giếng gạch tròn có đòn bẩy trên hai cột và một chiếc gàu đứng giữa các luống, nước chảy ra theo một con kênh viền gạch. Một chiếc máy kéo đỏ đỗ trên một khoảng đất trống, một chiếc giường dây có phủ tấm vải phulkari thêu đặt cạnh ba đống rơm, và một cái cây mọc ở phía sau. Khi có chuyển động, cải đung đưa và mặt nước gợn sóng. Khi xoay, cây cải co lại vào chân của chúng, giếng, máy kéo, các đống rơm và chiếc giường gập xuống, đất và nước mờ đi, và mọi cụm cây, hòn đá, chiếc lá đều trở về ô vuông của mình. Đất, chàm, hoặc hồng phulkari."
+      },
+      "sikkim-tea": {
+        "name": "Đồi chè Sikkim",
+        "line": "Một vườn chè trên đồi. Nhìn từ trên xuống, đó là một mã thông thường: các ô vuông dưới những hàng chè mang màu xanh đậm của chè, phần còn lại mang màu của đất. Khi nhìn nghiêng, các ô vuông nhạt dần thành nền lát và ngọn đồi đứng trên đó: những thửa đất bậc thang leo quanh đồi, mỗi thửa trồng một hàng chè được cắt tỉa gọn, các bậc đá đi thẳng lên phía trước đồi, những cây bóng mát cao ở trên đỉnh và hai bên, cùng một làn sương mỏng trôi phía trên, mỗi chiếc lá mọc lên từ chính ô vuông của nó. Xanh chè, xanh sương mù, hoặc hoa đỗ quyên đang nở."
+      },
+      "himachal": {
+        "name": "Rừng linh sam Himachal",
+        "line": "Một cụm linh sam trên sườn núi. Nhìn từ trên xuống, đó là một mã thông thường: các ô vuông dưới những cây linh sam mang màu xanh đậm của lá kim, phần còn lại mang màu của đồng cỏ. Khi nhìn nghiêng, các ô vuông nhạt dần thành nền lát và sườn núi nhô lên từ đó về phía sau, trên đó là những cây linh sam cao thấp khác nhau, cây cao nhất ở phía sau, cùng những tảng đá xám và cỏ trên đồng cỏ, mỗi cụm lá kim mọc lên từ chính ô vuông của nó. Xanh thông mùa hè, tuyết phủ trên sườn núi và các tầng cành của linh sam, hoặc đồng cỏ mùa thu ngả vàng."
+      },
+      "delhi": {
+        "name": "Vườn Delhi",
+        "line": "Một khu vườn trang trọng nhìn từ trên xuống như một bản vẽ mặt bằng, được vẽ bằng chính các ô vuông của mã trong một họ màu, các ô sáng là bãi cỏ nhạt: hai dòng kênh nước giao nhau ở một hồ vuông và chia bãi cỏ làm bốn bên trong một bức tường đá đỏ, với các luống hoa, một cổng pháo đài có tháp canh nhỏ ở mỗi đầu trên bức tường phía xa, một ngọn tháp cao có rãnh ở một góc phần tư và một chiếc xích lô bên ngoài; khi nhìn nghiêng, cổng đứng phía trên vòm cửa mở, ngọn tháp vươn lên thành ba tầng và những hàng bách chạy dọc các bãi cỏ."
+      },
+      "west-bengal": {
+        "name": "Sân trong Bengal",
+        "line": "Một sân làng Bengal. Nhìn thẳng từ trên xuống, đó là một mã thuần túy: các ô dưới nền tròn mang màu của phong cách, phần còn lại mang màu của nền. Khi nghiêng, nó là một khoảng sân cỏ, và giữa sân có nền đỏ hình tròn nhô lên một bậc, mang họa tiết alpana trắng: một đóa sen ở trung tâm, một vòng lá nhọn với những nét xoắn xen giữa, viền hình vỏ sò và một dải màu của phong cách. Phía sau là một ngôi nhà đất, màu kem trên chân tường đỏ, cửa ra vào và cửa chớp mang màu của phong cách, có hiên tre dưới mái ngói cong vút lên ở nóc và võng xuống ở các góc, cùng những chiếc chum đất trên bệ nhà. Bên cạnh có một cái ao nhỏ với bậc gạch dẫn xuống, có lá sen, hoa sen hồng và ba chú vịt trắng, một cây dừa nghiêng trên mặt ao; chuối, hai cây lớn, bụi dâm bụt và cỏ mọc xung quanh. Dọc mép gần, một chiếc xe điện màu vàng hai toa đứng trên đường ray dưới dây điện. Khi bật chuyển động, xe điện chạy dọc đường ray rồi quay lại, vịt bơi quanh ao, mặt nước gợn sóng và cây dừa đung đưa. Khi xoay, cây dừa, chuối và các cây lớn thu nhỏ vào gốc, nền, nhà, bậc thang và xe điện gập xuống, cỏ, họa tiết và nước mờ dần, còn mỗi lá sen, bông hoa, bụi cây, cụm cỏ và chiếc lá lắng xuống đúng ô của mình. Màu xanh sân, chàm hoặc xanh ngọc của ao."
+      },
+      "mumbai": {
+        "name": "Bờ biển Mumbai",
+        "line": "Một vịnh nhìn từ trên cao, được vẽ bằng chính các ô vuông của mã trong cùng một họ màu, các ô sáng là mặt nước nhạt: biển chiếm góc gần, một lối đi dạo màu cát uốn quanh với một chuỗi đèn, bên ngoài là con đường có chiếc taxi đen mui vàng, những dãy nhà màu pastel xếp thành vòng cung phía sau, một cổng vòm đá trên bệ giữa mặt nước và một chuyến tàu nội đô trên đường ray dọc mép xa; khi nghiêng, các dãy nhà nhô cao dần lên một cánh ở giữa, cổng vòm đứng trên khoảng vòm mở và những ngọn đèn đứng trên cột của chúng."
+      },
+      "jaipur": {
+        "name": "Mặt tiền cung điện Jaipur",
+        "line": "Mặt tiền một cung điện hồng với nhiều ô cửa nhỏ, nhìn từ trên cao như một bức tranh, được vẽ bằng chính các ô vuông của mã trong cùng một họ màu, các ô sáng là màu hồng nhạt: năm tầng, mỗi tầng hẹp hơn tầng bên dưới, mỗi gian có một ô cửa nhỏ và tầng trên cùng có mái vòm vàng, phía trước là một tấm vải in hoa văn, những cánh diều giấy rải khắp bầu trời và hoa in khuôn gỗ trên mặt đất; khi nghiêng, các tầng nhô lên nối tiếp nhau, tầng này sau tầng kia, đến đỉnh."
+      },
+      "paris": {
+        "name": "Vườn Paris",
+        "line": "Một tháp lưới sắt nhìn từ trên cao như bản vẽ mặt bằng, được vẽ bằng chính các ô vuông của mã trong cùng một họ màu: bốn chân chạy vào từ các góc tới hai bục và mũi nhọn của chóp tháp, trên một khu vườn tròn kiểu cổ điển gồm bốn bãi cỏ xen giữa các lối đi rải sỏi, được bao quanh bởi hàng cây tiêu huyền vàng sắc thu, với một bàn cà phê và hai chiếc ghế; khi nghiêng, tháp đứng cao trên bốn chân và các cây đứng trên thân của chúng."
+      },
+      "new-york": {
+        "name": "Khu phố New York",
+        "line": "Một khu phố nhìn từ trên cao, được vẽ bằng chính các ô vuông của mã trong cùng một họ màu: một công viên xanh với cái ao ở giữa và các tòa tháp xung quanh, với các tầng thu nhỏ hiện ra như những ô vuông lồng trong ô vuông, bằng đá vôi, gạch hồng và thép xanh, cùng những ngôi nhà gạch thấp hơn, một bồn nước bằng gỗ trên một mái nhà và một chiếc taxi vàng trên phố; khi nghiêng, các tòa tháp nhô lên từng tầng một và bồn nước đứng trên chân của nó."
+      },
+      "tokyo": {
+        "name": "Vườn Tokyo",
+        "line": "Một ngôi chùa tháp đỏ nhìn từ trên cao, được vẽ bằng chính các ô vuông của mã trong cùng một họ màu: năm mái của nó là những ô vuông lồng trong ô vuông với bốn đường nóc chạy tới một mũi nhọn vàng, trên một khu vườn rêu hình tròn giữa những cây hoa nở, với các phiến đá lót lối dẫn tới cửa và một chuyến tàu cao tốc trắng trên cầu cạn dọc mép gần; khi nghiêng, tháp vươn lên từng tầng, mỗi tầng trắng nằm dưới mái đỏ của nó."
+      },
+      "london": {
+        "name": "Sông London",
+        "line": "Một tháp đồng hồ bên bờ sông nhìn từ trên cao, được vẽ bằng chính các ô vuông của mã trong cùng một họ màu: mái vuông và mũi nhọn vàng của tháp ở cuối một sảnh dài trên bờ lát đá, một cây cầu bắc qua sông với chiếc xe buýt hai tầng màu đỏ trên đó, một bốt điện thoại đỏ, cây trên bãi cỏ phía xa và những hạt mưa rơi khắp mặt đất xung quanh; khi nghiêng, tháp vươn lên với mặt đồng hồ hướng về phía bạn và xe buýt chạy trên cầu đặt trên các trụ."
+      },
+      "carousel": {
+        "name": "Ngựa quay",
+        "line": "Một vòng đu quay ngựa gỗ trong hội chợ trên bãi cỏ. Nhìn thẳng từ trên xuống, đó là một mã thuần túy: các ô dưới vòng đu quay mang màu đậm của phong cách, các ô của bãi cỏ mang màu xanh đậm. Khi nghiêng, các ô nhạt dần thành màu đá dưới một bãi cỏ mềm viền cỏ cao và hoa, và một vòng đu quay đứng trên bệ tròn lát ván gỗ: mái che sọc có viền hình vỏ sò và một vòng đèn quanh mép, trên một trụ vàng tiện và một thân trống chia ô, với sáu chú ngựa sơn màu trên những cột xoắn, và một bụi cây tròn được tỉa gọn ở mỗi mắt định vị. Khi bật chuyển động, vòng đu quay xoay chậm, những chú ngựa nhấp nhô và các bóng đèn đuổi nhau chạy vòng quanh. Khi xoay, vòng đu quay gập xuống vào mã và mỗi chiếc lá, bông hoa lắng xuống đúng ô của mình. Màu đỏ ngọc, xanh đầm phá hoặc tím mận."
+      },
+      "hot-air-balloons": {
+        "name": "Khinh khí cầu",
+        "line": "Ba khinh khí cầu bay trên những thửa ruộng ghép như tấm chăn vá. Nhìn thẳng từ trên xuống, đó là một mã thuần túy: các ô dưới khinh khí cầu mang màu đậm của phong cách, các ô của ruộng mang màu xanh đậm. Khi nghiêng, mã là một tấm chăn vá nhấp nhô mềm mại gồm đồng cỏ, bãi chăn, lúa mì, đất cày, luống hoa màu và oải hương, ngăn cách bởi các hàng rào cây, với những cây tròn ở góc ruộng, cừu trong bãi chăn, các bó cỏ khô trên gốc rạ và trong hai mắt định vị, cùng cỏ cao và hoa quanh mép; phía trên là ba khinh khí cầu có hoa văn, mỗi chiếc có một giỏ mây treo trên dây. Khi bật chuyển động, các khinh khí cầu bay lên và trôi nhẹ, còn ngọn lửa đốt chập chờn. Khi xoay, các khinh khí cầu thu nhỏ dần rồi biến mất, những thửa ruộng gập xuống vào mã và mỗi chiếc lá, chú cừu, bó cỏ lắng xuống đúng ô của mình. Màu bầu trời, bình minh hoặc mùa gặt."
+      },
+      "castle": {
+        "name": "Lâu đài",
+        "line": "Ba lâu đài trên một hòn đảo lơ lửng giữa những đám mây. Mặt trên của đảo chính là mã: các ô tối là bãi cỏ sẫm với thông, sồi, hàng rào cây, tảng đá, ao và những ngôi nhà mái tối, các ô sáng là lối đi nhạt và đồng cỏ với những ngôi nhà tranh nhạt màu, cây hoa nở, cừu, quầy chợ và cối xay gió. Mặt đất nhô lên thành bậc thang về phía sau, và mỗi mắt định vị là một lâu đài trong hào nước nhạt: tường tối có lỗ châu mai, bốn tháp góc và một tháp chính dưới chóp nhọn cao. Các bức tường nối những lâu đài với nhau và những khu vườn rào cây lấp đầy các ô nhỏ. Dưới đảo treo một vách đá nhiều lớp với dây leo và những tinh thể phát sáng, ba dòng suối đổ xuống từ mép đảo, còn khinh khí cầu, chim và những tảng đá nhỏ lơ lửng trôi quanh. Khi bật chuyển động, lá cây đung đưa, cối xay gió quay và nước đổ xuống. Khi xoay, góc nhìn nâng lên cho đến khi nhìn thẳng xuống mã. Ánh sáng ban ngày, giờ vàng hoặc ban đêm; màu hoàng gia, hồng hoặc xanh ngọc."
+      },
+      "rocket": {
+        "name": "Tên lửa",
+        "line": "Một tên lửa lùn trên bệ phóng giữa đồng cỏ. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới bệ mang màu đậm của phong cách, các ô của đồng cỏ có màu xanh lá đậm. Khi nhìn nghiêng, một tên lửa tròn đứng trên các cánh đuôi, đặt trên bệ bê tông tròn: thân màu kem với mũi, cánh đuôi và dải màu, hai ô cửa sổ tròn viền vàng cùng một đầu phun tối màu, bên cạnh là tháp phục vụ dạng giàn có hai cánh tay vươn tới và một ngọn đèn trên đỉnh, những đám hơi nước mềm bao quanh chân tên lửa. Một con đường phục vụ chạy ra mép, những cái cây tròn mọc trên đồng cỏ, các bồn nhiên liệu nằm trong hai mắt định vị và một bụi cây ở mắt còn lại, cỏ cao và hoa viền quanh tất cả. Không có tên, logo hay cờ. Khi bật chuyển động, hơi nước phồng lên và trôi đi, đèn trên tháp nhấp nháy, còn các vì sao và hành tinh trên que đứng quanh đồng cỏ và đung đưa. Khi xoay, các vì sao và hành tinh biến mất, tên lửa, tháp và bệ gập xuống thành mã, và mỗi chiếc lá, bông hoa và bồn nhiên liệu đều rơi vào đúng ô vuông của mình. Màu đêm, sao Hỏa hoặc tinh vân."
+      },
+      "treasure-island": {
+        "name": "Đảo giấu kho báu",
+        "line": "Một hòn đảo nhỏ tưởng tượng giữa vùng biển êm. Nhìn thẳng từ trên xuống, đó là một mã thông thường: các ô vuông dưới đảo mang màu nâu cát ấm, các ô của biển mang màu đậm của phong cách. Khi nhìn nghiêng, các ô vuông nhạt đi dưới làn nước và một hòn đảo cát nhô lên với phần giữa xanh lá: bốn cây cọ nghiêng, lá to và những bụi cây tròn, một rương kho báu mở nắp chất đầy đồng vàng, đá quý và ngọc trai ở rìa bãi cỏ với những đồng xu vương trên cát, một chiếc xẻng cắm trong đống cát bên một cái hố mới đào, một chiếc thuyền chèo kéo lên bãi biển với mái chèo bên trong và một lối mòn quanh co bằng đá bước từ thuyền đến rương. Đá nằm quanh bờ, một dải cát nhỏ có cây cọ riêng nằm trong một mắt định vị, mỗi mắt còn lại có một chiếc thùng nổi, và vỏ sò cùng sao biển rải rác trên cát. Khi bật chuyển động, sóng cuộn, cọ đung đưa và hải âu bay lượn. Khi xoay, biển mờ dần, hòn đảo gập xuống thành mã và mỗi vỏ sò, sao biển, thùng, chiếc lá và bông hoa đều rơi vào đúng ô vuông của mình. Màu đầm phá, đại dương hoặc hoàng hôn."
+      },
+      "seasons": {
+        "name": "Bốn mùa",
+        "line": "Một cái cây qua một năm. Nhìn từ trên xuống, đó là một mã thông thường: các ô vuông dưới tán cây mang màu của tán cây, phần còn lại mang màu của mặt đất. Khi nhìn nghiêng, các ô vuông nhạt thành nền lát và cái cây đứng trên đó, tán cây gồm những chiếc lá nhỏ mọc lên từ chính ô vuông của mình, với cỏ dọc theo các mép. Mùa xuân cây nở hoa, mùa hè xanh tươi, mùa thu đổi màu trong mưa và mùa đông là một cây thông với đồ trang trí, đèn và tuyết."
       }
+    },
+    "editor": {
+      "tabsLabel": "Cài đặt cảnh",
+      "tabs": {
+        "link": "Liên kết",
+        "scene": "Cảnh",
+        "style": "Kiểu dáng"
+      },
+      "scansOpen": "Quét để mở {host}",
+      "shuffle": "Ngẫu nhiên",
+      "combinations": "{count, number} tổ hợp",
+      "seeCode": "Xem mã",
+      "backToEditor": "Trình chỉnh sửa mã QR",
+      "colour": "Màu sắc",
+      "light": "Ánh sáng",
+      "frame": "Khung",
+      "sky": "Trên không",
+      "backdrop": "Phông nền",
+      "lights": {
+        "day": "Ban ngày",
+        "golden": "Giờ vàng",
+        "night": "Ban đêm"
+      },
+      "skies": {
+        "none": "Không có",
+        "snow": "Tuyết",
+        "petals": "Cánh hoa",
+        "leaves": "Lá cây",
+        "fireflies": "Đom đóm"
+      },
+      "backdrops": {
+        "paper": "Giấy",
+        "mist": "Sương mù",
+        "blush": "Hồng nhạt",
+        "sage": "Xanh xô thơm",
+        "dusk": "Hoàng hôn",
+        "night": "Đêm"
+      },
+      "colours": {
+        "village": {
+          "mixed": "Hỗn hợp",
+          "slate": "Xám đá",
+          "terracotta": "Đất nung",
+          "forest": "Xanh rừng",
+          "midnight": "Nửa đêm",
+          "heather": "Tím thạch nam"
+        },
+        "cake": {
+          "chocolate": "Sô-cô-la",
+          "berry": "Quả mọng",
+          "blueberry": "Việt quất",
+          "pistachio": "Hạt dẻ cười",
+          "caramel": "Caramel",
+          "plum": "Mận tím"
+        },
+        "flowers": {
+          "rose": "Hồng",
+          "lilac": "Tử đinh hương",
+          "sunset": "Hoàng hôn"
+        },
+        "lighthouse": {
+          "classic": "Cổ điển",
+          "teal": "Xanh mòng két",
+          "navy": "Xanh navy",
+          "sunset": "Hoàng hôn",
+          "sage": "Xanh xô thơm",
+          "storm": "Bão"
+        },
+        "samosa": {
+          "brass": "Đồng thau",
+          "chutney": "Chutney",
+          "tamarind": "Me",
+          "indigo": "Chàm",
+          "masala": "Masala",
+          "plum": "Mận tím"
+        },
+        "pizza": {
+          "tomato": "Cà chua",
+          "basil": "Húng quế",
+          "paprika": "Paprika",
+          "beet": "Củ dền",
+          "truffle": "Nấm cục",
+          "charcoal": "Than"
+        },
+        "diwali": {
+          "kumkum": "Kumkum",
+          "peacock": "Xanh công",
+          "marigold": "Cúc vạn thọ",
+          "jewel": "Ngọc",
+          "indigo": "Chàm",
+          "emerald": "Ngọc lục bảo"
+        },
+        "bengaluru": {
+          "raintree": "Xanh cây mưa",
+          "gulmohar": "Đỏ gulmohar",
+          "jacaranda": "Jacaranda",
+          "tabebuia": "Kèn hồng",
+          "lake": "Hồ",
+          "dusk": "Hoàng hôn"
+        },
+        "backwaters": {
+          "monsoon": "Gió mùa",
+          "paddy": "Xanh lúa",
+          "lagoon": "Đầm phá",
+          "lotus": "Hồng sen",
+          "dusk": "Hoàng hôn",
+          "coir": "Xơ dừa"
+        },
+        "bonsai": {
+          "juniper": "Bách xù",
+          "maple": "Đỏ lá phong",
+          "blossom": "Hồng hoa anh đào"
+        },
+        "biryani": {
+          "saffron": "Nghệ tây",
+          "mint": "Bạc hà",
+          "masala": "Masala",
+          "kokum": "Kokum",
+          "clove": "Đinh hương",
+          "coal": "Than đá"
+        },
+        "dosa": {
+          "ghee": "Ghee nướng",
+          "leaf": "Lá chuối",
+          "chilli": "Ớt đỏ",
+          "coffee": "Cà phê phin",
+          "tamarind": "Me",
+          "steel": "Thép"
+        },
+        "chai": {
+          "masala": "Masala",
+          "elaichi": "Bạch đậu khấu",
+          "kulhad": "Cốc đất sét",
+          "monsoon": "Gió mùa",
+          "rose": "Hồng",
+          "coal": "Than đá"
+        },
+        "burger": {
+          "classic": "Cổ điển",
+          "garden": "Vườn",
+          "ketchup": "Tương cà",
+          "smoky": "Khói",
+          "mustard": "Mù tạt",
+          "berry": "Mâm xôi"
+        },
+        "ramen": {
+          "shoyu": "Shoyu",
+          "miso": "Miso",
+          "matcha": "Matcha",
+          "spicy": "Cay",
+          "beni": "Gừng ngâm đỏ",
+          "kuro": "Tỏi đen"
+        },
+        "sweets": {
+          "kesar": "Nghệ tây",
+          "pista": "Hạt dẻ cười",
+          "rose": "Hồng",
+          "chocolate": "Sô-cô-la",
+          "jamun": "Jamun",
+          "midnight": "Nửa đêm"
+        },
+        "holi": {
+          "gulal": "Gulal",
+          "sunshine": "Nắng mai",
+          "teal": "Xanh mòng két",
+          "violet": "Tím violet",
+          "indigo": "Chàm",
+          "leaf": "Xanh lá"
+        },
+        "eid": {
+          "sapphire": "Xanh sapphire",
+          "turquoise": "Ngọc lam",
+          "amethyst": "Thạch anh tím",
+          "rose": "Hồng",
+          "bronze": "Đồng thau",
+          "slate": "Xám đá"
+        },
+        "pongal": {
+          "terracotta": "Đất nung",
+          "turmeric": "Nghệ",
+          "leaf": "Xanh lá",
+          "kumkum": "Đỏ kumkum",
+          "cane": "Mía",
+          "indigo": "Chàm"
+        },
+        "onam": {
+          "marigold": "Cúc vạn thọ",
+          "chethi": "Đỏ chethi",
+          "leaf": "Xanh lá",
+          "vadamalli": "Tím vadamalli",
+          "lotus": "Hồng sen",
+          "peacock": "Xanh công"
+        },
+        "lunar": {
+          "crimson": "Đỏ thẫm",
+          "amber": "Hổ phách",
+          "jade": "Ngọc bích",
+          "plum": "Mận",
+          "indigo": "Chàm",
+          "rosewood": "Gỗ hồng"
+        },
+        "halloween": {
+          "pumpkin": "Bí ngô",
+          "midnight": "Nửa đêm",
+          "moss": "Rêu",
+          "blood": "Máu",
+          "plum": "Mận",
+          "ink": "Mực"
+        },
+        "wedding": {
+          "rose": "Hồng",
+          "marigold": "Cúc vạn thọ",
+          "ivory": "Ngà và vàng",
+          "peacock": "Xanh công",
+          "emerald": "Ngọc lục bảo",
+          "plum": "Mận"
+        },
+        "balloons": {
+          "candy": "Kẹo",
+          "ocean": "Đại dương",
+          "citrus": "Cam chanh",
+          "grape": "Nho",
+          "mint": "Bạc hà",
+          "midnight": "Nửa đêm"
+        },
+        "monsoon": {
+          "emerald": "Ngọc lục bảo",
+          "indigo": "Chàm",
+          "slate": "Xám đá",
+          "plum": "Mận",
+          "rain": "Mưa",
+          "dusk": "Hoàng hôn"
+        },
+        "beach": {
+          "lagoon": "Đầm phá",
+          "coral": "San hô",
+          "sunset": "Hoàng hôn",
+          "palm": "Cọ",
+          "deep": "Biển sâu",
+          "dusk": "Chạng vạng"
+        },
+        "sunflower": {
+          "gold": "Vàng",
+          "flame": "Lửa",
+          "cocoa": "Ca cao",
+          "meadow": "Đồng cỏ",
+          "sky": "Bầu trời",
+          "dusk": "Chạng vạng"
+        },
+        "lotus": {
+          "teal": "Xanh mòng két",
+          "jade": "Ngọc bích",
+          "lagoon": "Đầm xanh",
+          "dusk": "Hoàng hôn",
+          "moss": "Xanh rêu",
+          "ink": "Mực"
+        },
+        "cactus": {
+          "sage": "Xanh xô thơm",
+          "sunset": "Hoàng hôn",
+          "desert": "Sa mạc"
+        },
+        "banyan": {
+          "forest": "Xanh rừng",
+          "olive": "Ô liu",
+          "rust": "Gỉ sắt"
+        },
+        "rajasthan": {
+          "sandstone": "Sa thạch",
+          "rose": "Thành phố hồng",
+          "indigo": "Thành phố xanh",
+          "saffron": "Nghệ tây",
+          "emerald": "Ngọc lục bảo",
+          "dusk": "Chạng vạng"
+        },
+        "kashmir": {
+          "lake": "Xanh hồ",
+          "dawn": "Bình minh",
+          "pine": "Xanh thông",
+          "saffron": "Nghệ tây",
+          "dusk": "Chạng vạng",
+          "teal": "Xanh mòng két",
+          "summer": "Xanh mùa hè"
+        },
+        "goa": {
+          "sea": "Xanh biển",
+          "sunset": "Hoàng hôn",
+          "palm": "Xanh cọ",
+          "coral": "San hô",
+          "night": "Đêm",
+          "lagoon": "Đầm xanh"
+        },
+        "gujarat": {
+          "sandstone": "Sa thạch",
+          "indigo": "Chàm",
+          "rose": "Hồng",
+          "emerald": "Ngọc lục bảo",
+          "saffron": "Nghệ tây",
+          "dusk": "Chạng vạng"
+        },
+        "tamil-nadu": {
+          "earth": "Đất đỏ",
+          "indigo": "Chàm",
+          "leaf": "Lá chuối",
+          "plum": "Mận",
+          "teal": "Xanh mòng két",
+          "saffron": "Nghệ tây"
+        },
+        "punjab": {
+          "soil": "Đất",
+          "indigo": "Chàm",
+          "phulkari": "Hồng Phulkari",
+          "leaf": "Xanh lá",
+          "brick": "Gạch",
+          "dusk": "Chạng vạng"
+        },
+        "sikkim-tea": {
+          "tea": "Xanh trà",
+          "mist": "Xanh sương",
+          "earth": "Đất",
+          "rhododendron": "Đỗ quyên",
+          "dusk": "Chạng vạng",
+          "teal": "Xanh mòng két"
+        },
+        "himachal": {
+          "pine": "Xanh thông",
+          "sky": "Xanh da trời",
+          "apple": "Đỏ táo",
+          "earth": "Đất",
+          "dusk": "Chạng vạng",
+          "teal": "Xanh mòng két",
+          "snow": "Tuyết",
+          "autumn": "Vàng mùa thu"
+        },
+        "delhi": {
+          "sandstone": "Sa thạch đỏ",
+          "lawn": "Xanh cỏ",
+          "indigo": "Chàm",
+          "dusk": "Chạng vạng",
+          "winter": "Xanh mùa đông",
+          "marigold": "Cúc vạn thọ"
+        },
+        "west-bengal": {
+          "leaf": "Xanh sân vườn",
+          "indigo": "Chàm",
+          "plum": "Mận",
+          "teal": "Xanh ao",
+          "mustard": "Vàng mù tạt",
+          "slate": "Xám mùa mưa"
+        },
+        "mumbai": {
+          "dusk": "Mận hoàng hôn",
+          "slate": "Xám mùa mưa",
+          "palm": "Xanh cọ",
+          "coral": "San hô",
+          "ochre": "Vàng đất",
+          "teal": "Xanh mòng két"
+        },
+        "jaipur": {
+          "sky": "Xanh da trời",
+          "indigo": "Chàm",
+          "teal": "Xanh mòng két",
+          "emerald": "Ngọc lục bảo",
+          "saffron": "Vàng nghệ tây",
+          "plum": "Tím mận"
+        },
+        "paris": {
+          "slate": "Xanh đá phiến",
+          "garden": "Xanh vườn",
+          "bordeaux": "Đỏ Bordeaux",
+          "bronze": "Đồng thau",
+          "plum": "Tím mận",
+          "teal": "Xanh mòng két"
+        },
+        "new-york": {
+          "midnight": "Xanh nửa đêm",
+          "brownstone": "Nâu đá sa thạch",
+          "hudson": "Xanh lam sông",
+          "park": "Xanh công viên",
+          "theatre": "Đỏ nhà hát",
+          "dusk": "Hoàng hôn"
+        },
+        "tokyo": {
+          "indigo": "Chàm",
+          "matcha": "Xanh matcha",
+          "sakura": "Hoa anh đào",
+          "persimmon": "Hồng xiêm",
+          "wisteria": "Tím đậu tía",
+          "celadon": "Xanh men ngọc"
+        },
+        "london": {
+          "thames": "Xanh lam sông",
+          "rain": "Xanh mưa",
+          "brick": "Đỏ gạch",
+          "park": "Xanh công viên",
+          "ale": "Nâu bia",
+          "dusk": "Hoàng hôn"
+        },
+        "carousel": {
+          "plum": "Tím mận",
+          "ruby": "Đỏ ruby",
+          "night": "Xanh đêm",
+          "meadow": "Xanh đồng cỏ",
+          "lagoon": "Xanh đầm",
+          "toffee": "Nâu kẹo bơ"
+        },
+        "hot-air-balloons": {
+          "meadow": "Xanh đồng cỏ",
+          "sky": "Xanh da trời",
+          "dawn": "Bình minh",
+          "harvest": "Mùa gặt",
+          "dusk": "Hoàng hôn",
+          "lake": "Xanh hồ"
+        },
+        "castle": {
+          "moss": "Xanh rêu",
+          "royal": "Xanh hoàng gia",
+          "rose": "Hồng",
+          "amber": "Hổ phách",
+          "plum": "Tím mận",
+          "teal": "Xanh mòng két"
+        },
+        "rocket": {
+          "night": "Xanh đêm",
+          "steel": "Xanh thép",
+          "mars": "Nâu sao Hỏa",
+          "nebula": "Tinh vân",
+          "ember": "Đỏ than hồng",
+          "field": "Xanh đồng"
+        },
+        "treasure-island": {
+          "lagoon": "Xanh đầm",
+          "ocean": "Xanh đại dương",
+          "jungle": "Xanh rừng rậm",
+          "rum": "Nâu rượu rum",
+          "sunset": "Hoàng hôn",
+          "dusk": "Chạng vạng"
+        },
+        "seasons": {
+          "spring": "Xuân",
+          "summer": "Hạ",
+          "autumn": "Thu",
+          "winter": "Đông"
+        }
+      },
+      "frames": {
+        "village": {
+          "wall": "Tường đá",
+          "garland": "Vòng hoa thông",
+          "moat": "Hào nước đóng băng",
+          "plain": "Nền trơn"
+        },
+        "cake": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "flowers": {
+          "plain": "Nền trơn"
+        },
+        "lighthouse": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "samosa": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "pizza": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "diwali": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "bengaluru": {
+          "fine": "Viền mảnh"
+        },
+        "backwaters": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "bonsai": {
+          "plain": "Nền trơn"
+        },
+        "biryani": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "dosa": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "chai": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "burger": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "ramen": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "sweets": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "holi": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "eid": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "pongal": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "onam": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "lunar": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "halloween": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "wedding": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "balloons": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "monsoon": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "beach": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "sunflower": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "lotus": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "cactus": {
+          "plain": "Nền trơn"
+        },
+        "banyan": {
+          "plain": "Nền trơn"
+        },
+        "rajasthan": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "kashmir": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "goa": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "gujarat": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "tamil-nadu": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "punjab": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "sikkim-tea": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "himachal": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "delhi": {
+          "fine": "Viền mảnh"
+        },
+        "west-bengal": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "mumbai": {
+          "fine": "Viền mảnh"
+        },
+        "jaipur": {
+          "fine": "Viền mảnh"
+        },
+        "paris": {
+          "fine": "Viền mảnh"
+        },
+        "new-york": {
+          "fine": "Viền mảnh"
+        },
+        "tokyo": {
+          "fine": "Viền mảnh"
+        },
+        "london": {
+          "fine": "Viền mảnh"
+        },
+        "carousel": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "hot-air-balloons": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "castle": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "rocket": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "treasure-island": {
+          "fine": "Viền mảnh",
+          "plain": "Nền trơn"
+        },
+        "seasons": {
+          "plain": "Nền trơn"
+        }
+      }
+    },
+    "share": {
+      "title": "Chia sẻ hoặc tải xuống",
+      "intro": "Mọi thứ ở đây đều được tạo ngay trong trình duyệt của bạn từ cảnh đang hiển thị trên màn hình.",
+      "link": "Liên kết đến cảnh này",
+      "linkNote": "Mở cảnh này bằng liên kết của bạn cho bất kỳ ai bạn gửi",
+      "faced": "Ảnh, nhìn thẳng",
+      "facedNote": "PNG, {size, number} × {size, number} px. Quét được.",
+      "larger": "{size, number} px",
+      "angled": "Ảnh, góc nghiêng",
+      "angledNote": "PNG, {size, number} × {size, number} px. Dùng để đăng bài; không quét được.",
+      "video": "Video xoay cảnh",
+      "videoNote": "{format}, {size, number} × {size, number} px, khoảng {seconds, number} giây",
+      "recording": "Đang quay cảnh xoay…",
+      "videoFailed": "Không thể quay video trong trình duyệt này.",
+      "code": "Mã QR thông thường",
+      "codeNote": "Liên kết của bạn dưới dạng mã QR thông thường: PNG {size, number} px hoặc SVG",
+      "embed": "Nhúng vào trang web",
+      "embedNote": "Một iframe của cảnh này, xoay sang mã QR khi được nhấp vào",
+      "copyCode": "Sao chép mã",
+      "codeCopied": "Đã sao chép mã",
+      "fileSize": "Khoảng {size}",
+      "embedTitle": "Cảnh 3D xoay thành mã QR",
+      "madeWith": "Tạo bằng QRdx",
+      "download": "Tải xuống"
     },
     "tool": {
       "linkLabel": "Liên kết của bạn",
       "linkPlaceholder": "https://",
       "linkHint": "Liên kết web bắt đầu bằng https:// hoặc http://, tối đa {max, number} ký tự.",
-      "draw": "Tạo cảnh",
       "example": "Đang hiển thị ví dụ cho {host}. Dán liên kết của bạn để tạo cảnh riêng.",
       "errors": {
         "empty": "Hãy dán hoặc nhập liên kết trước.",
@@ -1653,31 +2483,75 @@
         "notHttp": "Chỉ có thể đưa liên kết web (https:// hoặc http://) vào cảnh.",
         "tooLong": "Liên kết này quá dài để tạo cảnh. Hãy dùng liên kết tối đa {max, number} ký tự."
       },
-      "sceneLegend": "Cảnh",
       "canvasLabel": "Cảnh {scene}. Xoay về phía bạn",
       "loading": "Đang vẽ cảnh",
-      "stateAngle": "Đang nghiêng",
-      "stateTurning": "Đang xoay",
-      "stateFacing": "Đã hướng về bạn: hãy quét",
       "turn": "Xoay về phía bạn",
       "turnBack": "Xoay lại",
-      "turnHint": "Nhấp hoặc chạm vào cảnh, nhấn Space, hoặc kéo ngang qua cảnh.",
-      "shareLegend": "Chia sẻ",
+      "hint": "Nhấp vào cảnh hoặc nhấn Space để xem mã",
+      "hintTouch": "Chạm vào cảnh để xem mã",
+      "scanNow": "Quét thử ngay",
       "copyLink": "Sao chép liên kết",
       "copied": "Đã sao chép",
       "copyFailed": "Không thể sao chép liên kết. Bạn hãy sao chép từ thanh địa chỉ.",
       "share": "Chia sẻ",
+      "shareDevice": "Chia sẻ qua ứng dụng",
       "shareTitle": "Một cảnh mã QR",
       "shareFailed": "Không mở được chức năng chia sẻ. Bạn hãy sao chép liên kết.",
-      "downloadLegend": "Tải xuống",
-      "downloadPicture": "Hình ảnh",
-      "downloadPictureNote": "Những gì bạn đang thấy, {size, number} × {size, number} pixel",
-      "downloadCodePng": "Mã thuần PNG",
-      "downloadCodeSvg": "Mã thuần SVG",
       "downloadFailed": "Tải xuống không thành công. Bạn hãy thử lại.",
       "fallbackNote": "Trình duyệt này không thể vẽ cảnh 3D (WebGL đang tắt hoặc không có), vì vậy đây là mã thuần của bạn và một hình ảnh của cảnh.",
       "fallbackCode": "Mã thuần của bạn",
-      "fallbackExample": "Ví dụ: cảnh này được vẽ cho {host}"
+      "fallbackExample": "Ví dụ: cảnh này được vẽ cho {host}",
+      "fallbackNoteGenerated": "{named, select, yes {Trình duyệt này không thể vẽ cảnh 3D (WebGL đang tắt hoặc không có), nên đây là mã thông thường của bạn thay cho “{name}”.} other {Trình duyệt này không thể vẽ cảnh 3D (WebGL đang tắt hoặc không có), nên đây là mã thông thường của bạn.}}"
+    },
+    "generate": {
+      "title": "Tạo một cảnh",
+      "label": "Mô tả cảnh của bạn",
+      "placeholder": "Ví dụ: một cây phong mùa thu",
+      "examples": {
+        "a": "Một cây thông phủ tuyết với những quả cầu đỏ",
+        "b": "Một chiếc bánh sinh nhật dâu tây ba tầng",
+        "c": "Một chiếc pizza margherita vừa ra lò"
+      },
+      "submit": "Tạo",
+      "generating": "Đang dựng cảnh của bạn…",
+      "checking": "Đang kiểm tra khả năng quét…",
+      "cancel": "Hủy",
+      "counter": "{count, number}/{max, number}",
+      "left": "Còn {left, number}/{limit, number} lượt trong tháng này tại {workspace}. Được cấp thêm vào {date}.",
+      "usedUp": "Bạn đã dùng hết {limit, number} lượt trong tháng này. Được cấp thêm vào {date}.",
+      "businessHint": "Business có {business, number} lượt mỗi tháng.",
+      "madeWithAi": "Được tạo bằng AI từ một mô tả",
+      "paused": "Tính năng tạo cảnh tạm dừng đến {date}. Các cảnh có sẵn vẫn hoạt động như bình thường.",
+      "forbidden": "Chỉ chủ sở hữu, quản trị viên và thành viên của {workspace} mới có thể tạo cảnh.",
+      "signIn": "Đăng nhập",
+      "gate": {
+        "title": "Tạo cảnh 3D của riêng bạn",
+        "body": "Hãy mô tả một cảnh và AI sẽ dựng nó cho mã của bạn. Pro có {pro, number} lượt mỗi tháng, Business có {business, number}.",
+        "bodyTrial": "Bắt đầu từ lần thanh toán đầu tiên của bạn.",
+        "action": "Nâng cấp để tạo cảnh"
+      },
+      "errors": {
+        "content": "Chúng tôi không thể dựng cảnh này. Cảnh không thể có nhân vật hay nơi thờ tự tôn giáo, cờ, logo hay tên thương hiệu, chữ, người thật, bản đồ hoặc đầu lâu. Hạn mức của bạn không bị trừ.",
+        "cantDraw": "Hiện chúng tôi chưa vẽ được cảnh này. Hãy thử cây, cây thông, bánh ngọt, pizza hoặc bánh nướng, luống hoa, hàng rào cây hoặc ruộng bí ngô. Hạn mức của bạn không bị trừ.",
+        "notScannable": "Kết quả chưa đạt nên chúng tôi không giữ lại. Hạn mức của bạn không bị trừ. Hãy thử lại hoặc mô tả theo cách khác.",
+        "failed": "Kết quả chưa đạt nên chúng tôi không giữ lại. Hạn mức của bạn không bị trừ. Hãy thử lại hoặc mô tả theo cách khác.",
+        "timeout": "Quá trình mất quá nhiều thời gian nên chúng tôi không giữ lại. Hạn mức của bạn không bị trừ. Hãy thử lại hoặc mô tả theo cách khác.",
+        "attempts": "Hôm nay bạn đã thử khá nhiều lần. Hãy thử lại vào ngày mai.",
+        "rateLimited": "Vui lòng đợi một lát rồi hãy tạo lại.",
+        "cantShow": "Hiện không thể hiển thị cảnh này. Hãy tải lại trang để thử lại.",
+        "missing": "Không tìm thấy cảnh này. Có thể cảnh đã bị xóa."
+      },
+      "yours": {
+        "title": "Cảnh của bạn",
+        "options": "Tùy chọn cho {name}",
+        "delete": "Xóa",
+        "deleteTitle": "Xóa cảnh này?",
+        "deleteConfirm": "Các liên kết chia sẻ cảnh này sẽ mở một cảnh có sẵn với cùng liên kết, và các bản nhúng của cảnh sẽ hiển thị mã thông thường. Thao tác này không hoàn lại hạn mức của bạn.",
+        "keep": "Giữ lại",
+        "deleted": "Cảnh này đã bị xóa.",
+        "deleteFailed": "Chưa xóa được cảnh. Vui lòng thử lại.",
+        "more": "Xem thêm"
+      }
     }
   },
   "ai": {
@@ -1947,6 +2821,7 @@
         "scale": "Tỷ lệ",
         "transparentBackground": "Nền trong suốt",
         "makeManyFromACsv": "Tạo hàng loạt từ tệp CSV với kiểu này",
+        "openPrintStudio": "Print Studio (standee, poster và nhãn)",
         "nudgeDynamic": "Bản tải xuống của bạn miễn phí và không có hình mờ. Tài khoản miễn phí có thể lưu thiết kế này và biến nó thành mã động để bạn chỉnh sửa và theo dõi. Gói Miễn phí gồm {dynamic, number} mã QR động, {pages, plural, one {# trang được lưu trữ} other {# trang được lưu trữ}} và không giới hạn mã QR tĩnh.",
         "nudgeDynamicCta": "Lưu và theo dõi lượt quét",
         "nudgeSave": "Bản tải xuống của bạn miễn phí và không có hình mờ. Tài khoản miễn phí lưu thiết kế này trên mọi thiết bị của bạn. Gói Miễn phí gồm {dynamic, number} mã QR động, {pages, plural, one {# trang được lưu trữ} other {# trang được lưu trữ}} và không giới hạn mã QR tĩnh.",
@@ -4557,6 +5432,7 @@
   },
   "playground": {
     "heading": "Trình thiết kế mã QR tùy chỉnh",
+    "tryScenes": "Thử cảnh 3D",
     "loading": "Đang tải Playground...",
     "metaTitle": "Trình thiết kế mã QR tùy chỉnh: Logo, màu sắc, khung",
     "metaDescription": "Thiết kế mã QR tùy chỉnh với logo, màu sắc, màu chuyển sắc, kiểu chấm và khung của bạn, rồi tải xuống PNG, SVG, PDF hoặc EPS. Miễn phí, không cần đăng ký, không có hình mờ.",
@@ -11570,7 +12446,7 @@
       "footer": "Miễn phí · Mã nguồn mở · Không cần tài khoản hay khóa API"
     },
     "qrScenes": {
-      "label": "Cảnh QR",
+      "label": "QR Sekai",
       "title": "Một cảnh 3D biến thành mã QR của bạn",
       "description": "Dán một liên kết, chọn một cảnh rồi xoay về phía bạn: các phần của cảnh sẽ khớp lại thành một mã QR dùng được.",
       "footer": "Miễn phí · Không cần tài khoản · Không lưu trữ gì"

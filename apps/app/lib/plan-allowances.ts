@@ -1,5 +1,5 @@
 // Each plan's REST API requests a day, AI art images a month, ready-made
-// art designs, file storage, largest upload, form responses a month, custom
+// art designs, generated 3D scenes a month, file storage, largest upload, form responses a month, custom
 // domains and Pro's team size. lib/plans.ts reads them (`apiRequestsPerDay`,
 // `aiArtPerMonth`, `storageBytes`, `maxFileBytes`, `formResponsesPerMonth`,
 // `customDomains`, `teamMembers`); they live in this light, client-safe
@@ -35,6 +35,19 @@ export const READY_ART_ALLOWANCE: Readonly<
   free: { count: 1, per: "total" },
   pro: { count: 5, per: "month" },
   business: { count: 20, per: "month" },
+};
+
+/**
+ * 3D scenes a workspace can generate a calendar month (UTC) on the scenes
+ * page (lib/scenes): Pro 5, Business 20. Free has none, and neither does a
+ * Pro trial or preview until it's paid (getPaidPlanForScope), since each one
+ * costs an AI call. Only a kept scene counts: failed, refused and unscannable
+ * tries don't (lib/scenes/allowance.ts).
+ */
+export const SCENE_GENERATE_PER_MONTH: Readonly<Record<Plan, number>> = {
+  free: 0,
+  pro: 5,
+  business: 20,
 };
 
 const MB = 1024 * 1024;

@@ -1,6 +1,8 @@
 "use client";
 
 import { track } from "@repo/analytics";
+import { I3Dcube as Cube } from "iconsax-reactjs";
+import { useTranslations } from "next-intl";
 import type { ColorConfig } from "qrdx/types";
 import {
   type CSSProperties,
@@ -13,6 +15,9 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { LocaleLink } from "@/components/i18n/locale-link";
+import { NewTag } from "@/components/new-tag";
+import { encodeSceneHash, parseSceneLink } from "@/lib/scene-link";
 import type { Season } from "@/lib/seasonal";
 import { useQREditorStore } from "@/store/editor-store";
 import type { ThemePreset } from "@/types/theme";
@@ -328,6 +333,43 @@ function PixelMist({
   );
 }
 
+/**
+ * The way to QR Sekai, the 3D scenes (/sekai), with the New tag: at the
+ * end of the season's chips, or alone in their place the rest of the year.
+ * A code that's a plain web link goes with it (#link=…, kept in the browser).
+ */
+function ScenesChip() {
+  const t = useTranslations("playground");
+  const value = useQREditorStore((state) => state.value);
+  const parsed = parseSceneLink(value);
+  const href = `/sekai${parsed.ok ? encodeSceneHash({ link: parsed.link }) : ""}`;
+  return (
+    <LocaleLink className={styles.chip} data-try-scenes="" href={href}>
+      <Cube aria-hidden className="size-3.5" />
+      {t("tryScenes")}
+      <NewTag />
+    </LocaleLink>
+  );
+}
+
+/** The 3D scenes' chip alone where the season's chips go, outside the seasons. */
+function ScenesStrip({ canvas }: { canvas: HTMLElement }) {
+  const front = useLayerIn(
+    canvas,
+    "last",
+    "pointer-events-none absolute inset-0 z-[5] overflow-hidden select-none",
+  );
+  return createPortal(
+    <div
+      className="pointer-events-auto absolute inset-s-2 flex max-w-[calc(100%-1rem)] items-center gap-1.5"
+      style={{ top: "calc(var(--season-chips-top, 0px) + 0.5rem)" }}
+    >
+      <ScenesChip />
+    </div>,
+    front,
+  );
+}
+
 function SeasonChips({
   season,
   chipsRef,
@@ -382,6 +424,7 @@ function SeasonChips({
           </button>
         );
       })}
+      <ScenesChip />
     </div>
   );
 }
@@ -389,9 +432,12 @@ function SeasonChips({
 function CanvasLayers({
   canvas,
   season,
+  chips = true,
 }: {
   canvas: HTMLElement;
   season: CanvasSeason;
+  /** The season's preset chips (the playground's; other editors go without) */
+  chips?: boolean;
 }) {
   const back = useLayerIn(
     canvas,
@@ -498,7 +544,7 @@ function CanvasLayers({
         )}
       {createPortal(
         <>
-          <SeasonChips season={season} chipsRef={chipsRef} />
+          {chips && <SeasonChips season={season} chipsRef={chipsRef} />}
           {season === "halloween" && (
             <>
               <SpiderWeb className="absolute top-0 inset-e-0 size-11 -scale-x-100 text-foreground/15 rtl:scale-x-100" />
@@ -541,11 +587,13 @@ function CanvasLayers({
   );
 }
 
-function SeasonCanvas({ season }: { season: CanvasSeason }) {
+/** The editor's live canvas (it swaps panels: desktop/mobile, tabs), or null. */
+function useEditorCanvas(within: "main" | "body") {
   const [canvas, setCanvas] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
-    const main = document.querySelector("main");
+    const main =
+      within === "main" ? document.querySelector("main") : document.body;
     if (!main) return;
     // The editor swaps panels (desktop/mobile, tabs); follow the live canvas.
     let frame = 0;
@@ -567,10 +615,30 @@ function SeasonCanvas({ season }: { season: CanvasSeason }) {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [within]);
+  return canvas;
+}
 
+function SeasonCanvas({
+  season,
+  chips = true,
+  within = "main",
+}: {
+  season: CanvasSeason;
+  chips?: boolean;
+  /** Where the canvas is looked for: the playground's main, or a page's body */
+  within?: "main" | "body";
+}) {
+  const canvas = useEditorCanvas(within);
   if (!canvas) return null;
-  return <CanvasLayers canvas={canvas} season={season} />;
+  return <CanvasLayers canvas={canvas} chips={chips} season={season} />;
+}
+
+/** Outside the seasons: the 3D scenes' chip alone in the chips' place. */
+function ScenesCanvas() {
+  const canvas = useEditorCanvas("main");
+  if (!canvas) return null;
+  return <ScenesStrip canvas={canvas} />;
 }
 
 const isCanvasSeason = (season: Season | null): season is CanvasSeason =>
@@ -583,11 +651,24 @@ const isCanvasSeason = (season: Season | null): season is CanvasSeason =>
  */
 export function SeasonalPlayground() {
   const season = useActiveSeason();
-  if (!isCanvasSeason(season)) return null;
+  if (!isCanvasSeason(season)) return <ScenesCanvas />;
   return (
     <>
       {season === "halloween" && <HalloweenHeaderChrome spider />}
       <SeasonCanvas season={season} />
     </>
   );
+}
+
+/**
+ * Another editor on a public page (the 3D scenes): the playground's
+ * treatment of its canvas (marked `data-season-canvas`), a character
+ * standing in its corner clear of what it shows, without the preset chips.
+ * The page's own hanging and standing pieces and its snow give way to it
+ * (components/seasonal/season-characters.tsx).
+ */
+export function SeasonalEditorCanvas() {
+  const season = useActiveSeason();
+  if (!isCanvasSeason(season)) return null;
+  return <SeasonCanvas chips={false} season={season} within="body" />;
 }

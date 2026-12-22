@@ -39,6 +39,10 @@
         "description": "Een scanbare code in een kunstwerk geschilderd",
         "short": "Codes in kunst geschilderd"
       },
+      "qrScenes": {
+        "description": "3D-scènes die veranderen in werkende QR-codes",
+        "short": "Scènes die codes worden"
+      },
       "barcode": {
         "description": "EAN, UPC, Code 128 en meer",
         "short": "EAN, UPC, Code 128"
@@ -304,6 +308,7 @@
       "playground": "QR-codegenerator",
       "dynamicCodes": "Dynamische QR-codes",
       "aiArt": "AI QR-kunst",
+      "qrScenes": "QR Sekai",
       "aiThemes": "AI-thema’s",
       "barcode": "Barcodes",
       "bulk": "Bulkgenerator",
@@ -488,6 +493,9 @@
         "formatTiff": "TIFF (afbeelding, voor print)",
         "formatTiffCmyk": "CMYK TIFF (voor print)",
         "formatSvg": "SVG (vector, voor print)",
+        "formatLabelSheetCmyk": "CMYK PDF (meerdere labels per vel, Avery / A4)",
+        "labelSheetPreset": "Rooster labelvel",
+        "labelCutGrid": "Teken lichte snijlijnen rond elk label",
         "size": "Grootte {format}",
         "quietZone": "Voeg een stille zone van {modules, number} modules toe (aanbevolen voor print)",
         "empty": "Upload een CSV om een voorbeeld van de eerste code te zien.",
@@ -1582,70 +1590,892 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D QR-codescènes",
-    "metaDescription": "Plak een link, kies een kleine 3D-scène en draai hem naar je toe: de onderdelen vormen samen een werkende QR-code voor je link. Gratis, zonder account en er wordt niets opgeslagen.",
-    "crumb": "QR-codescènes",
-    "title": "3D QR-codescènes",
-    "intro1": "Plak een link en kies een kleine 3D-scène. Schuin bekeken is het een scène; draai hem naar je toe en de onderdelen vormen samen een werkende QR-code voor je link.",
-    "intro2": "Deel hem of download de afbeelding om te posten. Het is gratis, je hebt geen account nodig en niets wat je typt wordt opgeslagen.",
-    "toolLabel": "QR-codescène-maker",
-    "howTitle": "Zo werkt het",
-    "howSub": "De scène wordt opgebouwd uit je code, dus de code is er de hele tijd: je ziet hem pas als de scène naar je toe is gedraaid.",
-    "steps": {
-      "linkTitle": "Plak een link",
-      "linkText": "Elke weblink die begint met https:// of http://, tot {max, number} tekens. Hij komt precies zo in de code als je hem typt: geen korte link, geen omleiding.",
-      "sceneTitle": "Kies een scène",
-      "sceneText": "Elk onderdeel van de scène staat op een reeks donkere vierkantjes van de code, en de grond zijn de lichte. Muren, ramen, paginaranden en linten zitten aan de zijkanten.",
-      "turnTitle": "Draai hem naar je toe",
-      "turnText": "Klik of tik op de scène, druk op Spatie of sleep erover. Van voren gezien verdwijnen de zijkanten en vormen de bovenkanten van de onderdelen de code, zodat een telefooncamera hem kan lezen.",
-      "shareTitle": "Deel of download hem",
-      "shareText": "De deellink bewaart je link achter de # in het adres, een deel dat browsers nooit naar een server sturen, dus het blijft in de browser. Er wordt niets opgeslagen en je hebt geen account nodig."
-    },
-    "facts": {
-      "static": "Een gewone statische QR-code voor je link, precies zoals getypt",
-      "stored": "Er wordt niets opgeslagen en je hebt geen account nodig",
-      "hash": "De deellink bewaart je link achter de #, dus het blijft in de browser"
-    },
-    "faqTitle": "Veelgestelde vragen over QR-codescènes",
-    "faq": {
-      "scanQuestion": "Kan de code in de scène echt gescand worden?",
-      "scanAnswer": "Ja, zodra de scène naar je toe is gedraaid. De bovenkanten van de onderdelen zijn precies de donkere vierkantjes van de code, dus een telefooncamera kan hem lezen van het scherm of van een afbeelding die je downloadde terwijl de scène naar je toe was gedraaid. Schuin bekeken is het een scène, geen code.",
-      "privateQuestion": "Wordt mijn link opgeslagen of ergens naartoe gestuurd?",
-      "privateAnswer": "Nee. De scène wordt in je browser getekend en je link wordt niet naar QRdx gestuurd of opgeslagen. De deellink bevat hem achter de # in het adres, een deel dat browsers nooit naar een server sturen.",
-      "codeQuestion": "Wat zit er in de code?",
-      "codeAnswer": "Je link precies zoals je hem typte: geen korte link, geen omleiding en geen tracking. Het is een statische QR-code, dus hij blijft werken zolang de link werkt, en de scans worden niet geteld.",
-      "changeQuestion": "Kan ik de link later wijzigen?",
-      "changeAnswer": "Nee. De link zit in de code zelf, dus een nieuwe link betekent een nieuwe scène. Wil je veranderen waar een code naartoe verwijst nadat je hem hebt gedeeld, gebruik dan een dynamische QR-code, waarvoor je een QRdx-account nodig hebt.",
-      "downloadQuestion": "Wat kan ik downloaden?",
-      "downloadAnswer": "De scène zoals die op het scherm staat, als PNG van {size, number} × {size, number} pixels, en de gewone code voor dezelfde link als PNG of SVG. Draai de scène naar je toe voordat je de afbeelding downloadt, als je wilt dat die te scannen is.",
-      "linksQuestion": "Welke links kan ik gebruiken?",
-      "linksAnswer": "Weblinks die beginnen met https:// of http://, tot {max, number} tekens. Een langere link geeft een dichtere code met kleinere onderdelen, die als scène moeilijker te lezen is.",
-      "webglQuestion": "Waarom zie ik de scène niet?",
-      "webglAnswer": "De scènes worden getekend met WebGL, dat sommige browsers en apparaten uitzetten. Zonder WebGL toont de pagina je gewone code en een stilstaand beeld van de scène die voor {host} is getekend."
-    },
+    "metaTitle": "QR Sekai: 3D QR-codescènes",
+    "metaDescription": "Plak een link en kies een 3D-scène. Draai hem naar je toe en hij vormt zich tot een werkende QR-code voor je link. Gratis, zonder account en er wordt niets opgeslagen.",
+    "title": "QR Sekai",
     "scenes": {
-      "rooftops": {
-        "name": "Daken",
-        "line": "Een dorp onder de sneeuw; de leistenen daken vormen de code."
+      "village": {
+        "name": "Dorp op de heuvel",
+        "line": "Een dorp op een heuvel. Van recht boven is het een gewone code: de vierkantjes rond de heuveltop hebben de kleur van de daken, de rest is in weidegroen. Schuin gezien worden de vierkantjes bleek als steen en staat er een groene heuvel op, met een pad dat omhoog slingert naar een paar gepleisterde huizen met pannendaken. Ertussen staan ronde bomen en kleine dennen, elk blaadje opgerezen uit zijn eigen vierkantje, met gras en bloemen aan de voet en rook die uit de schoorstenen opstijgt. Als je hem draait, vouwen de heuvel en de huizen zich neer in de code en valt elk blaadje op zijn vierkantje."
       },
-      "towers": {
-        "name": "Torens",
-        "line": "Een huizenblok in de avond; de torendaken vormen de code."
+      "cake": {
+        "name": "Feesttaart",
+        "line": "Een feesttaart. Van recht boven is het een gewone code: de vierkantjes onder de taart hebben de diepe kleur van het glazuur, de rest is een tint anders. Schuin gezien worden de vierkantjes bleek als steen en ligt er een geruit kleed op met een witte taartstandaard in het midden: drie ronde lagen, elk smaller, geglazuurd met druipend glazuur, een spuitrand rond de voet van elke laag, rozetten van room langs elke bovenrand en een hoop bessen bovenop. In elk zoekoog staat een cupcake, en op het kleed liggen macarons, aardbeien, bessen en muntblaadjes. Als je hem draait, vouwen het kleed, de standaard en de lagen zich neer in de code en valt elke rozet, bes en macaron op zijn vierkantje."
       },
-      "books": {
-        "name": "Boeken",
-        "line": "Stapels boeken op een leestafel; de kaften vormen de code."
+      "flowers": {
+        "name": "Bloementuin",
+        "line": "Een bloementuin. Van boven is het een gewone code: de vierkantjes van elke border hebben de diepe kleur van de bloemen, de hagen en het gazon zijn diepgroen. Schuin gezien worden de vierkantjes bleek als bestrating en staat de tuin erop: een diepe border die om de achterkant buigt, vol hoge pijlen van stokrozen, ridderspoor en vingerhoedskruid, een rond bed met een stamroos in het midden, aan weerszijden een kleinere stamroos op de open bestrating vooraan, lage geknipte hagen, gras in de hoeken en vlinders in de lucht, elke bloem opgerezen uit zijn eigen vierkantje. Roze, lila of zonsondergang."
       },
-      "gifts": {
-        "name": "Cadeaus",
-        "line": "Ingepakte dozen op wit papier; de deksels vormen de code."
+      "lighthouse": {
+        "name": "Vuurtoreneiland",
+        "line": "Een vuurtoren op een rotsachtig eilandje. Van recht boven is het een gewone code: de vierkantjes onder het eilandje in rots- en mostinten, die van de zee in diepblauw. Schuin gezien worden de vierkantjes bleek als steen onder een zacht bewegende zee, en staat er een gestreepte vuurtoren op een grazig eilandje met bladrijke struiken, engelskruid, een vuurtorenwachtershuisje en rotsen langs de oever, een houten steiger met aan het eind een klein zeilbootje en boeien op het water, waarvan er in twee zoekogen één ligt. Met beweging aan draait het licht langzaam rond, cirkelen er meeuwen en schommelt de boot. Als je hem draait, vervaagt de zee, vouwt het eilandje zich neer in de code en valt elke boei, struik en bloem op zijn vierkantje. Rode, blauwgroene of koraalkleurige banden."
+      },
+      "samosa": {
+        "name": "Samosabord",
+        "line": "Een dienblad met samosa’s. Van recht boven is het een gewone code: de vierkantjes onder de samosa’s in diep goudbruin, de rest in de kleur van het dienblad. Schuin gezien worden de vierkantjes bleek als steen en staat er een metalen dienblad op met vier gouden, gekrulde samosa’s op een stuk bananenblad, waarvan er twee openliggen en de aardappel en erwten laten zien. In twee zoekogen staan kommetjes groene chutney en tamarindechutney, eromheen liggen ringen van gesneden ui, groene pepers en koriander, en er stijgt een beetje stoom op. Als je hem draait, vouwen het dienblad en de samosa’s zich neer in de code en valt elke ring, peper en blaadje op zijn vierkantje."
+      },
+      "pizza": {
+        "name": "Pizza",
+        "line": "Een pizza op een plank op de toonbank van een pizzeria, met erachter een gloeiende houtoven. Het oppervlak is de code, en alles eraan is pizza: de donkere vierkantjes zijn tomatensaus met plakjes pepperoni, ringen zwarte olijf, basilicumblaadjes, worst, paprika en rode ui erop, de lichte vierkantjes gesmolten mozzarella met gebruinde bubbels, champignonplakjes, uienringen, verse mozzarella en druppels olie. Elk zoekpatroon is een vierkant van elkaar overlappende pepperoni rond een ring mozzarella, met in het midden een hoopje zwarte olijven of een stapel pepperoni; lijnen van olijfringen verbinden ze, en rozetten van pepperoni markeren de kleine vierkantjes. Rond de code loopt de pizza door, met meer toppings, tot een opgepofte gouden korst, hier en daar verkoold, met stoom die ervan opstijgt. Eromheen staan op de toonbank een kist tomaten en trostomaten, een stuk kaas, een kom olijven, een meelzak met schep, een pot basilicum, chilivlokken, een pizzasnijder en brandhout, verlicht door het vuur van de oven en een raam. Tijdens het draaien stijgt het beeld tot het recht op de code neerkijkt. Daglicht, gouden uur of nachtlicht; tomaat-, basilicum- of truffelkleuren; de achtergrond bepaalt de toonbank, de plank en de muur."
+      },
+      "diwali": {
+        "name": "Diwali-lampjes",
+        "line": "Een stadsplein verlicht voor Diwali. De bovenkant is de code: de donkere vierkantjes zijn een diepe binnenplaatsvloer met olielampjes van klei, lantaarns, bronzen schalen met lampjes op water, neemboom, struiken in potten en huizen onder donkere daken, de lichte vierkantjes een bleke zandstenen vloer met bleke rangoli, bleke huizen, snoepkraampjes en borden met snoep. Elk zoekoog is een haveli, raam voor raam verlicht rond een bleke binnenplaats, onder kleine koepels en een overkoepeld paviljoen; lantaarns en lage muren vol lampjes verbinden ze, en kransen van lampjes staan rond lampenstandaards met meerdere niveaus in de kleine vierkantjes. Rond het plein loopt een oude stad de heuvel op: kronkelende steegjes, huizen met boogramen, balkons, dakterrassen, watertanks en af en toe een overkoepeld paviljoen, goudsbloemslingers boven de deuren, papieren lantaarns, rangoli voor de deuren en lichtsnoeren over de straat. ’s Nachts stijgen lantaarns op van de daken en barsten ver erachter vuurwerkpijlen uit. Als je hem draait, stijgt het beeld tot het recht op de code neerkijkt. Licht van de nacht, de dag of het gouden uur; kleuren van kumkum, pauw (een blauwe stad) of goudsbloem (een gouden stad)."
+      },
+      "bengaluru": {
+        "name": "Bengaluru",
+        "line": "Een formele tuin van boven gezien, getekend met de eigen vierkantjes van de code in één kleurfamilie, waarbij de lichte vierkantjes het gazon zijn. In het midden staat een glazen kas onder een koepel, met vier gebogen bloembedden en een rondlopend pad eromheen, en buiten staan bloeiende bomen in het park. Schuin gezien staat de kas als een hal van glas en staan de bomen op hun stammen."
+      },
+      "backwaters": {
+        "name": "Backwaters van Kerala",
+        "line": "Een backwater in Kerala. Van recht boven is het een gewone code: de vierkantjes onder het kanaal in de kleur van het water, de rest in het groen van de oevers. Schuin gezien worden de vierkantjes bleek als steen en loopt er een kanaal tussen twee verhoogde groene oevers: een lange woonboot onder een geweven dak met een kano ernaast, waterlelieblaadjes en een paar lotusbloemen langs de oevers, kokospalmen die over het water leunen, en op de overkant een huis met pannendak, bananenplanten en bladrijke bomen. Met beweging aan rimpelt het water en wiegen de palmen. Als je hem draait, krimpen de palmen terug tot hun voet, vouwen de oevers zich neer en valt elk blaadje op zijn vierkantje. Moessonblauwgroen, laguneblauw of rijstveldgroen."
+      },
+      "bonsai": {
+        "name": "Bonsai",
+        "line": "Een oude, brede bonsai in een ondiepe geglazuurde pot. Van boven is het een gewone code: de vierkantjes onder de pot en het gebladerte hebben de kleur van het gebladerte, de rest die van het mos. Schuin gezien worden de vierkantjes bleek als bestrating en staat de pot erop, met mos op de aarde en een knoestige stam die eruit leunt, met takken die platte plukken gebladerte dragen, elk blaadje opgerezen uit zijn eigen vierkantje. Jeneverbes, een rode esdoorn of een boom in bloei."
+      },
+      "biryani": {
+        "name": "Biryani",
+        "line": "Biryani op een gevlochten mat. Van recht boven is het een gewone code: de vierkantjes onder de pot in diep masalabruin, de rest een tint anders. Schuin bekeken worden de vierkantjes steengrijs en ligt de mat erop met een handi in het midden, de rijst boven de rand opgehoopt met saffraanstrepen en gebakken ui, stukken kip, halve eieren en munt erbovenop, het deksel ernaast, raita en salan in de zijdelingse zoekerogen, en uienringen, groene pepers, kaneel en laurierblaadjes op de mat, met een beetje stoom die van de rijst opstijgt. Terwijl hij draait, vouwen de mat en de pot zich neer in de code en valt elk stukje op zijn vierkantje."
+      },
+      "dosa": {
+        "name": "Masala dosa",
+        "line": "Een masala dosa op een houten plank. Van recht boven is het een gewone code: de vierkantjes langs de dosa in diep goudbruin, de rest een tint anders. Schuin bekeken worden de vierkantjes steengrijs en staat de plank erop met een groot stuk bananenblad, een lange gouden dosa die erover is opgerold met aardappel zichtbaar aan de uiteinden, twee vada’s, sambar in een stalen kommetje in het achterste zoekeroog, tomaten- en kokoschutney in de zijdelingse, een glas filterkoffie in zijn dabara, en kerrieblaadjes en gedroogde rode pepers op het blad, met een beetje stoom die opstijgt. Terwijl hij draait, vouwen de plank, het blad en de dosa zich neer in de code en valt elk blaadje en elke peper op zijn vierkantje."
+      },
+      "chai": {
+        "name": "Chai",
+        "line": "Chai op een houten plank. Van recht boven is het een gewone code: de vierkantjes onder het theeservies in diep chaibruin, de rest in het hout van de plank. Schuin bekeken worden de vierkantjes steengrijs en staat de plank erop met in het midden een rond metalen dienblad met een klein theeketeltje, twee aarden kulhads chai en een bordje ronde koekjes, een kulhad in elk zijdelings zoekeroog, en kardemom, kaneel, suikerklontjes, koekjes en theeblaadjes op de plank, met een beetje stoom die van de chai opstijgt. Terwijl hij draait, vouwen de plank en het theeservies zich neer in de code en valt elk koekje, elke peul en elk blaadje op zijn vierkantje."
+      },
+      "burger": {
+        "name": "Burger",
+        "line": "Een burger op een houten plank. Van recht boven is het een gewone code: de vierkantjes onder de burger en de friet in diep geroosterd bruin, de rest een tint anders. Schuin bekeken worden de vierkantjes steengrijs en staat de plank erop met in het midden een hoge burger (een geroosterd broodje, een dichtgeschroeid pasteitje, een plak kaas die eroverheen hangt, tomaat, een kraag van sla en een bovenste broodje met zaadjes), een bakje friet ernaast, mosterd en ketchup in de zijdelingse zoekerogen en een dip in het achterste, en friet, augurken, uienringen, kerstomaatjes en slablaadjes op de plank. Terwijl hij draait, vouwen de plank en de burger zich neer in de code en valt elke frietje en elke plak op zijn vierkantje."
+      },
+      "ramen": {
+        "name": "Ramen",
+        "line": "Een kom ramen op een houten plank. Van recht boven is het een gewone code: de vierkantjes onder de kom in diep bouillonbruin, de rest een tint anders. Schuin bekeken worden de vierkantjes steengrijs en staat de plank erop met in het midden een diepe kom: bouillon met een hoop noedels, halve zachte eieren, plakjes varkensvlees en visgehakt, lente-ui en groen, achter op de rand twee vellen nori en eetstokjes erover, een kopje groene thee en een schaaltje sojasaus in de zijdelingse zoekerogen, een keramische lepel en een bord gyoza, met een beetje stoom die van de bouillon opstijgt. Terwijl hij draait, vouwen de plank en de kom zich neer in de code en valt elke topping op zijn vierkantje."
+      },
+      "sweets": {
+        "name": "Thali met zoetigheid",
+        "line": "Een thali met Indiase zoetigheden op een bedrukt kleed. Van recht boven is het een gewone code: de vierkantjes onder de thali iets lichter en warmer dan de rest. Schuin bekeken worden de vierkantjes steengrijs en ligt het kleed erop met een metalen thali met een piramide van laddoos, ruiten barfi met zilverblad, een hoop jalebi-spiralen en een paar peda’s; gulab jamun en rasgulla in kleine kommetjes in de zijdelingse zoekerogen en gehakte pistache in het achterste, en goudsbloemen en blaadjes op het kleed. Terwijl hij draait, vouwen het kleed en de thali zich neer in de code en valt elk zoet hapje en elke bloem op zijn vierkantje."
+      },
+      "holi": {
+        "name": "Holi-kleuren",
+        "line": "Holi-kleuren op een bestraat plein. Van boven is het een gewone code: de vierkantjes onder het bord in de diepe kleur van de look, de rest een tint anders. Schuin bekeken worden de vierkantjes bestrating met gegooide kleur erop, en staat er een breed koperen bord op, hoog opgehoopt met roze, gele, groene, blauwe, oranje en violette poeder, met aarden kommen poeder in twee zoekerogen, een koperen waterpistool in het derde, en waterballonnen en roos- en goudsbloemblaadjes op de grond. Met beweging aan stijgen zachte wolkjes kleur van de hopen op. Gulalroze, zonnegeel of groenblauw."
+      },
+      "eid": {
+        "name": "Eid-lantaarns",
+        "line": "Een Eid-tafel tussen gloeiende lantaarns. Van boven is het een gewone code: de vierkantjes onder de tafel in de diepe kleur van de look, de rest een tint anders. Schuin bekeken worden de vierkantjes bestrating met een gepatroneerd tapijt erop, en op het tapijt staat een lage tafel met een koperen dienblad als blad, met een bord dadels, een bord kleine zoetigheden, kommen sheer khurma en een koffiepot, met vloerkussens aan de zijkanten. Hoge koperen lantaarns met halvemanen in het glas staan in de zijdelingse zoekerogen, elk met twee kleine aan de voet, een koord ertussen draagt kleine lantaarns en sterrenlichtjes, kleine lantaarns met uitgesneden sterren omringen het tapijt, en kopjes wachten op een dienblad in het achterste oog. Met beweging aan gloeien de lantaarns en zwaaien de lichtjes. Saffierblauw, turkoois of amethist."
+      },
+      "pongal": {
+        "name": "Pongal-pot",
+        "line": "Een Pongal-pot die overkookt op een bestraat plein. Van boven is het een gewone code: de vierkantjes rond de pot in de diepe kleur van de look, de rest een tint anders. Schuin bekeken worden de vierkantjes bestrating met een kolam van rijstmeel rond een aarden pot op drie haardstenen boven een klein vuur, met schuim dat langs de zijkanten stroomt en kurkumabladeren om de hals gebonden. Bundels paarse suikerriet staan in twee zoekerogen, goudsbloemen omringen de kolam, en vooraan ligt een bananenblad met zoete pongal, met kokosnoten en stukken suikerriet ernaast. Met beweging aan flakkert het vuur en stijgt er stoom op. Terracotta, kurkuma of bladgroen."
+      },
+      "onam": {
+        "name": "Onam-bloementapijt",
+        "line": "Een pookalam, het bloementapijt dat voor Onam wordt gelegd. Van boven is het een gewone code: binnen het tapijt krijgt elk vierkantje een diepe tint van de bloemenring waarin het ligt, de rest die van de ondergrond. Schuin bekeken worden de vierkantjes bestrating en is het tapijt een lage heuvel van bloemhoofdjes, ring over ring: goudsbloemen rond een hoge koperen lamp met vijf kleine vlammetjes, dan een ster van witte bloemen, rood, paars en een geschulpte rand van bladeren, elke bloem opgerezen uit zijn eigen vierkantje. In één hoek staan bananenplanten, in de andere twee hangen slingers van goudsbloemen, losse bloemen liggen op de bestrating en af en toe dwarrelt er een blaadje neer. Goudsbloemgeel, chethi-rood of vadamalli-paars."
+      },
+      "lunar": {
+        "name": "Chinees nieuwjaar",
+        "line": "Een tafel voor Maannieuwjaar onder papieren lantaarns. Van boven is het een gewone code: de vierkantjes onder de tafel in de diepe kleur van de stijl, de rest een tint afwijkend. Onder een hoek verbleken de vierkantjes tot bestrating met een rond rood kleed met gouden munten en wolken, en daarop een rode laktafel met een bamboe stoommandje met dumplings, een bord mandarijnen, een theepot en rode enveloppen. Twee bloeiende pruimenbomen staan in de zoekogen aan de zijkant met strengen vuurwerk eraan, grote rode lantaarns hangen aan een koord ertussen, een schaal mandarijnen en gouden baren staat in het zoekoog achterin, en kleine lantaarns, enveloppen, sinaasappels en baren liggen verspreid. Met beweging aan gloeien en zwaaien de lantaarns en dwarrelt er bloesem naar beneden. Karmozijn, amber of jade."
+      },
+      "halloween": {
+        "name": "Halloween-pompoenen",
+        "line": "Een pompoenveld met Halloween. Van boven is het een gewone code: de vierkantjes onder het veld in de diepe kleur van de stijl, de rest een tint afwijkend. Onder een hoek verbleken de vierkantjes tot bestrating met een rond stuk donkere aarde en stro erop, en daarin één enorme pompoen tussen pompoenen van elk formaat in oranje, crème en groen, zonder gezichten, met kronkelende ranken en brede bladeren ertussen. In het ene zoekoog aan de zijkant staat een schoof gedroogde maïs, in het andere een hooibaal met kaarsen en een pompoen, en in het zoekoog achterin staat een zwarte ketel met groen brouwsel met kleine pompoenen eromheen. Kaarsen in paars, zwart, oranje en crème branden aan de rand van het veld en herfstbladeren liggen verspreid. Met beweging aan flikkeren de vlammen, stoomt het brouwsel, vliegen er een paar vleermuizen over en dwarrelen bladeren naar beneden. Pompoen, middernacht of mos."
+      },
+      "wedding": {
+        "name": "Bruiloftsmandap",
+        "line": "Een bruiloftsmandap versierd met bloemen. Van boven is het een gewone code: de vierkantjes onder het baldakijn in de diepe kleur van de stijl, de rest een tint afwijkend. Onder een hoek verbleken de vierkantjes tot bestrating met een gepatroneerd tapijt erop, en daarop staat een mandap: een baldakijn van stof op vier messing palen omwikkeld met afrikaantjes, afrikaantjesslingers langs de nokken, een geschulpte band met mangobladeren langs de rand, guirlandes van afrikaantjes en jasmijn langs de zijkanten met slingers die naar beneden hangen, en een jonge bananenplant vastgebonden aan elke paal. Eronder wachten twee gestoffeerde zetels achter een messing schaal met twee bloemenkransen. In het ene zoekoog aan de zijkant brandt een hoge messing lamp, in het andere staan cadeaudozen, in het zoekoog achterin staat een messing schaal vol afrikaantjes, kleine messing lampjes omringen het tapijt, en rozenblaadjes en afrikaantjes liggen verspreid. Met beweging aan flikkeren de vlammen en dwarrelen rozenblaadjes naar beneden. Roze, goudsbloem of ivoor en goud."
+      },
+      "balloons": {
+        "name": "Feestballonnen",
+        "line": "Feestballonnen boven een stapel cadeaus. Van recht boven is het een gewone code: de vierkantjes rond de cadeaus in de diepe kleur van de stijl, die van het gazon in diepgroen. Onder een hoek verbleken de vierkantjes tot steen onder een zacht gazon met hoog gras langs de rand, en midden erop staat een stapel ingepakte cadeaus met linten en strikken met een grote tros glanzende ballonnen eraan vast, met kleine trossen vastgebonden aan cadeaus in twee zoekogen, meer cadeaus in het derde, en confetti en bloemen in het gras. Met beweging aan deinen de ballonnen zachtjes aan hun linten. Tijdens het draaien zakken de ballonnen weg in de cadeaus, vouwen het gazon en de cadeaus zich neer in de code en landt elk stukje confetti op zijn vierkantje. Snoep-, oceaan- of citruskleuren."
+      },
+      "monsoon": {
+        "name": "Moesson",
+        "line": "Een regenboom in de moesson. Van boven is het een gewone code: de vierkantjes onder de kroon in het diepe natte groen ervan, de rest in de tint van de natte grond. Onder een hoek verbleken de vierkantjes tot natte bestrating en de boom staat erop: een brede, lage kroon als een paraplu van kleine donkere blaadjes op een donkere stam, elk blaadje opgerezen uit zijn eigen vierkantje, bananenplanten onder de open zijkant, weelderig gras langs de randen en plassen op de bestrating met een papieren bootje in een ervan. Er valt regen, kringen verspreiden zich in de plassen en een lage mist trekt voorbij. Regengroen, smaragd of leisteen."
+      },
+      "beach": {
+        "name": "Zomers strand",
+        "line": "Een zomers strand aan een rustige zee. Van recht boven is het een gewone code: de vierkantjes onder het zand in de diepe kleur van de stijl, die van de zee in diepblauw. Onder een hoek bedekt zacht zand alles, oplopend tot grazige duinen langs twee randen en aflopend naar het water langs de derde: een gestreepte parasol leunt over een gestreepte handdoek met een ligstoel ernaast, een zandkasteel met vier emmertorens en een hoofdtoren staat in zijn kleine slotgracht met een emmer en schep erbij, een oranje surfplank staat rechtop in het zand, een strandbal ligt bij de handdoek, voetsporen lopen omhoog vanaf het water en twee palmen leunen uit de duinen. Schelpen en zeesterren liggen verspreid over het zand, struiken, stekelige planten, gras en bloemen bedekken de duinen, een strandbal ligt in het zoekoog op de duinen en een zwemband drijft in elk van de twee in de zee. Met beweging aan rollen de golven, schuift schuim het zand op en weer terug, wiegen de palmen en cirkelen meeuwen boven het water. Tijdens het draaien vervaagt de zee, vouwt het strand zich neer in de code en landt elke schelp, zeester, bal, band, blad en bloem op zijn vierkantje. Lagune-, koraal- of diepzeekleuren."
+      },
+      "sunflower": {
+        "name": "Zonnebloemenveld",
+        "line": "Een veld met hoge zonnebloemen. Van recht boven is het een gewone code in de diepe kleur van de stijl. Onder een hoek rijst het veld erboven op: rijen zonnebloemen op groene stelen met brede hangende bladeren, hun grote koppen, een krans van bloemblaadjes rond een bruine schijf met zaden in spiralen, naar jou toe gedraaid en hoger achterin, boven donkere aarde in rijen met gras ertussen. Een rustiek hek loopt langs de twee voorste randen met wilde bloemen in het gras, een strooien bijenkorf staat in één zoekoog en bladrijke struiken vullen de andere twee. Met beweging aan draaien de koppen een beetje en zoemen bijen over het veld. Tijdens het draaien vouwt het veld zich neer in de code en landen elk blad, elke bloem en de korf op hun vierkantjes. Weide-, goud- of luchtkleuren."
+      },
+      "lotus": {
+        "name": "Lotusvijver",
+        "line": "Een stille lotusvijver. Van recht boven is het een gewone code in de diepe kleur van de stijl. Onder een hoek ligt de vijver erover, omringd door grazige oevers die langs de twee achterste randen overgaan in rietkragen: lotusbloemen staan open op hoge stelen, bleek aan de voet en gekleurd aan de toppen rond een geel zaadhuis, met een paar gesloten knoppen, brede platte bladeren en ronde bladeren boven het water uit, een kikker zit op een blad en koi zwemmen vlak onder het oppervlak. Lisdodden, bemoste stenen, struiken, gras en wilde bloemen omzomen de oevers, kleinere bladeren drijven op de vierkantjes, sommige met een bloem, en een bloeiende lotus drijft op een blad in elk zoekoog. Met beweging aan rimpelt het water, zwemmen de koi en schieten libellen over de vijver. Tijdens het draaien vervaagt het water, vouwen de oevers en planten zich neer in de code en landt elk blad op zijn vierkantje. Blauwgroen-, jade- of schemerkleuren."
+      },
+      "cactus": {
+        "name": "Cactustuin",
+        "line": "Een brede terracotta schaal met cactussen op zandkleurige bestrating. Van boven is het een gewone code: de vierkantjes in de schaal in het diepe groen van de cactussen, die onder de rand in de kleur van de schaal, de rest in het diepe bruin van het zand. Onder een hoek verbleken de vierkantjes tot zandkleurige bestrating en de schaal staat erop: een hoge geribbelde zuil met twee armen, een kortere ernaast, een ronde vatcactus met een kroon van bloemen en een schijfcactus met platte bladen met bloemen op de bovenste bladen, kiezels op het grind, kleine rozetten en droog gras eromheen. Woestijn, salie of zonsondergang."
+      },
+      "banyan": {
+        "name": "Banyan",
+        "line": "Een grote banyanboom. Van bovenaf is het een gewone code: de vierkantjes onder de kroon in de kleur van de bladeren, de rest in die van de grond. Schuin bekeken verbleken de vierkantjes tot bestrating en staat de boom erop: een heel brede, lage kroon van brede bladeren op een dikke stam, met dunne luchtwortels die in zachte bogen naar beneden hangen, een paar reiken tot de grond als nieuwe stammen, elk blad opgerezen uit zijn eigen vierkantje."
+      },
+      "rajasthan": {
+        "name": "Rajasthaans heuvelfort",
+        "line": "Een verzonnen heuvelfort in Rajasthan. Recht van boven is het een gewone code: de vierkantjes onder de heuvel in de steenkleur van het fort, de rest in het umber van de woestijn. Schuin bekeken verbleken de vierkantjes tot steen onder door de wind gerimpeld zand, en rijst er een rotsachtige heuvel op in twee lagen: een muur van goudkleurige zandsteen loopt rond de top, met ronde bastions, gewelfde kantelen en een poortgebouw, vanaf de poort lopen trappen naar beneden en binnen staat een paleis met rijen kleine ramen, balkons en koepelkiosken. Aan de voet ligt een trapsgewijs waterbassin, kamelen met rode zadeldekken lopen voorbij en doornige bomen, struiken en stenen staan op het zand. Als het draait, krimpen de kamelen in hun voeten, vouwen de heuvel en het fort neer en komt elke struik, steen en elk blad op zijn eigen vierkantje terecht. Zandsteen, roze steen, of met het paleis blauw gewassen."
+      },
+      "kashmir": {
+        "name": "Chinarbomen in Kasjmir",
+        "line": "Twee oude chinarbomen in de herfst. Van bovenaf is het een gewone code: de vierkantjes onder de kronen in de kleur van de bladeren, de rest in die van de grond. Schuin bekeken verbleken de vierkantjes tot bestrating en staan de bomen er naast elkaar op: brede, gewelfde kronen van vijflobbige bladeren op bleke, gevlekte stammen, de bestrating bedekt met gevallen bladeren, gras langs de randen en hier en daar een blad dat naar beneden dwarrelt, elk blad van de kronen opgerezen uit zijn eigen vierkantje. Saffraan, diep ochtendrood of zomergroen."
+      },
+      "goa": {
+        "name": "Strand in Goa",
+        "line": "Een strand in Goa. Recht van boven is het een gewone code: de vierkantjes onder de zee in de kleur van de zee, de rest in het bruin van het zand. Schuin bekeken verbleken de vierkantjes tot steen, loopt bleek zand over de achterkant en de zee over de voorkant, met een gebogen witte branding en lichter ondiep water ertussen. Een houten vissersboot met uitlegger ligt in het ondiepe water, een kleine kano drijft verderop en donkere rotsen staan rechts voor de kust; op het zand staan een rieten strandhut, gestreepte parasols boven twee ligbedden en kokospalmen die naar het water leunen, met schelpen aan de waterkant en helmgras achteraan. Met beweging rimpelt de zee, spoelt de branding op en neer, rolt er een golf aan en wuiven de palmen. Als het draait, krimpen de palmen en parasols in hun voeten, vouwen het strand, de hut en de boten neer en komt elke schelp, steen en pol op zijn eigen vierkantje terecht. Zeeblauw, lagune of palmgroen."
+      },
+      "gujarat": {
+        "name": "Trappenput in Gujarat",
+        "line": "Een trappenput in Gujarat. Recht van boven is het een gewone code: de vierkantjes boven de put in de steenkleur, de rest in het groen van het veld. Schuin bekeken verbleken de vierkantjes tot steen onder een verhoogd grasveld, en de put is erin uitgehouwen, vierkant in vierkant, in bleke stenen treden tot aan groen water, met kleine trappen die in zigzag langs de zijkanten naar beneden lopen, een lage borstwering rond de opening en een koepelkiosk op elke hoek; een platgelopen pad door het gras leidt ernaartoe. Aan één kant staat een stoffen baldakijn, geborduurd en bezet met kleine ronde spiegeltjes, op vier palen boven een gestreept kleed met koperen potten en klossen vliegerlijn, en achteraan vliegen vliegers aan lange lijnen, met twee neemboom, bougainvilleastruiken en gras eromheen. Met beweging dansen de vliegers aan hun lijnen en rimpelt het water. Als het draait, krimpen de vliegers langs hun lijnen omlaag, vouwen het veld, de put en het baldakijn neer en komt elke pol, struik en elk blad op zijn eigen vierkantje terecht. Zandsteen met een rood baldakijn, indigo of roze."
+      },
+      "tamil-nadu": {
+        "name": "Kolam en tank in Tamil Nadu",
+        "line": "Een huis met waterbassin in Tamil Nadu. Recht van boven is het een gewone code: de vierkantjes onder de kolam in zijn kleur, de rest in die van de grond. Schuin bekeken verbleken de vierkantjes tot steen onder geveegde rode aarde, waarop een vierkante kolam van wit rijstmeel ligt, met lussen rond een raster van stippen, een gekleurde band langs de rand en een lotus in elke hoek; in het midden staat een vierkant bassin van bleek graniet, in treden uitgehouwen tot aan groen water, met koperen potten langs de rand. Erachter staat een Chettinad-huisgevel: een verhoogde veranda op een rij donkere pilaren onder een aflopend pannendak, met erachter het huis in de kleur van de look, met een gesneden deur en ramen met luiken onder een tentdak van pannen. Bananenplanten en kokospalmen staan aan de zijkanten, goudsbloemen liggen op de kolam en gras groeit langs de randen. Met beweging rimpelt het water en wuiven de palmen. Als het draait, krimpen de palmen en bananen in hun voeten, vouwen het bassin en het huis neer en komt elke bloem en pol op zijn eigen vierkantje terecht. Rode aarde, indigo of bananenblad."
+      },
+      "punjab": {
+        "name": "Mosterdvelden in Punjab",
+        "line": "Een boerderij in Punjab in het mosterdseizoen. Recht van boven is het een gewone code: de vierkantjes onder de velden in de kleur van de look, de rest in het groen van de paden. Schuin bekeken verbleken de vierkantjes tot geploegde grond in ruggen, en bloeiende mosterd staat er in rijen op, gele koppen boven groene stengels; een ronde bakstenen put met een hefboom op twee palen en een emmer staat ertussen, het water loopt weg door een met baksteen omrande geul. Een rode tractor staat op een vrijgemaakt stuk, een touwbed met een geborduurd phulkari-kleed erop staat naast drie hooibergen en achteraan groeit een boom. Met beweging wiegt de mosterd en rimpelt het water. Als het draait, krimpt de mosterd in zijn voeten, vouwen de put, de tractor, de hooibergen en het bed neer, vervagen de grond en het water en komt elke pol, steen en elk blad op zijn eigen vierkantje terecht. Aarde, indigo of phulkari-roze."
+      },
+      "sikkim-tea": {
+        "name": "Theeheuvel in Sikkim",
+        "line": "Een theetuin op een heuvel. Van bovenaf is het een gewone code: de vierkantjes onder de rijen thee in het diepe groen van de thee, de rest in dat van de aarde. Schuin bekeken verbleken de vierkantjes tot bestrating en staat de heuvel erop: terrassen van aarde die eromheen omhoogklimmen, elk beplant met een rij gesnoeide theestruiken, stenen trappen recht omhoog langs de voorkant, hoge schaduwbomen op de top en aan beide kanten, en een lichte mist die eroverheen drijft, elk blad opgerezen uit zijn eigen vierkantje. Theegroen, nevelblauw of bloeiende rododendrons."
+      },
+      "himachal": {
+        "name": "Sparren in Himachal",
+        "line": "Een bosje sparren op een berghelling. Van bovenaf is het een gewone code: de vierkantjes onder de sparren in het diepe groen van hun naalden, de rest in dat van de weide. Schuin bekeken verbleken de vierkantjes tot bestrating en rijst de helling ervan op naar achteren, met hoge sparren van verschillende grootte erop, de hoogste achteraan, en grijze keien en gras op de weide, elk takje naalden opgerezen uit zijn eigen vierkantje. Dennengroen in de zomer, sneeuw op de helling en op de lagen van de sparren, of een herfstweide die goud is geworden."
+      },
+      "delhi": {
+        "name": "Tuin in Delhi",
+        "line": "Een formele tuin van bovenaf gezien als plattegrond, getekend met de eigen vierkantjes van de code in één kleurfamilie, de lichte vierkantjes bleek gazon: twee waterlopen kruisen elkaar bij een vierkante vijver en verdelen het gazon in vieren binnen een muur van rode steen, met bloemperken, een fortpoort met aan elk uiteinde een torentje in de verre muur, een hoge gecanneleerde toren in een van de kwarten en een fietsrikscha buiten de muur; schuin bekeken staat de poort boven zijn open boog, rijst de toren op in drie etappes en omzomen cipressen de gazons."
+      },
+      "west-bengal": {
+        "name": "Bengaalse binnenplaats",
+        "line": "Een Bengaalse binnenplaats. Van recht boven is het een gewone code: de vierkantjes onder de ronde vloer in de kleur van de look, de rest in die van de ondergrond. Schuin gezien is het een grazige tuin, en een ronde rode vloer, een trede hoger in het midden, draagt een witte alpana: een lotus in het hart, een krans van spitse bladeren met krullen ertussen, een geschulpte rand en een band in de kleur van de look. Erachter staat een lemen hut, crème boven een rode plint, met deur en luiken in de kleur van de look, een bamboe veranda onder een pannendak dat omhoog buigt naar de nok en naar de hoeken doorzakt, en kleipotten op de sokkel. Aan de zijkant ligt een kleine vijver met bakstenen trappen ernaartoe, met lotusbladeren, roze lotussen en drie witte eenden, en een kokospalm die erover leunt; bananenplanten, twee bomen, hibiscusstruiken en gras groeien eromheen. Langs de voorrand staat een gele tram van twee wagons op zijn spoor onder de bovenleiding. Met beweging rijdt de tram over zijn spoor heen en weer, peddelen de eenden rond de vijver, rimpelt het water en wiegt de palm. Als hij draait, krimpen de palm, de bananen en de bomen weg in hun voeten, klappen de vloer, de hut, de trappen en de tram plat, vervagen het gras, de schildering en het water en valt elk blad, elke bloem, struik, pol en elk blaadje op zijn vierkantje. Binnenplaatsgroen, indigo of vijverblauwgroen."
+      },
+      "mumbai": {
+        "name": "Zeefront van Mumbai",
+        "line": "Een baai van boven gezien, getekend met de eigen vierkantjes van de code in één kleurfamilie, met de lichte vierkantjes als bleek water: de zee vult de voorste hoek, een zandkleurige promenade buigt eromheen met een rij lantaarns, daarbuiten een weg met een zwarte taxi onder een geel dak, pastelkleurige gebouwen in een boog erachter, een stenen poort op zijn plateau in het water en een lokale trein op zijn spoor langs de verre rand; schuin gezien lopen de gebouwen trapsgewijs op naar een middenrib, staat de poort boven zijn open boog en staan de lantaarns op hun palen."
+      },
+      "jaipur": {
+        "name": "Paleisfaçade van Jaipur",
+        "line": "Een roze paleisgevel met veel kleine ramen, van boven gezien als een afbeelding, getekend met de eigen vierkantjes van de code in één kleurfamilie, met de lichte vierkantjes als bleekroze: vijf verdiepingen, elk smaller dan die eronder, een klein raam in elke travee en een gouden koepel op de bovenste, een bedrukt kleed ervoor, papieren vliegers verspreid door de lucht en blokdrukbloemen op de grond; schuin gezien lopen de verdiepingen achter elkaar op naar de kroon."
+      },
+      "paris": {
+        "name": "Tuin van Parijs",
+        "line": "Een ijzeren vakwerktoren van boven gezien als plattegrond, getekend met de eigen vierkantjes van de code in één kleurfamilie: vier poten die vanuit de hoeken naar twee platforms en de punt van de spits lopen, op een ronde siertuin met vier gazons tussen grindpaden, omringd door platanen in herfstgoud, met een caféterras van een tafeltje en twee stoelen; schuin gezien staat de toren hoog op zijn vier poten en de bomen op hun stammen."
+      },
+      "new-york": {
+        "name": "Blok in New York",
+        "line": "Een stadsblok van boven gezien, getekend met de eigen vierkantjes van de code in één kleurfamilie: een groen park met een vijver in het midden en torens eromheen waarvan de terugspringende verdiepingen als vierkanten in vierkanten te zien zijn, in kalksteen, roze baksteen en blauw staal, met lagere bakstenen huizen, een houten watertank op een dak en een gele taxi in de straat; schuin gezien lopen de torens verdieping voor verdieping op en staat de tank op zijn poten."
+      },
+      "tokyo": {
+        "name": "Tuin van Tokio",
+        "line": "Een rode pagode van boven gezien, getekend met de eigen vierkantjes van de code in één kleurfamilie: de vijf daken als vierkanten binnen vierkanten met vier nokken die naar een gouden punt lopen, op een ronde mostuin tussen bloesembomen, met stapstenen naar de deur en een witte hogesnelheidstrein op een viaduct langs de voorrand; schuin gezien rijst de pagode laag voor laag op, elke witte verdieping onder zijn rode dak."
+      },
+      "london": {
+        "name": "Rivier in Londen",
+        "line": "Een klokkentoren naast een rivier van boven gezien, getekend met de eigen vierkantjes van de code in één kleurfamilie: het vierkante dak van de toren en de gouden punt aan het einde van een lange zaal op de gestraatte oever, een brug over de rivier met een rode dubbeldekker erop, een rode telefooncel, bomen op het verre grasveld en regendruppels overal op de grond; schuin gezien rijst de toren op met zijn wijzerplaat naar je toe en rijdt de bus over de brug op zijn pijlers."
+      },
+      "carousel": {
+        "name": "Draaimolen",
+        "line": "Een kermisdraaimolen op een grasveld. Van recht boven is het een gewone code: de vierkantjes onder de draaimolen in de diepe kleur van de look, die van het grasveld in diepgroen. Schuin gezien worden de vierkantjes steenkleurig onder een zacht grasveld met hoog gras en bloemen aan de rand, en staat er een draaimolen op een rond podium van houten planken: een gestreepte kap met een geschulpte rand en een krans van lichtjes langs de rand, op een gedraaide gouden paal en een betimmerde trommel, met zes beschilderde paarden aan gedraaide stangen en een geknipte ronde struik in elk zoekeroog. Met beweging draait de draaimolen langzaam, rijzen en dalen de paarden en rennen de lichtjes rond. Als hij draait, klapt de draaimolen plat in de code en valt elk blad en elke bloem op zijn vierkantje. Robijn-, lagune- of pruimkleuren."
+      },
+      "hot-air-balloons": {
+        "name": "Luchtballonnen",
+        "line": "Drie luchtballonnen boven een lappendeken van velden. Van recht boven is het een gewone code: de vierkantjes onder de ballonnen in de diepe kleur van de look, die van de velden in diepgroen. Schuin gezien is de code een zachte, glooiende lappendeken van weide, grasland, tarwe, geploegde aarde, gewasrijen en lavendel, gescheiden door heggen, met ronde bomen op de hoeken van de velden, schapen in de weilanden, hooibalen op het stoppelveld en in twee zoekerogen, en hoog gras en bloemen rond de rand; erboven zweven drie ballonnen met een patroon, elk met een rieten mand aan zijn touwen. Met beweging stijgen de ballonnen op en drijven ze een beetje weg, en flakkeren hun branders. Als hij draait, krimpen de ballonnen weg, klappen de velden plat in de code en valt elk blad, schaap en elke baal op zijn vierkantje. Lucht-, zonsopgang- of oogstkleuren."
+      },
+      "castle": {
+        "name": "Kasteel",
+        "line": "Drie kastelen op een eiland dat boven de wolken zweeft. De bovenkant is de code: de donkere vierkantjes zijn een donker grasveld met dennen, eiken, heggen, rotsblokken, vijvers en huizen onder donkere daken, de lichte vierkantjes bleke paden en weide met bleke huisjes, bloesembomen, schapen, marktkraampjes en windmolens. De grond rijst in terrassen op naar achteren, en elk zoekerooog is een kasteel in een bleke slotgracht: donkere muren met kantelen, vier hoektorens en een bergfried onder een hoge spits. Muren verbinden de kastelen en heggentuinen vullen de kleine vierkantjes. Onder het eiland hangt een gelaagde klif met wijnranken en gloeiende kristallen, drie beken storten over de rand, en ballonnen, vogels en kleine zwevende rotsen drijven eromheen. Met beweging wiegen de bladeren, draaien de windmolens en valt het water. Als hij draait, stijgt het zicht tot het recht naar beneden op de code kijkt. Dag-, gouden-uur- of nachtlicht; koninklijke, roze of blauwgroene kleuren."
+      },
+      "rocket": {
+        "name": "Raket",
+        "line": "Een gedrongen raket op zijn lanceerplatform in een weide. Van recht boven is het een gewone code: de vierkantjes onder het platform in de diepe kleur van de stijl, die van de weide in diepgroen. Onder een hoek staat een ronde raket op zijn vinnen op een rond betonnen platform: een crèmekleurige romp met een gekleurde neus, vinnen en band, twee ronde ramen in gouden randen en een donkere uitlaat, naast een roosterachtige lanceertoren met twee armen die ernaartoe reiken en een lamp bovenop, zachte stoomwolken rond de voet. Een servicepad loopt naar de rand, ronde bomen staan in de weide, brandstoftanks in twee zoekogen en een struik in het derde, en hoog gras en bloemen omzomen alles. Geen namen, logo’s of vlaggen. Met beweging aan zwelt en drijft de stoom, knippert de lamp van de toren en staan sterren en planeten op stokken rond de weide te zwaaien. Als het draait verdwijnen de sterren en planeten, vouwen de raket, de toren en het platform zich neer in de code en valt elk blad, elke bloem en elke tank op zijn vierkantje. Kleuren: nacht, mars of nevel."
+      },
+      "treasure-island": {
+        "name": "Schateiland",
+        "line": "Een klein verzonnen eiland in een rustige zee. Van recht boven is het een gewone code: de vierkantjes onder het eiland in warme zandbruintinten, die van de zee in de diepe kleur van de stijl. Onder een hoek verbleken de vierkantjes onder het water en rijst er een zandeiland uit op met een groene kern: vier scheefstaande palmen, brede bladeren en ronde struiken, een open schatkist vol gouden munten, edelstenen en parels aan de rand van het gras met munten op het zand, een schep in een zandhoop bij een vers gegraven gat, een roeiboot op het strand met de riemen erin en een kronkelend pad van stapstenen van de boot naar de kist. Rotsen liggen rond de kust, een zandbank met een eigen palm ligt in één zoekoog, in elk van de andere twee drijft een ton, en schelpen en zeesterren liggen verspreid over het zand. Met beweging aan rollen de golven, wiegen de palmen en cirkelen meeuwen rond. Als het draait vervaagt de zee, vouwt het eiland zich neer in de code en valt elke schelp, zeester, ton, elk blad en elke bloem op zijn vierkantje. Kleuren: lagune, oceaan of zonsondergang."
+      },
+      "seasons": {
+        "name": "Vier seizoenen",
+        "line": "Eén boom door het jaar heen. Van boven is het een gewone code: de vierkantjes onder de kroon in de kleur van de kroon, de rest in die van de grond. Onder een hoek verbleken de vierkantjes tot bestrating en staat de boom erop, met een kroon van kleine blaadjes die uit hun eigen vierkantjes opstijgen, en gras langs de randen. De lente staat in bloei, de zomer is groen, de herfst kleurt in de regen en de winter is een den met versiering, lichtjes en sneeuw."
       }
+    },
+    "editor": {
+      "tabsLabel": "Sceneninstellingen",
+      "tabs": {
+        "link": "Link",
+        "scene": "Scène",
+        "style": "Stijl"
+      },
+      "scansOpen": "Scans openen {host}",
+      "shuffle": "Willekeurig",
+      "combinations": "{count, number} combinaties",
+      "seeCode": "Bekijk de code",
+      "backToEditor": "QR-code-editor",
+      "colour": "Kleur",
+      "light": "Licht",
+      "frame": "Kader",
+      "sky": "In de lucht",
+      "backdrop": "Achtergrond",
+      "lights": {
+        "day": "Dag",
+        "golden": "Gouden uur",
+        "night": "Nacht"
+      },
+      "skies": {
+        "none": "Niets",
+        "snow": "Sneeuw",
+        "petals": "Bloemblaadjes",
+        "leaves": "Bladeren",
+        "fireflies": "Vuurvliegjes"
+      },
+      "backdrops": {
+        "paper": "Papier",
+        "mist": "Mist",
+        "blush": "Blos",
+        "sage": "Saliegroen",
+        "dusk": "Schemer",
+        "night": "Nacht"
+      },
+      "colours": {
+        "village": {
+          "mixed": "Gemengd",
+          "slate": "Leisteen",
+          "terracotta": "Terracotta",
+          "forest": "Bos",
+          "midnight": "Middernacht",
+          "heather": "Heide"
+        },
+        "cake": {
+          "chocolate": "Chocolade",
+          "berry": "Bes",
+          "blueberry": "Blauwe bes",
+          "pistachio": "Pistache",
+          "caramel": "Karamel",
+          "plum": "Pruim"
+        },
+        "flowers": {
+          "rose": "Roze",
+          "lilac": "Lila",
+          "sunset": "Zonsondergang"
+        },
+        "lighthouse": {
+          "classic": "Klassiek",
+          "teal": "Blauwgroen",
+          "navy": "Marine",
+          "sunset": "Zonsondergang",
+          "sage": "Saliegroen",
+          "storm": "Storm"
+        },
+        "samosa": {
+          "brass": "Messing",
+          "chutney": "Chutney",
+          "tamarind": "Tamarinde",
+          "indigo": "Indigo",
+          "masala": "Masala",
+          "plum": "Pruim"
+        },
+        "pizza": {
+          "tomato": "Tomaat",
+          "basil": "Basilicum",
+          "paprika": "Paprika",
+          "beet": "Biet",
+          "truffle": "Truffel",
+          "charcoal": "Houtskool"
+        },
+        "diwali": {
+          "kumkum": "Kumkum",
+          "peacock": "Pauw",
+          "marigold": "Goudsbloem",
+          "jewel": "Juweel",
+          "indigo": "Indigo",
+          "emerald": "Smaragd"
+        },
+        "bengaluru": {
+          "raintree": "Regenboomgroen",
+          "gulmohar": "Gulmohar-rood",
+          "jacaranda": "Jacaranda",
+          "tabebuia": "Roze trompetboom",
+          "lake": "Meer",
+          "dusk": "Schemer"
+        },
+        "backwaters": {
+          "monsoon": "Moesson",
+          "paddy": "Rijstgroen",
+          "lagoon": "Lagune",
+          "lotus": "Lotusroze",
+          "dusk": "Schemer",
+          "coir": "Kokosvezel"
+        },
+        "bonsai": {
+          "juniper": "Jeneverbes",
+          "maple": "Esdoornrood",
+          "blossom": "Bloesemroze"
+        },
+        "biryani": {
+          "saffron": "Saffraan",
+          "mint": "Munt",
+          "masala": "Masala",
+          "kokum": "Kokum",
+          "clove": "Kruidnagel",
+          "coal": "Kolen"
+        },
+        "dosa": {
+          "ghee": "Ghee roast",
+          "leaf": "Bananenblad",
+          "chilli": "Rode peper",
+          "coffee": "Filterkoffie",
+          "tamarind": "Tamarinde",
+          "steel": "Staal"
+        },
+        "chai": {
+          "masala": "Masala",
+          "elaichi": "Kardemom",
+          "kulhad": "Kleibeker",
+          "monsoon": "Moesson",
+          "rose": "Roze",
+          "coal": "Kolen"
+        },
+        "burger": {
+          "classic": "Klassiek",
+          "garden": "Tuin",
+          "ketchup": "Ketchup",
+          "smoky": "Rokerig",
+          "mustard": "Mosterd",
+          "berry": "Bessen"
+        },
+        "ramen": {
+          "shoyu": "Shoyu",
+          "miso": "Miso",
+          "matcha": "Matcha",
+          "spicy": "Pittig",
+          "beni": "Ingelegde gember",
+          "kuro": "Zwarte knoflook"
+        },
+        "sweets": {
+          "kesar": "Saffraan",
+          "pista": "Pistache",
+          "rose": "Roze",
+          "chocolate": "Chocolade",
+          "jamun": "Jamun",
+          "midnight": "Middernacht"
+        },
+        "holi": {
+          "gulal": "Gulal",
+          "sunshine": "Zonneschijn",
+          "teal": "Groenblauw",
+          "violet": "Violet",
+          "indigo": "Indigo",
+          "leaf": "Blad"
+        },
+        "eid": {
+          "sapphire": "Saffier",
+          "turquoise": "Turquoise",
+          "amethyst": "Amethist",
+          "rose": "Roze",
+          "bronze": "Brons",
+          "slate": "Leisteen"
+        },
+        "pongal": {
+          "terracotta": "Terracotta",
+          "turmeric": "Kurkuma",
+          "leaf": "Bladgroen",
+          "kumkum": "Kumkumrood",
+          "cane": "Suikerriet",
+          "indigo": "Indigo"
+        },
+        "onam": {
+          "marigold": "Goudsbloem",
+          "chethi": "Chethi-rood",
+          "leaf": "Bladgroen",
+          "vadamalli": "Vadamalli-paars",
+          "lotus": "Lotusroze",
+          "peacock": "Pauw"
+        },
+        "lunar": {
+          "crimson": "Karmozijn",
+          "amber": "Amber",
+          "jade": "Jade",
+          "plum": "Pruim",
+          "indigo": "Indigo",
+          "rosewood": "Rozenhout"
+        },
+        "halloween": {
+          "pumpkin": "Pompoen",
+          "midnight": "Middernacht",
+          "moss": "Mos",
+          "blood": "Bloed",
+          "plum": "Pruim",
+          "ink": "Inkt"
+        },
+        "wedding": {
+          "rose": "Roze",
+          "marigold": "Goudsbloem",
+          "ivory": "Ivoor en goud",
+          "peacock": "Pauw",
+          "emerald": "Smaragd",
+          "plum": "Pruim"
+        },
+        "balloons": {
+          "candy": "Snoep",
+          "ocean": "Oceaan",
+          "citrus": "Citrus",
+          "grape": "Druif",
+          "mint": "Munt",
+          "midnight": "Middernacht"
+        },
+        "monsoon": {
+          "emerald": "Smaragd",
+          "indigo": "Indigo",
+          "slate": "Leisteen",
+          "plum": "Pruim",
+          "rain": "Regen",
+          "dusk": "Schemer"
+        },
+        "beach": {
+          "lagoon": "Lagune",
+          "coral": "Koraal",
+          "sunset": "Zonsondergang",
+          "palm": "Palm",
+          "deep": "Diepzee",
+          "dusk": "Schemer"
+        },
+        "sunflower": {
+          "gold": "Goud",
+          "flame": "Vlam",
+          "cocoa": "Cacao",
+          "meadow": "Weide",
+          "sky": "Lucht",
+          "dusk": "Schemer"
+        },
+        "lotus": {
+          "teal": "Groenblauw",
+          "jade": "Jade",
+          "lagoon": "Lagune",
+          "dusk": "Schemering",
+          "moss": "Mos",
+          "ink": "Inkt"
+        },
+        "cactus": {
+          "sage": "Salie",
+          "sunset": "Zonsondergang",
+          "desert": "Woestijn"
+        },
+        "banyan": {
+          "forest": "Bos",
+          "olive": "Olijf",
+          "rust": "Roest"
+        },
+        "rajasthan": {
+          "sandstone": "Zandsteen",
+          "rose": "Roze stad",
+          "indigo": "Blauwe stad",
+          "saffron": "Saffraan",
+          "emerald": "Smaragd",
+          "dusk": "Schemering"
+        },
+        "kashmir": {
+          "lake": "Meerblauw",
+          "dawn": "Dageraad",
+          "pine": "Den",
+          "saffron": "Saffraan",
+          "dusk": "Schemering",
+          "teal": "Blauwgroen",
+          "summer": "Zomergroen"
+        },
+        "goa": {
+          "sea": "Zeeblauw",
+          "sunset": "Zonsondergang",
+          "palm": "Palmgroen",
+          "coral": "Koraal",
+          "night": "Nacht",
+          "lagoon": "Lagune"
+        },
+        "gujarat": {
+          "sandstone": "Zandsteen",
+          "indigo": "Indigo",
+          "rose": "Roze",
+          "emerald": "Smaragd",
+          "saffron": "Saffraan",
+          "dusk": "Schemering"
+        },
+        "tamil-nadu": {
+          "earth": "Rode aarde",
+          "indigo": "Indigo",
+          "leaf": "Bananenblad",
+          "plum": "Pruim",
+          "teal": "Blauwgroen",
+          "saffron": "Saffraan"
+        },
+        "punjab": {
+          "soil": "Grond",
+          "indigo": "Indigo",
+          "phulkari": "Phulkari-roze",
+          "leaf": "Bladgroen",
+          "brick": "Baksteen",
+          "dusk": "Schemering"
+        },
+        "sikkim-tea": {
+          "tea": "Theegroen",
+          "mist": "Mistblauw",
+          "earth": "Aarde",
+          "rhododendron": "Rododendron",
+          "dusk": "Schemering",
+          "teal": "Blauwgroen"
+        },
+        "himachal": {
+          "pine": "Dennengroen",
+          "sky": "Hemelsblauw",
+          "apple": "Appelrood",
+          "earth": "Aarde",
+          "dusk": "Schemering",
+          "teal": "Blauwgroen",
+          "snow": "Sneeuw",
+          "autumn": "Herfstgoud"
+        },
+        "delhi": {
+          "sandstone": "Rode zandsteen",
+          "lawn": "Grasgroen",
+          "indigo": "Indigo",
+          "dusk": "Schemering",
+          "winter": "Wintergroenblauw",
+          "marigold": "Goudsbloem"
+        },
+        "west-bengal": {
+          "leaf": "Binnenplaatsgroen",
+          "indigo": "Indigo",
+          "plum": "Pruim",
+          "teal": "Vijverblauwgroen",
+          "mustard": "Mosterd",
+          "slate": "Moessonleigrijs"
+        },
+        "mumbai": {
+          "dusk": "Schemerpruim",
+          "slate": "Moessonleigrijs",
+          "palm": "Palmgroen",
+          "coral": "Koraal",
+          "ochre": "Oker",
+          "teal": "Blauwgroen"
+        },
+        "jaipur": {
+          "sky": "Hemelsblauw",
+          "indigo": "Indigo",
+          "teal": "Teal",
+          "emerald": "Smaragd",
+          "saffron": "Saffraan",
+          "plum": "Pruim"
+        },
+        "paris": {
+          "slate": "Leiblauw",
+          "garden": "Tuingroen",
+          "bordeaux": "Bordeaux",
+          "bronze": "Brons",
+          "plum": "Pruim",
+          "teal": "Teal"
+        },
+        "new-york": {
+          "midnight": "Middernachtblauw",
+          "brownstone": "Brownstone",
+          "hudson": "Rivierteal",
+          "park": "Parkgroen",
+          "theatre": "Theaterrood",
+          "dusk": "Schemering"
+        },
+        "tokyo": {
+          "indigo": "Indigo",
+          "matcha": "Matchagroen",
+          "sakura": "Bloesem",
+          "persimmon": "Kaki",
+          "wisteria": "Blauweregen",
+          "celadon": "Celadon"
+        },
+        "london": {
+          "thames": "Rivierteal",
+          "rain": "Regenblauw",
+          "brick": "Baksteenrood",
+          "park": "Parkgroen",
+          "ale": "Alebruin",
+          "dusk": "Schemering"
+        },
+        "carousel": {
+          "plum": "Pruim",
+          "ruby": "Robijn",
+          "night": "Nachtblauw",
+          "meadow": "Weidegroen",
+          "lagoon": "Lagune",
+          "toffee": "Toffee"
+        },
+        "hot-air-balloons": {
+          "meadow": "Weidegroen",
+          "sky": "Hemelsblauw",
+          "dawn": "Dageraad",
+          "harvest": "Oogst",
+          "dusk": "Schemering",
+          "lake": "Meerteal"
+        },
+        "castle": {
+          "moss": "Mosgroen",
+          "royal": "Koningsblauw",
+          "rose": "Roze",
+          "amber": "Amber",
+          "plum": "Pruim",
+          "teal": "Teal"
+        },
+        "rocket": {
+          "night": "Nachtblauw",
+          "steel": "Staalteal",
+          "mars": "Marsbruin",
+          "nebula": "Nevel",
+          "ember": "Gloeirood",
+          "field": "Veldgroen"
+        },
+        "treasure-island": {
+          "lagoon": "Lagunetealteal",
+          "ocean": "Oceaanblauw",
+          "jungle": "Junglegroen",
+          "rum": "Rumbruin",
+          "sunset": "Zonsondergang",
+          "dusk": "Schemering"
+        },
+        "seasons": {
+          "spring": "Lente",
+          "summer": "Zomer",
+          "autumn": "Herfst",
+          "winter": "Winter"
+        }
+      },
+      "frames": {
+        "village": {
+          "wall": "Stenen muur",
+          "garland": "Dennenslinger",
+          "moat": "Bevroren gracht",
+          "plain": "Effen vloer"
+        },
+        "cake": {
+          "fine": "Fijne rand",
+          "plain": "Effen vloer"
+        },
+        "flowers": {
+          "plain": "Effen vloer"
+        },
+        "lighthouse": {
+          "fine": "Fijne rand",
+          "plain": "Effen vloer"
+        },
+        "samosa": {
+          "fine": "Fijne rand",
+          "plain": "Effen vloer"
+        },
+        "pizza": {
+          "fine": "Fijne rand",
+          "plain": "Effen vloer"
+        },
+        "diwali": {
+          "fine": "Fijne rand",
+          "plain": "Effen vloer"
+        },
+        "bengaluru": {
+          "fine": "Fijne rand"
+        },
+        "backwaters": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "bonsai": {
+          "plain": "Effen ondergrond"
+        },
+        "biryani": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "dosa": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "chai": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "burger": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "ramen": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "sweets": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "holi": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "eid": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "pongal": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "onam": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "lunar": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "halloween": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "wedding": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "balloons": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "monsoon": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "beach": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "sunflower": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "lotus": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "cactus": {
+          "plain": "Effen ondergrond"
+        },
+        "banyan": {
+          "plain": "Effen ondergrond"
+        },
+        "rajasthan": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "kashmir": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "goa": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "gujarat": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "tamil-nadu": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "punjab": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "sikkim-tea": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "himachal": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "delhi": {
+          "fine": "Fijne rand"
+        },
+        "west-bengal": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "mumbai": {
+          "fine": "Fijne rand"
+        },
+        "jaipur": {
+          "fine": "Fijne rand"
+        },
+        "paris": {
+          "fine": "Fijne rand"
+        },
+        "new-york": {
+          "fine": "Fijne rand"
+        },
+        "tokyo": {
+          "fine": "Fijne rand"
+        },
+        "london": {
+          "fine": "Fijne rand"
+        },
+        "carousel": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "hot-air-balloons": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "castle": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "rocket": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "treasure-island": {
+          "fine": "Fijne rand",
+          "plain": "Effen ondergrond"
+        },
+        "seasons": {
+          "plain": "Effen ondergrond"
+        }
+      }
+    },
+    "share": {
+      "title": "Delen of downloaden",
+      "intro": "Alles hier wordt in je browser gemaakt van de scène op het scherm.",
+      "link": "Link naar deze scène",
+      "linkNote": "Opent deze scène met jouw link voor iedereen naar wie je hem stuurt",
+      "faced": "Afbeelding, recht van voren",
+      "facedNote": "PNG, {size, number} × {size, number} px. Te scannen.",
+      "larger": "{size, number} px",
+      "angled": "Afbeelding, schuin",
+      "angledNote": "PNG, {size, number} × {size, number} px. Voor posts; niet te scannen.",
+      "video": "Video van de draai",
+      "videoNote": "{format}, {size, number} × {size, number} px, ongeveer {seconds, number} seconden",
+      "recording": "Draai opnemen…",
+      "videoFailed": "De video kon in deze browser niet worden opgenomen.",
+      "code": "De gewone code",
+      "codeNote": "Je link als gewone QR-code: PNG {size, number} px, of SVG",
+      "embed": "Insluiten op je site",
+      "embedNote": "Een iframe van deze scène die naar de code draait als erop wordt geklikt",
+      "copyCode": "Code kopiëren",
+      "codeCopied": "Code gekopieerd",
+      "fileSize": "Ongeveer {size}",
+      "embedTitle": "Een 3D-scène die verandert in een QR-code",
+      "madeWith": "Gemaakt met QRdx",
+      "download": "Downloaden"
     },
     "tool": {
       "linkLabel": "Je link",
       "linkPlaceholder": "https://",
       "linkHint": "Een weblink die begint met https:// of http://, tot {max, number} tekens.",
-      "draw": "Maak de scène",
       "example": "Hier zie je een voorbeeld voor {host}. Plak je link om je eigen scène te maken.",
       "errors": {
         "empty": "Plak of typ eerst een link.",
@@ -1653,31 +2483,75 @@
         "notHttp": "Alleen weblinks (https:// of http://) kunnen in een scène.",
         "tooLong": "Die link is te lang voor een scène. Gebruik een link van maximaal {max, number} tekens."
       },
-      "sceneLegend": "Scène",
       "canvasLabel": "Scène {scene}. Draai hem naar je toe",
       "loading": "Scène wordt getekend",
-      "stateAngle": "Schuin",
-      "stateTurning": "Draait",
-      "stateFacing": "Naar je toe: scan hem",
       "turn": "Draai naar je toe",
       "turnBack": "Draai terug",
-      "turnHint": "Klik of tik op de scène, druk op spatie of sleep eroverheen.",
-      "shareLegend": "Delen",
+      "hint": "Klik op de scène of druk op spatie om de code te zien",
+      "hintTouch": "Tik op de scène om de code te zien",
+      "scanNow": "Scan nu",
       "copyLink": "Link kopiëren",
       "copied": "Gekopieerd",
       "copyFailed": "De link kopiëren is niet gelukt. Kopieer hem in plaats daarvan uit de adresbalk.",
       "share": "Delen",
+      "shareDevice": "Delen met een app",
       "shareTitle": "Een QR-codescène",
       "shareFailed": "Delen kon niet worden geopend. Kopieer in plaats daarvan de link.",
-      "downloadLegend": "Downloaden",
-      "downloadPicture": "Afbeelding",
-      "downloadPictureNote": "Wat je nu ziet, {size, number} × {size, number} pixels",
-      "downloadCodePng": "Gewone code als PNG",
-      "downloadCodeSvg": "Gewone code als SVG",
       "downloadFailed": "Het downloaden is mislukt. Probeer het opnieuw.",
       "fallbackNote": "Deze browser kan geen 3D-scènes tekenen (WebGL staat uit of ontbreekt), dus hier zie je je gewone code en een afbeelding van de scène.",
       "fallbackCode": "Je gewone code",
-      "fallbackExample": "Voorbeeld: deze scène voor {host}"
+      "fallbackExample": "Voorbeeld: deze scène voor {host}",
+      "fallbackNoteGenerated": "{named, select, yes {Deze browser kan geen 3D-scènes tekenen (WebGL staat uit of ontbreekt), dus hier is in plaats van “{name}” je gewone code.} other {Deze browser kan geen 3D-scènes tekenen (WebGL staat uit of ontbreekt), dus hier is in plaats daarvan je gewone code.}}"
+    },
+    "generate": {
+      "title": "Scène genereren",
+      "label": "Beschrijf je scène",
+      "placeholder": "Bijvoorbeeld: een esdoorn in de herfst",
+      "examples": {
+        "a": "Een besneeuwde spar met rode kerstballen",
+        "b": "Een aardbeienverjaardagstaart met drie lagen",
+        "c": "Een pizza margherita vers uit de oven"
+      },
+      "submit": "Genereren",
+      "generating": "Je scène wordt gebouwd…",
+      "checking": "Controleren of het scant…",
+      "cancel": "Annuleren",
+      "counter": "{count, number}/{max, number}",
+      "left": "Nog {left, number} van {limit, number} over deze maand in {workspace}. Meer op {date}.",
+      "usedUp": "Je hebt deze maand alle {limit, number} gebruikt. Meer op {date}.",
+      "businessHint": "Business bevat er {business, number} per maand.",
+      "madeWithAi": "Met AI gemaakt op basis van een beschrijving",
+      "paused": "Genereren staat gepauzeerd tot {date}. De ingebouwde scènes werken zoals altijd.",
+      "forbidden": "Alleen eigenaren, beheerders en leden van {workspace} kunnen scènes genereren.",
+      "signIn": "Inloggen",
+      "gate": {
+        "title": "Genereer je eigen 3D-scènes",
+        "body": "Beschrijf een scène en AI bouwt hem voor je code. Pro bevat er {pro, number} per maand, Business {business, number}.",
+        "bodyTrial": "Dit begint met je eerste betaling.",
+        "action": "Upgrade om te genereren"
+      },
+      "errors": {
+        "content": "Dit kunnen we niet bouwen. Scènes kunnen geen religieuze figuren of gebedshuizen, vlaggen, logo’s of merknamen, tekst, echte mensen, kaarten of schedels tonen. Er is niets van je tegoed gebruikt.",
+        "cantDraw": "Dit kunnen we nog niet tekenen. Probeer een boom, een spar, een taart, een pizza of een pie, een bloemenperk, heggen of een pompoenveld. Er is niets van je tegoed gebruikt.",
+        "notScannable": "Dit is niet goed gelukt, dus het is niet bewaard. Er is niets van je tegoed gebruikt. Probeer het opnieuw of beschrijf het anders.",
+        "failed": "Dit is niet goed gelukt, dus het is niet bewaard. Er is niets van je tegoed gebruikt. Probeer het opnieuw of beschrijf het anders.",
+        "timeout": "Het duurde te lang, dus het is niet bewaard. Er is niets van je tegoed gebruikt. Probeer het opnieuw of beschrijf het anders.",
+        "attempts": "Dat zijn veel pogingen voor vandaag. Probeer het morgen opnieuw.",
+        "rateLimited": "Wacht even voordat je opnieuw genereert.",
+        "cantShow": "Deze scène kan nu niet worden getoond. Laad de pagina opnieuw om het nog eens te proberen.",
+        "missing": "Deze scène is niet gevonden. Misschien is hij verwijderd."
+      },
+      "yours": {
+        "title": "Je scènes",
+        "options": "Opties voor {name}",
+        "delete": "Verwijderen",
+        "deleteTitle": "Deze scène verwijderen?",
+        "deleteConfirm": "Deellinks ernaartoe openen een ingebouwde scène met dezelfde link en insluitingen ervan tonen de gewone code. Je krijgt je limiet niet terug.",
+        "keep": "Behouden",
+        "deleted": "Deze scène is verwijderd.",
+        "deleteFailed": "De scène is niet verwijderd. Probeer het opnieuw.",
+        "more": "Toon meer"
+      }
     }
   },
   "ai": {
@@ -1947,6 +2821,7 @@
         "scale": "Schaal",
         "transparentBackground": "Transparante achtergrond",
         "makeManyFromACsv": "Maak er veel van een CSV met deze stijl",
+        "openPrintStudio": "Print Studio (tafelkaarten, posters & labels)",
         "nudgeDynamic": "Je download is gratis en zonder watermerk. Met een gratis account kun je dit ontwerp bewaren en omzetten naar een dynamische QR-code die je kunt bewerken en volgen. Gratis bevat {dynamic, number} dynamische codes, {pages, plural, one {# gehoste pagina} other {# gehoste pagina’s}} en onbeperkt statische codes.",
         "nudgeDynamicCta": "Bewaar en volg scans",
         "nudgeSave": "Je download is gratis en zonder watermerk. Met een gratis account staat dit ontwerp op al je apparaten. Gratis bevat {dynamic, number} dynamische codes, {pages, plural, one {# gehoste pagina} other {# gehoste pagina’s}} en onbeperkt statische codes.",
@@ -4557,6 +5432,7 @@
   },
   "playground": {
     "heading": "Ontwerp je eigen QR-code",
+    "tryScenes": "Probeer 3D-scènes",
     "loading": "Playground laden...",
     "metaTitle": "QR-code-ontwerper: logo, kleuren, frames",
     "metaDescription": "Ontwerp een eigen QR-code met je logo, kleuren, verlopen, puntpatronen en frames en download hem als PNG, SVG, PDF of EPS. Gratis, zonder account, zonder watermerk.",
@@ -11570,7 +12446,7 @@
       "footer": "Gratis · Open source · Geen account of API-sleutel"
     },
     "qrScenes": {
-      "label": "QR-scènes",
+      "label": "QR Sekai",
       "title": "Een 3D-scène die verandert in je QR-code",
       "description": "Plak een link, kies een scène en draai hem naar je toe: de onderdelen vormen samen een werkende QR-code.",
       "footer": "Gratis · Geen account · Niets opgeslagen"

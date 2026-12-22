@@ -219,7 +219,13 @@ describe.each(TRANSLATED_LOCALES)("the %s catalog", (locale) => {
       // A missing string shows the English, which keeps the names.
       const translation = messages.get(key);
       if (translation === undefined) continue;
-      for (const name of ["QRdx", "Never-Hostage", "AGPL-3.0", "GitHub"]) {
+      for (const name of [
+        "QRdx",
+        "QR Sekai",
+        "Never-Hostage",
+        "AGPL-3.0",
+        "GitHub",
+      ]) {
         if (english.includes(name)) expect(translation, key).toContain(name);
       }
     }

@@ -12,6 +12,8 @@
 //
 // Safe to import anywhere: official frames are looked up through
 // StyleSources, so the frame catalogue stays on the server.
+
+import { getBuiltInFrame, getFrameColors } from "qrdx";
 import {
   type AnyQRFrame,
   BG_RADIUS_MAX,
@@ -49,6 +51,7 @@ import {
 } from "qrdx/types";
 import { z } from "zod";
 import { withTemplateAsFrame } from "@/lib/qr-design/legacy-template";
+import { contrastRatio, FRAME_TEXT_CONTRAST } from "@/lib/themes/color";
 import type { ThemeStyles } from "@/types/theme";
 
 export const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
@@ -156,6 +159,12 @@ const strict: Builders = {
  * answer valid before the strict schema checks it. Its look numbers are
  * whole percents (a dot size of 90, an opacity of 25): asked for a fraction,
  * Gemini repeated digits until it ran out of tokens (0.2522564478…).
+ *
+ * Checked again on 21 Dec 2026: on a tiny schema Gemini 3 Flash mostly keeps
+ * a color's pattern and maxLength, but on this one it ignores them (asked to
+ * put a sentence in frame.textColor, it did so 39 times in 42, whichever
+ * colors carried them). With them on every color, it went on writing notes
+ * after "#FFFFFF" in frame.textColor no less often than without them.
  */
 const loose: Builders = {
   hex: (description) => z.string().describe(`${description}, exactly #RRGGBB`),
@@ -566,6 +575,63 @@ export const designerOutputSchema = styleSchemaOf(loose)
     >,
   );
 
+/**
+ * The keys of a designer answer's colors, each a #RRGGBB (none takes
+ * alpha). No other field of the answer uses these keys (a test checks both
+ * against designerOutputSchema).
+ */
+export const DESIGNER_COLOR_KEYS: ReadonlySet<string> = new Set([
+  "bgColor",
+  "fgColor",
+  "eyeColor",
+  "dotColor",
+  "from",
+  "to",
+  "color",
+  "textColor",
+  "secondaryColor",
+  "backdrop",
+  "plate",
+  ...FLAT_EYE_FIELDS.filter((field) => field.look === "eyeColors").map(
+    (field) => field.key,
+  ),
+]);
+
+/**
+ * How long a designer color may get before the designer stops reading. A
+ * color is #RRGGBB (7 characters), but Gemini writes a note after one in a
+ * third to a half of first designs with a labelled frame. Most notes end
+ * within a few dozen characters and the answer goes on; about 1 answer in
+ * 10 runs on to the output cap, some 5.5 s later. Stopping at the 8th
+ * character lost what came after a short note (a logo, eye shapes) twice as
+ * often as stopping here, for 0.2 s more saved on a runaway (measured 21
+ * Dec, 264 answers).
+ */
+export const DESIGNER_COLOR_STOP = 120;
+
+/**
+ * Where a designer answer, or the part of one streamed so far, has a color
+ * longer than DESIGNER_COLOR_STOP (a dotted path), or undefined. Gemini
+ * writes notes after "#FFFFFF" in frame.textColor, and now and then goes on
+ * until the output cap; the designer stops reading there
+ * (lib/ai/agent/tools.ts).
+ */
+export function overlongColor(answer: unknown, path = ""): string | undefined {
+  if (!answer || typeof answer !== "object") return undefined;
+  for (const [key, value] of Object.entries(answer)) {
+    const at = path ? `${path}.${key}` : key;
+    if (typeof value === "string") {
+      if (DESIGNER_COLOR_KEYS.has(key) && value.length > DESIGNER_COLOR_STOP) {
+        return at;
+      }
+    } else {
+      const inner = overlongColor(value, at);
+      if (inner) return inner;
+    }
+  }
+  return undefined;
+}
+
 export type DesignStyle = z.infer<typeof designStyleSchema>;
 export type DesignFrame = DesignStyle["frame"];
 /** A designer answer (the designer model's structured output). */
@@ -748,13 +814,19 @@ export interface SanitizeOptions {
   isOfficialFrame?: (id: string) => boolean;
   /** The code has a custom frame of its own ("keep") */
   hasOwnFrame?: boolean;
+  /**
+   * Give a new built-in frame left uncolored a color from the design
+   * (withFrameColor). Off when the frame is to be swapped for an official
+   * one, which has its own colors.
+   */
+  frameColor?: boolean;
 }
 
-/** The frame of a designer answer made valid, or `fallback`'s. */
 /** The same frame: its style, and its id for an official one. */
 const sameFrame = (a: DesignFrame, b: DesignFrame) =>
   a.style === b.style && (a.style !== "official" || a.id === b.id);
 
+/** The frame of a designer answer made valid, or `fallback`'s. */
 function cleanFrame(
   frame: DesignerOutput["frame"],
   fallback: DesignFrame,
@@ -787,16 +859,96 @@ function cleanFrame(
   } else {
     cleaned = { style: frame.style, ...labels };
   }
-  // The same frame as before keeps its accent and label size unless the
-  // answer sets them (the designer never sets the label size)
+  // The same frame as before keeps its colors and label size unless the
+  // answer sets them (the designer never sets the label size, and seldom
+  // the frame's color)
   const before = inherit?.frame;
   if (before && cleaned.style !== "none" && sameFrame(before, cleaned)) {
-    if (!cleaned.secondaryColor && before.secondaryColor) {
-      cleaned.secondaryColor = before.secondaryColor;
+    for (const key of ["color", "textColor", "secondaryColor"] as const) {
+      if (!cleaned[key] && before[key]) cleaned[key] = before[key];
     }
     if (before.fontScale !== undefined) cleaned.fontScale = before.fontScale;
   }
   return cleaned;
+}
+
+/** Whether `frame` is the frame `inherit` already has (same style and id). */
+const keptFrame = (frame: DesignFrame, inherit: DesignStyle | undefined) =>
+  Boolean(inherit && sameFrame(inherit.frame, frame));
+
+/**
+ * A new built-in frame the answer left without a color takes the eyes'
+ * color (the dots' when the answer gave the eyes none), and its label turns
+ * white or black when its color doesn't read on what it sits on (the frame,
+ * or the code's background for the frames that set it there). Gemini writes
+ * a frame's label and label color but almost never the frame's color: 2
+ * answers in 263 to the labelled-frame requests replayed on 21 Dec 2026,
+ * which left every banner black whatever colors the brief named. Frames
+ * that draw in colors of their own (gradient-border) keep them, and a frame
+ * the style already had keeps what it had (cleanFrame). A frame with a
+ * color keeps it, and its label is only checked where it sits on the code's
+ * background (readableOnBackground).
+ */
+export function withFrameColor(
+  frame: DesignFrame,
+  { bgColor, eyeColor }: Pick<DesignStyle, "bgColor" | "eyeColor">,
+): DesignFrame {
+  const builtIn = getBuiltInFrame(frame.style);
+  if (!builtIn) return frame;
+  const black = "#000000";
+  if (frame.color || builtIn.spec.colors.frame.toUpperCase() !== black) {
+    return builtIn.labelOn === "background"
+      ? readableOnBackground(frame, builtIn.style, bgColor)
+      : frame;
+  }
+  const color = eyeColor.toUpperCase();
+  const label = getFrameColors({
+    style: builtIn.style,
+    color,
+    ...(frame.textColor ? { textColor: frame.textColor } : {}),
+  })?.text;
+  const backdrop = builtIn.labelOn === "background" ? bgColor : color;
+  if (label && contrastRatio(label, backdrop) >= FRAME_TEXT_CONTRAST) {
+    // Black eyes: the frame's own black, left unset
+    return color === black ? frame : { ...frame, color };
+  }
+  return { ...frame, color, textColor: whiteOrBlack(backdrop) };
+}
+
+/** White or black, whichever reads better on `backdrop`. */
+const whiteOrBlack = (backdrop: string) =>
+  contrastRatio("#FFFFFF", backdrop) >= contrastRatio("#000000", backdrop)
+    ? "#FFFFFF"
+    : "#000000";
+
+/**
+ * `frame`, a built-in frame that sets its label on the code's background,
+ * with a label that reads there: its own label color (the frame's color)
+ * when the answer's doesn't, else white or black. The prompt asks for a
+ * label color that contrasts with the frame, and Gemini kept a white label
+ * on a navy border: white on the white background, no label to see (4 of
+ * 45 logo-and-label designs on 21 Dec 2026).
+ */
+function readableOnBackground(
+  frame: DesignFrame,
+  style: NonNullable<ReturnType<typeof getBuiltInFrame>>["style"],
+  bgColor: string,
+): DesignFrame {
+  if (!frame.text) return frame;
+  const color = frame.color ? { color: frame.color } : {};
+  const label = getFrameColors({
+    style,
+    ...color,
+    ...(frame.textColor ? { textColor: frame.textColor } : {}),
+  })?.text;
+  if (!label || contrastRatio(label, bgColor) >= FRAME_TEXT_CONTRAST) {
+    return frame;
+  }
+  const { textColor: _unread, ...rest } = frame;
+  const own = getFrameColors({ style, ...color })?.text;
+  return own && contrastRatio(own, bgColor) >= FRAME_TEXT_CONTRAST
+    ? rest
+    : { ...frame, textColor: whiteOrBlack(bgColor) };
 }
 
 /** A logo choice made valid: a choice, a brand slug, or `fallback`. */
@@ -867,14 +1019,19 @@ export function sanitizeDesignStyle(
     (DESIGN_FRAME_STYLES as readonly string[]).includes(raw.frame.style)
       ? raw.frame
       : (fallback.frame as DesignerOutput["frame"]);
+  const eyeColor = cleanHex(raw.eyeColor, fg);
+  const cleanedFrame = cleanFrame(frame, fallback.frame, options);
   return {
     ...cleanCore(core as Record<string, unknown>, fallback),
     bgColor: bg,
     fgColor: fg,
-    eyeColor: cleanHex(raw.eyeColor, fg),
+    eyeColor,
     dotColor: cleanHex(raw.dotColor, fg),
     ...(gradients && Object.keys(gradients).length > 0 ? { gradients } : {}),
-    frame: cleanFrame(frame, fallback.frame, options),
+    frame:
+      options.frameColor === false || keptFrame(cleanedFrame, options.inherit)
+        ? cleanedFrame
+        : withFrameColor(cleanedFrame, { bgColor: bg, eyeColor }),
     logo: cleanLogo(raw.logo, fallback.logo),
     ...cleanLooks(lookInput),
   } as DesignStyle;

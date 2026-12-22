@@ -2,6 +2,7 @@ import {
   assertLicensePublicKey,
   QRDX_LICENSE_PUBLIC_KEY,
 } from "@repo/auth/ee/license-public-key";
+import { SCENE_GENERATE_RELEASED } from "@repo/availability/releases";
 import {
   API_HOST,
   CANONICAL_HOST,
@@ -9,6 +10,7 @@ import {
   MCP_HOST,
 } from "@repo/config";
 import { OG_FONT_GLOB } from "@repo/design-system/og/font-files";
+import { LOCALE_INFO, TRANSLATED_LOCALES } from "@repo/i18n/config";
 import {
   docsOriginRedirects,
   docsZoneRewrites,
@@ -18,6 +20,7 @@ import {
   englishOnlyRedirects,
   englishRedirects,
   englishRewrites,
+  TRANSLATED_SEGMENT,
 } from "@repo/i18n/routing";
 import { config, withAnalyzer } from "@repo/next-config";
 import {
@@ -52,7 +55,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 import { env } from "@/env";
 import { DOCS_REDIRECTS } from "@/lib/docs-redirects";
 import mediaManifest from "@/lib/media-manifest.json";
-import { MOVED_PAGES } from "@/lib/moved-pages";
+import { MOVED_PAGES, MOVED_TRANSLATED_PAGES } from "@/lib/moved-pages";
 
 type Rewrites = Awaited<ReturnType<NonNullable<NextConfig["rewrites"]>>>;
 type RewritePhases = Required<Exclude<Rewrites, unknown[]>>;
@@ -263,6 +266,13 @@ const cspHeaders = cspEnabled
     ]
   : [];
 
+// QR Sekai's embed, the one page any site may frame: /sekai/embed and the
+// same page in the other languages (/es/sekai/embed), packages/i18n.
+const SCENES_EMBED = "sekai/embed";
+const EMBED_LANGUAGES = TRANSLATED_LOCALES.map(
+  (locale) => LOCALE_INFO[locale].segment,
+).join("|");
+
 // Builds that run once on a fixed memory budget and never reuse a cache:
 // Vercel (2 cores, 8 GB) and the Docker image build, whose build stage sets
 // QRDX_BUILD_WITHOUT_DATABASE (Dockerfile; lib/build-without-database.ts).
@@ -385,11 +395,13 @@ let nextConfig: NextConfig = {
         ],
       },
       // App pages can't be framed by other sites (clickjacking), except by
-      // PostHog's heatmap viewer. Hosted pages (/p), short links (/q) and the
-      // API stay frameable: owners may embed them. With the CSP on, its
-      // frame-ancestors carries the same rule (@repo/next-config/csp).
+      // PostHog's heatmap viewer. Hosted pages (/p), short links (/q), the API
+      // and QR Sekai's embed (/sekai/embed and /<lang>/sekai/embed, a scene
+      // for any site to frame; it has no account or form) stay frameable.
+      // With the CSP on, its frame-ancestors carries the same rule
+      // (@repo/next-config/csp).
       {
-        source: "/:path((?!p/|q/|api/).*)",
+        source: `/:path((?!p/|q/|api/|(?:(?:${EMBED_LANGUAGES})/)?${SCENES_EMBED}$).*)`,
         headers: [
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           ...(cspEnabled
@@ -419,6 +431,19 @@ let nextConfig: NextConfig = {
         ],
       },
       ...cspHeaders,
+      // The embed's policy, in every language: the app's, framable by any
+      // site (after the prerendered-page rule above, so this one wins for
+      // its path)
+      ...(cspEnabled
+        ? [`/${SCENES_EMBED}`, `/${TRANSLATED_SEGMENT}/${SCENES_EMBED}`].map(
+            (source) => ({
+              source,
+              headers: [
+                { key: cspHeader, value: appCsp(cspOptions, { embed: true }) },
+              ],
+            }),
+          )
+        : []),
       // The API and MCP hosts serve machine endpoints, never pages to index.
       ...[API_HOST, MCP_HOST].map((host) => ({
         source: "/:path*",
@@ -543,6 +568,13 @@ let nextConfig: NextConfig = {
         ...redirect,
         has: [{ type: "host" as const, value: `(?:${PLATFORM_HOSTS})` }],
       })),
+      // And their translated URLs, language kept: /es/playground/scenes → /es/sekai
+      ...MOVED_TRANSLATED_PAGES.map((redirect) => ({
+        source: `/${TRANSLATED_SEGMENT}${redirect.source}`,
+        destination: `/:locale${redirect.destination}`,
+        permanent: redirect.permanent,
+        has: [{ type: "host" as const, value: `(?:${PLATFORM_HOSTS})` }],
+      })),
       // English has one address: /en/pricing → /pricing (packages/i18n/routing.ts).
       ...englishRedirects(`(?:${PLATFORM_HOSTS})`),
       // No site here: the marketing pages are on qrdx.dev (siteElsewhere,
@@ -587,6 +619,19 @@ let nextConfig: NextConfig = {
         // The site's groups of pages, when SITE_ORIGIN is set (above): ahead
         // of this app's own copies of those pages too.
         ...siteZone,
+        // Generate's routes (app/api/scenes) until it's released
+        // (packages/availability/releases.ts): to a path nothing serves, so
+        // they answer exactly as a route that doesn't exist does, before
+        // their code loads. Each handler also answers 404 on its own
+        // (lib/scenes/release-gate.ts).
+        ...(SCENE_GENERATE_RELEASED
+          ? []
+          : [
+              {
+                source: "/api/scenes/:path*",
+                destination: "/api/not-released/scenes/:path*",
+              },
+            ]),
         // Community profiles live at /community/@handle; a folder named
         // @handle would be a parallel route slot, so they render from
         // app/(app)/(home)/community/u/[handle].

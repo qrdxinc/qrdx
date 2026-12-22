@@ -39,6 +39,10 @@
         "description": "Kod boleh imbas yang dilukis dalam karya seni",
         "short": "Kod dilukis dalam seni"
       },
+      "qrScenes": {
+        "description": "Babak 3D yang bertukar menjadi kod QR yang berfungsi",
+        "short": "Babak yang bertukar menjadi kod"
+      },
       "barcode": {
         "description": "EAN, UPC, Code 128 dan banyak lagi",
         "short": "EAN, UPC, Code 128"
@@ -304,6 +308,7 @@
       "playground": "Penjana kod QR",
       "dynamicCodes": "Kod QR dinamik",
       "aiArt": "Seni QR AI",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Tema AI",
       "barcode": "Kod bar",
       "bulk": "Penjana pukal",
@@ -488,6 +493,9 @@
         "formatTiff": "TIFF (imej, untuk cetakan)",
         "formatTiffCmyk": "CMYK TIFF (untuk cetakan)",
         "formatSvg": "SVG (vektor, untuk cetakan)",
+        "formatLabelSheetCmyk": "PDF CMYK (helaian label multi-up Avery / A4)",
+        "labelSheetPreset": "Grid helaian label",
+        "labelCutGrid": "Lukis garis grid potongan yang halus di sekeliling setiap label",
         "size": "Saiz {format}",
         "quietZone": "Tambah zon senyap {modules, number} modul (disyorkan untuk cetakan)",
         "empty": "Muat naik fail CSV untuk pratonton kod pertama.",
@@ -1582,70 +1590,892 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "Babak Kod QR 3D",
-    "metaDescription": "Tampal pautan, pilih babak 3D kecil dan pusingkan menghadap anda: bahagian-bahagiannya tersusun menjadi kod QR yang berfungsi untuk pautan anda. Percuma, tanpa akaun dan tiada apa-apa disimpan.",
-    "crumb": "Babak kod QR",
-    "title": "Babak kod QR 3D",
-    "intro1": "Tampal pautan dan pilih babak 3D kecil. Dari sudut condong, ia sebuah babak; pusingkan menghadap anda dan bahagian-bahagiannya tersusun menjadi kod QR yang berfungsi untuk pautan anda.",
-    "intro2": "Kongsikannya, atau muat turun gambar untuk disiarkan. Ia percuma, tanpa akaun dan tiada apa yang anda taip disimpan.",
-    "toolLabel": "Pembuat babak kod QR",
-    "howTitle": "Cara ia berfungsi",
-    "howSub": "Babak ini dibina daripada kod anda, jadi kod itu sentiasa ada: anda hanya melihatnya apabila babak menghadap anda.",
-    "steps": {
-      "linkTitle": "Tampal pautan",
-      "linkText": "Mana-mana pautan web yang bermula dengan https:// atau http://, sehingga {max, number} aksara. Ia dimasukkan ke dalam kod tepat seperti yang anda taip: tiada pautan pendek, tiada ubah hala.",
-      "sceneTitle": "Pilih babak",
-      "sceneText": "Setiap bahagian babak terletak pada satu jujukan petak gelap kod, dan permukaan tanah ialah petak cerahnya. Dinding, tingkap, tepi halaman dan reben berada di bahagian tepi.",
-      "turnTitle": "Pusingkan menghadap anda",
-      "turnText": "Klik atau ketik babak itu, tekan Space, atau seret merentasinya. Apabila dilihat dari depan, bahagian tepi hilang dan bahagian atas setiap komponen ialah kod itu, supaya kamera telefon dapat membacanya.",
-      "shareTitle": "Kongsi atau muat turun",
-      "shareText": "Pautan kongsi menyimpan pautan anda selepas # pada alamat, bahagian yang tidak pernah dihantar oleh pelayar ke pelayan, jadi ia kekal dalam pelayar. Tiada apa-apa disimpan dan tiada akaun diperlukan."
-    },
-    "facts": {
-      "static": "Kod statik biasa untuk pautan anda, tepat seperti yang ditaip",
-      "stored": "Tiada apa-apa disimpan dan tiada akaun diperlukan",
-      "hash": "Pautan kongsi menyimpan pautan anda selepas #, jadi ia kekal dalam pelayar"
-    },
-    "faqTitle": "Soalan lazim babak kod QR",
-    "faq": {
-      "scanQuestion": "Adakah kod dalam babak itu benar-benar boleh diimbas?",
-      "scanAnswer": "Ya, apabila babak menghadap anda. Bahagian atas komponennya tepat sama dengan petak gelap kod, jadi kamera telefon boleh membacanya daripada skrin atau gambar yang anda muat turun semasa ia menghadap anda. Dari sudut condong, ia sebuah babak, bukan kod.",
-      "privateQuestion": "Adakah pautan saya disimpan atau dihantar ke mana-mana?",
-      "privateAnswer": "Tidak. Babak ini dilukis dalam pelayar anda, dan pautan anda tidak dihantar kepada QRdx atau disimpan. Pautan kongsi membawanya selepas # pada alamat, bahagian yang tidak pernah dihantar oleh pelayar ke pelayan.",
-      "codeQuestion": "Apa yang disimpan dalam kod?",
-      "codeAnswer": "Pautan anda tepat seperti yang anda taip: tiada pautan pendek, tiada ubah hala dan tiada penjejakan. Ia kod statik, jadi ia terus berfungsi selagi pautan itu berfungsi, dan imbasannya tidak dikira.",
-      "changeQuestion": "Bolehkah saya tukar pautan kemudian?",
-      "changeAnswer": "Tidak. Pautan berada dalam kod itu sendiri, jadi pautan baharu bermaksud babak baharu. Untuk menukar destinasi kod selepas dikongsi, gunakan kod QR dinamik, yang memerlukan akaun QRdx.",
-      "downloadQuestion": "Apa yang boleh dimuat turun?",
-      "downloadAnswer": "Babak seperti yang dipaparkan pada skrin, sebagai PNG {size, number} × {size, number} piksel, serta kod biasa untuk pautan yang sama sebagai PNG atau SVG. Putarkan babak itu menghadap anda sebelum memuat turun gambar jika ia perlu diimbas.",
-      "linksQuestion": "Pautan apakah yang boleh saya guna?",
-      "linksAnswer": "Pautan web yang bermula dengan https:// atau http://, sehingga {max, number} aksara. Pautan yang lebih panjang menghasilkan kod yang lebih padat dengan bahagian yang lebih kecil, lalu lebih sukar dibaca sebagai babak.",
-      "webglQuestion": "Mengapa saya tidak nampak babak itu?",
-      "webglAnswer": "Babak dilukis menggunakan WebGL, yang dimatikan pada sesetengah pelayar dan peranti. Tanpanya, halaman ini memaparkan kod biasa anda dan gambar pegun babak yang dilukis untuk {host}."
-    },
+    "metaTitle": "QR Sekai: Babak Kod QR 3D",
+    "metaDescription": "Tampal pautan dan pilih babak 3D. Pusingkannya menghadap anda dan ia tersusun menjadi kod QR yang berfungsi untuk pautan anda. Percuma, tanpa akaun, dan tiada apa-apa disimpan.",
+    "title": "QR Sekai",
     "scenes": {
-      "rooftops": {
-        "name": "Bumbung",
-        "line": "Sebuah kampung di bawah salji; bumbung batu sabak itulah kodnya."
+      "village": {
+        "name": "Kampung bukit",
+        "line": "Sebuah kampung bukit. Dari atas, ia kod biasa: petak di sekeliling puncak bukit berwarna bumbung rumah, selebihnya dalam warna hijau padang rumput. Dari sudut condong, petak-petak itu memucat menjadi warna batu dan sebuah bukit hijau berdiri di atasnya, dengan laluan berliku naik ke beberapa buah rumah berplaster beratap genting, dengan pokok bulat dan pokok fir kecil di celah-celahnya, setiap daun terbit daripada petaknya sendiri, rumput dan bunga di kakinya serta asap naik dari serombong. Apabila ia berpusing, bukit dan rumah-rumah itu terlipat ke dalam kod dan setiap daun mendarat pada petaknya."
       },
-      "towers": {
-        "name": "Menara",
-        "line": "Sebuah blok bandar pada waktu petang; bumbung menara itulah kodnya."
+      "cake": {
+        "name": "Kek perayaan",
+        "line": "Sebiji kek perayaan. Dari atas, ia kod biasa: petak di bawah kek berwarna pekat aising, selebihnya berbeza satu seri. Dari sudut condong, petak-petak itu memucat menjadi warna batu dan sehelai alas berpetak terbentang di atasnya dengan pelantar kek putih di tengah: tiga tingkat bulat, masing-masing lebih sempit, beraising dan bersalut kilat dengan titisan, tepi paip di kaki setiap tingkat, bunga krim di sekeliling tepi atas setiap tingkat dan beri ditimbun di puncak, sebiji kek cawan dalam setiap mata pencari, serta makaron, strawberi, beri dan daun pudina di atas alas. Apabila ia berpusing, alas, pelantar dan tingkat-tingkat itu terlipat ke dalam kod dan setiap bunga krim, beri dan makaron mendarat pada petaknya."
       },
-      "books": {
-        "name": "Buku",
-        "line": "Timbunan buku di atas meja bacaan; kulit bukunya ialah kodnya."
+      "flowers": {
+        "name": "Taman bunga",
+        "line": "Sebuah taman bunga. Dari atas, ia kod biasa: petak setiap batas berwarna pekat bunganya, pagar hidup dan rumput dalam warna hijau tua. Dari sudut condong, petak-petak itu memucat menjadi turapan dan taman itu berdiri di atasnya: batas dalam melengkung di belakang, penuh dengan julang tinggi hollyhock, delphinium dan foxglove, batas bulat dengan pokok mawar tegak di tengah, sebatang mawar tegak yang lebih kecil di kiri dan kanan turapan terbuka di hadapan, pagar hidup rendah yang dicantas, rumput di sudut-sudut dan rama-rama di udara, setiap bunga terbit daripada petaknya sendiri. Ros, lilac atau matahari terbenam."
       },
-      "gifts": {
-        "name": "Hadiah",
-        "line": "Kotak berbalut di atas kertas putih; penutupnya ialah kodnya."
+      "lighthouse": {
+        "name": "Pulau rumah api",
+        "line": "Sebuah rumah api di pulau kecil berbatu. Dari atas, ia kod biasa: petak di bawah pulau kecil itu dalam warna batu dan lumut, petak laut dalam biru tua. Dari sudut condong, petak-petak itu memucat menjadi warna batu di bawah laut yang bergerak perlahan, dan sebuah rumah api berjalur berdiri di pulau kecil berumput dengan semak berdaun, sea thrift, pondok penjaga dan batu-batan di sekeliling pantainya, jeti kayu dengan sebuah bot layar kecil di hujungnya, dan pelampung di atas air, dengan satu dalam setiap dua mata pencari. Dengan gerakan dihidupkan, cahayanya berputar perlahan, burung camar berlegar dan bot terumbang-ambing. Apabila ia berpusing, laut pudar, pulau kecil itu terlipat ke dalam kod dan setiap pelampung, semak dan bunga mendarat pada petaknya. Jalur merah, teal atau karang."
+      },
+      "samosa": {
+        "name": "Pinggan samosa",
+        "line": "Sebuah dulang samosa. Dari atas, ia kod biasa: petak di bawah samosa berwarna perang keemasan pekat, selebihnya dalam warna dulang. Dari sudut condong, petak-petak itu memucat menjadi warna batu dan sebuah dulang logam berdiri di atasnya dengan empat samosa keemasan yang berkerepek di atas sehelai daun pisang, dua daripadanya dipatahkan untuk menunjukkan kentang dan kacang pea, mangkuk chutney hijau dan asam jawa dalam dua mata pencari, cincin bawang yang dihiris, cili hijau dan ketumbar di sekelilingnya, serta sedikit wap naik. Apabila ia berpusing, dulang dan samosa itu terlipat ke dalam kod dan setiap cincin, cili dan daun mendarat pada petaknya."
+      },
+      "pizza": {
+        "name": "Piza",
+        "line": "Sebiji piza di atas papan di kaunter restoran piza, dengan ketuhar kayu api yang bercahaya di belakangnya. Bahagian atasnya ialah kod itu, dan semuanya piza: petak gelap ialah sos tomato dengan hirisan pepperoni, cincin zaitun hitam, daun selasih, sosej, lada dan bawang merah di atasnya, manakala petak cerah ialah mozzarella cair dengan gelembung keperangan, hirisan cendawan, cincin bawang, mozzarella segar dan titisan minyak. Setiap mata pengesan ialah petak pepperoni bertindih mengelilingi cincin mozzarella, dengan longgokan zaitun hitam atau timbunan pepperoni di tengahnya; barisan cincin zaitun menghubungkannya, dan roset pepperoni menandakan petak-petak kecil. Di sekeliling kod, piza itu bersambung dengan lebih banyak topping hingga ke kerak emas yang kembang, hangus di beberapa tempat, dengan wap naik daripadanya. Di sekelilingnya di atas kaunter terdapat sebuah peti tomato dan tomato bertangkai, seketul keju, semangkuk zaitun, guni tepung dengan senduknya, sepasu selasih, serpihan cili, pemotong piza dan kayu api, diterangi api ketuhar dan sebuah tingkap. Semasa ia berputar, pandangan naik sehingga memandang terus ke bawah pada kod. Cahaya siang, waktu keemasan atau malam; warna tomato, selasih atau truffle; latar belakang memilih kaunter, papan dan dinding."
+      },
+      "diwali": {
+        "name": "Pelita Diwali",
+        "line": "Sebuah dataran bandar yang diterangi untuk Diwali. Bahagian atasnya ialah kod: petak gelap ialah lantai halaman yang pekat dengan pelita tanah liat, tanglung, mangkuk gangsa berisi pelita di atas air, pokok semak, pasu pokok renek dan rumah beratap gelap, petak cerah ialah lantai batu pasir pucat dengan rangoli pucat, rumah pucat, gerai manisan dan pinggan manisan. Setiap mata pencari ialah sebuah haveli yang diterangi tingkap demi tingkap di sekeliling halaman pucat, di bawah kubah kecil dan sebuah astaka berkubah; tanglung dan dinding rendah berderet pelita menghubungkannya, dan bulatan pelita mengelilingi pelita bertingkat dalam petak kecil. Di sekeliling dataran itu, bandar lama bersambung ke atas bukit: lorong berliku, rumah bertingkap melengkung, balkoni, teres bumbung, tangki air dan sesekali astaka berkubah, kalungan marigold di atas pintu, tanglung kertas, rangoli di hadapan pintu dan untaian lampu merentas jalan. Pada waktu malam tanglung naik dari bumbung dan bunga api meletup jauh di belakangnya. Apabila ia berpusing, pandangan naik sehingga memandang terus ke bawah pada kod. Cahaya malam, siang atau waktu keemasan; warna kumkum, merak (bandar biru) atau marigold (bandar keemasan)."
+      },
+      "bengaluru": {
+        "name": "Bengaluru",
+        "line": "Sebuah taman formal dilihat dari atas, dilukis dengan petak kod itu sendiri dalam satu keluarga warna, petak cerahnya ialah rumputnya, dengan rumah kaca merentasi bahagian tengah di bawah sebuah kubah, empat batas bunga melengkung dan laluan bulat mengelilinginya, serta pokok berbunga di taman luar; dari sudut condong, rumah kaca itu berdiri sebagai dewan kaca dan pokok-pokok pada batangnya."
+      },
+      "backwaters": {
+        "name": "Air bertakung Kerala",
+        "line": "Air bertakung Kerala. Dari atas, ia kod biasa: petak di bawah terusan berwarna air, selebihnya dalam warna hijau tebing. Dari sudut condong, petak-petak itu memucat menjadi warna batu dan sebuah terusan mengalir di antara dua tebing hijau yang tinggi: sebuah bot rumah panjang di bawah bumbung anyaman dengan sebuah kanu di sebelahnya, daun teratai dan beberapa kuntum bunga teratai di tepi tebing, pokok kelapa condong ke atas air, serta sebuah rumah beratap genting, pokok pisang dan pokok berdaun di tebing seberang. Dengan gerakan dihidupkan, air beriak dan pokok palma bergoyang. Apabila ia berpusing, pokok palma mengecil ke kakinya, tebing terlipat dan setiap daun mendarat pada petaknya. Teal monsun, biru lagun atau hijau padi."
+      },
+      "bonsai": {
+        "name": "Bonsai",
+        "line": "Sebuah bonsai tua yang lebar dalam pasu berglazur yang cetek. Dari atas, ia kod biasa: petak di bawah pasu dan dedaunan berwarna dedaunan, selebihnya berwarna lumut. Dari sudut condong, petak-petak itu memucat menjadi turapan dan pasu itu berdiri di atasnya, dengan lumut pada tanahnya dan batang berbonggol condong keluar daripadanya, dahannya menyangga lapisan daun yang rata, setiap daun terbit daripada petaknya sendiri. Juniper, maple merah atau pokok berbunga."
+      },
+      "biryani": {
+        "name": "Biryani",
+        "line": "Biryani di atas tikar anyaman. Dari atas terus ia kod biasa: petak di bawah periuk berwarna perang masala yang pekat, selebihnya berbeza sedikit warnanya. Dari sudut condong, petak memucat menjadi warna batu dan tikar terletak di atasnya dengan sebuah handi di tengah, nasinya ditimbun melebihi bibir dengan jalur safron dan bawang goreng, potongan ayam, separuh telur dan daun pudina di atas, penutupnya tersandar di sebelah, raita dan salan di mata pencari sisi, serta cincin bawang, cili hijau, kayu manis dan daun salam di atas tikar, dengan sedikit wap naik dari nasi. Ketika ia berputar, tikar dan periuk terlipat ke dalam kod dan setiap keping terletak pada petaknya."
+      },
+      "dosa": {
+        "name": "Masala dosa",
+        "line": "Masala dosa di atas papan kayu. Dari atas terus ia kod biasa: petak di sepanjang dosa berwarna perang keemasan yang pekat, selebihnya berbeza sedikit warnanya. Dari sudut condong, petak memucat menjadi warna batu dan papan berdiri di atasnya bersama sehelai besar daun pisang, sebiji dosa emas yang panjang digulung melintasinya dengan kentang kelihatan di hujungnya, dua vada, sambar dalam mangkuk keluli di mata pencari belakang, chutney tomato dan kelapa di mata pencari sisi, segelas kopi tapis dalam dabara, serta daun kari dan cili merah kering di atas daun, dengan sedikit wap naik. Ketika ia berputar, papan, daun dan dosa terlipat ke dalam kod dan setiap daun serta cili terletak pada petaknya."
+      },
+      "chai": {
+        "name": "Chai",
+        "line": "Chai di atas papan kayu. Dari atas terus ia kod biasa: petak di bawah peralatan teh berwarna perang chai yang pekat, selebihnya berwarna kayu papan itu. Dari sudut condong, petak memucat menjadi warna batu dan papan berdiri di atasnya dengan dulang logam bulat di tengah yang memuatkan sebuah cerek kecil, dua kulhad tanah liat berisi chai dan sepinggan biskut bulat, sebuah kulhad di setiap mata pencari sisi, serta buah pelaga, kayu manis, ketul gula, biskut dan daun teh di atas papan, dengan sedikit wap naik dari chai. Ketika ia berputar, papan dan peralatan teh terlipat ke dalam kod dan setiap biskut, buah pelaga dan daun terletak pada petaknya."
+      },
+      "burger": {
+        "name": "Burger",
+        "line": "Burger di atas papan kayu. Dari atas terus ia kod biasa: petak di bawah burger dan kentang goreng berwarna perang bakar yang pekat, selebihnya berbeza sedikit warnanya. Dari sudut condong, petak memucat menjadi warna batu dan papan berdiri di atasnya dengan sebiji burger tinggi di tengah (roti bun yang dibakar, patty yang dibakar garing, sekeping keju terjuntai di atasnya, tomato, daun salad beralun dan roti bun atas bertabur bijan), secawan kentang goreng di sebelahnya, mustard dan sos tomato di mata pencari sisi serta sos pencicah di mata pencari belakang, dan kentang goreng, jeruk timun, cincin bawang, tomato ceri dan daun salad di atas papan. Ketika ia berputar, papan dan burger terlipat ke dalam kod dan setiap batang kentang goreng dan keping terletak pada petaknya."
+      },
+      "ramen": {
+        "name": "Ramen",
+        "line": "Semangkuk ramen di atas papan kayu. Dari atas terus ia kod biasa: petak di bawah mangkuk berwarna perang kuah yang pekat, selebihnya berbeza sedikit warnanya. Dari sudut condong, petak memucat menjadi warna batu dan papan berdiri di atasnya dengan mangkuk dalam di tengah: kuah dengan timbunan mi, separuh telur separuh masak, hirisan daging babi dan kek ikan, daun bawang dan sayur hijau, dua helai rumpai laut di belakang bibir mangkuk dan penyepit melintanginya, secawan teh hijau dan sepinggan kecil kicap di mata pencari sisi, sebuah sudu seramik, dan sepinggan gyoza, dengan sedikit wap naik dari kuah. Ketika ia berputar, papan dan mangkuk terlipat ke dalam kod dan setiap topping terletak pada petaknya."
+      },
+      "sweets": {
+        "name": "Thali manisan",
+        "line": "Sebuah thali manisan India di atas kain bercetak. Dari atas terus ia kod biasa: petak di bawah thali sedikit lebih cerah dan hangat daripada yang lain. Dari sudut condong, petak memucat menjadi warna batu dan kain terletak di atasnya dengan sebuah thali logam yang memuatkan piramid laddoo, barfi berbentuk berlian dengan daun perak, timbunan lingkaran jalebi dan beberapa peda; gulab jamun dan rasgulla dalam mangkuk kecil di mata pencari sisi dan pistachio cincang di mata pencari belakang, serta kuntum dan daun marigold di atas kain. Ketika ia berputar, kain dan thali terlipat ke dalam kod dan setiap manisan dan bunga terletak pada petaknya."
+      },
+      "holi": {
+        "name": "Warna Holi",
+        "line": "Warna Holi di atas halaman berturap. Dari atas ia kod biasa: petak di bawah pinggan berwarna pekat tema itu, selebihnya berbeza sedikit warnanya. Dari sudut condong, petak memucat menjadi turapan yang terpercik warna yang dilempar, dan sebuah pinggan tembaga lebar berdiri di atasnya, penuh ditimbun serbuk merah jambu, kuning, hijau, biru, jingga dan ungu, dengan mangkuk tanah liat berisi serbuk di dua mata pencari, sebuah pistol air tembaga di mata pencari ketiga, belon air serta kelopak mawar dan marigold di atas lantai. Apabila gerakan dihidupkan, kepulan warna yang lembut naik dari timbunan itu. Merah jambu gulal, kuning mentari atau teal."
+      },
+      "eid": {
+        "name": "Tanglung Eid",
+        "line": "Meja Eid yang dihidangkan di celah tanglung yang bercahaya. Dari atas ia kod biasa: petak di bawah meja berwarna pekat tema itu, selebihnya berbeza sedikit warnanya. Dari sudut condong, petak memucat menjadi turapan dengan permaidani bercorak di atasnya, dan di atas permaidani itu sebuah meja rendah berpermukaan dulang tembaga memuatkan sepinggan kurma, sepinggan manisan kecil, mangkuk sheer khurma dan sebuah teko kopi, dengan kusyen lantai di sisinya. Tanglung tembaga tinggi dengan bulan sabit terukir pada kacanya berdiri di mata pencari sisi, masing-masing dengan dua tanglung kecil di kakinya, seutas tali di antaranya membawa tanglung kecil dan lampu bintang, tanglung kecil berlubang bintang mengelilingi permaidani, dan cawan menanti di atas dulang di mata pencari belakang. Apabila gerakan dihidupkan, tanglung bercahaya dan lampu berayun. Nilam, pirus atau kecubung."
+      },
+      "pongal": {
+        "name": "Periuk Pongal",
+        "line": "Periuk Pongal yang menggelegak melimpah di halaman berturap. Dari atas ia kod biasa: petak di sekeliling periuk berwarna pekat tema itu, selebihnya berbeza sedikit warnanya. Dari sudut condong, petak memucat menjadi turapan dengan kolam yang dilukis menggunakan tepung beras mengelilingi periuk tanah liat di atas tiga batu tungku di atas api kecil, buih melimpah menuruni sisinya dan daun kunyit diikat di lehernya. Berkas tebu ungu berdiri di dua mata pencari, marigold mengelilingi kolam, dan di hadapan sehelai daun pisang memuatkan pongal manis, dengan kelapa dan potongan tebu di sebelahnya. Apabila gerakan dihidupkan, api menyala-nyala dan wap naik. Terakota, kunyit atau hijau daun."
+      },
+      "onam": {
+        "name": "Hamparan bunga Onam",
+        "line": "Sebuah pookalam, hamparan bunga yang disusun untuk Onam. Dari atas ia kod biasa: di dalam hamparan itu setiap petak mengambil warna pekat bagi bulatan bunga tempat ia terletak, selebihnya berwarna latar. Dari sudut condong, petak memucat menjadi turapan dan hamparan itu ialah busut rendah kuntum bunga, bulatan demi bulatan: marigold mengelilingi sebuah pelita tembaga yang tinggi dengan lima nyalaan kecil, kemudian bintang bunga putih, merah, ungu dan tepi daun berkelok, setiap bunga timbul daripada petaknya sendiri. Pokok pisang berdiri di satu sudut, marigold dijalin mengelilingi dua sudut yang lain, bunga yang bertaburan terletak di atas turapan dan sesekali sehelai kelopak melayang jatuh. Marigold, merah chethi atau ungu vadamalli."
+      },
+      "lunar": {
+        "name": "Tahun Baharu Lunar",
+        "line": "Meja Tahun Baru Cina di bawah tanglung kertas. Dari atas, ia kod biasa: petak di bawah meja dalam warna pekat gaya itu, selebihnya berbeza satu rona. Dari sudut condong, petak-petak itu memucat menjadi turapan dengan permaidani merah bulat bercorak syiling emas dan awan, dan di atasnya sebuah meja lak merah dengan pengukus buluh berisi ladu, sepinggan limau mandarin, teko dan sampul merah. Dua pokok plum berbunga berdiri di mata pencari sisi dengan untaian mercun tergantung padanya, tanglung merah besar tergantung pada tali di antara keduanya, semangkuk limau mandarin dan jongkong emas terletak di mata pencari belakang, dan tanglung kecil, sampul, oren serta jongkong bertaburan. Apabila gerakan dihidupkan, tanglung bersinar dan bergoyang, dan kelopak bunga gugur perlahan-lahan. Merah tua, ambar atau jed."
+      },
+      "halloween": {
+        "name": "Labu Halloween",
+        "line": "Ladang labu pada malam Halloween. Dari atas, ia kod biasa: petak di bawah ladang dalam warna pekat gaya itu, selebihnya berbeza satu rona. Dari sudut condong, petak-petak itu memucat menjadi turapan dengan petak tanah gelap dan jerami di atasnya, dan di dalamnya satu labu besar di tengah labu pelbagai saiz berwarna oren, krim dan hijau, tanpa muka, dengan pokok menjalar yang berlingkar dan daun lebar di celah-celahnya. Seikat jagung kering berdiri di satu mata pencari sisi, seberkas jerami dengan lilin dan sebiji labu di sisi satu lagi, dan sebuah kuali hitam berisi ramuan hijau di mata pencari belakang dengan labu kecil di sekelilingnya. Lilin ungu, hitam, oren dan krim menyala di tepi ladang dan daun musim luruh bertaburan. Apabila gerakan dihidupkan, nyalaan api berkelip, ramuan berwap, beberapa ekor kelawar terbang melintas dan daun berguguran. Labu, tengah malam atau lumut."
+      },
+      "wedding": {
+        "name": "Mandap perkahwinan",
+        "line": "Sebuah mandap perkahwinan yang dihiasi bunga. Dari atas, ia kod biasa: petak di bawah kanopi dalam warna pekat gaya itu, selebihnya berbeza satu rona. Dari sudut condong, petak-petak itu memucat menjadi turapan dengan permaidani bercorak di atasnya, dan di atasnya berdiri sebuah mandap: kanopi kain pada empat tiang loyang yang dililit bunga marigold, untaian marigold menuruni bucunya, jalur bergerigi berhias daun mangga di sekeliling tepinya, hiasan marigold dan melur di sepanjang sisinya dengan untaian yang berjuntai, dan sepohon pisang muda diikat pada setiap tiang. Di bawahnya dua tempat duduk berkusyen menanti di belakang dulang loyang berisi dua kalungan bunga. Sebuah pelita loyang yang tinggi menyala di satu mata pencari sisi, kotak hadiah berdiri di sisi satu lagi, talam loyang penuh marigold terletak di mata pencari belakang, pelita loyang kecil mengelilingi permaidani, dan kelopak ros serta marigold bertaburan. Apabila gerakan dihidupkan, nyalaan api berkelip dan kelopak ros berguguran. Ros, marigold, atau gading dan emas."
+      },
+      "balloons": {
+        "name": "Belon parti",
+        "line": "Belon parti di atas longgokan hadiah. Dari atas lurus, ia kod biasa: petak di sekeliling hadiah dalam warna pekat gaya itu, petak rumput dalam hijau tua. Dari sudut condong, petak-petak itu memucat menjadi batu di bawah rumput lembut yang dihiasi rumput tinggi di tepinya, dan longgokan hadiah berbalut dengan reben dan pita berdiri di tengah dengan seikat besar belon berkilat terikat padanya, dengan ikatan kecil belon terikat pada hadiah di dua mata pencari, lebih banyak hadiah di yang ketiga, serta konfeti dan bunga di atas rumput. Apabila gerakan dihidupkan, belon terumbang-ambing perlahan pada reben masing-masing. Semasa ia berputar, belon tenggelam ke dalam hadiah, rumput dan hadiah terlipat ke dalam kod dan setiap keping konfeti jatuh ke petaknya. Warna gula-gula, lautan atau sitrus."
+      },
+      "monsoon": {
+        "name": "Monsun",
+        "line": "Pokok hujan pada musim monsun. Dari atas, ia kod biasa: petak di bawah silara dalam hijau basah yang pekat, selebihnya dalam warna tanah basah. Dari sudut condong, petak-petak itu memucat menjadi turapan basah dan pokok itu berdiri di atasnya: silara lebar, rendah dan seperti payung daripada daun kecil gelap pada batang gelap, setiap daun tumbuh dari petaknya sendiri, pokok pisang di bawah sisinya yang terbuka, rumput subur di sepanjang tepi dan lopak di atas turapan dengan sebuah bot kertas di salah satunya. Hujan turun, riak merebak pada lopak dan kabus nipis berlalu. Hijau hujan, zamrud atau batu loh."
+      },
+      "beach": {
+        "name": "Pantai musim panas",
+        "line": "Pantai musim panas di tepi laut yang tenang. Dari atas lurus, ia kod biasa: petak di bawah pasir dalam warna pekat gaya itu, petak laut dalam biru tua. Dari sudut condong, pasir lembut menutupinya, naik menjadi bukit pasir berumput di sepanjang dua tepi dan menurun ke air di sepanjang tepi ketiga: sebuah payung belang condong di atas tuala belang dengan kerusi geladak di sebelahnya, istana pasir dengan empat menara baldi dan sebuah kubu berdiri dalam parit kecilnya dengan baldi dan penyodok di sisinya, sekeping papan luncur oren tertancap di pasir, bola pantai terletak di tepi tuala, jejak kaki menuju ke atas dari air dan dua pokok palma condong dari bukit pasir. Kulit kerang dan bintang laut menghiasi pasir, semak, tumbuhan berduri, rumput dan bunga menutupi bukit pasir, sebiji bola pantai terletak di mata pencari pada bukit pasir dan sebuah gelang renang terapung di setiap satu daripada dua mata pencari di laut. Apabila gerakan dihidupkan, ombak bergulung, buih menyusur naik ke pasir dan kembali, pokok palma bergoyang dan burung camar berpusing di atas air. Semasa ia berputar, laut memudar, pantai terlipat ke dalam kod dan setiap kulit kerang, bintang laut, bola, gelang, daun dan bunga jatuh ke petaknya. Warna lagun, karang atau laut dalam."
+      },
+      "sunflower": {
+        "name": "Ladang bunga matahari",
+        "line": "Ladang bunga matahari yang tinggi. Dari atas lurus, ia kod biasa dalam warna pekat gaya itu. Dari sudut condong, ladang itu menjulang di atasnya: barisan bunga matahari pada batang hijau dengan daun lebar yang terkulai, kepala besarnya, bulatan kelopak mengelilingi cakera perang berbiji berpilin, menghadap anda dan lebih tinggi di belakang, di atas tanah gelap berbaris dengan rumput di celahnya. Pagar desa memanjang di sepanjang dua tepi hadapan dengan bunga liar di dalam rumput, sarang lebah jerami berdiri di satu mata pencari dan semak berdaun memenuhi dua yang lain. Apabila gerakan dihidupkan, kepala bunga berpusing sedikit dan lebah berdengung di atas ladang. Semasa ia berputar, ladang terlipat ke dalam kod dan setiap daun, bunga serta sarang lebah jatuh ke petak masing-masing. Warna padang rumput, emas atau langit."
+      },
+      "lotus": {
+        "name": "Kolam teratai",
+        "line": "Kolam teratai yang tenang. Dari atas lurus, ia kod biasa dalam warna pekat gaya itu. Dari sudut condong, kolam itu terbentang di atasnya, dikelilingi tebing berumput yang melebar menjadi hamparan buluh di sepanjang dua tepi jauh: bunga teratai mekar di atas tangkai tinggi, pucat di pangkal dan berwarna di hujung mengelilingi kepala biji kuning, dengan beberapa kuntum belum mekar, daun leper lebar dan daun bulat yang menjulang dari air, seekor katak duduk di atas daun dan ikan koi berenang tepat di bawah permukaan. Rumput lembu, batu berlumut, semak, rumput dan bunga liar menghiasi tebing, daun teratai yang lebih kecil terapung di atas petak, sebahagiannya berbunga, dan sekuntum teratai mekar terapung di atas daun di setiap mata pencari. Apabila gerakan dihidupkan, air beriak, ikan koi berenang dan pepatung menyambar di atas kolam. Semasa ia berputar, air memudar, tebing dan tumbuhan terlipat ke dalam kod dan setiap daun teratai jatuh ke petaknya. Warna teal, jed atau senja."
+      },
+      "cactus": {
+        "name": "Taman kaktus",
+        "line": "Sebuah mangkuk terakota lebar berisi kaktus di atas turapan berpasir. Dari atas, ia kod biasa: petak di dalam mangkuk dalam hijau pekat kaktus, yang di bawah bibirnya dalam warna mangkuk, selebihnya dalam perang pekat pasir. Dari sudut condong, petak-petak itu memucat menjadi turapan berwarna pasir dan mangkuk itu berdiri di atasnya: sebatang tiang beralur yang tinggi dengan dua lengan, satu lagi yang lebih pendek di sebelahnya, kaktus tong bulat bermahkotakan bunga dan kaktus pir berduri berpelepah leper dengan bunga pada pelepah atasnya, batu kerikil di atas batu kecil, roset kecil dan rumput kering di sekelilingnya. Gurun, sage atau matahari terbenam."
+      },
+      "banyan": {
+        "name": "Beringin",
+        "line": "Sebatang pokok beringin yang besar. Dari atas ia kod biasa: petak di bawah tajuknya berwarna daun, selebihnya berwarna tanah. Apabila dilihat dari sudut, petak-petak itu memucat menjadi turapan dan pokok itu berdiri di atasnya: tajuk yang sangat lebar dan rendah dengan daun-daun lebar pada batang yang tebal, akar udara yang halus berjuntai daripadanya dalam lengkung lembut, sebahagiannya sampai ke tanah sebagai batang baharu, setiap daun terangkat daripada petaknya sendiri."
+      },
+      "rajasthan": {
+        "name": "Kubu bukit Rajasthan",
+        "line": "Sebuah kubu bukit Rajasthan rekaan. Dari atas lurus ia kod biasa: petak di bawah bukit berwarna batu kubu, selebihnya berwarna umber padang pasir. Apabila dilihat dari sudut, petak-petak itu memucat menjadi batu di bawah pasir beralun ditiup angin, dan sebuah bukit berbatu naik dalam dua tingkat: dinding batu pasir keemasan mengelilingi puncaknya dengan kubu bulat, merlon berlengkung dan sebuah rumah pintu pagar, anak tangga turun dari pintu pagar, dan sebuah istana berdiri di dalamnya dengan barisan tingkap kecil, balkoni dan kiosk berkubah. Sebuah tangki air bertangga terletak di kaki bukit, unta berkain pelana merah berjalan lalu, dan pokok berduri, semak serta batu berdiri di atas pasir. Apabila ia berputar, unta mengecil ke dalam kakinya, bukit dan kubu terlipat ke bawah dan setiap semak, batu dan daun mendarat pada petaknya. Batu pasir, batu mawar, atau dengan istana bercat biru."
+      },
+      "kashmir": {
+        "name": "Pokok chinar Kashmir",
+        "line": "Dua pokok chinar tua pada musim luruh. Dari atas ia kod biasa: petak di bawah tajuk berwarna daun, selebihnya berwarna tanah. Apabila dilihat dari sudut, petak-petak itu memucat menjadi turapan dan pokok-pokok itu berdiri di atasnya bersebelahan: tajuk berkubah lebar daripada daun lima cuping pada batang pucat berbelang, turapan berhamparan daun gugur, rumput di sepanjang tepi dan sesekali sehelai daun melayang turun, setiap daun pada tajuk terangkat daripada petaknya sendiri. Kunyit, merah fajar yang pekat, atau hijau musim panas."
+      },
+      "goa": {
+        "name": "Pantai Goa",
+        "line": "Sebuah pantai Goa. Dari atas lurus ia kod biasa: petak di bawah laut berwarna laut, selebihnya berwarna perang pasir. Apabila dilihat dari sudut, petak-petak itu memucat menjadi batu, pasir pucat terbentang di belakang dan laut di depan, dengan garis ombak putih melengkung dan air cetek yang lebih pucat di antaranya. Sebuah bot nelayan kayu dengan pelampung penyeimbangnya terletak di air cetek, sebuah kanu kecil terapung lebih jauh ke tengah dan batu gelap berdiri di sebelah kanan; di atas pasir ada sebuah pondok beratap rumbia, payung berjalur di atas dua kerusi malas dan pokok kelapa condong ke arah air, dengan kulit kerang di tepi air dan rumput pantai di belakang. Dengan gerakan, riak laut beralun, ombak membasuh naik dan surut, satu gelombang bergulung masuk dan pokok kelapa bergoyang. Apabila ia berputar, pokok kelapa dan payung mengecil ke dalam kakinya, pantai, pondok dan bot terlipat ke bawah dan setiap kulit kerang, batu dan rumpun mendarat pada petaknya. Biru laut, lagun, atau hijau kelapa."
+      },
+      "gujarat": {
+        "name": "Perigi bertangga Gujarat",
+        "line": "Sebuah perigi bertangga Gujarat. Dari atas lurus ia kod biasa: petak di atas perigi berwarna batunya, selebihnya berwarna hijau ladang. Apabila dilihat dari sudut, petak-petak itu memucat menjadi batu di bawah ladang berumput yang ditinggikan, dan perigi itu dipotong ke dalamnya, petak dalam petak, dalam anak tangga batu pucat hingga ke air hijau, dengan tangga kecil berliku-liku turun di sisinya, pagar rendah di sekeliling mulutnya dan sebuah kiosk berkubah di setiap sudut; sebatang laluan yang dipijak merentasi rumput ke arahnya. Di satu sisi, kanopi kain bersulam dan bertatah cermin bulat kecil berdiri di atas empat tiang di atas permaidani berjalur dengan periuk tembaga dan gelendong tali layang-layang, dan layang-layang terbang di belakang pada tali yang panjang, dengan dua pokok semambu, semak bugenvilia dan rumput di sekeliling. Dengan gerakan, layang-layang terhayun pada talinya dan air beriak. Apabila ia berputar, layang-layang mengecil menuruni talinya, ladang, perigi dan kanopi terlipat ke bawah dan setiap rumpun, semak dan daun mendarat pada petaknya. Batu pasir dengan kanopi merah, indigo, atau mawar."
+      },
+      "tamil-nadu": {
+        "name": "Kolam dan tangki Tamil Nadu",
+        "line": "Sebuah rumah dan tangki Tamil Nadu. Dari atas lurus ia kod biasa: petak di bawah kolam berwarna kolam itu, selebihnya berwarna tanah. Apabila dilihat dari sudut, petak-petak itu memucat menjadi batu di bawah tanah merah yang disapu, dan sebuah kolam segi empat daripada tepung beras putih yang berlingkar mengelilingi grid titik terletak di atasnya, dengan jalur berwarna di tepinya dan teratai di setiap sudut; sebuah tangki segi empat daripada granit pucat berdiri di tengahnya, dipotong turun dalam anak tangga hingga ke air hijau, dengan periuk tembaga di tepinya. Di belakangnya ada bahagian depan rumah Chettinad: beranda tinggi di atas deretan tiang gelap di bawah bumbung genting yang condong, rumah di belakangnya dicat dengan warna rupa itu dengan pintu berukir dan tingkap berdaun di bawah bumbung genting kelek. Pokok pisang dan pokok kelapa berdiri di sisi, bunga tahi ayam terletak di atas kolam dan rumput tumbuh di tepi. Dengan gerakan, air beriak dan pokok kelapa bergoyang. Apabila ia berputar, pokok kelapa dan pisang mengecil ke dalam kakinya, tangki dan rumah terlipat ke bawah dan setiap bunga dan rumpun mendarat pada petaknya. Tanah merah, indigo, atau daun pisang."
+      },
+      "punjab": {
+        "name": "Ladang sawi Punjab",
+        "line": "Sebuah ladang Punjab pada musim sawi. Dari atas lurus ia kod biasa: petak di bawah ladang berwarna rupa itu, selebihnya berwarna hijau lorong. Apabila dilihat dari sudut, petak-petak itu memucat menjadi tanah bajak berbumbun, dan sawi yang berbunga berdiri di sepanjangnya berbaris, kepala kuning di atas batang hijau; sebuah perigi bata bulat dengan alur kayu pada dua tiang dan sebuah baldi berdiri di celah-celahnya, airnya mengalir turun melalui saluran bertepi bata. Sebuah traktor merah berdiri di petak yang dilapangkan, sebuah katil tali dengan kain phulkari bersulam di atasnya terletak di sebelah tiga timbunan jerami, dan sebatang pokok tumbuh di belakang. Dengan gerakan, sawi bergoyang dan air beriak. Apabila ia berputar, sawi mengecil ke dalam kakinya, perigi, traktor, timbunan jerami dan katil terlipat ke bawah, tanah dan air pudar dan setiap rumpun, batu dan daun mendarat pada petaknya. Tanah, indigo, atau merah jambu phulkari."
+      },
+      "sikkim-tea": {
+        "name": "Bukit teh Sikkim",
+        "line": "Sebuah kebun teh di atas bukit. Dari atas ia kod biasa: petak di bawah barisan teh berwarna hijau pekat teh, selebihnya berwarna tanah. Apabila dilihat dari sudut, petak-petak itu memucat menjadi turapan dan bukit itu berdiri di atasnya: teres tanah mendaki mengelilinginya, masing-masing ditanam dengan barisan pokok teh yang dicantas, anak tangga batu lurus di hadapannya, pokok teduhan tinggi di puncak dan di kedua-dua sisi, dan kabus nipis berlegar di atasnya, setiap daun terangkat daripada petaknya sendiri. Hijau teh, biru kabus atau rhododendron yang sedang berbunga."
+      },
+      "himachal": {
+        "name": "Pokok fir Himachal",
+        "line": "Sekumpulan pokok fir di cerun gunung. Dari atas ia kod biasa: petak di bawah pokok fir berwarna hijau pekat jarumnya, selebihnya berwarna padang rumput. Apabila dilihat dari sudut, petak-petak itu memucat menjadi turapan dan cerun naik daripadanya ke arah belakang, pokok fir tinggi pelbagai saiz berdiri di atasnya, yang tertinggi di belakang, dengan batu besar kelabu dan rumput di padang, setiap tangkai jarum terangkat daripada petaknya sendiri. Hijau pain pada musim panas, salji di cerun dan pada tingkat pokok fir, atau padang rumput musim luruh yang bertukar keemasan."
+      },
+      "delhi": {
+        "name": "Taman Delhi",
+        "line": "Sebuah taman formal dilihat dari atas sebagai pelan, dilukis dengan petak kod itu sendiri dalam satu keluarga warna, petak cerah sebagai rumput pucat: dua saluran air bersilang di sebuah kolam segi empat dan membahagikan rumput kepada empat di dalam dinding batu merah, dengan batas bunga, sebuah pintu pagar kubu dengan menara kecil di setiap hujung dinding hadapan, sebuah menara beralur yang tinggi di satu penjuru dan sebuah beca basikal di luar; apabila dilihat dari sudut, pintu pagar berdiri di atas gerbangnya yang terbuka, menara naik dalam tiga peringkat dan pokok sipres menderetinya rumput."
+      },
+      "west-bengal": {
+        "name": "Halaman Bengal",
+        "line": "Sebuah halaman rumah Bengal. Dari atas secara lurus, ia sebuah kod biasa: petak di bawah lantai bulat berwarna gaya, selebihnya berwarna latar. Dari sudut serong, ia halaman berumput, dan lantai bulat merah yang dinaikkan satu anak tangga di tengahnya membawa alpana putih: teratai di tengah, sebaris daun runcing dengan lilitan di antaranya, tepi bergerigi dan satu jalur warna gaya. Di belakangnya berdiri pondok tanah liat, krim di atas lis kaki merah, pintu dan daun tingkapnya berwarna gaya, dengan beranda buluh di bawah bumbung genting yang melengkung ke atas di rabung dan melorot di bucu, serta periuk tanah liat di pelantarnya. Di sisi, sebuah kolam kecil dengan tangga bata menurun ke dalamnya mempunyai daun teratai, teratai merah jambu dan tiga ekor itik putih, dengan pokok kelapa condong di atasnya; pokok pisang, dua batang pokok, semak bunga raya dan rumput tumbuh di sekelilingnya. Di sepanjang tepi hadapan, sebuah trem kuning dua gerabak berhenti di landasannya di bawah wayarnya. Apabila gerakan dihidupkan, trem bergerak sepanjang landasan dan kembali, itik berenang mengelilingi kolam, air beriak dan pokok kelapa beralun. Semasa ia berputar, pokok kelapa, pisang dan pokok mengecut ke pangkalnya, lantai, pondok, tangga dan trem terlipat turun, rumput, lukisan dan air pudar, dan setiap daun teratai, bunga, semak, rumpun dan daun hinggap pada petaknya. Hijau halaman, indigo, atau teal kolam."
+      },
+      "mumbai": {
+        "name": "Tepi laut Mumbai",
+        "line": "Sebuah teluk dilihat dari atas, dilukis dengan petak kod itu sendiri dalam satu keluarga warna, petak cerahnya air yang pucat: laut memenuhi sudut hadapan, sebuah laluan pejalan kaki berwarna pasir melengkung mengelilinginya dengan seutas lampu, di luarnya sebatang jalan dengan teksi hitam berbumbung kuning, blok pastel berbentuk lengkung di belakang, pintu gerbang gerbang batu di atas pelantarnya di dalam air dan sebuah kereta api tempatan di landasannya di sepanjang tepi jauh; dari sudut serong, blok-blok itu meninggi ke sirip tengah, pintu gerbang berdiri di atas lengkungnya yang terbuka dan lampu-lampu berdiri di atas tiangnya."
+      },
+      "jaipur": {
+        "name": "Hadapan istana Jaipur",
+        "line": "Hadapan istana merah jambu dengan banyak tingkap kecil dilihat dari atas sebagai gambar, dilukis dengan petak kod itu sendiri dalam satu keluarga warna, petak cerahnya merah jambu pucat: lima tingkat, setiap satu lebih sempit daripada yang di bawahnya, sebuah tingkap kecil pada setiap ruang dan kubah emas pada tingkat teratas, kain bercetak di hadapannya, layang-layang kertas bertaburan di langit dan bunga cetak blok di atas tanah; dari sudut serong, tingkat-tingkat itu meninggi satu demi satu di belakang yang lain hingga ke puncak."
+      },
+      "paris": {
+        "name": "Taman Paris",
+        "line": "Menara kekisi besi dilihat dari atas sebagai pelannya, dilukis dengan petak kod itu sendiri dalam satu keluarga warna: empat kaki yang menjalar dari sudut ke dua pelantar dan hujung puncak menara, di atas taman formal bulat dengan empat padang rumput di antara laluan batu kerikil, dikelilingi pokok plane berwarna emas musim luruh, dengan sebuah meja kafe dan dua kerusi; dari sudut serong, menara berdiri tinggi pada empat kakinya dan pokok-pokok pada batangnya."
+      },
+      "new-york": {
+        "name": "Blok New York",
+        "line": "Sebuah blok bandar dilihat dari atas, dilukis dengan petak kod itu sendiri dalam satu keluarga warna: taman hijau dengan kolam di tengah dan menara di sekelilingnya yang anjakan binaannya kelihatan sebagai petak di dalam petak, dalam batu kapur, bata merah jambu dan keluli biru, dengan rumah bata yang lebih rendah, tangki air kayu di atas satu bumbung dan teksi kuning di jalan; dari sudut serong, menara meninggi tingkat demi tingkat dan tangki berdiri di atas kakinya."
+      },
+      "tokyo": {
+        "name": "Taman Tokyo",
+        "line": "Pagoda merah dilihat dari atas, dilukis dengan petak kod itu sendiri dalam satu keluarga warna: lima bumbungnya sebagai petak bersarang di dalam petak dengan empat rabung menjalar ke hujung emas, di atas taman lumut bulat di antara pokok berbunga, dengan batu pijakan ke pintunya dan kereta api peluru putih di atas jejantas di sepanjang tepi hadapan; dari sudut serong, pagoda meninggi tingkat demi tingkat, setiap tingkat putih di bawah bumbung merahnya."
+      },
+      "london": {
+        "name": "Sungai London",
+        "line": "Menara jam di tepi sungai dilihat dari atas, dilukis dengan petak kod itu sendiri dalam satu keluarga warna: bumbung segi empat menara dan hujung emasnya di hujung dewan panjang di tebing berturap, sebuah jambatan merentasi sungai dengan bas dua tingkat merah di atasnya, sebuah pondok telefon merah, pokok di padang rumput jauh dan titisan hujan di atas tanah di sekelilingnya; dari sudut serong, menara meninggi dengan muka jamnya menghadap anda dan bas menaiki jambatan di atas tiangnya."
+      },
+      "carousel": {
+        "name": "Karusel",
+        "line": "Karusel pesta di atas padang rumput. Dari atas secara lurus, ia sebuah kod biasa: petak di bawah karusel berwarna dalam gaya, petak padang rumput berwarna hijau tua. Dari sudut serong, petak-petak memucat menjadi warna batu di bawah rumput lembut yang bertepikan rumput tinggi dan bunga, dan sebuah karusel berdiri di atas pelantar bulat daripada papan kayu: kanopi berjalur dengan tepi bergerigi dan segelang lampu di sekeliling bibirnya, di atas tiang emas berukir dan dram berpanel, dengan enam ekor kuda berwarna pada tiang berpintal, dan semak bulat yang dicantas di dalam setiap mata pengesan. Apabila gerakan dihidupkan, karusel berputar perlahan, kuda naik dan turun dan lampu berkejaran mengelilinginya. Semasa ia berputar, karusel terlipat turun ke dalam kod dan setiap daun dan bunga hinggap pada petaknya. Warna ruby, lagun atau plum."
+      },
+      "hot-air-balloons": {
+        "name": "Belon udara panas",
+        "line": "Tiga belon udara panas di atas tampalan ladang. Dari atas secara lurus, ia sebuah kod biasa: petak di bawah belon berwarna dalam gaya, petak ladang berwarna hijau tua. Dari sudut serong, kod itu ialah tampalan beralun yang lembut berupa padang rumput, ragut, gandum, tanah bajak, barisan tanaman dan lavender yang dipisahkan oleh pagar hidup, dengan pokok bulat di bucu ladang, biri-biri di padang ragut, bungkusan jerami di atas tunggul dan dalam dua mata pengesan, serta rumput tinggi dan bunga di sekeliling tepi; di atasnya terapung tiga belon bercorak, masing-masing dengan bakul rotan pada talinya. Apabila gerakan dihidupkan, belon naik dan hanyut sedikit dan pembakarnya berkelip. Semasa ia berputar, belon mengecil menjauh, ladang terlipat turun ke dalam kod dan setiap daun, biri-biri dan bungkusan jerami hinggap pada petaknya. Warna langit, fajar atau musim menuai."
+      },
+      "castle": {
+        "name": "Istana",
+        "line": "Tiga istana di atas pulau yang terapung di atas awan. Bahagian atasnya ialah kod itu: petak gelap ialah rumput gelap dengan pokok pain, oak, pagar hidup, batu besar, kolam dan rumah berbumbung gelap, petak cerah ialah laluan pucat dan padang rumput dengan pondok pucat, pokok berbunga, biri-biri, gerai pasar dan kincir angin. Tanah meninggi berteres ke belakang, dan setiap mata pengesan ialah istana di dalam parit pucat: dinding gelap dengan benteng, empat menara sudut dan kubu di bawah menara tinggi. Dinding menghubungkan istana-istana itu dan taman pagar hidup memenuhi petak kecil. Di bawah pulau tergantung tebing berlapis dengan pokok menjalar dan hablur bercahaya, tiga aliran mencurah dari tepinya, dan belon, burung serta batu kecil terapung hanyut di sekelilingnya. Apabila gerakan dihidupkan, daun beralun, kincir angin berputar dan air jatuh. Semasa ia berputar, pandangan meninggi sehingga memandang lurus ke bawah pada kod itu. Cahaya siang, waktu keemasan atau malam; warna diraja, ros atau teal."
+      },
+      "rocket": {
+        "name": "Roket",
+        "line": "Sebuah roket rendek di pad pelancarannya di tengah padang rumput. Dari atas lurus, ia ialah kod biasa: petak di bawah pad berwarna pekat gaya itu, petak padang rumput berwarna hijau pekat. Dari sudut condong, sebuah roket bulat berdiri di atas siripnya pada pad konkrit bulat: badan berwarna krim dengan hidung, sirip dan jalur berwarna, dua tingkap bulat berbingkai emas dan muncung gelap, di sebelah menara kekisi dengan dua lengan yang menjangkau ke arahnya dan sebuah lampu di atas, awan wap lembut di sekeliling kakinya. Jalan servis memanjang ke tepi, pokok bulat tumbuh di padang rumput, tangki bahan api di dua mata pencari dan sebuah semak di mata yang ketiga, dengan rumput tinggi dan bunga di sekelilingnya. Tiada nama, logo atau bendera. Apabila gerakan dihidupkan, wap mengembang dan melayang, lampu menara berkelip, dan bintang serta planet pada batang berdiri di sekeliling padang rumput lalu bergoyang. Semasa ia berpusing, bintang dan planet hilang, roket, menara dan pad terlipat ke dalam kod dan setiap daun, bunga dan tangki jatuh ke petaknya. Warna malam, marikh atau nebula."
+      },
+      "treasure-island": {
+        "name": "Pulau harta karun",
+        "line": "Sebuah pulau kecil rekaan di tengah laut yang tenang. Dari atas lurus, ia ialah kod biasa: petak di bawah pulau berwarna perang berpasir yang hangat, petak lautnya berwarna pekat gaya itu. Dari sudut condong, petak-petak menjadi pucat di bawah air, dan sebuah pulau berpasir timbul daripadanya dengan bahagian tengah yang hijau: empat pokok palma condong, daun lebar dan semak bulat, sebuah peti harta karun terbuka penuh dengan syiling emas, permata dan mutiara di tepi rumput dengan syiling bertaburan di atas pasir, sebilah penyodok dalam timbunan pasir di tepi lubang yang baru digali, sebuah bot dayung ditarik ke pantai dengan dayungnya di dalam dan laluan berliku batu loncatan dari bot ke peti. Batu-batan terletak di sekeliling pantai, sebuah beting pasir kecil dengan pokok palmanya sendiri berada dalam satu mata pencari, sebuah tong terapung dalam setiap satu daripada dua yang lain, dan kulit kerang serta tapak sulaiman menghiasi pasir. Apabila gerakan dihidupkan, ombak bergulung, pokok palma bergoyang dan burung camar berpusing. Semasa ia berpusing, laut pudar, pulau terlipat ke dalam kod dan setiap kulit kerang, tapak sulaiman, tong, daun dan bunga jatuh ke petaknya. Warna lagun, lautan atau matahari terbenam."
+      },
+      "seasons": {
+        "name": "Empat musim",
+        "line": "Satu pokok sepanjang tahun. Dari atas, ia ialah kod biasa: petak di bawah silara berwarna silara, selebihnya berwarna tanah. Dari sudut condong, petak-petak menjadi pucat seperti turapan dan pokok itu berdiri di atasnya, silaranya terdiri daripada daun-daun kecil yang timbul dari petaknya sendiri, dengan rumput di sepanjang tepi. Musim bunga berbunga, musim panas menghijau, musim luruh berubah warna dalam hujan dan musim sejuk ialah pokok fir dengan perhiasan, lampu dan salji."
       }
+    },
+    "editor": {
+      "tabsLabel": "Tetapan babak",
+      "tabs": {
+        "link": "Pautan",
+        "scene": "Babak",
+        "style": "Gaya"
+      },
+      "scansOpen": "Imbasan membuka {host}",
+      "shuffle": "Kocok",
+      "combinations": "{count, number} gabungan",
+      "seeCode": "Lihat kod",
+      "backToEditor": "Editor kod QR",
+      "colour": "Warna",
+      "light": "Cahaya",
+      "frame": "Bingkai",
+      "sky": "Di udara",
+      "backdrop": "Latar",
+      "lights": {
+        "day": "Siang",
+        "golden": "Waktu keemasan",
+        "night": "Malam"
+      },
+      "skies": {
+        "none": "Tiada",
+        "snow": "Salji",
+        "petals": "Kelopak",
+        "leaves": "Daun",
+        "fireflies": "Kelip-kelip"
+      },
+      "backdrops": {
+        "paper": "Kertas",
+        "mist": "Kabus",
+        "blush": "Merah jambu",
+        "sage": "Hijau sage",
+        "dusk": "Senja",
+        "night": "Malam"
+      },
+      "colours": {
+        "village": {
+          "mixed": "Campuran",
+          "slate": "Kelabu batu",
+          "terracotta": "Terakota",
+          "forest": "Hutan",
+          "midnight": "Tengah malam",
+          "heather": "Heather"
+        },
+        "cake": {
+          "chocolate": "Coklat",
+          "berry": "Beri",
+          "blueberry": "Blueberi",
+          "pistachio": "Pistachio",
+          "caramel": "Karamel",
+          "plum": "Plum"
+        },
+        "flowers": {
+          "rose": "Ros",
+          "lilac": "Lilac",
+          "sunset": "Senja"
+        },
+        "lighthouse": {
+          "classic": "Klasik",
+          "teal": "Teal",
+          "navy": "Biru laut",
+          "sunset": "Senja",
+          "sage": "Hijau sage",
+          "storm": "Ribut"
+        },
+        "samosa": {
+          "brass": "Loyang",
+          "chutney": "Chutney",
+          "tamarind": "Asam jawa",
+          "indigo": "Indigo",
+          "masala": "Masala",
+          "plum": "Plum"
+        },
+        "pizza": {
+          "tomato": "Tomato",
+          "basil": "Selasih",
+          "paprika": "Paprika",
+          "beet": "Ubi bit",
+          "truffle": "Truffle",
+          "charcoal": "Arang"
+        },
+        "diwali": {
+          "kumkum": "Kumkum",
+          "peacock": "Merak",
+          "marigold": "Marigold",
+          "jewel": "Permata",
+          "indigo": "Indigo",
+          "emerald": "Zamrud"
+        },
+        "bengaluru": {
+          "raintree": "Hijau hujan",
+          "gulmohar": "Merah gulmohar",
+          "jacaranda": "Jacaranda",
+          "tabebuia": "Tabebuia merah jambu",
+          "lake": "Tasik",
+          "dusk": "Senja"
+        },
+        "backwaters": {
+          "monsoon": "Monsun",
+          "paddy": "Hijau padi",
+          "lagoon": "Lagun",
+          "lotus": "Merah jambu teratai",
+          "dusk": "Senja",
+          "coir": "Sabut"
+        },
+        "bonsai": {
+          "juniper": "Juniper",
+          "maple": "Merah maple",
+          "blossom": "Merah jambu sakura"
+        },
+        "biryani": {
+          "saffron": "Safron",
+          "mint": "Pudina",
+          "masala": "Masala",
+          "kokum": "Kokum",
+          "clove": "Cengkih",
+          "coal": "Arang"
+        },
+        "dosa": {
+          "ghee": "Ghee panggang",
+          "leaf": "Daun pisang",
+          "chilli": "Cili merah",
+          "coffee": "Kopi tapis",
+          "tamarind": "Asam jawa",
+          "steel": "Keluli"
+        },
+        "chai": {
+          "masala": "Masala",
+          "elaichi": "Buah pelaga",
+          "kulhad": "Cawan tanah",
+          "monsoon": "Monsun",
+          "rose": "Ros",
+          "coal": "Arang"
+        },
+        "burger": {
+          "classic": "Klasik",
+          "garden": "Taman",
+          "ketchup": "Sos tomato",
+          "smoky": "Berasap",
+          "mustard": "Mustard",
+          "berry": "Beri"
+        },
+        "ramen": {
+          "shoyu": "Shoyu",
+          "miso": "Miso",
+          "matcha": "Matcha",
+          "spicy": "Pedas",
+          "beni": "Halia jeruk",
+          "kuro": "Bawang putih hitam"
+        },
+        "sweets": {
+          "kesar": "Kesumba",
+          "pista": "Pistachio",
+          "rose": "Mawar",
+          "chocolate": "Coklat",
+          "jamun": "Jamun",
+          "midnight": "Tengah malam"
+        },
+        "holi": {
+          "gulal": "Gulal",
+          "sunshine": "Cahaya mentari",
+          "teal": "Teal",
+          "violet": "Ungu",
+          "indigo": "Nila",
+          "leaf": "Daun"
+        },
+        "eid": {
+          "sapphire": "Nilam",
+          "turquoise": "Pirus",
+          "amethyst": "Kecubung",
+          "rose": "Mawar",
+          "bronze": "Gangsa",
+          "slate": "Kelabu batu"
+        },
+        "pongal": {
+          "terracotta": "Terakota",
+          "turmeric": "Kunyit",
+          "leaf": "Hijau daun",
+          "kumkum": "Merah kumkum",
+          "cane": "Tebu",
+          "indigo": "Nila"
+        },
+        "onam": {
+          "marigold": "Marigold",
+          "chethi": "Merah chethi",
+          "leaf": "Hijau daun",
+          "vadamalli": "Ungu vadamalli",
+          "lotus": "Merah jambu teratai",
+          "peacock": "Merak"
+        },
+        "lunar": {
+          "crimson": "Merah tua",
+          "amber": "Ambar",
+          "jade": "Jed",
+          "plum": "Plum",
+          "indigo": "Nila",
+          "rosewood": "Kayu mawar"
+        },
+        "halloween": {
+          "pumpkin": "Labu",
+          "midnight": "Tengah malam",
+          "moss": "Lumut",
+          "blood": "Darah",
+          "plum": "Plum",
+          "ink": "Dakwat"
+        },
+        "wedding": {
+          "rose": "Mawar",
+          "marigold": "Marigold",
+          "ivory": "Gading dan emas",
+          "peacock": "Merak",
+          "emerald": "Zamrud",
+          "plum": "Plum"
+        },
+        "balloons": {
+          "candy": "Gula-gula",
+          "ocean": "Lautan",
+          "citrus": "Sitrus",
+          "grape": "Anggur",
+          "mint": "Pudina",
+          "midnight": "Tengah malam"
+        },
+        "monsoon": {
+          "emerald": "Zamrud",
+          "indigo": "Nila",
+          "slate": "Kelabu batu",
+          "plum": "Plum",
+          "rain": "Hujan",
+          "dusk": "Senja"
+        },
+        "beach": {
+          "lagoon": "Lagun",
+          "coral": "Karang",
+          "sunset": "Matahari terbenam",
+          "palm": "Palma",
+          "deep": "Laut dalam",
+          "dusk": "Senja"
+        },
+        "sunflower": {
+          "gold": "Emas",
+          "flame": "Api",
+          "cocoa": "Koko",
+          "meadow": "Padang",
+          "sky": "Langit",
+          "dusk": "Senja"
+        },
+        "lotus": {
+          "teal": "Teal",
+          "jade": "Jed",
+          "lagoon": "Lagun",
+          "dusk": "Senja",
+          "moss": "Lumut",
+          "ink": "Dakwat"
+        },
+        "cactus": {
+          "sage": "Hijau sage",
+          "sunset": "Matahari terbenam",
+          "desert": "Gurun"
+        },
+        "banyan": {
+          "forest": "Hutan",
+          "olive": "Zaitun",
+          "rust": "Karat"
+        },
+        "rajasthan": {
+          "sandstone": "Batu pasir",
+          "rose": "Kota mawar",
+          "indigo": "Kota biru",
+          "saffron": "Safron",
+          "emerald": "Zamrud",
+          "dusk": "Senja"
+        },
+        "kashmir": {
+          "lake": "Biru tasik",
+          "dawn": "Fajar",
+          "pine": "Pain",
+          "saffron": "Safron",
+          "dusk": "Senja",
+          "teal": "Teal",
+          "summer": "Hijau musim panas"
+        },
+        "goa": {
+          "sea": "Biru laut",
+          "sunset": "Senja",
+          "palm": "Hijau palma",
+          "coral": "Karang",
+          "night": "Malam",
+          "lagoon": "Lagun"
+        },
+        "gujarat": {
+          "sandstone": "Batu pasir",
+          "indigo": "Indigo",
+          "rose": "Mawar",
+          "emerald": "Zamrud",
+          "saffron": "Safron",
+          "dusk": "Senja"
+        },
+        "tamil-nadu": {
+          "earth": "Tanah merah",
+          "indigo": "Indigo",
+          "leaf": "Daun pisang",
+          "plum": "Plum",
+          "teal": "Teal",
+          "saffron": "Safron"
+        },
+        "punjab": {
+          "soil": "Tanah",
+          "indigo": "Indigo",
+          "phulkari": "Merah jambu",
+          "leaf": "Hijau daun",
+          "brick": "Bata",
+          "dusk": "Senja"
+        },
+        "sikkim-tea": {
+          "tea": "Hijau teh",
+          "mist": "Biru kabus",
+          "earth": "Tanah",
+          "rhododendron": "Rhododendron",
+          "dusk": "Senja",
+          "teal": "Teal"
+        },
+        "himachal": {
+          "pine": "Hijau pain",
+          "sky": "Biru langit",
+          "apple": "Merah epal",
+          "earth": "Tanah",
+          "dusk": "Senja",
+          "teal": "Teal",
+          "snow": "Salji",
+          "autumn": "Emas musim luruh"
+        },
+        "delhi": {
+          "sandstone": "Batu pasir merah",
+          "lawn": "Hijau rumput",
+          "indigo": "Indigo",
+          "dusk": "Senja",
+          "winter": "Teal musim sejuk",
+          "marigold": "Marigold"
+        },
+        "west-bengal": {
+          "leaf": "Hijau laman",
+          "indigo": "Indigo",
+          "plum": "Plum",
+          "teal": "Teal kolam",
+          "mustard": "Mustard",
+          "slate": "Kelabu monsun"
+        },
+        "mumbai": {
+          "dusk": "Plum senja",
+          "slate": "Kelabu monsun",
+          "palm": "Hijau palma",
+          "coral": "Karang",
+          "ochre": "Oker",
+          "teal": "Teal"
+        },
+        "jaipur": {
+          "sky": "Biru langit",
+          "indigo": "Indigo",
+          "teal": "Teal",
+          "emerald": "Zamrud",
+          "saffron": "Safron",
+          "plum": "Plum"
+        },
+        "paris": {
+          "slate": "Biru batu loh",
+          "garden": "Hijau taman",
+          "bordeaux": "Bordeaux",
+          "bronze": "Gangsa",
+          "plum": "Plum",
+          "teal": "Teal"
+        },
+        "new-york": {
+          "midnight": "Biru tengah malam",
+          "brownstone": "Brownstone",
+          "hudson": "Teal sungai",
+          "park": "Hijau taman",
+          "theatre": "Merah teater",
+          "dusk": "Senja"
+        },
+        "tokyo": {
+          "indigo": "Indigo",
+          "matcha": "Hijau matcha",
+          "sakura": "Bunga sakura",
+          "persimmon": "Parsimon",
+          "wisteria": "Wisteria",
+          "celadon": "Celadon"
+        },
+        "london": {
+          "thames": "Teal sungai",
+          "rain": "Biru hujan",
+          "brick": "Merah bata",
+          "park": "Hijau taman",
+          "ale": "Coklat ale",
+          "dusk": "Senja"
+        },
+        "carousel": {
+          "plum": "Plum",
+          "ruby": "Delima",
+          "night": "Biru malam",
+          "meadow": "Hijau padang",
+          "lagoon": "Lagun",
+          "toffee": "Tofi"
+        },
+        "hot-air-balloons": {
+          "meadow": "Hijau padang",
+          "sky": "Biru langit",
+          "dawn": "Fajar",
+          "harvest": "Tuaian",
+          "dusk": "Senja",
+          "lake": "Teal tasik"
+        },
+        "castle": {
+          "moss": "Hijau lumut",
+          "royal": "Biru diraja",
+          "rose": "Mawar",
+          "amber": "Ambar",
+          "plum": "Plum",
+          "teal": "Teal"
+        },
+        "rocket": {
+          "night": "Biru malam",
+          "steel": "Teal keluli",
+          "mars": "Coklat Marikh",
+          "nebula": "Nebula",
+          "ember": "Merah bara",
+          "field": "Hijau ladang"
+        },
+        "treasure-island": {
+          "lagoon": "Teal lagun",
+          "ocean": "Biru lautan",
+          "jungle": "Hijau hutan",
+          "rum": "Coklat rum",
+          "sunset": "Matahari terbenam",
+          "dusk": "Senja"
+        },
+        "seasons": {
+          "spring": "Musim bunga",
+          "summer": "Musim panas",
+          "autumn": "Musim luruh",
+          "winter": "Musim sejuk"
+        }
+      },
+      "frames": {
+        "village": {
+          "wall": "Dinding batu",
+          "garland": "Kalungan pain",
+          "moat": "Parit beku",
+          "plain": "Lantai biasa"
+        },
+        "cake": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "flowers": {
+          "plain": "Lantai biasa"
+        },
+        "lighthouse": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "samosa": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "pizza": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "diwali": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "bengaluru": {
+          "fine": "Sempadan halus"
+        },
+        "backwaters": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "bonsai": {
+          "plain": "Lantai biasa"
+        },
+        "biryani": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "dosa": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "chai": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "burger": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "ramen": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "sweets": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "holi": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "eid": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "pongal": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "onam": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "lunar": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "halloween": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "wedding": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "balloons": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "monsoon": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "beach": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "sunflower": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "lotus": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "cactus": {
+          "plain": "Lantai biasa"
+        },
+        "banyan": {
+          "plain": "Lantai biasa"
+        },
+        "rajasthan": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "kashmir": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "goa": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "gujarat": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "tamil-nadu": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "punjab": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "sikkim-tea": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "himachal": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "delhi": {
+          "fine": "Sempadan halus"
+        },
+        "west-bengal": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "mumbai": {
+          "fine": "Sempadan halus"
+        },
+        "jaipur": {
+          "fine": "Sempadan halus"
+        },
+        "paris": {
+          "fine": "Sempadan halus"
+        },
+        "new-york": {
+          "fine": "Sempadan halus"
+        },
+        "tokyo": {
+          "fine": "Sempadan halus"
+        },
+        "london": {
+          "fine": "Sempadan halus"
+        },
+        "carousel": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "hot-air-balloons": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "castle": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "rocket": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "treasure-island": {
+          "fine": "Sempadan halus",
+          "plain": "Lantai biasa"
+        },
+        "seasons": {
+          "plain": "Lantai biasa"
+        }
+      }
+    },
+    "share": {
+      "title": "Kongsi atau muat turun",
+      "intro": "Semua yang ada di sini dibuat dalam pelayar anda daripada adegan yang dipaparkan pada skrin.",
+      "link": "Pautan ke adegan ini",
+      "linkNote": "Membuka adegan ini dengan pautan anda untuk sesiapa yang menerimanya",
+      "faced": "Gambar, menghadap anda",
+      "facedNote": "PNG, {size, number} × {size, number} px. Boleh diimbas.",
+      "larger": "{size, number} px",
+      "angled": "Gambar, dari sudut serong",
+      "angledNote": "PNG, {size, number} × {size, number} px. Untuk siaran; tidak boleh diimbas.",
+      "video": "Video putaran",
+      "videoNote": "{format}, {size, number} × {size, number} px, kira-kira {seconds, number} saat",
+      "recording": "Merakam putaran…",
+      "videoFailed": "Video tidak dapat dirakam dalam pelayar ini.",
+      "code": "Kod biasa",
+      "codeNote": "Pautan anda sebagai kod QR biasa: PNG {size, number} px, atau SVG",
+      "embed": "Benamkan pada tapak anda",
+      "embedNote": "Iframe adegan ini yang bertukar kepada kodnya apabila diklik",
+      "copyCode": "Salin kod",
+      "codeCopied": "Kod disalin",
+      "fileSize": "Kira-kira {size}",
+      "embedTitle": "Adegan 3D yang bertukar menjadi kod QR",
+      "madeWith": "Dibuat dengan QRdx",
+      "download": "Muat turun"
     },
     "tool": {
       "linkLabel": "Pautan anda",
       "linkPlaceholder": "https://",
       "linkHint": "Pautan web yang bermula dengan https:// atau http://, sehingga {max, number} aksara.",
-      "draw": "Hasilkan babak",
       "example": "Memaparkan contoh untuk {host}. Tampal pautan anda untuk membuat babak sendiri.",
       "errors": {
         "empty": "Tampal atau taip pautan dahulu.",
@@ -1653,31 +2483,75 @@
         "notHttp": "Hanya pautan web (https:// atau http://) boleh dimasukkan ke dalam babak.",
         "tooLong": "Pautan itu terlalu panjang untuk babak. Gunakan pautan sehingga {max, number} aksara."
       },
-      "sceneLegend": "Babak",
       "canvasLabel": "Babak {scene}. Putarkan menghadap anda",
       "loading": "Melukis babak",
-      "stateAngle": "Pada sudut",
-      "stateTurning": "Memutar",
-      "stateFacing": "Menghadap anda: imbas",
       "turn": "Putar menghadap anda",
       "turnBack": "Putar semula",
-      "turnHint": "Klik atau ketik pada babak itu, tekan Space, atau seret merentasinya.",
-      "shareLegend": "Kongsi",
+      "hint": "Klik adegan atau tekan Space untuk melihat kod",
+      "hintTouch": "Ketik adegan untuk melihat kod",
+      "scanNow": "Imbas sekarang",
       "copyLink": "Salin pautan",
       "copied": "Disalin",
       "copyFailed": "Pautan tidak dapat disalin. Salin daripada bar alamat sebaliknya.",
       "share": "Kongsi",
+      "shareDevice": "Kongsi dengan apl",
       "shareTitle": "Babak kod QR",
       "shareFailed": "Perkongsian tidak dapat dibuka. Salin pautan sebaliknya.",
-      "downloadLegend": "Muat turun",
-      "downloadPicture": "Gambar",
-      "downloadPictureNote": "Apa yang anda lihat sekarang, {size, number} × {size, number} piksel",
-      "downloadCodePng": "Kod biasa PNG",
-      "downloadCodeSvg": "Kod biasa SVG",
       "downloadFailed": "Muat turun tidak berjaya. Sila cuba lagi.",
       "fallbackNote": "Pelayar ini tidak dapat melukis babak 3D (WebGL dimatikan atau tiada), jadi ini kod biasa anda dan gambar babak tersebut.",
       "fallbackCode": "Kod biasa anda",
-      "fallbackExample": "Contoh: babak ini dilukis untuk {host}"
+      "fallbackExample": "Contoh: babak ini dilukis untuk {host}",
+      "fallbackNoteGenerated": "{named, select, yes {Pelayar ini tidak dapat melukis adegan 3D (WebGL dimatikan atau tiada), jadi ini kod biasa anda sebagai ganti “{name}”.} other {Pelayar ini tidak dapat melukis adegan 3D (WebGL dimatikan atau tiada), jadi ini kod biasa anda.}}"
+    },
+    "generate": {
+      "title": "Jana adegan",
+      "label": "Huraikan adegan anda",
+      "placeholder": "Contohnya: pokok maple pada musim luruh",
+      "examples": {
+        "a": "Pokok fir bersalji dengan bebola hiasan merah",
+        "b": "Kek hari jadi strawberi tiga tingkat",
+        "c": "Piza margherita baru keluar dari ketuhar"
+      },
+      "submit": "Jana",
+      "generating": "Membina babak anda…",
+      "checking": "Menyemak sama ada boleh diimbas…",
+      "cancel": "Batal",
+      "counter": "{count, number}/{max, number}",
+      "left": "{left, number} daripada {limit, number} lagi bulan ini dalam {workspace}. Tambahan pada {date}.",
+      "usedUp": "Anda telah menggunakan kesemua {limit, number} bulan ini. Tambahan pada {date}.",
+      "businessHint": "Business termasuk {business, number} sebulan.",
+      "madeWithAi": "Dibuat dengan AI daripada penerangan",
+      "paused": "Penjanaan dijeda sehingga {date}. Babak terbina dalam berfungsi seperti biasa.",
+      "forbidden": "Hanya pemilik, pentadbir dan ahli {workspace} boleh menjana babak.",
+      "signIn": "Log masuk",
+      "gate": {
+        "title": "Jana babak 3D anda sendiri",
+        "body": "Terangkan sesebuah babak dan AI akan membinanya untuk kod anda. Pro termasuk {pro, number} sebulan, Business {business, number}.",
+        "bodyTrial": "Ia bermula dengan pembayaran pertama anda.",
+        "action": "Naik taraf untuk menjana"
+      },
+      "errors": {
+        "content": "Kami tidak dapat membina itu. Babak tidak boleh memaparkan tokoh agama atau tempat ibadat, bendera, logo atau nama jenama, teks, orang sebenar, peta atau tengkorak. Tiada apa-apa digunakan daripada kuota anda.",
+        "cantDraw": "Kami belum dapat melukis itu. Cuba pokok, pokok fir, kek, piza atau pai, batas bunga, pagar tanaman atau kebun labu. Tiada apa-apa digunakan daripada kuota anda.",
+        "notScannable": "Hasilnya kurang menjadi, jadi ia tidak disimpan. Tiada apa-apa digunakan daripada kuota anda. Cuba lagi atau terangkannya dengan cara lain.",
+        "failed": "Hasilnya kurang menjadi, jadi ia tidak disimpan. Tiada apa-apa digunakan daripada kuota anda. Cuba lagi atau terangkannya dengan cara lain.",
+        "timeout": "Ia mengambil masa terlalu lama, jadi ia tidak disimpan. Tiada apa-apa digunakan daripada kuota anda. Cuba lagi atau terangkannya dengan cara lain.",
+        "attempts": "Anda sudah banyak mencuba hari ini. Cuba lagi esok.",
+        "rateLimited": "Tunggu sebentar sebelum menjana semula.",
+        "cantShow": "Babak ini tidak dapat dipaparkan sekarang. Muat semula halaman untuk mencuba lagi.",
+        "missing": "Babak ini tidak dapat ditemui. Mungkin ia telah dipadam."
+      },
+      "yours": {
+        "title": "Babak anda",
+        "options": "Pilihan untuk {name}",
+        "delete": "Padam",
+        "deleteTitle": "Padam adegan ini?",
+        "deleteConfirm": "Pautan kongsi untuknya akan membuka adegan terbina dalam dengan pautan yang sama, dan benam adegan ini akan memaparkan kod biasa. Ini tidak memulangkan kuota anda.",
+        "keep": "Kekalkan",
+        "deleted": "Adegan ini telah dipadam.",
+        "deleteFailed": "Adegan tidak dipadam. Cuba lagi.",
+        "more": "Tunjuk lagi"
+      }
     }
   },
   "ai": {
@@ -1947,6 +2821,7 @@
         "scale": "Skala",
         "transparentBackground": "Latar belakang telus",
         "makeManyFromACsv": "Hasilkan banyak kod daripada CSV dengan gaya ini",
+        "openPrintStudio": "Print Studio (kad meja, poster & label)",
         "nudgeDynamic": "Muat turun anda percuma, tanpa tera air. Akaun Percuma boleh menyimpan reka bentuk ini dan menukarnya menjadi kod dinamik yang boleh anda edit dan jejak. Percuma termasuk {dynamic, number} kod QR dinamik, {pages, plural, other {# halaman dihoskan}} dan kod QR statik tanpa had.",
         "nudgeDynamicCta": "Simpan dan jejak imbasan",
         "nudgeSave": "Muat turun anda percuma, tanpa tera air. Akaun Percuma menyimpan reka bentuk ini pada setiap peranti. Percuma termasuk {dynamic, number} kod QR dinamik, {pages, plural, other {# halaman dihoskan}} dan kod QR statik tanpa had.",
@@ -4557,6 +5432,7 @@
   },
   "playground": {
     "heading": "Pereka kod QR tersuai",
+    "tryScenes": "Cuba babak 3D",
     "loading": "Memuatkan Playground...",
     "metaTitle": "Pereka Kod QR Tersuai: Logo, Warna, Bingkai",
     "metaDescription": "Reka kod QR tersuai dengan logo, warna, kecerunan, corak titik dan bingkai anda, kemudian muat turun PNG, SVG, PDF atau EPS. Percuma, tanpa pendaftaran, tanpa tera air.",
@@ -11570,7 +12446,7 @@
       "footer": "Percuma · Sumber terbuka · Tanpa akaun atau kunci API"
     },
     "qrScenes": {
-      "label": "Babak QR",
+      "label": "QR Sekai",
       "title": "Babak 3D yang bertukar menjadi kod QR anda",
       "description": "Tampal pautan, pilih babak dan putarkannya menghadap anda: bahagian-bahagiannya tersusun menjadi kod QR yang berfungsi.",
       "footer": "Percuma · Tanpa akaun · Tiada apa disimpan"

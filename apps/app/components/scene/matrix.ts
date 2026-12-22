@@ -13,10 +13,10 @@ export interface SceneMatrix {
 
 /**
  * The engine's matrix for the link exactly as typed: no short link, no
- * redirect, nothing stored. Level M leaves room for the scene's small
+ * redirect, nothing stored. Level H (30 % of the code can be covered) leaves room for the scene's
  * details; the encoder raises it on its own when the data still fits.
  */
 export function getSceneMatrix(link: string): SceneMatrix {
-  const symbol = getQRSymbol({ value: link, level: "M" });
+  const symbol = getQRSymbol({ value: link, level: "H" });
   return { size: symbol.size, dark: symbol.modules };
 }

@@ -226,12 +226,15 @@ function resolves(href: string): string | true {
       : `no docs page for ${href}`;
   }
   const parts = path.split("/").filter(Boolean);
-  let routed = false;
-  for (const route of appRoutes()) {
+  const routes = appRoutes().flatMap((route) => {
     const params = match(route.segments, parts);
-    if (!params) continue;
-    routed = true;
-    if (params.length === 0) return true;
+    return params ? [{ route, params }] : [];
+  });
+  const routed = routes.length > 0;
+  // Next serves a page whose path is all static segments before a dynamic
+  // one that also fits (/playground/new before /playground/[...qrId], say)
+  if (routes.some(({ params }) => params.length === 0)) return true;
+  for (const { route, params } of routes) {
     const check = DYNAMIC[route.pattern];
     if (!check) return `${href} lands on ${route.pattern}: add a check for it`;
     if (check(params)) return true;

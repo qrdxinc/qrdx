@@ -86,6 +86,7 @@ import {
   MAX_FILE_BYTES,
   PRO_TEAM_MEMBERS,
   READY_ART_ALLOWANCE,
+  SCENE_GENERATE_PER_MONTH,
 } from "./plan-allowances";
 import {
   formatPrice,
@@ -274,6 +275,9 @@ export const PRODUCT_FACTS = {
   freeReadyArt: READY_ART_ALLOWANCE.free.count,
   proReadyArtPerMonth: READY_ART_ALLOWANCE.pro.count,
   businessReadyArtPerMonth: READY_ART_ALLOWANCE.business.count,
+  /** Generated 3D scenes a month (lib/plan-allowances.ts): Pro "5", Business "20". */
+  proScenesGeneratedPerMonth: SCENE_GENERATE_PER_MONTH.pro,
+  businessScenesGeneratedPerMonth: SCENE_GENERATE_PER_MONTH.business,
   /** File storage per workspace (lib/plan-allowances.ts): "50 MB", "5 GB", "50 GB". */
   freeStorage: formatSize(FILE_STORAGE_BYTES.free),
   proStorage: formatSize(FILE_STORAGE_BYTES.pro),

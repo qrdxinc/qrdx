@@ -103,6 +103,14 @@
     "source": "57d5bb58e51c",
     "status": "reviewed"
   },
+  "nav.items.qrScenes.description": {
+    "source": "ab3bb7ff4753",
+    "status": "machine"
+  },
+  "nav.items.qrScenes.short": {
+    "source": "06be172c65ff",
+    "status": "machine"
+  },
   "nav.items.barcode.description": {
     "source": "e6aeabe38f5f",
     "status": "reviewed"
@@ -763,6 +771,10 @@
     "source": "fbd1abbf8fdc",
     "status": "reviewed"
   },
+  "footer.links.qrScenes": {
+    "source": "3157711e2f99",
+    "status": "machine"
+  },
   "footer.links.aiThemes": {
     "source": "0f7e5513dd4c",
     "status": "reviewed"
@@ -1373,6 +1385,18 @@
   },
   "tools.bulk.generator.formatSvg": {
     "source": "c6299e75cb4a",
+    "status": "machine"
+  },
+  "tools.bulk.generator.formatLabelSheetCmyk": {
+    "source": "5f4b540866ba",
+    "status": "machine"
+  },
+  "tools.bulk.generator.labelSheetPreset": {
+    "source": "295b113d2673",
+    "status": "machine"
+  },
+  "tools.bulk.generator.labelCutGrid": {
+    "source": "841eaf252413",
     "status": "machine"
   },
   "tools.bulk.generator.size": {
@@ -4828,175 +4852,2211 @@
     "status": "machine"
   },
   "qrScenes.metaTitle": {
-    "source": "4fc320aaffe3",
+    "source": "734bf6f17fad",
     "status": "machine"
   },
   "qrScenes.metaDescription": {
-    "source": "7a67850e8ed1",
-    "status": "machine"
-  },
-  "qrScenes.crumb": {
-    "source": "ab5a8ed0b1ac",
+    "source": "3c0c872d486a",
     "status": "machine"
   },
   "qrScenes.title": {
-    "source": "735b869238f2",
+    "source": "3157711e2f99",
     "status": "machine"
   },
-  "qrScenes.intro1": {
-    "source": "edbef80e5871",
+  "qrScenes.scenes.village.name": {
+    "source": "02e66af9bda4",
     "status": "machine"
   },
-  "qrScenes.intro2": {
-    "source": "405a57fab43c",
+  "qrScenes.scenes.village.line": {
+    "source": "24d607b3add8",
     "status": "machine"
   },
-  "qrScenes.toolLabel": {
-    "source": "8aaa851b2f5b",
+  "qrScenes.scenes.cake.name": {
+    "source": "42a35eb7d881",
     "status": "machine"
   },
-  "qrScenes.howTitle": {
-    "source": "9c870aa6e5e9",
+  "qrScenes.scenes.cake.line": {
+    "source": "1ab841de845e",
     "status": "machine"
   },
-  "qrScenes.howSub": {
-    "source": "5f5ab5919430",
+  "qrScenes.scenes.flowers.name": {
+    "source": "82e2a47c9a71",
     "status": "machine"
   },
-  "qrScenes.steps.linkTitle": {
-    "source": "8275f7c22a05",
+  "qrScenes.scenes.flowers.line": {
+    "source": "49ef9584f4cb",
     "status": "machine"
   },
-  "qrScenes.steps.linkText": {
-    "source": "ed139fa76a61",
+  "qrScenes.scenes.lighthouse.name": {
+    "source": "3d83fdfd947b",
     "status": "machine"
   },
-  "qrScenes.steps.sceneTitle": {
-    "source": "b5182520709c",
+  "qrScenes.scenes.lighthouse.line": {
+    "source": "3d4f736ec08c",
     "status": "machine"
   },
-  "qrScenes.steps.sceneText": {
-    "source": "949393335724",
+  "qrScenes.scenes.samosa.name": {
+    "source": "9ee46bf3b89b",
     "status": "machine"
   },
-  "qrScenes.steps.turnTitle": {
-    "source": "1a2565974c82",
+  "qrScenes.scenes.samosa.line": {
+    "source": "f5b23606c379",
     "status": "machine"
   },
-  "qrScenes.steps.turnText": {
-    "source": "5408bb2aae3c",
+  "qrScenes.scenes.pizza.name": {
+    "source": "f12958816a49",
     "status": "machine"
   },
-  "qrScenes.steps.shareTitle": {
-    "source": "32d88c512430",
+  "qrScenes.scenes.pizza.line": {
+    "source": "c0333548297d",
     "status": "machine"
   },
-  "qrScenes.steps.shareText": {
-    "source": "e1838dabb192",
+  "qrScenes.scenes.diwali.name": {
+    "source": "4e9a11edcc43",
     "status": "machine"
   },
-  "qrScenes.facts.static": {
-    "source": "4292e5466cb8",
+  "qrScenes.scenes.diwali.line": {
+    "source": "0a9220b1bf18",
     "status": "machine"
   },
-  "qrScenes.facts.stored": {
-    "source": "fe4f9add0cbe",
+  "qrScenes.scenes.bengaluru.name": {
+    "source": "282f96b09963",
     "status": "machine"
   },
-  "qrScenes.facts.hash": {
-    "source": "d08fd4800aed",
+  "qrScenes.scenes.bengaluru.line": {
+    "source": "aa08dbf825b8",
     "status": "machine"
   },
-  "qrScenes.faqTitle": {
-    "source": "f22c4830d19e",
+  "qrScenes.scenes.backwaters.name": {
+    "source": "8e8f1fcb8f0d",
     "status": "machine"
   },
-  "qrScenes.faq.scanQuestion": {
-    "source": "64fb619dff12",
+  "qrScenes.scenes.backwaters.line": {
+    "source": "8980bd8e8e10",
     "status": "machine"
   },
-  "qrScenes.faq.scanAnswer": {
-    "source": "f8e43435d181",
+  "qrScenes.scenes.bonsai.name": {
+    "source": "e4a37bf01347",
     "status": "machine"
   },
-  "qrScenes.faq.privateQuestion": {
-    "source": "d1d06faa6214",
+  "qrScenes.scenes.bonsai.line": {
+    "source": "bde1ecd27a4b",
     "status": "machine"
   },
-  "qrScenes.faq.privateAnswer": {
-    "source": "05fe50aeb80d",
+  "qrScenes.scenes.biryani.name": {
+    "source": "834f68378b93",
     "status": "machine"
   },
-  "qrScenes.faq.codeQuestion": {
-    "source": "d32a940fa603",
+  "qrScenes.scenes.biryani.line": {
+    "source": "d12f968edcb9",
     "status": "machine"
   },
-  "qrScenes.faq.codeAnswer": {
-    "source": "a8142bfdaf8d",
+  "qrScenes.scenes.dosa.name": {
+    "source": "f96f9ba46a4e",
     "status": "machine"
   },
-  "qrScenes.faq.changeQuestion": {
-    "source": "b258516f5344",
+  "qrScenes.scenes.dosa.line": {
+    "source": "666c2aab69c5",
     "status": "machine"
   },
-  "qrScenes.faq.changeAnswer": {
-    "source": "52fea7fc60b6",
+  "qrScenes.scenes.chai.name": {
+    "source": "b1e160b3fbfb",
     "status": "machine"
   },
-  "qrScenes.faq.downloadQuestion": {
-    "source": "0a2a387f03aa",
+  "qrScenes.scenes.chai.line": {
+    "source": "84969cef7868",
     "status": "machine"
   },
-  "qrScenes.faq.downloadAnswer": {
-    "source": "7cb10bd22228",
+  "qrScenes.scenes.burger.name": {
+    "source": "56e1f235f429",
     "status": "machine"
   },
-  "qrScenes.faq.linksQuestion": {
-    "source": "8107623851d0",
+  "qrScenes.scenes.burger.line": {
+    "source": "4316ab21e8ce",
     "status": "machine"
   },
-  "qrScenes.faq.linksAnswer": {
-    "source": "9eebb60f2099",
+  "qrScenes.scenes.ramen.name": {
+    "source": "8930b1916b28",
     "status": "machine"
   },
-  "qrScenes.faq.webglQuestion": {
-    "source": "61538631701b",
+  "qrScenes.scenes.ramen.line": {
+    "source": "f61444db643e",
     "status": "machine"
   },
-  "qrScenes.faq.webglAnswer": {
-    "source": "b42f43d0fead",
+  "qrScenes.scenes.sweets.name": {
+    "source": "ddf151a73043",
     "status": "machine"
   },
-  "qrScenes.scenes.rooftops.name": {
-    "source": "2f7aa0456b4f",
+  "qrScenes.scenes.sweets.line": {
+    "source": "355b941b27d3",
     "status": "machine"
   },
-  "qrScenes.scenes.rooftops.line": {
-    "source": "f11a13fe91ea",
+  "qrScenes.scenes.holi.name": {
+    "source": "1b52deb4bc9a",
     "status": "machine"
   },
-  "qrScenes.scenes.towers.name": {
-    "source": "471b9b621a96",
+  "qrScenes.scenes.holi.line": {
+    "source": "3f5abfa47072",
     "status": "machine"
   },
-  "qrScenes.scenes.towers.line": {
-    "source": "9e61b006dce6",
+  "qrScenes.scenes.eid.name": {
+    "source": "235aef41bb11",
     "status": "machine"
   },
-  "qrScenes.scenes.books.name": {
-    "source": "9da7f76bc81d",
+  "qrScenes.scenes.eid.line": {
+    "source": "84ef36ed0d7e",
     "status": "machine"
   },
-  "qrScenes.scenes.books.line": {
-    "source": "c368aea5c6fd",
+  "qrScenes.scenes.pongal.name": {
+    "source": "dda9f0a1aadc",
     "status": "machine"
   },
-  "qrScenes.scenes.gifts.name": {
-    "source": "67a025d8b0ec",
+  "qrScenes.scenes.pongal.line": {
+    "source": "226bf6ec678a",
     "status": "machine"
   },
-  "qrScenes.scenes.gifts.line": {
-    "source": "f7083fdbb02b",
+  "qrScenes.scenes.onam.name": {
+    "source": "c08a9bfa0547",
+    "status": "machine"
+  },
+  "qrScenes.scenes.onam.line": {
+    "source": "86940434df52",
+    "status": "machine"
+  },
+  "qrScenes.scenes.lunar.name": {
+    "source": "36be8a0d2b9b",
+    "status": "machine"
+  },
+  "qrScenes.scenes.lunar.line": {
+    "source": "bc821448577e",
+    "status": "machine"
+  },
+  "qrScenes.scenes.halloween.name": {
+    "source": "77645d0d4c8e",
+    "status": "machine"
+  },
+  "qrScenes.scenes.halloween.line": {
+    "source": "b0525cccc83d",
+    "status": "machine"
+  },
+  "qrScenes.scenes.wedding.name": {
+    "source": "3efae58ddd4f",
+    "status": "machine"
+  },
+  "qrScenes.scenes.wedding.line": {
+    "source": "2900ec41cfb7",
+    "status": "machine"
+  },
+  "qrScenes.scenes.balloons.name": {
+    "source": "a455bd1123c6",
+    "status": "machine"
+  },
+  "qrScenes.scenes.balloons.line": {
+    "source": "931174eb6f5d",
+    "status": "machine"
+  },
+  "qrScenes.scenes.monsoon.name": {
+    "source": "fcc71476fa65",
+    "status": "machine"
+  },
+  "qrScenes.scenes.monsoon.line": {
+    "source": "dda21a0d96c3",
+    "status": "machine"
+  },
+  "qrScenes.scenes.beach.name": {
+    "source": "b67672c6bd5d",
+    "status": "machine"
+  },
+  "qrScenes.scenes.beach.line": {
+    "source": "5e7f7494571c",
+    "status": "machine"
+  },
+  "qrScenes.scenes.sunflower.name": {
+    "source": "110b3fe11e24",
+    "status": "machine"
+  },
+  "qrScenes.scenes.sunflower.line": {
+    "source": "0cfe671f7492",
+    "status": "machine"
+  },
+  "qrScenes.scenes.lotus.name": {
+    "source": "187dea60b870",
+    "status": "machine"
+  },
+  "qrScenes.scenes.lotus.line": {
+    "source": "60687d19ae6a",
+    "status": "machine"
+  },
+  "qrScenes.scenes.cactus.name": {
+    "source": "6d57e6e1e948",
+    "status": "machine"
+  },
+  "qrScenes.scenes.cactus.line": {
+    "source": "afd2fa2447a8",
+    "status": "machine"
+  },
+  "qrScenes.scenes.banyan.name": {
+    "source": "45cbc695e786",
+    "status": "machine"
+  },
+  "qrScenes.scenes.banyan.line": {
+    "source": "6fdb5382454c",
+    "status": "machine"
+  },
+  "qrScenes.scenes.rajasthan.name": {
+    "source": "c3c91c57b08c",
+    "status": "machine"
+  },
+  "qrScenes.scenes.rajasthan.line": {
+    "source": "7c5059773725",
+    "status": "machine"
+  },
+  "qrScenes.scenes.kashmir.name": {
+    "source": "95595f07346e",
+    "status": "machine"
+  },
+  "qrScenes.scenes.kashmir.line": {
+    "source": "19669571dacf",
+    "status": "machine"
+  },
+  "qrScenes.scenes.goa.name": {
+    "source": "cd00c0fbd197",
+    "status": "machine"
+  },
+  "qrScenes.scenes.goa.line": {
+    "source": "ac0117dda0e8",
+    "status": "machine"
+  },
+  "qrScenes.scenes.gujarat.name": {
+    "source": "69a017fc67e5",
+    "status": "machine"
+  },
+  "qrScenes.scenes.gujarat.line": {
+    "source": "bed6a8f0cb00",
+    "status": "machine"
+  },
+  "qrScenes.scenes.tamil-nadu.name": {
+    "source": "ffb5c05231fd",
+    "status": "machine"
+  },
+  "qrScenes.scenes.tamil-nadu.line": {
+    "source": "d6c0514d0ea7",
+    "status": "machine"
+  },
+  "qrScenes.scenes.punjab.name": {
+    "source": "f6744d4c9f87",
+    "status": "machine"
+  },
+  "qrScenes.scenes.punjab.line": {
+    "source": "d0efac533083",
+    "status": "machine"
+  },
+  "qrScenes.scenes.sikkim-tea.name": {
+    "source": "29341b381cef",
+    "status": "machine"
+  },
+  "qrScenes.scenes.sikkim-tea.line": {
+    "source": "6241374ece31",
+    "status": "machine"
+  },
+  "qrScenes.scenes.himachal.name": {
+    "source": "fef5e7080a06",
+    "status": "machine"
+  },
+  "qrScenes.scenes.himachal.line": {
+    "source": "699914647e14",
+    "status": "machine"
+  },
+  "qrScenes.scenes.delhi.name": {
+    "source": "50927f940bbd",
+    "status": "machine"
+  },
+  "qrScenes.scenes.delhi.line": {
+    "source": "28fa98464553",
+    "status": "machine"
+  },
+  "qrScenes.scenes.west-bengal.name": {
+    "source": "3f98f7d65d2d",
+    "status": "machine"
+  },
+  "qrScenes.scenes.west-bengal.line": {
+    "source": "f92799714898",
+    "status": "machine"
+  },
+  "qrScenes.scenes.mumbai.name": {
+    "source": "d7cd67e6d350",
+    "status": "machine"
+  },
+  "qrScenes.scenes.mumbai.line": {
+    "source": "a312f295d5d5",
+    "status": "machine"
+  },
+  "qrScenes.scenes.jaipur.name": {
+    "source": "8959c03636ba",
+    "status": "machine"
+  },
+  "qrScenes.scenes.jaipur.line": {
+    "source": "9570b5025f40",
+    "status": "machine"
+  },
+  "qrScenes.scenes.paris.name": {
+    "source": "99a55ac8045e",
+    "status": "machine"
+  },
+  "qrScenes.scenes.paris.line": {
+    "source": "ab4db85e2b31",
+    "status": "machine"
+  },
+  "qrScenes.scenes.new-york.name": {
+    "source": "d776cb246de2",
+    "status": "machine"
+  },
+  "qrScenes.scenes.new-york.line": {
+    "source": "0c9fc9ef2929",
+    "status": "machine"
+  },
+  "qrScenes.scenes.tokyo.name": {
+    "source": "c5e29c6326cb",
+    "status": "machine"
+  },
+  "qrScenes.scenes.tokyo.line": {
+    "source": "ca716b0d7c48",
+    "status": "machine"
+  },
+  "qrScenes.scenes.london.name": {
+    "source": "06a417a99f20",
+    "status": "machine"
+  },
+  "qrScenes.scenes.london.line": {
+    "source": "80aaa981757b",
+    "status": "machine"
+  },
+  "qrScenes.scenes.carousel.name": {
+    "source": "37219fbc65a8",
+    "status": "machine"
+  },
+  "qrScenes.scenes.carousel.line": {
+    "source": "9f892214e1c2",
+    "status": "machine"
+  },
+  "qrScenes.scenes.hot-air-balloons.name": {
+    "source": "405dea296a03",
+    "status": "machine"
+  },
+  "qrScenes.scenes.hot-air-balloons.line": {
+    "source": "1b4b75bf4f21",
+    "status": "machine"
+  },
+  "qrScenes.scenes.castle.name": {
+    "source": "419fb3b818e6",
+    "status": "machine"
+  },
+  "qrScenes.scenes.castle.line": {
+    "source": "6f171b3ba1d4",
+    "status": "machine"
+  },
+  "qrScenes.scenes.rocket.name": {
+    "source": "d40a5aca994e",
+    "status": "machine"
+  },
+  "qrScenes.scenes.rocket.line": {
+    "source": "4fc97b16580b",
+    "status": "machine"
+  },
+  "qrScenes.scenes.treasure-island.name": {
+    "source": "0c56112add59",
+    "status": "machine"
+  },
+  "qrScenes.scenes.treasure-island.line": {
+    "source": "2c3073ce69e2",
+    "status": "machine"
+  },
+  "qrScenes.scenes.seasons.name": {
+    "source": "a7a789d4de6e",
+    "status": "machine"
+  },
+  "qrScenes.scenes.seasons.line": {
+    "source": "021cd517c60d",
+    "status": "machine"
+  },
+  "qrScenes.editor.tabsLabel": {
+    "source": "3208525bfd75",
+    "status": "machine"
+  },
+  "qrScenes.editor.tabs.link": {
+    "source": "a6a32dbc5618",
+    "status": "machine"
+  },
+  "qrScenes.editor.tabs.scene": {
+    "source": "477e5af2fd7e",
+    "status": "machine"
+  },
+  "qrScenes.editor.tabs.style": {
+    "source": "7e744141b40e",
+    "status": "machine"
+  },
+  "qrScenes.editor.scansOpen": {
+    "source": "89d886d47495",
+    "status": "machine"
+  },
+  "qrScenes.editor.shuffle": {
+    "source": "317cb3a7efad",
+    "status": "machine"
+  },
+  "qrScenes.editor.combinations": {
+    "source": "8490c7a5fd15",
+    "status": "machine"
+  },
+  "qrScenes.editor.seeCode": {
+    "source": "1b5bff26cd0d",
+    "status": "machine"
+  },
+  "qrScenes.editor.backToEditor": {
+    "source": "41ee88159209",
+    "status": "machine"
+  },
+  "qrScenes.editor.colour": {
+    "source": "3a9dfa58df63",
+    "status": "machine"
+  },
+  "qrScenes.editor.light": {
+    "source": "dbcd5e7bb7a0",
+    "status": "machine"
+  },
+  "qrScenes.editor.frame": {
+    "source": "d0b50e064a4f",
+    "status": "machine"
+  },
+  "qrScenes.editor.sky": {
+    "source": "d8929405945b",
+    "status": "machine"
+  },
+  "qrScenes.editor.backdrop": {
+    "source": "79ecdd79912a",
+    "status": "machine"
+  },
+  "qrScenes.editor.lights.day": {
+    "source": "8f2364e11b8b",
+    "status": "machine"
+  },
+  "qrScenes.editor.lights.golden": {
+    "source": "d826d27be54d",
+    "status": "machine"
+  },
+  "qrScenes.editor.lights.night": {
+    "source": "4e9f8db8242b",
+    "status": "machine"
+  },
+  "qrScenes.editor.skies.none": {
+    "source": "67e1bca0889b",
+    "status": "machine"
+  },
+  "qrScenes.editor.skies.snow": {
+    "source": "4f946da92e82",
+    "status": "machine"
+  },
+  "qrScenes.editor.skies.petals": {
+    "source": "2a507212b229",
+    "status": "machine"
+  },
+  "qrScenes.editor.skies.leaves": {
+    "source": "0e23163adf07",
+    "status": "machine"
+  },
+  "qrScenes.editor.skies.fireflies": {
+    "source": "b553e42907ee",
+    "status": "machine"
+  },
+  "qrScenes.editor.backdrops.paper": {
+    "source": "35045eff549e",
+    "status": "machine"
+  },
+  "qrScenes.editor.backdrops.mist": {
+    "source": "eaae3408200c",
+    "status": "machine"
+  },
+  "qrScenes.editor.backdrops.blush": {
+    "source": "c5c152f7e890",
+    "status": "machine"
+  },
+  "qrScenes.editor.backdrops.sage": {
+    "source": "5faa713a75d7",
+    "status": "machine"
+  },
+  "qrScenes.editor.backdrops.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.backdrops.night": {
+    "source": "4e9f8db8242b",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.village.mixed": {
+    "source": "f340b6d6edef",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.village.slate": {
+    "source": "10ad4c387363",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.village.terracotta": {
+    "source": "433d669dcf6e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.village.forest": {
+    "source": "eed88b3afe90",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.village.midnight": {
+    "source": "aa996cf21f0d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.village.heather": {
+    "source": "ed14016728b2",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.cake.chocolate": {
+    "source": "a61c254e6f4e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.cake.berry": {
+    "source": "ef2a28f03f6e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.cake.blueberry": {
+    "source": "d20244149576",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.cake.pistachio": {
+    "source": "0eef08115fe3",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.cake.caramel": {
+    "source": "dca40757d00d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.cake.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.flowers.rose": {
+    "source": "e10d850954a8",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.flowers.lilac": {
+    "source": "e3233c699c7d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.flowers.sunset": {
+    "source": "275dbda9dedb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lighthouse.classic": {
+    "source": "ae25d6481fc1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lighthouse.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lighthouse.navy": {
+    "source": "fb2fc1b3b8cc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lighthouse.sunset": {
+    "source": "275dbda9dedb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lighthouse.sage": {
+    "source": "5faa713a75d7",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lighthouse.storm": {
+    "source": "5870f9bfd157",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.samosa.brass": {
+    "source": "54fb636380fa",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.samosa.chutney": {
+    "source": "28ded8125410",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.samosa.tamarind": {
+    "source": "d85576a38083",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.samosa.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.samosa.masala": {
+    "source": "67a13f9be98a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.samosa.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pizza.tomato": {
+    "source": "8289a9844fd5",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pizza.basil": {
+    "source": "a3ef49d473ee",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pizza.paprika": {
+    "source": "6923479cd452",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pizza.beet": {
+    "source": "ce80e5b75cf0",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pizza.truffle": {
+    "source": "8713a2b546d0",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pizza.charcoal": {
+    "source": "2632c885aa43",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.diwali.kumkum": {
+    "source": "8bc7e9be9b95",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.diwali.peacock": {
+    "source": "69e77a2d45ec",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.diwali.marigold": {
+    "source": "1e88e535dd0e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.diwali.jewel": {
+    "source": "e5ff9cc64a8e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.diwali.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.diwali.emerald": {
+    "source": "af1ccb31304d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.bengaluru.raintree": {
+    "source": "a71bac539f77",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.bengaluru.gulmohar": {
+    "source": "fa9f9cf331ff",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.bengaluru.jacaranda": {
+    "source": "cebf6c40a684",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.bengaluru.tabebuia": {
+    "source": "50f7498d2da7",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.bengaluru.lake": {
+    "source": "520827939415",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.bengaluru.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.backwaters.monsoon": {
+    "source": "fcc71476fa65",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.backwaters.paddy": {
+    "source": "65b3bbbc22a3",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.backwaters.lagoon": {
+    "source": "d24d90a3e254",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.backwaters.lotus": {
+    "source": "3ae3d8e2220b",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.backwaters.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.backwaters.coir": {
+    "source": "a57d994a3e8b",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.bonsai.juniper": {
+    "source": "fe6a448ec937",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.bonsai.maple": {
+    "source": "65558e90c665",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.bonsai.blossom": {
+    "source": "dda73729ddcb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.biryani.saffron": {
+    "source": "6d763d187f2c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.biryani.mint": {
+    "source": "ced97cc4a377",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.biryani.masala": {
+    "source": "67a13f9be98a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.biryani.kokum": {
+    "source": "62cf01f53cf7",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.biryani.clove": {
+    "source": "aec25d7870e5",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.biryani.coal": {
+    "source": "4cc1d6e9f857",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.dosa.ghee": {
+    "source": "a91326c6c7f0",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.dosa.leaf": {
+    "source": "33a0c146ab2e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.dosa.chilli": {
+    "source": "77437f636da2",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.dosa.coffee": {
+    "source": "6e3ea0a33a75",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.dosa.tamarind": {
+    "source": "d85576a38083",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.dosa.steel": {
+    "source": "ea9973d1460e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.chai.masala": {
+    "source": "67a13f9be98a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.chai.elaichi": {
+    "source": "ffa95babefff",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.chai.kulhad": {
+    "source": "0533012cbdcc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.chai.monsoon": {
+    "source": "fcc71476fa65",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.chai.rose": {
+    "source": "e10d850954a8",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.chai.coal": {
+    "source": "4cc1d6e9f857",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.burger.classic": {
+    "source": "ae25d6481fc1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.burger.garden": {
+    "source": "e462ccce4051",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.burger.ketchup": {
+    "source": "33bb607db77d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.burger.smoky": {
+    "source": "aeeb4201914e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.burger.mustard": {
+    "source": "4ec51082ce79",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.burger.berry": {
+    "source": "ef2a28f03f6e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.ramen.shoyu": {
+    "source": "bb2397e9e273",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.ramen.miso": {
+    "source": "17c7fd8325bf",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.ramen.matcha": {
+    "source": "ba980d06796a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.ramen.spicy": {
+    "source": "d2e3dad7ad98",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.ramen.beni": {
+    "source": "58575a0d7a9d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.ramen.kuro": {
+    "source": "5ba3fd949ca8",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sweets.kesar": {
+    "source": "6d763d187f2c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sweets.pista": {
+    "source": "0eef08115fe3",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sweets.rose": {
+    "source": "e10d850954a8",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sweets.chocolate": {
+    "source": "a61c254e6f4e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sweets.jamun": {
+    "source": "1b5706b7eff3",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sweets.midnight": {
+    "source": "aa996cf21f0d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.holi.gulal": {
+    "source": "1d6ae9dd58ae",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.holi.sunshine": {
+    "source": "e807b101a103",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.holi.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.holi.violet": {
+    "source": "2a36428839a3",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.holi.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.holi.leaf": {
+    "source": "b83382a973db",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.eid.sapphire": {
+    "source": "d142d3dd1dbb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.eid.turquoise": {
+    "source": "27b0da11a987",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.eid.amethyst": {
+    "source": "12b9b4fa9837",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.eid.rose": {
+    "source": "e10d850954a8",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.eid.bronze": {
+    "source": "d916515d826c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.eid.slate": {
+    "source": "10ad4c387363",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pongal.terracotta": {
+    "source": "433d669dcf6e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pongal.turmeric": {
+    "source": "60f9ceba5d31",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pongal.leaf": {
+    "source": "dff30deec1d1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pongal.kumkum": {
+    "source": "233953e3cd62",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pongal.cane": {
+    "source": "ad32d6a38355",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.pongal.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.onam.marigold": {
+    "source": "1e88e535dd0e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.onam.chethi": {
+    "source": "8878713061db",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.onam.leaf": {
+    "source": "dff30deec1d1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.onam.vadamalli": {
+    "source": "081926e8a250",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.onam.lotus": {
+    "source": "3ae3d8e2220b",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.onam.peacock": {
+    "source": "69e77a2d45ec",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lunar.crimson": {
+    "source": "133f94844291",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lunar.amber": {
+    "source": "a5cccbcead7d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lunar.jade": {
+    "source": "9fbbe982e10d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lunar.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lunar.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lunar.rosewood": {
+    "source": "65f567779d40",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.halloween.pumpkin": {
+    "source": "c6c5211a5079",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.halloween.midnight": {
+    "source": "aa996cf21f0d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.halloween.moss": {
+    "source": "cb54feade6ec",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.halloween.blood": {
+    "source": "8a7961ab5983",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.halloween.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.halloween.ink": {
+    "source": "f089d6229593",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.wedding.rose": {
+    "source": "e10d850954a8",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.wedding.marigold": {
+    "source": "1e88e535dd0e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.wedding.ivory": {
+    "source": "bd60dbefb7cb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.wedding.peacock": {
+    "source": "69e77a2d45ec",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.wedding.emerald": {
+    "source": "af1ccb31304d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.wedding.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.balloons.candy": {
+    "source": "c2d3bfa84436",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.balloons.ocean": {
+    "source": "fed12611d2d8",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.balloons.citrus": {
+    "source": "16eddf1578ae",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.balloons.grape": {
+    "source": "24adb72e01fd",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.balloons.mint": {
+    "source": "ced97cc4a377",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.balloons.midnight": {
+    "source": "aa996cf21f0d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.monsoon.emerald": {
+    "source": "af1ccb31304d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.monsoon.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.monsoon.slate": {
+    "source": "10ad4c387363",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.monsoon.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.monsoon.rain": {
+    "source": "a6d20aa6a4c7",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.monsoon.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.beach.lagoon": {
+    "source": "d24d90a3e254",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.beach.coral": {
+    "source": "56ac628a2f10",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.beach.sunset": {
+    "source": "275dbda9dedb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.beach.palm": {
+    "source": "7dc40526168e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.beach.deep": {
+    "source": "f0dd863ea562",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.beach.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sunflower.gold": {
+    "source": "6249df4367d0",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sunflower.flame": {
+    "source": "dfb0f521ab24",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sunflower.cocoa": {
+    "source": "527859c0ad13",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sunflower.meadow": {
+    "source": "02957438a308",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sunflower.sky": {
+    "source": "b72804afefc3",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sunflower.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lotus.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lotus.jade": {
+    "source": "9fbbe982e10d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lotus.lagoon": {
+    "source": "d24d90a3e254",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lotus.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lotus.moss": {
+    "source": "cb54feade6ec",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.lotus.ink": {
+    "source": "f089d6229593",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.cactus.sage": {
+    "source": "5faa713a75d7",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.cactus.sunset": {
+    "source": "275dbda9dedb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.cactus.desert": {
+    "source": "0c8ffc174688",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.banyan.forest": {
+    "source": "eed88b3afe90",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.banyan.olive": {
+    "source": "3038ab334a53",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.banyan.rust": {
+    "source": "d9aa89fdd15a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rajasthan.sandstone": {
+    "source": "9e51f828316a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rajasthan.rose": {
+    "source": "b678f09e34a9",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rajasthan.indigo": {
+    "source": "ad2af860e117",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rajasthan.saffron": {
+    "source": "6d763d187f2c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rajasthan.emerald": {
+    "source": "af1ccb31304d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rajasthan.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.kashmir.lake": {
+    "source": "a631a0eeb78a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.kashmir.dawn": {
+    "source": "0dfd8feb99c0",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.kashmir.pine": {
+    "source": "7859fff77202",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.kashmir.saffron": {
+    "source": "6d763d187f2c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.kashmir.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.kashmir.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.kashmir.summer": {
+    "source": "a4e005b99de7",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.goa.sea": {
+    "source": "61ec2059d45b",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.goa.sunset": {
+    "source": "275dbda9dedb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.goa.palm": {
+    "source": "1e560bfb3170",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.goa.coral": {
+    "source": "56ac628a2f10",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.goa.night": {
+    "source": "4e9f8db8242b",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.goa.lagoon": {
+    "source": "d24d90a3e254",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.gujarat.sandstone": {
+    "source": "9e51f828316a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.gujarat.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.gujarat.rose": {
+    "source": "e10d850954a8",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.gujarat.emerald": {
+    "source": "af1ccb31304d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.gujarat.saffron": {
+    "source": "6d763d187f2c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.gujarat.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tamil-nadu.earth": {
+    "source": "e4c6267af17e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tamil-nadu.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tamil-nadu.leaf": {
+    "source": "33a0c146ab2e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tamil-nadu.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tamil-nadu.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tamil-nadu.saffron": {
+    "source": "6d763d187f2c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.punjab.soil": {
+    "source": "032b5a60d38e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.punjab.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.punjab.phulkari": {
+    "source": "6322be57779e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.punjab.leaf": {
+    "source": "dff30deec1d1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.punjab.brick": {
+    "source": "84e1f590dd73",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.punjab.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sikkim-tea.tea": {
+    "source": "17a049fb2956",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sikkim-tea.mist": {
+    "source": "7910fc9103bb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sikkim-tea.earth": {
+    "source": "b7c9b5ccd3e3",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sikkim-tea.rhododendron": {
+    "source": "3bede57bff09",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sikkim-tea.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.sikkim-tea.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.himachal.pine": {
+    "source": "9d2f47b2046b",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.himachal.sky": {
+    "source": "450ff99cfe0b",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.himachal.apple": {
+    "source": "f268425fb8b4",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.himachal.earth": {
+    "source": "b7c9b5ccd3e3",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.himachal.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.himachal.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.himachal.snow": {
+    "source": "4f946da92e82",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.himachal.autumn": {
+    "source": "c33f7d385b12",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.delhi.sandstone": {
+    "source": "e2c5d631c7fb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.delhi.lawn": {
+    "source": "bae88bdd369c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.delhi.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.delhi.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.delhi.winter": {
+    "source": "611ef474c3e8",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.delhi.marigold": {
+    "source": "1e88e535dd0e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.west-bengal.leaf": {
+    "source": "e5a3baead71d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.west-bengal.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.west-bengal.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.west-bengal.teal": {
+    "source": "bc63bf00dc69",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.west-bengal.mustard": {
+    "source": "4ec51082ce79",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.west-bengal.slate": {
+    "source": "2f0db5cd19e1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.mumbai.dusk": {
+    "source": "c1efb96c8731",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.mumbai.slate": {
+    "source": "2f0db5cd19e1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.mumbai.palm": {
+    "source": "1e560bfb3170",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.mumbai.coral": {
+    "source": "56ac628a2f10",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.mumbai.ochre": {
+    "source": "30cddcc12de0",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.mumbai.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.jaipur.sky": {
+    "source": "450ff99cfe0b",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.jaipur.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.jaipur.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.jaipur.emerald": {
+    "source": "af1ccb31304d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.jaipur.saffron": {
+    "source": "6d763d187f2c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.jaipur.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.paris.slate": {
+    "source": "879f746811f5",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.paris.garden": {
+    "source": "0f87ac2227b1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.paris.bordeaux": {
+    "source": "faa8cc9aeb90",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.paris.bronze": {
+    "source": "d916515d826c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.paris.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.paris.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.new-york.midnight": {
+    "source": "0b31ed2ae604",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.new-york.brownstone": {
+    "source": "1869ebd85948",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.new-york.hudson": {
+    "source": "a02cd62703f1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.new-york.park": {
+    "source": "f97551adc973",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.new-york.theatre": {
+    "source": "c0be4a83c61a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.new-york.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tokyo.indigo": {
+    "source": "d81ab149e977",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tokyo.matcha": {
+    "source": "4d3df250ef4c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tokyo.sakura": {
+    "source": "ca8203711df0",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tokyo.persimmon": {
+    "source": "2c96298f9c9c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tokyo.wisteria": {
+    "source": "1d568bc6bf3c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.tokyo.celadon": {
+    "source": "29d78bc5b387",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.london.thames": {
+    "source": "a02cd62703f1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.london.rain": {
+    "source": "bf01b51e8bc6",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.london.brick": {
+    "source": "bbdcb92a628e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.london.park": {
+    "source": "f97551adc973",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.london.ale": {
+    "source": "47ed87dd0f55",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.london.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.carousel.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.carousel.ruby": {
+    "source": "108040ac289a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.carousel.night": {
+    "source": "b6a1cd7032fb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.carousel.meadow": {
+    "source": "424b88607e9a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.carousel.lagoon": {
+    "source": "d24d90a3e254",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.carousel.toffee": {
+    "source": "260977776962",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.hot-air-balloons.meadow": {
+    "source": "424b88607e9a",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.hot-air-balloons.sky": {
+    "source": "450ff99cfe0b",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.hot-air-balloons.dawn": {
+    "source": "0dfd8feb99c0",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.hot-air-balloons.harvest": {
+    "source": "c91ab8b61d37",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.hot-air-balloons.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.hot-air-balloons.lake": {
+    "source": "69ef5fb75037",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.castle.moss": {
+    "source": "1dd7a4ae51b7",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.castle.royal": {
+    "source": "6ec4ac947e4d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.castle.rose": {
+    "source": "e10d850954a8",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.castle.amber": {
+    "source": "a5cccbcead7d",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.castle.plum": {
+    "source": "c8b2fae9f5dc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.castle.teal": {
+    "source": "fa15a5c1d610",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rocket.night": {
+    "source": "b6a1cd7032fb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rocket.steel": {
+    "source": "8e18b90b212e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rocket.mars": {
+    "source": "44c3e71ca0b1",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rocket.nebula": {
+    "source": "04b8dcba096f",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rocket.ember": {
+    "source": "9a0645fd084e",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.rocket.field": {
+    "source": "946f673532a7",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.treasure-island.lagoon": {
+    "source": "4017c67ebd31",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.treasure-island.ocean": {
+    "source": "a1cfab2730d7",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.treasure-island.jungle": {
+    "source": "974738674efc",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.treasure-island.rum": {
+    "source": "b25d4b3751d5",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.treasure-island.sunset": {
+    "source": "275dbda9dedb",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.treasure-island.dusk": {
+    "source": "abd7160c1f46",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.seasons.spring": {
+    "source": "db29e82a9287",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.seasons.summer": {
+    "source": "c0de243c407c",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.seasons.autumn": {
+    "source": "e0906c2d6dc6",
+    "status": "machine"
+  },
+  "qrScenes.editor.colours.seasons.winter": {
+    "source": "1b17869e03ec",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.village.wall": {
+    "source": "b19fb251bc23",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.village.garland": {
+    "source": "8830a3ed752d",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.village.moat": {
+    "source": "01ec6ad53a39",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.village.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.cake.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.cake.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.flowers.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.lighthouse.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.lighthouse.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.samosa.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.samosa.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.pizza.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.pizza.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.diwali.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.diwali.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.bengaluru.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.backwaters.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.backwaters.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.bonsai.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.biryani.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.biryani.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.dosa.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.dosa.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.chai.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.chai.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.burger.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.burger.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.ramen.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.ramen.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.sweets.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.sweets.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.holi.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.holi.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.eid.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.eid.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.pongal.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.pongal.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.onam.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.onam.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.lunar.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.lunar.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.halloween.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.halloween.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.wedding.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.wedding.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.balloons.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.balloons.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.monsoon.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.monsoon.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.beach.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.beach.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.sunflower.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.sunflower.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.lotus.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.lotus.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.cactus.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.banyan.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.rajasthan.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.rajasthan.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.kashmir.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.kashmir.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.goa.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.goa.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.gujarat.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.gujarat.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.tamil-nadu.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.tamil-nadu.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.punjab.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.punjab.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.sikkim-tea.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.sikkim-tea.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.himachal.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.himachal.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.delhi.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.west-bengal.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.west-bengal.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.mumbai.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.jaipur.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.paris.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.new-york.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.tokyo.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.london.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.carousel.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.carousel.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.hot-air-balloons.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.hot-air-balloons.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.castle.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.castle.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.rocket.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.rocket.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.treasure-island.fine": {
+    "source": "8749d171e97f",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.treasure-island.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.editor.frames.seasons.plain": {
+    "source": "c398ee68accd",
+    "status": "machine"
+  },
+  "qrScenes.share.title": {
+    "source": "c57963cf5867",
+    "status": "machine"
+  },
+  "qrScenes.share.intro": {
+    "source": "0d5e26f0c818",
+    "status": "machine"
+  },
+  "qrScenes.share.link": {
+    "source": "891e16b0ce2d",
+    "status": "machine"
+  },
+  "qrScenes.share.linkNote": {
+    "source": "7328018ffaa5",
+    "status": "machine"
+  },
+  "qrScenes.share.faced": {
+    "source": "9ff9371047f2",
+    "status": "machine"
+  },
+  "qrScenes.share.facedNote": {
+    "source": "1d76e3e00dd6",
+    "status": "machine"
+  },
+  "qrScenes.share.larger": {
+    "source": "5b4a61754055",
+    "status": "machine"
+  },
+  "qrScenes.share.angled": {
+    "source": "15b304a06170",
+    "status": "machine"
+  },
+  "qrScenes.share.angledNote": {
+    "source": "f38491e40e5e",
+    "status": "machine"
+  },
+  "qrScenes.share.video": {
+    "source": "01c390d23f0e",
+    "status": "machine"
+  },
+  "qrScenes.share.videoNote": {
+    "source": "46bda3247b71",
+    "status": "machine"
+  },
+  "qrScenes.share.recording": {
+    "source": "67b582ee15df",
+    "status": "machine"
+  },
+  "qrScenes.share.videoFailed": {
+    "source": "30c583b2271e",
+    "status": "machine"
+  },
+  "qrScenes.share.code": {
+    "source": "19ce91f1f014",
+    "status": "machine"
+  },
+  "qrScenes.share.codeNote": {
+    "source": "2241654dad4e",
+    "status": "machine"
+  },
+  "qrScenes.share.embed": {
+    "source": "b01b07859ef0",
+    "status": "machine"
+  },
+  "qrScenes.share.embedNote": {
+    "source": "13fdf189786f",
+    "status": "machine"
+  },
+  "qrScenes.share.copyCode": {
+    "source": "49a0053f3b0d",
+    "status": "machine"
+  },
+  "qrScenes.share.codeCopied": {
+    "source": "39868c869677",
+    "status": "machine"
+  },
+  "qrScenes.share.fileSize": {
+    "source": "0b78279197d4",
+    "status": "machine"
+  },
+  "qrScenes.share.embedTitle": {
+    "source": "de0bfa7fc544",
+    "status": "machine"
+  },
+  "qrScenes.share.madeWith": {
+    "source": "fe75f54e21c5",
+    "status": "machine"
+  },
+  "qrScenes.share.download": {
+    "source": "d6eafe823591",
     "status": "machine"
   },
   "qrScenes.tool.linkLabel": {
@@ -5009,10 +7069,6 @@
   },
   "qrScenes.tool.linkHint": {
     "source": "e20516bb6ed2",
-    "status": "machine"
-  },
-  "qrScenes.tool.draw": {
-    "source": "c54c22eb3c02",
     "status": "machine"
   },
   "qrScenes.tool.example": {
@@ -5035,28 +7091,12 @@
     "source": "bf01d86d8246",
     "status": "machine"
   },
-  "qrScenes.tool.sceneLegend": {
-    "source": "477e5af2fd7e",
-    "status": "machine"
-  },
   "qrScenes.tool.canvasLabel": {
     "source": "96b01c64eff9",
     "status": "machine"
   },
   "qrScenes.tool.loading": {
     "source": "b63c3460b9b1",
-    "status": "machine"
-  },
-  "qrScenes.tool.stateAngle": {
-    "source": "a013202e8e93",
-    "status": "machine"
-  },
-  "qrScenes.tool.stateTurning": {
-    "source": "40635860a307",
-    "status": "machine"
-  },
-  "qrScenes.tool.stateFacing": {
-    "source": "23beb3c5adb1",
     "status": "machine"
   },
   "qrScenes.tool.turn": {
@@ -5067,12 +7107,16 @@
     "source": "c89d0a563cc8",
     "status": "machine"
   },
-  "qrScenes.tool.turnHint": {
-    "source": "44b20d7262f2",
+  "qrScenes.tool.hint": {
+    "source": "267020a4c9e9",
     "status": "machine"
   },
-  "qrScenes.tool.shareLegend": {
-    "source": "29887a5ff984",
+  "qrScenes.tool.hintTouch": {
+    "source": "1428d8865388",
+    "status": "machine"
+  },
+  "qrScenes.tool.scanNow": {
+    "source": "f5ab4b541620",
     "status": "machine"
   },
   "qrScenes.tool.copyLink": {
@@ -5091,32 +7135,16 @@
     "source": "29887a5ff984",
     "status": "machine"
   },
+  "qrScenes.tool.shareDevice": {
+    "source": "0c3d171d3e2d",
+    "status": "machine"
+  },
   "qrScenes.tool.shareTitle": {
     "source": "1fe87fc5803e",
     "status": "machine"
   },
   "qrScenes.tool.shareFailed": {
     "source": "7b80a16cd9f8",
-    "status": "machine"
-  },
-  "qrScenes.tool.downloadLegend": {
-    "source": "d6eafe823591",
-    "status": "machine"
-  },
-  "qrScenes.tool.downloadPicture": {
-    "source": "9a1c54f55e7c",
-    "status": "machine"
-  },
-  "qrScenes.tool.downloadPictureNote": {
-    "source": "38d87b610700",
-    "status": "machine"
-  },
-  "qrScenes.tool.downloadCodePng": {
-    "source": "381d723b646e",
-    "status": "machine"
-  },
-  "qrScenes.tool.downloadCodeSvg": {
-    "source": "f72aa3bb3266",
     "status": "machine"
   },
   "qrScenes.tool.downloadFailed": {
@@ -5133,6 +7161,170 @@
   },
   "qrScenes.tool.fallbackExample": {
     "source": "c021656b4d37",
+    "status": "machine"
+  },
+  "qrScenes.tool.fallbackNoteGenerated": {
+    "source": "cc0b2682a310",
+    "status": "machine"
+  },
+  "qrScenes.generate.title": {
+    "source": "fcadc4aa4809",
+    "status": "machine"
+  },
+  "qrScenes.generate.label": {
+    "source": "3cd004d6d1fc",
+    "status": "machine"
+  },
+  "qrScenes.generate.placeholder": {
+    "source": "76dc026fc408",
+    "status": "machine"
+  },
+  "qrScenes.generate.examples.a": {
+    "source": "a436ef3821f9",
+    "status": "machine"
+  },
+  "qrScenes.generate.examples.b": {
+    "source": "6d3b5ea62143",
+    "status": "machine"
+  },
+  "qrScenes.generate.examples.c": {
+    "source": "dd7a9e1220fb",
+    "status": "machine"
+  },
+  "qrScenes.generate.submit": {
+    "source": "49e49bb4401e",
+    "status": "machine"
+  },
+  "qrScenes.generate.generating": {
+    "source": "75428f96980e",
+    "status": "machine"
+  },
+  "qrScenes.generate.checking": {
+    "source": "85315cd12cdc",
+    "status": "machine"
+  },
+  "qrScenes.generate.cancel": {
+    "source": "19766ed6ccb2",
+    "status": "machine"
+  },
+  "qrScenes.generate.counter": {
+    "source": "211d37fd8d39",
+    "status": "machine"
+  },
+  "qrScenes.generate.left": {
+    "source": "1b0081211a9c",
+    "status": "machine"
+  },
+  "qrScenes.generate.usedUp": {
+    "source": "91a4ac54c495",
+    "status": "machine"
+  },
+  "qrScenes.generate.businessHint": {
+    "source": "21053cca699c",
+    "status": "machine"
+  },
+  "qrScenes.generate.madeWithAi": {
+    "source": "847ccbb250cd",
+    "status": "machine"
+  },
+  "qrScenes.generate.paused": {
+    "source": "faccc7339662",
+    "status": "machine"
+  },
+  "qrScenes.generate.forbidden": {
+    "source": "412226fd03d1",
+    "status": "machine"
+  },
+  "qrScenes.generate.signIn": {
+    "source": "bfd402b2f6f3",
+    "status": "machine"
+  },
+  "qrScenes.generate.gate.title": {
+    "source": "1ec5dd1d6b48",
+    "status": "machine"
+  },
+  "qrScenes.generate.gate.body": {
+    "source": "4cadf5994e68",
+    "status": "machine"
+  },
+  "qrScenes.generate.gate.bodyTrial": {
+    "source": "0c6e6f685309",
+    "status": "machine"
+  },
+  "qrScenes.generate.gate.action": {
+    "source": "7603cdd67661",
+    "status": "machine"
+  },
+  "qrScenes.generate.errors.content": {
+    "source": "8ba5fc305413",
+    "status": "machine"
+  },
+  "qrScenes.generate.errors.cantDraw": {
+    "source": "ff9dfde66650",
+    "status": "machine"
+  },
+  "qrScenes.generate.errors.notScannable": {
+    "source": "ce5b70b8c353",
+    "status": "machine"
+  },
+  "qrScenes.generate.errors.failed": {
+    "source": "ce5b70b8c353",
+    "status": "machine"
+  },
+  "qrScenes.generate.errors.timeout": {
+    "source": "0f342afee2a0",
+    "status": "machine"
+  },
+  "qrScenes.generate.errors.attempts": {
+    "source": "2472d36eedb5",
+    "status": "machine"
+  },
+  "qrScenes.generate.errors.rateLimited": {
+    "source": "65882f8cfa4c",
+    "status": "machine"
+  },
+  "qrScenes.generate.errors.cantShow": {
+    "source": "83aa64e73870",
+    "status": "machine"
+  },
+  "qrScenes.generate.errors.missing": {
+    "source": "69124884ce6b",
+    "status": "machine"
+  },
+  "qrScenes.generate.yours.title": {
+    "source": "310ae8aea8ff",
+    "status": "machine"
+  },
+  "qrScenes.generate.yours.options": {
+    "source": "79baf5743cef",
+    "status": "machine"
+  },
+  "qrScenes.generate.yours.delete": {
+    "source": "e2d0a54968ea",
+    "status": "machine"
+  },
+  "qrScenes.generate.yours.deleteTitle": {
+    "source": "0888aa634f66",
+    "status": "machine"
+  },
+  "qrScenes.generate.yours.deleteConfirm": {
+    "source": "7a1af44b0b5c",
+    "status": "machine"
+  },
+  "qrScenes.generate.yours.keep": {
+    "source": "fdce5da2cec2",
+    "status": "machine"
+  },
+  "qrScenes.generate.yours.deleted": {
+    "source": "55ca597b9cad",
+    "status": "machine"
+  },
+  "qrScenes.generate.yours.deleteFailed": {
+    "source": "08488e5d1c98",
+    "status": "machine"
+  },
+  "qrScenes.generate.yours.more": {
+    "source": "f5c9bd131486",
     "status": "machine"
   },
   "ai.metaTitle": {
@@ -5981,6 +8173,10 @@
   },
   "editor.actionBar.downloadDialog.makeManyFromACsv": {
     "source": "2af7ba1369bb",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.openPrintStudio": {
+    "source": "00db4609843b",
     "status": "machine"
   },
   "editor.actionBar.downloadDialog.nudgeDynamic": {
@@ -14337,6 +16533,10 @@
   },
   "playground.heading": {
     "source": "4b6c38e8419d",
+    "status": "machine"
+  },
+  "playground.tryScenes": {
+    "source": "b21442d49c57",
     "status": "machine"
   },
   "playground.loading": {
@@ -37208,7 +39408,7 @@
     "status": "machine"
   },
   "ogImages.qrScenes.label": {
-    "source": "75b2ee774764",
+    "source": "3157711e2f99",
     "status": "machine"
   },
   "ogImages.qrScenes.title": {

@@ -1918,3 +1918,107 @@
     padding: 14px 12px 18px;
   }
 }
+
+/* ---------- The 3D scenes (/sekai) without WebGL: the plain code and a still, side by side ---------- */
+.qx-clean .qs-fallback-frame {
+  display: block;
+  height: calc(100% - 26px);
+  aspect-ratio: 1;
+  padding: 10px;
+  border: 10px solid var(--hc-blue);
+  background: #fff;
+}
+.qx-clean .qs-fallback-frame img {
+  height: 100%;
+  border: 0;
+}
+.qx-clean .qs-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+}
+.qx-clean .qs-fallback-pair {
+  display: flex;
+  gap: 16px;
+  height: min(100% - 40px, 420px);
+}
+.qx-clean .qs-fallback figure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+}
+.qx-clean .qs-fallback img,
+.qx-clean .qs-fallback-blank {
+  aspect-ratio: 1;
+  height: calc(100% - 26px);
+  width: auto;
+  border: 1px solid var(--hc-line2);
+  background: var(--hc-bg);
+}
+.qx-clean .qs-fallback figcaption {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--hc-mute);
+}
+.qx-clean .qs-fallback > p {
+  max-width: 560px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--hc-mute);
+  text-align: center;
+}
+@media (max-width: 639px) {
+  .qx-clean .qs-fallback-pair {
+    gap: 10px;
+    height: auto;
+    width: 100%;
+  }
+  .qx-clean .qs-fallback figure {
+    flex: 1;
+    min-width: 0;
+    height: auto;
+  }
+  .qx-clean .qs-fallback img,
+  .qx-clean .qs-fallback-blank {
+    width: 100%;
+    height: auto;
+  }
+}
+/* The framed scene (/sekai/embed): the stage filling the frame, a small link back */
+.qs-embed {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(#f2f1ec, #f7f6f2);
+}
+.qs-embed .qs-made {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font:
+    500 11.5px / 1 system-ui,
+    sans-serif;
+  color: #55554f;
+  text-decoration: none;
+}
+.qs-embed .qs-made:hover {
+  text-decoration: underline;
+}
+/* A generated scene that's gone or can't be drawn: the link's plain code */
+.qs-embed .qs-embed-code {
+  position: absolute;
+  inset: 8px 8px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qs-embed .qs-embed-code img {
+  height: min(100%, 100vw - 16px);
+  width: auto;
+  aspect-ratio: 1;
+  padding: 12px;
+  background: #fff;
+}

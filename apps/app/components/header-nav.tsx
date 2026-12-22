@@ -35,6 +35,7 @@ import {
   type LinkKey,
   type MenuId,
   type NavIcon,
+  type NewUntil,
   type ProductArt,
 } from "@/config/navigation";
 import styles from "./header-nav.module.css";
@@ -54,6 +55,8 @@ export interface HeaderLink {
   compact: boolean;
   art?: ProductArt;
   github?: boolean;
+  /** Wears a "New" tag until this day (components/nav-new-tag.tsx). */
+  newUntil?: NewUntil;
 }
 
 export interface HeaderColumn {
@@ -77,6 +80,7 @@ type LinkConfig = {
   compact?: boolean;
   art?: ProductArt;
   github?: boolean;
+  newUntil?: NewUntil;
 };
 
 /**
@@ -113,6 +117,7 @@ export function useResolveLink(): (link: LinkConfig) => HeaderLink[] {
           compact,
           art: link.art,
           github: link.github,
+          ...(link.newUntil && { newUntil: link.newUntil }),
         },
       ];
     },

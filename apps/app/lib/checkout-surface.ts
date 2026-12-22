@@ -51,6 +51,8 @@ export const CHECKOUT_SURFACES = [
   "ai_art_studio",
   /** The editor's Art tab */
   "art_tab",
+  /** Generate on the scenes page (/sekai): its upgrade gate and the Business button when Pro's scenes are used */
+  "scenes_generate",
   // Links that go through /pricing first (?from=<surface>)
   /** The header's Get Pro button */
   "header_get_pro",

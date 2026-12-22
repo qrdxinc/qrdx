@@ -39,6 +39,10 @@
         "description": "Ein scanbarer Code, in Artwork eingemalt",
         "short": "Codes als Kunstwerk"
       },
+      "qrScenes": {
+        "description": "3D-Szenen, die sich in funktionierende QR-Codes verwandeln",
+        "short": "Szenen, die zu Codes werden"
+      },
       "barcode": {
         "description": "EAN, UPC, Code 128 und mehr",
         "short": "EAN, UPC, Code 128"
@@ -304,6 +308,7 @@
       "playground": "QR-Code-Generator",
       "dynamicCodes": "Dynamische QR-Codes",
       "aiArt": "KI-QR-Art",
+      "qrScenes": "QR Sekai",
       "aiThemes": "KI-Themes",
       "barcode": "Barcodes",
       "bulk": "Bulk-Generator",
@@ -488,6 +493,9 @@
         "formatTiff": "TIFF (Bild, für den Druck)",
         "formatTiffCmyk": "CMYK-TIFF (für den Druck)",
         "formatSvg": "SVG (Vektor, für den Druck)",
+        "formatLabelSheetCmyk": "CMYK-PDF (mehrere Etiketten pro Bogen, Avery / A4)",
+        "labelSheetPreset": "Etikettenbogen-Raster",
+        "labelCutGrid": "Hellen Schnittrahmen um jedes Etikett zeichnen",
         "size": "{format}-Größe",
         "quietZone": "Ruhezone von {modules, number} Modulen hinzufügen (für den Druck empfohlen)",
         "empty": "Lade eine CSV-Datei hoch, um eine Vorschau des ersten Codes zu sehen.",
@@ -1582,70 +1590,892 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D-QR-Code-Szenen",
-    "metaDescription": "Füge einen Link ein, wähle eine kleine 3D-Szene und dreh sie zu dir: Ihre Teile ergeben zusammen einen funktionierenden QR-Code für deinen Link. Kostenlos, ohne Konto, und nichts wird gespeichert.",
-    "crumb": "QR-Code-Szenen",
-    "title": "3D-QR-Code-Szenen",
-    "intro1": "Füge einen Link ein und wähle eine kleine 3D-Szene. Schräg betrachtet ist es eine Szene; dreh sie zu dir, und ihre Teile ergeben einen funktionierenden QR-Code für deinen Link.",
-    "intro2": "Teile sie oder lade das Bild zum Posten herunter. Es ist kostenlos, du brauchst kein Konto, und nichts, was du eingibst, wird gespeichert.",
-    "toolLabel": "QR-Code-Szenen-Maker",
-    "howTitle": "So funktioniert’s",
-    "howSub": "Die Szene wird aus deinem Code gebaut, der Code ist also die ganze Zeit da: Du siehst ihn erst, wenn die Szene zu dir zeigt.",
-    "steps": {
-      "linkTitle": "Link einfügen",
-      "linkText": "Jeder Weblink, der mit https:// oder http:// beginnt, bis zu {max, number} Zeichen. Er kommt genau so in den Code, wie du ihn eingibst: kein Kurzlink, keine Weiterleitung.",
-      "sceneTitle": "Szene wählen",
-      "sceneText": "Jedes Teil der Szene sitzt auf einer Reihe dunkler Quadrate des Codes, der Boden besteht aus den hellen. Wände, Fenster, Seitenkanten und Bänder liegen an den Seiten.",
-      "turnTitle": "Zu dir drehen",
-      "turnText": "Klicke oder tippe auf die Szene, drücke die Leertaste oder zieh darüber. Von vorn gesehen verschwinden die Seiten, und die Oberseiten der Teile bilden den Code, sodass eine Handykamera ihn lesen kann.",
-      "shareTitle": "Teilen oder herunterladen",
-      "shareText": "Der Teilen-Link enthält deinen Link hinter dem # in der Adresse, einem Teil, den Browser nie an einen Server senden, er bleibt also im Browser. Nichts wird gespeichert, und du brauchst kein Konto."
-    },
-    "facts": {
-      "static": "Ein schlichter statischer QR-Code für deinen Link, genau so, wie du ihn eingibst",
-      "stored": "Nichts wird gespeichert, und du brauchst kein Konto",
-      "hash": "Der Teilen-Link enthält deinen Link hinter dem #, er bleibt also im Browser"
-    },
-    "faqTitle": "FAQ zu QR-Code-Szenen",
-    "faq": {
-      "scanQuestion": "Lässt sich der Code in der Szene wirklich scannen?",
-      "scanAnswer": "Ja, sobald die Szene zu dir zeigt. Die Oberseiten ihrer Teile sind genau die dunklen Quadrate des Codes, sodass eine Handykamera ihn vom Bildschirm oder von einem Bild lesen kann, das du heruntergeladen hast, während die Szene zu dir zeigte. Schräg betrachtet ist es eine Szene, kein Code.",
-      "privateQuestion": "Wird mein Link gespeichert oder irgendwohin gesendet?",
-      "privateAnswer": "Nein. Die Szene wird in deinem Browser gezeichnet, und dein Link wird weder an QRdx gesendet noch gespeichert. Der Teilen-Link enthält ihn hinter dem # in der Adresse, einem Teil, den Browser nie an einen Server senden.",
-      "codeQuestion": "Was enthält der Code?",
-      "codeAnswer": "Deinen Link genau so, wie du ihn eingegeben hast: kein Kurzlink, keine Weiterleitung und kein Tracking. Es ist ein statischer QR-Code, er funktioniert also so lange wie der Link, und seine Scans werden nicht gezählt.",
-      "changeQuestion": "Kann ich den Link später ändern?",
-      "changeAnswer": "Nein. Der Link steckt im Code selbst, ein neuer Link bedeutet also eine neue Szene. Wenn du ändern willst, wohin ein Code zeigt, nachdem du ihn geteilt hast, nutze einen dynamischen QR-Code, dafür brauchst du ein QRdx-Konto.",
-      "downloadQuestion": "Was kann ich herunterladen?",
-      "downloadAnswer": "Die Szene so, wie sie auf dem Bildschirm zu sehen ist, als PNG mit {size, number} × {size, number} Pixeln, und den einfachen Code für denselben Link als PNG oder SVG. Dreh die Szene zu dir, bevor du das Bild herunterlädst, wenn es sich scannen lassen soll.",
-      "linksQuestion": "Welche Links kann ich nutzen?",
-      "linksAnswer": "Weblinks, die mit https:// oder http:// beginnen, bis zu {max, number} Zeichen lang. Ein längerer Link ergibt einen dichteren Code mit kleineren Teilen, der als Szene schwerer zu lesen ist.",
-      "webglQuestion": "Warum sehe ich die Szene nicht?",
-      "webglAnswer": "Die Szenen werden mit WebGL gezeichnet, das manche Browser und Geräte deaktivieren. Ohne WebGL zeigt die Seite deinen einfachen Code und ein Standbild der Szene, gezeichnet für {host}."
-    },
+    "metaTitle": "QR Sekai: 3D-QR-Code-Szenen",
+    "metaDescription": "Füge einen Link ein und wähle eine 3D-Szene. Dreh sie zu dir, und sie ordnet sich zu einem funktionierenden QR-Code für deinen Link. Kostenlos, ohne Konto, und nichts wird gespeichert.",
+    "title": "QR Sekai",
     "scenes": {
-      "rooftops": {
-        "name": "Dächer",
-        "line": "Ein Dorf unter Schnee; die Schieferdächer sind der Code."
+      "village": {
+        "name": "Bergdorf",
+        "line": "Ein Dorf am Hang. Von direkt oben ist es ein schlichter Code: die Quadrate rund um den Hügelgipfel in der Farbe der Dächer, der Rest in Wiesengrün. Aus einem Winkel hellen die Quadrate zu Stein auf, und ein grüner Hügel steht darauf, ein Pfad windet sich hinauf zu ein paar verputzten Häusern mit Ziegeldächern, dazwischen runde Bäume und kleine Tannen, jedes Blatt aus seinem eigenen Quadrat gewachsen, Gras und Blumen am Fuß und Rauch, der aus den Schornsteinen steigt. Beim Drehen klappen der Hügel und die Häuser in den Code hinunter, und jedes Blatt setzt sich auf sein Quadrat."
       },
-      "towers": {
-        "name": "Türme",
-        "line": "Ein Stadtviertel am Abend; die Turmdächer sind der Code."
+      "cake": {
+        "name": "Festtagstorte",
+        "line": "Eine Festtagstorte. Von direkt oben ist sie ein schlichter Code: die Quadrate unter der Torte in der tiefen Farbe der Glasur, der Rest einen Ton abgesetzt. Aus einem Winkel hellen die Quadrate zu Stein auf, und eine karierte Decke liegt darauf, in der Mitte ein weißer Tortenständer: drei runde Etagen, jede schmaler, mit Glasur und Tropfen überzogen, mit einem aufgespritzten Rand um den Fuß jeder Etage, Cremetupfen rund um jede obere Kante und aufgehäuften Beeren obenauf, ein Cupcake in jedem Eckauge, dazu Macarons, Erdbeeren, Beeren und Minzblätter auf der Decke. Beim Drehen klappen die Decke, der Ständer und die Etagen in den Code hinunter, und jeder Cremetupfen, jede Beere und jedes Macaron setzt sich auf sein Quadrat."
       },
-      "books": {
-        "name": "Bücher",
-        "line": "Bücherstapel auf einem Lesetisch; die Einbände sind der Code."
+      "flowers": {
+        "name": "Blumengarten",
+        "line": "Ein Blumengarten. Von oben ist er ein schlichter Code: die Quadrate jedes Beets in der tiefen Farbe seiner Blumen, die Hecken und der Rasen in tiefen Grüntönen. Aus einem Winkel hellen die Quadrate zu Pflaster auf, und der Garten steht darauf: eine tiefe Rabatte, die sich hinten herumzieht, voller hoher Türme aus Stockrosen, Rittersporn und Fingerhut, ein rundes Beet mit einem Rosenstämmchen in der Mitte, vorn auf beiden Seiten der offenen Pflasterfläche ein kleineres Rosenstämmchen, niedrige geschnittene Hecken, Gras in den Ecken und Schmetterlinge in der Luft, jede Blume aus ihrem eigenen Quadrat gewachsen. Rose, Flieder oder Sonnenuntergang."
       },
-      "gifts": {
-        "name": "Geschenke",
-        "line": "Verpackte Schachteln auf weißem Papier; die Deckel sind der Code."
+      "lighthouse": {
+        "name": "Leuchtturminsel",
+        "line": "Ein Leuchtturm auf einer felsigen Insel. Von direkt oben ist er ein schlichter Code: die Quadrate unter der Insel in Fels- und Moostönen, die des Meeres in tiefem Blau. Aus einem Winkel hellen die Quadrate unter einem sanft bewegten Meer zu Stein auf, und ein gestreifter Leuchtturm steht auf einer grasbewachsenen Insel mit belaubten Büschen, Grasnelken, einem Wärterhäuschen und Felsen am Ufer, dazu ein Holzsteg mit einem kleinen Segelboot am Ende und Bojen im Wasser, je eine in zwei Eckaugen. Mit Bewegung dreht sich sein Licht langsam, Möwen kreisen und das Boot schaukelt. Beim Drehen blendet das Meer aus, die Insel klappt in den Code hinunter, und jede Boje, jeder Busch und jede Blume setzt sich auf ihr Quadrat. Rote, türkise oder korallenfarbene Streifen."
+      },
+      "samosa": {
+        "name": "Samosa-Teller",
+        "line": "Ein Tablett mit Samosas. Von direkt oben ist es ein schlichter Code: die Quadrate unter den Samosas in tiefem Goldbraun, der Rest in der Farbe des Tabletts. Aus einem Winkel hellen die Quadrate zu Stein auf, und ein Metalltablett steht darauf, mit vier goldenen, gekniffenen Samosas auf einem Stück Bananenblatt, zwei davon aufgebrochen, sodass Kartoffeln und Erbsen zu sehen sind, Schalen mit grünem und Tamarinden-Chutney in zwei Eckaugen, dazu Zwiebelringe, grüne Chilis und Koriander rundherum und ein wenig aufsteigender Dampf. Beim Drehen klappen das Tablett und die Samosas in den Code hinunter, und jeder Ring, jede Chili und jedes Blatt setzt sich auf sein Quadrat."
+      },
+      "pizza": {
+        "name": "Pizza",
+        "line": "Eine Pizza auf ihrem Brett auf der Theke einer Pizzeria, dahinter glüht ein Holzofen. Ihr Belag ist der Code, und alles daran ist Pizza: Die dunklen Quadrate sind Tomatensauce mit Peperoni-Scheiben, schwarzen Oliven-Ringen, Basilikumblättern, Wurst, Paprika und roten Zwiebeln darauf, die hellen Quadrate geschmolzener Mozzarella mit gebräunten Bläschen, Champignon-Scheiben, Zwiebelringen, frischem Mozzarella und Öltropfen. Jedes Suchauge ist ein Quadrat aus sich überlappender Peperoni rund um einen Ring aus Mozzarella, mit einem Haufen schwarzer Oliven oder einem Stapel Peperoni in der Mitte; Linien aus Olivenringen verbinden sie, und Peperoni-Rosetten markieren die kleinen Quadrate. Rund um den Code läuft die Pizza mit weiterem Belag bis zu einem aufgegangenen, goldenen Rand weiter, an manchen Stellen angekohlt, und Dampf steigt von ihr auf. Um sie herum stehen auf der Theke eine Kiste Tomaten und Strauchtomaten, ein Stück Käse, eine Schüssel Oliven, ein Mehlsack mit Schaufel, ein Topf Basilikum, Chiliflocken, ein Pizzaschneider und Brennholz, beleuchtet vom Feuer des Ofens und einem Fenster. Während sie sich dreht, steigt die Ansicht, bis sie senkrecht auf den Code hinabblickt. Tageslicht, goldene Stunde oder Nachtlicht; Tomaten-, Basilikum- oder Trüffelfarben; der Hintergrund bestimmt Theke, Brett und Wand."
+      },
+      "diwali": {
+        "name": "Diwali-Lichter",
+        "line": "Ein Stadtplatz, festlich beleuchtet zu Diwali. Seine Oberfläche ist der Code: Die dunklen Quadrate sind ein tiefer Hofboden mit Tonlampen, Laternen, Bronzeschalen mit Lampen auf Wasser, Neembäumen, Topfsträuchern und Häusern unter dunklen Dächern, die hellen Quadrate ein heller Sandsteinboden mit hellem Rangoli, hellen Häusern, Süßwarenständen und Tellern voller Süßigkeiten. Jedes Eckauge ist eine Haveli, Fenster für Fenster beleuchtet, um einen hellen Innenhof, unter kleinen Kuppeln und einem Kuppelpavillon; Laternen und niedrige Mauern voller Lampen verbinden sie, und Lampenringe stehen um gestufte Lampenständer in den kleinen Quadraten. Rund um den Platz zieht sich eine Altstadt den Hügel hinauf: gewundene Gassen, Häuser mit Bogenfenstern, Balkone, Dachterrassen, Wassertanks und hin und wieder ein Kuppelpavillon, Ringelblumengirlanden über den Türen, Papierlaternen, Rangoli vor den Türen und Lichterketten quer über der Straße. Nachts steigen Laternen von den Dächern auf, und weit dahinter explodieren Feuerwerke. Beim Drehen steigt die Ansicht, bis sie senkrecht auf den Code blickt. Nacht-, Tages- oder Goldene-Stunde-Licht; Farben in Kumkum, Pfau (eine blaue Stadt) oder Ringelblume (eine goldene)."
+      },
+      "bengaluru": {
+        "name": "Bengaluru",
+        "line": "Ein Ziergarten von oben, gezeichnet mit den eigenen Quadraten des Codes in einer Farbfamilie, die hellen Quadrate sein Rasen, mit einem Gewächshaus quer durch die Mitte unter einer Kuppel, vier geschwungenen Blumenbeeten und einem Ringweg darum und blühenden Bäumen im Park draußen; aus einem Winkel steht das Gewächshaus als Glashalle da und die Bäume auf ihren Stämmen."
+      },
+      "backwaters": {
+        "name": "Backwaters in Kerala",
+        "line": "Ein Backwater in Kerala. Von direkt oben ist es ein schlichter Code: die Quadrate unter dem Kanal in der Farbe seines Wassers, der Rest in den Grüntönen der Ufer. Aus einem Winkel hellen die Quadrate zu Stein auf, und ein Kanal verläuft zwischen zwei erhöhten grünen Ufern: ein langes Hausboot unter seinem Dach aus Geflecht mit einem Kanu daneben, Seerosenblätter und ein paar Lotosblüten an den Ufern, Kokospalmen, die sich über das Wasser neigen, und ein Ziegelhaus, Bananenpflanzen und belaubte Bäume am anderen Ufer. Mit Bewegung kräuselt sich das Wasser und die Palmen wiegen sich. Beim Drehen schrumpfen die Palmen auf ihre Füße, die Ufer klappen hinunter, und jedes Blatt setzt sich auf sein Quadrat. Monsun-Türkis, Lagunenblau oder Reisfeldgrün."
+      },
+      "bonsai": {
+        "name": "Bonsai",
+        "line": "Ein alter, breiter Bonsai in einer flachen glasierten Schale. Von oben ist er ein schlichter Code: die Quadrate unter der Schale und dem Laub in der Farbe des Laubs, der Rest in der des Mooses. Aus einem Winkel hellen die Quadrate zu Pflaster auf, und die Schale steht darauf, Moos auf der Erde und ein knorriger Stamm, der sich aus ihr neigt, die Äste tragen flache Laubpolster, jedes Blatt aus seinem eigenen Quadrat gewachsen. Wacholder, ein roter Ahorn oder ein Baum in Blüte."
+      },
+      "biryani": {
+        "name": "Biryani",
+        "line": "Biryani auf einer geflochtenen Matte. Von direkt oben ist es ein schlichter Code: die Quadrate unter dem Topf in tiefem Masala-Braun, die übrigen eine Nuance abweichend. Schräg betrachtet verblassen die Quadrate zu Stein, und die Matte liegt darauf, mit einem Handi in der Mitte. Sein Reis ist über den Rand gehäuft, mit Safranstreifen und gebratenen Zwiebeln, obenauf Hähnchenstücke, Eihälften und Minze, der Deckel lehnt daneben. Raita und Salan stehen in den seitlichen Finder-Augen, Zwiebelringe, grüne Chilis, Zimt und Lorbeerblätter liegen auf der Matte, und ein wenig Dampf steigt vom Reis auf. Beim Drehen klappen Matte und Topf in den Code hinein, und jedes Teil setzt sich auf sein Quadrat."
+      },
+      "dosa": {
+        "name": "Masala Dosa",
+        "line": "Eine Masala Dosa auf einem Holzbrett. Von direkt oben ist es ein schlichter Code: die Quadrate entlang der Dosa in tiefem Goldbraun, die übrigen eine Nuance abweichend. Schräg betrachtet verblassen die Quadrate zu Stein, und das Brett steht darauf, mit einem großen Stück Bananenblatt, einer langen goldenen Dosa, die darüber gerollt ist und an den Enden die Kartoffelfüllung zeigt, zwei Vadas, Sambar in einer Stahlschale im hinteren Finder-Auge, Tomaten- und Kokos-Chutney in den seitlichen, einem Glas Filterkaffee in seiner Dabara sowie Curryblättern und getrockneten roten Chilis auf dem Blatt, dazu ein wenig aufsteigender Dampf. Beim Drehen klappen Brett, Blatt und Dosa in den Code hinein, und jedes Blatt und jede Chili setzt sich auf sein Quadrat."
+      },
+      "chai": {
+        "name": "Chai",
+        "line": "Chai auf einem Holzbrett. Von direkt oben ist es ein schlichter Code: die Quadrate unter dem Teegeschirr in tiefem Chai-Braun, die übrigen im Holzton des Bretts. Schräg betrachtet verblassen die Quadrate zu Stein, und das Brett steht darauf, mit einem runden Metalltablett in der Mitte, auf dem eine kleine Kanne, zwei Kulhads aus Ton mit Chai und ein Teller mit runden Keksen stehen, in jedem seitlichen Finder-Auge ein Kulhad, und Kardamom, Zimt, Zuckerwürfel, Kekse und Teeblätter liegen auf dem Brett, dazu ein wenig Dampf, der vom Chai aufsteigt. Beim Drehen klappen Brett und Teegeschirr in den Code hinein, und jeder Keks, jede Kapsel und jedes Blatt setzt sich auf sein Quadrat."
+      },
+      "burger": {
+        "name": "Burger",
+        "line": "Ein Burger auf einem Holzbrett. Von direkt oben ist es ein schlichter Code: die Quadrate unter dem Burger und den Pommes in tiefem Röstbraun, die übrigen eine Nuance abweichend. Schräg betrachtet verblassen die Quadrate zu Stein, und das Brett steht darauf, mit einem hohen Burger in der Mitte (getoastetes Brötchen, scharf angebratenes Patty, eine darüberhängende Käsescheibe, Tomate, ein Kräuselsalatblatt und ein Brötchendeckel mit Körnern), daneben ein Becher Pommes, Senf und Ketchup in den seitlichen Finder-Augen und ein Dip im hinteren, und Pommes, Gewürzgurken, Zwiebelringe, Cherrytomaten und Salatblätter liegen auf dem Brett. Beim Drehen klappen Brett und Burger in den Code hinein, und jede Pommes und jede Scheibe setzt sich auf ihr Quadrat."
+      },
+      "ramen": {
+        "name": "Ramen",
+        "line": "Eine Schüssel Ramen auf einem Holzbrett. Von direkt oben ist es ein schlichter Code: die Quadrate unter der Schüssel in tiefem Brühenbraun, die übrigen eine Nuance abweichend. Schräg betrachtet verblassen die Quadrate zu Stein, und das Brett steht darauf, mit einer tiefen Schüssel in der Mitte: Brühe mit einem Haufen Nudeln, halbierten weichen Eiern, Scheiben von Schwein und Fischkuchen, Frühlingszwiebeln und Grünzeug, zwei Blättern Seetang hinten am Rand und Essstäbchen quer darüber. In den seitlichen Finder-Augen stehen eine Tasse grüner Tee und ein Schälchen Sojasauce, dazu kommen ein Keramiklöffel und ein Teller Gyoza, und ein wenig Dampf steigt von der Brühe auf. Beim Drehen klappen Brett und Schüssel in den Code hinein, und jedes Topping setzt sich auf sein Quadrat."
+      },
+      "sweets": {
+        "name": "Thali mit Süßigkeiten",
+        "line": "Eine Thali mit indischen Süßigkeiten auf einem bedruckten Tuch. Von direkt oben ist es ein schlichter Code: die Quadrate unter der Thali etwas heller und wärmer als die übrigen. Schräg betrachtet verblassen die Quadrate zu Stein, und das Tuch liegt darauf, mit einer Metall-Thali, auf der eine Pyramide aus Laddoos, Barfi-Rauten mit Silberblatt, ein Haufen Jalebi-Spiralen und ein paar Pedas liegen; Gulab Jamun und Rasgulla in kleinen Schalen in den seitlichen Finder-Augen und gehackte Pistazien im hinteren, und Ringelblumenköpfe und Blätter liegen auf dem Tuch. Beim Drehen klappen Tuch und Thali in den Code hinein, und jede Süßigkeit und jede Blume setzt sich auf ihr Quadrat."
+      },
+      "holi": {
+        "name": "Holi-Farben",
+        "line": "Holi-Farben auf einem gepflasterten Hof. Von oben ist es ein schlichter Code: die Quadrate unter dem Teller in der tiefen Farbe des Looks, die übrigen eine Nuance abweichend. Schräg betrachtet verblassen die Quadrate zu Pflaster mit geworfenen Farbspritzern, und ein breiter Messingteller steht darauf, gehäuft voll mit rosa, gelbem, grünem, blauem, orangefarbenem und violettem Pulver, mit Tonschalen voll Pulver in zwei Finder-Augen, einer Wasserpistole aus Messing im dritten, Wasserbomben sowie Rosen- und Ringelblumenblättern auf dem Boden. Mit Bewegung steigen weiche Farbwolken von den Haufen auf. Gulal-Pink, Sonnengelb oder Petrol."
+      },
+      "eid": {
+        "name": "Eid-Laternen",
+        "line": "Ein Eid-Tisch, gedeckt zwischen leuchtenden Laternen. Von oben ist es ein schlichter Code: die Quadrate unter dem Tisch in der tiefen Farbe des Looks, die übrigen eine Nuance abweichend. Schräg betrachtet verblassen die Quadrate zu Pflaster mit einem gemusterten Teppich darauf, und auf dem Teppich steht ein niedriger Tisch mit einer Messingtablett-Platte, auf dem ein Teller Datteln, ein Teller kleine Süßigkeiten, Schalen mit Sheer Khurma und eine Kaffeekanne stehen, an den Seiten Bodenkissen. In den seitlichen Finder-Augen stehen hohe Messinglaternen mit in das Glas geschnittenen Halbmonden, jede mit zwei kleinen an ihrem Fuß, eine Schnur zwischen ihnen trägt kleine Laternen und Sternlichter, kleine Laternen mit Sternausschnitten umringen den Teppich, und im hinteren Auge warten Tassen auf einem Tablett. Mit Bewegung leuchten die Laternen und die Lichter schwingen. Saphir, Türkis oder Amethyst."
+      },
+      "pongal": {
+        "name": "Pongal-Topf",
+        "line": "Ein überkochender Pongal-Topf auf einem gepflasterten Hof. Von oben ist es ein schlichter Code: die Quadrate rund um den Topf in der tiefen Farbe des Looks, die übrigen eine Nuance abweichend. Schräg betrachtet verblassen die Quadrate zu Pflaster mit einem Kolam aus Reismehl rund um einen Tontopf auf drei Herdsteinen über einem kleinen Feuer, Schaum läuft an seinen Seiten herab, und Kurkumablätter sind um seinen Hals gebunden. Bündel von violettem Zuckerrohr stehen in zwei Finder-Augen, Ringelblumen umringen das Kolam, und vorne liegt auf einem Bananenblatt süßes Pongal, daneben Kokosnüsse und Stücke Zuckerrohr. Mit Bewegung flackert das Feuer und Dampf steigt auf. Terrakotta, Kurkuma oder Blattgrün."
+      },
+      "onam": {
+        "name": "Onam-Blumenteppich",
+        "line": "Ein Pookalam, der für Onam gelegte Blumenteppich. Von oben ist es ein schlichter Code: Innerhalb des Teppichs nimmt jedes Quadrat einen tiefen Ton des Blumenrings an, in dem es liegt, die übrigen den des Untergrunds. Schräg betrachtet verblassen die Quadrate zu Pflaster, und der Teppich ist ein flacher Hügel aus Blütenköpfen, Ring über Ring: Ringelblumen rund um eine hohe Messinglampe mit fünf kleinen Flammen, dann ein Stern aus weißen Blumen, Rot, Violett und ein gezackter Rand aus Blättern, jede Blume aus ihrem eigenen Quadrat emporgewachsen. In einer Ecke stehen Bananenpflanzen, um die beiden anderen sind Ringelblumen gespannt, lose Blumen liegen auf dem Pflaster, und ab und zu schwebt ein Blütenblatt herab. Ringelblume, Chethi-Rot oder Vadamalli-Violett."
+      },
+      "lunar": {
+        "name": "Mondneujahr",
+        "line": "Ein Tisch zum Mondneujahr unter Papierlaternen. Von oben ist es ein schlichter Code: Die Quadrate unter dem Tisch in der Tiefenfarbe des Looks, der Rest eine Nuance abweichend. Schräg betrachtet verblassen die Quadrate zu Pflaster mit einem runden roten Teppich aus Goldmünzen und Wolken, darauf ein roter Lacktisch mit einem Bambusdämpfer voller Teigtaschen, einem Teller Mandarinen, einer Teekanne und roten Umschlägen. Zwei blühende Pflaumenbäume stehen in den seitlichen Eckaugen, an ihnen hängen Girlanden aus Knallkörpern, große rote Laternen hängen an einer Schnur dazwischen, eine Schale mit Mandarinen und Goldbarren steht im hinteren Eckauge, und kleine Laternen, Umschläge, Orangen und Barren liegen verstreut. Mit Bewegung leuchten und schaukeln die Laternen, und Blüten rieseln herab. Karmesin, Bernstein oder Jade."
+      },
+      "halloween": {
+        "name": "Halloween-Kürbisse",
+        "line": "Ein Kürbisfeld an Halloween. Von oben ist es ein schlichter Code: Die Quadrate unter dem Feld in der Tiefenfarbe des Looks, der Rest eine Nuance abweichend. Schräg betrachtet verblassen die Quadrate zu Pflaster mit einem runden Fleck aus dunkler Erde und Stroh, und darin ein riesiger Kürbis zwischen Kürbissen in allen Größen in Orange, Creme und Grün, ohne Gesichter, dazwischen sich rankende Ranken und breite Blätter. In einem seitlichen Eckauge steht ein Bündel getrockneter Maiskolben, im anderen ein Heuballen mit Kerzen und einem Kürbis, und im hinteren Eckauge ein schwarzer Kessel mit grünem Gebräu, umgeben von kleinen Kürbissen. Kerzen in Lila, Schwarz, Orange und Creme brennen am Rand des Feldes, und Herbstblätter liegen verstreut. Mit Bewegung flackern die Flammen, das Gebräu dampft, ein paar Fledermäuse fliegen vorbei und Blätter rieseln herab. Kürbis, Mitternacht oder Moos."
+      },
+      "wedding": {
+        "name": "Hochzeits-Mandap",
+        "line": "Ein Hochzeits-Mandap, geschmückt mit Blumen. Von oben ist es ein schlichter Code: Die Quadrate unter dem Baldachin in der Tiefenfarbe des Looks, der Rest eine Nuance abweichend. Schräg betrachtet verblassen die Quadrate zu Pflaster mit einem gemusterten Teppich, und darauf steht ein Mandap: ein Stoffbaldachin auf vier Messingpfosten, umwunden von Studentenblumen, mit Girlanden aus Studentenblumen entlang der Firste, einem gezackten Band mit Mangoblättern am Rand, Gehängen aus Studentenblumen und Jasmin an den Seiten, von denen Girlanden herabhängen, und einer jungen Bananenpflanze an jedem Pfosten. Darunter warten zwei gepolsterte Sitze hinter einem Messingteller mit zwei Blumenkränzen. Eine hohe Messinglampe brennt in einem seitlichen Eckauge, im anderen stehen Geschenkboxen, im hinteren Eckauge steht eine Messingplatte voller Studentenblumen, kleine Messinglampen säumen den Teppich, und Rosenblätter und Studentenblumen liegen verstreut. Mit Bewegung flackern die Flammen und Rosenblätter rieseln herab. Rose, Studentenblume oder Elfenbein und Gold."
+      },
+      "balloons": {
+        "name": "Partyballons",
+        "line": "Partyballons über einem Stapel Geschenke. Von direkt oben ist es ein schlichter Code: Die Quadrate rund um die Geschenke in der Tiefenfarbe des Looks, die der Wiese in tiefem Grün. Schräg betrachtet verblassen die Quadrate zu Stein unter einer weichen Wiese mit hohem Gras am Rand. In der Mitte steht ein Stapel verpackter Geschenke mit Schleifen und Bändern, an dem ein großes Bündel glänzender Ballons befestigt ist, kleine Bündel sind an Geschenken in zwei Eckaugen festgebunden, im dritten liegen weitere Geschenke, und auf dem Gras liegen Konfetti und Blumen. Mit Bewegung wippen die Ballons sanft an ihren Bändern. Beim Drehen sinken die Ballons in die Geschenke, Wiese und Geschenke falten sich in den Code hinunter, und jedes Konfetti setzt sich auf sein Quadrat. Candy-, Ozean- oder Zitrusfarben."
+      },
+      "monsoon": {
+        "name": "Monsun",
+        "line": "Ein Regenbaum im Monsun. Von oben ist es ein schlichter Code: Die Quadrate unter der Krone in ihrem tiefen, nassen Grün, der Rest im Ton des nassen Bodens. Schräg betrachtet verblassen die Quadrate zu nassem Pflaster, und der Baum steht darauf: eine breite, niedrige, schirmartige Krone aus kleinen dunklen Blättern auf einem dunklen Stamm, jedes Blatt aus seinem eigenen Quadrat emporgewachsen, Bananenpflanzen unter der offenen Seite, üppiges Gras an den Rändern und Pfützen auf dem Pflaster, in einer davon ein Papierboot. Regen fällt, Ringe breiten sich auf den Pfützen aus und tiefer Nebel zieht vorbei. Regengrün, Smaragd oder Schiefer."
+      },
+      "beach": {
+        "name": "Sommerstrand",
+        "line": "Ein Sommerstrand an einem ruhigen Meer. Von direkt oben ist es ein schlichter Code: Die Quadrate unter dem Sand in der Tiefenfarbe des Looks, die des Meeres in tiefem Blau. Schräg betrachtet bedeckt weicher Sand alles, steigt an zwei Rändern zu grasbewachsenen Dünen an und läuft am dritten hinunter zum Wasser: Ein gestreifter Sonnenschirm neigt sich über ein gestreiftes Handtuch mit einem Liegestuhl daneben, eine Sandburg mit vier Eimertürmen und einem Bergfried steht in ihrem kleinen Graben, daneben Eimer und Schaufel, ein oranges Surfbrett steckt im Sand, ein Wasserball liegt beim Handtuch, Fußspuren führen vom Wasser herauf und zwei Palmen neigen sich aus den Dünen. Muscheln und Seesterne sind im Sand verstreut, Sträucher, stachelige Pflanzen, Gras und Blumen bedecken die Dünen, ein Wasserball liegt im Eckauge auf den Dünen, und in jedem der beiden im Meer schwimmt ein Schwimmring. Mit Bewegung rollen die Wellen, Schaum gleitet den Sand hinauf und zurück, die Palmen wiegen sich und Möwen kreisen über dem Wasser. Beim Drehen verblasst das Meer, der Strand faltet sich in den Code hinunter, und jede Muschel, jeder Seestern, Ball, Ring, jedes Blatt und jede Blume setzt sich auf ihr Quadrat. Lagune, Koralle oder Tiefsee."
+      },
+      "sunflower": {
+        "name": "Sonnenblumenfeld",
+        "line": "Ein Feld hoher Sonnenblumen. Von direkt oben ist es ein schlichter Code in der Tiefenfarbe des Looks. Schräg betrachtet erhebt sich das Feld darüber: Reihen von Sonnenblumen auf grünen Stängeln mit breiten, hängenden Blättern, ihre großen Köpfe, ein Kranz aus Blütenblättern um eine braune Scheibe mit spiralförmig angeordneten Kernen, sind dir zugewandt und hinten höher, über dunkler Erde in Reihen mit Gras dazwischen. Ein rustikaler Zaun verläuft an den beiden vorderen Rändern, mit Wildblumen im Gras, in einem Eckauge steht ein Bienenkorb aus Stroh, und belaubte Büsche füllen die anderen beiden. Mit Bewegung drehen sich die Köpfe ein wenig und Bienen brummen über das Feld. Beim Drehen faltet sich das Feld in den Code hinunter, und jedes Blatt, jede Blume und der Bienenkorb setzen sich auf ihre Quadrate. Wiese, Gold oder Himmel."
+      },
+      "lotus": {
+        "name": "Lotusteich",
+        "line": "Ein stiller Lotusteich. Von direkt oben ist es ein schlichter Code in der Tiefenfarbe des Looks. Schräg betrachtet liegt der Teich darüber, umringt von grasbewachsenen Ufern, die sich entlang der beiden hinteren Ränder zu Schilfgürteln verbreitern: Lotusblüten stehen offen auf hohen Stielen, am Fuß hell und an den Spitzen farbig um eine gelbe Samenkapsel, dazu ein paar geschlossene Knospen, große flache Blätter und runde Blätter, die aus dem Wasser ragen, ein Frosch sitzt auf einem Blatt und Kois schwimmen knapp unter der Oberfläche. Rohrkolben, moosige Steine, Büsche, Gras und Wildblumen säumen die Ufer, kleinere Seerosenblätter schwimmen auf den Quadraten, manche mit einer Blume, und in jedem Eckauge schwimmt eine blühende Lotusblume auf einem Blatt. Mit Bewegung kräuselt sich das Wasser, die Kois schwimmen und Libellen schießen über den Teich. Beim Drehen verblasst das Wasser, die Ufer und Pflanzen falten sich in den Code hinunter, und jedes Blatt setzt sich auf sein Quadrat. Petrol, Jade oder Abenddämmerung."
+      },
+      "cactus": {
+        "name": "Kaktusgarten",
+        "line": "Eine weite Terrakottaschale voller Kakteen auf sandigem Pflaster. Von oben ist es ein schlichter Code: Die Quadrate in der Schale im tiefen Grün der Kakteen, die unter ihrem Rand in der Farbe der Schale, der Rest im tiefen Braun des Sandes. Schräg betrachtet verblassen die Quadrate zu sandfarbenem Pflaster, und die Schale steht darauf: eine hohe gerippte Säule mit zwei Armen, eine kleinere daneben, ein runder Fasskaktus mit einer Blütenkrone und eine Feigenkaktus aus flachen Gliedern mit Blüten auf den obersten Gliedern, dazu Kiesel auf dem Schotter, kleine Rosetten und trockenes Gras ringsum. Wüste, Salbei oder Sonnenuntergang."
+      },
+      "banyan": {
+        "name": "Banyan",
+        "line": "Ein großer Banyanbaum. Von oben ist es ein schlichter Code: die Quadrate unter seiner Krone in der Farbe der Blätter, der Rest in der Farbe des Bodens. Schräg betrachtet verblassen die Quadrate zu Pflaster, und der Baum steht darauf: eine sehr breite, flache Krone aus großen Blättern auf einem dicken Stamm, dünne Luftwurzeln hängen in sanften Bögen herab, einige erreichen den Boden als neue Stämme, jedes Blatt aus seinem eigenen Quadrat emporgewachsen."
+      },
+      "rajasthan": {
+        "name": "Bergfestung in Rajasthan",
+        "line": "Eine erfundene Bergfestung in Rajasthan. Von direkt oben ist es ein schlichter Code: die Quadrate unter dem Hügel in der Steinfarbe der Festung, der Rest im Umbra der Wüste. Schräg betrachtet verblassen die Quadrate zu Stein unter windgekräuseltem Sand, und ein felsiger Hügel erhebt sich in zwei Stufen: Eine goldene Sandsteinmauer mit runden Bastionen, gewölbten Zinnen und einem Torhaus zieht sich um seine Spitze, vom Tor führen Stufen hinab, und im Inneren steht ein Palast mit Reihen kleiner Fenster, Balkonen und Kuppelpavillons. Am Fuß liegt ein Stufenbecken, Kamele mit roten Satteldecken ziehen vorbei, und dornige Bäume, Sträucher und Steine stehen auf dem Sand. Beim Drehen schrumpfen die Kamele in ihre Füße, der Hügel und die Festung klappen flach zusammen, und jeder Strauch, Stein und jedes Blatt legt sich auf sein Quadrat. Sandstein, Rosenstein oder mit blau getünchtem Palast."
+      },
+      "kashmir": {
+        "name": "Chinaren in Kaschmir",
+        "line": "Zwei alte Chinaren im Herbst. Von oben ist es ein schlichter Code: die Quadrate unter den Kronen in der Farbe der Blätter, der Rest in der Farbe des Bodens. Schräg betrachtet verblassen die Quadrate zu Pflaster, und die Bäume stehen nebeneinander darauf: breite, gewölbte Kronen aus fünflappigen Blättern auf hellen, gefleckten Stämmen, das Pflaster mit gefallenem Laub bedeckt, Gras an den Rändern und hin und wieder ein herabtreibendes Blatt, jedes Blatt der Kronen aus seinem eigenen Quadrat emporgewachsen. Safran, ein tiefes Morgenrot oder Sommergrün."
+      },
+      "goa": {
+        "name": "Strand in Goa",
+        "line": "Ein Strand in Goa. Von direkt oben ist es ein schlichter Code: die Quadrate unter dem Meer in der Farbe des Meeres, der Rest im Braun des Sandes. Schräg betrachtet verblassen die Quadrate zu Stein, heller Sand zieht sich über den hinteren Teil und das Meer über den vorderen, dazwischen eine geschwungene weiße Brandungslinie und hellere Untiefen. Ein hölzernes Fischerboot mit Auslegerschwimmer liegt im flachen Wasser, ein kleines Kanu treibt weiter draußen, und dunkle Felsen ragen rechts aus dem Wasser; am Strand stehen eine strohgedeckte Hütte, gestreifte Sonnenschirme über zwei Liegen und Kokospalmen, die sich zum Wasser neigen, dazu Muscheln am Wasser und Strandgras im Hintergrund. Mit Bewegung kräuselt sich das Meer, die Brandung läuft vor und zurück, eine Welle rollt heran, und die Palmen wiegen sich. Beim Drehen schrumpfen die Palmen und Sonnenschirme in ihre Füße, der Strand, die Hütte und die Boote klappen flach zusammen, und jede Muschel, jeder Stein und jedes Grasbüschel legt sich auf sein Quadrat. Meerblau, Lagune oder Palmengrün."
+      },
+      "gujarat": {
+        "name": "Stufenbrunnen in Gujarat",
+        "line": "Ein Stufenbrunnen in Gujarat. Von direkt oben ist es ein schlichter Code: die Quadrate über dem Brunnen in seiner Steinfarbe, der Rest im Grün des Feldes. Schräg betrachtet verblassen die Quadrate zu Stein unter einem erhöhten Grasfeld, und der Brunnen ist hineingeschnitten, Quadrat in Quadrat, in hellen Steinstufen hinab zu grünem Wasser, mit kleinen Treppen, die an seinen Seiten im Zickzack hinunterführen, einer niedrigen Brüstung um die Öffnung und einem Kuppelpavillon an jeder Ecke; ein ausgetretener Pfad führt über das Gras dorthin. Auf einer Seite steht ein bestickter, mit kleinen runden Spiegeln besetzter Stoffbaldachin auf vier Pfosten über einem gestreiften Teppich mit Messingkrügen und Spulen mit Drachenschnur, und im Hintergrund steigen Drachen an langen Schnüren auf, dazu zwei Neembäume, Bougainvillea-Büsche und Gras. Mit Bewegung wippen die Drachen an ihren Schnüren, und das Wasser kräuselt sich. Beim Drehen schrumpfen die Drachen an ihren Schnüren herab, das Feld, der Brunnen und der Baldachin klappen flach zusammen, und jedes Grasbüschel, jeder Busch und jedes Blatt legt sich auf sein Quadrat. Sandstein mit rotem Baldachin, Indigo oder Rosé."
+      },
+      "tamil-nadu": {
+        "name": "Kolam und Teich in Tamil Nadu",
+        "line": "Ein Haus mit Teich in Tamil Nadu. Von direkt oben ist es ein schlichter Code: die Quadrate unter dem Kolam in seiner Farbe, der Rest in der Farbe des Bodens. Schräg betrachtet verblassen die Quadrate zu Stein unter gefegter roter Erde, und darauf liegt ein quadratisches Kolam aus weißem Reismehl, das sich in Schleifen um ein Punktraster legt, mit einem farbigen Band am Rand und einer Lotusblüte in jeder Ecke; in seiner Mitte steht ein quadratischer Teich aus hellem Granit, in Stufen hinab zu grünem Wasser geschnitten, mit Messingkrügen am Rand. Dahinter liegt die Fassade eines Chettinad-Hauses: eine erhöhte Veranda auf einer Reihe dunkler Säulen unter einem geneigten Ziegeldach, dahinter das Haus, in der Farbe des Looks getüncht, mit geschnitzter Tür und Fensterläden unter einem Walmdach aus Ziegeln. Bananenpflanzen und Kokospalmen stehen an den Seiten, Ringelblumen liegen auf dem Kolam, und an den Rändern wächst Gras. Mit Bewegung kräuselt sich das Wasser, und die Palmen wiegen sich. Beim Drehen schrumpfen die Palmen und Bananenpflanzen in ihre Füße, der Teich und das Haus klappen flach zusammen, und jede Blume und jedes Grasbüschel legt sich auf sein Quadrat. Rote Erde, Indigo oder Bananenblatt."
+      },
+      "punjab": {
+        "name": "Senffelder im Punjab",
+        "line": "Ein Hof im Punjab zur Senfzeit. Von direkt oben ist es ein schlichter Code: die Quadrate unter den Feldern in der Farbe des Looks, der Rest im Grün der Feldwege. Schräg betrachtet verblassen die Quadrate zu gepflügter Erde in Furchen, und blühender Senf steht in Reihen darauf, gelbe Blüten über grünen Stängeln; ein runder Ziegelbrunnen mit einem Schwengel auf zwei Pfosten und einem Eimer steht dazwischen, sein Wasser fließt durch eine ziegelgefasste Rinne ab. Ein roter Traktor steht auf einer freien Fläche, ein Seilbett mit einem bestickten Phulkari-Tuch steht neben drei Heuhaufen, und im Hintergrund wächst ein Baum. Mit Bewegung wiegt sich der Senf, und das Wasser kräuselt sich. Beim Drehen schrumpft der Senf in seine Füße, der Brunnen, der Traktor, die Heuhaufen und das Bett klappen flach zusammen, Erde und Wasser verblassen, und jedes Grasbüschel, jeder Stein und jedes Blatt legt sich auf sein Quadrat. Erde, Indigo oder Phulkari-Rosa."
+      },
+      "sikkim-tea": {
+        "name": "Teehügel in Sikkim",
+        "line": "Ein Teegarten auf einem Hügel. Von oben ist es ein schlichter Code: die Quadrate unter den Teereihen im tiefen Grün des Tees, der Rest in der Farbe der Erde. Schräg betrachtet verblassen die Quadrate zu Pflaster, und der Hügel steht darauf: Erdterrassen winden sich um ihn herum, jede mit einer Reihe gestutzter Teesträucher bepflanzt, Steinstufen führen an seiner Vorderseite geradewegs hinauf, hohe Schattenbäume stehen auf der Spitze und an beiden Seiten, und ein leichter Nebel zieht darüber, jedes Blatt aus seinem eigenen Quadrat emporgewachsen. Teegrün, Nebelblau oder blühende Rhododendren."
+      },
+      "himachal": {
+        "name": "Tannen in Himachal",
+        "line": "Ein Tannenwäldchen an einem Berghang. Von oben ist es ein schlichter Code: die Quadrate unter den Tannen im tiefen Grün ihrer Nadeln, der Rest in der Farbe der Wiese. Schräg betrachtet verblassen die Quadrate zu Pflaster, und der Hang steigt daraus nach hinten an, hohe Tannen in verschiedenen Größen stehen darauf, die höchsten ganz hinten, mit grauen Felsblöcken und Gras auf der Wiese, jeder Nadelzweig aus seinem eigenen Quadrat emporgewachsen. Kiefergrün im Sommer, Schnee auf dem Hang und auf den Etagen der Tannen oder eine herbstliche, golden gewordene Wiese."
+      },
+      "delhi": {
+        "name": "Garten in Delhi",
+        "line": "Ein formaler Garten, von oben als Grundriss gesehen und aus den eigenen Quadraten des Codes in einer Farbfamilie gezeichnet, die hellen Quadrate als blasser Rasen: Zwei Wasserläufe kreuzen sich an einem quadratischen Becken und teilen den Rasen innerhalb einer roten Steinmauer in vier Teile, mit Blumenbeeten, einem Festungstor mit je einem Türmchen an den Enden in der hinteren Mauer, einem hohen, kannelierten Turm in einem Viertel und einer Fahrradrikscha vor der Mauer; schräg betrachtet steht das Tor über seinem offenen Bogen, der Turm erhebt sich in drei Stufen, und Zypressen säumen den Rasen."
+      },
+      "west-bengal": {
+        "name": "Innenhof in Bengalen",
+        "line": "Ein bengalischer Innenhof. Von direkt oben ist es ein schlichter Code: die Quadrate unter dem runden Boden in der Farbe des Looks, die übrigen in der des Untergrunds. Schräg betrachtet ist es ein grasbewachsener Hof, und ein runder roter Boden, eine Stufe erhöht in seiner Mitte, trägt eine weiße Alpana: einen Lotus im Zentrum, einen Kranz spitzer Blätter mit Schnörkeln dazwischen, einen gewellten Rand und ein Band in der Farbe des Looks. Dahinter steht eine Lehmhütte, cremefarben über einem roten Sockelstreifen, Tür und Fensterläden in der Farbe des Looks, mit einer Bambusveranda unter einem Ziegeldach, das zum First hin nach oben schwingt und zu den Ecken hin durchhängt, und mit Tontöpfen auf dem Sockel. Seitlich liegt ein kleiner Teich mit Ziegelstufen, die hinunterführen; darin schwimmen Lotusblätter, rosa Lotusblüten und drei weiße Enten, und eine Kokospalme neigt sich darüber. Bananenstauden, zwei Bäume, Hibiskussträucher und Gras wachsen ringsum. Am vorderen Rand steht eine gelbe Straßenbahn aus zwei Wagen auf ihrem Gleis unter ihrer Oberleitung. Mit Bewegung rollt die Bahn auf ihrem Gleis hin und zurück, die Enten paddeln durch den Teich, das Wasser kräuselt sich und die Palme wiegt sich. Beim Drehen schrumpfen Palme, Bananenstauden und Bäume in ihre Fußpunkte, Boden, Hütte, Stufen und Bahn klappen flach, Gras, Malerei und Wasser blenden aus, und jedes Blatt, jede Blüte, jeder Busch und jedes Grasbüschel legt sich auf sein Quadrat. Hofgrün, Indigo oder Teichtürkis."
+      },
+      "mumbai": {
+        "name": "Mumbai am Meer",
+        "line": "Eine Bucht von oben gesehen, gezeichnet mit den eigenen Quadraten des Codes in einer Farbfamilie, die hellen Quadrate sind blasses Wasser: Das Meer füllt die vordere Ecke, eine sandfarbene Promenade mit einer Lichterkette schwingt sich darum, außerhalb davon verläuft eine Straße mit einem schwarzen Taxi unter gelbem Dach, dahinter reihen sich Pastellhäuser im Bogen, ein steinernes Torbogenportal steht auf seinem Vorplatz im Wasser, und an der hinteren Kante fährt ein Nahverkehrszug auf seinem Gleis. Schräg betrachtet steigen die Häuser stufenweise zu einer mittleren Finne an, das Portal steht über seinem offenen Bogen, und die Lampen stehen auf ihren Masten."
+      },
+      "jaipur": {
+        "name": "Palastfassade Jaipur",
+        "line": "Eine rosa Palastfassade mit vielen kleinen Fenstern, von oben wie ein Bild gesehen und mit den eigenen Quadraten des Codes in einer Farbfamilie gezeichnet, die hellen Quadrate sind blassrosa: fünf Stockwerke, jedes schmaler als das darunter, ein kleines Fenster in jedem Feld und eine goldene Kuppel auf dem obersten, davor ein bedrucktes Tuch, Papierdrachen, die über den Himmel verstreut liegen, und Blockdruck-Blumen auf dem Boden. Schräg betrachtet steigen die Stockwerke hintereinander bis zur Krone auf."
+      },
+      "paris": {
+        "name": "Pariser Garten",
+        "line": "Ein eiserner Gitterturm von oben als Grundriss gesehen, gezeichnet mit den eigenen Quadraten des Codes in einer Farbfamilie: vier Beine, die von den Ecken zu zwei Plattformen und zur Spitze der Turmnadel laufen, auf einem runden, formalen Garten mit vier Rasenflächen zwischen Kieswegen, umringt von Platanen in herbstlichem Gold, mit einem Caféhaustisch und zwei Stühlen. Schräg betrachtet steht der Turm hoch auf seinen vier Beinen und die Bäume auf ihren Stämmen."
+      },
+      "new-york": {
+        "name": "Block in New York",
+        "line": "Ein Stadtblock von oben gesehen, gezeichnet mit den eigenen Quadraten des Codes in einer Farbfamilie: ein grüner Park mit einem Teich in der Mitte und Hochhäusern ringsum, deren Rücksprünge als Quadrate in Quadraten erscheinen, in Kalkstein, rosa Backstein und blauem Stahl, dazu niedrigere Backsteinhäuser, ein hölzerner Wassertank auf einem Dach und ein gelbes Taxi auf der Straße. Schräg betrachtet steigen die Hochhäuser Stockwerk für Stockwerk auf und der Tank steht auf seinen Beinen."
+      },
+      "tokyo": {
+        "name": "Tokioter Garten",
+        "line": "Eine rote Pagode von oben gesehen, gezeichnet mit den eigenen Quadraten des Codes in einer Farbfamilie: ihre fünf Dächer als ineinander verschachtelte Quadrate, vier Dachgrate laufen zu einer goldenen Spitze, auf einem runden Moosgarten zwischen Blütenbäumen, mit Trittsteinen zu ihrer Tür und einem weißen Hochgeschwindigkeitszug auf einem Viadukt am vorderen Rand. Schräg betrachtet erhebt sich die Pagode Stufe für Stufe, jedes weiße Geschoss unter seinem roten Dach."
+      },
+      "london": {
+        "name": "Londoner Fluss",
+        "line": "Ein Uhrturm an einem Fluss, von oben gesehen und mit den eigenen Quadraten des Codes in einer Farbfamilie gezeichnet: das quadratische Dach des Turms mit goldener Spitze am Ende einer langen Halle am gepflasterten Ufer, eine Brücke über den Fluss mit einem roten Doppeldeckerbus darauf, eine rote Telefonzelle, Bäume auf dem Rasen am anderen Ufer und Regentropfen auf dem Boden ringsum. Schräg betrachtet erhebt sich der Turm mit seinem Zifferblatt zu dir hin, und der Bus fährt auf seinen Pfeilern über die Brücke."
+      },
+      "carousel": {
+        "name": "Karussell",
+        "line": "Ein Jahrmarktkarussell auf einer Wiese. Von direkt oben ist es ein schlichter Code: die Quadrate unter dem Karussell in der tiefen Farbe des Looks, die der Wiese in tiefem Grün. Schräg betrachtet verblassen die Quadrate zu Stein unter einer weichen Wiese, die von hohem Gras und Blumen gesäumt ist, und ein Karussell steht auf einer runden Plattform aus Holzbohlen: ein gestreiftes Dach mit gewelltem Rand und einem Lichterkranz am Rand, auf einer gedrechselten goldenen Säule und einer Trommel mit Füllungen, mit sechs bemalten Pferden an gedrehten Stangen und einem rund gestutzten Busch in jedem Finder-Auge. Mit Bewegung dreht sich das Karussell langsam, die Pferde heben und senken sich und die Lichter laufen im Kreis. Beim Drehen klappt das Karussell in den Code hinein, und jedes Blatt und jede Blume legt sich auf ihr Quadrat. Rubin, Lagune oder Pflaume."
+      },
+      "hot-air-balloons": {
+        "name": "Heißluftballons",
+        "line": "Drei Heißluftballons über einem Flickenteppich aus Feldern. Von direkt oben ist es ein schlichter Code: die Quadrate unter den Ballons in der tiefen Farbe des Looks, die der Felder in tiefem Grün. Schräg betrachtet ist der Code ein weicher, welliger Flickenteppich aus Wiese, Weide, Weizen, gepflügter Erde, Pflanzenreihen und Lavendel, getrennt durch Hecken, mit runden Bäumen an den Feldecken, Schafen auf den Weiden, Heuballen auf dem Stoppelfeld und in zwei Finder-Augen sowie hohem Gras und Blumen am Rand. Darüber schweben drei gemusterte Ballons, jeder mit einem Weidenkorb an seinen Seilen. Mit Bewegung steigen die Ballons auf und treiben ein wenig, und ihre Brenner flackern. Beim Drehen schrumpfen die Ballons davon, die Felder klappen in den Code hinein, und jedes Blatt, jedes Schaf und jeder Ballen legt sich auf sein Quadrat. Himmel, Morgenröte oder Ernte."
+      },
+      "castle": {
+        "name": "Burg",
+        "line": "Drei Burgen auf einer Insel, die über den Wolken schwebt. Ihre Oberseite ist der Code: Die dunklen Quadrate sind ein dunkler Rasen mit Kiefern, Eichen, Hecken, Felsblöcken, Teichen und Häusern unter dunklen Dächern, die hellen Quadrate sind helle Wege und Wiese mit hellen Cottages, Blütenbäumen, Schafen, Marktständen und Windmühlen. Der Boden steigt nach hinten in Terrassen an, und jedes Finder-Auge ist eine Burg in einem hellen Wassergraben: dunkle Mauern mit Zinnen, vier Ecktürme und ein Bergfried unter einer hohen Turmspitze. Mauern verbinden die Burgen, und Heckengärten füllen die kleinen Quadrate. Unter der Insel hängt eine Klippe in Schichten mit Ranken und leuchtenden Kristallen, drei Bäche stürzen über ihren Rand, und Ballons, Vögel und kleine schwebende Felsen treiben darum herum. Mit Bewegung wiegen sich die Blätter, die Windmühlen drehen sich und das Wasser fällt. Beim Drehen steigt die Ansicht, bis sie senkrecht auf den Code blickt. Tageslicht, goldene Stunde oder Nachtlicht; königliche, rosé oder petrolfarbene Töne."
+      },
+      "rocket": {
+        "name": "Rakete",
+        "line": "Eine kleine, gedrungene Rakete auf ihrer Startrampe mitten auf einer Wiese. Von direkt oben ist es ein schlichter Code: Die Quadrate unter der Rampe haben die tiefe Farbe des Looks, die der Wiese ein tiefes Grün. Schräg betrachtet steht eine runde Rakete auf ihren Flossen auf einer runden Betonplattform: ein cremefarbener Körper mit farbiger Spitze, Flossen und Band, zwei runde Fenster mit goldenen Rändern und eine dunkle Düse, daneben ein Gittermast mit zwei Armen, die zu ihr reichen, und einem Licht oben, um ihren Fuß weiche Dampfwolken. Eine Zufahrtsstraße führt bis zum Rand, runde Bäume stehen auf der Wiese, Treibstofftanks in zwei Suchmustern und ein Busch im dritten, und hohes Gras und Blumen säumen alles. Keine Namen, Logos oder Flaggen. Mit Bewegung quillt der Dampf auf und zieht davon, das Licht des Gittermasts blinkt, und Sterne und Planeten auf Stäben stehen rund um die Wiese und wiegen sich. Beim Drehen verschwinden Sterne und Planeten, Rakete, Gittermast und Rampe klappen in den Code hinein, und jedes Blatt, jede Blume und jeder Tank setzt sich auf sein Quadrat. Farben: Nacht, Mars oder Nebel."
+      },
+      "treasure-island": {
+        "name": "Schatzinsel",
+        "line": "Eine kleine, erfundene Insel in ruhiger See. Von direkt oben ist es ein schlichter Code: Die Quadrate unter der Insel sind in warmen Sandbrauntönen, die des Meeres in der tiefen Farbe des Looks. Schräg betrachtet verblassen die Quadrate unter dem Wasser, und eine sandige Insel mit grüner Mitte erhebt sich daraus: vier schiefe Palmen, breite Blätter und runde Büsche, eine offene Schatztruhe voller Goldmünzen, Edelsteine und Perlen am Rand des Grases, verstreute Münzen im Sand, ein Spaten im Sandhaufen neben einem frischen Loch, ein an den Strand gezogenes Ruderboot mit Rudern darin und ein gewundener Trittsteinpfad vom Boot zur Truhe. Felsen liegen rund um die Küste, eine kleine Sandbank mit eigener Palme liegt in einem Suchmuster, in den beiden anderen schwimmt je ein Fass, und Muscheln und Seesterne sprenkeln den Sand. Mit Bewegung rollen die Wellen, die Palmen wiegen sich und Möwen kreisen. Beim Drehen verblasst das Meer, die Insel klappt in den Code hinein, und jede Muschel, jeder Seestern, jedes Fass, Blatt und jede Blume setzt sich auf sein Quadrat. Farben: Lagune, Ozean oder Sonnenuntergang."
+      },
+      "seasons": {
+        "name": "Vier Jahreszeiten",
+        "line": "Ein Baum im Lauf des Jahres. Von oben ist es ein schlichter Code: Die Quadrate unter der Krone haben die Farbe der Krone, die übrigen die des Bodens. Schräg betrachtet verblassen die Quadrate zu Pflaster, und der Baum steht darauf, seine Krone besteht aus kleinen Blättern, die sich von ihren eigenen Quadraten erheben, mit Gras an den Rändern. Der Frühling blüht, der Sommer ist grün, der Herbst färbt sich im Regen und der Winter ist eine Tanne mit Schmuck, Lichtern und Schnee."
       }
+    },
+    "editor": {
+      "tabsLabel": "Szeneneinstellungen",
+      "tabs": {
+        "link": "Link",
+        "scene": "Szene",
+        "style": "Stil"
+      },
+      "scansOpen": "Scans öffnen {host}",
+      "shuffle": "Mischen",
+      "combinations": "{count, number} Kombinationen",
+      "seeCode": "Code ansehen",
+      "backToEditor": "QR-Code-Editor",
+      "colour": "Farbe",
+      "light": "Licht",
+      "frame": "Rahmen",
+      "sky": "In der Luft",
+      "backdrop": "Hintergrund",
+      "lights": {
+        "day": "Tag",
+        "golden": "Goldene Stunde",
+        "night": "Nacht"
+      },
+      "skies": {
+        "none": "Nichts",
+        "snow": "Schnee",
+        "petals": "Blütenblätter",
+        "leaves": "Blätter",
+        "fireflies": "Glühwürmchen"
+      },
+      "backdrops": {
+        "paper": "Papier",
+        "mist": "Nebel",
+        "blush": "Rosé",
+        "sage": "Salbei",
+        "dusk": "Dämmerung",
+        "night": "Nacht"
+      },
+      "colours": {
+        "village": {
+          "mixed": "Gemischt",
+          "slate": "Schiefer",
+          "terracotta": "Terrakotta",
+          "forest": "Wald",
+          "midnight": "Mitternacht",
+          "heather": "Heidekraut"
+        },
+        "cake": {
+          "chocolate": "Schokolade",
+          "berry": "Beere",
+          "blueberry": "Heidelbeere",
+          "pistachio": "Pistazie",
+          "caramel": "Karamell",
+          "plum": "Pflaume"
+        },
+        "flowers": {
+          "rose": "Rose",
+          "lilac": "Flieder",
+          "sunset": "Sonnenuntergang"
+        },
+        "lighthouse": {
+          "classic": "Klassisch",
+          "teal": "Petrol",
+          "navy": "Marine",
+          "sunset": "Abendrot",
+          "sage": "Salbei",
+          "storm": "Sturm"
+        },
+        "samosa": {
+          "brass": "Messing",
+          "chutney": "Chutney",
+          "tamarind": "Tamarinde",
+          "indigo": "Indigo",
+          "masala": "Masala",
+          "plum": "Pflaume"
+        },
+        "pizza": {
+          "tomato": "Tomate",
+          "basil": "Basilikum",
+          "paprika": "Paprika",
+          "beet": "Rote Bete",
+          "truffle": "Trüffel",
+          "charcoal": "Anthrazit"
+        },
+        "diwali": {
+          "kumkum": "Kumkum",
+          "peacock": "Pfauenblau",
+          "marigold": "Ringelblume",
+          "jewel": "Juwel",
+          "indigo": "Indigo",
+          "emerald": "Smaragd"
+        },
+        "bengaluru": {
+          "raintree": "Regenbaumgrün",
+          "gulmohar": "Gulmohar-Rot",
+          "jacaranda": "Jacaranda",
+          "tabebuia": "Rosa Trompete",
+          "lake": "See",
+          "dusk": "Dämmerung"
+        },
+        "backwaters": {
+          "monsoon": "Monsun",
+          "paddy": "Reisfeldgrün",
+          "lagoon": "Lagune",
+          "lotus": "Lotusrosa",
+          "dusk": "Dämmerung",
+          "coir": "Kokosfaser"
+        },
+        "bonsai": {
+          "juniper": "Wacholder",
+          "maple": "Ahornrot",
+          "blossom": "Blütenrosa"
+        },
+        "biryani": {
+          "saffron": "Safran",
+          "mint": "Minze",
+          "masala": "Masala",
+          "kokum": "Kokum",
+          "clove": "Nelke",
+          "coal": "Kohle"
+        },
+        "dosa": {
+          "ghee": "Ghee-Röstung",
+          "leaf": "Bananenblatt",
+          "chilli": "Rote Chili",
+          "coffee": "Filterkaffee",
+          "tamarind": "Tamarinde",
+          "steel": "Stahl"
+        },
+        "chai": {
+          "masala": "Masala",
+          "elaichi": "Kardamom",
+          "kulhad": "Tonbecher",
+          "monsoon": "Monsun",
+          "rose": "Rose",
+          "coal": "Kohle"
+        },
+        "burger": {
+          "classic": "Klassisch",
+          "garden": "Garten",
+          "ketchup": "Ketchup",
+          "smoky": "Rauchig",
+          "mustard": "Senf",
+          "berry": "Beere"
+        },
+        "ramen": {
+          "shoyu": "Shoyu",
+          "miso": "Miso",
+          "matcha": "Matcha",
+          "spicy": "Scharf",
+          "beni": "Eingelegter Ingwer",
+          "kuro": "Schwarzer Knoblauch"
+        },
+        "sweets": {
+          "kesar": "Safran",
+          "pista": "Pistazie",
+          "rose": "Rose",
+          "chocolate": "Schokolade",
+          "jamun": "Jamun",
+          "midnight": "Mitternacht"
+        },
+        "holi": {
+          "gulal": "Gulal",
+          "sunshine": "Sonnenschein",
+          "teal": "Petrol",
+          "violet": "Violett",
+          "indigo": "Indigo",
+          "leaf": "Blatt"
+        },
+        "eid": {
+          "sapphire": "Saphir",
+          "turquoise": "Türkis",
+          "amethyst": "Amethyst",
+          "rose": "Rose",
+          "bronze": "Bronze",
+          "slate": "Schiefer"
+        },
+        "pongal": {
+          "terracotta": "Terrakotta",
+          "turmeric": "Kurkuma",
+          "leaf": "Blattgrün",
+          "kumkum": "Kumkum-Rot",
+          "cane": "Zuckerrohr",
+          "indigo": "Indigo"
+        },
+        "onam": {
+          "marigold": "Ringelblume",
+          "chethi": "Chethi-Rot",
+          "leaf": "Blattgrün",
+          "vadamalli": "Vadamalli-Lila",
+          "lotus": "Lotusrosa",
+          "peacock": "Pfau"
+        },
+        "lunar": {
+          "crimson": "Karmesin",
+          "amber": "Bernstein",
+          "jade": "Jade",
+          "plum": "Pflaume",
+          "indigo": "Indigo",
+          "rosewood": "Rosenholz"
+        },
+        "halloween": {
+          "pumpkin": "Kürbis",
+          "midnight": "Mitternacht",
+          "moss": "Moos",
+          "blood": "Blut",
+          "plum": "Pflaume",
+          "ink": "Tinte"
+        },
+        "wedding": {
+          "rose": "Rose",
+          "marigold": "Ringelblume",
+          "ivory": "Elfenbein und Gold",
+          "peacock": "Pfau",
+          "emerald": "Smaragd",
+          "plum": "Pflaume"
+        },
+        "balloons": {
+          "candy": "Bonbon",
+          "ocean": "Ozean",
+          "citrus": "Zitrus",
+          "grape": "Traube",
+          "mint": "Minze",
+          "midnight": "Mitternacht"
+        },
+        "monsoon": {
+          "emerald": "Smaragd",
+          "indigo": "Indigo",
+          "slate": "Schiefer",
+          "plum": "Pflaume",
+          "rain": "Regen",
+          "dusk": "Dämmerung"
+        },
+        "beach": {
+          "lagoon": "Lagune",
+          "coral": "Koralle",
+          "sunset": "Sonnenuntergang",
+          "palm": "Palme",
+          "deep": "Tiefsee",
+          "dusk": "Dämmerung"
+        },
+        "sunflower": {
+          "gold": "Gold",
+          "flame": "Flamme",
+          "cocoa": "Kakao",
+          "meadow": "Wiese",
+          "sky": "Himmel",
+          "dusk": "Dämmerung"
+        },
+        "lotus": {
+          "teal": "Petrol",
+          "jade": "Jade",
+          "lagoon": "Lagune",
+          "dusk": "Dämmerung",
+          "moss": "Moos",
+          "ink": "Tinte"
+        },
+        "cactus": {
+          "sage": "Salbei",
+          "sunset": "Sonnenuntergang",
+          "desert": "Wüste"
+        },
+        "banyan": {
+          "forest": "Wald",
+          "olive": "Oliv",
+          "rust": "Rost"
+        },
+        "rajasthan": {
+          "sandstone": "Sandstein",
+          "rose": "Rosa Stadt",
+          "indigo": "Blaue Stadt",
+          "saffron": "Safran",
+          "emerald": "Smaragd",
+          "dusk": "Abendrot"
+        },
+        "kashmir": {
+          "lake": "Seeblau",
+          "dawn": "Morgenrot",
+          "pine": "Kiefer",
+          "saffron": "Safran",
+          "dusk": "Abendrot",
+          "teal": "Petrol",
+          "summer": "Sommergrün"
+        },
+        "goa": {
+          "sea": "Meerblau",
+          "sunset": "Sonnenuntergang",
+          "palm": "Palmengrün",
+          "coral": "Koralle",
+          "night": "Nacht",
+          "lagoon": "Lagune"
+        },
+        "gujarat": {
+          "sandstone": "Sandstein",
+          "indigo": "Indigo",
+          "rose": "Rosé",
+          "emerald": "Smaragd",
+          "saffron": "Safran",
+          "dusk": "Abendrot"
+        },
+        "tamil-nadu": {
+          "earth": "Rote Erde",
+          "indigo": "Indigo",
+          "leaf": "Bananenblatt",
+          "plum": "Pflaume",
+          "teal": "Petrol",
+          "saffron": "Safran"
+        },
+        "punjab": {
+          "soil": "Erdboden",
+          "indigo": "Indigo",
+          "phulkari": "Phulkari-Pink",
+          "leaf": "Blattgrün",
+          "brick": "Backstein",
+          "dusk": "Abendrot"
+        },
+        "sikkim-tea": {
+          "tea": "Teegrün",
+          "mist": "Nebelblau",
+          "earth": "Erde",
+          "rhododendron": "Rhododendron",
+          "dusk": "Abendrot",
+          "teal": "Petrol"
+        },
+        "himachal": {
+          "pine": "Kiefergrün",
+          "sky": "Himmelblau",
+          "apple": "Apfelrot",
+          "earth": "Erde",
+          "dusk": "Abendrot",
+          "teal": "Petrol",
+          "snow": "Schnee",
+          "autumn": "Herbstgold"
+        },
+        "delhi": {
+          "sandstone": "Roter Sandstein",
+          "lawn": "Rasengrün",
+          "indigo": "Indigo",
+          "dusk": "Abendrot",
+          "winter": "Winterpetrol",
+          "marigold": "Ringelblume"
+        },
+        "west-bengal": {
+          "leaf": "Hofgrün",
+          "indigo": "Indigo",
+          "plum": "Pflaume",
+          "teal": "Teichpetrol",
+          "mustard": "Senf",
+          "slate": "Monsunschiefer"
+        },
+        "mumbai": {
+          "dusk": "Abendpflaume",
+          "slate": "Monsunschiefer",
+          "palm": "Palmengrün",
+          "coral": "Koralle",
+          "ochre": "Ocker",
+          "teal": "Petrol"
+        },
+        "jaipur": {
+          "sky": "Himmelblau",
+          "indigo": "Indigo",
+          "teal": "Petrol",
+          "emerald": "Smaragd",
+          "saffron": "Safran",
+          "plum": "Pflaume"
+        },
+        "paris": {
+          "slate": "Schieferblau",
+          "garden": "Gartengrün",
+          "bordeaux": "Bordeaux",
+          "bronze": "Bronze",
+          "plum": "Pflaume",
+          "teal": "Petrol"
+        },
+        "new-york": {
+          "midnight": "Mitternachtsblau",
+          "brownstone": "Brownstone",
+          "hudson": "Flusstürkis",
+          "park": "Parkgrün",
+          "theatre": "Theaterrot",
+          "dusk": "Abenddämmerung"
+        },
+        "tokyo": {
+          "indigo": "Indigo",
+          "matcha": "Matcha-Grün",
+          "sakura": "Blüte",
+          "persimmon": "Kaki",
+          "wisteria": "Glyzinie",
+          "celadon": "Seladon"
+        },
+        "london": {
+          "thames": "Flusstürkis",
+          "rain": "Regenblau",
+          "brick": "Ziegelrot",
+          "park": "Parkgrün",
+          "ale": "Alebraun",
+          "dusk": "Dämmerung"
+        },
+        "carousel": {
+          "plum": "Pflaume",
+          "ruby": "Rubin",
+          "night": "Nachtblau",
+          "meadow": "Wiesengrün",
+          "lagoon": "Lagune",
+          "toffee": "Toffee"
+        },
+        "hot-air-balloons": {
+          "meadow": "Wiesengrün",
+          "sky": "Himmelblau",
+          "dawn": "Morgenrot",
+          "harvest": "Ernte",
+          "dusk": "Dämmerung",
+          "lake": "Seetürkis"
+        },
+        "castle": {
+          "moss": "Moosgrün",
+          "royal": "Königsblau",
+          "rose": "Rosé",
+          "amber": "Bernstein",
+          "plum": "Pflaume",
+          "teal": "Petrol"
+        },
+        "rocket": {
+          "night": "Nachtblau",
+          "steel": "Stahltürkis",
+          "mars": "Marsbraun",
+          "nebula": "Nebel",
+          "ember": "Glutrot",
+          "field": "Feldgrün"
+        },
+        "treasure-island": {
+          "lagoon": "Lagunentürkis",
+          "ocean": "Ozeanblau",
+          "jungle": "Dschungelgrün",
+          "rum": "Rumbraun",
+          "sunset": "Sonnenuntergang",
+          "dusk": "Dämmerung"
+        },
+        "seasons": {
+          "spring": "Frühling",
+          "summer": "Sommer",
+          "autumn": "Herbst",
+          "winter": "Winter"
+        }
+      },
+      "frames": {
+        "village": {
+          "wall": "Steinmauer",
+          "garland": "Tannengirlande",
+          "moat": "Gefrorener Graben",
+          "plain": "Schlichter Boden"
+        },
+        "cake": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "flowers": {
+          "plain": "Schlichter Boden"
+        },
+        "lighthouse": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "samosa": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "pizza": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "diwali": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "bengaluru": {
+          "fine": "Feiner Rand"
+        },
+        "backwaters": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "bonsai": {
+          "plain": "Schlichter Boden"
+        },
+        "biryani": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "dosa": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "chai": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "burger": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "ramen": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "sweets": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "holi": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "eid": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "pongal": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "onam": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "lunar": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "halloween": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "wedding": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "balloons": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "monsoon": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "beach": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "sunflower": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "lotus": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "cactus": {
+          "plain": "Schlichter Boden"
+        },
+        "banyan": {
+          "plain": "Schlichter Boden"
+        },
+        "rajasthan": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "kashmir": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "goa": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "gujarat": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "tamil-nadu": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "punjab": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "sikkim-tea": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "himachal": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "delhi": {
+          "fine": "Feiner Rand"
+        },
+        "west-bengal": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "mumbai": {
+          "fine": "Feiner Rand"
+        },
+        "jaipur": {
+          "fine": "Feiner Rand"
+        },
+        "paris": {
+          "fine": "Feiner Rand"
+        },
+        "new-york": {
+          "fine": "Feiner Rand"
+        },
+        "tokyo": {
+          "fine": "Feiner Rand"
+        },
+        "london": {
+          "fine": "Feiner Rand"
+        },
+        "carousel": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "hot-air-balloons": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "castle": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "rocket": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "treasure-island": {
+          "fine": "Feiner Rand",
+          "plain": "Schlichter Boden"
+        },
+        "seasons": {
+          "plain": "Schlichter Boden"
+        }
+      }
+    },
+    "share": {
+      "title": "Teilen oder herunterladen",
+      "intro": "Alles hier wird in deinem Browser aus der Szene auf dem Bildschirm erstellt.",
+      "link": "Link zu dieser Szene",
+      "linkNote": "Öffnet diese Szene mit deinem Link für alle, denen du ihn schickst",
+      "faced": "Bild, frontal",
+      "facedNote": "PNG, {size, number} × {size, number} px. Lässt sich scannen.",
+      "larger": "{size, number} px",
+      "angled": "Bild, schräg",
+      "angledNote": "PNG, {size, number} × {size, number} px. Für Posts; lässt sich nicht scannen.",
+      "video": "Video der Drehung",
+      "videoNote": "{format}, {size, number} × {size, number} px, etwa {seconds, number} Sekunden",
+      "recording": "Drehung wird aufgenommen…",
+      "videoFailed": "Das Video konnte in diesem Browser nicht aufgenommen werden.",
+      "code": "Der einfache Code",
+      "codeNote": "Dein Link als einfacher QR-Code: PNG {size, number} px oder SVG",
+      "embed": "In deine Website einbetten",
+      "embedNote": "Ein iframe dieser Szene, die sich beim Anklicken zu ihrem Code dreht",
+      "copyCode": "Code kopieren",
+      "codeCopied": "Code kopiert",
+      "fileSize": "Etwa {size}",
+      "embedTitle": "Eine 3D-Szene, die sich in einen QR-Code verwandelt",
+      "madeWith": "Erstellt mit QRdx",
+      "download": "Herunterladen"
     },
     "tool": {
       "linkLabel": "Dein Link",
       "linkPlaceholder": "https://",
       "linkHint": "Ein Weblink, der mit https:// oder http:// beginnt, bis zu {max, number} Zeichen lang.",
-      "draw": "Szene erstellen",
       "example": "Hier siehst du ein Beispiel für {host}. Füge deinen Link ein, um deine eigene Szene zu erstellen.",
       "errors": {
         "empty": "Füge zuerst einen Link ein oder tippe ihn ein.",
@@ -1653,31 +2483,75 @@
         "notHttp": "In eine Szene passen nur Weblinks (https:// oder http://).",
         "tooLong": "Dieser Link ist zu lang für eine Szene. Nimm einen mit bis zu {max, number} Zeichen."
       },
-      "sceneLegend": "Szene",
       "canvasLabel": "Szene {scene}. Dreh sie zu dir",
       "loading": "Szene wird gezeichnet",
-      "stateAngle": "Schräg",
-      "stateTurning": "Dreht sich",
-      "stateFacing": "Dir zugewandt: scannen",
       "turn": "Zu dir drehen",
       "turnBack": "Zurückdrehen",
-      "turnHint": "Klick oder tippe auf die Szene, drücke die Leertaste oder zieh darüber.",
-      "shareLegend": "Teilen",
+      "hint": "Klicke auf die Szene oder drücke die Leertaste, um den Code zu sehen",
+      "hintTouch": "Tippe auf die Szene, um den Code zu sehen",
+      "scanNow": "Jetzt scannen",
       "copyLink": "Link kopieren",
       "copied": "Kopiert",
       "copyFailed": "Der Link konnte nicht kopiert werden. Kopiere ihn stattdessen aus der Adressleiste.",
       "share": "Teilen",
+      "shareDevice": "Mit einer App teilen",
       "shareTitle": "Eine QR-Code-Szene",
       "shareFailed": "Das Teilen wurde nicht geöffnet. Kopiere stattdessen den Link.",
-      "downloadLegend": "Download",
-      "downloadPicture": "Bild",
-      "downloadPictureNote": "Was du jetzt siehst, {size, number} × {size, number} Pixel",
-      "downloadCodePng": "Reiner Code als PNG",
-      "downloadCodeSvg": "Reiner Code als SVG",
       "downloadFailed": "Der Download hat nicht geklappt. Versuch es noch einmal.",
       "fallbackNote": "Dieser Browser kann keine 3D-Szenen darstellen (WebGL ist aus oder fehlt). Deshalb siehst du hier deinen reinen Code und ein Bild der Szene.",
       "fallbackCode": "Dein reiner Code",
-      "fallbackExample": "Beispiel: diese Szene für {host}"
+      "fallbackExample": "Beispiel: diese Szene für {host}",
+      "fallbackNoteGenerated": "{named, select, yes {Dieser Browser kann keine 3D-Szenen darstellen (WebGL ist aus oder fehlt). Hier ist stattdessen dein einfacher Code für „{name}“.} other {Dieser Browser kann keine 3D-Szenen darstellen (WebGL ist aus oder fehlt). Hier ist stattdessen dein einfacher Code.}}"
+    },
+    "generate": {
+      "title": "Szene generieren",
+      "label": "Beschreibe deine Szene",
+      "placeholder": "Zum Beispiel: ein Ahornbaum im Herbst",
+      "examples": {
+        "a": "Ein verschneiter Tannenbaum mit roten Weihnachtskugeln",
+        "b": "Eine dreistöckige Erdbeer-Geburtstagstorte",
+        "c": "Eine Pizza Margherita frisch aus dem Ofen"
+      },
+      "submit": "Erstellen",
+      "generating": "Deine Szene entsteht…",
+      "checking": "Scan-Test läuft…",
+      "cancel": "Abbrechen",
+      "counter": "{count, number}/{max, number}",
+      "left": "Noch {left, number} von {limit, number} in diesem Monat in {workspace}. Mehr ab dem {date}.",
+      "usedUp": "Du hast diesen Monat alle {limit, number} verbraucht. Mehr ab dem {date}.",
+      "businessHint": "Business enthält {business, number} pro Monat.",
+      "madeWithAi": "Mit KI aus einer Beschreibung erstellt",
+      "paused": "Das Erstellen ist bis zum {date} pausiert. Die integrierten Szenen funktionieren wie gewohnt.",
+      "forbidden": "Nur Inhaber, Admins und Mitglieder von {workspace} können Szenen erstellen.",
+      "signIn": "Anmelden",
+      "gate": {
+        "title": "Erstelle deine eigenen 3D-Szenen",
+        "body": "Beschreibe eine Szene und die KI baut sie für deinen Code. Pro enthält {pro, number} pro Monat, Business {business, number}.",
+        "bodyTrial": "Es startet mit deiner ersten Zahlung.",
+        "action": "Upgrade zum Erstellen"
+      },
+      "errors": {
+        "content": "Das können wir nicht erstellen. Szenen dürfen keine religiösen Figuren oder Gotteshäuser, Flaggen, Logos oder Markennamen, Text, echte Personen, Karten oder Totenköpfe zeigen. Von deinem Kontingent wurde nichts verbraucht.",
+        "cantDraw": "Das können wir noch nicht zeichnen. Probier es mit einem Baum, einer Tanne, einem Kuchen, einer Pizza oder einer Torte, einem Blumenbeet, Hecken oder einem Kürbisfeld. Von deinem Kontingent wurde nichts verbraucht.",
+        "notScannable": "Das Ergebnis war nicht gut genug und wurde deshalb nicht behalten. Von deinem Kontingent wurde nichts verbraucht. Versuch es noch einmal oder beschreibe es anders.",
+        "failed": "Das Ergebnis war nicht gut genug und wurde deshalb nicht behalten. Von deinem Kontingent wurde nichts verbraucht. Versuch es noch einmal oder beschreibe es anders.",
+        "timeout": "Es hat zu lange gedauert und wurde deshalb nicht behalten. Von deinem Kontingent wurde nichts verbraucht. Versuch es noch einmal oder beschreibe es anders.",
+        "attempts": "Das waren heute schon viele Versuche. Versuch es morgen wieder.",
+        "rateLimited": "Warte einen Moment, bevor du erneut erstellst.",
+        "cantShow": "Diese Szene kann gerade nicht angezeigt werden. Lade die Seite neu und versuch es noch einmal.",
+        "missing": "Diese Szene wurde nicht gefunden. Möglicherweise wurde sie gelöscht."
+      },
+      "yours": {
+        "title": "Deine Szenen",
+        "options": "Optionen für {name}",
+        "delete": "Löschen",
+        "deleteTitle": "Diese Szene löschen?",
+        "deleteConfirm": "Freigabe-Links dazu öffnen eine integrierte Szene mit demselben Link, und Einbettungen davon zeigen den einfachen Code. Dein Kontingent bekommst du dadurch nicht zurück.",
+        "keep": "Behalten",
+        "deleted": "Diese Szene wurde gelöscht.",
+        "deleteFailed": "Die Szene wurde nicht gelöscht. Versuch es erneut.",
+        "more": "Mehr anzeigen"
+      }
     }
   },
   "ai": {
@@ -1947,6 +2821,7 @@
         "scale": "Skalierung",
         "transparentBackground": "Transparenter Hintergrund",
         "makeManyFromACsv": "Mit diesem Stil viele aus einer CSV erstellen",
+        "openPrintStudio": "Print Studio (Aufsteller, Poster & Etiketten)",
         "nudgeDynamic": "Dein Download ist kostenlos und ohne Wasserzeichen. Mit einem kostenlosen Konto kannst du dieses Design speichern und in einen dynamischen QR-Code umwandeln, den du bearbeiten und tracken kannst. Kostenlos enthält {dynamic, number} dynamische Codes, {pages, plural, one {# gehostete Seite} other {# gehostete Seiten}} und unbegrenzt viele statische Codes.",
         "nudgeDynamicCta": "Speichern und Scans tracken",
         "nudgeSave": "Dein Download ist kostenlos und ohne Wasserzeichen. Mit einem kostenlosen Konto wird dieses Design auf allen Geräten gespeichert. Kostenlos enthält {dynamic, number} dynamische Codes, {pages, plural, one {# gehostete Seite} other {# gehostete Seiten}} und unbegrenzt viele statische Codes.",
@@ -4557,6 +5432,7 @@
   },
   "playground": {
     "heading": "Designer für individuelle QR-Codes",
+    "tryScenes": "3D-Szenen testen",
     "loading": "Playground wird geladen...",
     "metaTitle": "QR-Code-Designer: Logo, Farben, Rahmen",
     "metaDescription": "Gestalte einen individuellen QR-Code mit deinem Logo, Farben, Farbverläufen, Punktmustern und Rahmen und lade ihn als PNG, SVG, PDF oder EPS herunter. Kostenlos, ohne Anmeldung, ohne Wasserzeichen.",
@@ -11570,7 +12446,7 @@
       "footer": "Kostenlos · Open Source · Ohne Konto oder API-Schlüssel"
     },
     "qrScenes": {
-      "label": "QR-Szenen",
+      "label": "QR Sekai",
       "title": "Eine 3D-Szene, die zu deinem QR-Code wird",
       "description": "Füge einen Link ein, wähle eine Szene und dreh sie zu dir: Ihre Teile fügen sich zu einem funktionierenden QR-Code zusammen.",
       "footer": "Kostenlos · Ohne Konto · Nichts wird gespeichert"

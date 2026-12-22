@@ -2830,6 +2830,94 @@ export const scimGroupMember = pgTable(
   ]
 );
 
+/**
+ * generated_scene.status: being made, kept, refused by the content rules,
+ * not scannable after the safety ladder, failed (model, time, cancelled,
+ * over a cap), or deleted by the workspace.
+ */
+export const GENERATED_SCENE_STATUSES = [
+  "pending",
+  "ready",
+  "refused",
+  "rejected",
+  "failed",
+  "deleted",
+] as const;
+export type GeneratedSceneStatus = (typeof GENERATED_SCENE_STATUSES)[number];
+
+/** A kept scene's engine scan scores, one per palette (short link, long link). */
+export interface GeneratedSceneScores {
+  short: number[];
+  long: number[];
+}
+
+/**
+ * 3D scenes made with Generate on the scenes page (apps/app/lib/scenes): one
+ * row per try that got past the content screen. A ready row holds the scene
+ * spec (components/scene/generated/spec.ts, about 2 to 3 KB), which anyone
+ * with its share link (?gen=<public_id>) loads and draws in their browser;
+ * the code's own link never reaches the server. Ready and deleted rows count
+ * against the workspace's month (pending ones for 3 minutes); every row keeps
+ * what its AI call cost. The prompt is private to the workspace. Deleting
+ * the workspace removes its rows; deleting the account keeps them without
+ * the person.
+ */
+export const generatedScene = pgTable(
+  "generated_scene",
+  {
+    id: text("id").primaryKey(),
+    // 12 base62 characters from the CSPRNG: share links can't be guessed
+    publicId: text("public_id").notNull(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    userId: text("user_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    status: text("status", { enum: GENERATED_SCENE_STATUSES })
+      .notNull()
+      .default("pending"),
+    // The person's words (never in the public view; cleared on delete)
+    prompt: text("prompt").notNull(),
+    name: text("name"),
+    spec: jsonb("spec").$type<Record<string, unknown>>(),
+    specVersion: integer("spec_version").notNull().default(1),
+    // The adapter that checked the spec (apps/app lib/scenes/config.ts
+    // SCENE_KIT, "organic"; the default is phase A's "pixel")
+    kit: text("kit").notNull().default("pixel"),
+    // The safety level the server's scan check settled on (0 to 3)
+    safety: integer("safety").notNull().default(0),
+    scores: jsonb("scores").$type<GeneratedSceneScores>(),
+    // Why a try didn't end ready: allowance, refused:<reason>, invalid,
+    // not-scannable, timeout, model, aborted, paused
+    failure: text("failure"),
+    // The paid plan at the time
+    plan: text("plan"),
+    modelId: text("model_id"),
+    inputTokens: integer("input_tokens").notNull().default(0),
+    outputTokens: integer("output_tokens").notNull().default(0),
+    // US dollars × 1,000,000, so sums are exact
+    costMicros: integer("cost_micros").notNull().default(0),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    finishedAt: timestamp("finished_at"),
+  },
+  (table) => [
+    uniqueIndex("generated_scene_public_id_unique").on(table.publicId),
+    // A workspace's month, and its list of scenes, newest first.
+    index("generated_scene_org_created_at_idx").on(
+      table.organizationId,
+      table.createdAt
+    ),
+    // A person's tries today.
+    index("generated_scene_user_created_at_idx").on(
+      table.userId,
+      table.createdAt
+    ),
+    // The month's spend across every workspace.
+    index("generated_scene_created_at_idx").on(table.createdAt),
+  ]
+);
+
 // Relations (for `database.query.*` with `with`); no effect on SQL.
 
 export const organizationRelations = relations(organization, ({ many }) => ({

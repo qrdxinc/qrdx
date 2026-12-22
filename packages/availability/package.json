@@ -6,6 +6,7 @@
     ".": "./index.ts",
     "./deployment": "./deployment.ts",
     "./flags": "./flags.ts",
+    "./releases": "./releases.ts",
     "./workspace-pattern": "./workspace-pattern.ts"
   },
   "scripts": {

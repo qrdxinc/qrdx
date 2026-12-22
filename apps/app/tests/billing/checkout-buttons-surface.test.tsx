@@ -307,6 +307,11 @@ describe("the main buttons and links name their own surface", () => {
     ],
     ["components/sections/ai-art/ai-art-studio.tsx", 'surface="ai_art_studio"'],
     ["components/editor/art/ai-art-panel.tsx", 'surface="art_tab"'],
+    // Generate on the scenes page: its faded gate and the upgrade to Business
+    [
+      "components/scene/generate/generate-section.tsx",
+      'surface="scenes_generate"',
+    ],
     ["components/get-pro-cta.tsx", 'pricingHref("header_get_pro")'],
     ["components/app-shell/upgrade-row.tsx", 'pricingHref("sidebar_upgrade")'],
     [

@@ -39,6 +39,10 @@
         "description": "Sanat eserine işlenmiş, taranabilir kod",
         "short": "Esere işlenmiş kodlar"
       },
+      "qrScenes": {
+        "description": "Çalışan QR kodlara dönüşen 3D sahneler",
+        "short": "Kodlara dönüşen sahneler"
+      },
       "barcode": {
         "description": "EAN, UPC, Code 128 ve daha fazlası",
         "short": "EAN, UPC, Code 128"
@@ -304,6 +308,7 @@
       "playground": "QR kod oluşturucu",
       "dynamicCodes": "Dinamik QR kodlar",
       "aiArt": "Yapay zeka QR sanatı",
+      "qrScenes": "QR Sekai",
       "aiThemes": "Yapay zeka temaları",
       "barcode": "Barkodlar",
       "bulk": "Toplu oluşturucu",
@@ -488,6 +493,9 @@
         "formatTiff": "TIFF (görsel, baskı için)",
         "formatTiffCmyk": "CMYK TIFF (baskı için)",
         "formatSvg": "SVG (vektör, baskı için)",
+        "formatLabelSheetCmyk": "CMYK PDF (Avery / A4 çok etiketli etiket sayfaları)",
+        "labelSheetPreset": "Etiket sayfası ızgarası",
+        "labelCutGrid": "Her etiketin çevresine açık renkli kesim ızgarası çizgileri çiz",
         "size": "{format} boyutu",
         "quietZone": "{modules, number} modüllük sessiz bölge ekle (baskı için önerilir)",
         "empty": "İlk kodu önizlemek için bir CSV yükleyin.",
@@ -1582,70 +1590,892 @@
     }
   },
   "qrScenes": {
-    "metaTitle": "3D QR Kod Sahneleri",
-    "metaDescription": "Bir bağlantı yapıştırın, küçük bir 3D sahne seçin ve size dönük hâle getirin: parçaları hizalanarak bağlantınız için çalışan bir QR kod oluşturur. Ücretsiz, hesapsız ve hiçbir şey saklanmaz.",
-    "crumb": "QR kod sahneleri",
-    "title": "3D QR kod sahneleri",
-    "intro1": "Bir bağlantı yapıştırın ve küçük bir 3D sahne seçin. Açılı bakıldığında bir sahnedir; size doğru çevirdiğinizde parçaları hizalanarak bağlantınız için çalışan bir QR kod oluşturur.",
-    "intro2": "Paylaşın ya da paylaşmak için görseli indirin. Ücretsizdir, hesap gerektirmez ve yazdığınız hiçbir şey saklanmaz.",
-    "toolLabel": "QR kod sahnesi oluşturucu",
-    "howTitle": "Nasıl çalışır",
-    "howSub": "Sahne sizin kodunuzdan oluşturulur, yani kod en baştan oradadır: onu yalnızca sahne size dönükken görürsünüz.",
-    "steps": {
-      "linkTitle": "Bağlantı yapıştırın",
-      "linkText": "https:// veya http:// ile başlayan herhangi bir web bağlantısı, en fazla {max, number} karakter. Koda yazdığınız şekliyle girer: kısa bağlantı yok, yönlendirme yok.",
-      "sceneTitle": "Bir sahne seçin",
-      "sceneText": "Sahnenin her parçası kodun koyu karelerinden oluşan bir dizinin üzerinde durur, zemin ise açık karelerdir. Duvarlar, pencereler, sayfa kenarları ve kurdeleler yan yüzlerdedir.",
-      "turnTitle": "Size doğru çevirin",
-      "turnText": "Sahneye tıklayın ya da dokunun, Boşluk tuşuna basın veya üzerinde sürükleyin. Düz karşıdan bakıldığında yan yüzler kaybolur ve parçaların üst yüzleri kod olur; böylece telefon kamerası okuyabilir.",
-      "shareTitle": "Paylaşın veya indirin",
-      "shareText": "Paylaşım bağlantısı, bağlantınızı adresteki # işaretinden sonra tutar; tarayıcıların hiçbir zaman sunucuya göndermediği bir bölümdür, bu yüzden tarayıcıda kalır. Hiçbir şey saklanmaz ve hesap gerekmez."
-    },
-    "facts": {
-      "static": "Bağlantınız için, yazdığınız şekliyle sade bir statik QR kod",
-      "stored": "Hiçbir şey saklanmaz ve hesap gerekmez",
-      "hash": "Paylaşım bağlantısı, bağlantınızı # işaretinden sonra tutar; bu yüzden tarayıcıda kalır"
-    },
-    "faqTitle": "QR kod sahneleri SSS",
-    "faq": {
-      "scanQuestion": "Sahnedeki kod gerçekten okunuyor mu?",
-      "scanAnswer": "Evet, sahne size dönük olduğunda. Parçalarının üst yüzleri tam olarak kodun koyu kareleridir; bu yüzden telefon kamerası kodu ekrandan ya da sahne size dönükken indirdiğiniz görselden okuyabilir. Açılı bakıldığında bu bir sahnedir, kod değil.",
-      "privateQuestion": "Bağlantım saklanıyor mu ya da bir yere gönderiliyor mu?",
-      "privateAnswer": "Hayır. Sahne tarayıcınızda çizilir; bağlantınız QRdx’e gönderilmez ve kaydedilmez. Paylaşım bağlantısı onu adresteki # işaretinden sonra taşır; tarayıcıların hiçbir zaman sunucuya göndermediği bir bölümdür.",
-      "codeQuestion": "Kod neyi içerir?",
-      "codeAnswer": "Bağlantınızı yazdığınız şekliyle: kısa bağlantı yok, yönlendirme yok, izleme yok. Statik bir koddur; bağlantı çalıştığı sürece o da çalışır ve taramaları sayılmaz.",
-      "changeQuestion": "Bağlantıyı sonra değiştirebilir miyim?",
-      "changeAnswer": "Hayır. Bağlantı kodun içindedir, yani yeni bir bağlantı yeni bir sahne demektir. Paylaştıktan sonra bir kodun yöneldiği yeri değiştirmek için QRdx hesabı gerektiren dinamik QR kod kullanın.",
-      "downloadQuestion": "Ne indirebilirim?",
-      "downloadAnswer": "Ekrandaki hâliyle sahne {size, number} × {size, number} piksellik bir PNG olarak iner; aynı bağlantının sade kodu da PNG veya SVG olarak indirilir. Resim taranabilsin istiyorsanız, indirmeden önce sahneyi size dönük hâle getirin.",
-      "linksQuestion": "Hangi bağlantıları kullanabilirim?",
-      "linksAnswer": "https:// veya http:// ile başlayan, en çok {max, number} karakterlik web bağlantıları. Daha uzun bir bağlantı, daha küçük parçalardan oluşan daha yoğun bir kod üretir; bu da sahne olarak okumayı zorlaştırır.",
-      "webglQuestion": "Sahneyi neden göremiyorum?",
-      "webglAnswer": "Sahneler, bazı tarayıcı ve cihazlarda kapalı olan WebGL ile çizilir. WebGL olmadan sayfada sade kodunuz ve {host} için çizilmiş sahnenin sabit bir resmi görünür."
-    },
+    "metaTitle": "QR Sekai: 3D QR Kod Sahneleri",
+    "metaDescription": "Bir bağlantı yapıştırın ve 3B bir sahne seçin. Sahneyi size doğru çevirdiğinizde bağlantınız için çalışan bir QR koda dönüşür. Ücretsiz, hesap gerektirmez ve hiçbir şey saklanmaz.",
+    "title": "QR Sekai",
     "scenes": {
-      "rooftops": {
-        "name": "Çatılar",
-        "line": "Karla kaplı bir köy; kod, kayrak çatılardır."
+      "village": {
+        "name": "Tepe köyü",
+        "line": "Bir tepe köyü. Tam yukarıdan bakıldığında sade bir koddur: tepenin çevresindeki kareler çatıların renginde, diğerleri çayır yeşillerinde. Açılı bakıldığında kareler taş rengine açılır ve üzerlerinde yeşil bir tepe yükselir; tepeye doğru kıvrılan bir patika, kiremit çatılı birkaç sıvalı eve çıkar. Aralarında yuvarlak ağaçlar ve küçük köknarlar vardır, her yaprak kendi karesinden yükselmiştir; eteğinde çimenler ve çiçekler, bacalarından yükselen duman görünür. Döndükçe tepe ve evler koda doğru katlanır ve her yaprak kendi karesine yerleşir."
       },
-      "towers": {
-        "name": "Kuleler",
-        "line": "Akşam vakti bir şehir bloğu; kod, kulelerin çatılarıdır."
+      "cake": {
+        "name": "Kutlama pastası",
+        "line": "Bir kutlama pastası. Tam yukarıdan bakıldığında sade bir koddur: pastanın altındaki kareler kremanın koyu renginde, diğerleri bir ton farklı. Açılı bakıldığında kareler taş rengine açılır ve üzerlerine damalı bir örtü serilir, ortasında beyaz bir pasta standı durur: her biri bir öncekinden daha dar üç yuvarlak kat, kremalı ve damlayan sırla kaplı, her katın eteğinde sıkma kremadan bir kenar, üst kenarlarında krema rozetler ve en üstte yığılmış meyveler; her bulucu gözde bir cupcake, örtünün üzerinde de makaronlar, çilekler, meyveler ve nane yaprakları. Döndükçe örtü, stand ve katlar koda doğru katlanır ve her rozet, meyve ve makaron kendi karesine yerleşir."
       },
-      "books": {
-        "name": "Kitaplar",
-        "line": "Okuma masasında kitap yığınları; kod, kapaklardır."
+      "flowers": {
+        "name": "Çiçek bahçesi",
+        "line": "Bir çiçek bahçesi. Yukarıdan bakıldığında sade bir koddur: her tarhın kareleri çiçeklerinin koyu renginde, çitler ve çimen koyu yeşillerde. Açılı bakıldığında kareler kaldırım taşı rengine açılır ve bahçe üzerlerinde yükselir: arkada kıvrılan derin bir kenar tarhı, hatmi, hezaren ve yüksükotunun uzun başaklarıyla dolu; ortasında gövdeli bir gül bulunan yuvarlak bir tarh, öndeki açık kaldırımın iki yanında daha küçük birer gövdeli gül, alçak budanmış çitler, köşelerde çimen ve havada kelebekler; her çiçek kendi karesinden yükselmiştir. Gül, eflatun veya gün batımı renkleri."
       },
-      "gifts": {
-        "name": "Hediyeler",
-        "line": "Beyaz kâğıt üzerinde sarılı kutular; kod, kapaklardır."
+      "lighthouse": {
+        "name": "Deniz feneri adası",
+        "line": "Kayalık bir adacıkta deniz feneri. Tam yukarıdan bakıldığında sade bir koddur: adacığın altındaki kareler kaya ve yosun tonlarında, denizinkiler koyu mavi. Açılı bakıldığında kareler hafifçe hareket eden bir denizin altında taş rengine açılır ve çizgili bir deniz feneri çimenli bir adacıkta durur; kıyısında yapraklı çalılar, deniz çimi, bir fener bekçisi kulübesi ve kayalar, ucunda küçük bir yelkenli bulunan ahşap bir iskele ve suda şamandıralar vardır, iki bulucu gözün her birinde de bir şamandıra. Hareket açıkken feneri yavaşça döner, martılar daire çizer ve tekne sallanır. Döndükçe deniz solar, adacık koda doğru katlanır ve her şamandıra, çalı ve çiçek kendi karesine yerleşir. Kırmızı, petrol yeşili veya mercan şeritler."
+      },
+      "samosa": {
+        "name": "Samosa tabağı",
+        "line": "Bir tepsi samosa. Tam yukarıdan bakıldığında sade bir koddur: samosaların altındaki kareler koyu altın kahverengi, diğerleri tepsinin renginde. Açılı bakıldığında kareler taş rengine açılır ve üzerlerinde metal bir tepsi durur; tepside bir parça muz yaprağının üzerinde kenarları kıvrılmış dört altın renkli samosa vardır, ikisi içindeki patates ve bezelyeyi göstermek için yarıya bölünmüştür. İki bulucu gözde yeşil ve demirhindi çutnisi dolu kaseler, çevrelerinde halka halka doğranmış soğan, yeşil acı biberler ve kişniş ile hafifçe yükselen bir buhar bulunur. Döndükçe tepsi ve samosalar koda doğru katlanır ve her halka, biber ve yaprak kendi karesine yerleşir."
+      },
+      "pizza": {
+        "name": "Pizza",
+        "line": "Bir pizzacının tezgâhında, tahta servis tahtasının üzerinde bir pizza; arkasında odun ateşli bir fırın parlıyor. Pizzanın üst yüzü koddur ve her şeyi pizzadan oluşur: koyu kareler, üzerinde pepperoni dilimleri, siyah zeytin halkaları, fesleğen yaprakları, sosis, biber ve kırmızı soğan bulunan domates sosudur; açık kareler ise kabarcıkları kızarmış erimiş mozzarella, mantar dilimleri, soğan halkaları, taze mozzarella ve yağ damlalarıdır. Her konum işareti, üst üste binmiş pepperonilerden oluşan bir karedir ve çevresinde bir mozzarella halkası vardır; ortasında bir yığın siyah zeytin ya da bir istif pepperoni durur. Zeytin halkası sıraları bunları birbirine bağlar, pepperoni rozetleri de küçük kareleri işaretler. Kodun çevresinde pizza, daha fazla malzemeyle, yer yer kömürleşmiş, kabarmış altın rengi bir kenara kadar uzanır; üzerinden buhar yükselir. Çevresinde, tezgâhta bir sandık domates ve dalında domatesler, bir dilim peynir, bir kase zeytin, kepçesiyle birlikte bir un çuvalı, bir saksı fesleğen, pul biber, bir pizza kesici ve odun durur; fırının ateşi ve bir pencere bunları aydınlatır. Pizza dönerken bakış yükselir ve sonunda koda tam tepeden bakar. Gündüz, altın saat ya da gece ışığı; domates, fesleğen ya da trüf renkleri; arka plan tezgâhı, tahtayı ve duvarı seçer."
+      },
+      "diwali": {
+        "name": "Diwali lambaları",
+        "line": "Diwali için aydınlatılmış bir kasaba meydanı. Üstü koddur: koyu kareler; kil lambalar, fenerler, üzerinde su lambaları olan bronz kaseler, neem ağaçları, saksı çalıları ve koyu çatılı evlerle dolu koyu bir avlu zemini, açık kareler ise açık rangolili, açık kum taşı bir zemin, açık renkli evler, tatlı tezgâhları ve tatlı tabaklarıdır. Her bulucu göz, açık renkli bir avlunun çevresinde pencere pencere aydınlanmış bir haveli, küçük kubbeler ve kubbeli bir köşkle birliktedir; fenerler ve lambalarla dizilmiş alçak duvarlar onları birbirine bağlar, küçük karelerde ise katlı lamba altlıklarının çevresinde lamba halkaları durur. Meydanın çevresinde eski bir kasaba tepeye doğru sürer: kıvrılan sokaklar, kemerli pencereli evler, balkonlar, çatı terasları, su depoları ve ara sıra kubbeli bir köşk, kapıların üzerinde kadife çiçeği çelenkleri, kâğıt fenerler, kapıların önünde rangoli ve sokak boyunca gerilmiş ışık dizileri. Geceleri çatılardan fenerler yükselir ve çok gerilerde havai fişekler patlar. Döndükçe görünüm yükselir ve doğrudan koda tepeden bakar. Gece, gündüz veya altın saat ışığı; kumkum, tavus kuşu (mavi bir kasaba) veya kadife çiçeği (altın rengi bir kasaba) renkleri."
+      },
+      "bengaluru": {
+        "name": "Bengaluru",
+        "line": "Yukarıdan görülen resmî bir bahçe; kodun kendi kareleriyle, tek bir renk ailesinde çizilmiştir, açık kareler çimenidir. Ortasında kubbeli bir sera, dört kavisli çiçek tarhı ve çevresinde bir halka yol, dışındaki parkta ise çiçek açmış ağaçlar vardır; açılı bakıldığında sera bir cam salon gibi, ağaçlar da gövdeleri üzerinde durur."
+      },
+      "backwaters": {
+        "name": "Kerala göllükleri",
+        "line": "Bir Kerala göllüğü. Tam yukarıdan bakıldığında sade bir koddur: kanalın altındaki kareler suyun renginde, diğerleri kıyıların yeşillerinde. Açılı bakıldığında kareler taş rengine açılır ve bir kanal, iki yüksek yeşil kıyı arasından akar: örme çatılı uzun bir ev teknesi ve yanında bir kano, kıyılarda nilüfer yaprakları ve birkaç lotus çiçeği, suyun üzerine eğilen hindistancevizi palmiyeleri, karşı kıyıda ise kiremit çatılı bir ev, muz bitkileri ve yapraklı ağaçlar. Hareket açıkken su dalgalanır ve palmiyeler sallanır. Döndükçe palmiyeler diplerine doğru küçülür, kıyılar katlanır ve her yaprak kendi karesine yerleşir. Muson petrol yeşili, lagün mavisi veya çeltik yeşili."
+      },
+      "bonsai": {
+        "name": "Bonsai",
+        "line": "Sığ, sırlı bir saksıda yaşlı ve geniş bir bonsai. Yukarıdan bakıldığında sade bir koddur: saksının ve yaprakların altındaki kareler yaprakların renginde, diğerleri yosunun renginde. Açılı bakıldığında kareler kaldırım taşı rengine açılır ve saksı üzerlerinde durur; toprağında yosun, içinden dışarı eğilen boğumlu bir gövde, dalları düz yaprak kümeleri taşır, her yaprak kendi karesinden yükselmiştir. Ardıç, kırmızı bir akçaağaç veya çiçek açmış bir ağaç."
+      },
+      "biryani": {
+        "name": "Biryani",
+        "line": "Hasır bir örtü üzerinde biryani. Tam yukarıdan bakıldığında sade bir koddur: tencerenin altındaki kareler koyu masala kahvesi, diğerleri bir ton farklı. Açılı bakıldığında kareler taş rengine solar ve hasır onların üzerine serilir. Ortada bir handi durur: pirinci kenarın üstüne kadar yığılmış, üzerinde safran çizgileri, kızarmış soğan, tavuk parçaları, yarım yumurtalar ve nane vardır. Kapağı yanına yaslanmıştır, yan köşe gözlerinde raita ve salan bulunur, hasırın üzerinde ise soğan halkaları, yeşil biberler, tarçın ve defne yaprakları yer alır. Pirinçten hafif bir buhar yükselir. Döndükçe hasır ve tencere kodun içine katlanır, her parça kendi karesine yerleşir."
+      },
+      "dosa": {
+        "name": "Masala dosa",
+        "line": "Ahşap bir tahtada masala dosa. Tam yukarıdan bakıldığında sade bir koddur: dosanın boyunca uzanan kareler koyu altın kahvesi, diğerleri bir ton farklı. Açılı bakıldığında kareler taş rengine solar ve tahta onların üzerinde durur. Üzerinde büyük bir muz yaprağı, yaprağın üstüne rulo yapılmış uzun altın renkli bir dosa (uçlarından patates görünür), iki vada, arkadaki köşe gözünde çelik bir kasede sambar, yan gözlerde domates ve hindistan cevizi çutnisi, dabarasında bir bardak filtre kahve, yaprağın üzerinde de köri yaprakları ve kuru kırmızı biberler vardır. Hafif bir buhar yükselir. Döndükçe tahta, yaprak ve dosa kodun içine katlanır, her yaprak ve biber kendi karesine yerleşir."
+      },
+      "chai": {
+        "name": "Chai",
+        "line": "Ahşap bir tahtada chai. Tam yukarıdan bakıldığında sade bir koddur: çay takımının altındaki kareler koyu chai kahvesi, diğerleri tahtanın ahşap rengindedir. Açılı bakıldığında kareler taş rengine solar ve tahta onların üzerinde durur. Ortada yuvarlak bir metal tepsi vardır; üzerinde küçük bir çaydanlık, iki toprak kulhad chai ve bir tabak yuvarlak bisküvi bulunur. Her yan köşe gözünde birer kulhad, tahtanın üzerinde ise kardamom, tarçın, küp şeker, bisküvi ve çay yaprakları yer alır. Chaiden hafif bir buhar yükselir. Döndükçe tahta ve çay takımı kodun içine katlanır, her bisküvi, kapsül ve yaprak kendi karesine yerleşir."
+      },
+      "burger": {
+        "name": "Burger",
+        "line": "Ahşap bir tahtada burger. Tam yukarıdan bakıldığında sade bir koddur: burgerin ve patates kızartmasının altındaki kareler koyu kızarmış kahve, diğerleri bir ton farklı. Açılı bakıldığında kareler taş rengine solar ve tahta onların üzerinde durur. Ortada uzun bir burger vardır (kızarmış bir alt ekmek, mühürlenmiş bir köfte, üzerinden sarkan bir dilim peynir, domates, kıvırcık marul ve susamlı bir üst ekmek). Yanında bir bardak patates kızartması, yan köşe gözlerinde hardal ve ketçap, arkadaki gözde bir sos bulunur; tahtanın üzerinde de patates kızartması, turşu, soğan halkaları, kiraz domates ve marul yaprakları yer alır. Döndükçe tahta ve burger kodun içine katlanır, her patates ve dilim kendi karesine yerleşir."
+      },
+      "ramen": {
+        "name": "Ramen",
+        "line": "Ahşap bir tahtada bir kase ramen. Tam yukarıdan bakıldığında sade bir koddur: kasenin altındaki kareler koyu et suyu kahvesi, diğerleri bir ton farklı. Açılı bakıldığında kareler taş rengine solar ve tahta onların üzerinde durur. Ortada derin bir kase vardır: içinde et suyu ve bir yığın erişte, yarım haşlanmış yumurtalar, domuz eti ve balık köftesi dilimleri, taze soğan ve yeşillikler; kenarın arkasında iki nori yaprağı, üzerinde de çubuklar bulunur. Yan köşe gözlerinde bir fincan yeşil çay ve bir kâse soya sosu, ayrıca seramik bir kaşık ve bir tabak gyoza yer alır. Et suyundan hafif bir buhar yükselir. Döndükçe tahta ve kase kodun içine katlanır, her ek malzeme kendi karesine yerleşir."
+      },
+      "sweets": {
+        "name": "Tatlı thali",
+        "line": "Baskılı bir örtü üzerinde Hint tatlılarından oluşan bir thali. Tam yukarıdan bakıldığında sade bir koddur: thalinin altındaki kareler diğerlerinden biraz daha açık ve sıcak. Açılı bakıldığında kareler taş rengine solar ve örtü onların üzerine serilir. Üzerinde metal bir thali durur; içinde laddoo piramidi, gümüş varaklı baklava dilimi biçiminde barfiler, bir yığın jalebi halkası ve birkaç peda vardır. Yan köşe gözlerinde küçük kâselerde gulab jamun ve rasgulla, arkadaki gözde doğranmış antep fıstığı, örtünün üzerinde ise kadife çiçeği başları ve yaprakları bulunur. Döndükçe örtü ve thali kodun içine katlanır, her tatlı ve çiçek kendi karesine yerleşir."
+      },
+      "holi": {
+        "name": "Holi renkleri",
+        "line": "Taş döşeli bir avluda Holi renkleri. Yukarıdan bakıldığında sade bir koddur: tabağın altındaki kareler temanın koyu renginde, diğerleri bir ton farklı. Açılı bakıldığında kareler, savrulan renklerle sıçramış kaldırım taşına solar ve üzerlerinde geniş bir pirinç tabak durur; tabakta pembe, sarı, yeşil, mavi, turuncu ve mor pudra yığınları vardır. İki köşe gözünde toprak kâselerde pudra, üçüncüde pirinç bir su tabancası, zeminde ise su balonları ile gül ve kadife çiçeği yaprakları bulunur. Hareket açıkken yığınlardan yumuşak renk bulutları yükselir. Gulal pembesi, güneş sarısı veya turkuaz."
+      },
+      "eid": {
+        "name": "Bayram fenerleri",
+        "line": "Parlayan fenerlerin arasında kurulmuş bir bayram sofrası. Yukarıdan bakıldığında sade bir koddur: masanın altındaki kareler temanın koyu renginde, diğerleri bir ton farklı. Açılı bakıldığında kareler kaldırım taşına solar, üzerlerine desenli bir halı serilir. Halının üstünde pirinç tepsi yüzeyli alçak bir masa vardır; üzerinde bir tabak hurma, bir tabak küçük tatlı, sheer khurma kâseleri ve bir kahve cezvesi bulunur, yanlarda ise yer minderleri durur. Camlarına hilal oyulmuş uzun pirinç fenerler yan köşe gözlerinde yer alır, her birinin dibinde iki küçük fener vardır. Aralarındaki bir ip küçük fenerler ve yıldız ışıkları taşır, yıldız oymalı küçük fenerler halıyı çevreler, arkadaki gözde ise bir tepsinin üzerinde fincanlar bekler. Hareket açıkken fenerler parlar ve ışıklar sallanır. Safir, turkuaz veya ametist."
+      },
+      "pongal": {
+        "name": "Pongal kabı",
+        "line": "Taş döşeli bir avluda taşan bir Pongal kabı. Yukarıdan bakıldığında sade bir koddur: kabın çevresindeki kareler temanın koyu renginde, diğerleri bir ton farklı. Açılı bakıldığında kareler kaldırım taşına solar; üzerinde pirinç unuyla çizilmiş bir kolam, ortasında küçük bir ateşin üzerinde üç ocak taşına oturtulmuş bir toprak kap vardır. Köpük kabın kenarlarından aşağı akar, boynuna zerdeçal yaprakları bağlanmıştır. İki köşe gözünde mor şeker kamışı demetleri durur, kadife çiçekleri kolamı çevreler, önde ise bir muz yaprağında tatlı pongal ile yanında hindistan cevizleri ve kamış parçaları bulunur. Hareket açıkken ateş titreşir ve buhar yükselir. Kiremit, zerdeçal veya yaprak yeşili."
+      },
+      "onam": {
+        "name": "Onam çiçek halısı",
+        "line": "Onam için serilen çiçek halısı pookalam. Yukarıdan bakıldığında sade bir koddur: halının içinde her kare, bulunduğu çiçek halkasının koyu tonunu alır, diğerleri zeminin rengindedir. Açılı bakıldığında kareler kaldırım taşına solar ve halı, halka üstüne halka dizilmiş alçak bir çiçek başı tepeciğine dönüşür: beş küçük alevli uzun bir pirinç kandilin çevresinde kadife çiçekleri, sonra beyaz çiçeklerden bir yıldız, kırmızı, mor ve yapraklardan dilimli bir kenar; her çiçek kendi karesinden yükselmiştir. Bir köşede muz bitkileri durur, diğer iki köşeye kadife çiçekleri dizilmiştir, kaldırım taşlarının üzerinde dağınık çiçekler yatar ve arada bir yere bir taç yaprak süzülür. Kadife çiçeği, chethi kırmızısı veya vadamalli moru."
+      },
+      "lunar": {
+        "name": "Ay Yeni Yılı",
+        "line": "Kağıt fenerlerin altında bir Ay Yeni Yılı sofrası. Yukarıdan bakıldığında sade bir koddur: sofranın altındaki kareler görünümün koyu renginde, geri kalanlar bir ton farklıdır. Açılı bakıldığında kareler solarak kaldırım taşına dönüşür; üzerinde altın paralar ve bulutlarla süslü yuvarlak kırmızı bir halı, halının üstünde de kırmızı lake bir sofra durur. Sofrada mantılı bir bambu buharlı pişirici, bir tabak mandalina, bir çaydanlık ve kırmızı zarflar vardır. Yan bulucu gözlerde çiçek açmış iki erik ağacı durur, dallarında havai fişek kordonları asılıdır, aralarında ince bir ipe asılmış büyük kırmızı fenerler sallanır, arkadaki gözde bir kase mandalina ile altın külçeler yer alır, etrafa da küçük fenerler, zarflar, portakallar ve külçeler serpiştirilmiştir. Hareket açıkken fenerler parıldayıp sallanır ve çiçek yaprakları süzülerek düşer. Kızıl, kehribar veya yeşim renkleri."
+      },
+      "halloween": {
+        "name": "Cadılar Bayramı balkabakları",
+        "line": "Cadılar Bayramı'nda bir balkabağı tarlası. Yukarıdan bakıldığında sade bir koddur: tarlanın altındaki kareler görünümün koyu renginde, geri kalanlar bir ton farklıdır. Açılı bakıldığında kareler solarak kaldırım taşına dönüşür; üzerinde koyu toprak ve samandan yuvarlak bir tarla uzanır. Tarlada her boyutta turuncu, krem ve yeşil balkabaklarının arasında koca bir balkabağı yükselir. Hiçbirinin yüzü yoktur; aralarında kıvrılan asmalar ve geniş yapraklar vardır. Bir yan bulucu gözde kurutulmuş mısır demeti, diğerinde mumlu ve balkabaklı bir saman balyası, arkadaki gözde ise etrafı küçük balkabaklarla çevrili, yeşil bir karışım dolu siyah bir kazan durur. Tarlanın kenarında mor, siyah, turuncu ve krem renkli mumlar yanar, sonbahar yaprakları da etrafa dağılmıştır. Hareket açıkken alevler titreşir, karışım buharlar çıkarır, birkaç yarasa uçar ve yapraklar süzülerek düşer. Balkabağı, gece yarısı veya yosun renkleri."
+      },
+      "wedding": {
+        "name": "Düğün mandapı",
+        "line": "Çiçeklerle bezenmiş bir düğün mandapı. Yukarıdan bakıldığında sade bir koddur: gölgeliğin altındaki kareler görünümün koyu renginde, geri kalanlar bir ton farklıdır. Açılı bakıldığında kareler solarak kaldırım taşına dönüşür; üzerinde desenli bir halı serilidir ve halının üstünde bir mandap yükselir: kadife otu çiçekleriyle sarılı dört pirinç direk üzerinde kumaş bir gölgelik, çatı sırtlarından inen kadife otu zincirleri, kenarında mango yapraklarıyla süslü dantelli bir şerit, yanlarında kadife otu ve yasemin girlandları ile aşağı sarkan çiçek dizileri ve her direğe bağlanmış genç bir muz fidanı. Altında, iki çelenkli bir pirinç tabağın arkasında minderli iki koltuk bekler. Bir yan bulucu gözde uzun bir pirinç kandil yanar, diğerinde hediye kutuları durur, arkadaki gözde kadife otu çiçekleriyle dolu bir pirinç tepsi bulunur, halının çevresini küçük pirinç kandiller sarar, etrafa da gül yaprakları ve kadife otu çiçekleri dağılmıştır. Hareket açıkken alevler titreşir ve gül yaprakları süzülerek düşer. Gül, kadife otu veya fildişi ve altın renkleri."
+      },
+      "balloons": {
+        "name": "Parti balonları",
+        "line": "Bir hediye yığınının üzerinde parti balonları. Tam yukarıdan bakıldığında sade bir koddur: hediyelerin çevresindeki kareler görünümün koyu renginde, çimenlerinki koyu yeşildir. Açılı bakıldığında kareler solarak taşa dönüşür; üzerinde uzun otlarla çevrili yumuşak bir çimen uzanır. Ortada kurdeleli ve fiyonklu paketlenmiş hediyelerden bir yığın durur, ona bağlı büyük bir parlak balon demeti vardır. İki bulucu gözde hediyelere bağlı küçük demetler, üçüncüsünde ise daha fazla hediye bulunur; çimenlere konfeti ve çiçekler serpilmiştir. Hareket açıkken balonlar kurdelelerinde hafifçe sallanır. Dönerken balonlar hediyelerin içine iner, çimen ve hediyeler koda doğru katlanır ve her konfeti kendi karesine yerleşir. Şeker, okyanus veya narenciye renkleri."
+      },
+      "monsoon": {
+        "name": "Muson",
+        "line": "Musonda bir yağmur ağacı. Yukarıdan bakıldığında sade bir koddur: tepenin altındaki kareler ağacın koyu ıslak yeşilinde, geri kalanlar ıslak zeminin tonundadır. Açılı bakıldığında kareler solarak ıslak kaldırım taşına dönüşür ve ağaç onların üzerinde durur: koyu bir gövde üzerinde küçük koyu yapraklardan oluşan geniş, alçak, şemsiye gibi bir taç, her yaprak kendi karesinden yükselmiştir; açık yanının altında muz fidanları, kenarlarda gür otlar, kaldırımda su birikintileri ve birinde bir kağıt tekne vardır. Yağmur yağar, birikintilerde halkalar yayılır ve alçak bir sis süzülür. Yağmur yeşili, zümrüt veya arduvaz renkleri."
+      },
+      "beach": {
+        "name": "Yaz plajı",
+        "line": "Dingin bir denizin kıyısında yaz plajı. Tam yukarıdan bakıldığında sade bir koddur: kumun altındaki kareler görünümün koyu renginde, denizinkiler koyu mavidir. Açılı bakıldığında yumuşak kum her yanı kaplar; iki kenarda çimenli kumullara yükselir, üçüncü kenarda suya doğru iner: çizgili bir şemsiye çizgili bir havlunun üzerine eğilir, yanında bir şezlong vardır; küçük bir hendeğin içinde dört kovalı kuleye ve bir ana kuleye sahip bir kumdan kale durur, yanında kova ve kürek bulunur; kuma turuncu bir sörf tahtası saplanmıştır, havlunun yanında bir plaj topu yatar, sudan yukarı ayak izleri uzanır ve kumullardan iki palmiye uzanır. Kumun üzerinde deniz kabukları ve deniz yıldızları serpilidir, kumulları çalılar, dikenli bitkiler, otlar ve çiçekler kaplar, kumuldaki bulucu gözde bir plaj topu durur ve denizdeki iki gözün her birinde bir simit yüzer. Hareket açıkken dalgalar yuvarlanır, köpük kumda yukarı kayıp geri döner, palmiyeler sallanır ve martılar suyun üzerinde daireler çizer. Dönerken deniz solar, plaj koda doğru katlanır ve her kabuk, deniz yıldızı, top, simit, yaprak ve çiçek kendi karesine yerleşir. Lagün, mercan veya derin deniz renkleri."
+      },
+      "sunflower": {
+        "name": "Ayçiçeği tarlası",
+        "line": "Uzun ayçiçeklerinden oluşan bir tarla. Tam yukarıdan bakıldığında görünümün koyu renginde sade bir koddur. Açılı bakıldığında tarla onun üzerinde yükselir: yeşil saplar üzerinde geniş, sarkık yapraklı ayçiçeği sıraları; büyük başları, yani spiral dizilmiş tohumlardan oluşan kahverengi bir diskin etrafındaki taç yapraklar, size dönüktür ve arkada daha uzundur; altlarında sıralar halinde koyu toprak ve aralarında çimen vardır. İki ön kenar boyunca rustik bir çit uzanır, çimenlerde kır çiçekleri açar, bir bulucu gözde hasır bir arı kovanı durur, diğer ikisini yapraklı çalılar doldurur. Hareket açıkken başlar biraz döner ve arılar tarlanın üzerinde vızıldar. Dönerken tarla koda doğru katlanır ve her yaprak, çiçek ve kovan kendi karesine yerleşir. Çayır, altın veya gökyüzü renkleri."
+      },
+      "lotus": {
+        "name": "Lotus gölü",
+        "line": "Durgun bir lotus gölü. Tam yukarıdan bakıldığında görünümün koyu renginde sade bir koddur. Açılı bakıldığında göl onun üzerinde uzanır; çevresini, uzak iki kenar boyunca sazlıklara genişleyen çimenli kıyılar sarar: uzun saplar üzerinde açmış lotus çiçekleri, tabanda soluk, uçlarda renkli ve ortada sarı bir tohum başıyla, birkaç kapalı tomurcuk, geniş düz yapraklar ve sudan yukarı kalkmış yuvarlak yapraklarla birlikte durur; bir yaprağın üzerinde bir kurbağa oturur ve koi balıkları yüzeyin hemen altında yüzer. Kıyıları hasır sazları, yosunlu taşlar, çalılar, otlar ve kır çiçekleri çevreler, karelerin üzerinde daha küçük yapraklar yüzer, bazılarında bir çiçek vardır ve her bulucu gözde bir yaprağın üzerinde açmış bir lotus yüzer. Hareket açıkken su dalgalanır, koi balıkları yüzer ve yusufçuklar gölün üzerinde seker. Dönerken su solar, kıyılar ve bitkiler koda doğru katlanır ve her yaprak kendi karesine yerleşir. Deniz mavisi, yeşim veya alacakaranlık renkleri."
+      },
+      "cactus": {
+        "name": "Kaktüs bahçesi",
+        "line": "Kumlu kaldırım taşları üzerinde, kaktüslerle dolu geniş bir pişmiş toprak kase. Yukarıdan bakıldığında sade bir koddur: kasenin içindeki kareler kaktüslerin koyu yeşilinde, kenarının altındakiler kasenin renginde, geri kalanlar kumun koyu kahverengindedir. Açılı bakıldığında kareler solarak kum rengi kaldırım taşına dönüşür ve kase onların üzerinde durur: iki kollu uzun, oluklu bir sütun, yanında daha kısa biri, çiçeklerle taçlanmış yuvarlak bir fıçı kaktüs ve üst yapraklarında çiçekler olan, yassı yapraklardan oluşan bir frenk inciri kaktüsü; çakıl üzerinde taşlar, çevresinde küçük rozetler ve kuru otlar vardır. Çöl, adaçayı veya gün batımı renkleri."
+      },
+      "banyan": {
+        "name": "Banyan",
+        "line": "Büyük bir banyan ağacı. Yukarıdan bakıldığında sade bir koddur: tacının altındaki kareler yaprakların renginde, geri kalanlar zeminin renginde. Açılı bakıldığında kareler kaldırım taşına döner ve ağaç onların üzerinde durur: kalın bir gövde üzerinde, geniş yapraklı, çok geniş ve alçak bir taç; ondan yumuşak kıvrımlarla sarkan ince hava kökleri, birkaçı yeni gövdeler olarak yere erişir; her yaprak kendi karesinden yükselmiştir."
+      },
+      "rajasthan": {
+        "name": "Rajasthan tepe kalesi",
+        "line": "Hayali bir Rajasthan tepe kalesi. Tam yukarıdan bakıldığında sade bir koddur: tepenin altındaki kareler kalenin taş renginde, geri kalanlar çölün koyu kahvesinde. Açılı bakıldığında kareler rüzgârla dalgalanmış kumun altındaki taşa döner ve kayalık bir tepe iki kat halinde yükselir: tepesini yuvarlak burçlar, kemerli siperler ve bir kapı yapısıyla altın rengi kumtaşı bir sur çevreler, kapıdan aşağı basamaklar iner, içeride küçük pencere sıraları, balkonlar ve kubbeli köşklerle bir saray durur. Eteğinde basamaklı bir su haznesi vardır, kırmızı semer örtülü develer yanından geçer, kumun üzerinde dikenli ağaçlar, çalılar ve taşlar durur. Dönerken develer ayaklarının içine çekilir, tepe ile kale katlanarak yassılır ve her çalı, taş ve yaprak kendi karesine oturur. Kumtaşı, gül taşı ya da sarayı maviye boyanmış olarak."
+      },
+      "kashmir": {
+        "name": "Keşmir çinarları",
+        "line": "Sonbaharda iki yaşlı çinar ağacı. Yukarıdan bakıldığında sade bir koddur: tacın altındaki kareler yaprakların renginde, geri kalanlar zeminin renginde. Açılı bakıldığında kareler kaldırım taşına döner ve ağaçlar onların üzerinde yan yana durur: soluk, benekli gövdeler üzerinde beş loblu yapraklardan geniş, kubbeli taçlar; dökülmüş yapraklarla kaplı kaldırım, kenarlarda çimen ve ara sıra süzülerek inen bir yaprak; tacın her yaprağı kendi karesinden yükselmiştir. Safran, derin bir şafak kırmızısı ya da yaz yeşili."
+      },
+      "goa": {
+        "name": "Goa plajı",
+        "line": "Bir Goa plajı. Tam yukarıdan bakıldığında sade bir koddur: denizin altındaki kareler denizin renginde, geri kalanlar kumun kahvesinde. Açılı bakıldığında kareler taşa döner, arkada açık renk kum, önde deniz uzanır; aralarında kıvrılan beyaz bir köpük çizgisi ve daha açık renkli sığlıklar vardır. Sığlıkta yan şamandıralı ahşap bir balıkçı teknesi yatar, biraz açıkta küçük bir kano yüzer, sağda koyu kayalar durur; kumda hasır çatılı bir kulübe, iki şezlongun üzerinde çizgili şemsiyeler ve suya doğru eğilen hindistan cevizi palmiyeleri bulunur; su kenarında deniz kabukları, arkada plaj otları vardır. Hareket açıkken deniz dalgalanır, köpük ileri geri yıkanır, bir dalga yuvarlanıp gelir ve palmiyeler sallanır. Dönerken palmiyeler ve şemsiyeler ayaklarının içine çekilir, plaj, kulübe ve tekneler katlanarak yassılır ve her deniz kabuğu, taş ve ot tutamı kendi karesine oturur. Deniz mavisi, lagün ya da palmiye yeşili."
+      },
+      "gujarat": {
+        "name": "Gujarat basamaklı kuyusu",
+        "line": "Bir Gujarat basamaklı kuyusu. Tam yukarıdan bakıldığında sade bir koddur: kuyunun üzerindeki kareler taş renginde, geri kalanlar tarlanın yeşilinde. Açılı bakıldığında kareler, yükseltilmiş otlu bir tarlanın altındaki taşa döner ve kuyu buraya oyulmuştur: kare içinde kare, açık renk taş basamaklarla yeşil suya iner; yanlarında zikzak çizen küçük merdivenler, ağzında alçak bir korkuluk ve her köşede kubbeli bir köşk vardır; çimenlerin arasından ona bir patika uzanır. Bir yanda, nakışlı ve küçük yuvarlak aynalarla süslü bir kumaş gölgelik dört direk üzerinde, pirinç testiler ve uçurtma ipi makaraları bulunan çizgili bir halının üstünde durur; arkada uçurtmalar uzun iplerle uçar, çevrede iki neem ağacı, begonvil çalıları ve çimen vardır. Hareket açıkken uçurtmalar iplerinde sallanır ve su dalgalanır. Dönerken uçurtmalar iplerinden aşağı küçülür, tarla, kuyu ve gölgelik katlanarak yassılır ve her ot tutamı, çalı ve yaprak kendi karesine oturur. Kırmızı gölgelikli kumtaşı, çivit mavisi ya da gül rengi."
+      },
+      "tamil-nadu": {
+        "name": "Tamil Nadu kolam ve havuz",
+        "line": "Bir Tamil Nadu evi ve havuzu. Tam yukarıdan bakıldığında sade bir koddur: kolamın altındaki kareler kolamın renginde, geri kalanlar zeminin renginde. Açılı bakıldığında kareler süpürülmüş kızıl toprağın altındaki taşa döner; üzerinde bir nokta ızgarasının çevresinde dolanan beyaz pirinç unundan kare bir kolam yer alır, kenarında renkli bir şerit ve her köşede bir nilüfer vardır; ortasında açık renk granitten kare bir havuz durur, basamaklarla yeşil suya oyulmuştur ve kenarında pirinç testiler bulunur. Arkasında bir Chettinad evinin cephesi yer alır: eğimli kiremit çatının altında koyu sütunlardan oluşan bir sıra üzerinde yükseltilmiş bir veranda, arkasında görünümün renginde boyanmış, oyma kapılı ve panjurlu pencereli, kırma kiremit çatılı ev. Yanlarda muz bitkileri ve hindistan cevizi palmiyeleri durur, kolamın üzerinde kadife çiçekleri uzanır, kenarlarda çimen büyür. Hareket açıkken su dalgalanır ve palmiyeler sallanır. Dönerken palmiyeler ve muzlar ayaklarının içine çekilir, havuz ve ev katlanarak yassılır ve her çiçek ve ot tutamı kendi karesine oturur. Kızıl toprak, çivit mavisi ya da muz yaprağı."
+      },
+      "punjab": {
+        "name": "Punjab hardal tarlaları",
+        "line": "Hardal mevsiminde bir Punjab çiftliği. Tam yukarıdan bakıldığında sade bir koddur: tarlaların altındaki kareler görünümün renginde, geri kalanlar yolların yeşilinde. Açılı bakıldığında kareler sırtlar halinde sürülmüş toprağa döner ve çiçek açmış hardal bunların boyunca sıralar halinde durur: yeşil saplar üzerinde sarı başlar; aralarında iki direk üzerinde kirişi ve bir kovası olan yuvarlak tuğla bir kuyu bulunur, suyu tuğla kenarlı bir kanaldan akıp gider. Açılmış bir alanda kırmızı bir traktör durur, üç saman yığınının yanında üzerinde işlemeli bir phulkari örtüsü olan ipten örülmüş bir karyola bulunur, arkada bir ağaç büyür. Hareket açıkken hardal sallanır ve su dalgalanır. Dönerken hardal ayaklarının içine çekilir, kuyu, traktör, saman yığınları ve karyola katlanarak yassılır, toprak ve su solar ve her ot tutamı, taş ve yaprak kendi karesine oturur. Toprak, çivit mavisi ya da phulkari pembesi."
+      },
+      "sikkim-tea": {
+        "name": "Sikkim çay tepesi",
+        "line": "Bir tepede çay bahçesi. Yukarıdan bakıldığında sade bir koddur: çay sıralarının altındaki kareler çayın koyu yeşilinde, geri kalanlar toprağın renginde. Açılı bakıldığında kareler kaldırım taşına döner ve tepe onların üzerinde durur: çevresinde yükselen toprak teraslar, her biri budanmış çay çalılarından bir sırayla ekilmiş, ön yüzünde dümdüz çıkan taş basamaklar, tepede ve iki yanda uzun gölge ağaçları ve üzerinde süzülen hafif bir sis; her yaprak kendi karesinden yükselmiştir. Çay yeşili, sis mavisi ya da çiçek açmış ormangülleri."
+      },
+      "himachal": {
+        "name": "Himachal köknarları",
+        "line": "Bir dağ yamacında köknar topluluğu. Yukarıdan bakıldığında sade bir koddur: köknarların altındaki kareler iğne yapraklarının koyu yeşilinde, geri kalanlar çayırın renginde. Açılı bakıldığında kareler kaldırım taşına döner ve yamaç onlardan arkaya doğru yükselir; üzerinde en yükseği arkada olmak üzere çeşitli boylarda uzun köknarlar durur, çayırda gri kayalar ve çimen vardır; her iğne yaprak demeti kendi karesinden yükselmiştir. Yazın çam yeşili, yamaçta ve köknarların katlarında kar ya da altına dönmüş bir sonbahar çayırı."
+      },
+      "delhi": {
+        "name": "Delhi bahçesi",
+        "line": "Yukarıdan bir plan olarak görülen resmî bir bahçe; kodun kendi kareleriyle, tek bir renk ailesinde çizilmiştir, açık renkli kareler soluk çimendir: iki su kanalı kare bir havuzda kesişir ve kırmızı taş bir duvarın içinde çimeni dörde böler; çiçek tarhları, uzak duvarda her iki ucunda birer kule bulunan bir kale kapısı, bir çeyrekte yivli uzun bir kule ve dışarıda bir bisiklet çekçeği vardır; açılı bakıldığında kapı açık kemerinin üzerinde yükselir, kule üç kat halinde yükselir ve selvi ağaçları çimenlerin boyunca sıralanır."
+      },
+      "west-bengal": {
+        "name": "Bengal avlusu",
+        "line": "Bir Bengal avlusu. Tam yukarıdan bakınca sade bir koddur: yuvarlak zeminin altındaki kareler görünümün renginde, geri kalanlar zeminin renginde. Açılı bakınca çimenli bir avludur; ortasında bir basamak yüksekte duran yuvarlak kırmızı zemin beyaz bir alpana taşır: kalbinde bir lotus, aralarında kıvrımlar olan sivri yapraklardan bir halka, tırtıklı bir kenar ve görünümün renginde bir şerit. Arkasında, kırmızı bir etek şeridi üzerinde krem rengi bir kerpiç kulübe durur; kapısı ve panjurları görünümün renginde, bambu verandası ise sırtına doğru yukarı kıvrılıp köşelerinde aşağı sarkan kiremitli bir çatının altındadır, kaidesinde de toprak çömlekler durur. Yanda, kendisine tuğla basamaklarla inilen küçük bir gölette nilüfer yaprakları, pembe lotuslar ve üç beyaz ördek vardır, üzerine bir hindistan cevizi palmiyesi eğilmiştir; çevrede muz bitkileri, iki ağaç, Çin gülü çalıları ve çimen büyür. Yakın kenar boyunca iki vagonlu sarı bir tramvay, teli altında rayında durur. Hareket açıkken tramvay rayı boyunca gidip gelir, ördekler gölette yüzer, su dalgalanır ve palmiye sallanır. Dönerken palmiye, muzlar ve ağaçlar diplerine doğru küçülür, zemin, kulübe, basamaklar ve tramvay aşağı katlanır, çimen, resim ve su solar ve her nilüfer yaprağı, çiçek, çalı, çimen öbeği ve yaprak kendi karesine yerleşir. Avlu yeşili, çivit mavisi veya gölet turkuazı."
+      },
+      "mumbai": {
+        "name": "Mumbai sahili",
+        "line": "Yukarıdan görülen bir koy, kodun kendi kareleriyle tek bir renk ailesinde çizilmiş, açık kareler soluk su: deniz yakın köşeyi doldurur, kum renkli bir gezinti yolu bir lamba dizisiyle onun çevresinde kıvrılır, dışındaki yolda sarı çatılı siyah bir taksi, arkada bir yay boyunca pastel bloklar, suda kendi kaldırımı üzerinde taş bir kemerli kapı ve uzak kenar boyunca rayında bir banliyö treni görünür; açılı bakınca bloklar ortadaki bir yüzgece doğru basamak basamak yükselir, kapı açık kemerinin üzerinde durur ve lambalar direklerinde yükselir."
+      },
+      "jaipur": {
+        "name": "Jaipur saray cephesi",
+        "line": "Yukarıdan bir resim gibi görülen, birçok küçük pencereli pembe bir saray cephesi, kodun kendi kareleriyle tek bir renk ailesinde çizilmiş, açık kareler soluk pembe: her biri alttakinden daha dar beş kat, her bölmede küçük bir pencere ve en üst katta altın bir kubbe, önünde baskılı bir kumaş, gökyüzüne dağılmış kâğıt uçurtmalar ve zeminde baskı desenli çiçekler; açılı bakınca katlar birbirinin arkasında basamak basamak tepeye doğru yükselir."
+      },
+      "paris": {
+        "name": "Paris bahçesi",
+        "line": "Yukarıdan planı olarak görülen demir kafesli bir kule, kodun kendi kareleriyle tek bir renk ailesinde çizilmiş: köşelerden iki platforma ve sivri ucun noktasına uzanan dört ayak, çakıllı yürüyüş yolları arasında dört çimenlik içeren yuvarlak resmî bir bahçenin üzerinde, sonbahar altını çınar ağaçlarıyla çevrili, bir kafe masası ve iki sandalyeyle; açılı bakınca kule dört ayağı üzerinde yüksekte durur, ağaçlar da gövdeleri üzerinde."
+      },
+      "new-york": {
+        "name": "New York bloğu",
+        "line": "Yukarıdan görülen bir şehir bloğu, kodun kendi kareleriyle tek bir renk ailesinde çizilmiş: ortasında gölet olan yeşil bir park ve çevresinde, geri çekilmeleri iç içe kareler olarak görünen, kireç taşı, pembe tuğla ve mavi çelikten kuleler, daha alçak tuğla evler, bir çatıda ahşap bir su deposu ve sokakta sarı bir taksi; açılı bakınca kuleler kat kat yükselir ve depo ayakları üzerinde durur."
+      },
+      "tokyo": {
+        "name": "Tokyo bahçesi",
+        "line": "Yukarıdan görülen kırmızı bir pagoda, kodun kendi kareleriyle tek bir renk ailesinde çizilmiş: beş çatısı iç içe kareler olarak, dört sırt altın bir noktaya uzanır; çiçek açmış ağaçlar arasında yuvarlak bir yosun bahçesinin üzerinde, kapısına giden basamak taşlarıyla ve yakın kenar boyunca bir viyadük üzerinde beyaz bir hızlı trenle; açılı bakınca pagoda kat kat yükselir, her beyaz katın üstünde kırmızı çatısı vardır."
+      },
+      "london": {
+        "name": "Londra nehri",
+        "line": "Yukarıdan görülen, nehir kıyısındaki bir saat kulesi, kodun kendi kareleriyle tek bir renk ailesinde çizilmiş: taş döşeli kıyıda uzun bir salonun ucunda kulenin kare çatısı ve altın ucu, nehrin üzerinde üstünde kırmızı çift katlı bir otobüs olan bir köprü, kırmızı bir telefon kulübesi, uzak çimenlikte ağaçlar ve her yanda zemine düşen yağmur damlaları; açılı bakınca kule saat yüzü size dönük olarak yükselir ve otobüs köprüde ayakları üzerinde ilerler."
+      },
+      "carousel": {
+        "name": "Atlıkarınca",
+        "line": "Çimenlik üzerinde bir lunapark atlıkarıncası. Tam yukarıdan bakınca sade bir koddur: atlıkarıncanın altındaki kareler görünümün koyu renginde, çimenliğinkiler koyu yeşilde. Açılı bakınca kareler, uzun otlar ve çiçeklerle çevrili yumuşak bir çimenin altında taş rengine solar ve yuvarlak, ahşap tahtalı bir platformda bir atlıkarınca durur: kenarı tırtıklı çizgili bir tente ve çevresinde bir ışık halkası, tornalanmış altın bir direk ve panolu bir gövde üzerinde, bükülmüş direklerde altı boyalı at ve her konum işaretinin gözünde budanmış yuvarlak bir çalı. Hareket açıkken atlıkarınca yavaşça döner, atlar inip çıkar ve ışıklar peş peşe yanar. Dönerken atlıkarınca koda doğru katlanır ve her yaprak ile çiçek kendi karesine yerleşir. Yakut, lagün veya erik renkleri."
+      },
+      "hot-air-balloons": {
+        "name": "Sıcak hava balonları",
+        "line": "Yamalı tarlalar üzerinde üç sıcak hava balonu. Tam yukarıdan bakınca sade bir koddur: balonların altındaki kareler görünümün koyu renginde, tarlalarınkiler koyu yeşilde. Açılı bakınca kod; çayır, mera, buğday, sürülmüş toprak, ekin sıraları ve lavantadan oluşan, çitlerle ayrılmış yumuşak, dalgalı bir yamalı örtüdür; tarla köşelerinde yuvarlak ağaçlar, meralarda koyunlar, anız üzerinde ve iki konum işaretinin gözünde saman balyaları, kenarlarda ise uzun otlar ve çiçekler vardır; üzerinde desenli üç balon süzülür, her birinin ipleriyle bağlı bir hasır sepeti var. Hareket açıkken balonlar yükselir ve biraz sürüklenir, brülörleri titreşir. Dönerken balonlar küçülüp kaybolur, tarlalar koda doğru katlanır ve her yaprak, koyun ve balya kendi karesine yerleşir. Gökyüzü, şafak veya hasat renkleri."
+      },
+      "castle": {
+        "name": "Kale",
+        "line": "Bulutların üzerinde süzülen bir adada üç kale. Üstü koddur: koyu kareler; çamlar, meşeler, çitler, kaya blokları, göletler ve koyu çatılı evlerle dolu koyu bir çimenlik, açık kareler ise soluk yollar ve çayırdır; soluk kulübeler, çiçek açmış ağaçlar, koyunlar, pazar tezgâhları ve yel değirmenleri de vardır. Zemin arkaya doğru teraslar halinde yükselir ve her konum işaretinin gözü soluk bir hendeğin içindeki bir kaledir: siperli koyu surlar, dört köşe kulesi ve yüksek bir kulenin altında bir ana kule. Surlar kaleleri birbirine bağlar ve çit bahçeleri küçük kareleri doldurur. Adanın altında asmalar ve parlayan kristallerle katmanlı bir uçurum asılıdır, kenarından üç dere dökülür ve çevresinde balonlar, kuşlar ve küçük yüzen kayalar süzülür. Hareket açıkken yapraklar sallanır, yel değirmenleri döner ve su akar. Dönerken görünüm, koda tam yukarıdan bakana dek yükselir. Gündüz, altın saat veya gece ışığı; kraliyet, gül veya turkuaz renkleri."
+      },
+      "rocket": {
+        "name": "Roket",
+        "line": "Çayırdaki fırlatma rampasında duran bodur bir roket. Tam yukarıdan bakınca düz bir koddur: rampanın altındaki kareler görünümün koyu renginde, çayırın kareleri koyu yeşildir. Açılı bakınca yuvarlak bir roket, yuvarlak bir beton rampanın üzerinde kanatçıkları üstünde durur: krem rengi gövde, renkli burun, kanatçıklar ve şerit, altın çerçeveli iki yuvarlak pencere ve koyu bir meme; yanında kendisine uzanan iki koluyla ve tepesinde bir ışığıyla kafesli bir hizmet kulesi, dibinde yumuşak buhar bulutları vardır. Kenara bir servis yolu uzanır, çayırda yuvarlak ağaçlar durur, iki bulucu gözde yakıt tankları, üçüncüsünde bir çalı bulunur, her yanı uzun otlar ve çiçekler çevreler. İsim, logo ya da bayrak yoktur. Hareket açıkken buhar kabarır ve savrulur, kulenin ışığı yanıp söner, çayırın çevresinde sopalar üzerinde yıldızlar ve gezegenler durup sallanır. Dönerken yıldızlar ve gezegenler gider, roket, kule ve rampa koda doğru katlanır; her yaprak, çiçek ve tank kendi karesine yerleşir. Gece, mars ya da bulutsu renkleri."
+      },
+      "treasure-island": {
+        "name": "Define adası",
+        "line": "Yumuşak bir denizde küçük, hayali bir ada. Tam yukarıdan bakınca düz bir koddur: adanın altındaki kareler sıcak kumsal kahverengilerinde, denizin kareleri görünümün koyu renginde. Açılı bakınca kareler suyun altında solar ve içinden ortası yeşil, kumlu bir ada yükselir: eğik duran dört palmiye, geniş yapraklar ve yuvarlak çalılar, çimenin kenarında altın paralar, mücevherler ve incilerle dolu açık bir define sandığı ve kumun üzerine saçılmış paralar, taze bir çukurun yanında kum yığınına saplı bir kürek, kumsala çekilmiş, içinde kürekleri duran bir kayık ve kayıktan sandığa kıvrılarak giden taş basamaklı bir patika. Kıyının çevresinde kayalar durur, bir bulucu gözde kendi palmiyesi olan küçük bir kum adası, diğer ikisinde ise yüzen birer fıçı bulunur; kumun üzerinde deniz kabukları ve deniz yıldızları serpilidir. Hareket açıkken dalgalar yuvarlanır, palmiyeler sallanır ve martılar daire çizer. Dönerken deniz solar, ada koda doğru katlanır; her kabuk, deniz yıldızı, fıçı, yaprak ve çiçek kendi karesine yerleşir. Lagün, okyanus ya da gün batımı renkleri."
+      },
+      "seasons": {
+        "name": "Dört mevsim",
+        "line": "Yıl boyunca tek bir ağaç. Yukarıdan bakınca düz bir koddur: tacın altındaki kareler tacın renginde, geri kalanı zeminin renginde. Açılı bakınca kareler kaldırım taşına döner, ağaç da onların üzerinde durur; tacı, kendi karelerinden yükselen küçük yapraklardan oluşur ve kenarlar boyunca çimen uzanır. İlkbahar çiçektedir, yaz yeşildir, sonbahar yağmurda renk değiştirir, kış ise süsleri, ışıkları ve karıyla bir ladindir."
       }
+    },
+    "editor": {
+      "tabsLabel": "Sahne ayarları",
+      "tabs": {
+        "link": "Bağlantı",
+        "scene": "Sahne",
+        "style": "Stil"
+      },
+      "scansOpen": "Tarama {host} açar",
+      "shuffle": "Karıştır",
+      "combinations": "{count, number} kombinasyon",
+      "seeCode": "Koda bak",
+      "backToEditor": "QR kod düzenleyici",
+      "colour": "Renk",
+      "light": "Işık",
+      "frame": "Çerçeve",
+      "sky": "Havada",
+      "backdrop": "Arka plan",
+      "lights": {
+        "day": "Gündüz",
+        "golden": "Altın saat",
+        "night": "Gece"
+      },
+      "skies": {
+        "none": "Hiçbiri",
+        "snow": "Kar",
+        "petals": "Taç yaprakları",
+        "leaves": "Yapraklar",
+        "fireflies": "Ateş böcekleri"
+      },
+      "backdrops": {
+        "paper": "Kağıt",
+        "mist": "Sis",
+        "blush": "Pembe",
+        "sage": "Adaçayı",
+        "dusk": "Alacakaranlık",
+        "night": "Gece"
+      },
+      "colours": {
+        "village": {
+          "mixed": "Karışık",
+          "slate": "Arduvaz",
+          "terracotta": "Kiremit",
+          "forest": "Orman",
+          "midnight": "Gece mavisi",
+          "heather": "Funda"
+        },
+        "cake": {
+          "chocolate": "Çikolata",
+          "berry": "Orman meyvesi",
+          "blueberry": "Yaban mersini",
+          "pistachio": "Antep fıstığı",
+          "caramel": "Karamel",
+          "plum": "Erik"
+        },
+        "flowers": {
+          "rose": "Gül",
+          "lilac": "Leylak",
+          "sunset": "Gün batımı"
+        },
+        "lighthouse": {
+          "classic": "Klasik",
+          "teal": "Petrol",
+          "navy": "Lacivert",
+          "sunset": "Gün batımı",
+          "sage": "Adaçayı",
+          "storm": "Fırtına"
+        },
+        "samosa": {
+          "brass": "Pirinç",
+          "chutney": "Chutney",
+          "tamarind": "Demirhindi",
+          "indigo": "Çivit",
+          "masala": "Masala",
+          "plum": "Erik"
+        },
+        "pizza": {
+          "tomato": "Domates",
+          "basil": "Fesleğen",
+          "paprika": "Paprika",
+          "beet": "Pancar",
+          "truffle": "Trüf",
+          "charcoal": "Kömür"
+        },
+        "diwali": {
+          "kumkum": "Kumkum",
+          "peacock": "Tavus",
+          "marigold": "Kadife",
+          "jewel": "Mücevher",
+          "indigo": "Çivit",
+          "emerald": "Zümrüt"
+        },
+        "bengaluru": {
+          "raintree": "Yağmur ağacı yeşili",
+          "gulmohar": "Gulmohar kırmızısı",
+          "jacaranda": "Jakaranda",
+          "tabebuia": "Pembe borazan",
+          "lake": "Göl",
+          "dusk": "Alacakaranlık"
+        },
+        "backwaters": {
+          "monsoon": "Muson",
+          "paddy": "Çeltik yeşili",
+          "lagoon": "Lagün",
+          "lotus": "Lotus pembesi",
+          "dusk": "Alacakaranlık",
+          "coir": "Hindistan cevizi lifi"
+        },
+        "bonsai": {
+          "juniper": "Ardıç",
+          "maple": "Akçaağaç kırmızısı",
+          "blossom": "Çiçek pembesi"
+        },
+        "biryani": {
+          "saffron": "Safran",
+          "mint": "Nane",
+          "masala": "Masala",
+          "kokum": "Kokum",
+          "clove": "Karanfil",
+          "coal": "Kömür"
+        },
+        "dosa": {
+          "ghee": "Ghee kavurma",
+          "leaf": "Muz yaprağı",
+          "chilli": "Kırmızı biber",
+          "coffee": "Filtre kahve",
+          "tamarind": "Demirhindi",
+          "steel": "Çelik"
+        },
+        "chai": {
+          "masala": "Masala",
+          "elaichi": "Kakule",
+          "kulhad": "Kil bardak",
+          "monsoon": "Muson",
+          "rose": "Gül",
+          "coal": "Kömür"
+        },
+        "burger": {
+          "classic": "Klasik",
+          "garden": "Bahçe",
+          "ketchup": "Ketçap",
+          "smoky": "Isli",
+          "mustard": "Hardal",
+          "berry": "Böğürtlen"
+        },
+        "ramen": {
+          "shoyu": "Shoyu",
+          "miso": "Miso",
+          "matcha": "Matcha",
+          "spicy": "Acı",
+          "beni": "Turşu zencefil",
+          "kuro": "Siyah sarımsak"
+        },
+        "sweets": {
+          "kesar": "Safran",
+          "pista": "Antep fıstığı",
+          "rose": "Gül",
+          "chocolate": "Çikolata",
+          "jamun": "Jamun",
+          "midnight": "Gece yarısı"
+        },
+        "holi": {
+          "gulal": "Gulal",
+          "sunshine": "Güneş ışığı",
+          "teal": "Deniz mavisi",
+          "violet": "Mor",
+          "indigo": "Çivit",
+          "leaf": "Yaprak"
+        },
+        "eid": {
+          "sapphire": "Safir",
+          "turquoise": "Turkuaz",
+          "amethyst": "Ametist",
+          "rose": "Gül",
+          "bronze": "Bronz",
+          "slate": "Arduvaz"
+        },
+        "pongal": {
+          "terracotta": "Terakota",
+          "turmeric": "Zerdeçal",
+          "leaf": "Yaprak yeşili",
+          "kumkum": "Kumkum kırmızı",
+          "cane": "Şeker kamışı",
+          "indigo": "Çivit"
+        },
+        "onam": {
+          "marigold": "Kadife çiçeği",
+          "chethi": "Chethi kırmızı",
+          "leaf": "Yaprak yeşili",
+          "vadamalli": "Vadamalli moru",
+          "lotus": "Lotus pembe",
+          "peacock": "Tavus"
+        },
+        "lunar": {
+          "crimson": "Koyu kırmızı",
+          "amber": "Kehribar",
+          "jade": "Yeşim",
+          "plum": "Erik",
+          "indigo": "Çivit",
+          "rosewood": "Gül ağacı"
+        },
+        "halloween": {
+          "pumpkin": "Balkabağı",
+          "midnight": "Gece yarısı",
+          "moss": "Yosun",
+          "blood": "Kan",
+          "plum": "Erik",
+          "ink": "Mürekkep"
+        },
+        "wedding": {
+          "rose": "Gül",
+          "marigold": "Kadife çiçeği",
+          "ivory": "Fildişi ve altın",
+          "peacock": "Tavus",
+          "emerald": "Zümrüt",
+          "plum": "Erik"
+        },
+        "balloons": {
+          "candy": "Şeker",
+          "ocean": "Okyanus",
+          "citrus": "Narenciye",
+          "grape": "Üzüm",
+          "mint": "Nane",
+          "midnight": "Gece yarısı"
+        },
+        "monsoon": {
+          "emerald": "Zümrüt",
+          "indigo": "Çivit",
+          "slate": "Arduvaz",
+          "plum": "Erik",
+          "rain": "Yağmur",
+          "dusk": "Alacakaranlık"
+        },
+        "beach": {
+          "lagoon": "Lagün",
+          "coral": "Mercan",
+          "sunset": "Gün batımı",
+          "palm": "Palmiye",
+          "deep": "Derin deniz",
+          "dusk": "Alacakaranlık"
+        },
+        "sunflower": {
+          "gold": "Altın",
+          "flame": "Alev",
+          "cocoa": "Kakao",
+          "meadow": "Çayır",
+          "sky": "Gökyüzü",
+          "dusk": "Alacakaranlık"
+        },
+        "lotus": {
+          "teal": "Deniz mavisi",
+          "jade": "Yeşim",
+          "lagoon": "Lagün",
+          "dusk": "Alacakaranlık",
+          "moss": "Yosun",
+          "ink": "Mürekkep"
+        },
+        "cactus": {
+          "sage": "Adaçayı",
+          "sunset": "Gün batımı",
+          "desert": "Çöl"
+        },
+        "banyan": {
+          "forest": "Orman",
+          "olive": "Zeytin",
+          "rust": "Pas"
+        },
+        "rajasthan": {
+          "sandstone": "Kumtaşı",
+          "rose": "Pembe şehir",
+          "indigo": "Mavi şehir",
+          "saffron": "Safran",
+          "emerald": "Zümrüt",
+          "dusk": "Alacakaranlık"
+        },
+        "kashmir": {
+          "lake": "Göl mavisi",
+          "dawn": "Şafak",
+          "pine": "Çam",
+          "saffron": "Safran",
+          "dusk": "Alacakaranlık",
+          "teal": "Petrol",
+          "summer": "Yaz yeşili"
+        },
+        "goa": {
+          "sea": "Deniz mavisi",
+          "sunset": "Gün batımı",
+          "palm": "Palmiye yeşili",
+          "coral": "Mercan",
+          "night": "Gece",
+          "lagoon": "Lagün"
+        },
+        "gujarat": {
+          "sandstone": "Kumtaşı",
+          "indigo": "Çivit",
+          "rose": "Gül",
+          "emerald": "Zümrüt",
+          "saffron": "Safran",
+          "dusk": "Alacakaranlık"
+        },
+        "tamil-nadu": {
+          "earth": "Kızıl toprak",
+          "indigo": "Çivit",
+          "leaf": "Muz yaprağı",
+          "plum": "Erik",
+          "teal": "Petrol",
+          "saffron": "Safran"
+        },
+        "punjab": {
+          "soil": "Toprak",
+          "indigo": "Çivit",
+          "phulkari": "Phulkari pembesi",
+          "leaf": "Yaprak yeşili",
+          "brick": "Tuğla",
+          "dusk": "Alacakaranlık"
+        },
+        "sikkim-tea": {
+          "tea": "Çay yeşili",
+          "mist": "Sis mavisi",
+          "earth": "Toprak",
+          "rhododendron": "Orman gülü",
+          "dusk": "Alacakaranlık",
+          "teal": "Petrol"
+        },
+        "himachal": {
+          "pine": "Çam yeşili",
+          "sky": "Gök mavisi",
+          "apple": "Elma kırmızısı",
+          "earth": "Toprak",
+          "dusk": "Alacakaranlık",
+          "teal": "Petrol",
+          "snow": "Kar",
+          "autumn": "Sonbahar altını"
+        },
+        "delhi": {
+          "sandstone": "Kırmızı kumtaşı",
+          "lawn": "Çim yeşili",
+          "indigo": "Çivit",
+          "dusk": "Alacakaranlık",
+          "winter": "Kış petrolü",
+          "marigold": "Kadife çiçeği"
+        },
+        "west-bengal": {
+          "leaf": "Avlu yeşili",
+          "indigo": "Çivit",
+          "plum": "Erik",
+          "teal": "Gölet petrolü",
+          "mustard": "Hardal",
+          "slate": "Muson grisi"
+        },
+        "mumbai": {
+          "dusk": "Alacakaranlık eriği",
+          "slate": "Muson grisi",
+          "palm": "Palmiye yeşili",
+          "coral": "Mercan",
+          "ochre": "Aşı boyası",
+          "teal": "Petrol"
+        },
+        "jaipur": {
+          "sky": "Gök mavisi",
+          "indigo": "Çivit",
+          "teal": "Petrol",
+          "emerald": "Zümrüt",
+          "saffron": "Safran",
+          "plum": "Erik"
+        },
+        "paris": {
+          "slate": "Arduvaz mavisi",
+          "garden": "Bahçe yeşili",
+          "bordeaux": "Bordo",
+          "bronze": "Bronz",
+          "plum": "Erik",
+          "teal": "Petrol"
+        },
+        "new-york": {
+          "midnight": "Gece mavisi",
+          "brownstone": "Kızıl kumtaşı",
+          "hudson": "Nehir petrolü",
+          "park": "Park yeşili",
+          "theatre": "Tiyatro kırmızısı",
+          "dusk": "Alacakaranlık"
+        },
+        "tokyo": {
+          "indigo": "Çivit",
+          "matcha": "Matcha yeşili",
+          "sakura": "Kiraz çiçeği",
+          "persimmon": "Trabzon hurması",
+          "wisteria": "Morsalkım",
+          "celadon": "Celadon"
+        },
+        "london": {
+          "thames": "Nehir petrolü",
+          "rain": "Yağmur mavisi",
+          "brick": "Tuğla kırmızısı",
+          "park": "Park yeşili",
+          "ale": "Bira kahvesi",
+          "dusk": "Alacakaranlık"
+        },
+        "carousel": {
+          "plum": "Erik",
+          "ruby": "Yakut",
+          "night": "Gece mavisi",
+          "meadow": "Çayır yeşili",
+          "lagoon": "Lagün",
+          "toffee": "Karamela"
+        },
+        "hot-air-balloons": {
+          "meadow": "Çayır yeşili",
+          "sky": "Gök mavisi",
+          "dawn": "Şafak",
+          "harvest": "Hasat",
+          "dusk": "Alacakaranlık",
+          "lake": "Göl petrolü"
+        },
+        "castle": {
+          "moss": "Yosun yeşili",
+          "royal": "Kraliyet mavisi",
+          "rose": "Gül",
+          "amber": "Kehribar",
+          "plum": "Erik",
+          "teal": "Petrol"
+        },
+        "rocket": {
+          "night": "Gece mavisi",
+          "steel": "Çelik petrolü",
+          "mars": "Mars kahvesi",
+          "nebula": "Nebula",
+          "ember": "Köz kırmızısı",
+          "field": "Çimen yeşili"
+        },
+        "treasure-island": {
+          "lagoon": "Lagün petrolü",
+          "ocean": "Okyanus mavisi",
+          "jungle": "Orman yeşili",
+          "rum": "Rom kahvesi",
+          "sunset": "Gün batımı",
+          "dusk": "Alacakaranlık"
+        },
+        "seasons": {
+          "spring": "İlkbahar",
+          "summer": "Yaz",
+          "autumn": "Sonbahar",
+          "winter": "Kış"
+        }
+      },
+      "frames": {
+        "village": {
+          "wall": "Taş duvar",
+          "garland": "Çam çelengi",
+          "moat": "Donmuş hendek",
+          "plain": "Sade zemin"
+        },
+        "cake": {
+          "fine": "İnce kenarlık",
+          "plain": "Sade zemin"
+        },
+        "flowers": {
+          "plain": "Sade zemin"
+        },
+        "lighthouse": {
+          "fine": "İnce kenarlık",
+          "plain": "Sade zemin"
+        },
+        "samosa": {
+          "fine": "İnce kenarlık",
+          "plain": "Sade zemin"
+        },
+        "pizza": {
+          "fine": "İnce kenarlık",
+          "plain": "Sade zemin"
+        },
+        "diwali": {
+          "fine": "İnce kenarlık",
+          "plain": "Sade zemin"
+        },
+        "bengaluru": {
+          "fine": "İnce kenarlık"
+        },
+        "backwaters": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "bonsai": {
+          "plain": "Düz zemin"
+        },
+        "biryani": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "dosa": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "chai": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "burger": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "ramen": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "sweets": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "holi": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "eid": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "pongal": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "onam": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "lunar": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "halloween": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "wedding": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "balloons": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "monsoon": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "beach": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "sunflower": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "lotus": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "cactus": {
+          "plain": "Düz zemin"
+        },
+        "banyan": {
+          "plain": "Düz zemin"
+        },
+        "rajasthan": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "kashmir": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "goa": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "gujarat": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "tamil-nadu": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "punjab": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "sikkim-tea": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "himachal": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "delhi": {
+          "fine": "İnce kenarlık"
+        },
+        "west-bengal": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "mumbai": {
+          "fine": "İnce kenarlık"
+        },
+        "jaipur": {
+          "fine": "İnce kenarlık"
+        },
+        "paris": {
+          "fine": "İnce kenarlık"
+        },
+        "new-york": {
+          "fine": "İnce kenarlık"
+        },
+        "tokyo": {
+          "fine": "İnce kenarlık"
+        },
+        "london": {
+          "fine": "İnce kenarlık"
+        },
+        "carousel": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "hot-air-balloons": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "castle": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "rocket": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "treasure-island": {
+          "fine": "İnce kenarlık",
+          "plain": "Düz zemin"
+        },
+        "seasons": {
+          "plain": "Düz zemin"
+        }
+      }
+    },
+    "share": {
+      "title": "Paylaşın veya indirin",
+      "intro": "Buradaki her şey, ekrandaki sahneden tarayıcınızda oluşturulur.",
+      "link": "Bu sahnenin bağlantısı",
+      "linkNote": "Gönderdiğiniz herkes için bu sahneyi bağlantınızla açar",
+      "faced": "Resim, karşıdan",
+      "facedNote": "PNG, {size, number} × {size, number} px. Taranır.",
+      "larger": "{size, number} px",
+      "angled": "Resim, açılı",
+      "angledNote": "PNG, {size, number} × {size, number} px. Paylaşımlar için; taranmaz.",
+      "video": "Dönüşün videosu",
+      "videoNote": "{format}, {size, number} × {size, number} px, yaklaşık {seconds, number} saniye",
+      "recording": "Dönüş kaydediliyor…",
+      "videoFailed": "Video bu tarayıcıda kaydedilemedi.",
+      "code": "Sade kod",
+      "codeNote": "Bağlantınız sade bir QR kod olarak: PNG {size, number} px veya SVG",
+      "embed": "Sitenize ekleyin",
+      "embedNote": "Bu sahnenin, tıklandığında koduna dönüşen bir iframe’i",
+      "copyCode": "Kodu kopyala",
+      "codeCopied": "Kod kopyalandı",
+      "fileSize": "Yaklaşık {size}",
+      "embedTitle": "QR koda dönüşen 3D bir sahne",
+      "madeWith": "QRdx ile yapıldı",
+      "download": "İndir"
     },
     "tool": {
       "linkLabel": "Bağlantınız",
       "linkPlaceholder": "https://",
       "linkHint": "https:// veya http:// ile başlayan, en çok {max, number} karakterlik bir web bağlantısı.",
-      "draw": "Sahneyi oluştur",
       "example": "{host} için bir örnek gösteriliyor. Kendi sahnenizi oluşturmak için bağlantınızı yapıştırın.",
       "errors": {
         "empty": "Önce bir bağlantı yapıştırın veya yazın.",
@@ -1653,31 +2483,75 @@
         "notHttp": "Sahneye yalnızca web bağlantıları (https:// veya http://) eklenebilir.",
         "tooLong": "Bu bağlantı bir sahne için çok uzun. En çok {max, number} karakterlik bir bağlantı kullanın."
       },
-      "sceneLegend": "Sahne",
       "canvasLabel": "{scene} sahnesi. Size dönük hâle getirin",
       "loading": "Sahne çiziliyor",
-      "stateAngle": "Açılı duruyor",
-      "stateTurning": "Dönüyor",
-      "stateFacing": "Size dönük: tarayın",
       "turn": "Bana doğru çevir",
       "turnBack": "Geri çevir",
-      "turnHint": "Sahneye tıklayın veya dokunun, Boşluk tuşuna basın ya da üzerinde sürükleyin.",
-      "shareLegend": "Paylaş",
+      "hint": "Kodu görmek için sahneye tıklayın veya Boşluk tuşuna basın",
+      "hintTouch": "Kodu görmek için sahneye dokunun",
+      "scanNow": "Şimdi tarayın",
       "copyLink": "Bağlantıyı kopyala",
       "copied": "Kopyalandı",
       "copyFailed": "Bağlantı kopyalanamadı. Bunun yerine adres çubuğundan kopyalayın.",
       "share": "Paylaş",
+      "shareDevice": "Bir uygulamayla paylaş",
       "shareTitle": "Bir QR kod sahnesi",
       "shareFailed": "Paylaşım açılmadı. Bunun yerine bağlantıyı kopyalayın.",
-      "downloadLegend": "İndir",
-      "downloadPicture": "Resim",
-      "downloadPictureNote": "Şu an gördüğünüz görüntü, {size, number} × {size, number} piksel",
-      "downloadCodePng": "Düz kod PNG",
-      "downloadCodeSvg": "Düz kod SVG",
       "downloadFailed": "İndirme işe yaramadı. Tekrar deneyin.",
       "fallbackNote": "Bu tarayıcı 3D sahneleri çizemiyor (WebGL kapalı ya da yok), bu yüzden düz kodunuzu ve sahnenin bir resmini gösteriyoruz.",
       "fallbackCode": "Düz kodunuz",
-      "fallbackExample": "Örnek: {host} için çizilmiş bu sahne"
+      "fallbackExample": "Örnek: {host} için çizilmiş bu sahne",
+      "fallbackNoteGenerated": "{named, select, yes {Bu tarayıcı 3D sahneleri çizemiyor (WebGL kapalı veya yok), bu yüzden “{name}” yerine sade kodunuz burada.} other {Bu tarayıcı 3D sahneleri çizemiyor (WebGL kapalı veya yok), bu yüzden sade kodunuz burada.}}"
+    },
+    "generate": {
+      "title": "Sahne oluştur",
+      "label": "Sahnenizi tarif edin",
+      "placeholder": "Örneğin: sonbaharda bir akçaağaç",
+      "examples": {
+        "a": "Kırmızı süslerle donatılmış, karla kaplı bir ladin ağacı",
+        "b": "Üç katlı çilekli doğum günü pastası",
+        "c": "Fırından yeni çıkmış bir margherita pizza"
+      },
+      "submit": "Oluştur",
+      "generating": "Sahneniz hazırlanıyor…",
+      "checking": "Taranabilirlik kontrol ediliyor…",
+      "cancel": "İptal",
+      "counter": "{count, number}/{max, number}",
+      "left": "{workspace} çalışma alanında bu ay {limit, number} hakkınızdan {left, number} tanesi kaldı. {date} tarihinde yenilenir.",
+      "usedUp": "Bu ayki {limit, number} hakkınızın hepsini kullandınız. {date} tarihinde yenilenir.",
+      "businessHint": "Business, ayda {business, number} hak içerir.",
+      "madeWithAi": "Bir açıklamadan yapay zekâ ile oluşturuldu",
+      "paused": "Oluşturma özelliği {date} tarihine kadar duraklatıldı. Hazır sahneler her zamanki gibi çalışır.",
+      "forbidden": "{workspace} çalışma alanında yalnızca sahipler, yöneticiler ve üyeler sahne oluşturabilir.",
+      "signIn": "Oturum aç",
+      "gate": {
+        "title": "Kendi 3D sahnelerinizi oluşturun",
+        "body": "Bir sahneyi tarif edin, yapay zekâ onu QR kodunuz için oluştursun. Pro ayda {pro, number}, Business ayda {business, number} hak içerir.",
+        "bodyTrial": "İlk ödemenizle başlar.",
+        "action": "Oluşturmak için yükseltin"
+      },
+      "errors": {
+        "content": "Bunu oluşturamıyoruz. Sahnelerde dinî figürler veya ibadet yerleri, bayraklar, logolar veya marka adları, metin, gerçek kişiler, haritalar ya da kuru kafalar gösterilemez. Hakkınızdan hiçbir şey düşülmedi.",
+        "cantDraw": "Bunu henüz çizemiyoruz. Bir ağaç, ladin, pasta, pizza veya turta, çiçek tarhı, çit ya da balkabağı tarlası deneyin. Hakkınızdan hiçbir şey düşülmedi.",
+        "notScannable": "Sonuç istediğimiz gibi çıkmadı, bu yüzden kaydedilmedi. Hakkınızdan hiçbir şey düşülmedi. Tekrar deneyin veya başka bir şekilde tarif edin.",
+        "failed": "Sonuç istediğimiz gibi çıkmadı, bu yüzden kaydedilmedi. Hakkınızdan hiçbir şey düşülmedi. Tekrar deneyin veya başka bir şekilde tarif edin.",
+        "timeout": "Çok uzun sürdü, bu yüzden kaydedilmedi. Hakkınızdan hiçbir şey düşülmedi. Tekrar deneyin veya başka bir şekilde tarif edin.",
+        "attempts": "Bugün çok fazla deneme yapıldı. Yarın tekrar deneyin.",
+        "rateLimited": "Tekrar oluşturmadan önce biraz bekleyin.",
+        "cantShow": "Bu sahne şu anda gösterilemiyor. Tekrar denemek için sayfayı yenileyin.",
+        "missing": "Bu sahne bulunamıyor. Silinmiş olabilir."
+      },
+      "yours": {
+        "title": "Sahneleriniz",
+        "options": "{name} için seçenekler",
+        "delete": "Sil",
+        "deleteTitle": "Bu sahne silinsin mi?",
+        "deleteConfirm": "Sahneye ait paylaşım bağlantıları aynı bağlantıya sahip yerleşik bir sahne açar, gömülü kopyaları ise düz kodu gösterir. Hakkınız geri verilmez.",
+        "keep": "Kalsın",
+        "deleted": "Bu sahne silindi.",
+        "deleteFailed": "Sahne silinemedi. Tekrar deneyin.",
+        "more": "Daha fazla göster"
+      }
     }
   },
   "ai": {
@@ -1947,6 +2821,7 @@
         "scale": "Ölçek",
         "transparentBackground": "Şeffaf arka plan",
         "makeManyFromACsv": "Bu stille bir CSV’den çok sayıda oluşturun",
+        "openPrintStudio": "Baskı Stüdyosu (masa kartları, posterler ve etiketler)",
         "nudgeDynamic": "İndirmeniz ücretsizdir ve filigran içermez. Ücretsiz bir hesap bu tasarımı kaydedebilir ve düzenleyip takip edebileceğiniz dinamik bir QR koda dönüştürebilir. Ücretsiz planda {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod bulunur.",
         "nudgeDynamicCta": "Kaydet ve taramaları izle",
         "nudgeSave": "İndirmeniz ücretsizdir ve filigran içermez. Ücretsiz bir hesap bu tasarımı tüm cihazlarınızda kaydeder. Ücretsiz planda {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod bulunur.",
@@ -4557,6 +5432,7 @@
   },
   "playground": {
     "heading": "Özel QR kod tasarımcısı",
+    "tryScenes": "3B sahneleri deneyin",
     "loading": "Playground yükleniyor...",
     "metaTitle": "Özel QR Kod Tasarımcısı: Logo, Renkler, Çerçeveler",
     "metaDescription": "Logonuz, renkleriniz, gradyanlarınız, nokta desenleriniz ve çerçevelerinizle özel bir QR kod tasarlayın, ardından PNG, SVG, PDF veya EPS olarak indirin. Ücretsiz, kayıt gerektirmez, filigran yok.",
@@ -11570,7 +12446,7 @@
       "footer": "Ücretsiz · Açık kaynak · Hesap veya API anahtarı yok"
     },
     "qrScenes": {
-      "label": "QR sahneleri",
+      "label": "QR Sekai",
       "title": "QR kodunuza dönüşen 3D bir sahne",
       "description": "Bir bağlantı yapıştırın, bir sahne seçin ve kendinize doğru çevirin: parçaları hizalanarak çalışan bir QR koda dönüşür.",
       "footer": "Ücretsiz · Hesap gerekmez · Hiçbir şey saklanmaz"

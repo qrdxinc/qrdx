@@ -21,6 +21,7 @@ import {
   Global,
   Hierarchy,
   House,
+  I3DRotate,
   Layer,
   Lifebuoy,
   Link21,
@@ -64,7 +65,22 @@ export type NavIcon = ComponentType<{
   "aria-hidden"?: boolean;
 }>;
 
-export type NavLink = { href: string; icon: NavIcon } & (
+/**
+ * The last day (YYYY-MM-DD, UTC) a link wears a "New" tag
+ * (components/nav-new-tag.tsx), so nothing stays new for good.
+ */
+export type NewUntil = `${number}-${number}-${number}`;
+
+/** Whether a link with `newUntil` is still new on `now`'s UTC date. */
+export function isNewUntil(
+  newUntil: NewUntil | undefined,
+  now: Date = new Date(),
+): boolean {
+  if (!newUntil) return false;
+  return now.toISOString().slice(0, 10) <= newUntil;
+}
+
+export type NavLink = { href: string; icon: NavIcon; newUntil?: NewUntil } & (
   | { key: ItemKey; compact?: false }
   /** A one-line row with no promise, like the code types. */
   | { key: LinkKey; compact: true }
@@ -77,13 +93,15 @@ export type ProductArt =
   | "art"
   | "barcodes"
   | "bulk"
-  | "community";
+  | "community"
+  | "scenes";
 
 export interface ProductCard {
   key: ItemKey;
   href: string;
   icon: NavIcon;
   art: ProductArt;
+  newUntil?: NewUntil;
 }
 
 export interface NavColumn {
@@ -106,6 +124,9 @@ export type NavMenu =
   | { id: "product"; cards: ProductCard[] }
   | { id: Exclude<MenuId, "product">; columns: NavColumn[]; strip: NavStrip[] };
 
+/** QR Sekai, the 3D QR scenes page (/sekai), is new until the end of January 2027. */
+const QR_SCENES_NEW_UNTIL: NewUntil = "2027-01-31";
+
 export const PRODUCT_CARDS: ProductCard[] = [
   { key: "playground", href: "/playground", icon: PenTool2, art: "generator" },
   {
@@ -115,6 +136,13 @@ export const PRODUCT_CARDS: ProductCard[] = [
     art: "dynamic",
   },
   { key: "aiArt", href: "/ai/art", icon: MagicStar, art: "art" },
+  {
+    key: "qrScenes",
+    href: "/sekai",
+    icon: I3DRotate,
+    art: "scenes",
+    newUntil: QR_SCENES_NEW_UNTIL,
+  },
   {
     key: "barcode",
     href: "/barcode-generator",
@@ -301,7 +329,12 @@ export function mobileGroups(): MobileGroup[] {
   return HEADER_MENUS.map((menu) => {
     const links: NavLink[] =
       menu.id === "product"
-        ? menu.cards.map(({ key, href, icon }) => ({ key, href, icon }))
+        ? menu.cards.map(({ key, href, icon, newUntil }) => ({
+            key,
+            href,
+            icon,
+            ...(newUntil && { newUntil }),
+          }))
         : [
             ...menu.columns.flatMap((column) => column.links),
             ...menu.strip.map(({ key, href, icon }) => ({ key, href, icon })),
@@ -329,7 +362,7 @@ export function headerLinks(): { key: LinkKey; href: string }[] {
 export const isExternalHref = (href: string) => /^https?:\/\//.test(href);
 
 /** A footer link: a destination's name, or a name that's never translated. */
-export type FooterLink = { href: string } & (
+export type FooterLink = { href: string; newUntil?: NewUntil } & (
   | { key: LinkKey; label?: never }
   | { label: string; key?: never }
 );
@@ -353,6 +386,11 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { key: "playground", href: "/playground" },
       { key: "dynamicCodes", href: "/dynamic-qr-code" },
       { key: "aiArt", href: "/ai/art" },
+      {
+        key: "qrScenes",
+        href: "/sekai",
+        newUntil: QR_SCENES_NEW_UNTIL,
+      },
       { key: "aiThemes", href: "/ai" },
       { key: "barcode", href: "/barcode-generator" },
       { key: "bulk", href: "/tools/bulk" },

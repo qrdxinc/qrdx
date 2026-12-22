@@ -37,8 +37,9 @@ export const env = validateTogether(() =>
       rateLimit(),
     ],
     server: {
-      // AI - Vercel AI Gateway (AI themes, prompt enhancement, AI QR art and
-      // the docs assistant; models per task in lib/ai/models.ts)
+      // AI - Vercel AI Gateway (AI themes, prompt enhancement, AI QR art,
+      // the docs assistant and generated 3D scenes; models per task in
+      // lib/ai/models.ts)
       AI_GATEWAY_API_KEY: z.string().min(1).optional(),
       // The docs assistant (Ask AI in the docs, app/api/docs-chat): "0" or
       // "false" switches it off without touching the key; unset means on.
@@ -48,6 +49,17 @@ export const env = validateTogether(() =>
       DOCS_CHAT_DAILY_LIMIT: z
         .string()
         .regex(/^[1-9]\d*$/)
+        .optional(),
+      // Generate on the scenes page (lib/scenes), once it's released
+      // (SCENE_GENERATE_RELEASED, packages/availability/releases.ts; off
+      // until then whatever these say): "0" or "false" switches it off
+      // without touching the key; unset means on. The month's spend cap
+      // for it across every workspace, in US dollars (default 20,
+      // lib/scenes/config.ts): past it, Generate pauses until the 1st.
+      SCENE_GENERATE_ENABLED: z.string().min(1).optional(),
+      SCENE_GENERATE_MONTHLY_USD: z
+        .string()
+        .regex(/^\d+(\.\d+)?$/)
         .optional(),
 
       // Payments - Polar (kept during the Dodo switch so existing
@@ -319,6 +331,8 @@ export const env = validateTogether(() =>
       AI_GATEWAY_API_KEY: process.env.AI_GATEWAY_API_KEY,
       DOCS_CHAT_ENABLED: process.env.DOCS_CHAT_ENABLED,
       DOCS_CHAT_DAILY_LIMIT: process.env.DOCS_CHAT_DAILY_LIMIT,
+      SCENE_GENERATE_ENABLED: process.env.SCENE_GENERATE_ENABLED,
+      SCENE_GENERATE_MONTHLY_USD: process.env.SCENE_GENERATE_MONTHLY_USD,
       POLAR_ACCESS_TOKEN: process.env.POLAR_ACCESS_TOKEN,
       POLAR_WEBHOOK_SECRET: process.env.POLAR_WEBHOOK_SECRET,
       BILLING_PROVIDER: process.env.BILLING_PROVIDER,

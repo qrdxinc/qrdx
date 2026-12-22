@@ -22,6 +22,9 @@ export function luminance(hex: string): number | null {
   );
 }
 
+/** Frame label vs what it sits on (the frame, or the code's background) */
+export const FRAME_TEXT_CONTRAST = 4.5;
+
 export function contrastRatio(a: string, b: string): number {
   const la = luminance(a);
   const lb = luminance(b);

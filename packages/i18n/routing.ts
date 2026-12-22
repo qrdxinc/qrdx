@@ -73,8 +73,8 @@ export function englishRedirects(platformHosts: string) {
   ];
 }
 
-/** The translated languages' first segments, as one next.config.ts param. */
-const TRANSLATED_SEGMENT = `:locale(${TRANSLATED_LOCALES.map(
+/** The translated languages' first segments, as one next.config.ts param (`:locale(es|pt-br|…)`). */
+export const TRANSLATED_SEGMENT = `:locale(${TRANSLATED_LOCALES.map(
   (locale) => LOCALE_INFO[locale].segment
 ).join("|")})`;
 

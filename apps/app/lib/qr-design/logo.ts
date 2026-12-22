@@ -88,6 +88,59 @@ export function isDrawableLogo(icon: string): boolean {
   return parsed.kind === "quick" || Boolean(getBrandIcon(parsed.slug));
 }
 
+/** Words before "logo" or "icon" that name no logo */
+const NOT_A_LOGO_NAME = new Set([
+  "a",
+  "an",
+  "black",
+  "brand",
+  "colored",
+  "coloured",
+  "its",
+  "little",
+  "my",
+  "our",
+  "own",
+  "small",
+  "the",
+  "their",
+  "white",
+  "your",
+]);
+const NEGATION = /^(?:no|not|without|never)$/i;
+
+/**
+ * The logo a brief names ("the Instagram logo", "a Wi-Fi icon", "the Google
+ * Maps logo") as a logoIcon QRdx can draw, or undefined: none named, one
+ * ruled out ("no logo", "without the WiFi icon"), or none it can draw. For
+ * a designer answer stopped before it wrote its logo (lib/ai/agent/tools.ts).
+ */
+export function logoNamedIn(brief: string): string | undefined {
+  for (const match of brief.matchAll(/\b(?:logo|icon)s?\b/giu)) {
+    // The words before it, back to the start of its phrase
+    const phrase =
+      brief
+        .slice(0, match.index)
+        .split(/[,.;:!?()]|\b(?:and|but|or|with)\b/i)
+        .at(-1) ?? "";
+    const words = phrase.trim().split(/\s+/).filter(Boolean);
+    if (words.some((word) => NEGATION.test(word))) continue;
+    const name = words.filter(
+      (word) => !NOT_A_LOGO_NAME.has(word.toLowerCase()),
+    );
+    // The longest run of words just before it that names a logo
+    for (let n = Math.min(3, name.length); n >= 1; n--) {
+      const slug = name
+        .slice(-n)
+        .join("")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+      if (slug === "qrdx" || (slug && isDrawableLogo(slug))) return slug;
+    }
+  }
+  return undefined;
+}
+
 /**
  * The logo fields of ThemeStyles for a design's logo choice. "keep" leaves
  * the code's current logo as it is (the browser keeps it; `current` is the

@@ -243,12 +243,158 @@ describe("POST /api/generate-qr-theme", () => {
     expect(design?.body.providerOptions).toEqual({
       gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
       google: {
-        thinkingConfig: { includeThoughts: false, thinkingBudget: 128 },
+        thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
       },
     });
     expect(design?.body.responseFormat).toMatchObject({ type: "json" });
     expect(usage.reserved).toEqual(["anthropic/claude-haiku-5.5"]);
     expect(usage.released).toEqual([]);
+  });
+
+  /**
+   * A design whose designer reply runs on in frame.textColor and never ends
+   * on its own: only stopping the request ends it (or 2,000 deltas later,
+   * the cap).
+   */
+  async function designStoppedAtRunOn(brief: string) {
+    // Seen live: notes written after "#FFFFFF" in frame.textColor, now and
+    // then until the output cap.
+    const answer = JSON.stringify({
+      ...generatedTheme,
+      frame: {
+        style: "banner-bottom",
+        text: "Happy holidays",
+        textColor: "#FFFFFF",
+      },
+    });
+    const runOn = '"textColor":"#FFFFFF';
+    const cut = answer.indexOf(runOn) + runOn.length;
+    let notes = 0;
+    let stopped = false;
+    let baseCalls = 0;
+    gateway.respondWith((call, signal) => {
+      if (modelOf(call) === "google/gemini-3-flash") {
+        const sse = (part: Record<string, unknown>) =>
+          new TextEncoder().encode(`data: ${JSON.stringify(part)}\n\n`);
+        const body = new ReadableStream<Uint8Array>({
+          start(controller) {
+            controller.enqueue(sse({ type: "stream-start", warnings: [] }));
+            controller.enqueue(sse({ type: "text-start", id: "j1" }));
+            controller.enqueue(
+              sse({
+                type: "text-delta",
+                id: "j1",
+                delta: answer.slice(0, cut),
+              }),
+            );
+            signal?.addEventListener("abort", () => {
+              stopped = true;
+              controller.error(signal.reason);
+            });
+          },
+          async pull(controller) {
+            await new Promise((resolve) => setTimeout(resolve, 1));
+            if (stopped) return;
+            if (notes++ < 2000) {
+              controller.enqueue(
+                sse({ type: "text-delta", id: "j1", delta: " 0" }),
+              );
+              return;
+            }
+            controller.enqueue(sse({ type: "text-end", id: "j1" }));
+            controller.enqueue(
+              sse({
+                type: "finish",
+                finishReason: { unified: "length", raw: "MAX_TOKENS" },
+                usage: USAGE,
+              }),
+            );
+            controller.close();
+          },
+          cancel() {
+            stopped = true;
+          },
+        });
+        return new Response(body, {
+          headers: { "content-type": "text/event-stream" },
+        });
+      }
+      baseCalls++;
+      if (baseCalls === 1) {
+        return stream([
+          { type: "stream-start", warnings: [] },
+          {
+            type: "tool-call",
+            toolCallId: "call_1",
+            toolName: "design_qr",
+            input: JSON.stringify({
+              brief,
+              start_from: "new",
+            }),
+          },
+          {
+            type: "finish",
+            finishReason: { unified: "tool-calls", raw: "tool_use" },
+            usage: USAGE,
+          },
+        ]);
+      }
+      return textReply("Here it is.");
+    });
+
+    const response = await post(theme.POST, "/api/generate-qr-theme", {
+      messages: [
+        {
+          role: "user",
+          parts: [{ type: "text", text: "blue and red, happy holidays" }],
+          metadata: {
+            promptData: {
+              content: "blue and red, happy holidays",
+              mentions: [],
+            },
+          },
+        },
+      ],
+    });
+    expect(response.status).toBe(200);
+    return { events: await response.text(), notes, stopped };
+  }
+
+  it("stops the designer at a colour that runs on and still designs the code", async () => {
+    const { events, notes, stopped } = await designStoppedAtRunOn(
+      "Blue and red, frame saying Happy holidays",
+    );
+    expect(stopped).toBe(true);
+    // Stopped near the 57th delta, when textColor passed 120 characters,
+    // not at the 2,000th
+    expect(notes).toBeGreaterThan(50);
+    expect(notes).toBeLessThan(100);
+    // One designer call: the answer that arrived was used, not asked again
+    expect(gateway.calls.map(modelOf)).toEqual([
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3-flash",
+      "anthropic/claude-haiku-5.5",
+    ]);
+    expect(events).toContain('"type":"tool-output-available"');
+    expect(events).toContain('"grade":"great"');
+    // The label colour cut back to its #RRGGBB; the frame coloured like the
+    // eyes (the answer never got to a frame colour)
+    expect(events).toContain('"textColor":"#FFFFFF"');
+    expect(events).toContain('"color":"#1D4ED8"');
+    expect(events).not.toContain("#FFFFFF 0");
+    // The brief names no logo, so none is put back
+    expect(events).toContain('"logo":"none"');
+  });
+
+  it("keeps the logo the brief names when the stop comes before it", async () => {
+    // Seen live: "WiFi icon in the middle" asked for, the answer stopped in
+    // the frame's label colour, and the code came back without the icon
+    const { events, stopped } = await designStoppedAtRunOn(
+      "Blue and red with the WiFi icon in the middle, frame saying Happy holidays",
+    );
+    expect(stopped).toBe(true);
+    expect(events).toContain('"grade":"great"');
+    expect(events).toContain('"logo":"wifi"');
   });
 
   it("refunds the request when the gateway rejects the key", async () => {

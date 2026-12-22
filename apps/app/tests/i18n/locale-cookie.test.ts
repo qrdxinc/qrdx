@@ -86,6 +86,7 @@ describe("the language cookie", () => {
     expect(rememberPageLocale("hi", undefined)).toBe(false);
   });
 
+  // QR Sekai's embed never writes it: tests/routes/sekai-embed-storage.test.tsx.
   it("is remembered by every translated page, after hydration only", () => {
     const layout = readFileSync(resolve(ROOT, "app/[lang]/layout.tsx"), "utf8");
     expect(layout).toContain("<RememberLocale />");
