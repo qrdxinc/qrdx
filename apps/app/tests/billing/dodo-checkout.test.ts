@@ -3,7 +3,6 @@
 // and a 14-day trial only when Pro trial checkout is requested.
 import { PRO_PREVIEW_DAYS } from "@repo/config";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { winter30Active } from "@/lib/pricing";
 
 const state = vi.hoisted(() => {
   process.env.DODO_PRO_MONTHLY_PRODUCT_ID = "pdt_pro_month";
@@ -25,9 +24,6 @@ vi.mock("@/lib/polar", () => ({
   isBillingConfigured: true,
   BILLING_NOT_CONFIGURED_MESSAGE: "Billing is not configured",
   polar: {
-    discounts: {
-      list: async () => ({ items: [] }),
-    },
     checkouts: { create: async () => ({ id: "chk", url: "https://polar" }) },
   },
 }));
@@ -130,11 +126,6 @@ describe("Dodo checkout sessions", () => {
       subscription_data: { trial_period_days: 0 },
       metadata: { user_id: "u_ana", plan: "pro", interval: "year" },
     });
-    if (winter30Active()) {
-      expect(state.created[0]).toMatchObject({ discount_codes: ["WINTER30"] });
-    } else {
-      expect(state.created[0]).not.toHaveProperty("discount_codes");
-    }
     expect(state.created[0]?.metadata).not.toHaveProperty("organization_id");
     expect(state.recorded[0]).toMatchObject({
       userId: "u_ana",

@@ -341,7 +341,7 @@ describe("the copy", () => {
     );
     expect(note).toContain("{month}");
     expect(note).toContain("{year}");
-    expect(noteNoPrice).toContain("$12 a month or $96 a year");
+    expect(noteNoPrice).toContain("$5 a month or $48 a year");
     for (const text of [note, whenItEnds, started]) {
       expect(text).not.toMatch(/Manage billing|reminder|trial/i);
     }

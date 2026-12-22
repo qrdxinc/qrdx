@@ -12,7 +12,7 @@ export default function SubscriptionsLoading() {
       sample={[
         "person27@people.example.net",
         "active",
-        "$12.00 / month",
+        "$5.00 / month",
         "2027-01-04",
         "2026-12-01",
         "site_pricing",

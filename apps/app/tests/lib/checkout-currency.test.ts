@@ -30,9 +30,6 @@ vi.mock("@/lib/polar", () => ({
   isBillingConfigured: true,
   BILLING_NOT_CONFIGURED_MESSAGE: "Billing is not configured",
   polar: {
-    discounts: {
-      list: async () => ({ items: [] }),
-    },
     checkouts: {
       create: async (body: Record<string, unknown>) => {
         if (state.polarDown) throw new Error("Polar is down");

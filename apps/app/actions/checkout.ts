@@ -30,10 +30,6 @@ import { getProPreviewState } from "@/lib/pro-preview";
 import { checkoutCurrency, countryFromHeaders } from "@/lib/region";
 import { getCurrentUser, logError } from "@/lib/shared";
 import { getMyActiveSubscription } from "@/lib/subscription";
-import {
-  polarWinter30DiscountId,
-  winter30DodoCodes,
-} from "@/lib/winter30-checkout";
 import type { CheckoutResult } from "@/types/action-results";
 import { UnauthorizedError } from "@/types/errors";
 import { getOrCreateCustomer } from "./customer";
@@ -69,47 +65,6 @@ function dodoBillingCountry(
 const checkoutLimiter = createRateLimiter({
   limiter: slidingWindow(10, "10 m"),
 });
-
-/**
- * Creates a Polar checkout. If WINTER30's discount id is rejected, retries
- * without it so a missing sale never blocks the list-price checkout.
- */
-async function createPolarCheckout(
-  body: Parameters<typeof polar.checkouts.create>[0],
-): Promise<{ id: string; url: string }> {
-  try {
-    return await polar.checkouts.create(body);
-  } catch (error) {
-    if (!body.discount_id) throw error;
-    logError(error as Error, {
-      action: "createCheckout",
-      discount: "WINTER30",
-    });
-    const { discount_id: _discountId, ...withoutDiscount } = body;
-    return await polar.checkouts.create(withoutDiscount);
-  }
-}
-
-/**
- * Creates a Dodo checkout. If WINTER30 isn't set up there, retries without
- * the code so a missing sale never blocks the list-price checkout.
- */
-async function createDodoSession(
-  body: Parameters<typeof dodo.checkoutSessions.create>[0],
-): Promise<{ session_id: string; checkout_url?: string | null }> {
-  try {
-    return await dodo.checkoutSessions.create(body);
-  } catch (error) {
-    if (!body.discount_codes?.length) throw error;
-    logError(error as Error, {
-      action: "createCheckout",
-      provider: "dodo",
-      discount: "WINTER30",
-    });
-    const { discount_codes: _discountCodes, ...withoutDiscount } = body;
-    return await dodo.checkoutSessions.create(withoutDiscount);
-  }
-}
 
 /** The visitor's IP address as the host reports it, or undefined. */
 function visitorIp(requestHeaders: Pick<Headers, "get">): string | undefined {
@@ -231,7 +186,6 @@ export async function createCheckout(input: {
       );
       let session: { session_id: string; checkout_url?: string | null };
       let charged: string | undefined = currency;
-      const dodoCodes = winter30DodoCodes();
       const dodoSession = {
         product_cart: [{ product_id: productId, quantity: 1 }],
         customer: { customer_id: customer.customer_id },
@@ -251,10 +205,9 @@ export async function createCheckout(input: {
         subscription_data: {
           trial_period_days: trial ? PRO_PREVIEW_DAYS : 0,
         },
-        ...(dodoCodes ? { discount_codes: dodoCodes } : {}),
       };
       try {
-        session = await createDodoSession(dodoSession);
+        session = await dodo.checkoutSessions.create(dodoSession);
       } catch (error) {
         if (currency === "usd") throw error;
         logError(error as Error, {
@@ -264,7 +217,7 @@ export async function createCheckout(input: {
           currency,
           provider: "dodo",
         });
-        session = await createDodoSession({
+        session = await dodo.checkoutSessions.create({
           ...dodoSession,
           billing_currency: "USD",
         });
@@ -305,12 +258,8 @@ export async function createCheckout(input: {
     };
     let checkout: { id: string; url: string };
     let charged: string | undefined = currency;
-    const discountId = await polarWinter30DiscountId();
-    const polarSession = discountId
-      ? { ...session, discount_id: discountId }
-      : session;
     try {
-      checkout = await createPolarCheckout({ ...polarSession, currency });
+      checkout = await polar.checkouts.create({ ...session, currency });
     } catch (error) {
       if (currency === "usd" || isTrialAlreadyRedeemed(error)) throw error;
       // A product without a price in that currency (a self-hosted setup, or
@@ -323,7 +272,7 @@ export async function createCheckout(input: {
         interval,
         currency,
       });
-      checkout = await createPolarCheckout(polarSession);
+      checkout = await polar.checkouts.create(session);
       charged = undefined;
     }
 

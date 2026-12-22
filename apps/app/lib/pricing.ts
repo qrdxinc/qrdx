@@ -66,13 +66,6 @@ export const SWITCHER_MONEY_BACK_DAYS = 60;
 /** Discount on Pro and Business for registered non-profits and charities, in percent. */
 export const NONPROFIT_DISCOUNT_PERCENT = 50;
 
-/** First-cycle sale on Pro and Business: 30% off with this code, through the end of 31 Dec 2026 UTC. */
-export const WINTER30_CODE = "WINTER30";
-export const WINTER30_PERCENT = 30;
-export const WINTER30_ENDS_AT = "2026-12-31T23:59:59Z";
-const WINTER30_ENDS_MS = Date.parse(WINTER30_ENDS_AT);
-const WINTER30_KEEP = (100 - WINTER30_PERCENT) / 100;
-
 /** Display names, e.g. for plan badges. */
 export const PLAN_NAMES: Record<Plan, string> = {
   free: "Free",
@@ -136,46 +129,35 @@ function price(
  */
 export const PRICING: Record<PaidPlan, Record<BillingInterval, PlanPrice>> = {
   pro: {
-    month: price("pro", "month", { USD: 12, INR: 399, EUR: 12 }),
-    year: price("pro", "year", { USD: 96, INR: 3499, EUR: 96 }),
+    month: price("pro", "month", { USD: 5, INR: 199, EUR: 5 }),
+    year: price("pro", "year", { USD: 48, INR: 1499, EUR: 48 }),
   },
   business: {
-    month: price("business", "month", { USD: 29, INR: 999, EUR: 29 }),
-    year: price("business", "year", { USD: 288, INR: 8999, EUR: 288 }),
+    month: price("business", "month", { USD: 15, INR: 599, EUR: 15 }),
+    year: price("business", "year", { USD: 120, INR: 4299, EUR: 120 }),
   },
 };
 
-/** True while WINTER30 still takes 30% off the first billing cycle. */
-export function winter30Active(now: Date = new Date()): boolean {
-  const at = now.getTime();
-  if (!Number.isFinite(at) || !Number.isFinite(WINTER30_ENDS_MS)) return false;
-  return at <= WINTER30_ENDS_MS;
+/** Twelve months of the monthly list price: what Yearly is compared against. */
+export function annualizedMonthlyAmount(
+  plan: PaidPlan,
+  currency: PricingCurrency,
+): number {
+  return PRICING[plan].month.amounts[currency] * 12;
 }
 
 /**
- * The first-cycle amount after WINTER30. USD and EUR keep cents; INR rounds
- * to a whole rupee, matching the approved sale prices.
+ * Whole-percent Yearly savings versus paying monthly for twelve months.
+ * Pro is 20% in USD and EUR and 37% in INR; Business is 33% and 40%.
  */
-export function winter30Amount(
-  amount: number,
+export function yearlySavingsPercent(
+  plan: PaidPlan,
   currency: PricingCurrency,
 ): number {
-  if (!(Number.isFinite(amount) && amount >= 0)) return amount;
-  const raw = amount * WINTER30_KEEP;
-  if (currency === "INR") return Math.round(raw);
-  return Math.round(raw * 100) / 100;
-}
-
-/** List price, or the WINTER30 first-cycle price while the sale is on. */
-export function displayPlanAmount(
-  plan: PaidPlan,
-  interval: BillingInterval,
-  currency: PricingCurrency,
-  now: Date = new Date(),
-): { list: number; sale: number | null } {
-  const list = PRICING[plan][interval].amounts[currency];
-  if (!winter30Active(now)) return { list, sale: null };
-  return { list, sale: winter30Amount(list, currency) };
+  const monthlyYear = annualizedMonthlyAmount(plan, currency);
+  const yearly = PRICING[plan].year.amounts[currency];
+  if (!(monthlyYear > 0 && yearly >= 0 && yearly < monthlyYear)) return 0;
+  return Math.round((1 - yearly / monthlyYear) * 100);
 }
 
 /**
@@ -241,7 +223,7 @@ export function currencyForCountry(
 }
 
 /**
- * "$12", "₹3,499", "€96" (no decimals for whole amounts). Translated pages
+ * "$5", "₹1,499", "€48" (no decimals for whole amounts). Translated pages
  * pass their locale: the language picks the format, never the currency
  * (lib/region does), so Spanish shows "5 US$" (a bare "$" reads as pesos)
  * and rupees always show "₹".
@@ -267,7 +249,7 @@ export function formatPrice(
 /**
  * What a subscription charges, as Polar stores it (`amount` in the
  * currency's minor units, `currency` in lower case: 4800, "usd"), in
- * formatPrice's words: "$96". A currency outside PricingCurrency is shown
+ * formatPrice's words: "$48". A currency outside PricingCurrency is shown
  * by its code ("48 GBP" in English).
  */
 export function formatChargedAmount(
@@ -293,7 +275,7 @@ export function formatChargedAmount(
 }
 
 /**
- * "in India ₹399 or ₹3,499; in the EU and EEA €12 or €96": a plan's other
+ * "in India ₹199 or ₹1,499; in the EU and EEA €5 or €48": a plan's other
  * currencies, in English, for the Markdown copies agents read.
  */
 export function localPricesNote(

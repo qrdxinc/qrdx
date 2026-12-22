@@ -2,22 +2,28 @@
 // Pure and client-safe, so the tests cover every case.
 
 import {
+  annualizedMonthlyAmount,
   BILLING_INTERVALS,
   type BillingInterval,
-  displayPlanAmount,
   formatPrice,
   type PaidPlan,
   type Plan,
   PRICING,
   type PricingCurrency,
+  yearlySavingsPercent,
 } from "@/lib/pricing";
 
 export interface CheckoutOption {
   interval: BillingInterval;
-  /** List price: "$12", "₹399", "€12"; null until the currency is known */
+  /** "$5", "₹199", "€5"; null until the currency is known */
   price: string | null;
-  /** WINTER30 first-cycle price, or null when the sale is off or the currency is unknown */
-  salePrice: string | null;
+  /**
+   * Twelve months of the monthly price, struck through on Yearly: "$60",
+   * "₹2,388". Null on monthly, or until the currency is known.
+   */
+  compareAt: string | null;
+  /** Whole percent Yearly saves versus monthly; null on monthly */
+  savingsPercent: number | null;
 }
 
 export type CheckoutChoice =
@@ -102,6 +108,35 @@ export function checkoutErrorKey(
   }
 }
 
+function checkoutOption(
+  plan: PaidPlan,
+  interval: BillingInterval,
+  currency: PricingCurrency | null,
+  locale?: string,
+): CheckoutOption {
+  if (!currency) {
+    return { interval, price: null, compareAt: null, savingsPercent: null };
+  }
+  const price = formatPrice(
+    PRICING[plan][interval].amounts[currency],
+    currency,
+    locale,
+  );
+  if (interval !== "year") {
+    return { interval, price, compareAt: null, savingsPercent: null };
+  }
+  return {
+    interval,
+    price,
+    compareAt: formatPrice(
+      annualizedMonthlyAmount(plan, currency),
+      currency,
+      locale,
+    ),
+    savingsPercent: yearlySavingsPercent(plan, currency),
+  };
+}
+
 export function checkoutChoice({
   plan,
   billing,
@@ -109,7 +144,6 @@ export function checkoutChoice({
   currentPlan,
   currency,
   locale,
-  now,
 }: {
   /** The plan the button sells */
   plan: PaidPlan;
@@ -121,8 +155,6 @@ export function checkoutChoice({
   /** The currency checkout would charge them; null while unknown */
   currency: PricingCurrency | null;
   locale?: string;
-  /** Clock for the WINTER30 window; tests pass a fixed instant */
-  now?: Date;
 }): CheckoutChoice {
   if (!(billing && signedIn)) return { kind: "none" };
   if (currentPlan === plan || currentPlan === "business") {
@@ -130,20 +162,8 @@ export function checkoutChoice({
   }
   if (currentPlan === "pro") return { kind: "portal" };
   // Free, or not known yet (checkout itself refuses a second subscription).
-  const at = now ?? new Date();
   const options = BILLING_INTERVALS.filter((interval) =>
     Boolean(PRICING[plan][interval].productId),
-  ).map((interval) => {
-    if (!currency) return { interval, price: null, salePrice: null };
-    const amounts = displayPlanAmount(plan, interval, currency, at);
-    return {
-      interval,
-      price: formatPrice(amounts.list, currency, locale),
-      salePrice:
-        amounts.sale === null
-          ? null
-          : formatPrice(amounts.sale, currency, locale),
-    };
-  });
+  ).map((interval) => checkoutOption(plan, interval, currency, locale));
   return options.length > 0 ? { kind: "checkout", options } : { kind: "none" };
 }

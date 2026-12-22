@@ -232,8 +232,8 @@ describe.each(TRANSLATED_LOCALES)("the %s catalog", (locale) => {
       namespace: "nav.checkoutButtons",
     });
     expect(t("switchTo", { plan: "Pro" })).toContain("Pro");
-    expect(formatPrice(12, "USD", locale)).toMatch(/\$|US/);
-    expect(formatPrice(3499, "INR", locale)).toContain("₹");
+    expect(formatPrice(5, "USD", locale)).toMatch(/\$|US/);
+    expect(formatPrice(1499, "INR", locale)).toContain("₹");
   });
 });
 
@@ -247,7 +247,7 @@ describe("language conventions", () => {
 
   // Spanish (23 Nov 2026): numbers as {n, number} writes them in Spanish,
   // 1000 and 10.000, never the English 1,000. Prices stay exactly as
-  // written (₹3,499), as the translation rules say.
+  // written (₹1,499), as the translation rules say.
   it("writes Spanish numbers the Spanish way", () => {
     const grouped = /(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d]|[.,]\d)/g;
     const fourDigitPoint = /(?<![\d.,])\d\.\d{3}(?![\d]|[.,]\d)/g;

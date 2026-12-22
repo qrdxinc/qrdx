@@ -13,12 +13,13 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetLanding, VISIT_PARAM } from "@/lib/analytics/landing";
-import { winter30Active } from "@/lib/pricing";
 import en from "@/messages/en.json";
 
 const state = vi.hoisted(() => {
   process.env.NEXT_PUBLIC_QRDX_PRO_MONTHLY_PRODUCT_ID = "prod_pro_month";
   process.env.NEXT_PUBLIC_QRDX_PRO_YEARLY_PRODUCT_ID = "prod_pro_year";
+  process.env.NEXT_PUBLIC_QRDX_BUSINESS_MONTHLY_PRODUCT_ID = "prod_biz_month";
+  process.env.NEXT_PUBLIC_QRDX_BUSINESS_YEARLY_PRODUCT_ID = "prod_biz_year";
   return {
     checkouts: [] as Record<string, unknown>[],
     answer: { url: "https://checkout.example/session" } as Record<
@@ -140,7 +141,7 @@ describe("CheckoutButtons", () => {
     expect(state.visited).toEqual(["https://checkout.example/session"]);
   });
 
-  it("shows WINTER30 first-cycle prices on the upgrade buttons while the sale is on", () => {
+  it("shows Yearly savings against twelve months of the monthly price", () => {
     act(() =>
       root.render(
         <NextIntlClientProvider locale="en" messages={en}>
@@ -149,18 +150,30 @@ describe("CheckoutButtons", () => {
       ),
     );
     const text = container.textContent ?? "";
-    if (winter30Active()) {
-      expect(text).toContain("WINTER30");
-      expect(text).toContain("30% off first cycle");
-      expect(text).toContain("$8.40");
-      expect(text).toContain("$67.20");
-      expect(text).toContain("$12");
-      expect(text).toContain("$96");
-    } else {
-      expect(text).not.toContain("WINTER30");
-      expect(text).toContain("$12");
-      expect(text).toContain("$96");
-    }
+    expect(text).not.toContain("WINTER30");
+    expect(text).toContain("$5");
+    expect(text).toContain("$48");
+    expect(text).toContain("$60");
+    expect(text).toContain("Save 20%");
+    const struck = container.querySelector("s");
+    expect(struck?.textContent).toBe("$60");
+  });
+
+  it("shows Business Yearly savings against twelve months of the monthly price", () => {
+    act(() =>
+      root.render(
+        <NextIntlClientProvider locale="en" messages={en}>
+          <CheckoutButtons plan="business" surface="get_pro_dialog" />
+        </NextIntlClientProvider>,
+      ),
+    );
+    const text = container.textContent ?? "";
+    expect(text).toContain("$15");
+    expect(text).toContain("$120");
+    expect(text).toContain("$180");
+    expect(text).toContain("Save 33%");
+    const struck = container.querySelector("s");
+    expect(struck?.textContent).toBe("$180");
   });
 
   it("signed out at checkout: the pricing page, still from this button and on this period, with the visit's start", async () => {

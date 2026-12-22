@@ -6,9 +6,9 @@ import { localPricesNote } from "@/lib/pricing";
 
 describe("prices for agents", () => {
   it("adds euro prices to the Markdown copies once they're on", () => {
-    expect(localPricesNote("pro", false)).toBe("in India ₹399 or ₹3,499");
+    expect(localPricesNote("pro", false)).toBe("in India ₹199 or ₹1,499");
     expect(localPricesNote("business", true)).toBe(
-      "in India ₹999 or ₹8,999; in the EU and EEA €29 or €288",
+      "in India ₹599 or ₹4,299; in the EU and EEA €15 or €120",
     );
   });
 });
