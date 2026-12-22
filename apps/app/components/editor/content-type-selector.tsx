@@ -6,9 +6,15 @@ import { useTranslations } from "next-intl";
 import * as React from "react";
 import { TypeIconTile } from "@/components/editor/content-type-icons";
 import { ContentTypeModal } from "@/components/editor/content-type-modal";
+import { TypeMark } from "@/components/editor/type-mark";
 import { useContentText } from "@/components/i18n/content-text";
+import type { PlaygroundPageType } from "@/lib/playground-dynamic";
 import { useQREditorStore } from "@/store/editor-store";
 import { CONTENT_TYPES_METADATA } from "@/types/qr-content";
+
+type PageTypeCopyKey =
+  | `pageTypes.${PlaygroundPageType}.label`
+  | `pageTypes.${PlaygroundPageType}.description`;
 
 /**
  * The current QR type at the top of the Content tab, as one row on the
@@ -19,11 +25,18 @@ export function ContentTypeSelector({ className }: { className?: string }) {
   const t = useTranslations("editor.contentTypeSelector");
   const tc = useContentText();
   const contentType = useQREditorStore((state) => state.contentType);
+  const pageDraft = useQREditorStore((state) => state.pageDraft);
   const [modalOpen, setModalOpen] = React.useState(false);
 
   const currentType = CONTENT_TYPES_METADATA.find(
     (meta) => meta.type === contentType,
   );
+  const pageLabelKey: PageTypeCopyKey | null = pageDraft
+    ? `pageTypes.${pageDraft.type}.label`
+    : null;
+  const pageDescriptionKey: PageTypeCopyKey | null = pageDraft
+    ? `pageTypes.${pageDraft.type}.description`
+    : null;
 
   return (
     <>
@@ -37,17 +50,28 @@ export function ContentTypeSelector({ className }: { className?: string }) {
         onClick={() => setModalOpen(true)}
         type="button"
       >
-        <TypeIconTile icon={currentType?.icon} type={currentType?.type} />
+        {pageDraft ? (
+          <TypeMark pageType={pageDraft.type} />
+        ) : (
+          <TypeIconTile icon={currentType?.icon} type={currentType?.type} />
+        )}
         <span className="min-w-0 flex-1">
           <span className="qp-label text-muted-foreground block text-[11px] leading-4 font-medium tracking-wider uppercase">
             {t("qrCodeType")}
           </span>
           <span className="block truncate text-sm leading-5 font-medium">
-            {currentType ? tc(currentType.label) : t("chooseAType")}
-            {currentType && (
+            {pageLabelKey
+              ? t(pageLabelKey)
+              : currentType
+                ? tc(currentType.label)
+                : t("chooseAType")}
+            {(pageLabelKey || currentType) && (
               <span className="text-muted-foreground font-normal">
                 {" "}
-                · {tc(currentType.description)}
+                ·{" "}
+                {pageDescriptionKey
+                  ? t(pageDescriptionKey)
+                  : tc(currentType?.description ?? "")}
               </span>
             )}
           </span>

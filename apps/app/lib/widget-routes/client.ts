@@ -21,6 +21,8 @@ import type { ThemeStyles } from "@/types/theme";
 export const WIDGET_ROUTES = {
   /** POST: a dynamic code from the Dynamic toggle (createQrCode, via "playground") */
   dynamicCodes: "/api/playground/codes",
+  /** POST: a hosted page + dynamic code from the Dynamic toggle for non-URL types */
+  dynamicPages: "/api/playground/pages",
   /** PATCH: the linked code's destination or design (updateQrCode) */
   dynamicCode: (id: string) =>
     `/api/playground/codes/${encodeURIComponent(id)}`,
@@ -138,6 +140,18 @@ export function createDynamicCode(
   locale?: string,
 ): Promise<QrCodeActionResult<DynamicCodeRef>> {
   return call(inLocale(WIDGET_ROUTES.dynamicCodes, locale), "POST", input);
+}
+
+export function createDynamicPage(
+  input: {
+    type: string;
+    title?: string | null;
+    style: ThemeStyles;
+    fields: Record<string, string>;
+  },
+  locale?: string,
+): Promise<QrCodeActionResult<DynamicCodeRef & { pageId?: string }>> {
+  return call(inLocale(WIDGET_ROUTES.dynamicPages, locale), "POST", input);
 }
 
 export function updateDynamicCode(

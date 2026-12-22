@@ -8,6 +8,10 @@ import {
   noteChange,
   trackGestures,
 } from "@/lib/editor-gestures";
+import {
+  type PlaygroundPageDraft,
+  pageDraftPreview,
+} from "@/lib/playground-dynamic";
 import { withTemplateAsFrame } from "@/lib/qr-design/legacy-template";
 import { isSecretPayload, withoutSecretConfigs } from "@/lib/secret-payloads";
 import { noteEditorVisitStart } from "@/lib/sign-up-nudges";
@@ -158,6 +162,10 @@ interface QREditorStore {
   contentConfigs: Partial<Record<ContentType, QRContentConfig>>;
   setContentConfig: (type: ContentType, config: QRContentConfig) => void;
   getContentConfig: (type: ContentType) => QRContentConfig | undefined;
+
+  /** Hosted page draft picked in the Playground (Menu, Coupon, …) */
+  pageDraft: PlaygroundPageDraft | null;
+  setPageDraft: (draft: PlaygroundPageDraft | null) => void;
 }
 
 // Whether this tab's visit started with a design kept from an earlier one
@@ -180,7 +188,17 @@ export const useQREditorStore = create<QREditorStore>()(
       },
       contentType: "url",
       setContentType: (contentType: ContentType) => {
-        set({ contentType });
+        set({ contentType, pageDraft: null });
+      },
+      pageDraft: null,
+      setPageDraft: (pageDraft: PlaygroundPageDraft | null) => {
+        set((state) => {
+          if (!pageDraft) return { pageDraft: null };
+          if (state.pageDraft?.type === pageDraft.type) {
+            return { pageDraft };
+          }
+          return { pageDraft, value: pageDraftPreview(pageDraft) };
+        });
       },
       contentConfigs: {},
       setContentConfig: (type: ContentType, config: QRContentConfig) => {

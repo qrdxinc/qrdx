@@ -3,12 +3,17 @@
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { enforceCreateRateLimit } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import {
+  enforceCreateRateLimit,
+  getCode,
+  type QrCodeView,
+} from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import {
   createCodeForPage,
   createPage,
   createPageSchema,
   deletePage,
+  getPageForEdit,
   getPageUsage,
   type PageUsage,
   pageIdSchema,
@@ -23,6 +28,11 @@ import {
 import { codeActionText } from "@/lib/code-actions/messages-server";
 import { HttpError } from "@/lib/error-response";
 import { assertCan } from "@/lib/permissions-server";
+import {
+  isPlaygroundPageType,
+  PLAYGROUND_PAGE_TYPES,
+} from "@/lib/playground-dynamic";
+import { scaffoldPlaygroundPage } from "@/lib/playground-page-scaffold";
 import { enforceRateLimits } from "@/lib/request-guards";
 import { type ActiveScope, getActiveScope } from "@/lib/scope";
 import { logError } from "@/lib/shared";
@@ -158,6 +168,65 @@ export async function createLandingPage(
       const data = parse(createPageSchema, input);
       await enforceCreateRateLimit(scope.userId);
       return createPage(scope, data);
+    },
+    { revalidate: true, pageLocale },
+  );
+}
+
+const playgroundPageSchema = createPageSchema.extend({
+  type: z.enum(PLAYGROUND_PAGE_TYPES),
+  fields: z.record(z.string().max(64), z.string().max(4000)).default({}),
+});
+
+/**
+ * Playground Dynamic for a non-URL type: a hosted page from the template,
+ * the visitor's fields written onto it, and the page's dynamic code in the
+ * current design. Plan limits are createPage's (pages and dynamic codes).
+ */
+export async function createPlaygroundDynamicPage(
+  input: z.input<typeof playgroundPageSchema>,
+  pageLocale?: string,
+): Promise<
+  LandingPageActionResult<
+    Pick<QrCodeView, "id" | "shortLink" | "destinationUrl" | "status"> & {
+      pageId: string;
+    }
+  >
+> {
+  return run(
+    "createPlaygroundDynamicPage",
+    async (scope) => {
+      const data = parse(playgroundPageSchema, input);
+      if (!isPlaygroundPageType(data.type)) {
+        throw new ValidationError("Unknown page type.");
+      }
+      await enforceCreateRateLimit(scope.userId);
+      const { pageId, codeId } = await createPage(scope, {
+        type: data.type,
+        variantId: data.variantId,
+        title: data.title,
+        style: data.style,
+      });
+      const page = await getPageForEdit(scope, pageId);
+      const content = scaffoldPlaygroundPage(
+        data.type,
+        data.fields,
+        data.variantId,
+      );
+      await publishPage(scope, {
+        id: pageId,
+        title: data.title ?? page.title,
+        content,
+        baseVersion: page.version,
+      });
+      const code = await getCode(scope, codeId);
+      return {
+        id: code.id,
+        shortLink: code.shortLink,
+        destinationUrl: code.destinationUrl,
+        status: code.status,
+        pageId,
+      };
     },
     { revalidate: true, pageLocale },
   );

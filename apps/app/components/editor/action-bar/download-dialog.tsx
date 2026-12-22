@@ -78,7 +78,10 @@ import {
 } from "qrdx";
 import type { QRArt } from "qrdx/types";
 import React from "react";
-import { openCodeBuilderIntent } from "@/components/code-builder/playground-request";
+import {
+  dynamicBlockedReason,
+  openCodeBuilderIntent,
+} from "@/components/code-builder/playground-request";
 import { AIArtDownloadDialog } from "@/components/editor/art/ai-art-download";
 import { useShownArt } from "@/components/editor/art/art-canvas";
 import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
@@ -107,6 +110,7 @@ import { styleEngineOptions } from "@/lib/qr-design/engine-options";
 import { isNudgeCapped, isNudgeDismissed } from "@/lib/sign-up-nudges";
 import { useAuthStore } from "@/store/auth-store";
 import { useQREditorStore } from "@/store/editor-store";
+import { usePlaygroundFocusStore } from "@/store/playground-focus-store";
 import { usePreferencesStore } from "@/store/preferences-store";
 import type { DownloadOptions as DownloadOptionsType } from "@/types/theme";
 import {
@@ -294,7 +298,10 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
   const nudge = useSignUpNudge("after_download", justDownloaded);
   const openAuthDialog = useAuthStore((state) => state.openAuthDialog);
   const contentType = useQREditorStore((state) => state.contentType);
-  const canBeDynamic = contentType === "url" && Boolean(value.trim());
+  const pageDraft = useQREditorStore((state) => state.pageDraft);
+  const canBeDynamic =
+    dynamicBlockedReason(contentType, pageDraft) === null &&
+    Boolean(value.trim());
   const afterDownload = () => {
     const offerNudge =
       !(sessionPending || session?.user) &&
@@ -305,8 +312,13 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
   };
   const startFromNudge = () => {
     onOpenChange(false);
-    // After sign-in: the "Make it dynamic" builder for a URL, else Save.
+    // After sign-in: the "Make it dynamic" builder for a URL, the Dynamic
+    // switch for other types, else Save.
     if (canBeDynamic) {
+      if (contentType !== "url" || pageDraft) {
+        usePlaygroundFocusStore.getState().pickDynamic();
+        return;
+      }
       openAuthDialog("after_download", {
         action: "OPEN_CODE_BUILDER",
         data: openCodeBuilderIntent("dynamic"),

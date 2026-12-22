@@ -49,6 +49,7 @@ const ACTIONS: Record<string, (args: string[]) => string | undefined> = {
   // lib/widget-routes/client.ts, in front of createQrCode, updateQrCode and
   // saveBarcode
   createDynamicCode: (args) => args[1],
+  createDynamicPage: (args) => args[1],
   updateDynamicCode: (args) => args[1],
   saveGeneratorBarcode: (args) => args[1],
   // The builder's helpers around them (components/code-builder/services.ts)
@@ -57,6 +58,7 @@ const ACTIONS: Record<string, (args: string[]) => string | undefined> = {
   loadCodeForEdit: (args) => args[2],
   // An options object: { destination, styles, userId, locale }
   makeDynamic: (args) => args[0],
+  makeDynamicPage: (args) => args[0],
 };
 
 /** Where they're defined, not called. */
@@ -80,6 +82,7 @@ const SERVER_CALLERS = new Set([
   "app/(app)/dashboard/codes/_lib/code-option-actions.ts",
   "app/api/playground/codes/route.ts",
   "app/api/playground/codes/[id]/route.ts",
+  "app/api/playground/pages/route.ts",
   "app/api/barcodes/route.ts",
 ]);
 
@@ -155,6 +158,7 @@ const calls = checked.flatMap(({ relative, source }) =>
  */
 const PASSED_ON = new Set([
   "components/editor/dynamic-link-toggle.tsx: createDynamicCode",
+  "components/editor/dynamic-link-toggle.tsx: createDynamicPage",
 ]);
 
 /** An action handed on as a value (so its calls escape the check above). */

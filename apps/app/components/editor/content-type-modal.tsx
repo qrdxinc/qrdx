@@ -38,6 +38,7 @@ import { useLocalizeHref } from "@/components/i18n/locale-link";
 import { readingArrow } from "@/lib/i18n/reading-arrow";
 import { offeredPageTypes } from "@/lib/landing/file-page-types";
 import type { BlockIcon } from "@/lib/landing/registry";
+import { isPlaygroundPageType } from "@/lib/playground-dynamic";
 import { soundEvent } from "@/lib/sound/emit";
 import { useAuthStore } from "@/store/auth-store";
 import { useQREditorStore } from "@/store/editor-store";
@@ -236,18 +237,25 @@ function usePageItems(open: boolean, fileStorage: boolean): PageItem[] | null {
     import("@/lib/landing/templates")
       .then((mod: TemplatesModule) => {
         if (cancelled) return;
+        const templates = mod.listTemplates();
+        // PDF drafts take a URL, so the Playground offers them even where
+        // uploads (file storage) are off. Other file pages stay hidden.
+        const offered = offeredPageTypes(templates, fileStorage);
+        const pdf = templates.find((template) => template.type === "pdf");
+        const withPdf =
+          pdf && !offered.some((template) => template.type === "pdf")
+            ? [...offered, pdf]
+            : offered;
         setItems(
-          offeredPageTypes(mod.listTemplates(), fileStorage).map(
-            (template) => ({
-              kind: "page",
-              key: `page:${template.type}`,
-              pageType: template.type,
-              label: template.label,
-              description: template.description,
-              Icon: template.icon,
-              keywords: PAGE_KEYWORDS[template.type] ?? [],
-            }),
-          ),
+          withPdf.map((template) => ({
+            kind: "page",
+            key: `page:${template.type}`,
+            pageType: template.type,
+            label: template.label,
+            description: template.description,
+            Icon: template.icon,
+            keywords: PAGE_KEYWORDS[template.type] ?? [],
+          })),
         );
       })
       .catch(() => {
@@ -422,6 +430,16 @@ export function ContentTypeModal({
   const selectItem = (item: PickerItem) => {
     if (item.kind === "page") {
       onOpenChange(false);
+      // Playground page types stay in the editor as a draft; Dynamic
+      // scaffolds the hosted page. Other page types still open the gallery.
+      if (isPlaygroundPageType(item.pageType)) {
+        useQREditorStore.getState().setPageDraft({
+          type: item.pageType,
+          fields: {},
+        });
+        soundEvent("select");
+        return;
+      }
       // The page gallery opens over the editor, its code in this design.
       if (session?.user) {
         openPlaygroundBuilder(

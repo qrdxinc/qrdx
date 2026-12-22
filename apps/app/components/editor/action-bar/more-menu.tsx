@@ -61,6 +61,7 @@ import { useUserSettings } from "@/lib/hooks/use-user-settings";
 import { PLUGINS } from "@/lib/plugins";
 import { useAuthStore } from "@/store/auth-store";
 import { useQREditorStore } from "@/store/editor-store";
+import { usePlaygroundFocusStore } from "@/store/playground-focus-store";
 
 /** The bulk tool with "My editor style" preselected (it reads the persisted editor store). */
 export const BULK_FROM_EDITOR_HREF = "/tools/bulk?style=editor";
@@ -299,12 +300,13 @@ function useMakeDynamicItem(): MoreItem {
   const { data: session, isPending } = authClient.useSession();
   const userId = session?.user?.id ?? null;
   const contentType = useQREditorStore((state) => state.contentType);
+  const pageDraft = useQREditorStore((state) => state.pageDraft);
   const linked = useDynamicLinkStore(
     (state) => userId !== null && state.code?.userId === userId,
   );
   const openAuthDialog = useAuthStore((state) => state.openAuthDialog);
 
-  const blocked = dynamicBlockedReason(contentType);
+  const blocked = dynamicBlockedReason(contentType, pageDraft);
   if (blocked) {
     return {
       id: "dynamic",
@@ -315,6 +317,10 @@ function useMakeDynamicItem(): MoreItem {
     };
   }
   const open = () => {
+    if (contentType !== "url" || pageDraft) {
+      usePlaygroundFocusStore.getState().pickDynamic();
+      return;
+    }
     if (!userId) {
       openAuthDialog("make_dynamic", {
         action: "OPEN_CODE_BUILDER",
