@@ -468,6 +468,30 @@ class Theme(TypedDict):
     updatedAt: str
 
 
+class BrandKitColors(TypedDict):
+    foreground: list[str]
+    background: list[str]
+    accent: list[str]
+
+
+class BrandKitLogo(TypedDict):
+    id: str
+    name: str
+    dataUrl: str
+
+
+class BrandKit(TypedDict):
+    colors: BrandKitColors
+    logos: list[BrandKitLogo]
+    fonts: list[str]
+    frames: list[str]
+    defaultFrame: str | None
+    lockDesign: bool
+    locked: bool
+    minScanScore: int | None
+    scanScoreMode: Literal["block", "warn"]
+
+
 class BarcodeOptions(TypedDict):
     foreground: str
     background: str

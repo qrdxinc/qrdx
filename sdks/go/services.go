@@ -123,6 +123,11 @@ func (s *ThemesService) Get(ctx context.Context, id string) (*Theme, error) {
 	return getData[Theme](ctx, s.c, newRequest(http.MethodGet, "/themes/"+escaped))
 }
 
+// BrandKit returns the workspace Brand Kit (GET /brand-kit).
+func (s *ThemesService) BrandKit(ctx context.Context) (*BrandKit, error) {
+	return getData[BrandKit](ctx, s.c, newRequest(http.MethodGet, "/brand-kit"))
+}
+
 // CommunityService reads the community library, with no key:
 // client.Community.
 type CommunityService struct{ c *Client }

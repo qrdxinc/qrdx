@@ -98,7 +98,7 @@ async function targetFor(
  */
 export async function saveTemplate(
   scope: ActiveScope,
-  input: { name: string; style: ApiStyle },
+  input: { name: string; style: ApiStyle; scanScoreOverride?: boolean },
   store: ThemeStore,
 ): Promise<SavedTemplate> {
   const name = input.name.replace(/\s+/g, " ").trim();
@@ -124,6 +124,13 @@ export async function saveTemplate(
   if (!parsed.success) {
     throw new HttpError(400, "VALIDATION_ERROR", "The style isn't valid.");
   }
+  const { assertDesignAllowed } = await import("@/lib/brand-kit/enforce");
+  await assertDesignAllowed(
+    scope,
+    parsed.data,
+    "https://qrdx.dev",
+    input.scanScoreOverride === true,
+  );
 
   const { id } = await store.insert(target, { name, style: parsed.data });
   // Concurrent saves can both pass the check; keep only what the plan allows.

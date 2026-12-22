@@ -410,7 +410,7 @@ class BehaviourTest {
         fun `every other call needs a key and fails before sending without one`() {
             val noKey = mock.client { apiKey(null) }
             val needKey = Calls.operations.keys - keyless - "createConversion"
-            assertEquals(25, needKey.size)
+            assertEquals(26, needKey.size)
             for (operationId in needKey) {
                 val error = assertThrows<MissingApiKeyException>(operationId) { Calls.operations.getValue(operationId)(noKey) }
                 assertTrue(error.message!!.contains("QRDX_API_KEY"))

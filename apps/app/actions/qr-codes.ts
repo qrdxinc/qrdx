@@ -144,7 +144,10 @@ const idOnlySchema = z.object({ id: codeIdSchema });
 
 /** Where the signed-in app makes a code from (qr_code.created_via). */
 const createdFromSchema = z
-  .object({ via: z.enum(["dashboard", "playground"]).optional() })
+  .object({
+    via: z.enum(["dashboard", "playground"]).optional(),
+    scanScoreOverride: z.boolean().optional(),
+  })
   .optional()
   .catch(undefined);
 
@@ -156,16 +159,20 @@ const createdFromSchema = z
  */
 export async function createQrCode(
   input: z.input<typeof createCodeSchema>,
-  from?: { via?: "dashboard" | "playground" },
+  from?: { via?: "dashboard" | "playground"; scanScoreOverride?: boolean },
   pageLocale?: string,
 ): Promise<QrCodeActionResult<QrCodeView>> {
   return run(
     "createQrCode",
     async (scope) => {
       const data = parse(createCodeSchema, input);
-      const via = createdFromSchema.parse(from)?.via ?? "dashboard";
+      const parsedFrom = createdFromSchema.parse(from);
+      const via = parsedFrom?.via ?? "dashboard";
       await enforceCreateRateLimit(scope.userId);
-      const [code] = await createCodes(scope, [data], { via });
+      const [code] = await createCodes(scope, [data], {
+        via,
+        scanScoreOverride: parsedFrom?.scanScoreOverride === true,
+      });
       return code;
     },
     { revalidate: true, pageLocale },
@@ -175,12 +182,13 @@ export async function createQrCode(
 export async function updateQrCode(
   input: { id: string } & z.input<typeof updateCodeSchema>,
   pageLocale?: string,
+  scanScoreOverride = false,
 ): Promise<QrCodeActionResult<QrCodeView>> {
   return run(
     "updateQrCode",
     (scope) => {
       const { id, patch } = parse(updateSchema, input);
-      return updateCode(scope, id, patch);
+      return updateCode(scope, id, patch, scanScoreOverride);
     },
     { revalidate: true, pageLocale },
   );

@@ -3574,7 +3574,9 @@
         "iconName": "{name}のアイコン",
         "brandName": "{name}のロゴ",
         "yourLogo": "あなたのロゴ",
-        "qrdxLogo": "QRdxのロゴ"
+        "qrdxLogo": "QRdxのロゴ",
+        "workspaceLogos": "Workspace logos",
+        "useWorkspaceLogo": "Use {name}"
       },
       "logoCropControls": {
         "shape": "形状",
@@ -4518,6 +4520,11 @@
           "map": "スキャンして地図を開く"
         }
       }
+    },
+    "brandKit": {
+      "locked": "This design is outside the workspace Brand Kit.",
+      "scoreBlocked": "This design's scan score is {score, number}. The workspace requires at least {min, number}.",
+      "scoreWarn": "This design's scan score is {score, number}, below the workspace minimum of {min, number}. Continue anyway?"
     }
   },
   "playground": {
@@ -9210,6 +9217,40 @@
             "gateTitle": "スキャンや変更を通知するWebhook",
             "gateBody": "コードのスキャン、作成、変更、またはフォームの送信があると、署名付きのHTTPSリクエストを受け取れます。Zapier、Make、n8nとも連携できます。Webhookは{plan}に含まれています。"
           }
+        },
+        "brand": {
+          "page": {
+            "title": "Brand Kit",
+            "description": "Approved colors, logos, fonts and frames for this workspace, plus a design lock and a minimum scan score.",
+            "sectionHelp": "Owners and admins set the kit. Empty lists leave that part of the design unrestricted.",
+            "loading": "Loading the Brand Kit…",
+            "foreground": "Foreground colors",
+            "background": "Background colors",
+            "accent": "Accent colors",
+            "addColor": "Add color",
+            "remove": "Remove",
+            "logos": "Logo library",
+            "addLogo": "Add a logo",
+            "logoName": "Logo",
+            "fonts": "Approved fonts",
+            "frames": "Approved frames",
+            "defaultFrame": "Default CTA frame",
+            "none": "None",
+            "lockDesign": "Lock members to the Brand Kit",
+            "lockHelp": "Members, viewers and billing roles can only use approved colors, logos, fonts and frames. Owners and admins can still design freely.",
+            "minScanScore": "Minimum scan score",
+            "minScanScoreHelp": "Leave empty for no threshold. Scores run from 0 to 100.",
+            "scanScoreMode": "When a design is below the minimum",
+            "block": "Block save and download",
+            "warn": "Warn and require an override",
+            "save": "Save Brand Kit",
+            "saved": "Brand Kit saved",
+            "readOnly": "Only owners and admins can change the Brand Kit.",
+            "invalidColor": "Enter a hex color such as #112233.",
+            "tooManyColors": "This list already has the maximum number of colors.",
+            "tooManyLogos": "The logo library is full.",
+            "logoTooLarge": "That logo is too large to store in the Brand Kit."
+          }
         }
       },
       "themes": {
@@ -10077,7 +10118,8 @@
       "teamInvitation": "チームへの招待",
       "authorizeApp": "アプリを認可",
       "dynamicQrCodes": "動的QRコード",
-      "clientPortal": "クライアントポータル"
+      "clientPortal": "クライアントポータル",
+      "brandKit": "Brand Kit"
     },
     "publicStats": {
       "qrdxHome": "QRdxホーム",

@@ -13,10 +13,10 @@ public sealed class OperationsTests
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     [Fact]
-    public void The_document_has_31_operations_and_each_has_a_call()
+    public void The_document_has_32_operations_and_each_has_a_call()
     {
         var documented = OpenApi.Document.Operations.Select(operation => operation.Id).OrderBy(id => id, StringComparer.Ordinal).ToList();
-        Assert.Equal(31, documented.Count);
+        Assert.Equal(32, documented.Count);
         Assert.Equal(documented, Calls.ByOperation.Keys.OrderBy(id => id, StringComparer.Ordinal).ToList());
     }
 

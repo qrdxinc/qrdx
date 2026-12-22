@@ -15,6 +15,7 @@ from .errors import DesignError
 from .types import (
     ArtResult,
     Barcode,
+    BrandKit,
     Code,
     CodeInput,
     CodeSummary,
@@ -329,6 +330,10 @@ def list_themes() -> Request[list[Theme]]:
 
 def get_theme(theme_id: str) -> Request[Theme]:
     return request("GET", f"/themes/{_id(theme_id)}", data_of)
+
+
+def get_brand_kit() -> Request[BrandKit]:
+    return request("GET", "/brand-kit", data_of)
 
 
 # Barcodes

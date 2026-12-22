@@ -1,6 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
+import { useBrandPolicy } from "@/components/brand-kit/brand-kit-provider";
+import { allowBrandStyle } from "@/lib/brand-kit/guard-style";
 import { useQREditorStore } from "@/store/editor-store";
 import type { QRStyle } from "@/types/theme";
 
@@ -56,6 +59,8 @@ export function useEditableStyle(): {
   scoped: boolean;
 } {
   const scope = useContext(StyleScopeContext);
+  const policy = useBrandPolicy();
+  const tBrand = useTranslations("editor.brandKit");
   // Inside a scope the selectors return null, so editor changes don't
   // re-render scoped pickers.
   const themeState = useQREditorStore((state) =>
@@ -63,12 +68,22 @@ export function useEditableStyle(): {
   );
   const setThemeState = useQREditorStore((state) => state.setThemeState);
   if (scope) {
-    return { style: scope.style, setStyle: scope.setStyle, scoped: true };
+    return {
+      style: scope.style,
+      setStyle: (styles) => {
+        if (!allowBrandStyle(styles, policy, tBrand("locked"))) return;
+        scope.setStyle(styles);
+      },
+      scoped: true,
+    };
   }
   const editor = themeState ?? useQREditorStore.getState().themeState;
   return {
     style: editor.styles,
-    setStyle: (styles) => setThemeState({ ...editor, styles }),
+    setStyle: (styles) => {
+      if (!allowBrandStyle(styles, policy, tBrand("locked"))) return;
+      setThemeState({ ...editor, styles });
+    },
     scoped: false,
   };
 }

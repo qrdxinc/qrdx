@@ -218,6 +218,12 @@ CASES = [
         expected=_json("getTheme")["data"],
     ),
     Case(
+        "getBrandKit",
+        lambda c: c.themes.brand_kit(),
+        response=_json("getBrandKit"),
+        expected=_json("getBrandKit")["data"],
+    ),
+    Case(
         "getBarcodeImage",
         lambda c: c.barcodes.render(
             "ean13", "4006381333931", type="svg", text=False, rotate=90, quiet_zone=10
@@ -321,7 +327,7 @@ def _assert_sent(case: Case, route: respx.Route) -> None:
 
 def test_every_operation_has_a_case() -> None:
     assert sorted(case.operation_id for case in CASES) == sorted(operations())
-    assert len(operations()) == 31
+    assert len(operations()) == 32
 
 
 @pytest.mark.parametrize("case", CASES, ids=[case.operation_id for case in CASES])

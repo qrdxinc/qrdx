@@ -148,6 +148,16 @@ export const MCP_TOOLS: {
     needsSignIn: true,
   },
   {
+    name: "get_brand_kit",
+    title: "Get the Brand Kit",
+    summary: "Approved colors, logos, frames and the minimum scan score.",
+    group: "codes",
+    description:
+      "The workspace Brand Kit: approved colors, logos, fonts and frames, the design lock, and the minimum scan score. Use it so automated designs stay on-brand.",
+    icon: TaskSquare,
+    needsSignIn: true,
+  },
+  {
     name: "search_community",
     title: "Search the community",
     summary: "Finds CC0 frames and themes by words, type or tag.",

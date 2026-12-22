@@ -116,6 +116,7 @@ void main() {
     final themes = await client.listThemes();
     expect(themes.first.style, isA<Map<String, Object?>>());
     expect((await client.getTheme(themes.first.id)).name, isNotEmpty);
+    expect((await client.getBrandKit()).scanScoreMode, isNotEmpty);
 
     final barcodeSvg =
         await client.renderBarcode('ean13', '590123412345', type: 'svg');
@@ -156,7 +157,7 @@ void main() {
 
     final called = {for (final r in log) r.operation.id};
     final all = {for (final op in operations) op.id};
-    expect(all, hasLength(31));
+    expect(all, hasLength(32));
     expect(called, all,
         reason: 'operations not called: ${all.difference(called)}');
     for (final r in log) {

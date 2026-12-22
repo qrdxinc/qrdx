@@ -12,7 +12,7 @@ QRdx runs a public [Model Context Protocol](https://modelcontextprotocol.io) ser
 https://mcp.qrdx.dev/mcp
 ```
 
-It uses the Streamable HTTP transport and keeps no session state. Most tools need no account, sign-in or API key; the four that make and manage dynamic codes ask you to [sign in](#sign-in) the first time you use one. The same server also answers at `https://qrdx.dev/api/mcp`, and the [connect page](/mcp) has one-click buttons and steps for more clients than this page shows.
+It uses the Streamable HTTP transport and keeps no session state. Most tools need no account, sign-in or API key; the tools that act on your workspace ask you to [sign in](#sign-in) the first time you use one. The same server also answers at `https://qrdx.dev/api/mcp`, and the [connect page](/mcp) has one-click buttons and steps for more clients than this page shows.
 
 [Try it in the playground](/playground?open=code&lang=mcp): style a code there, then copy it as `design_qr` arguments for your assistant.
 
@@ -158,6 +158,7 @@ For the second, it calls `qr_payload_wifi`, which returns `WIFI:T:WPA;S:Office G
 | `update_code_destination` | Points one of your dynamic codes that opens a website at a new URL; the printed code stays the same, and routing rules you set in the dashboard still apply. A code that opens a hosted page is changed in the dashboard. Needs [sign-in](#sign-in) |
 | `get_code_stats` | Scans and unique visitors for one of your dynamic codes over a range your plan shows, with the top countries, devices and operating systems and scans per day. Needs [sign-in](#sign-in) |
 | `list_codes` | Your dynamic codes with their ids, short links, destinations, status and scan counts. Needs [sign-in](#sign-in) |
+| `get_brand_kit` | The workspace Brand Kit: approved colors, logos, fonts and frames, the design lock, and the minimum scan score. Needs [sign-in](#sign-in) |
 | `qr_payload_wifi` | Builds a `WIFI:` network payload with special characters escaped: WPA/WPA2 (and WPA2/WPA3 transition), WPA3-only (`T:SAE`), WEP or open, optionally hidden. Not for WPA2/WPA3-Enterprise networks: their codes hold one person's own sign-in, so the MCP tools don't make them (the editor at qrdx.dev does) |
 | `qr_payload_vcard` | Builds a vCard 3.0 contact (RFC 2426): name, organization, title, phones, email, website, address and note |
 | `qr_payload_mecard` | Builds a MeCard contact (`MECARD:`), the compact alternative to a vCard: name, reading, nickname, phone, email, website, birthday, address and note |
@@ -249,7 +250,7 @@ Item text is written by community members. Names, descriptions, handles, tags an
 
 ## Sign in for dynamic codes [#sign-in]
 
-`create_dynamic_code`, `update_code_destination`, `get_code_stats` and `list_codes` act on your own QRdx workspace, so they need you signed in. They're listed to every connection, and nothing asks you to sign in until your assistant calls one of them:
+`create_dynamic_code`, `update_code_destination`, `get_code_stats`, `list_codes` and `get_brand_kit` act on your own QRdx workspace, so they need you signed in. They're listed to every connection, and nothing asks you to sign in until your assistant calls one of them:
 
 1. You ask for a code you can change later or whose scans you want to count, such as "Make me a QR code for our menu at https://example.com/menu that I can update later".
 2. The assistant calls `create_dynamic_code`. Your app sees you aren't signed in and shows a button to sign in to QRdx.
@@ -258,7 +259,7 @@ Item text is written by community members. Names, descriptions, handles, tags an
 
 The code lands in your own workspace with the same rules as one made in the dashboard: your plan's active dynamic codes ({facts.freeDynamicCodes} on Free), the per-minute limits, the destination check for phishing and malware (a flagged link is refused, and a new account's unusual link can wait for a safety check), webhooks and the audit log, which names the app. Over the limit, the tool answers with the API's `LIMIT_REACHED` error (`402`). `get_code_stats` returns totals and short breakdowns, never single scans or precise locations. For a code frozen over Free's limit it answers with `CODE_FROZEN` (`402`) until the workspace upgrades or keeps that code.
 
-The app keeps the sign-in until you take it away: **Settings → Authorized apps** lists it, and **Revoke** signs it out. Apps that register themselves this way always show the consent screen, marked as unverified, with the address they send you back to (such as `claude.ai` or `chatgpt.com`); only authorize the one you started from. The sign-in works only on the MCP server, for these four tools: the [REST API](/docs/developers/rest-api) refuses it (`403`), so the app can't delete codes, manage webhooks or use AI art.
+The app keeps the sign-in until you take it away: **Settings → Authorized apps** lists it, and **Revoke** signs it out. Apps that register themselves this way always show the consent screen, marked as unverified, with the address they send you back to (such as `claude.ai` or `chatgpt.com`); only authorize the one you started from. The sign-in works only on the MCP server, for these workspace tools: the [REST API](/docs/developers/rest-api) refuses it (`403`), so the app can't delete codes, manage webhooks or use AI art.
 
 An [API key](#use-an-api-key) on the connection works for these tools too, for its workspace.
 
@@ -269,7 +270,7 @@ The server follows the [MCP authorization spec](https://modelcontextprotocol.io/
 - **Protected resource metadata** (RFC 9728): `https://mcp.qrdx.dev/.well-known/oauth-protected-resource/mcp`, also at the root `/.well-known/oauth-protected-resource`. Its `resource` is the URL you connect to (`https://mcp.qrdx.dev/mcp`, or `https://qrdx.dev/api/mcp` and its own metadata at `https://qrdx.dev/.well-known/oauth-protected-resource/api/mcp`).
 - **Authorization server metadata** (RFC 8414): `https://qrdx.dev/.well-known/oauth-authorization-server`. Codes need PKCE with `S256`, a registered client's `resource` must be this server or the REST API (anything else is `invalid_target`), and every authorization response carries `iss` (RFC 9207). Tokens issued to registered clients work on the MCP server only.
 - **Dynamic client registration** (RFC 7591) at `https://qrdx.dev/api/oauth/register`, with no initial access token. Public clients send `token_endpoint_auth_method: "none"`; others get a client secret for `client_secret_basic` or `client_secret_post`. Redirect URIs are `https://`, or `http://` on `localhost`, `127.0.0.1` or `[::1]`, where any port matches at sign-in. Up to 5, of up to 512 characters each and 1,024 together, never on a QRdx host. Only `codes:read` and `codes:write` can be registered. A client nobody signs in with in a week is deleted; if your app keeps its registration, register again when the authorization endpoint answers `invalid_client`. Client ID metadata documents aren't supported yet.
-- **The challenge.** A call to one of the four tools without a usable token fails with HTTP `401` and `WWW-Authenticate: Bearer resource_metadata="…", scope="codes:read codes:write"` (plus `error="invalid_token"` when the token sent was refused), or `403` with `error="insufficient_scope"` for a token without those scopes, before the tool runs. Calls from ChatGPT (which put `openai/…` keys in the call's `_meta`) get a tool error with the same challenge in `_meta["mcp/www_authenticate"]` instead, and the four tools declare `securitySchemes` (oauth2) in their `_meta`; the others declare `noauth`.
+- **The challenge.** A call to one of the sign-in tools without a usable token fails with HTTP `401` and `WWW-Authenticate: Bearer resource_metadata="…", scope="codes:read codes:write"` (plus `error="invalid_token"` when the token sent was refused), or `403` with `error="insufficient_scope"` for a token without those scopes, before the tool runs. Calls from ChatGPT (which put `openai/…` keys in the call's `_meta`) get a tool error with the same challenge in `_meta["mcp/www_authenticate"]` instead, and the sign-in tools declare `securitySchemes` (oauth2) in their `_meta`; the others declare `noauth`.
 - Access tokens last an hour and refresh tokens 30 days, rotated on each use, as on the [REST API](/docs/developers/rest-api#get-an-access-token).
 
 ## Use an API key [#use-an-api-key]

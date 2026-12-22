@@ -25,6 +25,7 @@ curl https://api.qrdx.dev/v1/codes -H "Authorization: Bearer $QRDX_API_KEY"
 | `POST /v1/conversions` | `codes:write` | Attribute a sale or sign-up to the scan that led to it (Business). See [Tracking and conversions](/docs/tracking-and-conversions) |
 | `/v1/hooks` | `codes:read`, `codes:write` | Subscribe a URL to events, REST Hooks style, for Zapier, Make and n8n. See [Webhooks](/docs/webhooks) |
 | `GET /v1/themes`, `GET /v1/themes/{id}` | `themes:read` | Saved QR themes: the user's for an OAuth token, the workspace's for an API key |
+| `GET /v1/brand-kit` | `themes:read` | The workspace Brand Kit: approved colors, logos, fonts and frames, the design lock, and the minimum scan score |
 | `GET /v1/me` | `profile:read` | The id, name, email and avatar of the key's creator or the token's user |
 
 `codes:write` also allows everything `codes:read` does. An unknown path under `/v1` answers `404 NOT_FOUND` as JSON, with a `docs` link back to this list.
@@ -39,7 +40,7 @@ Three credentials open the API. Each decides which workspace a request acts on.
 | OAuth 2.0 access token | `Authorization: Bearer <token>` | The token user's own workspace | The [authorization code flow](#get-an-access-token) below |
 | Browser session | The sign-in cookie, on `https://qrdx.dev/api/v1` only | The workspace last opened in that browser | Signing in to QRdx; works for codes, conversions and hooks |
 
-The same endpoints answer at `https://api.qrdx.dev/v1` and `https://qrdx.dev/api/v1`. Browser-session requests use the second, since the sign-in cookie belongs to qrdx.dev, and a [self-hosted](/docs/self-hosting) instance serves the API at `/api/v1` on its own domain. Only the image, barcode, community, conversion and theme endpoints allow cross-origin requests from other websites, so a browser app can read a user's saved themes with their key in the `Authorization` header; everything else is meant for your server.
+The same endpoints answer at `https://api.qrdx.dev/v1` and `https://qrdx.dev/api/v1`. Browser-session requests use the second, since the sign-in cookie belongs to qrdx.dev, and a [self-hosted](/docs/self-hosting) instance serves the API at `/api/v1` on its own domain. Only the image, barcode, community, conversion, theme and Brand Kit endpoints allow cross-origin requests from other websites, so a browser app can read a user's saved themes with their key in the `Authorization` header; everything else is meant for your server.
 
 ### Scopes [#scopes]
 
@@ -48,7 +49,7 @@ API keys and OAuth apps share one set of scopes. A request outside its credentia
 | Scope | Allows |
 | --- | --- |
 | `profile:read` | Read the user's name, email and avatar: `GET /v1/me`, `GET /api/oauth/userinfo` |
-| `themes:read` | Read saved QR themes: `GET /v1/themes`, `GET /v1/themes/{id}` |
+| `themes:read` | Read saved QR themes and the workspace Brand Kit: `GET /v1/themes`, `GET /v1/themes/{id}`, `GET /v1/brand-kit` |
 | `codes:read` | Read dynamic codes, scan analytics, saved barcodes and hooks |
 | `codes:write` | Everything `codes:read` allows, plus creating, editing and deleting codes and barcodes, AI art, reporting conversions and managing hooks |
 

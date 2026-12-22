@@ -6,6 +6,7 @@ import {
   Chart as ChartNoAxesColumn,
   ProfileCircle as CircleUser,
   Code1 as CodeXml,
+  Colorfilter,
   FolderOpen,
   Speedometer as Gauge,
   Gift,
@@ -156,6 +157,12 @@ export function settingsNav(slug: string): AppNavGroup[] {
           label: "Team",
           icon: Users,
           keywords: ["members", "invite", "roles"],
+        },
+        {
+          href: workspaceHref(slug, "/settings/brand"),
+          label: "Brand Kit",
+          icon: Colorfilter,
+          keywords: ["brand", "colors", "logo", "lock", "scan score"],
         },
         {
           // Agency tools (Business): read-only access for clients

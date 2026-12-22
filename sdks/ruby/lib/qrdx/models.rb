@@ -142,6 +142,18 @@ module Qrdx
   # A saved theme. +style+ is its design, which +codes.create+ and +render+ take as it is.
   Theme = Model.define("id", "name", "style", "createdAt", "updatedAt")
 
+  # Approved swatches of a workspace Brand Kit.
+  BrandKitColors = Model.define("foreground", "background", "accent")
+
+  # One logo in a workspace Brand Kit library.
+  BrandKitLogo = Model.define("id", "name", "dataUrl")
+
+  # The workspace Brand Kit pipelines should stay inside.
+  BrandKit = Model.define(
+    "fonts", "frames", "defaultFrame", "lockDesign", "locked", "minScanScore", "scanScoreMode",
+    colors: BrandKitColors, logos: [BrandKitLogo]
+  )
+
   # How a saved barcode is drawn.
   BarcodeOptions = Model.define("foreground", "background", "showText", "barHeightMm", "quietZone", "scale", "rotation")
 

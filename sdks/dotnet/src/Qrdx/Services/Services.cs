@@ -174,6 +174,15 @@ public sealed class ThemesService
         var answer = await _api.SendAsync(ApiRequest.Get("/themes/" + Paths.Segment(id)), QrdxJsonContext.Default.DataEnvelopeTheme, cancellationToken).ConfigureAwait(false);
         return answer.Data;
     }
+
+    /// <summary>The workspace Brand Kit (<c>GET /brand-kit</c>).</summary>
+    /// <param name="cancellationToken">Stops the call.</param>
+    /// <returns>The Brand Kit.</returns>
+    public async Task<BrandKit> BrandKitAsync(CancellationToken cancellationToken = default)
+    {
+        var answer = await _api.SendAsync(ApiRequest.Get("/brand-kit"), QrdxJsonContext.Default.DataEnvelopeBrandKit, cancellationToken).ConfigureAwait(false);
+        return answer.Data;
+    }
 }
 
 /// <summary>Community frames, themes, collections, page templates and kits (<c>client.Community</c>). These calls never send your key.</summary>

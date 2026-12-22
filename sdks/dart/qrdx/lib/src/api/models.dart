@@ -837,6 +837,46 @@ class QrdxTheme extends QrdxModel {
   DateTime get updatedAt => _date('updatedAt')!;
 }
 
+/// The workspace Brand Kit (`GET /brand-kit`).
+class QrdxBrandKit extends QrdxModel {
+  /// A Brand Kit from its JSON.
+  QrdxBrandKit(super.json);
+
+  /// Approved colors.
+  Map<String, Object?> get colors =>
+      (json['colors'] as Map).cast<String, Object?>();
+
+  /// The logo library.
+  List<Map<String, Object?>> get logos => [
+        for (final item in json['logos']! as List)
+          (item as Map).cast<String, Object?>(),
+      ];
+
+  /// Approved fonts.
+  List<String> get fonts =>
+      [for (final item in json['fonts']! as List) item as String];
+
+  /// Approved frames.
+  List<String> get frames =>
+      [for (final item in json['frames']! as List) item as String];
+
+  /// The default CTA frame, if any.
+  String? get defaultFrame => _stringOrNull('defaultFrame');
+
+  /// Whether non-admins are locked to the kit.
+  bool get lockDesign => _bool('lockDesign');
+
+  /// Whether this credential's role is locked.
+  bool get locked => _bool('locked');
+
+  /// The minimum scan score, if one is set.
+  int? get minScanScore =>
+      json['minScanScore'] == null ? null : _int('minScanScore');
+
+  /// `block` or `warn`.
+  String get scanScoreMode => _string('scanScoreMode');
+}
+
 /// A saved barcode.
 class QrdxBarcode extends QrdxModel {
   /// A barcode from its JSON.

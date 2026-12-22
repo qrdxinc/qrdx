@@ -31,6 +31,7 @@ object Calls {
             "getProfile" to { it.me() },
             "listThemes" to { it.themes.list() },
             "getTheme" to { it.themes.get("theme_1") },
+            "getBrandKit" to { it.themes.brandKit() },
             "getBarcodeImage" to { it.barcodes.render(BarcodeRenderParams(BarcodeFormat.EAN13, "4006381333931")) },
             "createBarcodeImage" to { it.barcodes.renderPost(BarcodeRenderParams(BarcodeFormat.CODE128, "QRDX-2026")) },
             "listBarcodes" to { it.barcodes.list() },

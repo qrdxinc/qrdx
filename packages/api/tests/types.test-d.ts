@@ -5,6 +5,7 @@ import { describe, expectTypeOf, it } from "vitest";
 import {
   type APIError,
   type Barcode,
+  type BrandKit,
   type Code,
   type CodeStatus,
   type CodeSummary,
@@ -81,6 +82,9 @@ describe("method results", () => {
       WebhookEvent[]
     >();
     expectTypeOf(qrdx.themes.get).returns.resolves.toEqualTypeOf<Theme>();
+    expectTypeOf(
+      qrdx.themes.brandKit
+    ).returns.resolves.toEqualTypeOf<BrandKit>();
     expectTypeOf(qrdx.me).returns.resolves.toEqualTypeOf<Profile>();
     expectTypeOf(qrdx.render).returns.resolves.toEqualTypeOf<Image>();
     expectTypeOf(qrdx.barcodes.render).returns.resolves.toEqualTypeOf<Image>();

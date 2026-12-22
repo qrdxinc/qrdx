@@ -92,6 +92,7 @@ import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { SeeItOnButton } from "@/components/mockups/see-it-on";
 import { SignUpNudge, useSignUpNudge } from "@/components/sign-up-nudge";
 import { downloadLookProps } from "@/lib/analytics/download-look";
+import { guardExport } from "@/lib/brand-kit/export-guard";
 import { DEFAULT_QR_LOGO } from "@/lib/constants";
 import { FREE_DYNAMIC_CODES, FREE_HOSTED_PAGES } from "@/lib/free-plan-limits";
 import { editorMockupCode } from "@/lib/mockups/codes";
@@ -261,6 +262,7 @@ const CHECKERBOARD: React.CSSProperties = {
 
 export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
   const t = useTranslations("editor.actionBar.downloadDialog");
+  const tBrand = useTranslations("editor.brandKit");
   const { value, themeState } = useQREditorStore();
   // An AI art result over the preview is an image: PNG and Print PNG only.
   const shownArt = useShownArt();
@@ -513,8 +515,25 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
     ...downloadLookProps(themeState.styles),
   });
 
+  const brandCopy = {
+    locked: tBrand("locked"),
+    blocked: (score: number, min: number) =>
+      tBrand("scoreBlocked", { score, min }),
+    warn: (score: number, min: number) => tBrand("scoreWarn", { score, min }),
+  };
+
+  const allowExport = async () => {
+    const gate = await guardExport(themeState.styles, value, brandCopy);
+    if (!gate.ok) {
+      toast.error(gate.message ?? tBrand("locked"));
+      return false;
+    }
+    return true;
+  };
+
   const handleDownload = async () => {
     if (sizeError || gifRefusal) return;
+    if (!(await allowExport())) return;
     setIsDownloading(true);
     try {
       await downloadQRCode(qrProps, {
@@ -546,6 +565,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
     if (!layout) {
       return;
     }
+    if (!(await allowExport())) return;
     setIsDownloading(true);
     const printFilename = `qr-code-print-${printSize}${printUnit}.${printFormat}`;
     try {
@@ -606,6 +626,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
         : "";
   const handleThreeDDownload = async () => {
     if (threeDError) return;
+    if (!(await allowExport())) return;
     setIsDownloading(true);
     try {
       await downloadThreeD(printProps, threeDSettings, threeDName);
@@ -628,6 +649,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
   };
 
   const copySvg = async () => {
+    if (!(await allowExport())) return;
     try {
       await navigator.clipboard.writeText(await getSVGString(qrProps));
       setSvgCopied(true);

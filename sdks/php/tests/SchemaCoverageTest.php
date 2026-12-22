@@ -44,6 +44,7 @@ final class SchemaCoverageTest extends TestCase
             'PathAlias' => [Model\PathAlias::class, '#/components/schemas/PathAlias', []],
             'Profile' => [Model\Profile::class, '#/components/schemas/Profile', []],
             'Theme' => [Model\Theme::class, '#/components/schemas/Theme', []],
+            'BrandKit' => [Model\BrandKit::class, '#/components/schemas/BrandKit', []],
             'Conversion' => [Model\Conversion::class, '#/paths/~1conversions/post/responses/201/content/application~1json/schema', []],
             'Deleted' => [Model\Deleted::class, '#/paths/~1barcodes~1{id}/delete/responses/200/content/application~1json/schema/properties/data', []],
             'ScanAnalytics' => [Model\ScanAnalytics::class, $scans, []],

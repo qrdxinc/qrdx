@@ -1,5 +1,5 @@
 // A client for the QRdx REST API (https://api.qrdx.dev/v1, described by
-// apps/app/public/openapi.json): all 31 operations, with an API key or
+// apps/app/public/openapi.json): all 32 operations, with an API key or
 // OAuth token, retries on 429 and 5xx, typed models and typed errors.
 
 import 'dart:async';
@@ -357,6 +357,10 @@ class QrdxClient {
   /// One saved theme (`GET /themes/{themeId}`).
   Future<QrdxTheme> getTheme(String themeId) async =>
       QrdxTheme(_data(await _json('GET', '/themes/${_seg(themeId)}')));
+
+  /// The workspace Brand Kit (`GET /brand-kit`).
+  Future<QrdxBrandKit> getBrandKit() async =>
+      QrdxBrandKit(_data(await _json('GET', '/brand-kit')));
 
   // -------------------------------------------------------------- barcodes
 

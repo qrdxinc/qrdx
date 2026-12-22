@@ -294,6 +294,14 @@ export const CASES: Case[] = [
     },
   },
   {
+    operationId: "getBrandKit",
+    auth: "key",
+    run: (qrdx) => qrdx.themes.brandKit(),
+    check: (kit) => {
+      expect(kit).toEqual(exampleData("getBrandKit", 200));
+    },
+  },
+  {
     operationId: "getBarcodeImage",
     auth: "none",
     run: (qrdx) =>

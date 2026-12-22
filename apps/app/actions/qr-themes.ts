@@ -30,6 +30,7 @@ import type {
   SavedTheme,
   ThemeActionResult,
 } from "@/app/(app)/dashboard/themes/_lib/theme";
+import { assertDesignAllowed } from "@/lib/brand-kit/enforce";
 import { actionText } from "@/lib/i18n/action-locale";
 import { noteLimitUsage } from "@/lib/limit-notices";
 import { can } from "@/lib/permissions";
@@ -175,6 +176,7 @@ export async function createTheme(
   formData: {
     name: string;
     style: ThemeStyles;
+    scanScoreOverride?: boolean;
   },
   pageLocale?: string,
 ) {
@@ -200,6 +202,13 @@ export async function createTheme(
     if ((await countThemesInScope(personal)) >= limit) return limitReached();
 
     const { name, style } = validation.data;
+    const scope = await getActiveScope();
+    await assertDesignAllowed(
+      scope,
+      style,
+      "https://qrdx.dev",
+      formData.scanScoreOverride === true,
+    );
     const now = new Date();
     const [insertedTheme] = await db
       .insert(themeTable)
@@ -238,6 +247,7 @@ export async function updateTheme(formData: {
   id: string;
   name?: string;
   styles?: ThemeStyles;
+  scanScoreOverride?: boolean;
 }) {
   try {
     const scope = await getActiveScope();
@@ -265,7 +275,15 @@ export async function updateTheme(formData: {
       updatedAt: new Date(),
     };
     if (name) updateData.name = name;
-    if (styles) updateData.style = styles;
+    if (styles) {
+      await assertDesignAllowed(
+        scope,
+        styles,
+        "https://qrdx.dev",
+        formData.scanScoreOverride === true,
+      );
+      updateData.style = styles;
+    }
 
     const [updatedTheme] = await db
       .update(themeTable)

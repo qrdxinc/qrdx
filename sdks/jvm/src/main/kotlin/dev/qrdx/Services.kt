@@ -298,6 +298,9 @@ public class ThemesService internal constructor(
 
     public fun get(id: String): Theme =
         transport.data(ApiRequest("GET", listOf("themes", segment(id))), Theme.serializer())
+
+    public fun brandKit(): BrandKit =
+        transport.data(ApiRequest("GET", listOf("brand-kit")), BrandKit.serializer())
 }
 
 /** Barcodes: images from the public API, and saved barcodes: `client.barcodes()`. */

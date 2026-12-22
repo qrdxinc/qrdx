@@ -36,6 +36,20 @@ const routes = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/widget-routes/client", () => routes);
 vi.mock("@/actions/qr-themes", () => ({ getThemes: vi.fn() }));
+vi.mock("@/actions/brand-kit", () => ({
+  getWorkspaceBrandPolicy: async () => ({
+    colors: { foreground: [], background: [], accent: [] },
+    logos: [],
+    fonts: [],
+    frames: [],
+    defaultFrame: null,
+    lockDesign: false,
+    minScanScore: null,
+    scanScoreMode: "block",
+    locked: false,
+    canManage: false,
+  }),
+}));
 const toast = vi.hoisted(() =>
   Object.assign(vi.fn(), { error: vi.fn(), success: vi.fn() }),
 );
@@ -469,6 +483,7 @@ describe("the builder over the playground", () => {
       domainId: null,
       slug: null,
       style: MY_STYLE,
+      scanScoreOverride: false,
     });
     if (!result.ok) throw new Error("expected a code");
     bindCreatedCode(result.code, "u_alice");

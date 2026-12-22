@@ -30,6 +30,7 @@ from .types import (
     Barcode,
     BarcodeFormat,
     BarcodeImageType,
+    BrandKit,
     Code,
     CodeInput,
     CodeSummary,
@@ -417,6 +418,10 @@ class AsyncThemes(_Resource):
 
     async def get(self, theme_id: str) -> Theme:
         return await self._send(_api.get_theme(theme_id))
+
+    async def brand_kit(self) -> BrandKit:
+        """The workspace Brand Kit (``GET /brand-kit``)."""
+        return await self._send(_api.get_brand_kit())
 
 
 class AsyncBarcodes(_Resource):

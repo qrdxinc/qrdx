@@ -1,6 +1,6 @@
 # qrdx for Ruby
 
-The [QRdx](https://qrdx.dev) REST API for Ruby: dynamic QR codes, their scans and path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI QR art, and QR code and barcode images drawn by the API. It covers all 31 operations of the [API](https://qrdx.dev/docs/developers/rest-api), checks webhook signatures, and depends on nothing outside Ruby's standard library (`net/http`, `json`, `openssl`).
+The [QRdx](https://qrdx.dev) REST API for Ruby: dynamic QR codes, their scans and path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI QR art, and QR code and barcode images drawn by the API. It covers all 32 operations of the [API](https://qrdx.dev/docs/developers/rest-api), checks webhook signatures, and depends on nothing outside Ruby's standard library (`net/http`, `json`, `openssl`).
 
 ```bash
 gem install qrdx

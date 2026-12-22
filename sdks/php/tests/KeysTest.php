@@ -61,8 +61,8 @@ final class KeysTest extends TestCase
             $checked++;
         }
 
-        self::assertSame(25, $checked);
-        self::assertCount(25, $this->api->calls, 'Nothing was sent without a key');
+        self::assertSame(26, $checked);
+        self::assertCount(26, $this->api->calls, 'Nothing was sent without a key');
     }
 
     public function testRenderWithAnUploadedLogoSendsTheKey(): void

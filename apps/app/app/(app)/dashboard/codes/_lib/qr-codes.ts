@@ -44,6 +44,13 @@ import {
   normalizeAgeGate,
   parseAgeGate,
 } from "@/lib/age-gate/shared";
+import {
+  assertDesignAllowed,
+  assertScanScoreAllowed,
+  assertStyleAllowed,
+  loadBrandPolicy,
+} from "@/lib/brand-kit/enforce";
+import { withBrandKitDefaults } from "@/lib/brand-kit/rules";
 import { dynamicCodeLimit } from "@/lib/code-limit";
 import { snapshotCodeVersion } from "@/lib/code-versions";
 import {
@@ -1097,6 +1104,11 @@ export interface CreateCodesOptions {
    * already claimed the design for this workspace.
    */
   readyArtSlug?: string;
+  /**
+   * Warn-mode scan-score override: the caller confirmed a design below the
+   * workspace minimum. Ignored when the policy is block.
+   */
+  scanScoreOverride?: boolean;
 }
 
 export interface CreatedCodes {
@@ -1130,6 +1142,7 @@ export async function createCodesBatch(
     screenBudgetMs,
     via,
     readyArtSlug,
+    scanScoreOverride = false,
   }: CreateCodesOptions = {},
 ): Promise<CreatedCodes> {
   assertCan(scope, "content.write");
@@ -1311,6 +1324,7 @@ export async function createCodesBatch(
     const defaultStyle = todo.some(({ input }) => !input.style)
       ? (styleSchema.safeParse(await getDefaultThemeStyle(scope)).data ?? null)
       : null;
+    const brandPolicy = await loadBrandPolicy(scope);
     const now = new Date();
     const chosen = new Set<string>();
     let nextGenerated = 0;
@@ -1331,7 +1345,11 @@ export async function createCodesBatch(
         destinationUrl: input.destinationUrl,
         contentType: contentTypeForDestination(input.destinationUrl),
         title: input.title ?? null,
-        style: input.style ?? defaultStyle,
+        style: (() => {
+          const base = input.style ?? defaultStyle;
+          if (!base && !brandPolicy.defaultFrame) return null;
+          return withBrandKitDefaults(base ?? {}, brandPolicy);
+        })(),
         domainId: input.domainId ?? null,
         linkPreview: normalizeLinkPreview(input.linkPreview),
         ageGate: normalizeAgeGate(input.ageGate),
@@ -1341,6 +1359,37 @@ export async function createCodesBatch(
         updatedAt: now,
       };
     });
+    for (let i = 0; i < rows.length; i += 1) {
+      const row = rows[i];
+      if (!row) continue;
+      await assertStyleAllowed(scope, row.style);
+    }
+    // Score each distinct design once, against the longest destination that
+    // uses it (the denser payload). A 1,000-code batch stays inside the
+    // request budget; a single create still scores that one code.
+    if (brandPolicy.minScanScore !== null) {
+      const unique = new Map<string, { style: ThemeStyles; value: string }>();
+      for (let i = 0; i < rows.length; i += 1) {
+        const row = rows[i];
+        if (!row?.style) continue;
+        const key = JSON.stringify(row.style);
+        const prev = unique.get(key);
+        if (!prev || row.destinationUrl.length > prev.value.length) {
+          unique.set(key, { style: row.style, value: row.destinationUrl });
+        }
+      }
+      const scored = [...unique.values()];
+      for (let i = 0; i < scored.length; i += 1) {
+        const item = scored[i];
+        if (!item) continue;
+        await assertScanScoreAllowed(
+          brandPolicy,
+          item.value,
+          item.style,
+          scanScoreOverride,
+        );
+      }
+    }
     const holds: HoldRequest[] = [];
     const screened = await screenNewCodes(scope, rows, {
       budgetMs: screenBudgetMs,
@@ -1473,6 +1522,7 @@ export async function updateCode(
   scope: ActiveScope,
   id: string,
   patch: UpdateCodeInput,
+  scanScoreOverride = false,
 ): Promise<QrCodeView> {
   assertCan(scope, "content.write");
   const current = await findCodeRow(scope, id);
@@ -1499,7 +1549,23 @@ export async function updateCode(
     }
   }
   if (patch.title !== undefined) values.title = patch.title;
-  if (patch.style !== undefined) values.style = patch.style;
+  if (patch.style !== undefined) {
+    await assertDesignAllowed(
+      scope,
+      patch.style,
+      patch.destinationUrl ?? current.destinationUrl,
+      scanScoreOverride,
+    );
+    values.style = patch.style;
+  } else if (patch.destinationUrl !== undefined && current.style) {
+    const policy = await loadBrandPolicy(scope);
+    await assertScanScoreAllowed(
+      policy,
+      patch.destinationUrl,
+      current.style,
+      scanScoreOverride,
+    );
+  }
   if (patch.linkPreview !== undefined) {
     values.linkPreview = normalizeLinkPreview(patch.linkPreview);
   }

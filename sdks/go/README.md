@@ -1,6 +1,6 @@
 # qrdx.dev/go
 
-The [QRdx](https://qrdx.dev) REST API for Go: dynamic QR codes, their scans and path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI QR art, and QR code and barcode images drawn by the API. It covers all 31 operations of the [API](https://qrdx.dev/docs/developers/rest-api), checks webhook signatures, and uses only the standard library.
+The [QRdx](https://qrdx.dev) REST API for Go: dynamic QR codes, their scans and path aliases, conversions, REST hooks, saved themes and barcodes, the community library, AI QR art, and QR code and barcode images drawn by the API. It covers all 32 operations of the [API](https://qrdx.dev/docs/developers/rest-api), checks webhook signatures, and uses only the standard library.
 
 ```bash
 go get qrdx.dev/go

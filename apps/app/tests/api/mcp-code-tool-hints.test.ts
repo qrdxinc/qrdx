@@ -48,5 +48,9 @@ describe("dynamic-code tool annotations", () => {
       readOnlyHint: true,
       openWorldHint: false,
     });
+    expect(tools.get_brand_kit).toMatchObject({
+      readOnlyHint: true,
+      openWorldHint: false,
+    });
   });
 });

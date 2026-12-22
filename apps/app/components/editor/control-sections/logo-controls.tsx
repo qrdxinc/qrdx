@@ -9,6 +9,7 @@ import { ArrowRight2, Category, GalleryAdd, Trash } from "iconsax-reactjs";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import * as React from "react";
+import { useBrandPolicy } from "@/components/brand-kit/brand-kit-provider";
 import type { BrandLogoPick } from "@/components/editor/brand-logos/brand-logo-gallery";
 import ControlSection from "@/components/editor/control-section";
 import { BRAND_LOGO_COUNT } from "@/lib/brand-logos/catalog.generated";
@@ -209,6 +210,39 @@ export function LogoControls({
   );
 }
 
+function WorkspaceLogoPicks({
+  logos,
+  onPick,
+}: {
+  logos: { id: string; name: string; dataUrl: string }[];
+  onPick: (dataUrl: string) => void;
+}) {
+  const t = useTranslations("editor.controlSections.logoControls");
+  if (logos.length === 0) return null;
+  return (
+    <div>
+      <OptionGroupLabel>{t("workspaceLogos")}</OptionGroupLabel>
+      <div className="flex flex-wrap gap-2">
+        {logos.map((logo) => (
+          <button
+            aria-label={t("useWorkspaceLogo", { name: logo.name })}
+            className="grid size-12 place-items-center overflow-hidden rounded-md border bg-white p-1"
+            key={logo.id}
+            onClick={() => onPick(logo.dataUrl)}
+            type="button"
+          >
+            <img
+              alt={logo.name}
+              className="max-h-full max-w-full object-contain"
+              src={logo.dataUrl}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Everything the Logo section holds: the switch, quick icons, brand logos,
  * and the logo shown with Upload, Replace and Remove. The Logo section, the
@@ -226,6 +260,7 @@ export function LogoSourceControls({
   brands: BrandLogos;
 }) {
   const t = useTranslations("editor.controlSections.logoControls");
+  const policy = useBrandPolicy();
   const switchId = React.useId();
   const showLogo = style.showLogo ?? false;
   const iconName = logoIconName(style.customLogo);
@@ -235,6 +270,7 @@ export function LogoSourceControls({
     brandName && showLogo
       ? brandName
       : t("brandCount", { count: BRAND_LOGO_COUNT });
+  const kitLogosOnly = policy.locked && policy.logos.length > 0;
   const handleClearLogo = () => {
     onStyleChange({ ...style, customLogo: undefined });
     upload.clear();
@@ -260,35 +296,46 @@ export function LogoSourceControls({
         />
       </div>
 
-      <div>
-        <OptionGroupLabel>{t("quickIcons")}</OptionGroupLabel>
-        <LogoPresets
-          active={showLogo}
-          logo={style.customLogo}
-          onPick={(logo) =>
-            onStyleChange({ ...style, customLogo: logo, showLogo: true })
-          }
-          onUpload={upload.choose}
-        />
-      </div>
+      <WorkspaceLogoPicks
+        logos={policy.logos}
+        onPick={(dataUrl) =>
+          onStyleChange({ ...style, customLogo: dataUrl, showLogo: true })
+        }
+      />
 
-      <div>
-        <OptionGroupLabel>{t("brandLogos")}</OptionGroupLabel>
-        <Button
-          aria-haspopup="dialog"
-          aria-label={t("brandLogosBrandbuttonlabel", { brandButtonLabel })}
-          className="w-full max-w-[17.5rem] justify-start"
-          onClick={brands.open}
-          type="button"
-          variant="outline"
-        >
-          <Category />
-          <span className="min-w-0 flex-1 truncate text-start">
-            {brandButtonLabel}
-          </span>
-          <ArrowRight2 className="text-muted-foreground rtl:-scale-x-100" />
-        </Button>
-      </div>
+      {!kitLogosOnly && (
+        <div>
+          <OptionGroupLabel>{t("quickIcons")}</OptionGroupLabel>
+          <LogoPresets
+            active={showLogo}
+            logo={style.customLogo}
+            onPick={(logo) =>
+              onStyleChange({ ...style, customLogo: logo, showLogo: true })
+            }
+            onUpload={upload.choose}
+          />
+        </div>
+      )}
+
+      {!kitLogosOnly && (
+        <div>
+          <OptionGroupLabel>{t("brandLogos")}</OptionGroupLabel>
+          <Button
+            aria-haspopup="dialog"
+            aria-label={t("brandLogosBrandbuttonlabel", { brandButtonLabel })}
+            className="w-full max-w-[17.5rem] justify-start"
+            onClick={brands.open}
+            type="button"
+            variant="outline"
+          >
+            <Category />
+            <span className="min-w-0 flex-1 truncate text-start">
+              {brandButtonLabel}
+            </span>
+            <ArrowRight2 className="text-muted-foreground rtl:-scale-x-100" />
+          </Button>
+        </div>
+      )}
 
       {showLogo && (
         <div className="flex items-center gap-3">
@@ -314,17 +361,19 @@ export function LogoSourceControls({
               })}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button
-                onClick={upload.choose}
-                size="sm"
-                type="button"
-                variant="outline"
-              >
-                <GalleryAdd />
-                {style.customLogo && !iconName && !brandName
-                  ? t("replace")
-                  : t("uploadYourLogo")}
-              </Button>
+              {!kitLogosOnly && (
+                <Button
+                  onClick={upload.choose}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  <GalleryAdd />
+                  {style.customLogo && !iconName && !brandName
+                    ? t("replace")
+                    : t("uploadYourLogo")}
+                </Button>
+              )}
               {style.customLogo && (
                 <Button
                   onClick={handleClearLogo}

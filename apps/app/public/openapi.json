@@ -3285,6 +3285,84 @@
         }
       }
     },
+    "/brand-kit": {
+      "get": {
+        "operationId": "getBrandKit",
+        "summary": "Get the Brand Kit",
+        "tags": ["Themes"],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "oauth2": ["themes:read"]
+          }
+        ],
+        "description": "The workspace Brand Kit: approved colors, logos, fonts and frames, the default CTA frame, the design lock, and the minimum scan score.\n\nUse it before creating or updating codes so automated pipelines stay on-brand. An API key reads its workspace; an OAuth token reads the person's own workspace. An empty kit means no restrictions.\n\n**Scope:** `themes:read`, for API keys and OAuth tokens alike.",
+        "responses": {
+          "200": {
+            "description": "The Brand Kit",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BrandKit"
+                    }
+                  },
+                  "required": ["data"]
+                },
+                "examples": {
+                  "brandKit": {
+                    "value": {
+                      "data": {
+                        "colors": {
+                          "foreground": ["#000000"],
+                          "background": ["#ffffff"],
+                          "accent": ["#111111"]
+                        },
+                        "logos": [],
+                        "fonts": ["sans"],
+                        "frames": ["banner-bottom"],
+                        "defaultFrame": "banner-bottom",
+                        "lockDesign": true,
+                        "locked": true,
+                        "minScanScore": 85,
+                        "scanScoreMode": "block"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401_Unauthorized_InvalidToken_OAuth"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403_InsufficientScope_ThemesRead_OAuth"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429_RateLimited_OAuth"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500_InternalError_OAuth"
+          }
+        }
+      }
+    },
     "/themes": {
       "get": {
         "operationId": "listThemes",
@@ -6819,6 +6897,101 @@
           "rotation"
         ],
         "description": "How a barcode is drawn, every field filled in"
+      },
+      "BrandKit": {
+        "type": "object",
+        "properties": {
+          "colors": {
+            "type": "object",
+            "properties": {
+              "foreground": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "background": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "accent": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": ["foreground", "background", "accent"]
+          },
+          "logos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "dataUrl": {
+                  "type": "string"
+                }
+              },
+              "required": ["id", "name", "dataUrl"]
+            }
+          },
+          "fonts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "frames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "defaultFrame": {
+            "type": ["string", "null"]
+          },
+          "lockDesign": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "minScanScore": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scanScoreMode": {
+            "type": "string",
+            "enum": ["block", "warn"]
+          }
+        },
+        "required": [
+          "colors",
+          "logos",
+          "fonts",
+          "frames",
+          "defaultFrame",
+          "lockDesign",
+          "locked",
+          "minScanScore",
+          "scanScoreMode"
+        ]
       },
       "Code": {
         "type": "object",

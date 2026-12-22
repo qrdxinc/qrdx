@@ -24,6 +24,7 @@ import { useState } from "react";
 import { markSpotlightSeen } from "@/actions/spotlights";
 import { storedStyleDefaults } from "@/config/qr";
 import { downloadLookProps } from "@/lib/analytics/download-look";
+import { guardExport } from "@/lib/brand-kit/export-guard";
 import { DEFAULT_QR_LOGO } from "@/lib/constants";
 import { styleEngineOptions } from "@/lib/qr-design/engine-options";
 import { soundEvent } from "@/lib/sound/emit";
@@ -193,9 +194,19 @@ export function CodeDownloadButtons({
   const t = useTranslations("app.dashboard.codes.codeQr");
   const [pending, setPending] = useState<CodeImageFormat | null>(null);
 
+  const tBrand = useTranslations("editor.brandKit");
   const download = async (format: CodeImageFormat) => {
     setPending(format);
     try {
+      const gate = await guardExport(code.style, code.shortLink, {
+        locked: tBrand("locked"),
+        blocked: (score, min) => tBrand("scoreBlocked", { score, min }),
+        warn: (score, min) => tBrand("scoreWarn", { score, min }),
+      });
+      if (!gate.ok) {
+        toast.error(gate.message ?? tBrand("locked"));
+        return;
+      }
       await downloadCodeQr(code, format);
     } catch (error) {
       // Trying again can't help a GIF the palette would break: say why

@@ -29,7 +29,7 @@ class OperationsTest {
     @Test
     fun theTableCoversEveryOperation() {
         val ids = Spec.operations.map { it.id }
-        assertEquals(31, ids.size, "openapi.json has ${ids.size} operations")
+        assertEquals(32, ids.size, "openapi.json has ${ids.size} operations")
         assertEquals(ids.toSet(), Calls.operations.keys)
     }
 

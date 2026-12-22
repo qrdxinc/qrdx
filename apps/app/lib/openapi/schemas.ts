@@ -731,6 +731,32 @@ export const themeSchema = named(
 export const themeResponseSchema = z.object({ data: themeSchema });
 export const themeListResponseSchema = z.object({ data: z.array(themeSchema) });
 
+export const brandKitSchema = named(
+  "BrandKit",
+  z.object({
+    colors: z.object({
+      foreground: z.array(z.string()),
+      background: z.array(z.string()),
+      accent: z.array(z.string()),
+    }),
+    logos: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        dataUrl: z.string(),
+      }),
+    ),
+    fonts: z.array(z.string()),
+    frames: z.array(z.string()),
+    defaultFrame: z.string().nullable(),
+    lockDesign: z.boolean(),
+    locked: z.boolean(),
+    minScanScore: z.number().int().nullable(),
+    scanScoreMode: z.enum(["block", "warn"]),
+  }),
+);
+export const brandKitResponseSchema = z.object({ data: brandKitSchema });
+
 // ─── Community (read-only) ───────────────────────────────────────────────────
 
 const communityCreatorSchema = z.object({

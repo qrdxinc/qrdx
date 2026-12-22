@@ -32,6 +32,7 @@ const MATRIX: Record<
   "webhooks.manage": [true, true, false, false, false],
   "auditLog.view": [true, true, false, false, false],
   "themes.manage": [true, true, false, false, false],
+  "brandKit.manage": [true, true, false, false, false],
   "apiKeys.create": [true, true, true, false, false],
   "apiKeys.manageAll": [true, true, false, false, false],
   "oauthApps.manage": [true, false, false, false, false],

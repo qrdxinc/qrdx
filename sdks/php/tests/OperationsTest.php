@@ -58,6 +58,7 @@ final class OperationsTest extends TestCase
             'getProfile' => [static fn(Client $c) => $c->me()],
             'listThemes' => [static fn(Client $c) => $c->themes->list()],
             'getTheme' => [static fn(Client $c) => $c->themes->get('cm5theme0brand0blue00001')],
+            'getBrandKit' => [static fn(Client $c) => $c->themes->brandKit()],
             'getBarcodeImage' => [static fn(Client $c) => $c->barcodes->render('ean13', '590123412345', type: 'png', scale: 3, text: false, rotate: 90)],
             'createBarcodeImage' => [static fn(Client $c) => $c->barcodes->render('gs1-128', '(01)09501101530003(17)261231(10)AB-123', type: 'png', scale: 3, method: 'POST')],
             'listBarcodes' => [static fn(Client $c) => $c->barcodes->list(status: 'active', format: 'ean13', limit: 20)],
@@ -89,7 +90,7 @@ final class OperationsTest extends TestCase
         $covered = array_keys(self::operations());
         sort($covered);
 
-        self::assertCount(31, $documented, 'The document should have 31 operations');
+        self::assertCount(32, $documented, 'The document should have 32 operations');
         self::assertSame($documented, $covered);
     }
 

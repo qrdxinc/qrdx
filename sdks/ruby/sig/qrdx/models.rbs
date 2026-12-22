@@ -645,6 +645,63 @@ module Qrdx
     attr_reader updated_at: String
   end
 
+  class BrandKitColors < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> BrandKitColors
+    def self.new: (foreground: Array[String], background: Array[String], accent: Array[String], ?raw: Hash[String, untyped]?) -> BrandKitColors
+    def initialize: (foreground: Array[String], background: Array[String], accent: Array[String], ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> BrandKitColors
+
+    attr_reader foreground: Array[String]
+    attr_reader background: Array[String]
+    attr_reader accent: Array[String]
+  end
+
+  class BrandKitLogo < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> BrandKitLogo
+    def self.new: (id: String, name: String, data_url: String, ?raw: Hash[String, untyped]?) -> BrandKitLogo
+    def initialize: (id: String, name: String, data_url: String, ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> BrandKitLogo
+
+    attr_reader id: String
+    attr_reader name: String
+    attr_reader data_url: String
+  end
+
+  class BrandKit < Data
+    include Model
+    extend Model::ClassMethods
+
+    FIELDS: Hash[Symbol, String]
+    TYPES: Hash[Symbol, untyped]
+
+    def self.from_api: (Hash[String, untyped] hash) -> BrandKit
+    def self.new: (fonts: Array[String], frames: Array[String], default_frame: String?, lock_design: bool, locked: bool, min_scan_score: Integer?, scan_score_mode: String, colors: BrandKitColors, logos: Array[BrandKitLogo], ?raw: Hash[String, untyped]?) -> BrandKit
+    def initialize: (fonts: Array[String], frames: Array[String], default_frame: String?, lock_design: bool, locked: bool, min_scan_score: Integer?, scan_score_mode: String, colors: BrandKitColors, logos: Array[BrandKitLogo], ?raw: Hash[String, untyped]?) -> void
+    def with: (**untyped changes) -> BrandKit
+
+    attr_reader fonts: Array[String]
+    attr_reader frames: Array[String]
+    attr_reader default_frame: String?
+    attr_reader lock_design: bool
+    attr_reader locked: bool
+    attr_reader min_scan_score: Integer?
+    attr_reader scan_score_mode: String
+    attr_reader colors: BrandKitColors
+    attr_reader logos: Array[BrandKitLogo]
+  end
+
   class BarcodeOptions < Data
     include Model
     extend Model::ClassMethods

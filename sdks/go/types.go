@@ -559,6 +559,33 @@ type Theme struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 }
 
+// BrandKitColors are the approved swatches of a workspace Brand Kit.
+type BrandKitColors struct {
+	Foreground []string `json:"foreground"`
+	Background []string `json:"background"`
+	Accent     []string `json:"accent"`
+}
+
+// BrandKitLogo is one logo in a workspace Brand Kit library.
+type BrandKitLogo struct {
+	ID      string `json:"id"`
+	Name    string `json:"name"`
+	DataURL string `json:"dataUrl"`
+}
+
+// BrandKit is the workspace Brand Kit pipelines should stay inside.
+type BrandKit struct {
+	Colors        BrandKitColors `json:"colors"`
+	Logos         []BrandKitLogo `json:"logos"`
+	Fonts         []string       `json:"fonts"`
+	Frames        []string       `json:"frames"`
+	DefaultFrame  *string        `json:"defaultFrame"`
+	LockDesign    bool           `json:"lockDesign"`
+	Locked        bool           `json:"locked"`
+	MinScanScore  *int           `json:"minScanScore"`
+	ScanScoreMode string         `json:"scanScoreMode"`
+}
+
 // CommunityItemType is a kind of community item.
 type CommunityItemType string
 

@@ -53,7 +53,7 @@ Every method takes request options as its last argument: `signal` (an `AbortSign
 | `qrdx.aliases` | `list`, `add`, `delete` |
 | `qrdx.conversions` | `create` |
 | `qrdx.hooks` | `list`, `create`, `get`, `delete`, `samples` |
-| `qrdx.themes` | `list`, `get` |
+| `qrdx.themes` | `list`, `get`, `brandKit` |
 | `qrdx.barcodes` | `render` (no key), `list`, `iterate`, `create`, `get`, `update`, `delete`, `image` |
 | `qrdx.community` | `list`, `iterate`, `get` (no key) |
 | `qrdx.art` | `create`, `createPng` |

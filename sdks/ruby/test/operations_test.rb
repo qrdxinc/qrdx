@@ -7,10 +7,10 @@ require_relative "test_helper"
 class OperationsTest < Minitest::Test
   include QrdxTest
 
-  def test_the_document_has_31_operations_and_each_has_a_call
+  def test_the_document_has_32_operations_and_each_has_a_call
     ids = MockAPI.operations.map(&:id)
 
-    assert_equal 31, ids.size
+    assert_equal 32, ids.size
     assert_equal ids.sort, CALLS.keys.sort
   end
 

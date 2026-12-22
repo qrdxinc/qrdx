@@ -5,6 +5,7 @@
 // Errors are told apart by QRdx's typed error codes, not keyword matching.
 
 import type { QrCodeView } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
+import { guardExport } from "@/lib/brand-kit/export-guard";
 import type { QRStyle } from "@/types/theme";
 import type { BuilderFields } from "./types";
 import {
@@ -26,6 +27,7 @@ export interface BuilderServices {
     domainId: string | null;
     slug: string | null;
     style?: QRStyle;
+    scanScoreOverride?: boolean;
   }) => Promise<ActionResult<QrCodeView>>;
   updateCode: (input: {
     id: string;
@@ -34,6 +36,7 @@ export interface BuilderServices {
     domainId?: string | null;
     slug?: string;
     style?: QRStyle;
+    scanScoreOverride?: boolean;
   }) => Promise<ActionResult<QrCodeView>>;
   moveCodes: (input: {
     ids: string[];
@@ -116,6 +119,19 @@ export async function submitCreate(
   }
   const fitted = fields.style ? fitStyleForSave(fields.style) : null;
   const slug = fields.slug.trim();
+  const gate = await guardExport(fitted?.style ?? null, destination.url, {
+    locked: "This design is outside the workspace Brand Kit.",
+    blocked: (score, min) =>
+      `This design's scan score is ${score}. The workspace requires at least ${min}.`,
+    warn: (score, min) =>
+      `This design's scan score is ${score}, below the workspace minimum of ${min}. Save anyway?`,
+  });
+  if (!gate.ok) {
+    return failed({
+      code: "VALIDATION_ERROR",
+      message: gate.message ?? "This design can't be saved.",
+    });
+  }
   const result = await safely(() =>
     services.createCode({
       destinationUrl: destination.url,
@@ -124,6 +140,7 @@ export async function submitCreate(
       slug: slug || null,
       // Untouched: the server applies the workspace's default theme.
       ...(fitted && { style: fitted.style }),
+      scanScoreOverride: gate.override,
     }),
   );
   if (!result.success) return failed(result.error);
@@ -166,6 +183,27 @@ export async function submitUpdate(
     const fitted = fitStyleForSave(fields.style);
     patch.style = fitted.style;
     styleTrimmed = fitted.trimmed;
+  }
+
+  if (patch.style) {
+    const gate = await guardExport(
+      patch.style,
+      patch.destinationUrl ?? code.destinationUrl,
+      {
+        locked: "This design is outside the workspace Brand Kit.",
+        blocked: (score, min) =>
+          `This design's scan score is ${score}. The workspace requires at least ${min}.`,
+        warn: (score, min) =>
+          `This design's scan score is ${score}, below the workspace minimum of ${min}. Save anyway?`,
+      },
+    );
+    if (!gate.ok) {
+      return failed({
+        code: "VALIDATION_ERROR",
+        message: gate.message ?? "This design can't be saved.",
+      });
+    }
+    patch.scanScoreOverride = gate.override;
   }
 
   let saved = code;

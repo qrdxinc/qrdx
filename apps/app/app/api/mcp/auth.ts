@@ -38,6 +38,7 @@ export const SIGN_IN_MCP_TOOLS = [
   // Held until the MCP listing review clears (./held.ts).
   ...(CHECK_CODE_HEALTH_LISTED ? (["check_code_health"] as const) : []),
   "update_code_destination",
+  "get_brand_kit",
 ] as const;
 export type SignInMcpTool = (typeof SIGN_IN_MCP_TOOLS)[number];
 

@@ -412,6 +412,62 @@ export const qrPreset = pgTable(
   ]
 );
 
+/** Approved swatches of a workspace Brand Kit. Hex colors, lowercase. */
+export interface WorkspaceBrandKitColors {
+  foreground: string[];
+  background: string[];
+  accent: string[];
+}
+
+/** One logo in a workspace Brand Kit library. */
+export interface WorkspaceBrandKitLogo {
+  id: string;
+  name: string;
+  /** Image data URL (PNG, JPEG, WebP or SVG). */
+  dataUrl: string;
+}
+
+export const SCAN_SCORE_MODES = ["block", "warn"] as const;
+export type ScanScoreMode = (typeof SCAN_SCORE_MODES)[number];
+
+/**
+ * A workspace Brand Kit: approved colors, logos, fonts and frames, plus
+ * design lock and minimum scan-score policy. One row per workspace.
+ * Missing table: the app treats the kit as empty (no lock, no threshold).
+ */
+export const workspaceBrandKit = pgTable(
+  "workspace_brand_kit",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    colors: json("colors").$type<WorkspaceBrandKitColors>(),
+    logos: json("logos").$type<WorkspaceBrandKitLogo[]>(),
+    fonts: json("fonts").$type<string[]>(),
+    frames: json("frames").$type<string[]>(),
+    defaultFrame: text("default_frame"),
+    lockDesign: boolean("lock_design").notNull().default(false),
+    minScanScore: integer("min_scan_score"),
+    scanScoreMode: text("scan_score_mode", { enum: SCAN_SCORE_MODES })
+      .notNull()
+      .default("block"),
+    updatedBy: text("updated_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    uniqueIndex("workspace_brand_kit_organization_id_unique").on(
+      table.organizationId
+    ),
+  ]
+);
+
 export const aiUsage = pgTable(
   "ai_usage",
   {
@@ -2643,6 +2699,7 @@ export const organizationRelations = relations(organization, ({ many }) => ({
   qrCodes: many(qrCode),
   customDomains: many(customDomain),
   brandKits: many(brandKit),
+  workspaceBrandKit: many(workspaceBrandKit),
   qrPresets: many(qrPreset),
   landingPages: many(landingPage),
   folders: many(folder),
@@ -2720,6 +2777,20 @@ export const brandKitRelations = relations(brandKit, ({ one }) => ({
     references: [organization.id],
   }),
 }));
+
+export const workspaceBrandKitRelations = relations(
+  workspaceBrandKit,
+  ({ one }) => ({
+    organization: one(organization, {
+      fields: [workspaceBrandKit.organizationId],
+      references: [organization.id],
+    }),
+    updatedByUser: one(user, {
+      fields: [workspaceBrandKit.updatedBy],
+      references: [user.id],
+    }),
+  })
+);
 
 export const landingPageRelations = relations(landingPage, ({ one, many }) => ({
   user: one(user, { fields: [landingPage.userId], references: [user.id] }),

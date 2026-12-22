@@ -1,4 +1,4 @@
-// `new Qrdx()`: the QRdx REST API's 30 operations, grouped by the API's tags.
+// `new Qrdx()`: the QRdx REST API's 32 operations, grouped by the API's tags.
 // Method names follow the Python client (sdks/python), in camelCase.
 import {
   type Call,
@@ -13,6 +13,7 @@ import type {
   ArtResult,
   Barcode,
   BarcodeImageParams,
+  BrandKit,
   Code,
   CodeSummary,
   CommunityItem,
@@ -561,6 +562,14 @@ export class Themes extends Resource {
   get(themeId: string, options?: RequestOptions): Promise<Theme> {
     return this.send(
       () => ({ method: "GET", path: `/themes/${id(themeId)}`, read: "data" }),
+      options
+    );
+  }
+
+  /** The workspace Brand Kit (`GET /brand-kit`). */
+  brandKit(options?: RequestOptions): Promise<BrandKit> {
+    return this.send(
+      () => ({ method: "GET", path: "/brand-kit", read: "data" }),
       options
     );
   }

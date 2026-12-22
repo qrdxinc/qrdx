@@ -37,6 +37,7 @@ module QrdxTest
     "getProfile" => [Qrdx::Profile, lambda(&:me)],
     "listThemes" => [Array, ->(c) { c.themes.list }],
     "getTheme" => [Qrdx::Theme, ->(c) { c.themes.get("th_1") }],
+    "getBrandKit" => [Qrdx::BrandKit, ->(c) { c.themes.brand_kit }],
     "getBarcodeImage" => [Qrdx::Image, ->(c) { c.barcodes.render(format: "ean13", data: "4006381333931") }],
     "createBarcodeImage" => [
       Qrdx::Image,

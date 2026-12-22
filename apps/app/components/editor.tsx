@@ -15,6 +15,7 @@ import {
   useTrackEditorOpened,
   useTrackQrGenerated,
 } from "@/lib/analytics/react";
+import { allowBrandStyle } from "@/lib/brand-kit/guard-style";
 import { takeStudioFrame } from "@/lib/frame-studio/handoff";
 import { DialogActionsProvider } from "@/lib/hooks/use-dialog-actions";
 import { useMounted } from "@/lib/hooks/use-mounted";
@@ -25,6 +26,7 @@ import {
 import { useQREditorStore } from "@/store/editor-store";
 import type { ThemeStyles } from "@/types/theme";
 import type { Theme } from "@/types/theme-row";
+import { useBrandPolicy } from "./brand-kit/brand-kit-provider";
 import { PlaygroundCodeBuilder } from "./code-builder/playground-host";
 import { ActionBar, MobileActionBar } from "./editor/action-bar";
 import { AIWorkingGlow } from "./editor/ai/ai-working-glow";
@@ -113,6 +115,8 @@ function TrackQrGenerated() {
 
 const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   const t = useTranslations("editor.editor");
+  const tBrand = useTranslations("editor.brandKit");
+  const brandPolicy = useBrandPolicy();
   useTrackEditorOpened("playground");
   const isMobile = useIsMobile();
   const communityOpen = useCommunitySheetStore((state) => state.open);
@@ -144,9 +148,11 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
   const handleStyleChange = React.useCallback(
     (newStyles: Partial<ThemeStyles>) => {
       const prev = useQREditorStore.getState().themeState;
+      const next = { ...prev.styles, ...newStyles };
+      if (!allowBrandStyle(next, brandPolicy, tBrand("locked"))) return;
       setThemeState({ ...prev, styles: newStyles });
     },
-    [setThemeState],
+    [brandPolicy, setThemeState, tBrand],
   );
 
   useEffect(() => {

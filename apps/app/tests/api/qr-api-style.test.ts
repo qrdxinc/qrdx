@@ -49,6 +49,11 @@ vi.mock("next/cache", () => ({
   revalidatePath: () => {},
 }));
 vi.mock("@/lib/shared", () => ({ logError: () => {} }));
+vi.mock("@/lib/brand-kit/enforce", () => ({
+  assertDesignAllowed: async () => {},
+  assertStyleAllowed: async () => {},
+  loadBrandPolicy: async () => ({}),
+}));
 
 const { untrustedText, parseCommunityItemId } = await import(
   "@/lib/community/api"

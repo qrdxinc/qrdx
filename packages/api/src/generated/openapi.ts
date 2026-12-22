@@ -471,6 +471,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/brand-kit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the Brand Kit
+         * @description The workspace Brand Kit: approved colors, logos, fonts and frames, the default CTA frame, the design lock, and the minimum scan score.
+         *
+         *     Use it before creating or updating codes so automated pipelines stay on-brand. An API key reads its workspace; an OAuth token reads the person's own workspace. An empty kit means no restrictions.
+         *
+         *     **Scope:** `themes:read`, for API keys and OAuth tokens alike.
+         */
+        get: operations["getBrandKit"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/themes": {
         parameters: {
             query?: never;
@@ -813,6 +837,26 @@ export interface components {
             scale: number;
             /** @description Clockwise rotation in degrees */
             rotation: 0 | 90 | 180 | 270;
+        };
+        BrandKit: {
+            colors: {
+                foreground: string[];
+                background: string[];
+                accent: string[];
+            };
+            logos: {
+                id: string;
+                name: string;
+                dataUrl: string;
+            }[];
+            fonts: string[];
+            frames: string[];
+            defaultFrame: string | null;
+            lockDesign: boolean;
+            locked: boolean;
+            minScanScore: number | null;
+            /** @enum {string} */
+            scanScoreMode: "block" | "warn";
         };
         /** @description A dynamic QR code */
         Code: {
@@ -3628,6 +3672,35 @@ export interface operations {
             };
             401: components["responses"]["Error401_Unauthorized_InvalidToken_OAuth"];
             403: components["responses"]["Error403_InsufficientScope_ProfileRead_OAuth"];
+            429: components["responses"]["Error429_RateLimited_OAuth"];
+            500: components["responses"]["Error500_InternalError_OAuth"];
+        };
+    };
+    getBrandKit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The Brand Kit */
+            200: {
+                headers: {
+                    "X-RateLimit-Limit": components["headers"]["X-RateLimit-Limit"];
+                    "X-RateLimit-Remaining": components["headers"]["X-RateLimit-Remaining"];
+                    "X-RateLimit-Reset": components["headers"]["X-RateLimit-Reset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BrandKit"];
+                    };
+                };
+            };
+            401: components["responses"]["Error401_Unauthorized_InvalidToken_OAuth"];
+            403: components["responses"]["Error403_InsufficientScope_ThemesRead_OAuth"];
             429: components["responses"]["Error429_RateLimited_OAuth"];
             500: components["responses"]["Error500_InternalError_OAuth"];
         };

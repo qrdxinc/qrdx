@@ -380,6 +380,8 @@ module Qrdx
     def list: () -> Array[Theme]
 
     def get: (String id) -> Theme
+
+    def brand_kit: () -> BrandKit
   end
 
   class Barcodes < Resource

@@ -19,8 +19,10 @@ import type { BuilderServices } from "./submit";
  * in `locale`, the language of the page the builder is on (its useLocale()).
  */
 export const builderServices = (locale: string): BuilderServices => ({
-  createCode: (input) => createQrCode(input, undefined, locale),
-  updateCode: (input) => updateQrCode(input, locale),
+  createCode: ({ scanScoreOverride, ...input }) =>
+    createQrCode(input, { scanScoreOverride }, locale),
+  updateCode: ({ scanScoreOverride, ...input }) =>
+    updateQrCode(input, locale, scanScoreOverride === true),
   moveCodes: (input) => moveQrCodes(input, locale),
   setTags: (input) => setQrCodeTags(input, locale),
 });
@@ -28,7 +30,8 @@ export const builderServices = (locale: string): BuilderServices => ({
 /** The same over the playground: new codes are recorded as made there. */
 export const playgroundBuilderServices = (locale: string): BuilderServices => ({
   ...builderServices(locale),
-  createCode: (input) => createQrCode(input, { via: "playground" }, locale),
+  createCode: ({ scanScoreOverride, ...input }) =>
+    createQrCode(input, { via: "playground", scanScoreOverride }, locale),
 });
 
 export interface LoadedCode {

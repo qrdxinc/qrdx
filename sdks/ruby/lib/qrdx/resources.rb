@@ -273,6 +273,10 @@ module Qrdx
     def get(id)
       perform("GET", "/themes/#{segment(id)}", Parse.data(Theme))
     end
+
+    def brand_kit
+      perform("GET", "/brand-kit", Parse.data(BrandKit))
+    end
   end
 
   # Barcodes: images (no key needed) and saved barcodes: +client.barcodes+.

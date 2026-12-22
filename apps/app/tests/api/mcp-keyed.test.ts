@@ -49,6 +49,11 @@ vi.mock("@repo/rate-limit", () => ({
   }),
 }));
 vi.mock("@/lib/shared", () => ({ logError: () => {} }));
+vi.mock("@/lib/brand-kit/enforce", () => ({
+  assertDesignAllowed: async () => {},
+  assertStyleAllowed: async () => {},
+  loadBrandPolicy: async () => ({}),
+}));
 vi.mock("next/cache", () => ({
   unstable_cache: <T>(fn: T) => fn,
   revalidateTag: () => {},

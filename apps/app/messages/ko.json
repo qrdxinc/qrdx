@@ -3574,7 +3574,9 @@
         "iconName": "{name} 아이콘",
         "brandName": "{name} 로고",
         "yourLogo": "내 로고",
-        "qrdxLogo": "QRdx 로고"
+        "qrdxLogo": "QRdx 로고",
+        "workspaceLogos": "Workspace logos",
+        "useWorkspaceLogo": "Use {name}"
       },
       "logoCropControls": {
         "shape": "모양",
@@ -4518,6 +4520,11 @@
           "map": "스캔해서 지도 열기"
         }
       }
+    },
+    "brandKit": {
+      "locked": "This design is outside the workspace Brand Kit.",
+      "scoreBlocked": "This design's scan score is {score, number}. The workspace requires at least {min, number}.",
+      "scoreWarn": "This design's scan score is {score, number}, below the workspace minimum of {min, number}. Continue anyway?"
     }
   },
   "playground": {
@@ -9210,6 +9217,40 @@
             "gateTitle": "스캔 및 변경 사항용 웹훅",
             "gateBody": "코드가 스캔, 생성 또는 변경되거나 양식이 전송되면 서명된 HTTPS 요청을 받고 Zapier, Make 또는 n8n과 연결할 수 있어요. 웹훅은 {plan}에 포함되어 있어요."
           }
+        },
+        "brand": {
+          "page": {
+            "title": "Brand Kit",
+            "description": "Approved colors, logos, fonts and frames for this workspace, plus a design lock and a minimum scan score.",
+            "sectionHelp": "Owners and admins set the kit. Empty lists leave that part of the design unrestricted.",
+            "loading": "Loading the Brand Kit…",
+            "foreground": "Foreground colors",
+            "background": "Background colors",
+            "accent": "Accent colors",
+            "addColor": "Add color",
+            "remove": "Remove",
+            "logos": "Logo library",
+            "addLogo": "Add a logo",
+            "logoName": "Logo",
+            "fonts": "Approved fonts",
+            "frames": "Approved frames",
+            "defaultFrame": "Default CTA frame",
+            "none": "None",
+            "lockDesign": "Lock members to the Brand Kit",
+            "lockHelp": "Members, viewers and billing roles can only use approved colors, logos, fonts and frames. Owners and admins can still design freely.",
+            "minScanScore": "Minimum scan score",
+            "minScanScoreHelp": "Leave empty for no threshold. Scores run from 0 to 100.",
+            "scanScoreMode": "When a design is below the minimum",
+            "block": "Block save and download",
+            "warn": "Warn and require an override",
+            "save": "Save Brand Kit",
+            "saved": "Brand Kit saved",
+            "readOnly": "Only owners and admins can change the Brand Kit.",
+            "invalidColor": "Enter a hex color such as #112233.",
+            "tooManyColors": "This list already has the maximum number of colors.",
+            "tooManyLogos": "The logo library is full.",
+            "logoTooLarge": "That logo is too large to store in the Brand Kit."
+          }
         }
       },
       "themes": {
@@ -10077,7 +10118,8 @@
       "teamInvitation": "팀 초대",
       "authorizeApp": "앱 승인",
       "dynamicQrCodes": "동적 QR 코드",
-      "clientPortal": "클라이언트 포털"
+      "clientPortal": "클라이언트 포털",
+      "brandKit": "Brand Kit"
     },
     "publicStats": {
       "qrdxHome": "QRdx 홈",

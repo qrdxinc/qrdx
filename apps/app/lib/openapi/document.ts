@@ -73,6 +73,7 @@ import {
   barcodeDeletedResponseSchema,
   barcodeListResponseSchema,
   barcodeResponseSchema,
+  brandKitResponseSchema,
   codeCreateResponseSchema,
   codeDeletedResponseSchema,
   codeListResponseSchema,
@@ -1641,6 +1642,43 @@ The quickest way to check that a key works and whose it is. For an OAuth token, 
           }),
           ...errorResponses(c, AUTH_ERRORS, {
             scope: "profile:read",
+            oauthCompatible: true,
+          }),
+        },
+      },
+    },
+
+    "/brand-kit": {
+      get: {
+        operationId: "getBrandKit",
+        summary: "Get the Brand Kit",
+        tags: ["Themes"],
+        security: security("themes:read"),
+        description: `The workspace Brand Kit: approved colors, logos, fonts and frames, the default CTA frame, the design lock, and the minimum scan score.
+
+Use it before creating or updating codes so automated pipelines stay on-brand. An API key reads its workspace; an OAuth token reads the person's own workspace. An empty kit means no restrictions.`,
+        responses: {
+          "200": json("The Brand Kit", c.schema(brandKitResponseSchema), {
+            brandKit: {
+              data: {
+                colors: {
+                  foreground: ["#000000"],
+                  background: ["#ffffff"],
+                  accent: ["#111111"],
+                },
+                logos: [],
+                fonts: ["sans"],
+                frames: ["banner-bottom"],
+                defaultFrame: "banner-bottom",
+                lockDesign: true,
+                locked: true,
+                minScanScore: 85,
+                scanScoreMode: "block",
+              },
+            },
+          }),
+          ...errorResponses(c, AUTH_ERRORS, {
+            scope: "themes:read",
             oauthCompatible: true,
           }),
         },

@@ -122,6 +122,7 @@ export type ApiRouteGroup =
   | "me"
   | "qr"
   | "themes"
+  | "brand-kit"
   | "unknown";
 
 /**

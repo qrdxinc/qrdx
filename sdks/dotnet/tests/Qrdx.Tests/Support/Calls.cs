@@ -51,6 +51,7 @@ internal static class Calls
             ["getProfile"] = async (c, ct) => await c.MeAsync(ct),
             ["listThemes"] = async (c, ct) => await c.Themes.ListAsync(ct),
             ["getTheme"] = async (c, ct) => await c.Themes.GetAsync("theme1", ct),
+            ["getBrandKit"] = async (c, ct) => await c.Themes.BrandKitAsync(ct),
             ["getBarcodeImage"] = async (c, ct) => await c.Barcodes.RenderAsync(
                 new BarcodeRenderRequest { Format = BarcodeFormat.Ean13, Data = "5901234123457", Type = BarcodeImageType.Png, Scale = 3, Height = 20.5, QuietZone = 10, Text = true, Rotate = 90, Fg = "#000000", Bg = "#ffffff" },
                 ct),

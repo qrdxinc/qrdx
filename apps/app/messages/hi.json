@@ -3574,7 +3574,9 @@
         "iconName": "{name} आइकन",
         "brandName": "{name} लोगो",
         "yourLogo": "आपका लोगो",
-        "qrdxLogo": "QRdx लोगो"
+        "qrdxLogo": "QRdx लोगो",
+        "workspaceLogos": "Workspace logos",
+        "useWorkspaceLogo": "Use {name}"
       },
       "logoCropControls": {
         "shape": "आकार",
@@ -4518,6 +4520,11 @@
           "map": "मैप खोलने के लिए स्कैन करें"
         }
       }
+    },
+    "brandKit": {
+      "locked": "This design is outside the workspace Brand Kit.",
+      "scoreBlocked": "This design's scan score is {score, number}. The workspace requires at least {min, number}.",
+      "scoreWarn": "This design's scan score is {score, number}, below the workspace minimum of {min, number}. Continue anyway?"
     }
   },
   "playground": {
@@ -9210,6 +9217,40 @@
             "gateTitle": "स्कैन और बदलावों के लिए Webhooks",
             "gateBody": "जब आपके कोड स्कैन हों, बनाए जाएँ या बदले जाएँ, या कोई फ़ॉर्म भेजा जाए, तो साइन किया हुआ HTTPS रिक्वेस्ट पाएँ, और Zapier, Make या n8n को कनेक्ट करें। Webhooks {plan} का हिस्सा हैं।"
           }
+        },
+        "brand": {
+          "page": {
+            "title": "Brand Kit",
+            "description": "Approved colors, logos, fonts and frames for this workspace, plus a design lock and a minimum scan score.",
+            "sectionHelp": "Owners and admins set the kit. Empty lists leave that part of the design unrestricted.",
+            "loading": "Loading the Brand Kit…",
+            "foreground": "Foreground colors",
+            "background": "Background colors",
+            "accent": "Accent colors",
+            "addColor": "Add color",
+            "remove": "Remove",
+            "logos": "Logo library",
+            "addLogo": "Add a logo",
+            "logoName": "Logo",
+            "fonts": "Approved fonts",
+            "frames": "Approved frames",
+            "defaultFrame": "Default CTA frame",
+            "none": "None",
+            "lockDesign": "Lock members to the Brand Kit",
+            "lockHelp": "Members, viewers and billing roles can only use approved colors, logos, fonts and frames. Owners and admins can still design freely.",
+            "minScanScore": "Minimum scan score",
+            "minScanScoreHelp": "Leave empty for no threshold. Scores run from 0 to 100.",
+            "scanScoreMode": "When a design is below the minimum",
+            "block": "Block save and download",
+            "warn": "Warn and require an override",
+            "save": "Save Brand Kit",
+            "saved": "Brand Kit saved",
+            "readOnly": "Only owners and admins can change the Brand Kit.",
+            "invalidColor": "Enter a hex color such as #112233.",
+            "tooManyColors": "This list already has the maximum number of colors.",
+            "tooManyLogos": "The logo library is full.",
+            "logoTooLarge": "That logo is too large to store in the Brand Kit."
+          }
         }
       },
       "themes": {
@@ -10077,7 +10118,8 @@
       "teamInvitation": "टीम का न्योता",
       "authorizeApp": "ऐप को अनुमति दें",
       "dynamicQrCodes": "डायनेमिक QR कोड",
-      "clientPortal": "क्लाइंट पोर्टल"
+      "clientPortal": "क्लाइंट पोर्टल",
+      "brandKit": "Brand Kit"
     },
     "publicStats": {
       "qrdxHome": "QRdx होम",

@@ -30,7 +30,7 @@ describe("the builder's new codes", () => {
     await playgroundBuilderServices("es").createCode(input);
     expect(actions.createQrCode).toHaveBeenLastCalledWith(
       input,
-      { via: "playground" },
+      { via: "playground", scanScoreOverride: undefined },
       "es",
     );
   });
@@ -39,7 +39,7 @@ describe("the builder's new codes", () => {
     await builderServices("es").createCode(input);
     expect(actions.createQrCode).toHaveBeenLastCalledWith(
       input,
-      undefined,
+      { scanScoreOverride: undefined },
       "es",
     );
   });
@@ -47,8 +47,8 @@ describe("the builder's new codes", () => {
   it("are updated the same way from both", async () => {
     const patch = { id: "code_1", title: "Menu" };
     await playgroundBuilderServices("fr").updateCode(patch);
-    expect(actions.updateQrCode).toHaveBeenLastCalledWith(patch, "fr");
+    expect(actions.updateQrCode).toHaveBeenLastCalledWith(patch, "fr", false);
     await builderServices("de").updateCode(patch);
-    expect(actions.updateQrCode).toHaveBeenLastCalledWith(patch, "de");
+    expect(actions.updateQrCode).toHaveBeenLastCalledWith(patch, "de", false);
   });
 });

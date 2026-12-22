@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { createTheme, deleteTheme, updateTheme } from "@/actions/qr-themes";
 import { useLocaleRouter as useRouter } from "@/components/i18n/locale-link";
+import { guardExport } from "@/lib/brand-kit/export-guard";
 import { isUnauthorized } from "@/lib/handle-unauthorized";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 import { useThemePresetStore } from "@/store/theme-preset-store";
@@ -63,6 +64,7 @@ class ThemeLimitError extends Error {
 
 export function useCreateTheme() {
   const t = useTranslations("editor.hooks.useThemeMutations");
+  const tBrand = useTranslations("editor.brandKit");
   // The limit message comes back in this page's language
   // (lib/i18n/action-locale.ts).
   const locale = useLocale();
@@ -72,7 +74,17 @@ export function useCreateTheme() {
 
   return useMutation({
     mutationFn: async (data: { name: string; style: ThemeStyles }) => {
-      const result = await createTheme(data, locale);
+      const gate = await guardExport(data.style, "https://qrdx.dev", {
+        locked: tBrand("locked"),
+        blocked: (score, min) => tBrand("scoreBlocked", { score, min }),
+        warn: (score, min) => tBrand("scoreWarn", { score, min }),
+      });
+      if (!gate.ok)
+        throw new Error(gate.message ?? "This design can't be saved.");
+      const result = await createTheme(
+        { ...data, scanScoreOverride: gate.override },
+        locale,
+      );
 
       // Handle theme limit error explicitly (returns ActionResult, not thrown)
       if (!result.success) {
@@ -124,12 +136,26 @@ export function useCreateTheme() {
 
 export function useUpdateTheme() {
   const t = useTranslations("editor.hooks.useThemeMutations");
+  const tBrand = useTranslations("editor.brandKit");
   const queryClient = useQueryClient();
   const { updatePreset } = useThemePresetStore();
 
   return useMutation({
-    mutationFn: (data: { id: string; name?: string; styles?: ThemeStyles }) =>
-      updateTheme(data),
+    mutationFn: async (data: {
+      id: string;
+      name?: string;
+      styles?: ThemeStyles;
+    }) => {
+      if (!data.styles) return updateTheme(data);
+      const gate = await guardExport(data.styles, "https://qrdx.dev", {
+        locked: tBrand("locked"),
+        blocked: (score, min) => tBrand("scoreBlocked", { score, min }),
+        warn: (score, min) => tBrand("scoreWarn", { score, min }),
+      });
+      if (!gate.ok)
+        throw new Error(gate.message ?? "This design can't be saved.");
+      return updateTheme({ ...data, scanScoreOverride: gate.override });
+    },
     onMutate: async (updatedTheme) => {
       await queryClient.cancelQueries({ queryKey: themeKeys.lists() });
       await queryClient.cancelQueries({

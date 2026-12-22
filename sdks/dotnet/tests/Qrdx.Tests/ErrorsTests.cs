@@ -42,7 +42,7 @@ public sealed class ErrorsTests
     public void The_document_has_error_examples_for_every_operation()
     {
         var withErrors = Errors().Select(error => error.Operation).Distinct().Count();
-        Assert.Equal(31, withErrors);
+        Assert.Equal(32, withErrors);
         Assert.True(Errors().Count() > 100, $"only {Errors().Count()} error examples");
     }
 

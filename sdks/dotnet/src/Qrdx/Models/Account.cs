@@ -35,6 +35,63 @@ public sealed record Theme
     public required DateTimeOffset UpdatedAt { get; init; }
 }
 
+/// <summary>Approved swatches of a workspace Brand Kit.</summary>
+public sealed record BrandKitColors
+{
+    /// <summary>Approved foreground colors.</summary>
+    public required IReadOnlyList<string> Foreground { get; init; }
+
+    /// <summary>Approved background colors.</summary>
+    public required IReadOnlyList<string> Background { get; init; }
+
+    /// <summary>Approved accent colors.</summary>
+    public required IReadOnlyList<string> Accent { get; init; }
+}
+
+/// <summary>One logo in a workspace Brand Kit library.</summary>
+public sealed record BrandKitLogo
+{
+    /// <summary>The logo's id.</summary>
+    public required string Id { get; init; }
+
+    /// <summary>Its name.</summary>
+    public required string Name { get; init; }
+
+    /// <summary>The image as a data URL.</summary>
+    public required string DataUrl { get; init; }
+}
+
+/// <summary>The workspace Brand Kit pipelines should stay inside.</summary>
+public sealed record BrandKit
+{
+    /// <summary>Approved colors.</summary>
+    public required BrandKitColors Colors { get; init; }
+
+    /// <summary>The logo library.</summary>
+    public required IReadOnlyList<BrandKitLogo> Logos { get; init; }
+
+    /// <summary>Approved fonts.</summary>
+    public required IReadOnlyList<string> Fonts { get; init; }
+
+    /// <summary>Approved frames.</summary>
+    public required IReadOnlyList<string> Frames { get; init; }
+
+    /// <summary>The default CTA frame, if any.</summary>
+    public required string? DefaultFrame { get; init; }
+
+    /// <summary>Whether non-admins are locked to the kit.</summary>
+    public required bool LockDesign { get; init; }
+
+    /// <summary>Whether this credential's role is locked.</summary>
+    public required bool Locked { get; init; }
+
+    /// <summary>The minimum scan score, if one is set.</summary>
+    public required int? MinScanScore { get; init; }
+
+    /// <summary><c>block</c> or <c>warn</c>.</summary>
+    public required string ScanScoreMode { get; init; }
+}
+
 /// <summary>A recorded conversion (<c>POST /conversions</c>).</summary>
 public sealed record Conversion
 {

@@ -212,7 +212,7 @@ Send the access token as a Bearer token to `https://api.qrdx.dev/v1`. Token requ
 | Scope | Allows |
 | --- | --- |
 | `profile:read` | The user's id, name, email and avatar: `GET /v1/me` and `GET /api/oauth/userinfo` |
-| `themes:read` | Their saved QR themes: `GET /v1/themes`, `GET /v1/themes/{id}` |
+| `themes:read` | Their saved QR themes and Brand Kit: `GET /v1/themes`, `GET /v1/themes/{id}`, `GET /v1/brand-kit` |
 | `codes:read` | Their dynamic codes, scan analytics and saved barcodes; listing hooks |
 | `codes:write` | Everything `codes:read` allows, plus creating, editing and deleting codes and barcodes, reporting conversions and subscribing to events |
 

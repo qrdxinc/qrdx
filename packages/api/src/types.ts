@@ -92,6 +92,8 @@ export type WebhookEvent = Schemas["WebhookEvent"];
 export type Profile = Schemas["Profile"];
 /** A saved theme: a named `Style`. */
 export type Theme = Schemas["Theme"];
+/** The workspace Brand Kit pipelines should stay inside. */
+export type BrandKit = Schemas["BrandKit"];
 
 // QR images
 

@@ -76,6 +76,7 @@ internal sealed record HookInput(
 [JsonSerializable(typeof(DataEnvelope<Profile>))]
 [JsonSerializable(typeof(DataEnvelope<Theme>))]
 [JsonSerializable(typeof(DataEnvelope<IReadOnlyList<Theme>>))]
+[JsonSerializable(typeof(DataEnvelope<BrandKit>))]
 [JsonSerializable(typeof(DataEnvelope<Barcode>))]
 [JsonSerializable(typeof(DataEnvelope<CommunityItemDetail>))]
 [JsonSerializable(typeof(ListEnvelope<Code>))]

@@ -18,6 +18,11 @@ import {
   EMPTY_FIELDS,
 } from "@/components/code-builder/types";
 import { MAX_SAVED_STYLE_LENGTH } from "@/components/code-builder/validation";
+import { EMPTY_BRAND_POLICY } from "@/lib/brand-kit/types";
+
+vi.mock("@/actions/brand-kit", () => ({
+  getWorkspaceBrandPolicy: async () => EMPTY_BRAND_POLICY,
+}));
 
 const view = (patch: Partial<QrCodeView> = {}): QrCodeView => ({
   id: "code_1",
@@ -90,6 +95,7 @@ describe("create", () => {
       title: null,
       domainId: null,
       slug: null,
+      scanScoreOverride: false,
     });
     expect(services.moveCodes).not.toHaveBeenCalled();
     expect(services.setTags).not.toHaveBeenCalled();

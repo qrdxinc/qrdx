@@ -205,6 +205,8 @@ func TestEveryOperation(t *testing.T) {
 			}},
 		{"getTheme", func() (any, error) { return c.Themes.Get(ctx, "th_1") },
 			func(t *testing.T, result any, req recorded) { wantPath(t, req, "/v1/themes/th_1") }},
+		{"getBrandKit", func() (any, error) { return c.Themes.BrandKit(ctx) },
+			func(t *testing.T, result any, req recorded) { wantPath(t, req, "/v1/brand-kit") }},
 		{"getBarcodeImage", func() (any, error) {
 			return c.Barcodes.Render(ctx, BarcodeRenderParams{Format: BarcodeEAN13, Data: "4006381333931", Type: BarcodePNG, FG: "#000000", Scale: 3, Height: 12.5, QuietZone: Ptr(0), Text: Ptr(false), Rotate: Ptr(90)})
 		}, func(t *testing.T, result any, req recorded) {
@@ -300,8 +302,8 @@ func TestEveryOperation(t *testing.T) {
 			t.Errorf("no test calls %s (%s %s)", op.id, op.method, op.path)
 		}
 	}
-	if len(m.spec.ops) != 31 {
-		t.Errorf("the document has %d operations; this client was written for 31", len(m.spec.ops))
+	if len(m.spec.ops) != 32 {
+		t.Errorf("the document has %d operations; this client was written for 32", len(m.spec.ops))
 	}
 }
 

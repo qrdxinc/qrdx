@@ -30,6 +30,7 @@ from .types import (
     Barcode,
     BarcodeFormat,
     BarcodeImageType,
+    BrandKit,
     Code,
     CodeInput,
     CodeSummary,
@@ -413,6 +414,10 @@ class Themes(_Resource):
 
     def get(self, theme_id: str) -> Theme:
         return self._send(_api.get_theme(theme_id))
+
+    def brand_kit(self) -> BrandKit:
+        """The workspace Brand Kit (``GET /brand-kit``)."""
+        return self._send(_api.get_brand_kit())
 
 
 class Barcodes(_Resource):

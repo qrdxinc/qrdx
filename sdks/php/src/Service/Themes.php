@@ -8,6 +8,7 @@ use Qrdx\Internal\Decode;
 use Qrdx\Internal\Fields;
 use Qrdx\Internal\Request;
 use Qrdx\Internal\Transport;
+use Qrdx\Model\BrandKit;
 use Qrdx\Model\Theme;
 
 /**
@@ -32,5 +33,10 @@ final readonly class Themes
         $request = new Request('GET', '/themes/' . Request::id($id));
 
         return Theme::from(Fields::of($this->transport->data($request), 'GET /themes/{themeId} data'));
+    }
+
+    public function brandKit(): BrandKit
+    {
+        return BrandKit::from(Fields::of($this->transport->data(new Request('GET', '/brand-kit')), 'GET /brand-kit data'));
     }
 }

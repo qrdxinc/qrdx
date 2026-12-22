@@ -15,7 +15,7 @@ describe("every operation in the OpenAPI document", () => {
     expect(CASES.map((entry) => entry.operationId).sort()).toEqual(
       operations.map((op) => op.operationId).sort()
     );
-    expect(operations).toHaveLength(31);
+    expect(operations).toHaveLength(32);
   });
 
   it.each(CASES)("$operationId", async ({ operationId, auth, run, check }) => {

@@ -73,6 +73,7 @@ const call = (name: string, args: Record<string, unknown>) =>
 
 const SIGN_IN_TOOLS = [
   "create_dynamic_code",
+  "get_brand_kit",
   "get_code_stats",
   "list_codes",
   "update_code_destination",
@@ -146,7 +147,7 @@ describe("MCP over Streamable HTTP", () => {
       name: string;
       annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean };
     }[];
-    expect(tools).toHaveLength(23);
+    expect(tools).toHaveLength(24);
     for (const tool of tools) {
       // save_template and save_barcode write to the API key's workspace;
       // generate_ai_art uses its monthly AI art images.

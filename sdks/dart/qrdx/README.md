@@ -98,7 +98,7 @@ Future<void> main() async {
 }
 ```
 
-`QrdxClient` covers all 31 operations of the API (codes, scans, code health, path aliases, conversions, hooks, themes, barcodes, AI art, community items, the profile and the image endpoints). Create an API key in QRdx under Settings → API keys & apps.
+`QrdxClient` covers all 32 operations of the API (codes, scans, code health, path aliases, conversions, hooks, themes, barcodes, AI art, community items, the profile and the image endpoints). Create an API key in QRdx under Settings → API keys & apps.
 
 - Errors are `QrdxApiException` subclasses by status (`QrdxValidationException`, `QrdxAuthenticationException`, `QrdxPaymentRequiredException`, `QrdxPermissionException`, `QrdxNotFoundException`, `QrdxConflictException`, `QrdxRateLimitException`, `QrdxServerException`, `QrdxRequestException`), each with the API's stable `code` (`QrdxErrorCode`), `message`, `data` and `docs`.
 - A 429 is retried after `Retry-After`; a 5xx or a dropped connection is retried with backoff when the request is safe to repeat (GET, DELETE, PATCH, and POSTs with an idempotency key). `maxRetries` (2) sets how many times.

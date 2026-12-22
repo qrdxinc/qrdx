@@ -28,6 +28,7 @@ import {
   type ApiCaller,
   optionalBearerCaller,
 } from "@/app/api/v1/codes/_lib/api";
+import { loadBrandPolicy } from "@/lib/brand-kit/enforce";
 import { HttpError } from "@/lib/error-response";
 import { assertAnalyticsUnlocked } from "@/lib/freeze/server";
 import { healthReportForApi } from "@/lib/health/api";
@@ -67,7 +68,7 @@ import { cardImageUrl, QR_CARD_META_KEY, QR_CARD_TOOL_META } from "./qr-card";
 const FREE_DYNAMIC_CODES = getPlanLimits("free").dynamicCodes;
 
 /** What the server's instructions say about these tools. */
-export const CODE_MCP_INSTRUCTIONS = ` When the person wants to change where a code goes after it's printed, or to count its scans, call create_dynamic_code instead: it makes a dynamic code in their QRdx workspace whose short link can be pointed somewhere else later (update_code_destination), and whose scans get_code_stats reports; list_codes finds their codes. These four need the person to sign in to QRdx: the first call asks them to (new accounts sign up there), and a Free account has ${FREE_DYNAMIC_CODES} active dynamic codes.`;
+export const CODE_MCP_INSTRUCTIONS = ` When the person wants to change where a code goes after it's printed, or to count its scans, call create_dynamic_code instead: it makes a dynamic code in their QRdx workspace whose short link can be pointed somewhere else later (update_code_destination), and whose scans get_code_stats reports; list_codes finds their codes. get_brand_kit returns the workspace Brand Kit (approved colors, logos, fonts, frames, design lock and minimum scan score) so automated designs stay on-brand. These need the person to sign in to QRdx: the first call asks them to (new accounts sign up there), and a Free account has ${FREE_DYNAMIC_CODES} active dynamic codes.`;
 
 const text = (value: string) => ({ type: "text" as const, text: value });
 
@@ -804,6 +805,39 @@ export function registerCodeTools(server: McpServer) {
           content: [
             text(lines.join("\n")),
             text(JSON.stringify(codeSummary(code), null, 2)),
+          ],
+        };
+      } catch (error) {
+        const failed = errorResult(error);
+        if (failed) return failed;
+        throw error;
+      }
+    },
+  );
+
+  server.registerTool(
+    "get_brand_kit",
+    {
+      title: "Get the workspace Brand Kit",
+      description:
+        "The signed-in workspace Brand Kit: approved foreground, background and accent colors, the logo library, approved fonts and frames, the default CTA frame, whether non-admins are locked to the kit, and the minimum scan score with block or warn mode. Use it before create_dynamic_code or design_qr so automated pipelines stay on-brand. Needs the person signed in to QRdx.",
+      inputSchema: z.object({}),
+      annotations: { ...readAnnotations, title: "Get the workspace Brand Kit" },
+      _meta: signInMeta,
+    },
+    async (_input, ctx) => {
+      const auth = await signedIn(ctx, "read");
+      if (!auth.ok) return auth.result;
+      try {
+        const policy = await loadBrandPolicy(auth.caller.scope);
+        return {
+          content: [
+            text(
+              policy.lockDesign
+                ? "This workspace has a Brand Kit. Non-admins are locked to its approved colors, logos, fonts and frames."
+                : "This workspace Brand Kit is available. Designs are not locked.",
+            ),
+            text(JSON.stringify(policy, null, 2)),
           ],
         };
       } catch (error) {

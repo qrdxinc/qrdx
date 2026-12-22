@@ -7,6 +7,7 @@ import { type ColorConfig, getColorString } from "qrdx";
 import { useMemo } from "react";
 import { CodeQr } from "@/app/(app)/dashboard/codes/_components/code-qr";
 import type { SavedTheme } from "@/app/(app)/dashboard/themes/_lib/theme";
+import { BrandKitProvider } from "@/components/brand-kit/brand-kit-provider";
 import ControlSection from "@/components/editor/control-section";
 import { ColorPresets } from "@/components/editor/control-sections/color-presets";
 import {
@@ -201,109 +202,116 @@ export function BuilderStyle({
     onChange({ ...current, [key]: next });
 
   return (
-    <QRStyleScopeProvider onChange={onChange} style={current} value={value}>
-      <PaintDesignProvider value={paintDesign}>
-        {/* The style column is on the modal's right: panels open to its left. */}
-        <SidePanelPlacement side="left">
-          <div className="@container">
-            <ControlSection
-              expanded
-              summary={
-                choices.find((choice) => sameLook(choice.style, current))?.name
-              }
-              title={t("theme")}
-            >
-              <ThemeStrip choices={choices} onPick={onChange} style={current} />
-            </ControlSection>
-            <ControlSection
-              hint="colors"
-              summary={
-                <Swatches
-                  colors={[
-                    current.bgColor,
-                    current.fgColor,
-                    current.eyeColor,
-                    current.dotColor,
-                  ]}
+    <BrandKitProvider>
+      <QRStyleScopeProvider onChange={onChange} style={current} value={value}>
+        <PaintDesignProvider value={paintDesign}>
+          {/* The style column is on the modal's right: panels open to its left. */}
+          <SidePanelPlacement side="left">
+            <div className="@container">
+              <ControlSection
+                expanded
+                summary={
+                  choices.find((choice) => sameLook(choice.style, current))
+                    ?.name
+                }
+                title={t("theme")}
+              >
+                <ThemeStrip
+                  choices={choices}
+                  onPick={onChange}
+                  style={current}
                 />
-              }
-              title={t("colors")}
-            >
-              <div className="grid grid-cols-2 gap-2">
-                <GradientPicker
-                  kinds={QR_IMAGE_KINDS}
-                  label={t("background")}
-                  name="bgColor"
-                  onChange={(color) => update("bgColor", color)}
-                  value={current.bgColor}
+              </ControlSection>
+              <ControlSection
+                hint="colors"
+                summary={
+                  <Swatches
+                    colors={[
+                      current.bgColor,
+                      current.fgColor,
+                      current.eyeColor,
+                      current.dotColor,
+                    ]}
+                  />
+                }
+                title={t("colors")}
+              >
+                <div className="grid grid-cols-2 gap-2">
+                  <GradientPicker
+                    kinds={QR_IMAGE_KINDS}
+                    label={t("background")}
+                    name="bgColor"
+                    onChange={(color) => update("bgColor", color)}
+                    value={current.bgColor}
+                  />
+                  <GradientPicker
+                    kinds={QR_BODY_KINDS}
+                    label={t("foreground")}
+                    name="fgColor"
+                    onChange={(color) => update("fgColor", color)}
+                    value={current.fgColor}
+                  />
+                  <GradientPicker
+                    kinds={QR_IMAGE_KINDS}
+                    label={t("eyes")}
+                    name="eyeColor"
+                    onChange={(color) => update("eyeColor", color)}
+                    value={current.eyeColor}
+                  />
+                  <GradientPicker
+                    kinds={QR_IMAGE_KINDS}
+                    label={t("dots")}
+                    name="dotColor"
+                    onChange={(color) => update("dotColor", color)}
+                    value={current.dotColor}
+                  />
+                </div>
+                <ColorPresets
+                  onApply={(colors) => onChange({ ...current, ...colors })}
+                  style={current}
                 />
-                <GradientPicker
-                  kinds={QR_BODY_KINDS}
-                  label={t("foreground")}
-                  name="fgColor"
-                  onChange={(color) => update("fgColor", color)}
-                  value={current.fgColor}
-                />
-                <GradientPicker
-                  kinds={QR_IMAGE_KINDS}
-                  label={t("eyes")}
-                  name="eyeColor"
-                  onChange={(color) => update("eyeColor", color)}
-                  value={current.eyeColor}
-                />
-                <GradientPicker
-                  kinds={QR_IMAGE_KINDS}
-                  label={t("dots")}
-                  name="dotColor"
-                  onChange={(color) => update("dotColor", color)}
-                  value={current.dotColor}
-                />
-              </div>
-              <ColorPresets
-                onApply={(colors) => onChange({ ...current, ...colors })}
+              </ControlSection>
+              <ControlSection
+                hint="dots"
+                summary={patternName(current.bodyPattern)}
+                title={t("dots")}
+              >
+                <DotPatternControl />
+              </ControlSection>
+              <ControlSection
+                hint="eyes"
+                popover
+                summary={eyeSummary(
+                  current.cornerEyePattern,
+                  current.cornerEyeDotPattern,
+                )}
+                title={t("eyes")}
+              >
+                <EyeControls />
+              </ControlSection>
+              <LogoControls
+                onStyleChange={(next) =>
+                  onChange({
+                    ...current,
+                    customLogo: next.customLogo,
+                    showLogo: next.showLogo,
+                    logoOptions: next.logoOptions,
+                  })
+                }
                 style={current}
               />
-            </ControlSection>
-            <ControlSection
-              hint="dots"
-              summary={patternName(current.bodyPattern)}
-              title={t("dots")}
-            >
-              <DotPatternControl />
-            </ControlSection>
-            <ControlSection
-              hint="eyes"
-              popover
-              summary={eyeSummary(
-                current.cornerEyePattern,
-                current.cornerEyeDotPattern,
-              )}
-              title={t("eyes")}
-            >
-              <EyeControls />
-            </ControlSection>
-            <LogoControls
-              onStyleChange={(next) =>
-                onChange({
-                  ...current,
-                  customLogo: next.customLogo,
-                  showLogo: next.showLogo,
-                  logoOptions: next.logoOptions,
-                })
-              }
-              style={current}
-            />
-            <ControlSection
-              hint="frame"
-              popover
-              summary={frameName(current.frame, tFrame("none"))}
-              title={t("frame")}
-            >
-              <FrameControls />
-            </ControlSection>
-          </div>
-        </SidePanelPlacement>
-      </PaintDesignProvider>
-    </QRStyleScopeProvider>
+              <ControlSection
+                hint="frame"
+                popover
+                summary={frameName(current.frame, tFrame("none"))}
+                title={t("frame")}
+              >
+                <FrameControls />
+              </ControlSection>
+            </div>
+          </SidePanelPlacement>
+        </PaintDesignProvider>
+      </QRStyleScopeProvider>
+    </BrandKitProvider>
   );
 }

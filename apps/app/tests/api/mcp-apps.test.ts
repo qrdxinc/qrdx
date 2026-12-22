@@ -45,6 +45,7 @@ const SIGN_IN_TOOLS = [
   "list_codes",
   "get_code_stats",
   "update_code_destination",
+  "get_brand_kit",
 ];
 
 let rpcId = 0;

@@ -521,6 +521,36 @@ public data class Theme(
     val updatedAt: String,
 )
 
+/** Approved swatches of a workspace Brand Kit. */
+@Serializable
+public data class BrandKitColors(
+    val foreground: List<String>,
+    val background: List<String>,
+    val accent: List<String>,
+)
+
+/** One logo in a workspace Brand Kit library. */
+@Serializable
+public data class BrandKitLogo(
+    val id: String,
+    val name: String,
+    val dataUrl: String,
+)
+
+/** The workspace Brand Kit pipelines should stay inside. */
+@Serializable
+public data class BrandKit(
+    val colors: BrandKitColors,
+    val logos: List<BrandKitLogo>,
+    val fonts: List<String>,
+    val frames: List<String>,
+    val defaultFrame: String? = null,
+    val lockDesign: Boolean,
+    val locked: Boolean,
+    val minScanScore: Int? = null,
+    val scanScoreMode: String,
+)
+
 /** A saved barcode. */
 @Serializable
 public data class Barcode(
