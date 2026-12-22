@@ -68,6 +68,9 @@ public sealed class ModelsTests
         { nameof(WebhookEvent), Schemas + "WebhookEvent", "", "" },
         { nameof(Profile), Schemas + "Profile", "", "" },
         { nameof(Theme), Schemas + "Theme", "", "" },
+        { nameof(BrandKit), Schemas + "BrandKit", "", "" },
+        { nameof(BrandKitColors), Schemas + "BrandKit/properties/colors", "", "" },
+        { nameof(BrandKitLogo), Schemas + "BrandKit/properties/logos/items", "", "" },
         { nameof(Barcode), Schemas + "Barcode", "", "" },
         { nameof(BarcodeOptions), Schemas + "BarcodeOptions", "", "" },
         { nameof(BarcodeOptionsInput), "/paths/~1barcodes/post/requestBody/content/application~1json/schema/properties/options", "", "" },
@@ -93,7 +96,8 @@ public sealed class ModelsTests
     [
         nameof(Code), nameof(CodeDomain), nameof(DeleteResult), nameof(ScanAnalytics), nameof(ScanSeriesPoint), nameof(ScanCount),
         nameof(ScanCity), nameof(ScanSources), nameof(PreciseLocations), nameof(LocationPoint), nameof(ScanEvent), nameof(PathAlias),
-        nameof(Conversion), nameof(Hook), nameof(CreatedHook), nameof(WebhookEvent), nameof(Profile), nameof(Theme), nameof(Barcode),
+        nameof(Conversion), nameof(Hook), nameof(CreatedHook), nameof(WebhookEvent), nameof(Profile), nameof(Theme),
+        nameof(BrandKit), nameof(BrandKitColors), nameof(BrandKitLogo), nameof(Barcode),
         nameof(BarcodeOptions), nameof(CommunityItem), nameof(CommunityItemDetail), nameof(CommunityCreator), nameof(ArtResult),
         nameof(ArtImage), nameof(ArtCode), nameof(ArtCredits), "ListEnvelope`1", nameof(Pagination),
         nameof(HealthReport), nameof(HealthSummary), nameof(HealthIssueCounts), nameof(HealthDestinations), nameof(PausedCode),
@@ -418,6 +422,7 @@ public sealed class ModelsTests
         yield return (Response("~1me", "get", "200", "profile"), "DataEnvelope`1:Profile");
         yield return (Response("~1themes", "get", "200", "themes"), "DataEnvelope`1:IReadOnlyList`1:Theme");
         yield return (Response("~1themes~1{themeId}", "get", "200", "theme"), "DataEnvelope`1:Theme");
+        yield return (Response("~1brand-kit", "get", "200", "brandKit"), "DataEnvelope`1:BrandKit");
         yield return (Request("~1barcode", "post", "gs1"), "BarcodeRenderRequest");
         yield return (Response("~1barcodes", "get", "200", "page"), "ListEnvelope`1:Barcode");
         yield return (Request("~1barcodes", "post", "ean"), "BarcodeInput");
