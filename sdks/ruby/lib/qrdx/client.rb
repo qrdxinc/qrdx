@@ -45,8 +45,9 @@ module Qrdx
       @headers = { "User-Agent" => USER_AGENT }.merge(headers.transform_keys(&:to_s)).freeze
       @adapter = adapter
       @sleep = sleep
+      resources = [Codes, Aliases, Conversions, Hooks, Actions, Themes, Barcodes, Community, Art]
       @codes, @aliases, @conversions, @hooks, @actions, @themes, @barcodes, @community, @art =
-        [Codes, Aliases, Conversions, Hooks, Actions, Themes, Barcodes, Community, Art].map { |resource| resource.new(self) }
+        resources.map { |resource| resource.new(self) }
       freeze
     end
 

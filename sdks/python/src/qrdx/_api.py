@@ -325,22 +325,15 @@ def subscribe_trigger(trigger: str, target_url: str) -> Request[CreatedHook]:
     if not target_url:
         raise ValueError("target_url can't be empty")
     return request(
-        "POST",
-        f"/hooks/triggers/{_id(trigger)}",
-        json_body,
-        json={"target_url": target_url},
+        "POST", f"/hooks/triggers/{_id(trigger)}", json_body, json={"target_url": target_url}
     )
 
 
 def unsubscribe_trigger(trigger: str, hook_id: str) -> Request[None]:
-    return request(
-        "DELETE", f"/hooks/triggers/{_id(trigger)}/{_id(hook_id)}", nothing
-    )
+    return request("DELETE", f"/hooks/triggers/{_id(trigger)}/{_id(hook_id)}", nothing)
 
 
 def run_action(action: str, body: Mapping[str, Any]) -> Request[Any]:
-    if not isinstance(body, Mapping):
-        raise TypeError("action body must be a mapping")
     return request("POST", f"/actions/{_id(action)}", data_of, json=dict(body))
 
 

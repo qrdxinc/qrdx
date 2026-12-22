@@ -72,15 +72,22 @@ final class MockApiTest extends TestCase
             $examples = isset($content['examples']) ? array_keys(OpenApi::map($content['examples'])) : (isset($content['example']) ? [null] : []);
             foreach ($examples as $name) {
                 $path = $operation['path'];
-                $item = OpenApi::map($api->document['paths'][$operation['path']] ?? null);
-                $parameters = [...($item['parameters'] ?? []), ...($operation['operation']['parameters'] ?? [])];
+                $paths = OpenApi::map($api->document['paths'] ?? null);
+                $item = OpenApi::map($paths[$operation['path']] ?? null);
+                $parameters = [
+                    ...array_values(OpenApi::map($item['parameters'] ?? null)),
+                    ...array_values(OpenApi::map($operation['operation']['parameters'] ?? null)),
+                ];
                 foreach ($parameters as $parameter) {
                     $parameter = $api->resolve($parameter);
-                    if (($parameter['in'] ?? null) !== 'path') {
+                    if (($parameter['in'] ?? null) !== 'path' || !\is_string($parameter['name'] ?? null)) {
                         continue;
                     }
-                    $example = $parameter['example'] ?? 'cm5code0spring0menu00001';
-                    $path = str_replace('{' . $parameter['name'] . '}', (string) $example, $path);
+                    $example = OpenApi::string($parameter['example'] ?? null);
+                    if ($example === '') {
+                        $example = 'cm5code0spring0menu00001';
+                    }
+                    $path = str_replace('{' . $parameter['name'] . '}', $example, $path);
                 }
                 $request = $this->api->factory->createRequest($operation['method'], MockApi::BASE_URL . $path)
                     ->withHeader('Content-Type', 'application/json')
