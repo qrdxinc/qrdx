@@ -115,6 +115,7 @@ export { getQRAsCanvas, getQRAsSVGDataUri } from "./export";
 export {
   createFrameTree,
   FRAME_FONT_FAMILY,
+  FRAME_FONT_STACKS,
   FRAME_GAP_RATIO,
   FRAME_LABEL_ATTRIBUTE,
   type FrameBox,
@@ -125,6 +126,7 @@ export {
   type FrameRect,
   type FrameShape,
   type FrameTreeOptions,
+  frameFontStack,
   frameLabels,
   getFrameDimensions,
   getFrameGapRatio,

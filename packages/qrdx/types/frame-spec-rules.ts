@@ -96,6 +96,12 @@ export const FRAME_COLOR_TOKENS = [
   "background",
 ] as const;
 
+/**
+ * Label typefaces a spec may name. Drawing never fetches a font file: SVG
+ * and canvas use a system stack, PDF maps each name to a built-in face.
+ */
+export const FRAME_FONTS = ["sans", "serif", "mono"] as const;
+
 // ── Text ───────────────────────────────────────────────────────────────────
 
 // Controls, invisible and direction-changing characters, and lone UTF-16

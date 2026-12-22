@@ -14,6 +14,7 @@ import type { FrameSpec } from "./frame-spec";
 import {
   checkFrameSpec,
   FRAME_COLOR_TOKENS,
+  FRAME_FONTS,
   FRAME_ICONS,
   FRAME_SPEC_KIND,
   FRAME_SPEC_LIMITS,
@@ -591,6 +592,7 @@ const labelFields = () => ({
   maxLength: optional(int(gte(1), lte(FRAME_TEXT_MAX_LENGTH))),
   color,
   weight: optional(oneOf(["bold", "regular"])),
+  font: optional(oneOf(FRAME_FONTS)),
   collapse: optional(strict({ y: num, height: positive })),
 });
 

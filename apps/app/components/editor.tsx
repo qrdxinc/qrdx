@@ -15,6 +15,7 @@ import {
   useTrackEditorOpened,
   useTrackQrGenerated,
 } from "@/lib/analytics/react";
+import { takeStudioFrame } from "@/lib/frame-studio/handoff";
 import { DialogActionsProvider } from "@/lib/hooks/use-dialog-actions";
 import { useMounted } from "@/lib/hooks/use-mounted";
 import {
@@ -169,6 +170,18 @@ const Editor: React.FC<EditorProps> = ({ themePromise }) => {
     themePath: Boolean(initialQRPreset),
     searchKey,
   });
+
+  // A Frame Studio design, applied once after the saved playground state.
+  useEffect(() => {
+    if (!isMounted) return;
+    const frame = takeStudioFrame();
+    if (!frame) return;
+    const prev = useQREditorStore.getState().themeState;
+    setThemeState({
+      ...prev,
+      styles: { ...prev.styles, frame },
+    });
+  }, [isMounted, setThemeState]);
 
   if (initialQRPreset && !initialQRPreset.style) {
     return (

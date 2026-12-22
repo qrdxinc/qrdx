@@ -19,6 +19,7 @@ import {
 import { useContext, useId, useMemo, useState } from "react";
 import { getSavedCommunityFrames } from "@/actions/community";
 import { useEditableStyle } from "@/components/editor/style-scope";
+import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { peekOfficialEntryOfSpec } from "@/lib/frames/library";
 import { useFrameLibrary } from "@/lib/frames/use-frame-library";
 import { useSessionGuard } from "@/lib/hooks/use-gaurds";
@@ -357,6 +358,10 @@ export function FrameFields({
           {t("publishFrame")}
         </Button>
       )}
+
+      <Button asChild size="sm" variant="outline">
+        <Link href="/frame-studio">{t("frameStudio")}</Link>
+      </Button>
 
       <p className="text-muted-foreground text-xs">
         {t("theFrameIsAddedAround")}

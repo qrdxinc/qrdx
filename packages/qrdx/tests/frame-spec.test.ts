@@ -483,6 +483,25 @@ describe("drawing a frame spec", () => {
     expect(eps).toContain("/QRDX-Bold");
   });
 
+  it("draws a label's serif and mono faces in SVG", () => {
+    const spec = baseSpec();
+    spec.labels[0] = {
+      ...spec.labels[0],
+      font: "serif",
+    } as FrameSpec["labels"][number];
+    spec.labels[1] = {
+      ...spec.labels[1],
+      font: "mono",
+    } as FrameSpec["labels"][number];
+    expect(getFrameSpecIssues(spec)).toEqual([]);
+    const svg = renderSvg({
+      value: "https://qrdx.dev",
+      frame: custom(spec),
+    });
+    expect(svg).toContain("Times New Roman");
+    expect(svg).toContain("ui-monospace");
+  });
+
   it("scales labels with fontScale", () => {
     const size = (fontScale: number) =>
       frameLabels(getFrameLayout(1000, custom(baseSpec(), { fontScale })))[0]

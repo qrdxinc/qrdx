@@ -47,6 +47,29 @@ import {
 
 export { type RGBAColor, rgbToCmyk } from "./utils/parse-color";
 
+/** jsPDF built-in face for a CSS font-family stack. */
+function pdfFace(
+  family: string | undefined
+): "helvetica" | "times" | "courier" {
+  const value = (family ?? "").toLowerCase();
+  if (
+    value.includes("mono") ||
+    value.includes("courier") ||
+    value.includes("menlo") ||
+    value.includes("consolas")
+  ) {
+    return "courier";
+  }
+  if (
+    value.includes("serif") ||
+    value.includes("times") ||
+    value.includes("georgia")
+  ) {
+    return "times";
+  }
+  return "helvetica";
+}
+
 export type PrintUnit = "mm" | "in";
 export type PrintColorMode = "rgb" | "cmyk";
 
@@ -480,7 +503,10 @@ class PdfPainter extends SvgPainter {
     const bold =
       state.fontWeight === "bold" ||
       Number.parseInt(state.fontWeight, 10) >= 600;
-    this.pdf.setFont("helvetica", bold ? "bold" : "normal");
+    this.pdf.setFont(
+      pdfFace(node.attrs["font-family"]),
+      bold ? "bold" : "normal"
+    );
     // jsPDF font sizes are in points; the artwork is in millimetres.
     let fontSize = state.fontSize * scale * (72 / MM_PER_INCH);
     this.pdf.setFontSize(fontSize);

@@ -3891,6 +3891,7 @@
       "frameControls": {
         "uploadSvg": "Upload SVG",
         "publishFrame": "Publish frame",
+        "frameStudio": "Frame Studio",
         "theFrameIsAddedAround": "The frame is added around the code, so the downloaded image gets bigger and the code itself stays scannable.",
         "label": "Label",
         "pickAFrameFirst": "Pick a frame first",
@@ -4934,6 +4935,20 @@
       "defaultDescription": "Enter a name for your theme so you can find it later.",
       "defaultCta": "Save Theme"
     }
+  },
+  "frameStudio": {
+    "title": "Frame Studio",
+    "geometry": "Geometry",
+    "ctaText": "CTA text",
+    "ctaTop": "CTA top",
+    "ctaBottom": "CTA bottom",
+    "exportJson": "Export JSON spec",
+    "downloadSvg": "Download SVG",
+    "downloadPdf": "Download PDF",
+    "useInPlayground": "Use in playground",
+    "saveLibrary": "Save to library",
+    "saveWorkspace": "Save to workspace",
+    "submitCommunity": "Submit to community"
   },
   "limits": {
     "capMeter": {

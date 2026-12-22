@@ -15,6 +15,7 @@ import {
   CUSTOM_FRAME_STYLE,
   checkFrameSpec,
   FRAME_COLOR_TOKENS,
+  FRAME_FONTS,
   FRAME_ICONS,
   FRAME_SPEC_KIND,
   FRAME_SPEC_LIMITS,
@@ -26,6 +27,7 @@ import {
 export {
   CUSTOM_FRAME_STYLE,
   FRAME_COLOR_TOKENS,
+  FRAME_FONTS,
   FRAME_ICON_MAX_SEGMENTS,
   FRAME_ICONS,
   FRAME_SPEC_CAP_HALF,
@@ -248,6 +250,8 @@ const labelFields = {
   maxLength: z.int().min(1).max(FRAME_TEXT_MAX_LENGTH).optional(),
   color: frameSpecColorSchema,
   weight: z.enum(["bold", "regular"]).optional(),
+  /** System typeface (default sans). Never a URL or an uploaded file. */
+  font: z.enum(FRAME_FONTS).optional(),
   /**
    * A band of the artboard that goes away when the label shows no text:
    * the rows from `y` to `y + height` are cut out, everything below moves

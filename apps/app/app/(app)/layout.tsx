@@ -29,6 +29,8 @@ const SHARED_CLIENT_MESSAGES = [
   // Words shared across pages: breadcrumbs, the "New" pill
   // (components/new-tag.tsx), the design and create calls to action.
   "common",
+  // components/sections/tools/frame-studio.tsx on /frame-studio.
+  "frameStudio",
 ];
 
 export default function Layout({ children }: LayoutProps<"/">) {

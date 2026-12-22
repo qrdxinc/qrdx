@@ -1519,6 +1519,8 @@ export interface components {
                 color: components["schemas"]["FrameSpecColor"];
                 /** @enum {string} */
                 weight?: "bold" | "regular";
+                /** @enum {string} */
+                font?: "sans" | "serif" | "mono";
                 collapse?: {
                     y: number;
                     height: number;
@@ -1543,6 +1545,8 @@ export interface components {
                 color: components["schemas"]["FrameSpecColor"];
                 /** @enum {string} */
                 weight?: "bold" | "regular";
+                /** @enum {string} */
+                font?: "sans" | "serif" | "mono";
                 collapse?: {
                     y: number;
                     height: number;

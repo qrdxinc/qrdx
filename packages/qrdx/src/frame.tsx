@@ -14,6 +14,20 @@ import { compact, roundTo } from "./utils/fmt";
 export const FRAME_FONT_FAMILY =
   "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif";
 
+/** System stacks for a spec label's `font` (sans is the default). */
+export const FRAME_FONT_STACKS = {
+  sans: FRAME_FONT_FAMILY,
+  serif: "Georgia, 'Times New Roman', Times, serif",
+  mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+} as const;
+
+/** CSS font-family for a compiled label (sans when unset). */
+export function frameFontStack(
+  font: "sans" | "serif" | "mono" | undefined
+): string {
+  return FRAME_FONT_STACKS[font ?? "sans"];
+}
+
 /**
  * Light gap the classic frames keep between the code and the frame, as a
  * share of the code width. Kept for compatibility: each frame's own gap is
@@ -78,6 +92,8 @@ export interface FrameLabel {
   align?: "start" | "middle" | "end";
   /** CSS font weight (default 700); PDF and EPS draw 600+ as bold */
   fontWeight?: number;
+  /** Spec typeface; sans when unset */
+  font?: "sans" | "serif" | "mono";
   /**
    * The frame text this label draws: "text", "secondaryText", or a custom
    * spec's label id. Every letter of curved text carries its label's field.
@@ -298,7 +314,7 @@ export function wrapWithFrame(
         <text
           data-max-width={round(label.maxWidth)}
           fill={label.color}
-          fontFamily={FRAME_FONT_FAMILY}
+          fontFamily={frameFontStack(label.font)}
           fontSize={round(label.fontSize)}
           fontWeight={label.fontWeight ?? 700}
           key={index}
@@ -449,7 +465,7 @@ export function drawFrameOnCanvas(
 
   for (const label of frameLabels(layout)) {
     ctx.fillStyle = label.color;
-    ctx.font = `${label.fontWeight ?? 700} ${label.fontSize}px ${FRAME_FONT_FAMILY}`;
+    ctx.font = `${label.fontWeight ?? 700} ${label.fontSize}px ${frameFontStack(label.font)}`;
     ctx.textAlign =
       label.align === "start"
         ? "left"

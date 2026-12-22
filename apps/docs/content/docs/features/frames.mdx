@@ -149,6 +149,7 @@ Optional fields the built-in frames use (specs without them draw as before):
 
 | Field | What it does |
 | --- | --- |
+| `labels[].font` | `sans` (the default), `serif` or `mono`. A system face: the spec never holds a font file or a link. SVG and canvas use that stack; PDF maps it to Helvetica, Times or Courier |
 | `labels[].collapse` | `{ y, height }`. When the label shows no text, the band from `y` to `y + height` is cut out: rows below it move up and the artwork gets shorter. Shapes wholly inside the band are left out, and shapes that cross it get shorter. A band cannot cross the code, its padding or another band |
 | `qr.plate` | `"opaque"` (the default), `"background"` or `"none"`. The engine paints a plate in the code's background color under the code. When that background is see-through, `"opaque"` paints the plate and `background` fills white, so artwork never shows through the quiet zone. `"background"` keeps them see-through and leaves the plate out; it is allowed only when nothing but `background` fills, or a ring whose hole holds the plate, lies under the plate. `"none"` paints no plate at all, so the code's own background and margin are its only light space, and `qr.padding` may be under 4%. The artwork frames (`arrow`, `dot-ring` and the others) use it |
 | `stroke` | `{ color, width }` on a rect, circle, ellipse, polygon or path: an outline centered on the shape's edge, drawn after its fill, at most 10% of the artboard's shorter side |

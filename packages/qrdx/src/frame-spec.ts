@@ -488,6 +488,7 @@ function compileLabel(
 ): FrameLabel[] {
   const color = resolve(label.color);
   const weight = label.weight === "regular" ? { fontWeight: 400 } : {};
+  const face = label.font && label.font !== "sans" ? { font: label.font } : {};
   if (label.type === "curved") {
     const { cx, cy, radius, side, spread = 140 } = label.curve;
     const arc = radius * k * ((spread * Math.PI) / 180);
@@ -504,7 +505,7 @@ function compileLabel(
       side,
       color,
       field
-    ).map((letter) => ({ ...letter, ...weight }));
+    ).map((letter) => ({ ...letter, ...weight, ...face }));
   }
   const x = label.box.x * k;
   const y = label.box.y * k;
@@ -533,6 +534,7 @@ function compileLabel(
       color,
       ...(align !== "middle" && { align }),
       ...weight,
+      ...face,
       field,
     },
   ];
