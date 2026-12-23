@@ -2044,7 +2044,7 @@
       },
       "chai": {
         "name": "Chai",
-        "line": "Chai on a wooden board. From straight above it is a plain code: the squares under the tea things in a deep chai brown, the rest in the board's wood. At an angle the squares pale to stone and the board stands on them with a round metal tray in the middle holding a small kettle, two clay kulhads of chai and a plate of round biscuits, a kulhad in each side finder eye, and cardamom, cinnamon, sugar cubes, biscuits and tea leaves on the board, with a little steam rising off the chai. As it turns, the board and the tea things fold down into the code and every biscuit, pod and leaf settles onto its square."
+        "line": "A spread of chai on a big white enamel tray, on the counter of a roadside chai stall. Its top is the code, and everything on it is real tea and spice at its real size: the dark squares are loose black tea with cloves, star anise, black cardamom, peppercorns, cinnamon sticks, tea leaves, little heaps of tea and glasses of black tea on it, the light squares the tray's white enamel with sugar cubes, rusks, biscuits and small cups of milk. Each finder eye is a small square iron tray with a pale tinned well and a heap of tea in its middle; lines of cloves link them, and rings of cloves round a star anise mark the small squares. Round the code the tray holds glasses and clay kulhads of milky chai with steam rising, plates of rusks and biscuits, a bowl of sugar cubes, a saucer of cardamom, spoons, ginger and cinnamon, with tea rings on the enamel. On the counter a big kettle steams on its stove beside glass jars of rusks and biscuits, a carrier of chai glasses, stacks of kulhads and a sugar bowl; the stall's striped awning hangs above, and a street of shops lies in the blur behind. With motion on, the steam rises. As it turns, the view rises until it looks straight down on the code. Day, golden hour or night light; masala, cardamom or clay cup colours; the backdrop picks the awning, the counter and the shops."
       },
       "burger": {
         "name": "Burger",
@@ -2335,7 +2335,6 @@
           "masala": "Masala",
           "elaichi": "Cardamom",
           "kulhad": "Clay cup",
-          "monsoon": "Monsoon",
           "rose": "Rose",
           "coal": "Coal"
         },

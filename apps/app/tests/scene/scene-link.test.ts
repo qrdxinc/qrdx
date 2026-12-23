@@ -245,11 +245,11 @@ describe("the scenes' ids", () => {
     for (const id of HERO_IDS) expect(SCENES[id].id).toBe(id);
   });
 
-  it("on the page are the released ones: the castle first, then those ready of pizza, Diwali and the cake", () => {
+  it("on the page are the released ones: the castle first, then those ready of pizza, Diwali, the cake and chai", () => {
     expect(RELEASED_SCENES[0]).toBe("castle");
     expect(new Set(RELEASED_SCENES).size).toBe(RELEASED_SCENES.length);
     for (const id of RELEASED_SCENES) {
-      expect(["castle", "pizza", "diwali", "cake"], id).toContain(id);
+      expect(["castle", "pizza", "diwali", "cake", "chai"], id).toContain(id);
     }
     expect([...SCENE_IDS]).toEqual([...RELEASED_SCENES]);
     for (const id of SCENE_IDS) {
@@ -480,7 +480,6 @@ describe("the combination in the query", () => {
       "bonsai",
       "biryani",
       "dosa",
-      "chai",
       "burger",
       "ramen",
       "sweets",
@@ -514,11 +513,11 @@ describe("the combination in the query", () => {
     ]);
     // The sky islands offer the light, and no sky
     const islands = HERO_IDS.filter(isIslandHero);
-    expect(islands).toEqual(["cake", "pizza", "diwali", "castle"]);
+    expect(islands).toEqual(["cake", "pizza", "diwali", "chai", "castle"]);
     expect(islands.length).toBe(ISLAND_HEROES.length);
     // Their own looks: 4 seasons, 3 each for the rest
     const choices = weather.map((id) => HERO_CHOICES[id].colours.length);
-    expect(choices).toEqual([4, ...new Array(39).fill(3)]);
+    expect(choices).toEqual([4, ...new Array(38).fill(3)]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One in the organic look brings its own weather and offers its own
@@ -532,7 +531,7 @@ describe("the combination in the query", () => {
         5 *
         6 +
         plain * 6 * 6 +
-        (39 * 3 + 4) * 6 +
+        (38 * 3 + 4) * 6 +
         islands.length * 3 * 3 * 6,
     );
   });

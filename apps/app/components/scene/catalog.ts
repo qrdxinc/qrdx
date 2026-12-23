@@ -73,6 +73,7 @@ export const RELEASED_SCENES = [
   "pizza",
   "diwali",
   "cake",
+  "chai",
 ] as const satisfies readonly HeroId[];
 export type ReleasedSceneId = (typeof RELEASED_SCENES)[number];
 
@@ -781,7 +782,6 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "monsoon",
   "seasons",
   "samosa",
-  "chai",
   "biryani",
   "dosa",
   "ramen",
@@ -822,6 +822,7 @@ export const ISLAND_HEROES: readonly HeroId[] = [
   "diwali",
   "castle",
   "cake",
+  "chai",
 ];
 export const isIslandHero = (scene: HeroId) => ISLAND_HEROES.includes(scene);
 

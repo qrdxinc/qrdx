@@ -9,7 +9,6 @@ import { BEACH_IDS } from "@/components/scene/scenes/beach";
 import { BIRYANI_IDS } from "@/components/scene/scenes/biryani";
 import { BURGER_IDS } from "@/components/scene/scenes/burger";
 import { CAROUSEL_IDS } from "@/components/scene/scenes/carousel";
-import { CHAI_IDS } from "@/components/scene/scenes/chai";
 import { DOSA_IDS } from "@/components/scene/scenes/dosa";
 import { EID_IDS } from "@/components/scene/scenes/eid";
 import { HALLOWEEN_IDS } from "@/components/scene/scenes/halloween";
@@ -49,9 +48,8 @@ const REACH = 1.5;
 /**
  * The organic scenes with solid subjects, each look's choice, and the
  * fewest cards and pieces a look draws: about four fifths of what it draws
- * on the short link (971 in the village, 27 on the samosa tray, 86 round
- * the cake, 36 round the chai, 37 round the biryani, 27 on the dosa's
- * leaf, 34 in and round the ramen, 26 round the burger, 48 on and round
+ * on the short link (971 in the village, 27 on the samosa tray, 37 round
+ * the biryani, 27 on the dosa's leaf, 34 in and round the ramen, 26 round the burger, 48 on and round
  * the thali of sweets, 80 round the Holi plate, 70 round the Pongal pot,
  * 72 round the Lunar New Year table, 34 on and round the Eid table, 82 in
  * and round the pumpkin patch, 76 in and round the wedding mandap, 364
@@ -60,12 +58,11 @@ const REACH = 1.5;
  * rocket, 387 on the treasure island, 275 on the beach, 325 in the
  * sunflower field and 262 in and round the lotus pond), so a set gone
  * missing drops below it. The sky islands (castle, pizza, Diwali, the
- * cake) keep their own rule (island.test.ts).
+ * cake, chai) keep their own rule (island.test.ts).
  */
 const SCENES_WITH_SOLIDS = [
   { id: "village", looks: VILLAGE_IDS, fewest: 780 },
   { id: "samosa", looks: SAMOSA_IDS, fewest: 21 },
-  { id: "chai", looks: CHAI_IDS, fewest: 28 },
   { id: "biryani", looks: BIRYANI_IDS, fewest: 29 },
   { id: "dosa", looks: DOSA_IDS, fewest: 21 },
   { id: "ramen", looks: RAMEN_IDS, fewest: 27 },
