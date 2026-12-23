@@ -610,6 +610,7 @@ describe("islands: settings", () => {
   it("has the settings, and pizza and Diwali stand in them", () => {
     expect(Object.keys(ISLAND_SETTINGS).sort()).toEqual([
       "counter",
+      "land",
       "sky",
       "town",
     ]);
@@ -618,6 +619,7 @@ describe("islands: settings", () => {
     expect(SCENES.diwali.island?.setting).toBe("town");
     expect(SCENES.cake.island?.setting).toBe("counter");
     expect(SCENES.chai.island?.setting).toBe("counter");
+    expect(SCENES.flowers.island?.setting).toBe("land");
   });
 
   it("lights every setting faced as the sky island is lit faced", () => {

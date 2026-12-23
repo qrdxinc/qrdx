@@ -33,7 +33,6 @@ const REACH = 1.5;
 const PLANTS = {
   bonsai: 50,
   banyan: 50,
-  flowers: 50,
   cactus: 30,
   "sikkim-tea": 50,
   himachal: 50,

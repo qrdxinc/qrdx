@@ -44,7 +44,21 @@ describe("the released scenes", () => {
     // RELEASED_SCENES, and these tests take whatever it holds
     expect(RELEASED_SCENES[0]).toBe("castle");
     for (const id of RELEASED_SCENES) {
-      expect(["castle", "pizza", "diwali", "cake", "chai"], id).toContain(id);
+      expect(
+        [
+          "castle",
+          "pizza",
+          "diwali",
+          "cake",
+          "lighthouse",
+          "flowers",
+          "village",
+          "chai",
+          "bengaluru",
+          "rocket",
+        ],
+        id,
+      ).toContain(id);
     }
     expect(DEFAULT_HERO).toBe("castle");
     expect(HIDDEN.length).toBeGreaterThan(0);

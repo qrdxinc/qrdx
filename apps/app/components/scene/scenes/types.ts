@@ -1,8 +1,8 @@
 import type { Object3D } from "three";
 import type { Block, BlockLimits } from "../partition";
 
-/** Where a sky-island scene stands: floating, on a counter, or in a town. */
-export type IslandSetting = "sky" | "counter" | "town";
+/** Where a sky-island scene stands: floating, on a counter, in a town, or in open country. */
+export type IslandSetting = "sky" | "counter" | "town" | "land";
 
 /** What a scene builder gets: the parts to draw and the code's size. */
 export interface BuildContext {
