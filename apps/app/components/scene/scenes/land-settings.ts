@@ -1,6 +1,6 @@
+import * as THREE from "three";
 import { ISLAND_VIEW } from "../island-sky";
 import type { Geo, Kit } from "./island-kit";
-import { ball } from "./island-settings";
 
 /**
  * Open land round a square on the ground (the `land` setting): the island
@@ -16,7 +16,8 @@ import { ball } from "./island-settings";
  * Palette keys (defaults in `LAND_PALETTE`, which a scene's palettes
  * override): `mown`, `meadowGrass`, `pasture`, `hay`, `wheat`, `rapeseed`,
  * `plough`, `lavenderRow`, `woodFloor` (lists), `landSide`, `hedgerow`,
- * `hedgerowSide`, `treeTop`, `treeSide`, `treeLow`, `farWood`, `farmWall`,
+ * `hedgerowSide`, `treeTop`, `treeSide`, `treeLow` (lists of four greens,
+ * a tree each), `farWood`, `farmWall`,
  * `farmRoof`, `farmRoofSide`, `meadowFlower` (a list).
  */
 
@@ -34,11 +35,12 @@ export const LAND_PALETTE = {
   lavenderRow: [0x8a_6a_c0, 0x7e_60_b4],
   woodFloor: [0x4e_7a_34, 0x52_80_38],
   landSide: 0x6a_52_3a,
-  hedgerow: [0x2e_5a_2a, 0x34_62_2e, 0x2a_54_26],
-  hedgerowSide: 0x3e_70_34,
-  treeTop: [0x3a_6e_30, 0x42_78_34, 0x36_66_2c],
-  treeSide: 0x4a_80_38,
-  treeLow: 0x36_60_2a,
+  hedgerow: [0x3a_6e_2e, 0x44_78_32, 0x34_64_2a],
+  hedgerowSide: [0x2e_5a_26, 0x36_64_2a, 0x2a_52_24],
+  // Four greens, a tree each: oak, lime, beech, a blue-green willow
+  treeTop: [0x4c_86_36, 0x6a_9c_3a, 0x3e_74_30, 0x5a_8e_5a],
+  treeSide: [0x3a_6e_2c, 0x56_86_30, 0x30_60_28, 0x48_78_4a],
+  treeLow: [0x2c_56_24, 0x44_6c_28, 0x26_4c_20, 0x38_60_3c],
   farWood: [0x3a_62_34, 0x34_5c_30],
   farmWall: [0xf4_ee_e0, 0xee_e4_d0, 0xf0_e8_dc],
   farmRoof: [0x6a_3e_30, 0x5a_4a_44, 0x74_44_32],
@@ -129,7 +131,57 @@ export function landShape(k: Kit, look: LandLook): Land {
   return { at, ahead, edge, lateral };
 }
 
-/** A round-crowned tree: a trunk and three or four clumps (`cheap` for the far ones). */
+type V3 = readonly [number, number, number];
+
+/**
+ * A rounded clump of leaves: a faceted dome round (x, y, z), `r` across
+ * and `h` high above y (it hangs `low` of that below), six facets round.
+ * Without `under` it sits on something (no underside): 18 triangles; with
+ * it, 24. Its top, sides and underside take the paint's three colours.
+ */
+export function puff(
+  geo: Geo,
+  x: number,
+  y: number,
+  z: number,
+  r: number,
+  h: number,
+  paint: { low: number; side: number; top: number },
+  under = 0,
+  turn = 0,
+) {
+  const n = 6;
+  const apex: V3 = [x, y + h, z];
+  const upper: V3[] = [];
+  const middle: V3[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = turn + (i / n) * Math.PI * 2;
+    const b = a + Math.PI / n;
+    upper.push([
+      x + Math.cos(a) * r * 0.72,
+      y + h * 0.62,
+      z + Math.sin(a) * r * 0.72,
+    ]);
+    middle.push([x + Math.cos(b) * r, y + h * 0.08, z + Math.sin(b) * r]);
+  }
+  const { top, side, low } = paint;
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    const u0 = upper[i] as V3;
+    const u1 = upper[j] as V3;
+    const m0 = middle[i] as V3;
+    const mp = middle[(i + n - 1) % n] as V3;
+    geo.tri(u1, u0, apex, [top, top, top]);
+    geo.tri(u0, u1, m0, [top, top, side]);
+    geo.tri(u0, m0, mp, [top, side, side]);
+    if (under > 0) {
+      const m1 = middle[(i + 1) % n] as V3;
+      geo.tri(m0, m1, [x, y - under, z], [low, low, low]);
+    }
+  }
+}
+
+/** A round-crowned tree: a trunk and clumps of leaves in one of four greens (`cheap` for the far ones). */
 export function landTree(
   k: Kit,
   geo: Geo,
@@ -140,48 +192,40 @@ export function landTree(
   cheap = false,
 ) {
   const trunk = { top: k.p("trunk"), side: k.p("trunk") };
-  geo.cbox(x, z, 0.24 * size, 0.24 * size, g - 0.2, g + 1.2 * size, trunk);
+  geo.cbox(x, z, 0.24 * size, 0.24 * size, g - 0.2, g + 1.1 * size, trunk);
+  const pick = Math.floor(k.hash(Math.round(x * 3), Math.round(z * 5)) * 4);
   const crown = {
-    top: k.p("treeTop"),
-    side: k.p("treeSide"),
-    low: k.p("treeLow"),
+    top: k.p("treeTop", { pick, jit: 0.03 }),
+    side: k.p("treeSide", { pick }),
+    low: k.p("treeLow", { pick }),
   };
-  if (cheap) {
-    geo.prism(
-      x,
-      z,
-      g + 0.8 * size,
-      g + 2.1 * size,
-      0.95 * size,
-      6,
-      crown.top,
-      crown.side,
-      crown.low,
-    );
-    geo.prism(
-      x,
-      z,
-      g + 2.1 * size,
-      g + 2.6 * size,
-      0.6 * size,
-      6,
-      crown.top,
-      crown.side,
-    );
-    return;
-  }
-  const clumps = 4;
+  const turn = k.rand() * Math.PI;
+  // A broad lower clump, then smaller ones round and over it
+  puff(
+    geo,
+    x,
+    g + 0.95 * size,
+    z,
+    1.05 * size,
+    1.25 * size,
+    crown,
+    0.35 * size,
+    turn,
+  );
+  const clumps = cheap ? 1 : 3;
   for (let i = 0; i < clumps; i++) {
-    const a = (i / clumps) * Math.PI * 2 + k.R(-0.4, 0.4);
-    const d = i === 0 ? 0 : k.R(0.45, 0.8) * size;
-    ball(
+    const a = turn + (i / clumps) * Math.PI * 2 + k.R(-0.4, 0.4);
+    const d = (cheap ? 0.1 : k.R(0.42, 0.6)) * size;
+    puff(
       geo,
       x + Math.cos(a) * d,
-      g + k.R(1.7, 2.2) * size - d * 0.3,
+      g + k.R(1.55, 1.85) * size,
       z + Math.sin(a) * d,
-      k.R(0.7, 0.95) * size,
+      k.R(0.6, 0.78) * size,
+      k.R(0.75, 0.95) * size,
       crown,
-      { segments: 7, squash: 0.7, tiers: 4 },
+      0,
+      a,
     );
   }
 }
@@ -334,10 +378,22 @@ export function landSetting(
   };
 
   // ---------------------------------------------------------------- the ground
-  const from = -edge - Math.ceil(reach - edge);
+  // Cells of 1 near the island, 2 further and 4 far off, in blocks of 4
+  // from the land's corner; a cell next to finer ones is a fan through
+  // their corners so no crack opens between them. The ground catches
+  // shadows but casts none (the shadow pass skips it), in a mesh of its own.
+  const holder = new THREE.Group();
+  k.add(holder);
+  const ground = k.geoOf({ holder });
+  k.onLight(() => {
+    holder.traverse((o) => {
+      o.castShadow = false;
+    });
+  });
+  const from = -edge - Math.ceil((reach - edge) / 4) * 4;
   const to = -from;
   const heights = new Map<number, number>();
-  const hkey = (i: number, j: number) => i * 4099 + j;
+  const hkey = (i: number, j: number) => i * 8191 + j;
   const H = (x: number, z: number) => {
     const key = hkey(Math.round((x - from) * 2), Math.round((z - from) * 2));
     let h = heights.get(key);
@@ -347,30 +403,95 @@ export function landSetting(
     }
     return h;
   };
-  for (let x = from; x < to; x += 1) {
-    for (let z = from; z < to; z += 1) {
-      const cx = x + 0.5;
-      const cz = z + 0.5;
-      if (Math.max(Math.abs(cx), Math.abs(cz)) < edge) continue;
-      if (!seen(cx, cz)) continue;
-      const [key] = groundKey(cx, cz);
-      const top = p(key, {
-        pick: Math.floor(k.hash(Math.round(cx * 3), Math.round(cz * 5)) * 3),
-        jit: 0.035,
-      });
+  const outOf = (x: number, z: number) =>
+    Math.max(Math.abs(x), Math.abs(z)) - edge;
+  /** The size of the cell holding (x, z): 1, 2 or 4, or 0 where there is none. */
+  const cellAt = (x: number, z: number) => {
+    if (x < from || z < from || x >= to || z >= to) return 0;
+    const bx = from + Math.floor((x - from) / 4) * 4;
+    const bz = from + Math.floor((z - from) / 4) * 4;
+    let size = 1;
+    if (outOf(bx + 2, bz + 2) > 22 * K) size = 4;
+    else {
+      const hx = bx + Math.floor((x - bx) / 2) * 2;
+      const hz = bz + Math.floor((z - bz) / 2) * 2;
+      if (outOf(hx + 1, hz + 1) > 7 * K) size = 2;
+    }
+    const cx = from + (Math.floor((x - from) / size) + 0.5) * size;
+    const cz = from + (Math.floor((z - from) / size) + 0.5) * size;
+    if (outOf(cx, cz) < 0 || !seen(cx, cz)) return 0;
+    return size;
+  };
+  const cell = (x: number, z: number, size: number) => {
+    const cx = x + size / 2;
+    const cz = z + size / 2;
+    const [key] = groundKey(cx, cz);
+    const top = p(key, {
+      pick: Math.floor(k.hash(Math.round(cx * 3), Math.round(cz * 5)) * 3),
+      jit: 0.035,
+    });
+    const ids = [top, top, top] as const;
+    // Each edge's corners, split where the cells beyond it are finer
+    const beyond = (ex: number, ez: number, dx: number, dz: number) => {
+      let n = size;
+      for (let t = 0.5; t < size; t += 1) {
+        const m = cellAt(ex + dx * t + dz * 0.01, ez + dz * t - dx * 0.01);
+        if (m > 0 && m < n) n = m;
+      }
+      return n;
+    };
+    const edges = [
+      [x, z, 1, 0],
+      [x + size, z, 0, 1],
+      [x + size, z + size, -1, 0],
+      [x, z + size, 0, -1],
+    ].map(([ex, ez, dx, dz]) => [
+      ex as number,
+      ez as number,
+      dx as number,
+      dz as number,
+      beyond(ex as number, ez as number, dx as number, dz as number),
+    ]);
+    const finer = edges.some(([, , , , n]) => (n as number) < size);
+    if (!finer) {
       const a = [x, H(x, z), z] as const;
-      const b = [x, H(x, z + 1), z + 1] as const;
-      const c = [x + 1, H(x + 1, z), z] as const;
-      const d = [x + 1, H(x + 1, z + 1), z + 1] as const;
-      solid.tri(a, b, c, [top, top, top]);
-      solid.tri(c, b, d, [top, top, top]);
+      const b = [x, H(x, z + size), z + size] as const;
+      const c = [x + size, H(x + size, z), z] as const;
+      const d = [x + size, H(x + size, z + size), z + size] as const;
+      ground.tri(a, b, c, ids);
+      ground.tri(c, b, d, ids);
+      return;
+    }
+    const middle = [cx, at(cx, cz), cz] as const;
+    for (const [ex = 0, ez = 0, dx = 0, dz = 0, step = size] of edges) {
+      for (let t = 0; t < size; t += step) {
+        const ax = ex + dx * t;
+        const az = ez + dz * t;
+        const bx = ex + dx * (t + step);
+        const bz = ez + dz * (t + step);
+        ground.tri([bx, H(bx, bz), bz], [ax, H(ax, az), az], middle, ids);
+      }
+    }
+  };
+  for (let bx = from; bx < to; bx += 4) {
+    for (let bz = from; bz < to; bz += 4) {
+      for (let x = bx; x < bx + 4; x += 1) {
+        for (let z = bz; z < bz + 4; z += 1) {
+          const size = cellAt(x + 0.5, z + 0.5);
+          // A cell is drawn once, from its own corner
+          if (size === 0) continue;
+          if ((x - from) % size !== 0 || (z - from) % size !== 0) continue;
+          cell(x, z, size);
+        }
+      }
     }
   }
 
   // ---------------------------------------------------------------- hedgerows, woods, trees, farms
   const near = edge + 4;
-  // Hedgerows along the fields' edges, with a tree now and then
-  const hedge = { top: p("hedgerow"), side: p("hedgerowSide") };
+  // Hedgerows along the fields' edges: rounded clumps in a few greens, a
+  // tree now and then; far off only the trees (the fields' colours carry it)
+  const hedgeReach = 30 * K;
   const along = (u: number, v: number) =>
     [u * fw * fc - v * fh * fs, u * fw * fs + v * fh * fc] as const;
   const span = Math.ceil((reach * 2) / Math.min(fw, fh)) + 4;
@@ -380,7 +501,7 @@ export function landSetting(
       // A field's two near edges: along u at v = j, along v at u = i
       for (const dir of [0, 1] as const) {
         const len = dir === 0 ? fw : fh;
-        const steps = Math.ceil(len / 0.85);
+        const steps = Math.ceil(len / 1.2);
         const gap = Math.floor(k.hash(i * 3 + dir, j * 5) * steps);
         for (let s = 0; s < steps; s++) {
           if (Math.abs(s - gap) < 2) continue;
@@ -389,10 +510,26 @@ export function landSetting(
           const out = Math.max(Math.abs(x), Math.abs(z)) - edge;
           if (out < near - edge || keep(x, z) || !seen(x, z)) continue;
           const g = at(x, z);
-          const w = 0.8 + k.hash(Math.round(x * 7), Math.round(z * 3)) * 0.3;
-          solid.cbox(x, z, w, w, g - 0.2, g + 0.45 + 0.25 * k.rand(), hedge);
-          if (k.hash(Math.round(x * 5), Math.round(z * 9)) > 0.93) {
-            landTree(k, k.solid, x, z, g, 0.9 + k.rand() * 0.4, out > 26);
+          const roll = k.hash(Math.round(x * 5), Math.round(z * 9));
+          if (roll > 0.93) {
+            landTree(k, k.solid, x, z, g, 0.9 + k.rand() * 0.4, out > 20 * K);
+          } else if (out < hedgeReach) {
+            const pick = Math.floor(roll * 9) % 3;
+            puff(
+              solid,
+              x,
+              g - 0.15,
+              z,
+              0.72 + roll * 0.3,
+              0.75 + k.rand() * 0.35,
+              {
+                top: p("hedgerow", { pick, jit: 0.04 }),
+                side: p("hedgerowSide", { pick }),
+                low: p("hedgerowSide", { pick }),
+              },
+              0,
+              roll * 3,
+            );
           }
         }
       }
@@ -405,7 +542,15 @@ export function landSetting(
           );
           const out = Math.max(Math.abs(x), Math.abs(z)) - edge;
           if (out < near - edge || keep(x, z) || !seen(x, z)) continue;
-          landTree(k, k.solid, x, z, at(x, z), 1 + k.rand() * 0.5, out > 22);
+          landTree(
+            k,
+            k.solid,
+            x,
+            z,
+            at(x, z),
+            1 + k.rand() * 0.5,
+            out > 16 * K,
+          );
         }
       }
       // A lone oak in a pasture, a farmhouse now and then
@@ -414,7 +559,7 @@ export function landSetting(
       const out = Math.max(Math.abs(cx), Math.abs(cz)) - edge;
       if (out < near - edge + 2 || keep(cx, cz) || !seen(cx, cz)) continue;
       if (crop === "pasture" && roll > 0.5) {
-        landTree(k, k.solid, cx, cz, at(cx, cz), 1.3, out > 24);
+        landTree(k, k.solid, cx, cz, at(cx, cz), 1.3, out > 18 * K);
       } else if (crop === "meadowGrass" && roll > 0.82) {
         farmhouse(k, k.solid, cx, cz, at(cx, cz), 1, look.windows);
         poplar(k, k.solid, cx + 2.2, cz - 1.2, at(cx + 2.2, cz - 1.2), 1);
@@ -428,7 +573,7 @@ export function landSetting(
     }
   }
   // Wild flowers in the meadow near the square
-  for (let n = 0; n < 900 * K * K; n++) {
+  for (let n = 0; n < 600 * K * K; n++) {
     const x = k.R(-edge - 14, edge + 14);
     const z = k.R(-edge - 14, edge + 14);
     const out = Math.max(Math.abs(x), Math.abs(z)) - edge;

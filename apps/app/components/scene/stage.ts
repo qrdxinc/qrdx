@@ -1077,7 +1077,7 @@ export function createStage(
     const fade = 1 - t;
     // With motion, the view drifts a little while it's at an angle
     const drift = motion ? fade : 0;
-    const pitch = lerp(view.pitch[0], view.pitch[1], t);
+    const pitch = lerp(setting.view.pitch ?? view.pitch[0], view.pitch[1], t);
     const yaw =
       lerp(view.yaw[0], view.yaw[1], t) + drift * 4 * Math.sin(clock * 0.18);
     const fov = Math.exp(lerp(Math.log(view.fov[0]), Math.log(view.fov[1]), t));

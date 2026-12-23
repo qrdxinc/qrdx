@@ -445,9 +445,11 @@ export interface IslandSettingLook {
    * island's (a town's square fills the frame, the town round it is the
    * backdrop); `wide` replaces `ISLAND_VIEW.wide`'s angled value (how much
    * wider than tall the top looks, for narrow frames). Faced, every
-   * setting frames the code the same.
+   * setting frames the code the same. `pitch`, when given, replaces
+   * `ISLAND_VIEW.pitch`'s angled value (a square on the ground looks down
+   * more steeply, so it fills the frame); never below it.
    */
-  view: { closer: number; wide: number };
+  view: { closer: number; pitch?: number; wide: number };
 }
 
 export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
@@ -481,6 +483,7 @@ export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
     fog: [0.4, 5],
     lights: LAND_LIGHTS,
     shadow: 2,
-    view: { closer: 1.5, wide: 1.1 },
+    // On the ground the camera looks down more steeply, so the garden fills the frame
+    view: { closer: 1.5, pitch: 36, wide: 1 },
   },
 };

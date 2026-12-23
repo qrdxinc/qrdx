@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { Geo, IslandTheme, Kit } from "./island-kit";
 import { ball, quadToward } from "./island-settings";
-import { landSetting } from "./land-settings";
+import { landSetting, puff } from "./land-settings";
 
 /**
  * The walled garden round the flowers' code (flowers.ts): inside the rim a
@@ -86,16 +86,19 @@ function borderPlant(k: Kit, x: number, z: number, g: number, tall: number) {
       y += (h - 0.2) / n;
     }
   } else if (pick < 0.7) {
-    ball(
+    const r = 0.3 * Math.min(1.2, tall);
+    puff(
       k.leaf,
       x,
-      g + 0.25 * tall,
+      g,
       z,
-      0.3 * Math.min(1.2, tall),
+      r,
+      r * 1.5,
       { top: colour, side: k.p("borderLeaf"), low: k.p("roseLeafLow") },
-      { segments: 7, squash: 0.8, tiers: 4 },
+      0,
+      pick * 9,
     );
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 4; i++) {
       k.leaf.cbox(
         x + k.R(-0.2, 0.2),
         z + k.R(-0.2, 0.2),
@@ -129,14 +132,54 @@ function borderPlant(k: Kit, x: number, z: number, g: number, tall: number) {
         top: k.p("borderLeaf"),
         sway: [g, 2],
       });
-      ball(
+      const head = k.p("lavSide");
+      puff(
         k.leaf,
         ax,
-        g + h + 0.06,
+        g + h - 0.02,
         az,
-        0.09,
-        { top: k.p("lavSide"), side: k.p("lavSide") },
-        { segments: 6, tiers: 3 },
+        0.1,
+        0.16,
+        { top: head, side: head, low: head },
+        0.06,
+      );
+    }
+  }
+}
+
+/**
+ * Low clipped box along the walk's outer edge, just outside the quiet
+ * zone: variegated, its leaves tipped with cream.
+ */
+function boxEdging(k: Kit, r: number, c: number, g: number) {
+  const { N, Q } = k;
+  const x0 = k.X0(c);
+  const z0 = k.Z0(r);
+  const o = {
+    top: k.p("boxTop"),
+    side: k.p("boxSide"),
+    low: k.p("roseLeafLow"),
+    sway: [g, 1] as const,
+  };
+  const tip = { top: k.p("boxTip"), side: k.p("boxTip") };
+  const h = 0.26;
+  // The strips on the walk's sides of this cell: [x0, z0, x1, z1] within it
+  const strips: [number, number, number, number][] = [];
+  if (r === -Q - 1) strips.push([0, 0.56, 1, 0.96]);
+  if (r === N + Q) strips.push([0, 0.04, 1, 0.44]);
+  if (c === -Q - 1) strips.push([0.56, 0, 0.96, 1]);
+  if (c === N + Q) strips.push([0.04, 0, 0.44, 1]);
+  for (const [a0, b0, a1, b1] of strips) {
+    k.leaf.box(x0 + a0, g, z0 + b0, x0 + a1, g + h, z0 + b1, o);
+    for (let i = 0; i < 3; i++) {
+      k.leaf.cbox(
+        x0 + k.R(a0 + 0.08, a1 - 0.08),
+        z0 + k.R(b0 + 0.08, b1 - 0.08),
+        0.08,
+        0.08,
+        g + h - 0.01,
+        g + h + 0.03,
+        tip,
       );
     }
   }
@@ -164,6 +207,7 @@ function apron(k: Kit, r: number, c: number, g: number, rim: number) {
     return;
   }
   const gateGap = r >= N + Q && Math.abs(x0 + 0.5) < 2.6;
+  if (ring === 0) boxEdging(k, r, c, g);
   // Mown stripes, across the lawn's length
   if (ring <= rim - 3 || gateGap) {
     const stripe = northSouth ? (c & 1) === 0 : (r & 1) === 0;
@@ -190,11 +234,18 @@ function apron(k: Kit, r: number, c: number, g: number, rim: number) {
   // The border: tall against the back walls, lower in front
   const tall = front ? 0.6 : ring === rim - 1 ? 1.25 : 0.85;
   const e = edgeOf(k, rim) - 0.72;
-  for (const [u, v] of [
-    [0.28, 0.3],
-    [0.72, 0.34],
-    [0.5, 0.72],
-  ] as const) {
+  const spots =
+    k.N > 45
+      ? ([
+          [0.3, 0.34],
+          [0.7, 0.66],
+        ] as const)
+      : ([
+          [0.28, 0.3],
+          [0.72, 0.34],
+          [0.5, 0.72],
+        ] as const);
+  for (const [u, v] of spots) {
     const x = Math.max(-e, Math.min(e, x0 + u));
     const z = Math.max(-e, Math.min(e, z0 + v));
     borderPlant(k, x, z, g, tall * k.R(0.85, 1.15));
@@ -813,31 +864,46 @@ function lawnThings(k: Kit, rim: number) {
 function orchard(k: Kit, at: (x: number, z: number) => number, rim: number) {
   const e = edgeOf(k, rim);
   const trunk = { top: k.p("trunk"), side: k.p("trunk") };
-  const crown = {
-    top: k.p("treeTop"),
-    side: k.p("treeSide"),
-    low: k.p("treeLow"),
-  };
   const tree = (x: number, z: number) => {
     const g = at(x, z);
     const s = k.R(0.9, 1.1);
+    const pick = k.rand() > 0.5 ? 0 : 1;
+    const crown = {
+      top: k.p("treeTop", { pick, jit: 0.03 }),
+      side: k.p("treeSide", { pick }),
+      low: k.p("treeLow", { pick }),
+    };
     k.solid.cbox(x, z, 0.22, 0.22, g - 0.2, g + 1.3 * s, trunk);
-    ball(k.leaf, x, g + 1.85 * s, z, 1.05 * s, crown, {
-      segments: 9,
-      squash: 0.72,
-      tiers: 5,
-    });
-    ball(k.leaf, x + 0.35, g + 2.35 * s, z - 0.25, 0.65 * s, crown, {
-      segments: 8,
-      squash: 0.75,
-      tiers: 4,
-    });
-    for (let n = 0; n < 9; n++) {
+    const turn = k.rand() * Math.PI;
+    puff(k.leaf, x, g + 1.2 * s, z, 1.15 * s, 1.15 * s, crown, 0.3 * s, turn);
+    puff(
+      k.leaf,
+      x + 0.35 * s,
+      g + 1.95 * s,
+      z - 0.25 * s,
+      0.7 * s,
+      0.75 * s,
+      crown,
+      0,
+      turn + 1,
+    );
+    puff(
+      k.leaf,
+      x - 0.4 * s,
+      g + 1.8 * s,
+      z + 0.3 * s,
+      0.6 * s,
+      0.6 * s,
+      crown,
+      0,
+      turn + 2,
+    );
+    for (let n = 0; n < 7; n++) {
       const a = k.rand() * Math.PI * 2;
-      const y = g + k.R(1.5, 2.2) * s;
+      const y = g + k.R(1.3, 1.7) * s;
       k.solid.cbox(
-        x + Math.cos(a) * 1.0 * s,
-        z + Math.sin(a) * 1.0 * s,
+        x + Math.cos(a) * 1.08 * s,
+        z + Math.sin(a) * 1.08 * s,
         0.13,
         0.13,
         y,

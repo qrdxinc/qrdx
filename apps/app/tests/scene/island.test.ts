@@ -642,6 +642,11 @@ describe("islands: settings", () => {
       // Faced, every setting frames the code the same; only the angle comes closer
       expect(setting.view.closer).toBeGreaterThanOrEqual(1);
       expect(setting.view.wide).toBeGreaterThanOrEqual(1);
+      // A setting may look down more steeply, never less (the eye rays are
+      // checked at ISLAND_VIEW's angled pitch, the shallowest)
+      const pitch = setting.view.pitch ?? ISLAND_VIEW.pitch[0];
+      expect(pitch, name).toBeGreaterThanOrEqual(ISLAND_VIEW.pitch[0]);
+      expect(pitch, name).toBeLessThan(ISLAND_VIEW.pitch[1]);
     }
   });
 
