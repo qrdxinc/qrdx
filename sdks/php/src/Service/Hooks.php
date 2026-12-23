@@ -66,4 +66,29 @@ final readonly class Hooks
 
         return Decode::list($this->transport->json($request), 'GET /hooks/sample', WebhookEvent::from(...));
     }
+
+    /**
+     * Sample payloads for a named Zapier or Make trigger.
+     *
+     * @return list<WebhookEvent>
+     */
+    public function triggerSamples(string $trigger): array
+    {
+        $request = new Request('GET', '/hooks/triggers/' . Request::id($trigger));
+
+        return Decode::list($this->transport->json($request), 'GET /hooks/triggers/{trigger}', WebhookEvent::from(...));
+    }
+
+    /** Subscribes `$targetUrl` to one named trigger. The result's `secret` is shown only once. */
+    public function subscribeTrigger(string $trigger, string $targetUrl): CreatedHook
+    {
+        $request = new Request('POST', '/hooks/triggers/' . Request::id($trigger), json: ['target_url' => $targetUrl]);
+
+        return CreatedHook::from(Fields::of($this->transport->json($request), 'POST /hooks/triggers/{trigger}'));
+    }
+
+    public function unsubscribeTrigger(string $trigger, string $id): void
+    {
+        $this->transport->send(new Request('DELETE', '/hooks/triggers/' . Request::id($trigger) . '/' . Request::id($id)));
+    }
 }

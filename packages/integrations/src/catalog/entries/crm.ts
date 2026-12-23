@@ -290,4 +290,113 @@ export const crm: IntegrationCatalogEntry[] = [
     keywords: ["crm", "leads", "zoho", "sales", "forms", "oauth"],
     related: ["hubspot", "pipedrive", "webhooks"],
   },
+  {
+    slug: "salesforce",
+    name: "Salesforce",
+    tagline:
+      "Every form response on your hosted pages creates or updates a Salesforce lead, and scans are logged as Tasks.",
+    description: [
+      "Connect Salesforce, choose the pages, and map each form's questions to lead fields. Email, name, company and phone are suggested for you. A response from an email that already has a lead updates that lead; any other response creates one. Salesforce needs a last name and a company on every new lead: when a form doesn't give them, QRdx uses the first name or the part of the email before the @, and Unknown for the company.",
+      "Turn on scan attribution and each scan of the workspace's codes becomes a completed Task with the code, country, city, device and whether it was a QR scan or an NFC tap. QRdx never sends a visitor identity, an IP address or a precise location.",
+      "QRdx asks for API access and a refresh token, only ever creates and updates leads and creates Tasks, and sends only questions you map.",
+    ],
+    kind: "connect",
+    surface: "integrations",
+    categories: ["crm"],
+    logo: { type: "feature", icon: "Global" },
+    plan: "free",
+    builtBy: "QRdx",
+    website: "https://www.salesforce.com",
+    primaryAction: {
+      type: "link",
+      label: "Connect Salesforce",
+      href: "/settings/integrations/salesforce",
+    },
+    steps: [
+      {
+        title: "Click Enable and sign in to Salesforce",
+        body: "Settings → Integrations → Salesforce. Allow API access. Sandbox orgs use the same QRdx app; Salesforce sends the org's instance URL back after sign-in.",
+      },
+      {
+        title: "Choose pages and map fields",
+        body: "Pick the hosted pages whose forms should reach Salesforce, check the suggested mapping, and turn the lead sync on. Turn on scan Tasks if you want scan attribution.",
+      },
+      {
+        title: "New responses become leads",
+        body: "Responses after you turn it on are sent within minutes. Responses without an email are skipped.",
+      },
+    ],
+    capabilities: [
+      {
+        title: "Matched by email",
+        description: "Later responses from the same email update its lead.",
+      },
+      {
+        title: "Scan attribution",
+        description:
+          "Each scan becomes a completed Task, without visitor identity.",
+      },
+      DELIVERY,
+    ],
+    keywords: [
+      "crm",
+      "leads",
+      "salesforce",
+      "sales",
+      "forms",
+      "oauth",
+      "scans",
+    ],
+    related: ["hubspot", "marketo", "webhooks"],
+  },
+  {
+    slug: "marketo",
+    name: "Marketo",
+    tagline:
+      "Every form response on your hosted pages creates or updates a Marketo lead, and scans can be logged as custom activities.",
+    description: [
+      "Connect Marketo with a LaunchPoint custom service, choose the pages, and map each form's questions to lead fields. Email, name, company and phone are suggested for you. A response from an email that already has a lead updates that lead; any other response creates one.",
+      "Scan attribution needs a custom activity type in Marketo. Once you enter its id, each scan is written on a placeholder lead for that code, with country, city, device and whether it was a QR scan or an NFC tap. QRdx never sends a visitor identity.",
+    ],
+    kind: "connect",
+    surface: "integrations",
+    categories: ["crm"],
+    logo: { type: "feature", icon: "Sms" },
+    plan: "free",
+    builtBy: "QRdx",
+    website: "https://business.adobe.com/products/marketo/adobe-marketo.html",
+    primaryAction: {
+      type: "link",
+      label: "Connect Marketo",
+      href: "/settings/integrations/marketo",
+    },
+    steps: [
+      {
+        title: "Create a custom service and paste its credentials",
+        body: "In Marketo, open Admin → LaunchPoint, create a custom service, then in Settings → Integrations → Marketo enter the Munchkin account ID, client ID and client secret.",
+      },
+      {
+        title: "Choose pages and map fields",
+        body: "Pick the hosted pages whose forms should reach Marketo, check the suggested mapping, and turn the lead sync on.",
+      },
+      {
+        title: "Optional: name a custom activity type for scans",
+        body: "Create a custom activity in Marketo and enter its id to log scans. Without it, only form responses are sent.",
+      },
+    ],
+    capabilities: [
+      {
+        title: "Matched by email",
+        description: "Later responses from the same email update its lead.",
+      },
+      {
+        title: "Scan attribution",
+        description:
+          "Custom activities on a placeholder lead per code, without visitor identity.",
+      },
+      DELIVERY,
+    ],
+    keywords: ["crm", "leads", "marketo", "marketing", "forms", "scans"],
+    related: ["salesforce", "hubspot", "webhooks"],
+  },
 ];

@@ -143,7 +143,10 @@ class ModelsTest < Minitest::Test
       "updateBarcode" => Qrdx::Barcode, "getCommunityItem" => Qrdx::CommunityItemDetail,
       "deleteCode" => Qrdx::Deleted, "deleteCodeAlias" => Qrdx::Deleted, "deleteBarcode" => Qrdx::Deleted
     }
-    whole = { "createHook" => Qrdx::CreatedHook, "createConversion" => Qrdx::Conversion, "createArt" => Qrdx::ArtResult }
+    whole = {
+      "createHook" => Qrdx::CreatedHook, "subscribeTrigger" => Qrdx::CreatedHook,
+      "createConversion" => Qrdx::Conversion, "createArt" => Qrdx::ArtResult
+    }
     lists = { "listCodes" => Qrdx::Code, "listBarcodes" => Qrdx::Barcode, "listCommunityItems" => Qrdx::CommunityItem,
               "listHooks" => Qrdx::Hook, "listThemes" => Qrdx::Theme, "listCodeAliases" => Qrdx::PathAlias }
     MockAPI.operations.each do |operation|
@@ -162,7 +165,8 @@ class ModelsTest < Minitest::Test
           if by_operation.key?(operation.id) then yield by_operation[operation.id], value.fetch("data")
           elsif whole.key?(operation.id) then yield whole[operation.id], value
           elsif lists.key?(operation.id) then value.fetch("data").each { |item| yield lists[operation.id], item }
-          elsif operation.id == "getHookSamples" then value.each { |item| yield Qrdx::WebhookEvent, item }
+          elsif %w[getHookSamples getTriggerSamples].include?(operation.id)
+            value.each { |item| yield Qrdx::WebhookEvent, item }
           end
         end
       end

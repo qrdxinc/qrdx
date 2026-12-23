@@ -57,6 +57,7 @@ describe("app nav", () => {
       ["Plan & usage", "/dashboard/acme/settings/usage"],
       ["Team", "/dashboard/acme/settings/team"],
       ["Brand Kit", "/dashboard/acme/settings/brand"],
+      ["Scheduled reports", "/dashboard/acme/settings/reports"],
       // Agency tools (Business)
       ["Client portal", "/dashboard/acme/settings/clients"],
     ]);
@@ -100,6 +101,7 @@ describe("app nav", () => {
         "/dashboard/acme/settings/usage",
         "/dashboard/acme/settings/team",
         "/dashboard/acme/settings/brand",
+        "/dashboard/acme/settings/reports",
         "/dashboard/acme/settings/clients",
         "/dashboard/acme/settings/domains",
         "/dashboard/acme/settings/sso",

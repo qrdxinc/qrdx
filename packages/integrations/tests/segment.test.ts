@@ -748,7 +748,13 @@ describe("Segment as a data-out integration", () => {
       const keys = SINK_STREAMS[provider].map((slot) => slot.key);
       expect(new Set(keys).size, provider).toBe(keys.length);
       for (const key of keys) expect(SYNC_STATE_KEYS).toContain(key);
-      if (provider !== "segment") expect(keys).toEqual(["sync"]);
+      if (
+        provider !== "segment" &&
+        provider !== "salesforce" &&
+        provider !== "marketo"
+      ) {
+        expect(keys).toEqual(["sync"]);
+      }
     }
   });
 

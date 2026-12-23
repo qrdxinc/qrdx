@@ -87,6 +87,10 @@ vi.mock("@/lib/events/worker-due", () => ({
 }));
 vi.mock("@/lib/data-connections/server", () => ({
   dataCallsAllowed: () => true,
+  getFreshConnection: async () => ({
+    status: "active",
+    accessToken: "zoho-token",
+  }),
 }));
 vi.mock("@/lib/data-connections/data", () => ({
   loadScans: async () => [],

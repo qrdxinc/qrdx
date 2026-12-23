@@ -11,6 +11,7 @@ import { requireDashboardScope } from "@/app/(app)/dashboard/codes/_lib/qr-codes
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import { UpgradeGate } from "@/components/limits/upgrade-gate";
 import { getSsoOverview } from "@/ee/sso/connections";
+import { ScimPanel } from "@/ee/sso/scim-panel";
 import { SsoManager } from "@/ee/sso/sso-manager";
 import { SsoSample } from "@/ee/sso/sso-sample";
 import { currentSession } from "@/lib/account/confirmation-server";
@@ -18,6 +19,8 @@ import { getCheckoutOpen } from "@/lib/checkout-availability";
 import { forbiddenMessage } from "@/lib/permissions";
 import { cheapestPlanWith } from "@/lib/plans";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
+import { scimBaseUrl } from "@/lib/scim/http";
+import { listScimTokens } from "@/lib/scim/tokens";
 
 export const metadata: Metadata = {
   title: "Single sign-on",
@@ -36,6 +39,14 @@ export default async function SsoSettingsPage() {
     session ? { sessionId: session.sessionId, email: session.email } : null,
   );
   const { plan, licensed, allowed, canManage, connection } = overview;
+  let scimTokens: Awaited<ReturnType<typeof listScimTokens>> = [];
+  if (licensed && (allowed || connection)) {
+    try {
+      scimTokens = await listScimTokens(scope);
+    } catch {
+      scimTokens = [];
+    }
+  }
   const gatePlan = (cheapestPlanWith((limits) => limits.sso) ??
     "business") as PaidPlan;
 
@@ -95,6 +106,13 @@ export default async function SsoSettingsPage() {
         )}
 
         {(allowed || connection) && <SsoManager overview={overview} />}
+        {licensed && (allowed || connection) && (
+          <ScimPanel
+            baseUrl={scimBaseUrl()}
+            canManage={canManage}
+            tokens={scimTokens}
+          />
+        )}
       </SettingsStack>
     </>
   );

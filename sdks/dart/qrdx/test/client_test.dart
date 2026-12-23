@@ -110,6 +110,17 @@ void main() {
     await client.deleteHook(hook.id);
     final samples = await client.getHookSamples('scan.created');
     expect(samples.first.type, 'scan.created');
+    final triggerSamples = await client.getTriggerSamples('new_scan');
+    expect(triggerSamples.first.type, 'scan.created');
+    final subscribed = await client.subscribeTrigger(
+        'new_scan', 'https://example.com/webhooks/qrdx');
+    expect(subscribed.secret, isNotNull);
+    await client.unsubscribeTrigger('new_scan', subscribed.id);
+    final action = await client.runAction('create_dynamic_code', {
+      'destinationUrl': 'https://example.com/menu',
+      'title': 'Spring menu',
+    });
+    expect(action['id'], isNotEmpty);
 
     final profile = await client.getProfile();
     expect(profile.email, contains('@'));
@@ -157,7 +168,7 @@ void main() {
 
     final called = {for (final r in log) r.operation.id};
     final all = {for (final op in operations) op.id};
-    expect(all, hasLength(32));
+    expect(all, hasLength(36));
     expect(called, all,
         reason: 'operations not called: ${all.difference(called)}');
     for (final r in log) {
