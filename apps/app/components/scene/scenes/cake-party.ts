@@ -12,11 +12,12 @@ import { lathe, orb } from "./pizza-kitchen";
 /**
  * The party round the cake (cake.ts), all outside the code and its quiet
  * zone: the cake's edge (a border of piped buttercream shells, strawberries,
- * sprinkles and four tall candles on its corners), its sides (sponge, cream
- * and jam under a thin scrape of buttercream, a beaded border at its foot),
- * the white stand it stands on, and the table and the room (the counter
- * setting, island-settings.ts, without its board and its flour): a cloth
- * with confetti on it, plates and forks, a cut slice on its plate, gift
+ * sprinkles and three tall candles on its corners), its sides (sponge,
+ * cream and jam in wavering layers, crumbs in the sponge, ganache drips
+ * from the top, a beaded border at its foot), the gold cake board it
+ * stands on, and the table and the room (the counter setting,
+ * island-settings.ts, without its wooden board and its flour, its wall a
+ * striped wallpaper): a cloth with confetti on it, plates and forks, a cut slice on its plate, gift
  * boxes with ribbons, party hats, a jug of lemonade and glasses, balloons
  * rising on their strings, and bunting and fairy lights on the wall behind.
  * Sizes are in `u`, a real-size unit: a short link's cake is 43 u across,
@@ -25,17 +26,15 @@ import { lathe, orb } from "./pizza-kitchen";
  * Palette keys (cake.ts): `frost`, `frostSide`, `sponge` (a list),
  * `spongeCrumb`, `filling`, `jam`, `jamSide`, `strawberry` (a list),
  * `strawberryLow`, `strawberrySeed`, `strawberryLeaf`, `sprinkle` (a list),
- * `candle` and `candleStripe` (lists), `wick`, `flame` (a list), `stand` (a
- * list), `standSide`, `standLow`, and the party's own (defaults below).
+ * `candle` and `candleStripe` (lists), `wick`, `flame` (a list), `choc` and
+ * `chocHigh` (the ganache), `cakeBoard` (a list: the foil and its sheen),
+ * `cakeBoardSide`, `cakeBoardRibbon`, and the party's things' own.
  */
 
 type V3 = readonly [number, number, number];
 
 const UP: V3 = [0, 1, 0];
 const TAU = Math.PI * 2;
-
-/** The stand's height under the cake, in u. */
-const STAND = 10;
 
 /** A box turned by `a` round its middle (x, z), from y0 to y1, `w` across and `d` deep. */
 function turnedBox(
@@ -357,84 +356,199 @@ export function cakeRim(
 
 // ------------------------------------------------------------------ the cake's sides
 
+/** A soft waver along a side, -1 to 1: two slow waves, their phases its own. */
+function waver(seed: number, t: number) {
+  return (
+    0.6 * Math.sin(t * 0.55 + seed * 2.3) +
+    0.4 * Math.sin(t * 1.37 + seed * 5.1)
+  );
+}
+
 /**
- * The cake's four sides down to its stand: sponge, cream and jam in layers
- * under a thin scrape of buttercream that covers some of the sponge and
- * leaves the rest showing, the cream and the jam a little proud, a band of
- * buttercream along the top and a border of beads at the foot.
+ * The cake's four sides down to its board: sponge, cream and jam in layers,
+ * their lines wavering a little as a real cake's do, the cream and the jam
+ * a little proud and the sponge flecked with crumbs; along the top a rim of
+ * chocolate ganache with drips running down over the layers, and a border
+ * of piped beads at the foot. All of it is past the quiet zone.
  */
 export function cakeSides(k: Kit, edge: number, height: number) {
   const u = edge / 21.5;
   const frost = k.p("frostSide");
   const frostTop = k.p("frost", { pick: 0 });
   const spongeIds = [0, 1, 2].map((i) => k.p("sponge", { pick: i }));
+  const crumb = k.p("spongeCrumb");
   const filling = k.p("filling");
   const jam = k.p("jam");
   const jamSide = k.p("jamSide");
-  // Bands down from the top: [from, to, kind] in shares of the height
+  const ganache = k.p("choc", { pick: 0 });
+  const ganacheHigh = k.p("chocHigh");
+  // The layers down from the top: [kind, the line under it (a share of the
+  // height), how far that line wavers, how proud the layer stands]
   const bands = [
-    [0, 0.08, "frost"],
-    [0.08, 0.34, "sponge"],
-    [0.34, 0.39, "filling"],
-    [0.39, 0.44, "jam"],
-    [0.44, 0.69, "sponge"],
-    [0.69, 0.74, "filling"],
-    [0.74, 0.79, "jam"],
-    [0.79, 1, "sponge"],
+    ["ganache", 0.1, 0.02, 0.1],
+    ["frost", 0.15, 0.03, 0.06],
+    ["sponge", 0.37, 0.12, 0.02],
+    ["filling", 0.43, 0.1, 0.14],
+    ["jam", 0.47, 0.08, 0.1],
+    ["sponge", 0.71, 0.12, 0.02],
+    ["filling", 0.77, 0.1, 0.14],
+    ["jam", 0.81, 0.08, 0.1],
+    ["sponge", 1, 0, 0.02],
   ] as const;
-  const proud = { frost: 0.06, sponge: 0.02, filling: 0.14, jam: 0.1 } as const;
-  const strip = 2;
+  const strip = 0.7;
+  const total = height + 0.05;
   for (let sideIndex = 0; sideIndex < 4; sideIndex++) {
     const a = (sideIndex / 4) * TAU;
     const along = [Math.cos(a), Math.sin(a)] as const;
     const out = [Math.sin(a), -Math.cos(a)] as const;
+    const normal: V3 = [out[0], 0, out[1]];
+    const at = (t: number, y: number, d: number): V3 => [
+      along[0] * t + out[0] * d,
+      y,
+      along[1] * t + out[1] * d,
+    ];
+    // A line's height at t along this side (line b, under band b)
+    const lineAt = (b: number, t: number) => {
+      if (b < 0) return 0.05;
+      const [, share, wave] = bands[b] as (typeof bands)[number];
+      if (share >= 1) return -height;
+      return 0.05 - share * total + wave * waver(sideIndex * 17 + b, t);
+    };
     const n = Math.ceil((2 * edge) / strip);
     const width = (2 * edge) / n;
     for (let i = 0; i < n; i++) {
       const t0 = -edge + i * width;
       const t1 = t0 + width;
-      for (const [b, [f0, f1, kind]] of bands.entries()) {
-        const y0 = 0.05 - f1 * (height + 0.05);
-        const y1 = 0.05 - f0 * (height + 0.05);
-        const d = edge + proud[kind];
+      for (const [b, [kind, , , proud]] of bands.entries()) {
+        const top0 = lineAt(b - 1, t0);
+        const top1 = lineAt(b - 1, t1);
+        const low0 = lineAt(b, t0);
+        const low1 = lineAt(b, t1);
+        const d = edge + proud;
         const paint =
-          kind === "frost"
-            ? frost
-            : kind === "filling"
-              ? filling
-              : kind === "jam"
-                ? jam
-                : (spongeIds[(b >> 1) % 3] as number);
-        const p = (tt: number, y: number, dd = d): V3 => [
-          along[0] * tt + out[0] * dd,
-          y,
-          along[1] * tt + out[1] * dd,
-        ];
+          kind === "ganache"
+            ? ganache
+            : kind === "frost"
+              ? frost
+              : kind === "filling"
+                ? filling
+                : kind === "jam"
+                  ? jam
+                  : (spongeIds[(b >> 2) % 3] as number);
         quadToward(
           k.solid,
-          [p(t0, y0), p(t1, y0), p(t1, y1), p(t0, y1)],
-          [out[0], 0, out[1]],
+          [at(t0, low0, d), at(t1, low1, d), at(t1, top1, d), at(t0, top0, d)],
+          normal,
           [paint, paint, paint, paint],
         );
-        // A proud band's lip, above and below
-        if (proud[kind] > 0.05) {
+        // A proud layer's lips, above and below it
+        if (proud > 0.05) {
           const lip = kind === "jam" ? jamSide : paint;
           quadToward(
             k.solid,
-            [p(t0, y1, edge), p(t1, y1, edge), p(t1, y1), p(t0, y1)],
+            [
+              at(t0, top0, edge),
+              at(t1, top1, edge),
+              at(t1, top1, d),
+              at(t0, top0, d),
+            ],
             UP,
             [lip, lip, lip, lip],
           );
           quadToward(
             k.solid,
-            [p(t0, y0, edge), p(t1, y0, edge), p(t1, y0), p(t0, y0)],
+            [
+              at(t0, low0, edge),
+              at(t1, low1, edge),
+              at(t1, low1, d),
+              at(t0, low0, d),
+            ],
             [0, -1, 0],
             [lip, lip, lip, lip],
           );
         }
       }
     }
-    // The corners' ends of the proud bands, closed
+    // Crumbs in the sponge: little flecks, paler and darker
+    for (const b of [2, 5, 8]) {
+      for (let c = 0; c < Math.round(edge * height * 1.6); c++) {
+        const t = k.R(-edge + 0.2, edge - 0.2);
+        const hi = lineAt(b - 1, t) - 0.12;
+        const lo = lineAt(b, t) + 0.12;
+        if (hi <= lo) continue;
+        const y = k.R(lo, hi);
+        const s = k.R(0.06, 0.13);
+        const paint =
+          k.rand() < 0.6
+            ? crumb
+            : k.pmix(spongeIds[0] as number, ganache, 0.45);
+        const d = edge + 0.04;
+        quadToward(
+          k.solid,
+          [
+            at(t - s, y - s, d),
+            at(t + s, y - s * 0.6, d),
+            at(t + s * 0.7, y + s, d),
+            at(t - s * 0.8, y + s * 0.7, d),
+          ],
+          normal,
+          [paint, paint, paint, paint],
+        );
+      }
+    }
+    // Ganache drips over the top edge: a few to a side, wherever they fell,
+    // each its own width and length, wide where it leaves the rim, a bead
+    // of ganache at its end
+    const drips = 4 + Math.floor(k.rand() * 3);
+    for (let j = 0; j < drips; j++) {
+      const t = k.R(-edge + 1.2, edge - 1.2);
+      const w = k.R(0.4, 0.65);
+      const y0 = lineAt(0, t) + 0.02;
+      const length = k.R(0.7, 2.6) * (height / 7);
+      const yEnd = y0 - length;
+      const d = edge + 0.12;
+      // Its outline, top left round to top right: a wide shoulder off the
+      // rim, a narrower run, the round bead at the end
+      const outline: [number, number][] = [
+        [-w * 1.7, y0],
+        [-w * 1.05, y0 - Math.min(0.35, length * 0.3)],
+        [-w * 0.92, yEnd + w * 0.4],
+      ];
+      for (let f = 0; f <= 6; f++) {
+        const a = Math.PI + (f / 6) * Math.PI;
+        outline.push([Math.cos(a) * w * 1.12, yEnd + Math.sin(a) * w * 1.2]);
+      }
+      outline.push(
+        [w * 0.92, yEnd + w * 0.4],
+        [w * 1.05, y0 - Math.min(0.35, length * 0.3)],
+        [w * 1.7, y0],
+      );
+      const middle = at(t, (y0 + yEnd) / 2, d);
+      for (let f = 0; f < outline.length; f++) {
+        const [x0, ya] = outline[f] as [number, number];
+        const [x1, yb] = outline[(f + 1) % outline.length] as [number, number];
+        triToward(
+          k.solid,
+          middle,
+          at(t + x0, ya, d),
+          at(t + x1, yb, d),
+          normal,
+          [ganache, ganache, ganache],
+        );
+      }
+      // A glint of light down its middle
+      quadToward(
+        k.solid,
+        [
+          at(t - w * 0.3, yEnd + w * 0.1, d + 0.02),
+          at(t - w * 0.05, yEnd + w * 0.1, d + 0.02),
+          at(t - w * 0.05, y0 - 0.15, d + 0.02),
+          at(t - w * 0.3, y0 - 0.15, d + 0.02),
+        ],
+        normal,
+        [ganacheHigh, ganacheHigh, ganacheHigh, ganacheHigh],
+      );
+    }
     // A border of beads at the foot
     const beads = Math.round((2 * edge) / (0.95 * u));
     for (let i = 0; i < beads; i++) {
@@ -452,39 +566,67 @@ export function cakeSides(k: Kit, edge: number, height: number) {
   }
 }
 
-// ------------------------------------------------------------------ the stand
+// ------------------------------------------------------------------ the board
 
-/** The cake stand: a white porcelain plate on a stem and a round foot. */
-function cakeStand(k: Kit, room: Counter, edge: number) {
+/** How far the cake board reaches past the cake, and how thick it is, in u. */
+const BOARD = { reach: 3.2, thick: 1.4 } as const;
+
+/**
+ * The cake board: a square drum under the cake, a little wider than it,
+ * covered in gold foil, a satin ribbon round its edge.
+ */
+function cakeBoard(k: Kit, room: Counter, edge: number) {
   const { u, counter, board } = room;
-  const rs = edge * Math.SQRT2 + 1.4 * u;
-  const lift = board - counter;
-  const profile = [
-    [12 * u, 0],
-    [12 * u, 0.5 * u],
-    [11.2 * u, 1.1 * u],
-    [5 * u, 1.9 * u],
-    [3 * u, 2.8 * u],
-    [2.4 * u, 5.2 * u],
-    [2.8 * u, 6.4 * u],
-    [5.2 * u, 7.3 * u],
-    [rs - 3 * u, lift - 1.3 * u],
-    [rs - 0.4 * u, lift - 0.9 * u],
-    [rs, lift - 0.6 * u],
-    [rs, lift],
-  ] as const;
-  const top = k.p("stand", { pick: 0 });
-  const side = k.p("standSide");
-  const low = k.p("standLow");
-  lathe(
-    k.solid,
-    0,
-    0,
-    counter,
-    profile,
-    [side, side, side, low, low, side, side, low, low, side, side, side],
-    { cap: top, segments: 72 },
-  );
+  const h = edge + BOARD.reach * u;
+  const top = k.p("cakeBoard", { pick: 0 });
+  const side = k.p("cakeBoardSide");
+  k.solid.box(-h, counter, -h, h, board, h, { top, side });
+  const ribbon = k.p("cakeBoardRibbon");
+  const r = h + 0.06 * u;
+  k.solid.box(-r, counter + 0.35 * u, -r, r, board - 0.35 * u, r, {
+    top: ribbon,
+    side: ribbon,
+  });
+  // The foil's sheen: a few long soft strokes over the board's rim
+  const sheen = k.p("cakeBoard", { pick: 1 });
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * TAU;
+    const along = [Math.cos(a), Math.sin(a)] as const;
+    const out = [Math.sin(a), -Math.cos(a)] as const;
+    for (let j = 0; j < 3; j++) {
+      const t = k.R(-h + 2 * u, h - 6 * u);
+      const len = k.R(2, 5) * u;
+      const d0 = edge + k.R(0.6, 1.4) * u;
+      const d1 = d0 + k.R(0.3, 0.6) * u;
+      quadToward(
+        k.solid,
+        [
+          [
+            along[0] * t + out[0] * d0,
+            board + 0.01,
+            along[1] * t + out[1] * d0,
+          ],
+          [
+            along[0] * (t + len) + out[0] * d0,
+            board + 0.01,
+            along[1] * (t + len) + out[1] * d0,
+          ],
+          [
+            along[0] * (t + len) + out[0] * d1,
+            board + 0.01,
+            along[1] * (t + len) + out[1] * d1,
+          ],
+          [
+            along[0] * t + out[0] * d1,
+            board + 0.01,
+            along[1] * t + out[1] * d1,
+          ],
+        ],
+        UP,
+        [sheen, sheen, sheen, sheen],
+      );
+    }
+  }
 }
 
 // ------------------------------------------------------------------ on the table
@@ -932,7 +1074,7 @@ function lemonade(
   }
 }
 
-/** Confetti scattered over the cloth: little squares and dots of colour, none under the stand. */
+/** Confetti scattered over the cloth: little squares and dots of colour, none under the cake board. */
 function confetti(k: Kit, geo: Geo, y: number, u: number, keepOut: number) {
   for (let n = 0; n < 1400; n++) {
     const x = k.R(-110, 110) * u;
@@ -971,8 +1113,8 @@ function wallDressing(k: Kit, room: Counter) {
   const pins = [-150, -90, -30, 30, 90, 150].map((x) => x * u);
   const string = k.p("buntingString");
   for (const [row, y0, sag] of [
-    [0, counter + 54 * u, 8 * u],
-    [1, counter + 44 * u, 6 * u],
+    [0, counter + 46 * u, 8 * u],
+    [1, counter + 37 * u, 6 * u],
   ] as const) {
     for (let p = 0; p + 1 < pins.length; p++) {
       const xa = (pins[p] as number) + row * 30 * u;
@@ -1077,11 +1219,11 @@ function balloons(k: Kit, room: Counter, anchor: V3) {
   const { u } = room;
   // [across, up, back] from the knot, in u, and the colour
   const spots = [
-    [-6, 24, -14, 1],
-    [6, 31, -20, 2],
-    [-18, 33, -22, 3],
-    [16, 22, -26, 4],
-    [-26, 20, -10, 0],
+    [-6, 17, -14, 1],
+    [6, 23, -20, 2],
+    [-18, 25, -22, 3],
+    [16, 15, -26, 4],
+    [-26, 13, -10, 0],
   ] as const;
   for (const [i, [dx, dy, dz, pick]] of spots.entries()) {
     const holder = turnToView(new THREE.Group());
@@ -1150,7 +1292,7 @@ function balloons(k: Kit, room: Counter, anchor: V3) {
 /**
  * The table and the room round the cake: the counter setting without its
  * board and its flour (a cloth on the table, the wall, its window and
- * shelves), the stand, and the party's things in little groups, all of it
+ * shelves), the cake board, and the party's things in little groups, all of it
  * outside the code and its quiet zone, in the frame turned to the angled
  * view (x across the view, z towards the camera).
  */
@@ -1160,12 +1302,13 @@ export function cakeParty(k: Kit, edge: number, height: number) {
     radius: 23 * u,
     board: false,
     flour: false,
-    lift: STAND * u,
+    lift: BOARD.thick * u,
+    wall: "stripes",
   });
   const { frame, counter } = room;
   const geo = frame.solid;
-  cakeStand(k, room, edge);
-  const keepOut = edge * Math.SQRT2 + 2 * u;
+  cakeBoard(k, room, edge);
+  const keepOut = (edge + BOARD.reach * u) * Math.SQRT2 + 1 * u;
   confetti(k, geo, counter, u, keepOut);
   // Back left: gifts, the balloons tied to them
   gift(k, geo, -46 * u, -44 * u, counter, 17 * u, 13 * u, 15 * u, 0.25, 0, u);

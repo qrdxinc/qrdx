@@ -38,11 +38,11 @@ export { cupcake } from "./cupcake";
 export const CAKE_IDS = ["chocolate", "berry", "pistachio"] as const;
 
 /** How tall the cake stands on its stand (the island's foot). */
-const HEIGHT = 9;
+const HEIGHT = 7;
 
 /** The angled view's aim and how much closer it comes than the counter's (stage.ts). */
-const VIEW_AIM = -0.3;
-const VIEW_CLOSER = 0.88;
+const VIEW_AIM = -0.22;
+const VIEW_CLOSER = 0.92;
 
 const theme: IslandTheme = {
   base: "chocolate",
@@ -55,52 +55,52 @@ const theme: IslandTheme = {
   // A cake's top is flat
   hill: { bumps: 0, height: 0, noise: 0 },
   setting: "counter",
-  // The backdrop picks the room: its painted wall (the counter's tiles, all
-  // of one colour) and the tablecloth
+  // The backdrop picks the room: its striped wallpaper (the counter's
+  // `tile` colours) and the tablecloth
   backdrops: {
-    // A cream wall, a pale blue cloth
+    // Cream wallpaper striped pale pink, a pale blue cloth
     paper: {
-      tile: [0xf6_ee_e2, 0xf5_ec_e0, 0xf6_ee_e2, 0xf4_ec_e0],
+      tile: [0xf6_ee_e2, 0xf2_dc_d8],
       grout: 0xf2_e9_dc,
       worktop: [0x9c_c0_dc, 0x96_ba_d6, 0xa2_c6_e0],
       worktopSide: 0x8c_b0_ce,
       worktopGrain: 0xb4_d2_e8,
     },
-    // A grey-blue wall, a buttercup cloth
+    // Grey-blue wallpaper striped paler, a buttercup cloth
     mist: {
-      tile: [0xc8_d2_d8, 0xc6_d0_d6, 0xc8_d2_d8, 0xc6_d0_d6],
+      tile: [0xc8_d2_d8, 0xdc_e4_e8],
       grout: 0xc2_cc_d2,
       worktop: [0xf2_d4_7a, 0xee_ce_72, 0xf4_d8_84],
       worktopSide: 0xe0_c2_68,
       worktopGrain: 0xf8_e2_a0,
     },
-    // A warm peach wall, a teal cloth
+    // Warm peach wallpaper striped cream, a teal cloth
     blush: {
-      tile: [0xf2_cc_b0, 0xf1_ca_ae, 0xf2_cc_b0, 0xf1_ca_ae],
+      tile: [0xf2_cc_b0, 0xf8_e0_c8],
       grout: 0xec_c6_aa,
       worktop: [0x4a_8c_94, 0x46_86_8e, 0x50_92_9a],
       worktopSide: 0x40_7c_84,
       worktopGrain: 0x5e_a0_a8,
     },
-    // A sage wall, a terracotta cloth
+    // Sage wallpaper striped paler, a terracotta cloth
     sage: {
-      tile: [0xa8_c0_a0, 0xa6_be_9e, 0xa8_c0_a0, 0xa6_be_9e],
+      tile: [0xa8_c0_a0, 0xc2_d4_ba],
       grout: 0xa2_ba_9a,
       worktop: [0xc8_6a_48, 0xc2_64_42, 0xce_70_4e],
       worktopSide: 0xb4_5c_3c,
       worktopGrain: 0xd8_84_62,
     },
-    // A terracotta wall, a dark walnut table
+    // Terracotta wallpaper striped paler, a dark walnut table
     dusk: {
-      tile: [0xb0_5e_46, 0xae_5c_44, 0xb0_5e_46, 0xae_5c_44],
+      tile: [0xb0_5e_46, 0xc2_78_5c],
       grout: 0xa8_58_40,
       worktop: [0x4a_30_20, 0x44_2c_1c, 0x52_36_24],
       worktopSide: 0x2a_1a_10,
       worktopGrain: 0x5a_3c_28,
     },
-    // A plum wall, a navy cloth
+    // Plum wallpaper striped a little paler, a navy cloth
     night: {
-      tile: [0x4a_2e_44, 0x48_2c_42, 0x4a_2e_44, 0x48_2c_42],
+      tile: [0x4a_2e_44, 0x5a_3a_52],
       grout: 0x44_2a_3e,
       worktop: [0x2a_36_5a, 0x26_32_54, 0x2e_3a_60],
       worktopSide: 0x22_2e_4e,
@@ -177,10 +177,10 @@ const theme: IslandTheme = {
       candleStripe: [0xe8_5a_86, 0x5a_9a_d8, 0xf0_b8_3a, 0x7a_c0_6a],
       wick: 0x2a_22_1c,
       flame: [0xff_8a_2a, 0xff_c8_4a, 0xff_f2_b8],
-      // The stand: white porcelain
-      stand: [0xf8_f6_f2, 0xf6_f4_ee],
-      standSide: 0xe2_de_d6,
-      standLow: 0xc8_c2_b8,
+      // The cake board: gold foil, its sheen, a satin ribbon round its edge
+      cakeBoard: [0xe2_c0_6a, 0xf6_e2_9a],
+      cakeBoardSide: 0xc8_a0_48,
+      cakeBoardRibbon: 0xf4_c8_d4,
       // The party on the table and the wall (cake-party.ts)
       plateTop: 0xfa_f8_f4,
       plateSide: 0xe0_dc_d4,

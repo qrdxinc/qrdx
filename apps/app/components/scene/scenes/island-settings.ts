@@ -202,6 +202,72 @@ export function turned(
 
 // ------------------------------------------------------------------ the counter
 
+/**
+ * A painted wall instead of tiles (counterSetting's `wall`): plaster, its
+ * colour drifting softly across big panels (each corner its own shade, so
+ * the shades blend), or wallpaper in soft stripes. Neither has courses or
+ * joints, so neither reads as brick. It runs on behind the window (its
+ * frame and panes stand in front). Uses no random numbers (the rest of the
+ * setting draws the same whichever wall it has).
+ */
+function paintedWall(
+  k: Kit,
+  solid: Geo,
+  kind: "plaster" | "stripes",
+  half: number,
+  counter: number,
+  top: number,
+  wall: number,
+) {
+  const u = wall / 95;
+  const quad = (
+    x0: number,
+    x1: number,
+    y0: number,
+    y1: number,
+    ids: readonly [number, number, number, number],
+  ) => {
+    solid.quad(
+      [
+        [x0, y0, -wall],
+        [x1, y0, -wall],
+        [x1, y1, -wall],
+        [x0, y1, -wall],
+      ],
+      [0, 0, 1],
+      ids,
+    );
+  };
+  if (kind === "plaster") {
+    const step = 16 * u;
+    const shade = (i: number, j: number) =>
+      k.p("tile", { pick: k.hash(i * 5 + 1, j * 11 + 7) < 0.5 ? 0 : 1 });
+    for (let j = 0, y = counter; y < top; j++, y += step) {
+      for (let i = 0, x = -half; x < half; i++, x += step) {
+        quad(x, x + step, y, y + step, [
+          shade(i, j),
+          shade(i + 1, j),
+          shade(i + 1, j + 1),
+          shade(i, j + 1),
+        ]);
+      }
+    }
+    return;
+  }
+  // Stripes: a wide one and a narrow one, all the way up
+  const wide = 7 * u;
+  const narrow = 3.5 * u;
+  for (let x = -half; x < half; x += wide + narrow) {
+    for (const [x0, x1, pick] of [
+      [x, x + wide, 0],
+      [x + wide, x + wide + narrow, 1],
+    ] as const) {
+      const paint = k.p("tile", { pick });
+      quad(x0, x1, counter, top, [paint, paint, paint, paint]);
+    }
+  }
+}
+
 export interface Counter {
   /** The board's top (the island's foot) and the counter's top, in y */
   board: number;
@@ -288,6 +354,7 @@ export function counterSetting(
     flour: withFlour = true,
     lift,
     radius,
+    wall: wallKind = "tiles",
   }: {
     /**
      * The round wooden board and its handle under the dish; `false` when the
@@ -299,6 +366,14 @@ export function counterSetting(
     /** How far the dish's foot stands over the counter (the board's 2 u when left out) */
     lift?: number;
     radius: number;
+    /**
+     * The wall behind: `"tiles"` in a running bond (a kitchen), `"plaster"`
+     * painted, its colour drifting a little (a stall's back wall), or
+     * `"stripes"`, a soft striped wallpaper (a room set for a party). Its
+     * colours are `tile` (plaster takes the first two, stripes alternate
+     * them) and `grout`.
+     */
+    wall?: "plaster" | "stripes" | "tiles";
   },
 ): Counter {
   const { p, rand, R } = k;
@@ -404,7 +479,14 @@ export function counterSetting(
   const tw = 12 * u;
   const th = 5.2 * u;
   const gap = 0.55 * u;
-  for (let row = 0, y = counter; y < top; row++, y += th) {
+  if (wallKind !== "tiles") {
+    paintedWall(k, solid, wallKind, half, counter, top, wall);
+  }
+  for (
+    let row = 0, y = counter;
+    wallKind === "tiles" && y < top;
+    row++, y += th
+  ) {
     const shift = row % 2 ? tw / 2 : 0;
     for (let x = -half - shift; x < half; x += tw) {
       if (inWindow(x, x + tw, y, y + th)) continue;
