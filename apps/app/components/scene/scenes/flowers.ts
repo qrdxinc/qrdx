@@ -93,6 +93,10 @@ const theme: IslandTheme = {
       tulipSide: [0x5a_1a_68, 0x4e_14_5c],
       tulipLow: 0x3a_10_44,
       salviaTop: [0x36_16_78, 0x30_14_6e, 0x3a_18_80],
+      // Lupins and delphiniums: tall spikes
+      lupinTop: [0x2a_16_5e, 0x24_12_54],
+      lupinSide: [0x5a_3c_b4, 0x4e_34_a6],
+      lupinLow: 0x34_1e_70,
       lavSide: 0x8a_70_c8,
       // The pale blooms: pale tops and sides, green stems
       whiteRoseTop: [0xfc_f8_f2, 0xfb_f6_ee],
@@ -141,6 +145,10 @@ const theme: IslandTheme = {
       tulipSide: [0x4a_1e_72, 0x40_18_64],
       tulipLow: 0x30_12_4a,
       salviaTop: [0x2a_1c_80, 0x26_1a_76, 0x2e_1e_88],
+      // Lupins and delphiniums: tall spikes
+      lupinTop: [0x1e_16_58, 0x1a_12_4e],
+      lupinSide: [0x48_40_b8, 0x40_38_a8],
+      lupinLow: 0x2a_22_74,
       lavSide: 0x9a_7a_d8,
       whiteRoseTop: [0xfa_f6_fc, 0xf8_f4_fc],
       whiteRoseSide: [0xec_e0_f6, 0xf2_ea_f8],
@@ -164,6 +172,10 @@ const theme: IslandTheme = {
       tulipSide: [0x9a_12_30, 0x8a_0e_2a],
       tulipLow: 0x5a_0a_1e,
       salviaTop: [0x6a_08_20, 0x60_06_1c],
+      // Lupins and delphiniums: tall spikes
+      lupinTop: [0x50_0a_26, 0x48_08_22],
+      lupinSide: [0xa8_22_48, 0x98_1c_40],
+      lupinLow: 0x5e_10_2c,
       lavSide: 0xd0_5a_5a,
       whiteRoseTop: [0xfc_f6_e6, 0xfb_f2_de],
       whiteRoseSide: [0xf8_e6_cc, 0xf6_e0_c0],
@@ -288,33 +300,133 @@ function spots(k: Kit, five: boolean, d: number) {
 
 // ------------------------------------------------------------------ the beds
 
-/** Roses: cupped heads (a bud in each when there's room) over a mound of leaves. */
+/**
+ * A rounded head: stacked discs, narrowing as they rise. From the angle their
+ * bright sides make a ball of petals; from above only their tops show.
+ */
+function head(
+  k: Kit,
+  x: number,
+  z: number,
+  y: number,
+  r: number,
+  segs: number,
+  b: Bloom,
+) {
+  const tiers = detailOf(k) === 0 ? 2 : 3;
+  const rise = [0.42, 0.32, 0.2];
+  const wide = [1, 0.74, 0.42];
+  let at = y;
+  for (let i = 0; i < tiers; i++) {
+    const top = at + r * rise[i];
+    k.leaf.prism(x, z, at, top, r * wide[i], segs, b.top, b.side, b.low);
+    at = top;
+  }
+}
+
+/** Roses: rounded heads over a bush of leaves, each bush its own height. */
 function roseBed(k: Kit, m: Slot, pale: boolean) {
   const det = detailOf(k);
   const b = bloomOf(k, pale ? "whiteRose" : "rose", pale);
-  const base = 0.13;
+  const base = k.R(0.06, 0.36);
   mound(k, m, base, pale);
   const [cx, cz] = centre(m);
+  const crown = base + 0.1 + (pale ? 0.02 : 0);
   const segs = det === 2 ? 7 : det === 1 ? 6 : 5;
-  const r = det === 0 ? 0.2 : 0.18;
-  for (const [u, v] of spots(k, det > 0, 0.2)) {
-    const x = cx + u;
-    const z = cz + v;
-    const y = m.g + base + k.R(0, 0.05) + (u === 0 && v === 0 ? 0.05 : 0);
-    k.leaf.prism(x, z, y, y + r * 0.7, r, segs, b.top, b.side, b.low);
-    if (det > 0) {
-      k.leaf.prism(
-        x,
-        z,
-        y + r * 0.7,
-        y + r * 1.05,
-        r * 0.55,
-        segs - 1,
-        b.top,
-        b.side,
-      );
-    }
+  const r = det === 0 ? 0.17 : 0.15;
+  for (const [u, v] of spots(k, det > 0, 0.19)) {
+    const middle = u === 0 && v === 0;
+    const y = m.g + crown * (middle ? 0.9 : 0.6) + k.R(-0.02, 0.03);
+    head(k, cx + u, cz + v, y, middle ? r * 1.1 : r, segs, b);
   }
+}
+
+/**
+ * Spikes (hollyhocks, foxgloves, lupins and delphiniums): tiers of bells up a
+ * stem, narrowing to a tip, out of a low mound of leaves.
+ */
+function spikeBed(k: Kit, m: Slot, pale: boolean) {
+  const det = detailOf(k);
+  const kinds = pale
+    ? ["whiteRose", "cream", "whiteRose"]
+    : ["rose", "tulip", "lupin", "dahlia"];
+  const b = bloomOf(k, kinds[Math.floor(k.rand() * kinds.length)], pale);
+  mound(k, m, 0.06, pale);
+  const [cx, cz] = centre(m);
+  const at: [number, number][] =
+    det === 0
+      ? [
+          [-0.17, -0.12],
+          [0.17, 0.12],
+        ]
+      : [
+          [-0.2, -0.17],
+          [0.2, -0.06],
+          [-0.05, 0.21],
+        ];
+  const tiers = det === 2 ? 6 : det === 1 ? 5 : 4;
+  const segs = det === 0 ? 5 : 6;
+  for (const [u, v] of at) {
+    const x = cx + u + k.R(-0.02, 0.02);
+    const z = cz + v + k.R(-0.02, 0.02);
+    const y0 = m.g + 0.14;
+    const tall = k.R(0.7, 1.35);
+    const step = tall / tiers;
+    const r0 = k.R(0.11, 0.13);
+    stem(k, x, z, m.g, y0 + tall);
+    for (let i = 0; i < tiers; i++) {
+      const r = r0 * (1 - (0.6 * i) / tiers);
+      const y = y0 + i * step;
+      k.leaf.prism(x, z, y, y + step * 0.82, r, segs, b.top, b.side, b.low);
+    }
+    k.leaf.cone(x, z, y0 + tall, r0 * 0.4, step * 1.1, segs, b.top);
+  }
+}
+
+/** A standard rose: a ball of leaves and blooms on a stem, out of a low mound. */
+function standardBed(k: Kit, m: Slot, pale: boolean) {
+  const det = detailOf(k);
+  const b = bloomOf(k, pale ? "whiteRose" : "rose", pale);
+  mound(k, m, 0.05, pale);
+  const [x, z] = centre(m);
+  const y = m.g + k.R(0.55, 0.95);
+  stem(k, x, z, m.g, y + 0.1);
+  const leaf = pale ? k.p("silver", { lit: NIGHT }) : k.p("leafLow");
+  const ball = { top: pale ? leaf : k.p("leafTop"), side: leaf, low: leaf };
+  puff(k.leaf, x, y, z, 0.3, 0.34, ball, 0.12, k.rand() * 3);
+  const segs = det === 0 ? 5 : 6;
+  const heads: [number, number][] =
+    det === 0
+      ? [
+          [-0.13, -0.08],
+          [0.13, -0.06],
+          [0, 0.14],
+        ]
+      : [
+          [-0.14, -0.12],
+          [0.14, -0.1],
+          [-0.12, 0.13],
+          [0.13, 0.12],
+        ];
+  for (const [u, v] of heads) {
+    head(k, x + u, z + v, y + 0.16, 0.11, segs, b);
+  }
+  head(k, x, z, y + 0.27, 0.12, segs, b);
+}
+
+/** Now and then a spike or a standard among a bed's plants, so the bed has height. */
+function tallAmong(
+  k: Kit,
+  m: Slot,
+  pale: boolean,
+  fn: (k: Kit, m: Slot) => void,
+) {
+  const pick = k.rand();
+  const spikes = pale ? 0.16 : 0.22;
+  const standards = pale ? 0.08 : 0.1;
+  if (pick < spikes) spikeBed(k, m, pale);
+  else if (pick < spikes + standards) standardBed(k, m, pale);
+  else fn(k, m);
 }
 
 /** Dahlias: broad flat heads, a darker eye in each. */
@@ -392,34 +504,43 @@ function salviaBed(k: Kit, m: Slot) {
   }
 }
 
-/** White cosmos: flat white flowers with butter eyes, on stems. */
+/** White cosmos: open flowers (petals round a butter eye) on stems, over feathery leaves. */
 function cosmosBed(k: Kit, m: Slot) {
   const det = detailOf(k);
-  const b = bloomOf(k, "cosmos", true);
+  const petal = k.p("cosmosTop", { lit: NIGHT });
   const eye = k.p("cosmosEye", { lit: NIGHT });
   const [cx, cz] = centre(m);
-  mound(k, m, 0.04, true);
-  const n = det === 0 ? 5 : 7;
+  mound(k, m, k.R(0.02, 0.12), true);
+  const n = det === 0 ? 4 : det === 1 ? 5 : 6;
+  const petals = det === 0 ? 6 : 8;
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + k.R(-0.3, 0.3);
-    const d = i === 0 ? 0 : k.R(0.2, 0.3);
+    const d = i === 0 ? 0 : k.R(0.2, 0.26);
     const x = cx + Math.cos(a) * d;
     const z = cz + Math.sin(a) * d;
-    const y = m.g + k.R(0.2, 0.34);
+    const y = m.g + k.R(0.26, 0.5);
     stem(k, x, z, m.g + 0.1, y);
-    const r = k.R(0.1, 0.12);
-    k.leaf.prism(
-      x,
-      z,
-      y,
-      y + 0.018,
-      r,
-      det === 0 ? 5 : 7,
-      b.top,
-      b.side,
-      b.low,
-    );
-    if (det > 0) k.leaf.prism(x, z, y + 0.018, y + 0.034, 0.032, 4, eye, eye);
+    const reach = k.R(0.1, 0.12);
+    const turn = k.rand() * Math.PI;
+    for (let j = 0; j < petals; j++) {
+      const t = turn + (j / petals) * Math.PI * 2;
+      const c = Math.cos(t);
+      const s = Math.sin(t);
+      const w = 0.028;
+      const lift = 0.02;
+      quadToward(
+        k.leaf,
+        [
+          [x + c * 0.02 - s * w * 0.5, y, z + s * 0.02 + c * w * 0.5],
+          [x + c * reach - s * w, y + lift, z + s * reach + c * w],
+          [x + c * reach + s * w, y + lift, z + s * reach - c * w],
+          [x + c * 0.02 + s * w * 0.5, y, z + s * 0.02 - c * w * 0.5],
+        ],
+        [0, 1, 0],
+        [petal, petal, petal, petal],
+      );
+    }
+    k.leaf.prism(x, z, y - 0.005, y + 0.03, 0.035, 5, eye, eye);
   }
 }
 
@@ -428,22 +549,23 @@ function breathBed(k: Kit, m: Slot) {
   const det = detailOf(k);
   const b = bloomOf(k, "breath", true);
   const [cx, cz] = centre(m);
+  const tall = k.R(0.24, 0.6);
   if (det === 0) {
-    puff(k.leaf, cx, m.g + 0.06, cz, 0.38, 0.3, b, 0, k.rand());
+    puff(k.leaf, cx, m.g + 0.04, cz, 0.4, tall, b, 0, k.rand());
     return;
   }
-  for (const [u, v, r] of [
-    [-0.14, -0.12, 0.27],
-    [0.16, 0.06, 0.27],
-    [-0.08, 0.2, 0.22],
+  for (const [u, v, r, h] of [
+    [-0.14, -0.12, 0.27, 1],
+    [0.16, 0.06, 0.27, 0.75],
+    [-0.08, 0.2, 0.22, 0.6],
   ] as const) {
-    puff(k.leaf, cx + u, m.g + 0.06, cz + v, r, 0.28, b, 0, k.rand() * 3);
+    puff(k.leaf, cx + u, m.g + 0.04, cz + v, r, tall * h, b, 0, k.rand() * 3);
   }
   // The tiny flowers stand proud of the cloud, so it doesn't read as a stone
   for (let i = 0; i < 9; i++) {
     const a = k.R(0, Math.PI * 2);
     const d = k.R(0, 0.3);
-    const y = m.g + k.R(0.26, 0.4);
+    const y = m.g + tall * k.R(0.85, 1.1);
     k.leaf.cbox(
       cx + Math.cos(a) * d,
       cz + Math.sin(a) * d,
@@ -460,7 +582,7 @@ function breathBed(k: Kit, m: Slot) {
 const darkBed =
   (fn: (k: Kit, m: Slot) => void): Part =>
   (k, s) =>
-    eachModule(k, s, (m) => fn(k, m));
+    eachModule(k, s, (m) => tallAmong(k, m, false, fn));
 
 const roses: Part = darkBed((k, m) => roseBed(k, m, false));
 const dahlias: Part = darkBed(dahliaBed);
@@ -501,11 +623,16 @@ const gravel: Part = (k, s) =>
     }
   });
 
-const whiteRoses: Part = (k, s) => eachModule(k, s, (m) => roseBed(k, m, true));
-const creamTulips: Part = (k, s) =>
-  eachModule(k, s, (m) => tulipBed(k, m, true));
-const cosmos: Part = (k, s) => eachModule(k, s, (m) => cosmosBed(k, m));
-const breath: Part = (k, s) => eachModule(k, s, (m) => breathBed(k, m));
+/** A bed of pale flowers: like the dark ones, spikes and standards stand among them. */
+const paleBed =
+  (fn: (k: Kit, m: Slot) => void): Part =>
+  (k, s) =>
+    eachModule(k, s, (m) => tallAmong(k, m, true, fn));
+
+const whiteRoses: Part = paleBed((k, m) => roseBed(k, m, true));
+const creamTulips: Part = paleBed((k, m) => tulipBed(k, m, true));
+const cosmos: Part = paleBed(cosmosBed);
+const breath: Part = paleBed(breathBed);
 
 /** A white beehive on legs. */
 const beehive: Part = (k, s) => {
