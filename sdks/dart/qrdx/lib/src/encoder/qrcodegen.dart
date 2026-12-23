@@ -165,26 +165,9 @@ class QrSegment {
     return result;
   }
 
-  // encodeURI in the engine throws on a lone surrogate; so does this.
-  static List<int> _toUtf8(String str) {
-    final units = str.codeUnits;
-    for (var i = 0; i < units.length; i++) {
-      final c = units[i];
-      if (c >= 0xd800 && c <= 0xdbff) {
-        if (i + 1 < units.length &&
-            units[i + 1] >= 0xdc00 &&
-            units[i + 1] <= 0xdfff) {
-          i++;
-          continue;
-        }
-        throw ArgumentError.value(str, 'value', 'URI malformed');
-      }
-      if (c >= 0xdc00 && c <= 0xdfff) {
-        throw ArgumentError.value(str, 'value', 'URI malformed');
-      }
-    }
-    return utf8.encode(str);
-  }
+  // Half a surrogate pair becomes U+FFFD, as in the engine: Utf8Encoder.convert
+  // documents that it writes one for any unpaired surrogate.
+  static List<int> _toUtf8(String str) => utf8.encode(str);
 
   static final RegExp _numericRegex = RegExp(r'^[0-9]*$');
   static final RegExp _alphanumericRegex = RegExp(r'^[A-Z0-9 $%*+.\/:-]*$');

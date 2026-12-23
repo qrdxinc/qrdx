@@ -162,4 +162,17 @@ void main() {
         greaterThanOrEqualTo(7));
     expect(code.matrix.length, code.symbol.version * 4 + 17);
   });
+
+  test('half a surrogate pair is drawn as U+FFFD, like the engine', () {
+    final cases = <String, String>{
+      'hi \ud83d': 'hi \ufffd',
+      '\ude00 hi': '\ufffd hi',
+      '\ud83dx': '\ufffdx',
+      '\ude00\ud83d': '\ufffd\ufffd',
+      '\ud83d\u{1f600}\ude00': '\ufffd\u{1f600}\ufffd',
+    };
+    cases.forEach((value, drawn) {
+      expect(QrdxCode(value).matrix, QrdxCode(drawn).matrix, reason: drawn);
+    });
+  });
 }
