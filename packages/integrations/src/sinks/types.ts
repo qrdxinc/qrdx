@@ -10,7 +10,9 @@ export const SINK_PROVIDERS = [
   "hubspot",
   "klaviyo",
   "mailchimp",
+  "marketo",
   "pipedrive",
+  "salesforce",
   "segment",
   "zoho-crm",
 ] as const;
@@ -43,7 +45,15 @@ export const SINK_STREAMS: Record<SinkProviderSlug, readonly SinkStreamSlot[]> =
     hubspot: [{ stream: "responses", key: "sync" }],
     klaviyo: [{ stream: "responses", key: "sync" }],
     mailchimp: [{ stream: "responses", key: "sync" }],
+    marketo: [
+      { stream: "scans", key: "scansSync" },
+      { stream: "responses", key: "sync" },
+    ],
     pipedrive: [{ stream: "responses", key: "sync" }],
+    salesforce: [
+      { stream: "scans", key: "scansSync" },
+      { stream: "responses", key: "sync" },
+    ],
     segment: [
       { stream: "scans", key: "scansSync" },
       { stream: "responses", key: "responsesSync" },

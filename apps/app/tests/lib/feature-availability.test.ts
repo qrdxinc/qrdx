@@ -1075,6 +1075,7 @@ describe("a production-like deployment", () => {
         "notion",
         "onedrive",
         "pipedrive",
+        "salesforce",
         "slack",
         "telegram",
         "zoho-crm",

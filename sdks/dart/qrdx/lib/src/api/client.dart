@@ -1,5 +1,5 @@
 // A client for the QRdx REST API (https://api.qrdx.dev/v1, described by
-// apps/app/public/openapi.json): all 32 operations, with an API key or
+// apps/app/public/openapi.json): all 36 operations, with an API key or
 // OAuth token, retries on 429 and 5xx, typed models and typed errors.
 
 import 'dart:async';
@@ -337,6 +337,32 @@ class QrdxClient {
       for (final item in jsonDecode(response.body) as List)
         QrdxWebhookEvent((item as Map).cast<String, Object?>()),
     ];
+  }
+
+  /// Sample payloads for a named Zapier or Make trigger.
+  Future<List<QrdxWebhookEvent>> getTriggerSamples(String trigger) async {
+    final response = await _send('GET', '/hooks/triggers/${_seg(trigger)}');
+    return [
+      for (final item in jsonDecode(response.body) as List)
+        QrdxWebhookEvent((item as Map).cast<String, Object?>()),
+    ];
+  }
+
+  /// Subscribes `targetUrl` to one named trigger. The result carries the
+  /// signing secret, shown only here.
+  Future<QrdxHook> subscribeTrigger(String trigger, String targetUrl) async =>
+      QrdxHook(await _json('POST', '/hooks/triggers/${_seg(trigger)}',
+          body: {'target_url': targetUrl}));
+
+  /// Unsubscribes a named trigger.
+  Future<void> unsubscribeTrigger(String trigger, String id) async {
+    await _send('DELETE', '/hooks/triggers/${_seg(trigger)}/${_seg(id)}');
+  }
+
+  /// Runs one Zapier or Make action (`POST /actions/{action}`).
+  Future<Map<String, Object?>> runAction(
+      String action, Map<String, Object?> body) async {
+    return _data(await _json('POST', '/actions/${_seg(action)}', body: body));
   }
 
   // ------------------------------------------------------- profile, themes

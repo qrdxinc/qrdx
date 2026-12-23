@@ -321,6 +321,8 @@ export async function saveSink(
         withoutConsent?: "pending" | "skip";
         createLead?: boolean;
         listId?: string;
+        sendScans?: boolean;
+        activityTypeId?: number;
       }
     | SegmentSinkBody,
 ): Promise<SinkViewData> {

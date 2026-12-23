@@ -24,6 +24,7 @@
     "quickchart-qr-api",
     "---Webhooks and integrations---",
     "../webhooks",
+    "zapier-make",
     "build-an-integration",
     "n8n",
     "---Endpoints---",

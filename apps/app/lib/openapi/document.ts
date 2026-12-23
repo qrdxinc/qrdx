@@ -612,6 +612,35 @@ function operations(c: SchemaCollector): Record<string, JsonSchema> {
     { id: "The hook's `id`" },
     { id: exampleHook.id },
   );
+  const triggerPath = c.parameters(
+    z.object({
+      trigger: z.enum(["new_scan", "new_form_response", "scan_milestone"]),
+    }),
+    "path",
+    { trigger: "The named trigger" },
+    { trigger: "new_scan" },
+  );
+  const triggerHookId = c.parameters(
+    z.object({
+      trigger: z.enum(["new_scan", "new_form_response", "scan_milestone"]),
+      id: hookIdSchema,
+    }),
+    "path",
+    { trigger: "The named trigger", id: "The hook's `id`" },
+    { trigger: "new_scan", id: exampleHook.id },
+  );
+  const actionPath = c.parameters(
+    z.object({
+      action: z.enum([
+        "create_dynamic_code",
+        "update_dynamic_code",
+        "generate_qr_image",
+      ]),
+    }),
+    "path",
+    { action: "The action to run" },
+    { action: "create_dynamic_code" },
+  );
 
   // Exactly what POST /v1/codes parses: an object, or an array of them.
   const createBody = c.schema(
@@ -1620,6 +1649,201 @@ Zapier's “perform list”: up to three payloads built from the workspace's rec
       },
     },
 
+    "/hooks/triggers/{trigger}": {
+      parameters: triggerPath,
+      get: {
+        operationId: "getTriggerSamples",
+        summary: "Get trigger samples",
+        tags: ["Hooks"],
+        security: security("codes:read"),
+        description: `Sample payloads for a named Zapier or Make trigger, as a bare array.
+
+\`new_scan\` samples \`scan.created\`, \`new_form_response\` samples \`form.submitted\`, and \`scan_milestone\` samples \`scan.milestone\`. Same shape as \`GET /hooks/sample\`.`,
+        responses: {
+          "200": json(
+            "Sample payloads (a bare array)",
+            c.schema(hookSampleResponseSchema),
+            {
+              new_scan: [productionUrls(staticSample("scan.created"))],
+            },
+          ),
+          ...errorResponses(c, [...AUTH_ERRORS, "NOT_FOUND"]),
+        },
+      },
+      post: {
+        operationId: "subscribeTrigger",
+        summary: "Subscribe a named trigger",
+        tags: ["Hooks"],
+        security: security("codes:write"),
+        description: `Subscribes a URL to one named Zapier or Make trigger (Business).
+
+Send \`target_url\` (or Zapier's \`hookUrl\`). The trigger name picks the event: \`new_scan\`, \`new_form_response\` or \`scan_milestone\`. The response includes the signing \`secret\`, shown only once.
+
+With a signed-in browser session instead of a key or token, it needs a recent "Confirm it's you" (\`CONFIRMATION_REQUIRED\` otherwise).`,
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: c.schema(
+                z.object({
+                  target_url: z
+                    .string()
+                    .describe("Where QRdx posts the events"),
+                }),
+              ),
+              example: { target_url: exampleHook.target_url },
+            },
+          },
+        },
+        responses: {
+          "201": json(
+            "Subscribed; `secret` is shown only here",
+            c.schema(hookCreatedResponseSchema),
+            {
+              created: {
+                ...exampleHook,
+                secret: "whsec_example_replace_me",
+              },
+            },
+          ),
+          ...errorResponses(
+            c,
+            [
+              ...AUTH_ERRORS,
+              ...WRITE_ERRORS,
+              "PLAN_REQUIRED",
+              "LIMIT_REACHED",
+              "CONFIRMATION_REQUIRED",
+              "NOT_FOUND",
+            ],
+            { scope: "codes:write" },
+          ),
+        },
+      },
+    },
+
+    "/hooks/triggers/{trigger}/{id}": {
+      parameters: triggerHookId,
+      delete: {
+        operationId: "unsubscribeTrigger",
+        summary: "Unsubscribe a named trigger",
+        tags: ["Hooks"],
+        security: security("codes:write"),
+        description: `Unsubscribes a named Zapier or Make trigger.
+
+Same as \`DELETE /hooks/{id}\`: events stop at once, and the delivery log is deleted with the hook. A hook that is already gone is a \`404\`.`,
+        responses: {
+          "204": {
+            description: "Unsubscribed (no body)",
+            headers: RATE_LIMIT_HEADERS,
+          },
+          ...errorResponses(
+            c,
+            [...AUTH_ERRORS, "VALIDATION_ERROR", "FORBIDDEN", "NOT_FOUND"],
+            { scope: "codes:write" },
+          ),
+        },
+      },
+    },
+
+    "/actions/{action}": {
+      parameters: actionPath,
+      post: {
+        operationId: "runAction",
+        summary: "Run a Zapier or Make action",
+        tags: ["Actions"],
+        security: security("codes:write"),
+        description: `Runs one Zapier or Make action: create a dynamic code, update one, or return a QR image URL.
+
+\`create_dynamic_code\` takes the same body as \`POST /codes\` for one code. \`update_dynamic_code\` takes \`id\` plus the fields to change. \`generate_qr_image\` takes \`data\` and optional \`size\` and \`format\`, and needs only \`codes:read\`.`,
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: c.schema(
+                z
+                  .object({
+                    destinationUrl: z.string().optional(),
+                    title: z.string().optional(),
+                    id: z.string().optional(),
+                    data: z.string().optional(),
+                    size: z.number().int().optional(),
+                    format: z.enum(["png", "svg"]).optional(),
+                  })
+                  .describe("Fields for the named action"),
+              ),
+              examples: {
+                create: {
+                  summary: "Create a dynamic code",
+                  value: {
+                    destinationUrl: "https://example.com/menu",
+                    title: "Spring menu",
+                  },
+                },
+                update: {
+                  summary: "Update a dynamic code",
+                  value: {
+                    id: exampleCode.id,
+                    destinationUrl: "https://example.com/summer-menu",
+                  },
+                },
+                image: {
+                  summary: "Generate a QR image URL",
+                  value: {
+                    data: "https://qrdx.dev",
+                    size: 512,
+                    format: "png",
+                  },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          "200": json(
+            "The updated code, or a QR image URL",
+            c.schema(
+              z.union([
+                codeResponseSchema,
+                z.object({
+                  data: z.object({
+                    image_url: z.string(),
+                    format: z.enum(["png", "svg"]),
+                    size: z.number().int(),
+                  }),
+                }),
+              ]),
+            ),
+            {
+              updated: { data: exampleCode },
+              image: {
+                data: {
+                  image_url:
+                    "https://api.qrdx.dev/v1/qr?data=https%3A%2F%2Fqrdx.dev&size=512&format=png",
+                  format: "png",
+                  size: 512,
+                },
+              },
+            },
+          ),
+          "201": json("The created code", c.schema(codeResponseSchema), {
+            created: { data: exampleCode },
+          }),
+          ...errorResponses(
+            c,
+            [
+              ...AUTH_ERRORS,
+              ...WRITE_ERRORS,
+              "NOT_FOUND",
+              "LIMIT_REACHED",
+              "PLAN_REQUIRED",
+            ],
+            { scope: "codes:write" },
+          ),
+        },
+      },
+    },
+
     "/me": {
       get: {
         operationId: "getProfile",
@@ -2376,6 +2600,11 @@ export function buildOpenApiDocument(): Document {
       {
         name: "Hooks",
         description: "REST Hooks subscriptions for Zapier, Make and n8n.",
+      },
+      {
+        name: "Actions",
+        description:
+          "Zapier and Make actions: create or update a dynamic code, or return a QR image URL.",
       },
       { name: "Themes", description: "The user's saved QR designs." },
       {

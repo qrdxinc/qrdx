@@ -140,6 +140,11 @@ export {
   createMailchimpClient,
   MailchimpClient,
 } from "./integrations/mailchimp";
+export {
+  createMarketoClient,
+  MarketoClient,
+  verifyMarketoCredentials,
+} from "./integrations/marketo";
 export { createNotionClient, NotionClient } from "./integrations/notion";
 export { createOneDriveClient, OneDriveClient } from "./integrations/onedrive";
 export {
@@ -150,6 +155,10 @@ export {
   createRebrandlyClient,
   RebrandlyClient,
 } from "./integrations/rebrandly";
+export {
+  createSalesforceClient,
+  SalesforceClient,
+} from "./integrations/salesforce";
 export {
   createSegmentClient,
   SegmentClient,

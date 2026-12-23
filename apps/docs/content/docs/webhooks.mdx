@@ -194,6 +194,9 @@ Automation tools can subscribe and unsubscribe on their own through the REST Hoo
 | `GET` | `/v1/hooks` | List subscriptions and endpoints |
 | `GET` | `/v1/hooks/{id}` | One subscription |
 | `GET` | `/v1/hooks/sample?event=<event>` | Recent example payloads for `event`, as an array (Zapier's "perform list") |
+| `POST` | `/v1/hooks/triggers/{trigger}` | Named subscribe for Zapier and Make: `new_scan`, `new_form_response` or `scan_milestone` |
+| `GET` | `/v1/hooks/triggers/{trigger}` | Sample payloads for that named trigger |
+| `DELETE` | `/v1/hooks/triggers/{trigger}/{id}` | Named unsubscribe |
 
 ```bash title="Terminal"
 curl https://api.qrdx.dev/v1/hooks \
@@ -220,7 +223,7 @@ Without Business the subscribe call returns `402`:
 {"code":"PLAN_REQUIRED","message":"Webhooks and Zapier/Make hooks are part of the Business plan.","status":402}
 ```
 
-A `scan.created` delivery is one batch, so in Zapier use the `data.scans` line items to act on each scan. In n8n, the QRdx Trigger node from the [QRdx nodes for n8n](/docs/developers/n8n) makes these calls for you and checks each signature; a plain Webhook node works too, set up like any other endpoint. The reference pages are [Subscribe to events](/docs/developers/api/create-hook), [List hooks](/docs/developers/api/list-hooks) and [Unsubscribe](/docs/developers/api/delete-hook).
+A `scan.created` delivery is one batch, so in Zapier use the `data.scans` line items to act on each scan. Named triggers, actions and the Zapier/Make app templates are on [Zapier and Make](/docs/developers/zapier-make). In n8n, the QRdx Trigger node from the [QRdx nodes for n8n](/docs/developers/n8n) makes these calls for you and checks each signature; a plain Webhook node works too, set up like any other endpoint. The reference pages are [Subscribe to events](/docs/developers/api/create-hook), [List hooks](/docs/developers/api/list-hooks) and [Unsubscribe](/docs/developers/api/delete-hook).
 
 ## Zoho Flow [#zoho-flow]
 

@@ -119,6 +119,7 @@ export type ApiRouteGroup =
   | "community"
   | "conversions"
   | "hooks"
+  | "actions"
   | "me"
   | "qr"
   | "themes"

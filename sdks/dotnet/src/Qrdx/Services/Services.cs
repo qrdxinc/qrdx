@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Qrdx.Http;
 using Qrdx.Json;
 
@@ -146,6 +147,44 @@ public sealed class HooksService
         var request = ApiRequest.Get("/hooks/sample");
         request.Query.Add("event", hookEvent.Value);
         return await _api.SendAsync(request, QrdxJsonContext.Default.IReadOnlyListWebhookEvent, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Sample payloads for a named Zapier or Make trigger.</summary>
+    public async Task<IReadOnlyList<WebhookEvent>> TriggerSamplesAsync(string trigger, CancellationToken cancellationToken = default) =>
+        await _api.SendAsync(ApiRequest.Get("/hooks/triggers/" + Paths.Segment(trigger)), QrdxJsonContext.Default.IReadOnlyListWebhookEvent, cancellationToken).ConfigureAwait(false);
+
+    /// <summary>Subscribes a URL to one named trigger. The answer's <see cref="CreatedHook.Secret"/> is shown only once.</summary>
+    public async Task<CreatedHook> SubscribeTriggerAsync(string trigger, string targetUrl, CancellationToken cancellationToken = default)
+    {
+        Check.NotNull(targetUrl);
+        if (targetUrl.Length == 0)
+        {
+            throw new ArgumentException("Subscribe with a target URL.", nameof(targetUrl));
+        }
+
+        var request = ApiRequest.Post("/hooks/triggers/" + Paths.Segment(trigger), Paths.Json(new TriggerInput(targetUrl), QrdxJsonContext.Default.TriggerInput), retrySafe: false);
+        return await _api.SendAsync(request, QrdxJsonContext.Default.CreatedHook, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Unsubscribes a named trigger.</summary>
+    public async Task UnsubscribeTriggerAsync(string trigger, string id, CancellationToken cancellationToken = default) =>
+        await _api.SendAsync(ApiRequest.Delete("/hooks/triggers/" + Paths.Segment(trigger) + "/" + Paths.Segment(id)), cancellationToken).ConfigureAwait(false);
+}
+
+/// <summary>Zapier and Make actions (<c>client.Actions</c>).</summary>
+public sealed class ActionsService
+{
+    private readonly ApiTransport _api;
+
+    internal ActionsService(ApiTransport api) => _api = api;
+
+    /// <summary>Runs one named action (<c>POST /actions/{action}</c>).</summary>
+    public async Task<JsonElement> RunAsync(string action, ActionInput body, CancellationToken cancellationToken = default)
+    {
+        Check.NotNull(body);
+        var request = ApiRequest.Post("/actions/" + Paths.Segment(action), Paths.Json(body, QrdxJsonContext.Default.ActionInput), retrySafe: false);
+        var answer = await _api.SendAsync(request, QrdxJsonContext.Default.DataEnvelopeJsonElement, cancellationToken).ConfigureAwait(false);
+        return answer.Data;
     }
 }
 
