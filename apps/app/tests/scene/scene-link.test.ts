@@ -527,8 +527,8 @@ describe("the combination in the query", () => {
     // The sky islands offer the light, and no sky
     const islands = HERO_IDS.filter(isIslandHero);
     expect(islands).toEqual([
-      "cake",
       "flowers",
+      "cake",
       "pizza",
       "diwali",
       "chai",
