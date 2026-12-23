@@ -8,7 +8,6 @@ import { BALLOONS_IDS } from "@/components/scene/scenes/balloons";
 import { BEACH_IDS } from "@/components/scene/scenes/beach";
 import { BIRYANI_IDS } from "@/components/scene/scenes/biryani";
 import { BURGER_IDS } from "@/components/scene/scenes/burger";
-import { CAKE_IDS } from "@/components/scene/scenes/cake";
 import { CAROUSEL_IDS } from "@/components/scene/scenes/carousel";
 import { CHAI_IDS } from "@/components/scene/scenes/chai";
 import { DOSA_IDS } from "@/components/scene/scenes/dosa";
@@ -60,13 +59,12 @@ const REACH = 1.5;
  * carousel, 1,616 on the fields under the hot-air balloons, 560 round the
  * rocket, 387 on the treasure island, 275 on the beach, 325 in the
  * sunflower field and 262 in and round the lotus pond), so a set gone
- * missing drops below it. The sky islands (castle, pizza, Diwali) keep
- * their own rule (island.test.ts).
+ * missing drops below it. The sky islands (castle, pizza, Diwali, the
+ * cake) keep their own rule (island.test.ts).
  */
 const SCENES_WITH_SOLIDS = [
   { id: "village", looks: VILLAGE_IDS, fewest: 780 },
   { id: "samosa", looks: SAMOSA_IDS, fewest: 21 },
-  { id: "cake", looks: CAKE_IDS, fewest: 68 },
   { id: "chai", looks: CHAI_IDS, fewest: 28 },
   { id: "biryani", looks: BIRYANI_IDS, fewest: 29 },
   { id: "dosa", looks: DOSA_IDS, fewest: 21 },

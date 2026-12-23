@@ -512,7 +512,7 @@ describe("islands: the kit's margins", () => {
 
   it("has the islands", () => {
     expect(ISLAND_IDS).toEqual(
-      expect.arrayContaining(["castle", "pizza", "diwali"]),
+      expect.arrayContaining(["castle", "pizza", "diwali", "cake"]),
     );
   });
 });
@@ -616,6 +616,7 @@ describe("islands: settings", () => {
     expect(SCENES.castle.island?.setting ?? "sky").toBe("sky");
     expect(SCENES.pizza.island?.setting).toBe("counter");
     expect(SCENES.diwali.island?.setting).toBe("town");
+    expect(SCENES.cake.island?.setting).toBe("counter");
   });
 
   it("lights every setting faced as the sky island is lit faced", () => {

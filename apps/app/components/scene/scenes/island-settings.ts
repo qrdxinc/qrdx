@@ -216,29 +216,16 @@ export interface Counter {
   wall: number;
 }
 
-/**
- * A round wooden board under the island, on a counter of long planks with
- * their grain and a dusting of flour, a wall of tiles behind with a window
- * and two shelves. Palette keys: `woodBoard`, `woodBoardSide`,
- * `woodBoardGrain`, `worktop` (a list), `worktopSide`, `worktopGrain`,
- * `flour` (a list), `tile` (a list), `grout`, `shelf`, `shelfSide`,
- * `shelfJar`, `shelfJarIn` (a list), `plate`, `windowFrame`, `windowPane`
- * (defaults in `ISLAND_PALETTE`). Backdrops pick the wall, the worktop and
- * the board (the theme's `backdrops`), so the dish stands out from both.
- */
-export function counterSetting(
+/** The round wooden board under a dish, its edge rounded over, its handle to the right. */
+function woodBoard(
   k: Kit,
-  { radius }: { radius: number },
-): Counter {
-  const { p, rand, R } = k;
-  const u = radius / 23;
-  const frame = viewFrame(k);
-  const { solid, glow } = frame;
-  // The island's foot sits on the board, the board on the counter
-  const board = -k.foot;
-  const counter = board - 2 * u;
-  // The board: a round of wood a little wider than the island, its handle to the right
-  const rb = radius + 1.8 * u;
+  { solid }: ViewFrame,
+  board: number,
+  counter: number,
+  rb: number,
+  u: number,
+) {
+  const { p } = k;
   k.solid.prism(
     0,
     0,
@@ -282,6 +269,48 @@ export function counterSetting(
     p("worktop", { pick: 0 }),
     p("worktop", { pick: 0 }),
   );
+}
+
+/**
+ * A round wooden board under the island, on a counter of long planks with
+ * their grain and a dusting of flour, a wall of tiles behind with a window
+ * and two shelves. Palette keys: `woodBoard`, `woodBoardSide`,
+ * `woodBoardGrain`, `worktop` (a list), `worktopSide`, `worktopGrain`,
+ * `flour` (a list), `tile` (a list), `grout`, `shelf`, `shelfSide`,
+ * `shelfJar`, `shelfJarIn` (a list), `plate`, `windowFrame`, `windowPane`
+ * (defaults in `ISLAND_PALETTE`). Backdrops pick the wall, the worktop and
+ * the board (the theme's `backdrops`), so the dish stands out from both.
+ */
+export function counterSetting(
+  k: Kit,
+  {
+    board: withBoard = true,
+    flour: withFlour = true,
+    lift,
+    radius,
+  }: {
+    /**
+     * The round wooden board and its handle under the dish; `false` when the
+     * scene stands the dish on its own (a cake's stand)
+     */
+    board?: boolean;
+    /** The dusting of flour round the board */
+    flour?: boolean;
+    /** How far the dish's foot stands over the counter (the board's 2 u when left out) */
+    lift?: number;
+    radius: number;
+  },
+): Counter {
+  const { p, rand, R } = k;
+  const u = radius / 23;
+  const frame = viewFrame(k);
+  const { solid, glow } = frame;
+  // The island's foot sits on the board, the board on the counter
+  const board = -k.foot;
+  const counter = board - (lift ?? 2 * u);
+  // The board: a round of wood a little wider than the island, its handle to the right
+  const rb = radius + 1.8 * u;
+  if (withBoard) woodBoard(k, frame, board, counter, rb, u);
   // The counter: long planks across the view, from the wall to past the camera, their grain
   const wall = 95 * u;
   const front = 150 * u;
@@ -326,7 +355,7 @@ export function counterSetting(
     const d = rb + R(1, 22) * u;
     return [Math.cos(a) * d, Math.sin(a) * d, R(5, 12) * u] as const;
   });
-  for (let n = 0; n < 1300; n++) {
+  for (let n = 0; withFlour && n < 1300; n++) {
     const [cx, cz, spread] = drifts[n % drifts.length] as readonly [
       number,
       number,

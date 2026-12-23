@@ -125,6 +125,13 @@ export interface SceneDefinition {
     setting?: IslandSetting;
     /** A full turn in seconds */
     turnSeconds: number;
+    /**
+     * The scene's own angled view, where its setting's doesn't fit it (a
+     * cake standing tall on its stand): `closer` and `wide` replace the
+     * setting's (island-sky.ts, `IslandSettingLook.view`), `aim` replaces
+     * `ISLAND_VIEW.targetY`. Faced, every scene frames the code the same.
+     */
+    view?: { aim?: number; closer?: number; wide?: number };
   };
   /** Seeds the picture (stage.ts: `${id}:${link}`) */
   id: string;
