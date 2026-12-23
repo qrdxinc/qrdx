@@ -16,22 +16,25 @@ import { lathe, leaf, orb } from "./pizza-kitchen";
 import type { SceneDefinition } from "./types";
 
 /**
- * A chai spread on a big round enamel tray on the counter of a roadside
- * chai stall (chai-stall.ts). Its floor is the code, and everything on it
- * is real at its own size: nothing built, nothing in miniature. The light
- * modules are the tray's white enamel, bare or with pale things on it now
- * and then: sugar cubes, rusks lying on their pale cut faces, pale round
- * biscuits, small white cups of milk. The dark modules are loose black tea
- * spread on the enamel, with dark things on it: cloves, star anise, black
- * cardamom, sticks of cassia bark, peppercorns, dried leaves, little heaps
- * of tea and glasses of strong black tea. The finder eyes are three small
- * square iron trays, a pale tinned well in each and a heap of tea leaves
- * in its middle. The timing rows are lines of cloves and the small
- * alignment squares rings of cloves round a star anise. Round the code
- * the tray runs on to its rolled rim, with glasses of milky chai, rusks and
- * spices on it; round the tray the stall: a kettle steaming on its stove,
- * glasses, kulhads, jars of rusks and biscuits, the awning, the street in
- * the morning. The colour is the tea's (masala, elaichi or kulhad); the
+ * A chai spread on a square enamel tray on the counter of a roadside chai
+ * stall (chai-stall.ts). Its floor is the code, and everything on it is
+ * real food at its own size: nothing built, nothing in miniature. The
+ * light modules are the tray's white enamel with pale things standing on
+ * it: stacks of sugar cubes, rusks and plain biscuits, small white cups of
+ * milk, bowls of sugar, now and then bare enamel. The dark modules are
+ * loose black tea spread on the enamel with dark things standing on it:
+ * small glass tumblers of dark chai, heaps of tea leaves, piles of cloves,
+ * bundled cinnamon sticks, star anise and lumps of jaggery, of different
+ * heights, each inside its module and dark from above. The finder eyes are
+ * three small square iron trays, a pale tinned well in each (polished a
+ * little brighter than the enamel, and reaching just under the rim's and
+ * the heap's edges, which keeps each eye's pale ring clear to a camera at
+ * a distance) and a heap of loose tea in its middle. The timing rows are
+ * lines of cloves and the small alignment squares rings of cloves round a
+ * star anise. Round the code the tray's floor runs one cell past the quiet
+ * zone to its rolled rim; round the tray the stall: a pot of chai boiling
+ * on its stove, jars, glasses, kulhads, the awning, the street in the
+ * morning. The colour is the tea's (masala, elaichi or kulhad); the
  * backdrop picks the awning, the counter and the street.
  */
 
@@ -121,7 +124,7 @@ const theme: IslandTheme = {
       moat: 0xfb_f7_ee,
       moatSide: 0xe4_e0_d6,
       // The iron trays' tinned wells
-      court: 0xf2_f0_e8,
+      court: 0xff_ff_fc,
       rim: [0xfb_f7_ee, 0xfa_f6_ec],
       rimSide: 0xe4_e0_d6,
       // The tray's floor seen from the side
@@ -132,10 +135,6 @@ const theme: IslandTheme = {
       granule: [0x1c_10_08, 0x3c_22_12, 0x46_28_14, 0x22_14_0a],
       teaLeaf: [0x24_1c_10, 0x2c_22_14],
       teaLeafTip: 0x34_28_18,
-      // The eyes' heaps: the same tea a shade lighter, so the eyes' cores
-      // stand apart from the trays' rims (a pale court between them)
-      heap: [0x5c_3e_24, 0x60_42_26, 0x58_3c_22, 0x62_42_26],
-      heapGrain: [0x4e_32_1c, 0x60_42_26],
       // Dark spices (dark tops, and dark sides too: from straight above a
       // round thing's side shows round its crown)
       clove: [0x3a_20_14, 0x34_1c_12],
@@ -144,12 +143,9 @@ const theme: IslandTheme = {
       anise: [0x4a_22_12, 0x52_26_14],
       aniseSide: 0x3a_1a_0e,
       aniseSeed: 0x60_34_1a,
-      cardamomBlack: [0x2e_22_1a, 0x34_26_1c],
-      cardamomBlackSide: 0x24_1a_14,
       cassia: [0x4a_28_16, 0x52_2c_18],
       cassiaSide: 0x3e_22_12,
       cassiaIn: 0x5a_34_1e,
-      pepper: [0x1e_18_14, 0x26_1e_18],
       // A glass of strong black tea: its top and rim dark, its sides the
       // tea seen through the glass
       blackTea: 0x3a_14_08,
@@ -165,12 +161,12 @@ const theme: IslandTheme = {
       // Pale things on the enamel (pale tops; their upright sides are free)
       sugar: [0xfc_fb_f8, 0xfa_f9_f4],
       sugarSide: 0xee_ec_e4,
-      rusk: [0xf6_e4_bc, 0xf4_e0_b4],
-      ruskEdge: 0xee_d4_9c,
-      ruskHole: 0xee_d8_a8,
+      rusk: [0xfa_f0_d8, 0xf8_ec_d0],
+      ruskEdge: 0xf2_e0_b8,
+      ruskHole: 0xf2_e4_c4,
       ruskSide: 0xc8_8c_48,
-      biscuit: [0xf8_ea_cc, 0xf6_e6_c4],
-      biscuitCrack: 0xec_d6_ac,
+      biscuit: [0xfb_f2_de, 0xfa_f0_d8],
+      biscuitCrack: 0xf2_e4_c4,
       biscuitSide: 0xd8_a8_68,
       cup: 0xfc_fb_f8,
       cupSide: 0xec_ea_e4,
@@ -197,8 +193,8 @@ const theme: IslandTheme = {
       steelSide: 0x9a_a0_a6,
       steelDark: 0x5a_5e_64,
       soot: 0x2a_2a_2c,
-      stove: 0x3a_3c_40,
-      stoveSide: 0x2a_2c_30,
+      stove: 0x24_25_28,
+      stoveSide: 0x18_19_1c,
       flame: [0x4a_8a_ff, 0x9a_c8_ff],
       glass: 0xd4_e2_e4,
       glassSheen: 0xf2_fa_fa,
@@ -231,6 +227,17 @@ const theme: IslandTheme = {
       tree: [0x4a_7a_3a, 0x56_86_42, 0x3e_6a_32],
       trunk: 0x5a_44_32,
       lamp: 0xff_ec_c0,
+      // Sacks of grain out on the pavement, the scooters parked there
+      sack: [0xd0_b8_8a, 0xb8_9c_6c],
+      shopGoods: [0x8a_5a_3a, 0x6a_7a_4a, 0x9a_74_4a],
+      board: [0xf0_c0_30, 0x2a_6c_c0, 0xd8_3c_2c, 0x2e_9a_5a],
+      scooter: [0x6e_a8_b8, 0xd8_8a_5a],
+      scooterSide: [0x58_8c_9c, 0xb8_70_46],
+      // Lumps of dark jaggery
+      jaggery: [0x4a_2a_12, 0x52_30_16, 0x44_26_10],
+      jaggerySide: 0x3a_20_0c,
+      // A white bowl of sugar
+      bowl: 0xfa_f9_f6,
     },
     // Cardamom-green tea and green pods, a green-rimmed tray
     elaichi: {
@@ -240,10 +247,6 @@ const theme: IslandTheme = {
       granule: [0x14_1c_0c, 0x2e_3c_1a, 0x38_46_20, 0x1a_22_10],
       teaLeaf: [0x1e_2a_14, 0x26_32_18],
       teaLeafTip: 0x2e_3c_1c,
-      heap: [0x40_4a_24, 0x42_4c_26, 0x3c_46_22, 0x44_4e_28],
-      heapGrain: [0x30_3a_1c, 0x42_4c_26],
-      cardamomBlack: [0x2a_3a_1a, 0x30_40_1e],
-      cardamomBlackSide: 0x22_30_14,
       trayLip: [0x1e_4a_34, 0x22_52_3a],
       trayLipLow: 0x16_3a_28,
     },
@@ -253,8 +256,6 @@ const theme: IslandTheme = {
       lawnSide: 0x4e_24_16,
       bed: [0x3a_1a_10, 0x40_1e_12, 0x34_16_0c, 0x44_20_14],
       granule: [0x2a_10_08, 0x4a_22_12, 0x52_26_14, 0x30_14_0a],
-      heap: [0x66_3c_24, 0x68_3e_26, 0x62_3a_22, 0x6a_3e_26],
-      heapGrain: [0x54_2e_1a, 0x68_3e_26],
       iron: [0x4a_22_16, 0x46_20_14],
       ironSide: 0x36_18_0e,
       ironHigh: 0x56_2a_1a,
@@ -266,8 +267,8 @@ const theme: IslandTheme = {
       trayLipLow: 0x6a_28_12,
     },
   },
-  rim: 4,
-  shape: "round",
+  rim: 1,
+  shape: "square",
   vines: false,
 };
 
@@ -583,8 +584,8 @@ function bedOf(k: Kit): Bed {
             I(ca, 1),
           ]);
         }
-        // The granules: a few on each module, kept inside it
-        for (let n = 0; n < 5; n++) {
+        // The granules: a couple on each module (the food hides the rest), kept inside it
+        for (let n = 0; n < 2; n++) {
           const s = k.R(0.06, 0.11);
           const x = k.R(x0 + IN + s, x0 + 1 - IN - s);
           const z = k.R(z0 + IN + s, z0 + 1 - IN - s);
@@ -654,7 +655,7 @@ function clove(
     bz,
     br,
     { top: k.p("cloveBud"), side: top, low: side },
-    { rings: 4, segments: 7 },
+    { rings: 3, segments: 6 },
   );
   // Its four points round the bud
   slab(
@@ -665,20 +666,6 @@ function clove(
     top,
     side,
   );
-}
-
-/** Cloves scattered on a rectangle, lying every which way, kept inside it. */
-function cloves(k: Kit, s: Slot) {
-  const y = onBed(k);
-  const n = Math.max(2, Math.round(s.area * k.R(1.6, 2.6)));
-  for (let i = 0; i < n; i++) {
-    const length = k.R(0.52, 0.62);
-    const a = k.rand() * TAU;
-    const half = length / 2 + 0.04;
-    const x = k.R(s.x0 + IN + half, s.x1 - IN - half);
-    const z = k.R(s.z0 + IN + half, s.z1 - IN - half);
-    clove(k, x, z, y(x, z), a, length);
-  }
 }
 
 /** A star anise: eight boat-shaped points round its middle, a glossy seed in some. */
@@ -736,78 +723,6 @@ function starAnise(k: Kit, x: number, z: number, y: number, r: number) {
   );
 }
 
-/** Star anise: one on a square module, two along a strip. */
-function anise(k: Kit, s: Slot) {
-  const y = onBed(k);
-  const { length, point, width } = along(s);
-  const r = width / 2 - IN - 0.02;
-  const n = Math.max(1, Math.floor(length / width));
-  for (let i = 0; i < n; i++) {
-    const [x, z] = point((i + 0.5) * (length / n));
-    starAnise(k, x, z, y(x, z), Math.min(r, 0.85));
-  }
-}
-
-/** A black cardamom pod: a wrinkled dark capsule lying along `a`. */
-function blackCardamom(
-  k: Kit,
-  x: number,
-  z: number,
-  y: number,
-  a: number,
-  length: number,
-) {
-  const r = length * 0.26;
-  const top = k.p("cardamomBlack");
-  const side = k.p("cardamomBlackSide");
-  lying(k.solid, x, z, y, a, length - 2 * r, r, top, side, 7);
-  for (const e of [-1, 1]) {
-    orb(
-      k.solid,
-      x + Math.cos(a) * e * (length / 2 - r),
-      y + r,
-      z + Math.sin(a) * e * (length / 2 - r),
-      r,
-      { top, side },
-      { rings: 4, segments: 7 },
-    );
-  }
-}
-
-/** Black cardamom pods and a few peppercorns. */
-function cardamoms(k: Kit, s: Slot) {
-  const y = onBed(k);
-  const n = Math.max(1, Math.round(s.area * 1.2));
-  for (let i = 0; i < n; i++) {
-    const length = k.R(0.5, 0.6);
-    const half = length / 2 + 0.03;
-    const x = k.R(s.x0 + IN + half, s.x1 - IN - half);
-    const z = k.R(s.z0 + IN + half, s.z1 - IN - half);
-    blackCardamom(k, x, z, y(x, z), k.rand() * TAU, length);
-  }
-  peppercorns(k, s, 3);
-}
-
-/** Black peppercorns, `n` a module. */
-function peppercorns(k: Kit, s: Slot, n = 7) {
-  const y = onBed(k);
-  const count = Math.round(s.area * n);
-  for (let i = 0; i < count; i++) {
-    const r = k.R(0.065, 0.085);
-    const x = k.R(s.x0 + IN + r, s.x1 - IN - r);
-    const z = k.R(s.z0 + IN + r, s.z1 - IN - r);
-    orb(
-      k.solid,
-      x,
-      y(x, z) + r * 0.9,
-      z,
-      r,
-      { top: k.p("pepper"), side: k.p("pepper", { pick: 0 }) },
-      { rings: 3, segments: 6 },
-    );
-  }
-}
-
 /** A stick of cassia bark lying along `a`: rolled bark, its paler inside at the ends. */
 function cassiaStick(
   k: Kit,
@@ -834,61 +749,9 @@ function cassiaStick(
   );
 }
 
-/** Cassia bark along a strip, one stick or two side by side; cloves on a single module. */
-function cassia(k: Kit, s: Slot) {
-  const y = onBed(k);
-  const { angle, length, point, width } = along(s);
-  if (length < 1.5) {
-    cloves(k, s);
-    return;
-  }
-  const count = width >= 2 ? 3 : 1;
-  const r = Math.min(0.17, (width - 2 * IN) / count / 2 - 0.02);
-  const stick = length - 2 * IN - 0.1;
-  for (let i = 0; i < count; i++) {
-    const off = (i - (count - 1) / 2) * r * 2.15;
-    const [px, pz] = point(length / 2);
-    const x = angle === 0 ? px : px + off;
-    const z = angle === 0 ? pz + off : pz;
-    const len = stick * k.R(0.86, 1);
-    cassiaStick(k, x, z, y(x, z), angle + k.R(-0.03, 0.03), len, r);
-  }
-}
-
-/** A dried tea leaf, curled, lying on the tea. */
-function teaLeaf(k: Kit, x: number, z: number, y: number, length: number) {
-  leaf(
-    k.solid,
-    [x, y, z],
-    k.rand() * TAU,
-    length,
-    length * 0.42,
-    k.R(0.05, 0.2),
-    k.p("teaLeaf"),
-    k.p("teaLeafTip"),
-  );
-}
-
-/** Whole dried leaves of tea lying on the bed, kept inside the rectangle. */
-function leaves(k: Kit, s: Slot) {
-  const y = onBed(k);
-  const n = Math.max(2, Math.round(s.area * 2));
-  for (let i = 0; i < n; i++) {
-    const length = k.R(0.36, 0.46);
-    const x = k.R(s.x0 + IN + length, s.x1 - IN - length);
-    const z = k.R(s.z0 + IN + length, s.z1 - IN - length);
-    if (s.x1 - s.x0 < 2 * (IN + length) || s.z1 - s.z0 < 2 * (IN + length)) {
-      const [cx, cz] = centre(s);
-      teaLeaf(k, cx, cz, y(cx, cz), Math.min(length, 0.4) * 0.9);
-      continue;
-    }
-    teaLeaf(k, x, z, y(x, z), length);
-  }
-}
-
 /**
  * A heap of loose tea `r` round and `h` high (a turned mound in the bed's
- * own shades, or the eyes' lighter `heap` ones), its granules on it.
+ * own shades), its granules on it.
  */
 function teaMound(
   k: Kit,
@@ -897,9 +760,9 @@ function teaMound(
   y: number,
   r: number,
   h: number,
-  tone: "bed" | "heap" = "bed",
 ) {
-  const grain = tone === "heap" ? "heapGrain" : "granule";
+  const tone = "bed";
+  const grain = "granule";
   const profile = [
     [r, 0],
     [r * 0.88, h * 0.18],
@@ -954,25 +817,18 @@ function teaMound(
   }
 }
 
-/** A little heap of tea on the bed; low near an eye (its own heap stands higher). */
-function heaps(k: Kit, s: Slot) {
-  const y = onBed(k);
-  const { length, point, width } = along(s);
-  const r = width / 2 - IN - 0.02;
-  const n = Math.max(1, Math.floor(length / width));
-  const h = eyeGap(k, s) < 4 ? 0.45 : k.R(0.6, 0.8);
-  for (let i = 0; i < n; i++) {
-    const [x, z] = point((i + 0.5) * (length / n));
-    teaMound(k, x, z, y(x, z), r, h * Math.min(1, r / 0.85));
-  }
-}
-
 /**
  * A glass of strong black tea seen from above: its dark top and rim, its
  * sides flared and faceted (the tea through the glass), `r` round its rim.
  */
-function teaGlass(k: Kit, x: number, z: number, y: number, r: number) {
-  const h = r * 2.35;
+function teaGlass(
+  k: Kit,
+  x: number,
+  z: number,
+  y: number,
+  r: number,
+  h = r * 2.35,
+) {
   const rim = k.p("glassRim");
   lathe(
     k.solid,
@@ -1031,83 +887,10 @@ function teaGlass(k: Kit, x: number, z: number, y: number, r: number) {
   }
 }
 
-/** A glass of black tea on a square, cloves beside it on a longer one; away from the eyes a heap instead. */
-function glasses(k: Kit, s: Slot) {
-  if (eyeGap(k, s) < 4) {
-    heaps(k, s);
-    return;
-  }
-  const y = onBed(k);
-  const { length, point, width } = along(s);
-  const r = width / 2 - IN - 0.04;
-  const [x, z] = point(width / 2);
-  teaGlass(k, x, z, y(x, z), r);
-  if (length - width >= 1) {
-    const rest: Slot = {
-      ...s,
-      x0: s.x1 - s.x0 >= s.z1 - s.z0 ? s.x0 + width : s.x0,
-      z0: s.x1 - s.x0 >= s.z1 - s.z0 ? s.z0 : s.z0 + width,
-      area: s.area - width * width,
-    };
-    cloves(k, rest);
-  }
-}
-
 // ---------------------------------------------------------------- the pale things
 
 /** The enamel, bare. */
 const enamel = () => undefined;
-
-/** A sugar cube, its top edges a little worn. */
-function sugarCube(k: Kit, x: number, z: number, y: number, s: number) {
-  block(
-    k.solid,
-    x,
-    z,
-    y,
-    s,
-    s,
-    s * 0.92,
-    k.R(-0.5, 0.5),
-    k.p("sugar"),
-    k.p("sugarSide"),
-    s * 0.1,
-  );
-}
-
-/** Sugar cubes: one or two on a module, a few on a bigger rectangle. */
-function sugar(k: Kit, s: Slot) {
-  const n = s.area === 1 ? (k.rand() < 0.6 ? 1 : 2) : Math.round(s.area * 1.3);
-  const size = 0.46;
-  const half = size * 0.72;
-  for (let i = 0; i < n; i++) {
-    const x = k.R(s.x0 + IN + half, s.x1 - IN - half);
-    const z = k.R(s.z0 + IN + half, s.z1 - IN - half);
-    sugarCube(k, x, z, s.g, size * k.R(0.92, 1.02));
-  }
-}
-
-/** A few grains of sugar spilt on the enamel. */
-function grains(k: Kit, s: Slot) {
-  const n = Math.round(s.area * 6);
-  for (let i = 0; i < n; i++) {
-    const g = k.R(0.05, 0.08);
-    const x = k.R(s.x0 + IN + g, s.x1 - IN - g);
-    const z = k.R(s.z0 + IN + g, s.z1 - IN - g);
-    block(
-      k.solid,
-      x,
-      z,
-      s.g,
-      g,
-      g,
-      g * 0.8,
-      k.rand() * TAU,
-      k.p("sugar"),
-      k.p("sugarSide"),
-    );
-  }
-}
 
 /** A rusk lying on its cut face: the pale crumb up, a thin crust round it, its holes. */
 function rusk(
@@ -1167,25 +950,6 @@ function rusk(
   }
 }
 
-/** Rusks along a strip: one on a 1 × 3, two side by side on a wider one. */
-function rusks(k: Kit, s: Slot) {
-  const { angle, length, point, width } = along(s);
-  if (length < 2) {
-    sugar(k, s);
-    return;
-  }
-  const count = width >= 2 ? 2 : 1;
-  const w = (width - 2 * IN) / count - 0.06;
-  const l = length - 2 * IN - 0.08;
-  for (let i = 0; i < count; i++) {
-    const off = (i - (count - 1) / 2) * (w + 0.06);
-    const [px, pz] = point(length / 2);
-    const x = angle === 0 ? px : px + off;
-    const z = angle === 0 ? pz + off : pz;
-    rusk(k, x, z, s.g, angle, l * k.R(0.9, 1), Math.min(0.86, w));
-  }
-}
-
 /** A pale round biscuit (a nankhatai): a low dome, cracked across its top. */
 function biscuit(k: Kit, x: number, z: number, y: number, r: number) {
   const top = k.p("biscuit");
@@ -1205,7 +969,7 @@ function biscuit(k: Kit, x: number, z: number, y: number, r: number) {
       [0.001, h],
     ],
     [side, side, top, top, top, top],
-    { segments: 16 },
+    { segments: 12 },
   );
   // The cracks: thin slightly darker lines over the dome
   const a0 = k.rand() * TAU;
@@ -1232,23 +996,6 @@ function biscuit(k: Kit, x: number, z: number, y: number, r: number) {
       UP,
       [c, c, c, c],
     );
-  }
-}
-
-/** Biscuits: one on a square, sugar cubes beside it on a longer rectangle. */
-function biscuits(k: Kit, s: Slot) {
-  const { length, point, width } = along(s);
-  const r = width / 2 - IN - 0.03;
-  const [x, z] = point(width / 2);
-  biscuit(k, x, z, s.g, r);
-  if (length - width >= 1) {
-    const long = s.x1 - s.x0 >= s.z1 - s.z0;
-    sugar(k, {
-      ...s,
-      x0: long ? s.x0 + width : s.x0,
-      z0: long ? s.z0 : s.z0 + width,
-      area: s.area - width * width,
-    });
   }
 }
 
@@ -1312,31 +1059,361 @@ function milkCup(k: Kit, x: number, z: number, y: number, r: number) {
   }
 }
 
-/** A cup of milk on a square, away from the eyes; a biscuit near them (lower). */
-function cups(k: Kit, s: Slot) {
-  if (eyeGap(k, s) < 4) {
-    biscuits(k, s);
+// ---------------------------------------------------------------- standing food
+
+/** How high the food may stand: lower near an eye (its heap must stand over everything round it). */
+function tallest(k: Kit, s: Slot) {
+  return eyeGap(k, s) < 5 ? NEAR_EYE : 2;
+}
+
+/** The squares of a rectangle, one module each: their middles. */
+function cells(s: Slot) {
+  const out: [number, number][] = [];
+  for (let x = s.x0; x < s.x1 - 0.5; x++) {
+    for (let z = s.z0; z < s.z1 - 0.5; z++) out.push([x + 0.5, z + 0.5]);
+  }
+  return out;
+}
+
+/** Glasses of dark chai standing on the tea: one to a module, or one big one on a 2 × 2. */
+function tumblers(k: Kit, s: Slot) {
+  const y = onBed(k);
+  const cap = tallest(k, s);
+  if (s.w === 2 && s.h === 2) {
+    const [x, z] = centre(s);
+    const r = 1 - IN - 0.05;
+    teaGlass(k, x, z, y(x, z), r, Math.min(cap, k.R(1.6, 1.95)));
     return;
   }
-  const { length, point, width } = along(s);
-  const r = width / 2 - IN - 0.04 - width * 0.13;
-  const [x, z] = point(width / 2);
-  milkCup(k, x, z, s.g, r);
-  if (length - width >= 1) {
-    const long = s.x1 - s.x0 >= s.z1 - s.z0;
-    sugar(k, {
-      ...s,
-      x0: long ? s.x0 + width : s.x0,
-      z0: long ? s.z0 : s.z0 + width,
-      area: s.area - width * width,
-    });
+  for (const [x, z] of cells(s)) {
+    const r = 0.5 - IN - 0.03;
+    teaGlass(k, x, z, y(x, z), r, Math.min(cap, k.R(0.95, 1.5)));
+  }
+}
+
+/** A pile of cloves: a mound of them, whole cloves lying over it every which way. */
+function clovePile(
+  k: Kit,
+  x: number,
+  z: number,
+  y: number,
+  r: number,
+  h: number,
+) {
+  lathe(
+    k.solid,
+    x,
+    z,
+    y,
+    [
+      [r, 0],
+      [r * 0.86, h * 0.3],
+      [r * 0.6, h * 0.66],
+      [r * 0.3, h * 0.92],
+      [0.001, h],
+    ],
+    [
+      k.p("clove", { pick: 1 }),
+      k.p("clove", { pick: 0 }),
+      k.p("cloveSide"),
+      k.p("clove", { pick: 0 }),
+      k.p("cloveSide"),
+    ],
+    { segments: 12 },
+  );
+  const n = Math.round(4 + r * 7);
+  for (let i = 0; i < n; i++) {
+    const t = Math.sqrt(k.rand()) * 0.7;
+    const a = k.rand() * TAU;
+    const length = k.R(0.34, 0.42) * Math.min(1, r / 0.4);
+    const px = x + Math.cos(a) * t * (r - length * 0.5);
+    const pz = z + Math.sin(a) * t * (r - length * 0.5);
+    const py = y + h * (1 - t * t) - 0.04;
+    clove(k, px, pz, py, k.rand() * TAU, length);
+  }
+}
+
+/** Piles of cloves, one to a module. */
+function clovePiles(k: Kit, s: Slot) {
+  const y = onBed(k);
+  const cap = tallest(k, s);
+  for (const [x, z] of cells(s)) {
+    clovePile(k, x, z, y(x, z), 0.5 - IN - 0.03, Math.min(cap, k.R(0.5, 0.85)));
+  }
+}
+
+/** Heaps of loose dark tea, one to a module, a big one on a 2 × 2. */
+function teaHeaps(k: Kit, s: Slot) {
+  const y = onBed(k);
+  const cap = tallest(k, s);
+  if (s.w === 2 && s.h === 2) {
+    const [x, z] = centre(s);
+    teaMound(k, x, z, y(x, z), 1 - IN - 0.04, Math.min(cap, k.R(1.1, 1.5)));
+    return;
+  }
+  for (const [x, z] of cells(s)) {
+    teaMound(k, x, z, y(x, z), 0.5 - IN - 0.03, Math.min(cap, k.R(0.55, 0.9)));
+  }
+}
+
+/** Star anise heaped up, one heap to a module: a mound of them, stars over it. */
+function aniseHeaps(k: Kit, s: Slot) {
+  const y = onBed(k);
+  const cap = tallest(k, s);
+  for (const [x, z] of cells(s)) {
+    const r = 0.5 - IN - 0.03;
+    const h = Math.min(cap, k.R(0.45, 0.7));
+    const y0 = y(x, z);
+    lathe(
+      k.solid,
+      x,
+      z,
+      y0,
+      [
+        [r * 0.9, 0],
+        [r * 0.7, h * 0.5],
+        [r * 0.35, h * 0.85],
+        [0.001, h * 0.9],
+      ],
+      [k.p("aniseSide"), k.p("anise"), k.p("aniseSide"), k.p("anise")],
+      { segments: 10 },
+    );
+    starAnise(k, x, z, y0 + h * 0.82, r * 0.62);
+    for (let i = 0; i < 2; i++) {
+      const a = (i / 2) * TAU + k.R(-0.4, 0.4);
+      starAnise(
+        k,
+        x + Math.cos(a) * r * 0.42,
+        z + Math.sin(a) * r * 0.42,
+        y0 + h * 0.42,
+        r * 0.5,
+      );
+    }
+  }
+}
+
+/** Lumps of dark jaggery, broken off a block: a big lump and a small one or two. */
+function jaggery(k: Kit, s: Slot) {
+  const y = onBed(k);
+  const cap = tallest(k, s);
+  const lump = (x: number, z: number, r: number, h: number) =>
+    orb(
+      k.solid,
+      x,
+      y(x, z) - 0.02,
+      z,
+      r,
+      {
+        top: k.p("jaggery", { jit: 0.03 }),
+        side: k.p("jaggery", { pick: 2 }),
+        low: k.p("jaggerySide"),
+      },
+      { rings: 5, segments: 7, squash: Math.min(1.3, h / r) },
+    );
+  for (const [x, z] of cells(s)) {
+    const r = 0.5 - IN - 0.04;
+    lump(x - 0.06, z + 0.04, r * 0.82, Math.min(cap, k.R(0.5, 0.8)));
+    lump(x + r * 0.5, z - r * 0.45, r * 0.42, Math.min(cap, k.R(0.3, 0.45)));
+  }
+}
+
+/** Sticks of cassia bark bundled together along a strip, stacked three, two, one. */
+function cinnamonBundle(k: Kit, s: Slot) {
+  const y = onBed(k);
+  const { angle, length, point, width } = along(s);
+  if (length < 1.5) {
+    clovePiles(k, s);
+    return;
+  }
+  const r = Math.min(0.15, (width - 2 * IN) / 6 - 0.01);
+  const stick = length - 2 * IN - 0.08;
+  const [px, pz] = point(length / 2);
+  const y0 = y(px, pz);
+  const rows = tallest(k, s) < 1 ? 2 : 3;
+  for (let row = 0; row < rows; row++) {
+    const count = 3 - row;
+    for (let i = 0; i < count; i++) {
+      const off = (i - (count - 1) / 2) * r * 2.05;
+      const x = angle === 0 ? px : px + off;
+      const z = angle === 0 ? pz + off : pz;
+      cassiaStick(
+        k,
+        x,
+        z,
+        y0 + row * r * 1.75,
+        angle + k.R(-0.02, 0.02),
+        stick * k.R(0.9, 1),
+        r,
+      );
+    }
+  }
+  // A band of twine round the bundle
+  const [bx, bz] = point(length * 0.5);
+  const tw = 0.08;
+  k.solid.box(
+    angle === 0 ? bx - tw : bx - 3.1 * r,
+    y0,
+    angle === 0 ? bz - 3.1 * r : bz - tw,
+    angle === 0 ? bx + tw : bx + 3.1 * r,
+    y0 + rows * r * 1.75 + r * 0.4,
+    angle === 0 ? bz + 3.1 * r : bz + tw,
+    { top: k.p("cloveSide"), side: k.p("cloveSide") },
+  );
+}
+
+/** Sugar cubes stacked up: four on the enamel, two or one over them, sometimes one more on top. */
+function sugarStacks(k: Kit, s: Slot) {
+  const cap = tallest(k, s);
+  for (const [x, z] of cells(s)) {
+    const c = 0.36;
+    const a = k.R(-0.15, 0.15);
+    const cube = (px: number, pz: number, py: number, size: number) =>
+      block(
+        k.solid,
+        px,
+        pz,
+        py,
+        size,
+        size,
+        size * 0.92,
+        a + k.R(-0.06, 0.06),
+        k.p("sugar"),
+        k.p("sugarSide"),
+        size * 0.1,
+      );
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    const at = (u: number, v: number) =>
+      [x + ca * u - sa * v, z + sa * u + ca * v] as const;
+    for (const [u, v] of [
+      [-0.2, -0.2],
+      [0.2, -0.2],
+      [-0.2, 0.2],
+      [0.2, 0.2],
+    ] as const) {
+      const [px, pz] = at(u * 0.95, v * 0.95);
+      cube(px, pz, s.g, c);
+    }
+    const levels = Math.min(cap < 1 ? 1 : 3, 1 + Math.floor(k.rand() * 3));
+    if (levels >= 1) {
+      const [px, pz] = at(-0.18, 0);
+      cube(px, pz, s.g + c * 0.92, c * 0.96);
+      const [qx, qz] = at(0.18, 0);
+      if (k.rand() < 0.6) cube(qx, qz, s.g + c * 0.92, c * 0.96);
+    }
+    if (levels >= 2) cube(x, z, s.g + c * 1.84, c * 0.94);
+  }
+}
+
+/** A white bowl of sugar, heaped, on a module. */
+function sugarBowls(k: Kit, s: Slot) {
+  const cap = tallest(k, s);
+  for (const [x, z] of cells(s)) {
+    const r = 0.5 - IN - 0.03;
+    const h = Math.min(cap, k.R(0.4, 0.5));
+    const bowl = k.p("bowl");
+    lathe(
+      k.solid,
+      x,
+      z,
+      s.g,
+      [
+        [r * 0.55, 0],
+        [r * 0.85, h * 0.4],
+        [r, h * 0.8],
+        [r * 0.92, h * 0.8],
+      ],
+      [k.p("cupSide"), bowl, bowl, bowl],
+      { segments: 14 },
+    );
+    lathe(
+      k.solid,
+      x,
+      z,
+      s.g + h * 0.78,
+      [
+        [r * 0.93, 0],
+        [r * 0.7, h * 0.3],
+        [r * 0.35, h * 0.48],
+        [0.001, h * 0.54],
+      ],
+      [k.p("sugar"), k.p("sugar", { pick: 1 }), k.p("sugar"), k.p("sugar")],
+      { segments: 14 },
+    );
+  }
+}
+
+/** Small white cups of milk, one to a module. */
+function milkCups(k: Kit, s: Slot) {
+  for (const [x, z] of cells(s)) {
+    milkCup(k, x - 0.06, z - 0.06, s.g, 0.5 - IN - 0.12);
+  }
+}
+
+/** Pale round biscuits stacked, one stack to a module, a little askew. */
+function biscuitStacks(k: Kit, s: Slot) {
+  const cap = tallest(k, s);
+  for (const [x, z] of cells(s)) {
+    const r = 0.5 - IN - 0.05;
+    const n = Math.min(
+      Math.floor(cap / (r * 0.3)),
+      2 + Math.floor(k.rand() * 3),
+    );
+    for (let i = 0; i < n; i++) {
+      const last = i === n - 1;
+      const dx = last ? 0 : k.R(-0.02, 0.02);
+      biscuit(k, x + dx, z - dx, s.g + i * r * 0.3, r);
+    }
+  }
+}
+
+/** Rusks stacked flat along a strip, two or three high, each a little turned. */
+function ruskStacks(k: Kit, s: Slot) {
+  const { angle, length, point, width } = along(s);
+  if (length < 1.8) {
+    sugarStacks(k, s);
+    return;
+  }
+  const cap = tallest(k, s);
+  const count = width >= 2 ? 2 : 1;
+  const w = (width - 2 * IN) / count - 0.1;
+  const l = length - 2 * IN - 0.14;
+  const levels = cap < 1 ? 2 : 2 + Math.floor(k.rand() * 2);
+  for (let i = 0; i < count; i++) {
+    const off = (i - (count - 1) / 2) * (w + 0.08);
+    const [px, pz] = point(length / 2);
+    const x = angle === 0 ? px : px + off;
+    const z = angle === 0 ? pz + off : pz;
+    for (let j = 0; j < levels; j++) {
+      rusk(
+        k,
+        x,
+        z,
+        s.g + j * 0.41,
+        angle + (j === levels - 1 ? 0 : k.R(-0.02, 0.02)),
+        l * (j === 0 ? 1 : k.R(0.94, 0.98)),
+        Math.min(0.86, w) * (j === 0 ? 1 : 0.96),
+      );
+    }
   }
 }
 
 // ---------------------------------------------------------------- the eyes, timing and alignment
 
 /** How high an eye's heap of tea stands over its tray's floor. */
-const HEAP = 1.75;
+const HEAP = 2.05;
+
+/**
+ * The iron trays' tinned wells shine: brighter than the enamel round them,
+ * so each eye's pale ring stands out round its dark heap.
+ */
+const TIN_SHINE = 1.08;
+
+/** How far the tin reaches past its well's modules, under the rim's and the heap's edges. */
+const TIN_REACH = 0.015;
+
+/** How high food may stand within five modules of an eye: well under its heap. */
+const NEAR_EYE = 1.05;
 
 /**
  * A finder eye: a small square iron tray on the enamel, its wide flat rim
@@ -1402,16 +1479,38 @@ const eyeTray = (k: Kit, eye: EyeSlot) => {
       [c, c, c, c],
     );
   }
+  // The tinned well between rim and heap, polished brighter than the enamel
+  const tin = k.p("court", { k: TIN_SHINE });
+  const ty = g + 0.004;
+  const o = TIN_REACH;
+  for (const [ax0, az0, ax1, az1] of [
+    [x0 + 1 - o, z0 + 1 - o, x0 + 6 + o, z0 + 2 + o],
+    [x0 + 1 - o, z0 + 5 - o, x0 + 6 + o, z0 + 6 + o],
+    [x0 + 1 - o, z0 + 2 + o, x0 + 2 + o, z0 + 5 - o],
+    [x0 + 5 - o, z0 + 2 + o, x0 + 6 + o, z0 + 5 - o],
+  ] as const) {
+    quadToward(
+      k.solid,
+      [
+        [ax0, ty, az0],
+        [ax1, ty, az0],
+        [ax1, ty, az1],
+        [ax0, ty, az1],
+      ],
+      UP,
+      [tin, tin, tin, tin],
+    );
+  }
   // A layer of the tea over the whole core, the heap of it on top, a few
   // whole leaves on the heap
   const x = x0 + 3.5;
   const z = z0 + 3.5;
   const h = HEAP - index * 0.04;
   k.solid.box(x0 + 2 + e, g, z0 + 2 + e, x0 + 5 - e, g + 0.1, z0 + 5 - e, {
-    top: k.p("heap", { pick: 0 }),
-    side: k.p("heap", { pick: 2 }),
+    top: k.p("bed", { pick: 0 }),
+    side: k.p("bed", { pick: 2 }),
   });
-  teaMound(k, x, z, g, 1.42, h, "heap");
+  teaMound(k, x, z, g, 1.42, h);
   const a0 = k.rand() * TAU;
   for (let i = 0; i < 3; i++) {
     const a = a0 + (i / 3) * TAU + k.R(-0.3, 0.3);
@@ -1483,60 +1582,70 @@ const row = (
   front: list,
 });
 
-/** The dark rectangles: the tea, with dark things on it, one kind a rectangle, sized to it. */
+/** Close round an eye the enamel stays bare and the tea flat, so the eye's edges stay clean at a distance. */
+const BARE_NEAR_EYE = 0;
+
+const offEyes = (part: (k: Kit, s: Slot) => void) => (k: Kit, s: Slot) => {
+  if (eyeGap(k, s) >= BARE_NEAR_EYE) part(k, s);
+};
+
+/** The dark rectangles: dark food standing on the tea, one kind a rectangle, sized to it. */
 const dark: SlotTable = {
   1: row([
-    [cloves, 4],
-    [peppercorns, 1.4],
-    [cardamoms, 1.2],
-    [leaves, 1.2],
-    [anise, 1],
+    [offEyes(tumblers), 2.2],
+    [offEyes(clovePiles), 1.4],
+    [offEyes(teaHeaps), 1.4],
+    [offEyes(jaggery), 1.2],
+    [offEyes(aniseHeaps), 1],
   ]),
   2: row([
-    [cloves, 2],
-    [leaves, 1.4],
-    [cardamoms, 1.2],
-    [anise, 1],
-    [cassia, 0.8],
+    [offEyes(tumblers), 1.6],
+    [offEyes(cinnamonBundle), 1.6],
+    [offEyes(jaggery), 1],
+    [offEyes(teaHeaps), 0.8],
+    [offEyes(clovePiles), 0.8],
   ]),
   3: row([
-    [cassia, 3],
-    [cloves, 1.2],
-    [anise, 1],
-    [leaves, 0.8],
+    [offEyes(cinnamonBundle), 2.2],
+    [offEyes(tumblers), 1.4],
+    [offEyes(jaggery), 0.8],
+    [offEyes(teaHeaps), 0.8],
   ]),
   4: row([
-    [glasses, 2.6],
-    [anise, 1.6],
-    [heaps, 1.4],
-    [cassia, 1],
-    [cloves, 1],
+    [offEyes(tumblers), 2.2],
+    [offEyes(teaHeaps), 1.2],
+    [offEyes(jaggery), 1],
+    [offEyes(cinnamonBundle), 1],
   ]),
 };
 
-/** The light rectangles: the enamel, mostly bare, with pale things on it now and then. */
+/** The light rectangles: pale food on the enamel, now and then bare enamel. */
 const light: SlotTable = {
   1: row([
-    [enamel, 11],
-    [sugar, 0.9],
-    [grains, 0.8],
+    [offEyes(sugarStacks), 2],
+    [enamel, 1.8],
+    [offEyes(milkCups), 1.5],
+    [offEyes(biscuitStacks), 1.4],
+    [offEyes(sugarBowls), 1.2],
   ]),
   2: row([
-    [enamel, 7],
-    [sugar, 0.9],
-    [grains, 0.6],
+    [offEyes(ruskStacks), 1.8],
+    [offEyes(sugarStacks), 1.2],
+    [offEyes(biscuitStacks), 1],
+    [offEyes(milkCups), 0.8],
+    [enamel, 0.8],
   ]),
   3: row([
-    [enamel, 3],
-    [rusks, 2.4],
-    [sugar, 0.6],
+    [offEyes(ruskStacks), 2.2],
+    [offEyes(sugarStacks), 0.8],
+    [offEyes(biscuitStacks), 0.8],
+    [enamel, 0.4],
   ]),
   4: row([
-    [enamel, 2.4],
-    [biscuits, 1.6],
-    [cups, 1],
-    [rusks, 1.2],
-    [sugar, 0.6],
+    [offEyes(ruskStacks), 1.6],
+    [offEyes(sugarBowls), 1],
+    [offEyes(sugarStacks), 1],
+    [offEyes(milkCups), 0.8],
   ]),
 };
 
@@ -1570,14 +1679,18 @@ const scene = islandScene(
   "counter",
 );
 
-/** The angled view comes a little closer than the counter's, so the tray fills the frame. */
-const VIEW_CLOSER = 1.12;
+/**
+ * The angled view comes closer than the counter's, so the tray and its
+ * code fill the frame (in a square frame its far corners just reach the
+ * edges).
+ */
+const VIEW = { closer: 1.45, wide: 1.3 } as const;
 
 export const chai: SceneDefinition = {
   ...scene,
   island: {
     setting: "counter",
     turnSeconds: 2.2,
-    view: { closer: VIEW_CLOSER },
+    view: VIEW,
   },
 };

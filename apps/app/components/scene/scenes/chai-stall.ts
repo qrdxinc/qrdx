@@ -11,16 +11,18 @@ import {
 import { lathe, orb } from "./pizza-kitchen";
 
 /**
- * Round chai's tray (chai.ts): the tray's own edge, the chai, rusks and
- * spices on it outside the code, and the roadside stall round it, all at
- * real size: a wooden counter; at the back a kettle steaming on its stove,
- * jars of rusks and biscuits with no labels, a carrier of glasses of chai;
- * to the sides stacked kulhads, a sugar bowl, ginger, green cardamom and
- * cinnamon; over it the stall's striped awning, and past the counter a
- * street in the morning: its pavements, the road, low shopfronts with
- * their shutters half up, trees and lamp posts, soft in the haze. Nothing
- * here is over the code or its quiet zone; the steam rises off it and
- * never drifts back over it.
+ * Chai's square tray (chai.ts): its side and rolled rim, and the roadside
+ * stall round it, all at real size: a wooden counter; at the back a dented
+ * aluminium patila of milky chai boiling on a black stove, a strainer
+ * resting on it, jars of rusks and biscuits with no labels, a carrier of
+ * glasses of chai; to the sides stacked kulhads, kulhads and glasses of
+ * chai, a sugar bowl, a plate of rusks, sugar cubes, ginger, green
+ * cardamom and cinnamon; a bulb over the counter for the evening; over it
+ * the stall's striped awning, and past the counter a street in the
+ * morning: its pavements and road, a row of shopfronts in the sun with
+ * nothing written on them, sacks of grain, parked scooters, trees and lamp
+ * posts, soft in the haze. Nothing here is over the code or its quiet
+ * zone; the steam rises off it and never drifts back over it.
  */
 
 type V3 = readonly [number, number, number];
@@ -28,11 +30,16 @@ const UP: V3 = [0, 1, 0];
 const TAU = Math.PI * 2;
 const DEG = Math.PI / 180;
 
-/** The tray's edge round the code, in the island's units. */
+/**
+ * The tray round the code, in the island's units: a square enamel tray
+ * with rounded corners, its flat floor just past the code's quiet zone.
+ */
 export interface Tray {
-  /** Where the floor ends and the tray's side starts to rise */
+  /** The floor's rounded corners: their radius */
+  corner: number;
+  /** Half the floor's width: where its side starts to rise */
   floor: number;
-  /** The rolled rim's radius */
+  /** Half the width over the rolled rim */
   outside: number;
   /** The rim's top over the floor */
   top: number;
@@ -47,26 +54,51 @@ export interface SteamSource {
   z: number;
 }
 
-/** The tray's edge: past every cell of the island, its floor flat to where its side rises. */
+/** The tray's edge: just past every cell of the island (the code, its quiet zone and a narrow margin). */
 export function trayEdge(k: Kit): Tray {
-  // Every point this close is on a cell (the island's round edge, island-kit.ts)
-  const floor = k.HALF * Math.SQRT2 + 1.4;
-  let far = floor + 1;
-  for (let r = -k.Q - 14; r < k.N + k.Q + 14; r++) {
-    for (let c = -k.Q - 14; c < k.N + k.Q + 14; c++) {
+  let floor = k.HALF;
+  for (let r = -k.Q - 8; r < k.N + k.Q + 8; r++) {
+    for (let c = -k.Q - 8; c < k.N + k.Q + 8; c++) {
       if (!k.inIsland(r, c)) continue;
       const x0 = k.X0(c);
       const z0 = k.Z0(r);
-      far = Math.max(
-        far,
-        Math.hypot(x0, z0),
-        Math.hypot(x0 + 1, z0),
-        Math.hypot(x0, z0 + 1),
-        Math.hypot(x0 + 1, z0 + 1),
-      );
+      floor = Math.max(floor, Math.abs(x0), Math.abs(x0 + 1));
+      floor = Math.max(floor, Math.abs(z0), Math.abs(z0 + 1));
     }
   }
-  return { floor, outside: Math.max(far + 0.35, floor + 2.2), top: 1.15 };
+  return { corner: 1, floor, outside: floor + 2.1, top: 1.15 };
+}
+
+/**
+ * A point `o` out from the tray floor's edge (its rounded square grown by
+ * `o`), at `i` of `4 * (arc + 1)` points round it, and the way out there.
+ */
+export function roundSquare(
+  tray: Tray,
+  o: number,
+  i: number,
+  arc: number,
+): [number, number, number, number] {
+  const q = Math.floor(i / (arc + 1)) % 4;
+  const j = i % (arc + 1);
+  const a = ((q + j / arc) * Math.PI) / 2;
+  const c = tray.floor - tray.corner;
+  const cx = q === 0 || q === 3 ? c : -c;
+  const cz = q < 2 ? c : -c;
+  const r = Math.max(0, tray.corner + o);
+  return [cx + Math.cos(a) * r, cz + Math.sin(a) * r, Math.cos(a), Math.sin(a)];
+}
+
+/** How far a point (the island's frame) stands outside the tray's outer edge (below 0 over it). */
+export function offTray(tray: Tray, x: number, z: number) {
+  const c = tray.floor - tray.corner;
+  const qx = Math.abs(x) - c;
+  const qz = Math.abs(z) - c;
+  return (
+    Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) +
+    Math.min(Math.max(qx, qz), 0) -
+    (tray.outside - c)
+  );
 }
 
 // ---------------------------------------------------------------- shapes
@@ -182,8 +214,8 @@ function face(
 /**
  * The tray's side and rim: from its foot on the counter out and up its
  * enamelled outside, over a rolled rim in the tray's dark colour, and down
- * its pale inside to the floor, a perfect circle over the island's ragged
- * cells. A few chips in the enamel near the rim.
+ * its pale inside to the floor, all round its rounded square. A few chips
+ * in the enamel near the rim.
  */
 function traySide(k: Kit, tray: Tray) {
   const { floor, outside, top } = tray;
@@ -194,52 +226,82 @@ function traySide(k: Kit, tray: Tray) {
   const lipHigh = k.p("trayLip", { pick: 1 });
   const lipLow = k.p("trayLipLow");
   const foot = -k.foot;
-  lathe(
-    k.solid,
-    0,
-    0,
-    0,
-    [
-      [outside - 0.4, foot],
-      [outside + 0.04, top - 0.46],
-      [outside + 0.04, top - 0.46],
-      [outside + 0.15, top - 0.26],
-      [outside + 0.08, top - 0.06],
-      [outside - 0.12, top - 0.02],
-      [outside - 0.3, top - 0.16],
-      [outside - 0.3, top - 0.16],
-      [floor + 0.6, 0.12],
-      [floor, 0.004],
-    ],
-    [out, out, lipLow, lip, lipHigh, lip, lip, wallHigh, wall, wall],
-    { segments: 180 },
-  );
+  const w = outside - floor;
+  // Out from the floor's edge, and up: the same profile all the way round
+  const profile = [
+    [w - 0.4, foot],
+    [w + 0.04, top - 0.46],
+    [w + 0.04, top - 0.46],
+    [w + 0.15, top - 0.26],
+    [w + 0.08, top - 0.06],
+    [w - 0.12, top - 0.02],
+    [w - 0.3, top - 0.16],
+    [w - 0.3, top - 0.16],
+    [0.6, 0.12],
+    [0, 0.004],
+  ] as const;
+  const paints = [
+    out,
+    out,
+    lipLow,
+    lip,
+    lipHigh,
+    lip,
+    lip,
+    wallHigh,
+    wall,
+    wall,
+  ];
+  const arc = 10;
+  const count = 4 * (arc + 1);
+  for (let j = 0; j + 1 < profile.length; j++) {
+    const [o0, y0] = profile[j] as readonly [number, number];
+    const [o1, y1] = profile[j + 1] as readonly [number, number];
+    const c0 = paints[j] as number;
+    const c1 = paints[j + 1] as number;
+    for (let i = 0; i < count; i++) {
+      const n = (i + 1) % count;
+      const [ax, az, nx, nz] = roundSquare(tray, o0, i, arc);
+      const [bx, bz, mx, mz] = roundSquare(tray, o0, n, arc);
+      const [cx, cz] = roundSquare(tray, o1, n, arc);
+      const [dx, dz] = roundSquare(tray, o1, i, arc);
+      const ox = (nx + mx) / 2;
+      const oz = (nz + mz) / 2;
+      quadToward(
+        k.solid,
+        [
+          [ax, y0, az],
+          [bx, y0, bz],
+          [cx, y1, cz],
+          [dx, y1, dz],
+        ],
+        [ox * (y1 - y0), o0 - o1, oz * (y1 - y0)],
+        [c0, c0, c1, c1],
+      );
+    }
+  }
   // Chips in the enamel, dark patches on the inside just under the rim
-  for (let i = 0; i < 7; i++) {
-    const a = k.rand() * TAU;
-    const w = k.R(0.12, 0.26);
-    const slope = (d: number) =>
-      0.12 +
-      ((d - floor - 0.6) / (outside - 0.9 - floor)) * (top - 0.16 - 0.12) +
-      0.012;
-    const d0 = outside - 0.36;
+  const chip = k.p("trayChip");
+  for (let c = 0; c < 7; c++) {
+    const i = Math.floor(k.rand() * count);
+    const d0 = w - 0.36;
     const d1 = d0 - k.R(0.25, 0.45);
-    const y0 = slope(d0) - 0.02;
-    const y1 = slope(d1) - 0.02;
-    const chip = k.p("trayChip");
-    const ca = Math.cos(a);
-    const sa = Math.sin(a);
-    const pa = -sa * w;
-    const pz = ca * w;
+    const slope = (d: number) =>
+      0.12 + ((d - 0.6) / (w - 0.9)) * (top - 0.16 - 0.12) + 0.012;
+    const [x0, z0, ux, uz] = roundSquare(tray, d0, i, arc);
+    const [x1, z1] = roundSquare(tray, d1, i, arc);
+    const half = k.R(0.12, 0.26);
+    const px = -uz * half;
+    const pz = ux * half;
     quadToward(
       k.solid,
       [
-        [ca * d0 - pa, y0 + 0.02, sa * d0 - pz],
-        [ca * d0 + pa, y0 + 0.02, sa * d0 + pz],
-        [ca * d1 + pa * 0.6, y1 + 0.02, sa * d1 + pz * 0.6],
-        [ca * d1 - pa * 0.6, y1 + 0.02, sa * d1 - pz * 0.6],
+        [x0 - px, slope(d0) + 0.012, z0 - pz],
+        [x0 + px, slope(d0) + 0.012, z0 + pz],
+        [x1 + px * 0.6, slope(d1) + 0.012, z1 + pz * 0.6],
+        [x1 - px * 0.6, slope(d1) + 0.012, z1 - pz * 0.6],
       ],
-      [-ca * 0.4, 1, -sa * 0.4],
+      [-ux * 0.4, 1, -uz * 0.4],
       [chip, chip, chip, chip],
     );
   }
@@ -393,38 +455,6 @@ function looseRusk(
   );
 }
 
-/** A pale round biscuit lying flat (round the code). */
-function looseBiscuit(
-  geo: Geo,
-  k: Kit,
-  x: number,
-  z: number,
-  y: number,
-  r: number,
-) {
-  lathe(
-    geo,
-    x,
-    z,
-    y,
-    [
-      [r * 0.92, 0],
-      [r, r * 0.08],
-      [r, r * 0.2],
-      [r * 0.8, r * 0.36],
-      [0.001, r * 0.44],
-    ],
-    [
-      k.p("biscuitSide"),
-      k.p("biscuitSide"),
-      k.p("biscuit"),
-      k.p("biscuit"),
-      k.p("biscuit"),
-    ],
-    { segments: 16 },
-  );
-}
-
 /** A green cardamom pod: a small ribbed capsule lying along `a`. */
 function cardamomPod(
   geo: Geo,
@@ -538,30 +568,6 @@ function ginger(
   );
 }
 
-/** A clove lying loose on the tray (round the code): its stem and its round bud. */
-function looseClove(
-  geo: Geo,
-  k: Kit,
-  x: number,
-  z: number,
-  y: number,
-  a: number,
-  length: number,
-) {
-  const top = k.p("clove");
-  const side = k.p("cloveSide");
-  lying(geo, x, z, y, a, length * 0.72, length * 0.075, top, side, 5);
-  orb(
-    geo,
-    x + Math.cos(a) * length * 0.42,
-    y + length * 0.12,
-    z + Math.sin(a) * length * 0.42,
-    length * 0.13,
-    { top: k.p("cloveBud"), side: top },
-    { rings: 4, segments: 7 },
-  );
-}
-
 /** A steel spoon lying on the tray along `a`, its bowl at one end. */
 function spoon(
   geo: Geo,
@@ -599,14 +605,21 @@ function spoon(
 }
 
 /** A small steel bowl (a katori) heaped with sugar cubes. */
-function sugarCubes(geo: Geo, k: Kit, x: number, z: number, r: number) {
+function sugarCubes(
+  geo: Geo,
+  k: Kit,
+  x: number,
+  z: number,
+  y0: number,
+  r: number,
+) {
   const steel = k.p("steel", { pick: 0 });
   const h = r * 0.5;
   lathe(
     geo,
     x,
     z,
-    0,
+    y0,
     [
       [r * 0.62, 0],
       [r * 0.92, h * 0.4],
@@ -623,7 +636,7 @@ function sugarCubes(geo: Geo, k: Kit, x: number, z: number, r: number) {
     const d = i < 6 ? r * 0.52 : r * 0.18;
     const cx = x + Math.cos(a) * d;
     const cz = z + Math.sin(a) * d;
-    const y = h * 0.7 + (i < 6 ? 0 : cube * 0.8);
+    const y = y0 + h * 0.7 + (i < 6 ? 0 : cube * 0.8);
     const ca = Math.cos(a * 1.7);
     const sa = Math.sin(a * 1.7);
     const c = (u: number, v: number, yy: number): V3 => [
@@ -664,193 +677,6 @@ function sugarCubes(geo: Geo, k: Kit, x: number, z: number, r: number) {
       [top, top, top, top],
     );
   }
-}
-
-/** A spot on the tray's floor: its middle and how far round it is taken. */
-interface Spot {
-  r: number;
-  x: number;
-  z: number;
-}
-
-/**
- * Finds free spots on the tray's flat floor round the code: off the code's
- * quiet zone, inside the tray's side, clear of what's already there, in a
- * sector round a direction (the island's frame).
- */
-function spots(k: Kit, tray: Tray) {
-  const placed: Spot[] = [];
-  const H = k.HALF;
-  const free = (x: number, z: number, r: number) =>
-    Math.max(Math.abs(x), Math.abs(z)) - r > H + 0.2 &&
-    Math.hypot(x, z) + r < tray.floor - 0.25 &&
-    placed.every((p) => Math.hypot(p.x - x, p.z - z) > p.r + r + 0.15);
-  return (r: number, toward: number, spread: number): Spot | null => {
-    for (let i = 0; i < 90; i++) {
-      const a = toward + k.R(-spread, spread);
-      const d = k.R(H + r, tray.floor - r);
-      const x = Math.cos(a) * d;
-      const z = Math.sin(a) * d;
-      if (free(x, z, r)) {
-        const spot = { r, x, z };
-        placed.push(spot);
-        return spot;
-      }
-    }
-    return null;
-  };
-}
-
-/**
- * On the tray, round the code and off its quiet zone, as a real chai
- * spread: at the back (where they hide nothing) glasses of milky chai and
- * kulhads, their steam rising, a plate of rusks, a bowl of sugar cubes; to
- * the front only low things: a plate of biscuits, a saucer of cardamom,
- * spoons, ginger, cinnamon, cloves and pods lying about.
- */
-function onTray(k: Kit, tray: Tray): SteamSource[] {
-  const geo = k.solid;
-  const steams: SteamSource[] = [];
-  const take = spots(k, tray);
-  // Directions in the island's frame: its -z side is the back right of
-  // the view, -x the back left, +x the front right, +z the front left
-  const BACK_RIGHT = -Math.PI / 2;
-  const BACK_LEFT = Math.PI;
-  const BACK = (-3 * Math.PI) / 4;
-  const FRONT_RIGHT = 0;
-  const FRONT_LEFT = Math.PI / 2;
-  // More on a bigger tray (a longer link)
-  const more = Math.max(1, (tray.floor - k.HALF) / 9);
-  const plateAt = take(2.9, BACK_LEFT, 0.35);
-  if (plateAt) {
-    const { x: px, z: pz } = plateAt;
-    const py = plate(geo, k, px, pz, 0, 2.9);
-    for (let i = 0; i < 3; i++) {
-      looseRusk(
-        geo,
-        k,
-        px - 0.9 + i * 0.95,
-        pz - 0.4,
-        py + i * 0.06,
-        1.62 + k.R(-0.08, 0.08),
-        2.3,
-      );
-    }
-    looseBiscuit(geo, k, px - 0.6, pz + 1.7, py, 0.85);
-    looseBiscuit(geo, k, px + 0.9, pz + 1.55, py + 0.18, 0.85);
-  }
-  const bowl = take(1.8, BACK_RIGHT, 0.4);
-  if (bowl) sugarCubes(geo, k, bowl.x, bowl.z, 1.7);
-  // Glasses of chai and kulhads, at the back
-  const sides = [BACK_RIGHT, BACK_LEFT, BACK];
-  for (let i = 0; i < Math.round(9 * more); i++) {
-    const at = take(1.02, sides[i % 3] as number, 0.62);
-    if (!at) continue;
-    const top =
-      i % 3 === 2
-        ? kulhad(geo, k, at.x, at.z, 0, 1.0, true)
-        : chaiGlass(geo, k, at.x, at.z, 0, 1);
-    if (i % 2 === 0)
-      steams.push({ x: at.x, y: top, z: at.z, size: 0.7, rate: 0.2 });
-  }
-  // Low things at the front
-  const biscuits = take(2.5, FRONT_RIGHT, 0.4);
-  if (biscuits) {
-    const py = plate(geo, k, biscuits.x, biscuits.z, 0, 2.5);
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * TAU + 0.4;
-      looseBiscuit(
-        geo,
-        k,
-        biscuits.x + Math.cos(a) * 1.25,
-        biscuits.z + Math.sin(a) * 1.25,
-        py,
-        0.78,
-      );
-    }
-    looseBiscuit(geo, k, biscuits.x, biscuits.z, py + 0.3, 0.78);
-  }
-  const saucer = take(1.45, FRONT_LEFT, 0.4);
-  if (saucer) {
-    const py = plate(geo, k, saucer.x, saucer.z, 0, 1.45);
-    for (let i = 0; i < 9; i++) {
-      const a = k.rand() * TAU;
-      const d = k.R(0, 0.75);
-      cardamomPod(
-        geo,
-        k,
-        saucer.x + Math.cos(a) * d,
-        saucer.z + Math.sin(a) * d,
-        py + (i > 5 ? 0.18 : 0),
-        k.rand() * TAU,
-        k.R(0.55, 0.68),
-      );
-    }
-  }
-  for (const toward of [FRONT_RIGHT, FRONT_LEFT, BACK_LEFT]) {
-    const at = take(1.7, toward, 0.55);
-    if (at) spoon(geo, k, at.x, at.z, 0, k.rand() * TAU, 3.2);
-  }
-  const root = take(1.5, FRONT_LEFT, 0.5);
-  if (root) ginger(geo, k, root.x, root.z, 0, k.rand() * TAU, 2.4);
-  const stick = take(2, FRONT_RIGHT, 0.55);
-  if (stick) {
-    const a = k.rand() * TAU;
-    cinnamonStick(geo, k, stick.x, stick.z, 0, a, 3.1, 0.2);
-    cinnamonStick(
-      geo,
-      k,
-      stick.x + Math.sin(a) * 0.42,
-      stick.z - Math.cos(a) * 0.42,
-      0,
-      a + 0.08,
-      2.6,
-      0.18,
-    );
-  }
-  // Rings of tea where glasses stood, and a few drips, on the bare enamel
-  for (let i = 0, n = 0; i < 400 && n < Math.round(9 * more); i++) {
-    const a = k.rand() * TAU;
-    const rr = k.R(0.7, 1.05);
-    const d = k.R(k.HALF, tray.floor);
-    const x = Math.cos(a) * d;
-    const z = Math.sin(a) * d;
-    if (Math.max(Math.abs(x), Math.abs(z)) - rr < k.HALF + 0.3) continue;
-    if (Math.hypot(x, z) + rr > tray.floor - 0.3) continue;
-    n++;
-    const stain = k.p("stain", { jit: 0.03 });
-    const from = k.rand() * TAU;
-    const arc = k.R(4.2, TAU);
-    const steps = 22;
-    for (let j = 0; j < steps; j++) {
-      const t0 = from + (j / steps) * arc;
-      const t1 = from + ((j + 1) / steps) * arc;
-      const w = rr * k.R(0.08, 0.13);
-      quadToward(
-        geo,
-        [
-          [x + Math.cos(t0) * rr, 0.006, z + Math.sin(t0) * rr],
-          [x + Math.cos(t1) * rr, 0.006, z + Math.sin(t1) * rr],
-          [x + Math.cos(t1) * (rr - w), 0.006, z + Math.sin(t1) * (rr - w)],
-          [x + Math.cos(t0) * (rr - w), 0.006, z + Math.sin(t0) * (rr - w)],
-        ],
-        UP,
-        [stain, stain, stain, stain],
-      );
-    }
-  }
-  // Pods and cloves lying about
-  for (let i = 0; i < Math.round(14 * more); i++) {
-    const toward = [FRONT_RIGHT, FRONT_LEFT, BACK_RIGHT, BACK_LEFT][
-      i % 4
-    ] as number;
-    const at = take(0.36, toward, 0.7);
-    if (!at) continue;
-    if (i % 2 === 0)
-      cardamomPod(geo, k, at.x, at.z, 0, k.rand() * TAU, k.R(0.6, 0.72));
-    else looseClove(geo, k, at.x, at.z, 0, k.rand() * TAU, 0.6);
-  }
-  return steams;
 }
 
 // ---------------------------------------------------------------- the stall
@@ -1004,6 +830,15 @@ function awning(
   );
 }
 
+/** The street's shopfronts in the sun: day, golden and night. */
+const SUNLIT = [0.9, 0.84, 0.16] as const;
+
+/** Their dark open fronts. */
+const SHADE = [1, 1, 0.7] as const;
+
+/** The goods inside, under the shops' own lamps at night. */
+const LAMPLIT = [0.9, 0.9, 0.75] as const;
+
 /**
  * The street past the counter in the morning: the pavement and its kerb,
  * the road with a dashed line, the far pavement, a row of low shopfronts
@@ -1023,9 +858,9 @@ function street(
   const road = top - 100 * cm;
   const half = 2400 * cm;
   // A narrow lane: the far side's shops close enough to see through the haze
-  const nearKerb = back - 70 * cm;
-  const farKerb = back - 225 * cm;
-  const shops = back - 265 * cm;
+  const nearKerb = back - 50 * cm;
+  const farKerb = back - 160 * cm;
+  const shops = back - 210 * cm;
   // The near pavement in slabs
   const slab = 60 * cm;
   for (let z = back; z > nearKerb; z -= slab) {
@@ -1086,53 +921,74 @@ function street(
   while (x < half) {
     const w = R(380, 560) * cm;
     const h = R(620, 820) * cm;
-    const wall = p("shop", { pick: n % 4, jit: 0.03 });
+    // In the low morning sun (flat and bright through the haze, dim at night)
+    const wall = p("shop", { pick: n % 4, jit: 0.03, lit: SUNLIT });
     const depth = R(0, 60) * cm;
     const front = shops - depth;
-    solid.box(x, pave, front - 600 * cm, x + w, pave + h, front, {
+    glow.box(x, pave, front - 600 * cm, x + w, pave + h, front, {
       top: wall,
       side: wall,
     });
-    // The ground floor: an open front, shelves of goods inside (plain
-    // packets and tins, nothing written), its shutter rolled most of the way up
-    const ox0 = x + 50 * cm;
-    const ox1 = x + w - 50 * cm;
+    // The ground floor: an open front, dark inside, its shutter part way
+    // down, sacks of grain out on the pavement (nothing written anywhere)
+    const ox0 = x + w * 0.24;
+    const ox1 = x + w * 0.76;
     const oy1 = pave + 290 * cm;
-    face(solid, ox0, pave, ox1, oy1, front + 0.5 * cm, p("shopDark"));
-    for (let y = pave + 60 * cm; y < oy1 - 50 * cm; y += 48 * cm) {
+    face(
+      glow,
+      ox0,
+      pave,
+      ox1,
+      oy1,
+      front + 0.5 * cm,
+      p("shopDark", { lit: SHADE }),
+    );
+    // Inside, big shapes only (sacks heaped, tins), soft in the haze
+    for (
+      let i = 0, ix = ox0 + R(20, 60) * cm;
+      i < 3 && ix < ox1 - 80 * cm;
+      i++
+    ) {
+      const iw = R(70, 120) * cm;
+      const ih = R(90, 170) * cm;
       face(
-        solid,
-        ox0 + 8 * cm,
-        y - 3 * cm,
-        ox1 - 8 * cm,
-        y,
-        front + 0.8 * cm,
-        p("shopFrame"),
+        glow,
+        ix,
+        pave,
+        ix + iw,
+        pave + ih,
+        front + 0.7 * cm,
+        p("shopGoods", {
+          pick: Math.floor(k.hash(ix, n) * 3),
+          jit: 0.04,
+          lit: LAMPLIT,
+        }),
       );
-      let gx = ox0 + R(10, 16) * cm;
-      while (gx < ox1 - 22 * cm) {
-        const gw = R(10, 22) * cm;
-        const gh = R(16, 38) * cm;
-        const goods = p(k.hash(gx, y) < 0.5 ? "shop" : "lid", {
-          pick: Math.floor(k.hash(y, gx) * 3),
-          jit: 0.05,
-        });
-        face(solid, gx, y, gx + gw, y + gh, front + 0.9 * cm, goods);
-        gx += gw + R(2, 8) * cm;
-      }
+      ix += iw + R(30, 90) * cm;
     }
-    const sy = oy1 - (oy1 - pave) * R(0.08, 0.22);
-    face(solid, ox0, sy, ox1, oy1, front + 1 * cm, p("shutter"));
-    for (let y = sy + 8 * cm; y < oy1; y += 12 * cm) {
-      face(
+    // A plain signboard over it, nothing written on it
+    face(
+      solid,
+      ox0 - 10 * cm,
+      oy1 + 30 * cm,
+      ox1 + 10 * cm,
+      oy1 + 100 * cm,
+      front + 2 * cm,
+      p("board", { pick: n % 4 }),
+    );
+    let gx = ox0 + R(30, 60) * cm;
+    while (gx < ox1 - 70 * cm) {
+      const sr = R(24, 34) * cm;
+      orb(
         solid,
-        ox0,
-        y,
-        ox1,
-        y + 1.6 * cm,
-        front + 1.5 * cm,
-        p("shutterLine"),
+        gx + sr,
+        pave + sr * 0.8,
+        front + 50 * cm + R(-8, 8) * cm,
+        sr,
+        { top: p("sack", { pick: 0 }), side: p("sack", { pick: 1 }) },
+        { rings: 4, segments: 8 },
       );
+      gx += 2 * sr + R(14, 50) * cm;
     }
     // A low counter at its front, a pot of plants by the door now and then
     solid.box(
@@ -1140,7 +996,7 @@ function street(
       pave,
       front,
       ox1 - 10 * cm,
-      pave + 80 * cm,
+      pave + 45 * cm,
       front + 40 * cm,
       {
         top: p("shopFrame"),
@@ -1299,13 +1155,183 @@ function street(
       },
     );
   }
+  // A scooter parked on the near pavement, and a tree there to the left
+  scooter(k, solid, 120 * cm, pave, shops + 42 * cm, cm, 0);
+  scooter(k, solid, -470 * cm, road, nearKerb - 60 * cm, cm, 1);
+  const tx = -250 * cm;
+  const tz = shops + 30 * cm;
+  tube(
+    solid,
+    [tx, pave, tz],
+    [tx, pave + 190 * cm, tz],
+    12 * cm,
+    8 * cm,
+    p("trunk"),
+    p("trunk"),
+    7,
+  );
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * TAU + R(-0.3, 0.3);
+    const d = R(50, 120) * cm;
+    orb(
+      solid,
+      tx + Math.cos(a) * d * 0.8,
+      pave + R(220, 320) * cm,
+      tz + Math.sin(a) * d * 0.5,
+      R(70, 110) * cm,
+      {
+        top: p("tree", { pick: 0 }),
+        side: p("tree", { pick: 1 }),
+        low: p("tree", { pick: 2 }),
+      },
+      { rings: 5, segments: 9 },
+    );
+  }
 }
 
-/** A gas stove with one burner, its blue flame, and on it a big steel kettle, its spout out to the right. */
-function kettleOnStove(
+/**
+ * A scooter parked side-on: two small wheels, its floorboard, the round
+ * body over the back wheel, the seat, the front shield and handlebar, a
+ * mirror. One plain colour, nothing written on it.
+ */
+function scooter(
+  k: Kit,
+  solid: Geo,
+  x: number,
+  y: number,
+  z: number,
+  cm: number,
+  tone: number,
+) {
+  const { p } = k;
+  const body = p("scooter", { pick: tone });
+  const bodySide = p("scooterSide", { pick: tone });
+  const tyre = p("soot");
+  const hub = p("steel", { pick: 0 });
+  for (const wx of [-62, 58]) {
+    tube(
+      solid,
+      [x + wx * cm, y + 22 * cm, z - 6 * cm],
+      [x + wx * cm, y + 22 * cm, z + 6 * cm],
+      22 * cm,
+      22 * cm,
+      tyre,
+      hub,
+      14,
+    );
+  }
+  // The floorboard and the body over the back wheel
+  solid.box(
+    x - 30 * cm,
+    y + 30 * cm,
+    z - 18 * cm,
+    x + 34 * cm,
+    y + 38 * cm,
+    z + 18 * cm,
+    {
+      top: bodySide,
+      side: bodySide,
+    },
+  );
+  for (const [bx, by, br] of [
+    [-58, 58, 30],
+    [-34, 54, 28],
+    [-76, 52, 22],
+  ] as const) {
+    orb(
+      solid,
+      x + bx * cm,
+      y + by * cm,
+      z,
+      br * cm,
+      { top: body, side: body, low: bodySide },
+      { rings: 5, segments: 10 },
+    );
+  }
+  // The seat
+  solid.box(
+    x - 86 * cm,
+    y + 78 * cm,
+    z - 15 * cm,
+    x - 20 * cm,
+    y + 88 * cm,
+    z + 15 * cm,
+    {
+      top: p("shopDark"),
+      side: p("shopDark"),
+    },
+  );
+  // The front shield, its mudguard and the handlebar
+  tube(
+    solid,
+    [x + 40 * cm, y + 34 * cm, z],
+    [x + 52 * cm, y + 104 * cm, z],
+    20 * cm,
+    14 * cm,
+    body,
+    bodySide,
+    10,
+  );
+  orb(
+    solid,
+    x + 58 * cm,
+    y + 40 * cm,
+    z,
+    20 * cm,
+    { top: body, side: bodySide },
+    { rings: 4, segments: 9 },
+  );
+  tube(
+    solid,
+    [x + 50 * cm, y + 112 * cm, z - 34 * cm],
+    [x + 50 * cm, y + 112 * cm, z + 34 * cm],
+    2.4 * cm,
+    2.4 * cm,
+    p("shopDark"),
+    p("shopDark"),
+    6,
+  );
+  orb(
+    solid,
+    x + 60 * cm,
+    y + 104 * cm,
+    z,
+    7 * cm,
+    { top: p("lamp"), side: p("steel", { pick: 1 }) },
+    { rings: 4, segments: 8 },
+  );
+  tube(
+    solid,
+    [x + 48 * cm, y + 112 * cm, z - 22 * cm],
+    [x + 44 * cm, y + 134 * cm, z - 26 * cm],
+    1 * cm,
+    1 * cm,
+    p("steelSide"),
+    p("steelSide"),
+    5,
+  );
+  orb(
+    solid,
+    x + 44 * cm,
+    y + 136 * cm,
+    z - 26 * cm,
+    4 * cm,
+    { top: p("steel", { pick: 1 }), side: p("steelSide") },
+    { rings: 3, segments: 7 },
+  );
+}
+
+/**
+ * A black gas stove with one burner and its blue flame, and on it a
+ * dented aluminium patila of milky chai on the boil, its foam rising, a
+ * steel strainer resting across its rim. Its steam rises; at night the
+ * flame lights the stove round it.
+ */
+function patilaOnStove(
   k: Kit,
   solid: Geo,
   glow: Geo,
+  holder: THREE.Object3D,
   x: number,
   z: number,
   y: number,
@@ -1370,86 +1396,216 @@ function kettleOnStove(
       5,
     );
   }
-  // The kettle: a wide steel body, sooty at its foot, a domed lid and its knob
-  const ky = y + 12 * cm;
-  const steel = p("steel", { pick: 0 });
-  const high = p("steel", { pick: 1 });
-  const side = p("steelSide");
+  // The patila: straight sides flaring a little, a rolled rim, sooty at
+  // its foot, dented here and there
+  const py = y + 12 * cm;
+  const R0 = 12.5 * cm;
+  const H = 12 * cm;
+  const alu = p("steel", { pick: 0 });
+  const aluHigh = p("steel", { pick: 1 });
+  const aluSide = p("steelSide");
+  const soot = p("soot");
+  const dents = [0, 1, 2, 3].map(() => ({
+    a: k.rand() * TAU,
+    h: k.R(0.25, 0.75),
+    depth: k.R(0.04, 0.08),
+    wide: k.R(0.25, 0.45),
+  }));
+  const dentAt = (a: number, t: number) => {
+    let d = 0;
+    for (const dent of dents) {
+      const da = Math.atan2(Math.sin(a - dent.a), Math.cos(a - dent.a));
+      d +=
+        dent.depth *
+        Math.exp(-((da / dent.wide) ** 2) - ((t - dent.h) / 0.18) ** 2);
+    }
+    return 1 - d;
+  };
+  const profile = [
+    [R0 * 0.86, 0],
+    [R0 * 0.97, 0.06 * H],
+    [R0, 0.16 * H],
+    [R0 * 1.03, 0.92 * H],
+    [R0 * 1.08, H],
+    [R0 * 1.04, H + 0.6 * cm],
+    [R0 * 0.99, H - 0.2 * cm],
+  ] as const;
+  const paints = [soot, soot, aluSide, alu, aluHigh, aluHigh, aluSide];
+  const SEG = 28;
+  const at = (j: number, i: number): V3 => {
+    const [r, h] = profile[j] as readonly [number, number];
+    const a = (i / SEG) * TAU;
+    const f = j > 0 && j < 4 ? dentAt(a, h / H) : 1;
+    return [x + Math.cos(a) * r * f, py + h, z + Math.sin(a) * r * f];
+  };
+  for (let j = 0; j + 1 < profile.length; j++) {
+    const [r0, h0] = profile[j] as readonly [number, number];
+    const [r1, h1] = profile[j + 1] as readonly [number, number];
+    const c0 = paints[j] as number;
+    const c1 = paints[j + 1] as number;
+    for (let i = 0; i < SEG; i++) {
+      const am = ((i + 0.5) / SEG) * TAU;
+      quadToward(
+        solid,
+        [at(j, i), at(j, i + 1), at(j + 1, i + 1), at(j + 1, i)],
+        [Math.cos(am) * (h1 - h0), r0 - r1, Math.sin(am) * (h1 - h0)],
+        [c0, c0, c1, c1],
+      );
+    }
+  }
+  // The milky chai inside, near the brim, its foam risen in the middle
+  // and bubbles breaking on it
+  const surface = py + H - 1.6 * cm;
+  const chai = p("chai", { pick: 0 });
+  const skin = p("chaiSkin");
   lathe(
     solid,
     x,
     z,
-    ky,
+    surface,
     [
-      [11 * cm, 0],
-      [12.6 * cm, 2.4 * cm],
-      [13 * cm, 6 * cm],
-      [12.4 * cm, 10 * cm],
-      [10 * cm, 14.5 * cm],
-      [7 * cm, 17.5 * cm],
-      [6.6 * cm, 18.6 * cm],
-      [6.8 * cm, 19 * cm],
-      [4.5 * cm, 21.4 * cm],
-      [1.2 * cm, 22.4 * cm],
+      [R0 * 1.0, 0],
+      [R0 * 0.8, 0.5 * cm],
+      [R0 * 0.5, 1.4 * cm],
+      [R0 * 0.22, 1.9 * cm],
+      [0.001, 2 * cm],
     ],
-    [p("soot"), p("soot"), side, steel, high, steel, side, steel, high, high],
+    [chai, chai, skin, skin, skin],
+    { segments: 24 },
+  );
+  for (let i = 0; i < 16; i++) {
+    const a = k.rand() * TAU;
+    const d = Math.sqrt(k.rand()) * R0 * 0.85;
+    const hAt = 2 * cm * (1 - (d / R0) ** 2);
+    orb(
+      solid,
+      x + Math.cos(a) * d,
+      surface + hAt,
+      z + Math.sin(a) * d,
+      k.R(0.5, 1.2) * cm,
+      { top: skin, side: chai },
+      { rings: 3, segments: 6 },
+    );
+  }
+  // The strainer: a steel ring and its mesh bowl dipped in at one side,
+  // its long handle across the rim and out
+  const ta = -0.6;
+  const tx = x + Math.cos(ta) * R0 * 0.42;
+  const tz = z + Math.sin(ta) * R0 * 0.42;
+  const ring = py + H + 0.4 * cm;
+  lathe(
+    solid,
+    tx,
+    tz,
+    ring,
+    [
+      [5 * cm, 0],
+      [5.3 * cm, 0.3 * cm],
+      [4.9 * cm, 0.6 * cm],
+      [4.6 * cm, 0.1 * cm],
+      [3.8 * cm, -2.6 * cm],
+      [2 * cm, -4.4 * cm],
+      [0.001, -4.8 * cm],
+    ],
+    [
+      aluHigh,
+      aluHigh,
+      alu,
+      p("steelDark"),
+      p("steelDark"),
+      p("steelDark"),
+      p("steelDark"),
+    ],
     { segments: 18 },
   );
-  orb(
+  const hx = Math.cos(ta);
+  const hz = Math.sin(ta);
+  tube(
     solid,
-    x,
-    ky + 23.2 * cm,
-    z,
-    1.6 * cm,
-    { top: p("stove"), side: p("stove") },
-    { rings: 4, segments: 8 },
+    [tx + hx * 5 * cm, ring + 0.3 * cm, tz + hz * 5 * cm],
+    [x + hx * (R0 + 13 * cm), ring + 2.6 * cm, z + hz * (R0 + 13 * cm)],
+    0.6 * cm,
+    0.5 * cm,
+    aluHigh,
+    aluSide,
+    6,
   );
-  // The spout: from low on its right side, out and up
-  const spout: V3[] = [
-    [x + 11.5 * cm, ky + 5 * cm, z + 1 * cm],
-    [x + 16 * cm, ky + 9 * cm, z + 1.5 * cm],
-    [x + 19.5 * cm, ky + 14.5 * cm, z + 2 * cm],
-    [x + 21.5 * cm, ky + 18 * cm, z + 2 * cm],
-  ];
-  for (let i = 0; i + 1 < spout.length; i++) {
-    tube(
-      solid,
-      spout[i] as V3,
-      spout[i + 1] as V3,
-      (2.6 - i * 0.6) * cm,
-      (2 - i * 0.55) * cm,
-      i === 0 ? side : steel,
-      steel,
-      9,
-    );
-  }
-  // The handle: an arc over the top, from front to back
-  const arc: V3[] = [];
-  for (let i = 0; i <= 8; i++) {
-    const t = (i / 8) * Math.PI;
-    arc.push([
-      x - 1 * cm,
-      ky + 17 * cm + Math.sin(t) * 11 * cm,
-      z + Math.cos(t) * 9 * cm,
-    ]);
-  }
-  for (let i = 0; i + 1 < arc.length; i++) {
-    tube(
-      solid,
-      arc[i] as V3,
-      arc[i + 1] as V3,
-      0.8 * cm,
-      0.8 * cm,
-      p("stove"),
-      p("stove"),
-      6,
-    );
-  }
-  const tip = spout[spout.length - 1] as V3;
+  // At night the flame lights the stove and the patila's foot
+  const light = new THREE.PointLight(0x8a_b4_ff, 0, 40 * cm, 2);
+  light.position.set(x, y + 14 * cm, z);
+  holder.add(light);
+  const LEVEL = { day: 0, golden: 0.2, night: 1 } as const;
+  k.onLight((id) => {
+    light.intensity = 30 * cm * cm * LEVEL[id];
+  });
   return [
-    { x: tip[0], y: tip[1] + 0.5 * cm, z: tip[2], size: 1.2, rate: 0.26 },
-    { x: x + 5 * cm, y: ky + 21 * cm, z: z - 2 * cm, size: 1.1, rate: 0.18 },
+    { x, y: surface + 2 * cm, z, size: 1.3, rate: 0.3 },
+    {
+      x: x + 4 * cm,
+      y: surface + 1.5 * cm,
+      z: z + 3 * cm,
+      size: 1,
+      rate: 0.22,
+    },
   ];
+}
+
+/**
+ * A bare warm bulb hanging on its flex under the awning, over the back of
+ * the counter: the stall's light at night (its reach stops short of the
+ * code), and a soft glow by day.
+ */
+function bulb(
+  k: Kit,
+  glow: Geo,
+  solid: Geo,
+  holder: THREE.Object3D,
+  x: number,
+  z: number,
+  y: number,
+  cm: number,
+  code: number,
+) {
+  const { p } = k;
+  tube(
+    solid,
+    [x, y + 14 * cm, z],
+    [x, y + 3 * cm, z],
+    0.35 * cm,
+    0.35 * cm,
+    p("soot"),
+    p("soot"),
+    5,
+  );
+  solid.prism(
+    x,
+    z,
+    y + 2.4 * cm,
+    y + 4 * cm,
+    1.4 * cm,
+    8,
+    p("soot"),
+    p("soot"),
+  );
+  const lamp = p("lamp", { lit: [1, 1.2, 2.4] });
+  orb(
+    glow,
+    x,
+    y,
+    z,
+    2.6 * cm,
+    { top: lamp, side: lamp, low: lamp },
+    { rings: 5, segments: 10 },
+  );
+  // Its light reaches the counter round the tray and stops short of the code
+  const reach = Math.max(10 * cm, Math.hypot(y, Math.abs(z) - code) - 4 * cm);
+  const light = new THREE.PointLight(0xff_c0_7a, 0, reach, 2);
+  light.position.set(x, y - 3 * cm, z);
+  holder.add(light);
+  const LEVEL = { day: 0, golden: 0.3, night: 1.6 } as const;
+  k.onLight((id) => {
+    light.intensity = 160 * cm * cm * LEVEL[id];
+  });
 }
 
 /** A wire carrier of six glasses of milky chai round its handle. */
@@ -1691,7 +1847,7 @@ function sugarBowl(
  */
 export function chaiStall(k: Kit, tray: Tray): SteamSource[] {
   traySide(k, tray);
-  const steams = onTray(k, tray);
+  const steams: SteamSource[] = [];
   const frame = viewFrame(k);
   const { solid, glow } = frame;
   // The awning and the street cast no shadows (the awning's would fall on
@@ -1710,72 +1866,134 @@ export function chaiStall(k: Kit, tray: Tray): SteamSource[] {
       o.castShadow = false;
     });
   });
-  const TR = tray.outside;
-  // Real size: a glass on a square of the short link's code is a cutting-chai glass
-  const cm = TR / 83;
+  // Real size, from the code: a module of the short link's code is about 3 cm
+  const cm = (k.HALF * Math.SQRT2 + 3.8) / 83;
   const top = -k.foot;
-  const back = -(TR + 62 * cm);
+  // The view's frame against the island's: where the tray's edge is, seen
+  // from the camera (its corner points back at you)
+  const yaw = ISLAND_VIEW.yaw[0] * DEG;
+  const cos = Math.cos(yaw);
+  const sin = Math.sin(yaw);
+  const round = tray.corner + tray.outside - tray.floor;
+  const reach =
+    (tray.outside - round) * (Math.abs(cos) + Math.abs(sin)) + round;
+  const placed: { r: number; x: number; z: number }[] = [];
+  const free = (x: number, z: number, r: number) =>
+    offTray(tray, x * cos + z * sin, -x * sin + z * cos) > r + 1.2 * cm &&
+    placed.every((q) => Math.hypot(q.x - x, q.z - z) > q.r + r + 1.5 * cm);
+  /** The nearest free spot from (x, z) on along (dx, dz), taken. */
+  const spot = (x: number, z: number, dx: number, dz: number, r: number) => {
+    for (let t = 0; t < 4 * reach; t += 0.5 * cm) {
+      const px = x + dx * t;
+      const pz = z + dz * t;
+      if (free(px, pz, r)) {
+        placed.push({ r, x: px, z: pz });
+        return [px, pz] as const;
+      }
+    }
+    return [x, z] as const;
+  };
+  const back = -(reach + 62 * cm);
   counterTop(k, solid, top, back, cm);
-  awning(k, farSolid, top, back, cm, 1.9 * TR);
+  awning(k, farSolid, top, back, cm, 1.9 * reach);
   street(k, farSolid, farGlow, top, back, cm);
   const local: SteamSource[] = [];
-  local.push(
-    ...kettleOnStove(
-      k,
-      solid,
-      glow,
-      -0.46 * TR,
-      -(TR + 30 * cm),
-      top,
-      cm * 1.3,
-    ),
-  );
-  jar(k, solid, -0.02 * TR, -(TR + 28 * cm), top, cm, 0, "rusk");
-  jar(k, solid, 0.2 * TR, -(TR + 34 * cm), top, cm, 1, "biscuit");
-  jar(k, solid, 0.12 * TR, -(TR + 14 * cm), top, cm, 2, "rusk");
-  local.push(...glassCarrier(k, solid, 0.62 * TR, -(TR + 12 * cm), top, cm));
-  // To the left: kulhads stacked, a few full of chai
-  kulhadStack(k, solid, -1.16 * TR, -0.36 * TR, top, cm, 8);
-  kulhadStack(k, solid, -1.3 * TR, -0.12 * TR, top, cm, 5);
+  // Behind the tray, a little to the left: the patila on its stove
+  const [sx, sz] = spot(-0.36 * reach, -0.2 * reach, 0, -1, 26 * cm);
+  local.push(...patilaOnStove(k, solid, glow, frame.holder, sx, sz, top, cm));
+  // Behind it to the right: jars of rusks and biscuits, a carrier of glasses
+  const [j1x, j1z] = spot(0.06 * reach, -0.3 * reach, 0, -1, 9 * cm);
+  jar(k, solid, j1x, j1z, top, cm, 0, "rusk");
+  const [j2x, j2z] = spot(0.26 * reach, -0.3 * reach, 0, -1, 9 * cm);
+  jar(k, solid, j2x, j2z - 6 * cm, top, cm, 1, "biscuit");
+  const [j3x, j3z] = spot(0.16 * reach, j1z - 4 * cm, 0, -1, 9 * cm);
+  jar(k, solid, j3x, j3z, top, cm, 2, "rusk");
+  const [gx, gz] = spot(0.5 * reach, -0.3 * reach, 0.3, -1, 13 * cm);
+  local.push(...glassCarrier(k, solid, gx, gz, top, cm));
+  // To the left: kulhads stacked, a few full of chai, glasses of chai
+  const [k1x, k1z] = spot(-0.2 * reach, -0.1 * reach, -1, -0.2, 6 * cm);
+  kulhadStack(k, solid, k1x, k1z, top, cm, 8);
+  const [k2x, k2z] = spot(k1x - 10 * cm, k1z + 8 * cm, -1, 0, 6 * cm);
+  kulhadStack(k, solid, k2x, k2z, top, cm, 5);
   for (const [fx, fz] of [
-    [-1.08 * TR, 0.02 * TR],
-    [-1.18 * TR, 0.16 * TR],
-    [-0.98 * TR, 0.2 * TR],
+    [-0.3 * reach, 0.08 * reach],
+    [-0.3 * reach, 0.24 * reach],
+    [-0.3 * reach, 0.4 * reach],
   ] as const) {
-    const ktop = kulhad(solid, k, fx, fz, top, 3.6 * cm, true);
-    local.push({ x: fx, y: ktop, z: fz, size: 0.6, rate: 0.16 });
+    const [x, z] = spot(fx, fz, -1, 0, 4.2 * cm);
+    const ktop = kulhad(solid, k, x, z, top, 3.6 * cm, true);
+    local.push({ x, y: ktop, z, size: 0.6, rate: 0.16 });
   }
-  // To the right: the sugar bowl, ginger and spices on the counter
-  sugarBowl(k, solid, 1.14 * TR, 0.08 * TR, top, cm);
-  ginger(solid, k, -1.02 * TR, 0.52 * TR, top, 0.4, 13 * cm);
-  ginger(solid, k, -0.88 * TR, 0.64 * TR, top, -0.3, 9 * cm);
+  for (const [fx, fz] of [
+    [0.3 * reach, -0.08 * reach],
+    [0.3 * reach, 0.06 * reach],
+  ] as const) {
+    const [x, z] = spot(fx, fz, 1, 0, 3.6 * cm);
+    const gtop = chaiGlass(solid, k, x, z, top, 3 * cm);
+    local.push({ x, y: gtop, z, size: 0.6, rate: 0.18 });
+  }
+  // To the right: the sugar bowl, a plate of rusks, a katori of sugar cubes
+  const [bx, bz] = spot(0.3 * reach, 0.2 * reach, 1, 0, 9 * cm);
+  sugarBowl(k, solid, bx, bz, top, cm);
+  const [px, pz] = spot(0.3 * reach, 0.42 * reach, 1, 0, 12 * cm);
+  const py = plate(solid, k, px, pz, top, 11 * cm);
+  for (let i = 0; i < 3; i++) {
+    looseRusk(
+      solid,
+      k,
+      px - 4 * cm + i * 4 * cm,
+      pz - 1.5 * cm,
+      py + i * 0.2 * cm,
+      1.62,
+      7.4 * cm,
+    );
+  }
+  const [cx, cz] = spot(0.3 * reach, -0.2 * reach, 1, 0, 6 * cm);
+  sugarCubes(solid, k, cx, cz, top, 5.6 * cm);
+  // In front, to the sides: ginger, cardamom, cinnamon, a spoon
+  const [rx, rz] = spot(-0.3 * reach, 0.56 * reach, -1, 0, 7 * cm);
+  ginger(solid, k, rx, rz, top, 0.4, 13 * cm);
+  ginger(solid, k, rx + 4 * cm, rz + 7 * cm, top, -0.3, 9 * cm);
+  const [ax, az] = spot(0.3 * reach, 0.64 * reach, 1, 0, 7 * cm);
   for (let i = 0; i < 10; i++) {
     cardamomPod(
       solid,
       k,
-      1.06 * TR + k.R(-6, 6) * cm,
-      0.36 * TR + k.R(-5, 5) * cm,
+      ax + k.R(-5, 5) * cm,
+      az + k.R(-4, 4) * cm,
       top,
       k.rand() * TAU,
       k.R(1.4, 1.8) * cm,
     );
   }
+  const [nx, nz] = spot(0.36 * reach, 0.5 * reach, 1, 0, 8 * cm);
   for (let i = 0; i < 3; i++) {
     cinnamonStick(
       solid,
       k,
-      1.18 * TR + i * 1.4 * cm,
-      0.5 * TR + i * 0.6 * cm,
+      nx + i * 1.4 * cm,
+      nz + i * 0.6 * cm,
       top + (i === 2 ? 1.2 * cm : 0),
       0.9 + i * 0.12,
       8 * cm,
       0.65 * cm,
     );
   }
+  const [wx, wz] = spot(-0.36 * reach, 0.74 * reach, -1, 0, 7 * cm);
+  spoon(solid, k, wx, wz, top, 2.4, 12 * cm);
+  // The bulb over the counter: the stall's light in the evening
+  bulb(
+    k,
+    glow,
+    solid,
+    frame.holder,
+    -0.04 * reach,
+    back + 40 * cm,
+    top + 100 * cm,
+    cm,
+    k.HALF * (Math.abs(cos) + Math.abs(sin)),
+  );
   // The frame's points into the island's own frame
-  const yaw = ISLAND_VIEW.yaw[0] * DEG;
-  const cos = Math.cos(yaw);
-  const sin = Math.sin(yaw);
   for (const s of local) {
     steams.push({
       ...s,
