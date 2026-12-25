@@ -700,6 +700,8 @@ const SETTING_IDS = ISLAND_IDS.filter(
 describe("islands: settings", () => {
   it("has the settings, and pizza and Diwali stand in them", () => {
     expect(Object.keys(ISLAND_SETTINGS).sort()).toEqual([
+      "city",
+      "coast",
       "counter",
       "land",
       "sea",
@@ -715,6 +717,8 @@ describe("islands: settings", () => {
     expect(SCENES.flowers.island?.setting).toBe("land");
     expect(SCENES.village.island?.setting).toBe("valley");
     expect(SCENES.lighthouse.island?.setting).toBe("sea");
+    expect(SCENES.bengaluru.island?.setting).toBe("city");
+    expect(SCENES.rocket.island?.setting).toBe("coast");
   });
 
   it("lights every setting faced as the sky island is lit faced", () => {

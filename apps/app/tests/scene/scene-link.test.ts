@@ -519,7 +519,6 @@ describe("the combination in the query", () => {
       "west-bengal",
       "carousel",
       "hot-air-balloons",
-      "rocket",
       "treasure-island",
     ]);
     // The sky islands offer the light, and no sky
@@ -531,13 +530,15 @@ describe("the combination in the query", () => {
       "lighthouse",
       "pizza",
       "diwali",
+      "bengaluru",
       "chai",
       "castle",
+      "rocket",
     ]);
     expect(islands.length).toBe(ISLAND_HEROES.length);
     // Their own looks: 4 seasons, 3 each for the rest
     const choices = weather.map((id) => HERO_CHOICES[id].colours.length);
-    expect(choices).toEqual([4, ...new Array(35).fill(3)]);
+    expect(choices).toEqual([4, ...new Array(34).fill(3)]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One in the organic look brings its own weather and offers its own
@@ -551,7 +552,7 @@ describe("the combination in the query", () => {
         5 *
         6 +
         plain * 6 * 6 +
-        (35 * 3 + 4) * 6 +
+        (34 * 3 + 4) * 6 +
         islands.length * 3 * 3 * 6,
     );
   });

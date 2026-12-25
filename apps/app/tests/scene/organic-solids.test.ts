@@ -19,7 +19,6 @@ import { LUNAR_IDS } from "@/components/scene/scenes/lunar";
 import type { PlacedSet } from "@/components/scene/scenes/organic-solids";
 import { PONGAL_IDS } from "@/components/scene/scenes/pongal";
 import { RAMEN_IDS } from "@/components/scene/scenes/ramen";
-import { ROCKET_IDS } from "@/components/scene/scenes/rocket";
 import { SAMOSA_IDS } from "@/components/scene/scenes/samosa";
 import { SUNFLOWER_IDS } from "@/components/scene/scenes/sunflower";
 import { SWEETS_IDS } from "@/components/scene/scenes/sweets";
@@ -51,13 +50,12 @@ const REACH = 1.5;
  * the thali of sweets, 80 round the Holi plate, 70 round the Pongal pot,
  * 72 round the Lunar New Year table, 34 on and round the Eid table, 82 in
  * and round the pumpkin patch, 76 in and round the wedding mandap, 87
- * under the party balloons, 374 round the
- * carousel, 1,616 on the fields under the hot-air balloons, 560 round the
- * rocket, 387 on the treasure island, 275 on the beach, 325 in the
- * sunflower field and 262 in and round the lotus pond), so a set gone
- * missing drops below it. The QR Sekai scenes (castle, pizza, Diwali, the
- * cake, chai, the flowers, the village, the lighthouse) keep their own rule
- * (island.test.ts).
+ * under the party balloons, 374 round the carousel, 1,616 on the fields
+ * under the hot-air balloons, 387 on the treasure island, 275 on the
+ * beach, 325 in the sunflower field and 262 in and round the lotus pond),
+ * so a set gone missing drops below it. The QR Sekai scenes (castle,
+ * pizza, Diwali, the cake, chai, the flowers, the village, the lighthouse,
+ * Bengaluru, the rocket) keep their own rule (island.test.ts).
  */
 const SCENES_WITH_SOLIDS = [
   { id: "samosa", looks: SAMOSA_IDS, fewest: 21 },
@@ -75,7 +73,6 @@ const SCENES_WITH_SOLIDS = [
   { id: "balloons", looks: BALLOONS_IDS, fewest: 70 },
   { id: "carousel", looks: CAROUSEL_IDS, fewest: 300 },
   { id: "hot-air-balloons", looks: HOT_AIR_BALLOONS_IDS, fewest: 1290 },
-  { id: "rocket", looks: ROCKET_IDS, fewest: 450 },
   { id: "treasure-island", looks: TREASURE_ISLAND_IDS, fewest: 310 },
   { id: "beach", looks: BEACH_IDS, fewest: 220 },
   { id: "sunflower", looks: SUNFLOWER_IDS, fewest: 260 },

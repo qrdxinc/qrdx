@@ -2035,7 +2035,7 @@
       },
       "bengaluru": {
         "name": "Bengaluru",
-        "line": "A formal garden seen from above, drawn with the code's own squares in one colour family, the light squares its lawn, with a glasshouse across the middle under a dome, four curved beds of flowers and a ring path round it, and flowering trees in the park outside; at an angle the glasshouse stands as a hall of glass and the trees on their trunks."
+        "line": "A park in the middle of Bengaluru, the garden city. Its top is the code: the dark squares are shaded lawn under rain trees, flame-red gulmohar and violet jacaranda, clipped hedges, bougainvillea over pergolas, lily ponds and old bungalows under tiled roofs, the light squares pale granite walks with pink trumpet trees and jacaranda in pale bloom, beds of white flowers, benches, lamps, white bungalows and bandstands. In the middle of the code stands the park's glasshouse of iron and glass under its dome, on a pale terrace with white flower beds at its corners. Each finder eye is a ring of clipped hedges and rain trees round a pale granite court, a dark lily pond in its middle. Avenues of trees and granite footpaths link them, and little bandstands in rings of trees mark the small squares. Round the park the city goes on: a road with auto-rickshaws, cars and buses, the purple metro on its viaduct with a train running along it, apartment blocks with water tanks on their roofs, a glass tower with its floors lit, a granite palace with turrets under slate, glass office towers, a tower going up under a crane and a lake in front, all fading into the haze. As it turns, the view rises until it looks straight down on the code. Day, golden hour or night light; rain tree, gulmohar or jacaranda colours."
       },
       "backwaters": {
         "name": "Kerala backwaters",
@@ -2203,7 +2203,7 @@
       },
       "rocket": {
         "name": "Rocket",
-        "line": "A stubby rocket on its launch pad in a meadow. From straight above it is a plain code: the squares under the pad in the look's deep colour, the meadow's in deep green. At an angle a round rocket stands on its fins on a round concrete pad: a cream body with a coloured nose, fins and band, two round windows in gold rims and a dark nozzle, beside a lattice gantry with two arms reaching to it and a light on top, soft clouds of steam round its foot. A service road runs to the edge, round trees stand in the meadow, fuel tanks in two finder eyes and a bush in the third, and tall grass and flowers edge it all. No names, logos or flags. With motion on, the steam swells and drifts, the gantry's light blinks, and stars and planets on sticks stand round the meadow and sway. As it turns, the stars and planets go, the rocket, gantry and pad fold down into the code and every leaf, flower and tank settles onto its square. Night, mars or nebula colours."
+        "line": "A launch site on a coast. Its top is the code: the dark squares are tarmac with fuel tanks under dark caps, solar panels and arrays, and hangars under dark roofs with their doors lit, the light squares pale concrete with white radar dishes pointing up, white pipe runs, white observatory domes and bare pads. In the middle of the code a rocket stands on its pad: a dark nose, colour bands, two boosters and fins on a white body, its red gantry beside it with three arms and a lightning mast at each back corner. Each finder eye is a pale pad inside low scorched blast walls, a dark launch mount in its middle. Solar panels and pipe runs link them, and landing pads with a lander on each mark the small squares. Round the site stand launch gantries with blinking lights; on one side the sea meets a beach with palms, behind a low hill carries the control building and two tracking dishes, with the tall assembly building and white spherical tanks beside it, and far behind stands an empty launch tower on its pad. At night the moon and a ringed planet hang low in the sky. No names, logos or flags. With motion on, the gantries' lights blink. As it turns, the view rises until it looks straight down on the code. Day, golden hour or night light; night blue, Mars brown or nebula colours."
       },
       "treasure-island": {
         "name": "Treasure island",
@@ -2308,10 +2308,7 @@
         "bengaluru": {
           "raintree": "Rain tree green",
           "gulmohar": "Gulmohar red",
-          "jacaranda": "Jacaranda",
-          "tabebuia": "Pink trumpet",
-          "lake": "Lake",
-          "dusk": "Dusk"
+          "jacaranda": "Jacaranda"
         },
         "backwaters": {
           "monsoon": "Monsoon",
