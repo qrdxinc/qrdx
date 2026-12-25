@@ -526,8 +526,8 @@ describe("the combination in the query", () => {
     const islands = HERO_IDS.filter(isIslandHero);
     expect(islands).toEqual([
       "flowers",
-      "cake",
       "village",
+      "cake",
       "lighthouse",
       "pizza",
       "diwali",
