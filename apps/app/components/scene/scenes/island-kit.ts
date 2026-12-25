@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import type { BackdropId, LightId } from "../catalog";
-import { ISLAND_VIEW } from "../island-sky";
+import { ISLAND_SETTINGS, ISLAND_VIEW } from "../island-sky";
 import type { BuildContext, IslandSetting, SceneDefinition } from "./types";
 
 /**
@@ -623,6 +623,11 @@ export interface IslandSpec {
   eye?: (k: Kit, eye: EyeSlot) => void;
   /** The parts for light rectangles */
   light: SlotTable;
+  /**
+   * The pale ground's light (light modules, quiet zone, moats and courts):
+   * day, golden and night multipliers; left out, as painted
+   */
+  groundLit?: readonly [number, number, number];
   /** The pale ground of a light rectangle (`dense` for a meadow or a flock): a few flowers, by default */
   lightGround?: (k: Kit, slot: Slot, dense: boolean) => void;
   /** Extra props, round the island (outside the code) */
@@ -1423,6 +1428,8 @@ function buildColumns(
   const inCode = (r: number, c: number) =>
     r >= -Q && c >= -Q && r < N + Q && c < N + Q;
   const settled = k.setting !== "sky";
+  // The pale ground's light, when the scene lifts it (left out: as painted)
+  const lit = spec.groundLit ? { lit: spec.groundLit } : {};
   const strata = (x: number, z: number) => {
     const j = (vnoise(x * 0.5, z * 0.5) - 0.5) * 1.2;
     return [
@@ -1466,20 +1473,20 @@ function buildColumns(
       top = p("rim", { jit: 0.05 });
       lip = p("rimSide");
     } else if (ro === "quiet") {
-      top = p("quiet", { jit: 0.015 });
+      top = p("quiet", { jit: 0.015, ...lit });
       lip = p("pathSide");
     } else if (ro === "sep") {
-      top = p("moat");
+      top = p("moat", lit);
       lip = p("moatSide");
       topY = g - 0.2;
     } else if (ro === "court") {
-      top = p("court");
+      top = p("court", lit);
       lip = p("pathSide");
     } else if (isDark(r, c)) {
       top = p("lawn", { jit: 0.03 });
       lip = p("lawnSide");
     } else {
-      top = p("path", { jit: 0.012 });
+      top = p("path", { jit: 0.012, ...lit });
       lip = p("pathSide");
     }
     const x = X0(c) + 0.5;
@@ -3049,7 +3056,7 @@ export function islandScene(
     limits: { maxW: 1, maxH: 1 },
     angled: {
       fov: ISLAND_VIEW.fov[0],
-      pitch: ISLAND_VIEW.pitch[0],
+      pitch: ISLAND_SETTINGS[setting].view.pitch ?? ISLAND_VIEW.pitch[0],
       targetY: 0,
       yaw: ISLAND_VIEW.yaw[0],
       zoom: 1,

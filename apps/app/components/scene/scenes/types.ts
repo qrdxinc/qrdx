@@ -1,8 +1,8 @@
 import type { Object3D } from "three";
 import type { Block, BlockLimits } from "../partition";
 
-/** Where a sky-island scene stands: floating, on a counter, or in a town. */
-export type IslandSetting = "sky" | "counter" | "town";
+/** Where a sky-island scene stands: floating, on a counter, in a town, or in open country. */
+export type IslandSetting = "sky" | "counter" | "town" | "land";
 
 /** What a scene builder gets: the parts to draw and the code's size. */
 export interface BuildContext {
@@ -125,6 +125,13 @@ export interface SceneDefinition {
     setting?: IslandSetting;
     /** A full turn in seconds */
     turnSeconds: number;
+    /**
+     * The scene's own angled view, where its setting's doesn't fit it (a
+     * cake standing tall on its stand): `closer` and `wide` replace the
+     * setting's (island-sky.ts, `IslandSettingLook.view`), `aim` replaces
+     * `ISLAND_VIEW.targetY`. Faced, every scene frames the code the same.
+     */
+    view?: { aim?: number; closer?: number; wide?: number };
   };
   /** Seeds the picture (stage.ts: `${id}:${link}`) */
   id: string;

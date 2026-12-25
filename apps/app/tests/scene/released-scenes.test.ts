@@ -1,5 +1,5 @@
 // The scenes this release puts on the page (components/scene/catalog.ts
-// RELEASED_SCENES: the castle, pizza and Diwali). Every other scene stays in
+// RELEASED_SCENES: the castle, pizza, Diwali, the cake and chai). Every other scene stays in
 // code and in its own tests, but nothing reaches it: not the sitemap, not
 // the copy the browser gets, not the navbar's picture, and no page names
 // one. The link rules (tests/scene/scene-link.test.ts) and the embed
@@ -39,12 +39,26 @@ const names = en.qrScenes.scenes as unknown as Record<
 >;
 
 describe("the released scenes", () => {
-  it("are the castle and those ready of pizza and Diwali, and the default is the castle", () => {
+  it("are the castle and those ready of pizza, Diwali, the cake and chai, and the default is the castle", () => {
     // The release may go out with the castle and Diwali only: one edit to
     // RELEASED_SCENES, and these tests take whatever it holds
     expect(RELEASED_SCENES[0]).toBe("castle");
     for (const id of RELEASED_SCENES) {
-      expect(["castle", "pizza", "diwali"], id).toContain(id);
+      expect(
+        [
+          "castle",
+          "pizza",
+          "diwali",
+          "cake",
+          "lighthouse",
+          "flowers",
+          "village",
+          "chai",
+          "bengaluru",
+          "rocket",
+        ],
+        id,
+      ).toContain(id);
     }
     expect(DEFAULT_HERO).toBe("castle");
     expect(HIDDEN.length).toBeGreaterThan(0);

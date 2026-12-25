@@ -365,6 +365,70 @@ export const TOWN_LIGHTS: Record<LightId, IslandLight> = {
   },
 };
 
+/**
+ * The land's light: a square on the ground in open country, the fields
+ * and hills fading blue into a morning haze. Faced, it is the sky
+ * island's light.
+ */
+export const LAND_LIGHTS: Record<LightId, IslandLight> = {
+  // A fresh garden morning, the far hills blue in the haze
+  day: {
+    ...ISLAND_LIGHTS.day,
+    sky: {
+      ...ISLAND_LIGHTS.day.sky,
+      mid: 0x9c_c4_ee,
+      horizon: 0xe4_ec_f2,
+      below: 0xd4_e0_ec,
+    },
+    fog: 0xd2_e0_ee,
+  },
+  // A low sun across the fields, the haze warm
+  golden: {
+    ...ISLAND_LIGHTS.golden,
+    sky: {
+      top: 0x4e_7c_cc,
+      mid: 0xc4_b8_b4,
+      horizon: 0xff_d2_9c,
+      below: 0xf0_c4_98,
+      sun: 0xff_dc_a0,
+    },
+    hemisphere: {
+      sky: 0xff_dc_b4,
+      ground: 0xa8_8a_5a,
+      intensity: [1.1, 1.5],
+      faced: { sky: 0xac_cb_ff, ground: 0xe9_d6_cf },
+    },
+    sun: {
+      azimuth: -22,
+      colour: [0xff_b4_68, 0xff_f6_ea],
+      elevation: 15,
+      intensity: [3.7, 2.8],
+    },
+    exposure: [0.9, 1],
+    bloom: { strength: 0.45, radius: 0.6, threshold: 2 },
+    fog: 0xf0_c8_9e,
+  },
+  // A moonlit garden: blue fields, warm windows
+  night: {
+    ...ISLAND_LIGHTS.night,
+    sky: {
+      top: 0x0a_10_2e,
+      mid: 0x22_2c_5e,
+      horizon: 0x4e_52_80,
+      below: 0x2e_34_58,
+      sun: 0x9f_b3_ff,
+    },
+    hemisphere: {
+      sky: 0x5e_6e_b4,
+      ground: 0x34_3a_44,
+      intensity: [0.6, 0.8],
+      faced: { sky: 0x5a_6b_b0, ground: 0x2a_24_40 },
+    },
+    bloom: { strength: 0.6, radius: 0.5, threshold: 1.8 },
+    fog: 0x2e_34_58,
+  },
+};
+
 /** What the stage draws round an island in each setting. */
 export interface IslandSettingLook {
   /** How far a backdrop that isn't the light's own tints the sky (the counter's walls take it instead) */
@@ -381,9 +445,11 @@ export interface IslandSettingLook {
    * island's (a town's square fills the frame, the town round it is the
    * backdrop); `wide` replaces `ISLAND_VIEW.wide`'s angled value (how much
    * wider than tall the top looks, for narrow frames). Faced, every
-   * setting frames the code the same.
+   * setting frames the code the same. `pitch`, when given, replaces
+   * `ISLAND_VIEW.pitch`'s angled value (a square on the ground looks down
+   * more steeply, so it fills the frame); never below it.
    */
-  view: { closer: number; wide: number };
+  view: { closer: number; pitch?: number; wide: number };
 }
 
 export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
@@ -410,5 +476,14 @@ export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
     lights: TOWN_LIGHTS,
     shadow: 1.8,
     view: { closer: 1.5, wide: 1.1 },
+  },
+  land: {
+    backdropMix: ISLAND_BACKDROP_MIX * 0.7,
+    clouds: false,
+    fog: [0.4, 5],
+    lights: LAND_LIGHTS,
+    shadow: 2,
+    // On the ground the camera looks down more steeply, so the garden fills the frame
+    view: { closer: 1.5, pitch: 36, wide: 1 },
   },
 };
