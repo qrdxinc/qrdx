@@ -197,6 +197,17 @@
     "getProCta": {
       "getPro": "Get Pro"
     },
+    "postDownloadUpgrade": {
+      "title": "Your download is ready",
+      "saleBadge": "{code} · {percent, number}% off first cycle",
+      "saleBody": "Pro and Business are {percent, number}% off the first cycle with {code}: Pro is {saleMonth} a month or {saleYear} a year (then {month} a month or {year} a year).",
+      "body": "Pro is {month} a month or {year} a year.",
+      "unlimitedDynamic": "Unlimited dynamic QR codes you can edit after printing",
+      "fullAnalytics": "Full scan analytics, not only the last {months, plural, one {month} other {# months}}",
+      "saleCta": "See plans with {code}",
+      "cta": "See Pro plans",
+      "dismiss": "Dismiss"
+    },
     "getProDialog": {
       "upgradeToValue": "Upgrade to {value}",
       "unlocksThis": "Unlocks this",

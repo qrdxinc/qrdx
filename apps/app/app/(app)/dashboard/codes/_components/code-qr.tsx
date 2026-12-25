@@ -28,6 +28,7 @@ import { guardExport } from "@/lib/brand-kit/export-guard";
 import { DEFAULT_QR_LOGO } from "@/lib/constants";
 import { styleEngineOptions } from "@/lib/qr-design/engine-options";
 import { soundEvent } from "@/lib/sound/emit";
+import { offerPostDownloadUpgrade } from "@/store/post-download-upgrade-store";
 import type { ThemeStyles } from "@/types/theme";
 
 const DOWNLOAD_SIZE = 1024;
@@ -174,6 +175,7 @@ export async function downloadCodeQr(
     // A saved code downloads without art (see the props above)
     ...downloadLookProps({ ...s, art: undefined }),
   });
+  offerPostDownloadUpgrade();
 }
 
 /**

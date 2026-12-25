@@ -46,6 +46,7 @@ import { useControlsTabFromUrl } from "@/lib/hooks/use-controls-tab-from-url";
 import { soundEvent } from "@/lib/sound/emit";
 import { useArtSessionStore } from "@/store/art-session-store";
 import { useQREditorStore } from "@/store/editor-store";
+import { offerPostDownloadUpgrade } from "@/store/post-download-upgrade-store";
 import { useArtPrint } from "./ai-art-download-print";
 import { artRequestFor } from "./ai-art-intent";
 import { ArtViewToggle, PlainCodeImage, useArtView } from "./art-view-toggle";
@@ -169,6 +170,7 @@ export function ArtResultActions({
   const download = () => {
     downloadImage(variant.imageUrl, `qrdx-ai-art-${variant.seed}`);
     track("qr_downloaded", { format: "ai-art", source: "playground" });
+    offerPostDownloadUpgrade();
   };
 
   const turnIntoImageQR = async () => {
