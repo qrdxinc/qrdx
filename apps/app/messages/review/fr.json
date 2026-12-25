@@ -4868,7 +4868,7 @@
     "status": "machine"
   },
   "qrScenes.scenes.village.line": {
-    "source": "24d607b3add8",
+    "source": "69e32e058f9b",
     "status": "machine"
   },
   "qrScenes.scenes.cake.name": {
@@ -4888,11 +4888,11 @@
     "status": "machine"
   },
   "qrScenes.scenes.lighthouse.name": {
-    "source": "3d83fdfd947b",
+    "source": "68bd571fcc5b",
     "status": "machine"
   },
   "qrScenes.scenes.lighthouse.line": {
-    "source": "3d4f736ec08c",
+    "source": "3fff267e6081",
     "status": "machine"
   },
   "qrScenes.scenes.samosa.name": {
