@@ -486,4 +486,24 @@ export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
     // On the ground the camera looks down more steeply, so the garden fills the frame
     view: { closer: 1.5, pitch: 36, wide: 1 },
   },
+  // In a valley: the land's light, the camera lower and further out than
+  // the land's, so the valley, its river and the mountains behind show
+  valley: {
+    backdropMix: ISLAND_BACKDROP_MIX * 0.7,
+    clouds: false,
+    fog: [0.5, 6],
+    lights: LAND_LIGHTS,
+    shadow: 2,
+    view: { closer: 1.12, pitch: 24, wide: 1.05 },
+  },
+  // At sea level on a headland: the land's light and haze, the camera
+  // lower and further out, so the sea and the coast show round the rock
+  sea: {
+    backdropMix: ISLAND_BACKDROP_MIX * 0.7,
+    clouds: false,
+    fog: [0.6, 6],
+    lights: LAND_LIGHTS,
+    shadow: 2,
+    view: { closer: 1.08, pitch: 28, wide: 1.1 },
+  },
 };

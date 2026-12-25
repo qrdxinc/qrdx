@@ -339,7 +339,7 @@ describe("the share link's hash", () => {
       link: "https://qrdx.dev",
     });
     // A scene that's gone, or hidden in this release: the link alone
-    for (const scene of ["rooftops", "samosa", "village"]) {
+    for (const scene of ["rooftops", "samosa", "bonsai"]) {
       expect(
         decodeSceneHash(`#scene=${scene}&link=https%3A%2F%2Fqrdx.dev`),
       ).toEqual({
@@ -455,7 +455,7 @@ describe("the combination in the query", () => {
       expect(decoded.light).toBe("night");
       expect(decoded.backdrop).toBe("sage");
     }
-    expect(decodeSceneQuery("?scene=village")).toEqual(defaultChoice());
+    expect(decodeSceneQuery("?scene=bonsai")).toEqual(defaultChoice());
   });
 
   it("shuffles only among the released scenes", () => {
@@ -486,8 +486,6 @@ describe("the combination in the query", () => {
     const weather = HERO_IDS.filter(hasOwnWeather);
     expect(weather).toEqual([
       "seasons",
-      "village",
-      "lighthouse",
       "samosa",
       "backwaters",
       "bonsai",
@@ -529,6 +527,8 @@ describe("the combination in the query", () => {
     expect(islands).toEqual([
       "flowers",
       "cake",
+      "village",
+      "lighthouse",
       "pizza",
       "diwali",
       "chai",
@@ -537,7 +537,7 @@ describe("the combination in the query", () => {
     expect(islands.length).toBe(ISLAND_HEROES.length);
     // Their own looks: 4 seasons, 3 each for the rest
     const choices = weather.map((id) => HERO_CHOICES[id].colours.length);
-    expect(choices).toEqual([4, ...new Array(37).fill(3)]);
+    expect(choices).toEqual([4, ...new Array(35).fill(3)]);
     // Every other scene: 6 palettes, 3 frames, 3 lights, 5 skies, 6 backdrops.
     // A plain one: 6 palettes, 1 frame, 6 backdrops.
     // One in the organic look brings its own weather and offers its own
@@ -551,7 +551,7 @@ describe("the combination in the query", () => {
         5 *
         6 +
         plain * 6 * 6 +
-        (37 * 3 + 4) * 6 +
+        (35 * 3 + 4) * 6 +
         islands.length * 3 * 3 * 6,
     );
   });

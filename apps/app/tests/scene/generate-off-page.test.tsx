@@ -149,7 +149,7 @@ describe("the scenes page with Generate off", () => {
   });
 
   it("opens the default scene for a hidden scene's link or a generated scene's, asking nothing", async () => {
-    await openPage("/sekai?scene=village&gen=a1B2c3D4e5F6&s=2");
+    await openPage("/sekai?scene=bonsai&gen=a1B2c3D4e5F6&s=2");
     await openSceneTab();
     expect(fetches).toEqual([]);
     const pressed = [...host.querySelectorAll("button[aria-pressed='true']")];
