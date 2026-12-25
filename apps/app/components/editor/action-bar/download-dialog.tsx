@@ -115,6 +115,7 @@ import { isNudgeCapped, isNudgeDismissed } from "@/lib/sign-up-nudges";
 import { useAuthStore } from "@/store/auth-store";
 import { useQREditorStore } from "@/store/editor-store";
 import { usePlaygroundFocusStore } from "@/store/playground-focus-store";
+import { offerPostDownloadUpgrade } from "@/store/post-download-upgrade-store";
 import { usePreferencesStore } from "@/store/preferences-store";
 import type { DownloadOptions as DownloadOptionsType } from "@/types/theme";
 import {
@@ -323,6 +324,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
       !isNudgeCapped("after_download");
     if (offerNudge) setJustDownloaded(true);
     else onOpenChange(false);
+    offerPostDownloadUpgrade();
   };
   const startFromNudge = () => {
     onOpenChange(false);

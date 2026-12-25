@@ -325,6 +325,10 @@ describe("the main buttons and links name their own surface", () => {
       'pricingHref("scan_milestone_email", "month")',
     ],
     ["app/(app)/(home)/success/page.tsx", 'pricingHref("success_page")'],
+    [
+      "components/billing/post-download-upgrade.tsx",
+      "pricingHref(POST_DOWNLOAD_SURFACE)",
+    ],
   ])("%s: %s", (file, needle) => {
     expect(read(file)).toContain(needle);
   });
@@ -345,6 +349,7 @@ describe("pricing_opened and upgrade_clicked", () => {
     // The dialog and a limit's link, with the surface they're given
     ["components/get-pro-dialog.tsx", ""],
     ["components/limits/upgrade-button.tsx", ""],
+    ["components/billing/post-download-upgrade.tsx", "POST_DOWNLOAD_SURFACE"],
   ])("a link to /pricing sends pricing_opened: %s", (file, surface) => {
     const source = read(file);
     expect(source).toMatch(

@@ -66,6 +66,8 @@ export const CHECKOUT_SURFACES = [
   "code_created",
   /** After a Free user publishes a hosted page */
   "page_published",
+  /** After a Free user downloads or exports a QR code */
+  "post_download",
   /** Scan history past the plan's range (analytics page, a code's analytics) */
   "analytics_locked",
   /** A code option the workspace's plan doesn't include */
