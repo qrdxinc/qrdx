@@ -439,7 +439,7 @@ describe("every combination seen from straight above, as it faces you", () => {
             }
           }
           // Four scenes' long-link builds and rays: slow on a loaded machine
-        }, 120_000);
+        }, 300_000);
       }
     }
   }

@@ -72,6 +72,9 @@ export const RELEASED_SCENES = [
   "castle",
   "pizza",
   "diwali",
+  "cake",
+  "flowers",
+  "chai",
 ] as const satisfies readonly HeroId[];
 export type ReleasedSceneId = (typeof RELEASED_SCENES)[number];
 
@@ -136,7 +139,7 @@ export const HERO_CHOICES = {
     defaults: {
       colour: "chocolate",
       frame: "plain",
-      light: "day",
+      light: "golden",
       sky: "none",
     },
   },
@@ -769,7 +772,6 @@ export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
  */
 export const WEATHER_HEROES: readonly HeroId[] = [
   "village",
-  "flowers",
   "bonsai",
   "cactus",
   "banyan",
@@ -780,8 +782,6 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "monsoon",
   "seasons",
   "samosa",
-  "cake",
-  "chai",
   "biryani",
   "dosa",
   "ramen",
@@ -817,7 +817,14 @@ export const hasOwnWeather = (scene: HeroId) => WEATHER_HEROES.includes(scene);
  * clouds from the light and the backdrop, so the editor offers the light
  * (day, golden hour, night) and no sky of falling things.
  */
-export const ISLAND_HEROES: readonly HeroId[] = ["pizza", "diwali", "castle"];
+export const ISLAND_HEROES: readonly HeroId[] = [
+  "pizza",
+  "diwali",
+  "castle",
+  "cake",
+  "flowers",
+  "chai",
+];
 export const isIslandHero = (scene: HeroId) => ISLAND_HEROES.includes(scene);
 
 /** A scene's default choice. */

@@ -512,7 +512,7 @@ describe("islands: the kit's margins", () => {
 
   it("has the islands", () => {
     expect(ISLAND_IDS).toEqual(
-      expect.arrayContaining(["castle", "pizza", "diwali"]),
+      expect.arrayContaining(["castle", "pizza", "diwali", "cake", "chai"]),
     );
   });
 });
@@ -610,12 +610,16 @@ describe("islands: settings", () => {
   it("has the settings, and pizza and Diwali stand in them", () => {
     expect(Object.keys(ISLAND_SETTINGS).sort()).toEqual([
       "counter",
+      "land",
       "sky",
       "town",
     ]);
     expect(SCENES.castle.island?.setting ?? "sky").toBe("sky");
     expect(SCENES.pizza.island?.setting).toBe("counter");
     expect(SCENES.diwali.island?.setting).toBe("town");
+    expect(SCENES.cake.island?.setting).toBe("counter");
+    expect(SCENES.chai.island?.setting).toBe("counter");
+    expect(SCENES.flowers.island?.setting).toBe("land");
   });
 
   it("lights every setting faced as the sky island is lit faced", () => {
@@ -638,6 +642,11 @@ describe("islands: settings", () => {
       // Faced, every setting frames the code the same; only the angle comes closer
       expect(setting.view.closer).toBeGreaterThanOrEqual(1);
       expect(setting.view.wide).toBeGreaterThanOrEqual(1);
+      // A setting may look down more steeply, never less (the eye rays are
+      // checked at ISLAND_VIEW's angled pitch, the shallowest)
+      const pitch = setting.view.pitch ?? ISLAND_VIEW.pitch[0];
+      expect(pitch, name).toBeGreaterThanOrEqual(ISLAND_VIEW.pitch[0]);
+      expect(pitch, name).toBeLessThan(ISLAND_VIEW.pitch[1]);
     }
   });
 

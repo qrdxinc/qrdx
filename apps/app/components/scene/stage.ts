@@ -557,6 +557,8 @@ interface Content {
     setting: IslandSetting;
     /** The code and its quiet zone, in modules across */
     span: number;
+    /** The scene's own angled view (`SceneDefinition.island.view`) */
+    view?: { aim?: number; closer?: number; wide?: number };
   };
 }
 
@@ -605,7 +607,7 @@ function buildContent(
       ? createCloudSea(span, ISLAND_TIERS[quality])
       : null;
     if (clouds) group.add(clouds);
-    island = { clouds, setting, span };
+    island = { clouds, setting, span, view: definition.island?.view };
   }
   const effects: Effect[] = [
     ...((parts.userData.effects as Effect[] | undefined) ?? []),
@@ -1075,18 +1077,20 @@ export function createStage(
     const fade = 1 - t;
     // With motion, the view drifts a little while it's at an angle
     const drift = motion ? fade : 0;
-    const pitch = lerp(view.pitch[0], view.pitch[1], t);
+    const pitch = lerp(setting.view.pitch ?? view.pitch[0], view.pitch[1], t);
     const yaw =
       lerp(view.yaw[0], view.yaw[1], t) + drift * 4 * Math.sin(clock * 0.18);
     const fov = Math.exp(lerp(Math.log(view.fov[0]), Math.log(view.fov[1]), t));
     const across = span * lerp(view.span[0], view.span[1], t);
     const radius = across / lerp(view.fit[0], view.fit[1], t) / 2;
-    // A setting may come closer at an angle (the town's square fills the frame)
-    const near =
-      across / lerp(view.fit[0] * setting.view.closer, view.fit[1], t) / 2;
+    // A setting may come closer at an angle (the town's square fills the
+    // frame), and a scene may frame itself (a cake on its stand)
+    const own = current?.island?.view;
+    const closer = own?.closer ?? setting.view.closer;
+    const near = across / lerp(view.fit[0] * closer, view.fit[1], t) / 2;
     const tanV = Math.tan((fov / 2) * DEG);
     // Fit the top's height, and the island's width in a narrow frame
-    const wide = lerp(setting.view.wide, view.wide[1], t);
+    const wide = lerp(own?.wide ?? setting.view.wide, view.wide[1], t);
     const distance = Math.max(near / tanV, (radius * wide) / (tanV * aspect));
     camera.fov = fov;
     camera.aspect = aspect;
@@ -1094,7 +1098,8 @@ export function createStage(
     const ahead = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
     const aimAt = new THREE.Vector3(
       0,
-      lerp(view.targetY * span, 0, t) + drift * 0.4 * Math.sin(clock * 0.3),
+      lerp((own?.aim ?? view.targetY) * span, 0, t) +
+        drift * 0.4 * Math.sin(clock * 0.3),
       0,
     );
     camera.position.copy(aimAt).addScaledVector(ahead, -distance);
