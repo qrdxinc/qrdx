@@ -106,7 +106,8 @@ function seedDodo(
     { now: NOW },
   );
   if (!row) throw new Error("The Dodo payload didn't map");
-  fakeDb.seed("subscription", [row]);
+  // A plain copy: the fake table takes rows, not the mapped interface
+  fakeDb.seed("subscription", [{ ...row }]);
   return row;
 }
 
