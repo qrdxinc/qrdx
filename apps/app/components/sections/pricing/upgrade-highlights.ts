@@ -56,7 +56,11 @@ export function buildUpgradeHighlights(
     aiArt?: boolean;
     /** The ready-made AI art gallery's designs (lib/ready-art), shown with AI art */
     readyArt?: boolean;
-    /** Generate on the scenes page (lib/scenes), availability's `sceneGenerate` */
+    /**
+     * Generate on the scenes page (lib/scenes), availability's
+     * `sceneGenerate`. Opt-in, unlike the rest: it needs a release, an AI key
+     * and a plan, so a caller that doesn't ask never lists it.
+     */
     sceneGenerate?: boolean;
     whiteLabel?: boolean;
     conversions?: boolean;
@@ -81,7 +85,7 @@ export function buildUpgradeHighlights(
   if (options.readyArt !== false && options.aiArt !== false) {
     pro.push({ key: "readyArt", readyArt: READY_ART_ALLOWANCE.pro.count });
   }
-  if (options.sceneGenerate !== false) {
+  if (options.sceneGenerate === true) {
     pro.push({ key: "sceneGenerate", scenes: SCENE_GENERATE_PER_MONTH.pro });
   }
   pro.push({ key: "unlimited" });

@@ -57,7 +57,7 @@ const host = new URL(SHORT_LINK_BASE).host;
 
 describe("Pro's list", () => {
   it("leads with what a printed code gets, in the set order", () => {
-    expect(english().pro).toEqual([
+    expect(english({ sceneGenerate: true }).pro).toEqual([
       `Your own domain on the short link (${CUSTOM_DOMAINS.pro} custom domains)`,
       `A back-half you choose instead of a random one [${host}/q/spring-menu]`,
       "An email at each scan milestone, plus a weekly summary",
@@ -69,11 +69,13 @@ describe("Pro's list", () => {
     ]);
   });
 
-  it("drops Generate's scenes where the deployment doesn't offer it (unreleased, or no AI key)", () => {
-    const lines = english({ sceneGenerate: false }).pro;
-    expect(lines).not.toContainEqual(expect.stringContaining("3D scene"));
-    // The rest stays as it was.
-    expect(lines).toHaveLength(english().pro.length - 1);
+  it("lists Generate's scenes only where the deployment offers it (released, with its AI key)", () => {
+    const on = english({ sceneGenerate: true }).pro;
+    for (const off of [english({ sceneGenerate: false }).pro, english().pro]) {
+      expect(off).not.toContainEqual(expect.stringContaining("3D scene"));
+      // The rest stays as it was.
+      expect(off).toEqual(on.filter((line) => !line.includes("3D scene")));
+    }
   });
 
   it("drops the ready-made designs where the deployment says so", () => {
