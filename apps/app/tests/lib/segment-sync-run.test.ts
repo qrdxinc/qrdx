@@ -88,6 +88,7 @@ vi.mock("@/lib/events/worker-due", () => ({
 }));
 vi.mock("@/lib/data-connections/server", () => ({
   dataCallsAllowed: () => true,
+  getFreshConnection: async () => ({ status: "active", accessToken: KEY }),
 }));
 vi.mock("@/lib/data-connections/data", () => ({
   syncPauseReason: async () => null,

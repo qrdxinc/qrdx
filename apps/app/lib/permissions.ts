@@ -90,6 +90,8 @@ export type WorkspaceAction =
   | "themes.manage"
   /** The workspace Brand Kit, design lock and minimum scan score */
   | "brandKit.manage"
+  /** Scheduled analytics reports emailed to members or clients */
+  | "reports.manage"
   /** Create API keys (a key acts with its creator's role) */
   | "apiKeys.create"
   /** See and revoke everyone's API keys */
@@ -112,6 +114,7 @@ const ALLOWED: Record<WorkspaceAction, readonly WorkspaceRole[]> = {
   "auditLog.view": ["owner", "admin"],
   "themes.manage": ["owner", "admin"],
   "brandKit.manage": ["owner", "admin"],
+  "reports.manage": ["owner", "admin"],
   "apiKeys.create": ["owner", "admin", "member"],
   "apiKeys.manageAll": ["owner", "admin"],
   "oauthApps.manage": ["owner"],
@@ -189,6 +192,7 @@ const WHO: Record<WorkspaceAction, string> = {
   "auditLog.view": "owners and admins",
   "themes.manage": "owners and admins",
   "brandKit.manage": "owners and admins",
+  "reports.manage": "owners and admins",
   "apiKeys.create": "owners, admins and members",
   "apiKeys.manageAll": "owners and admins",
   "oauthApps.manage": "owners",
@@ -208,6 +212,7 @@ const WHAT: Record<WorkspaceAction, string> = {
   "auditLog.view": "see this workspace's audit log",
   "themes.manage": "manage this workspace's shared themes",
   "brandKit.manage": "manage this workspace's Brand Kit",
+  "reports.manage": "manage this workspace's scheduled reports",
   "apiKeys.create": "create API keys in this workspace",
   "apiKeys.manageAll": "manage other members' API keys",
   "oauthApps.manage": "manage this workspace's OAuth apps",

@@ -220,6 +220,8 @@ module Qrdx
 
     def self?.array: [T] (_FromAPI[T] model) -> ^(Response) -> Array[T]
 
+    def self?.data_json: () -> ^(Response) -> untyped
+
     def self?.image: () -> ^(Response) -> Image
 
     def self?.nothing: () -> ^(Response) -> nil
@@ -255,6 +257,7 @@ module Qrdx
     attr_reader aliases: Aliases
     attr_reader conversions: Conversions
     attr_reader hooks: Hooks
+    attr_reader actions: Actions
     attr_reader themes: Themes
     attr_reader barcodes: Barcodes
     attr_reader community: Community
@@ -374,6 +377,16 @@ module Qrdx
     def delete: (String id) -> nil
 
     def samples: (String event) -> Array[WebhookEvent]
+
+    def trigger_samples: (String trigger) -> Array[WebhookEvent]
+
+    def subscribe_trigger: (String trigger, target_url: String) -> CreatedHook
+
+    def unsubscribe_trigger: (String trigger, String id) -> nil
+  end
+
+  class Actions < Resource
+    def run: (String action, Hash[String | Symbol, untyped] body) -> Hash[String, untyped]
   end
 
   class Themes < Resource

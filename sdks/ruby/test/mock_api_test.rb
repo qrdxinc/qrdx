@@ -74,7 +74,10 @@ class MockAPITest < Minitest::Test
                    end
                  end
       examples.each do |example|
-        path = operation.template.gsub(/\{\w+\}/, "x1")
+        path = operation.template.gsub(/\{(\w+)\}/) do
+          parameter = operation.parameters.find { |item| item["in"] == "path" && item["name"] == Regexp.last_match(1) }
+          parameter&.[]("example") || "x1"
+        end
         headers = operation.spec["security"] == [] ? JSON_TYPE : AUTH.merge(JSON_TYPE)
         send_request(operation.verb, path, headers:, body: JSON.generate(example))
         count += 1

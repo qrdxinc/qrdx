@@ -1738,6 +1738,21 @@ export const customDomain = pgTable(
   ]
 );
 
+// A workspace's default look for the age gate's screen on codes that use one
+// of its custom domains (apps/app/lib/age-gate/branding.ts). One row per
+// workspace; no row = the plain scan-page style. Reads tolerate the table not
+// existing yet.
+export const gateBranding = pgTable("gate_branding", {
+  organizationId: text("organization_id")
+    .primaryKey()
+    .references(() => organization.id, { onDelete: "cascade" }),
+  // An https image link
+  logo: text("logo"),
+  // #rrggbb
+  accentColor: text("accent_color"),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
 /** Dynamic QR codes: the printed QR encodes a short link that redirects here. */
 export const qrCode = pgTable(
   "qr_code",
@@ -2688,6 +2703,145 @@ export const readyArtDesign = pgTable(
       table.claimedAt
     ),
     index("ready_art_design_claimed_code_id_idx").on(table.claimedCodeId),
+  ]
+);
+
+export const REPORT_FREQUENCIES = ["weekly", "monthly"] as const;
+export type ReportFrequency = (typeof REPORT_FREQUENCIES)[number];
+export const REPORT_FORMATS = ["pdf", "csv"] as const;
+export type ReportFormat = (typeof REPORT_FORMATS)[number];
+
+/**
+ * A workspace's scheduled scan summary, emailed as PDF and/or CSV.
+ * Missing table: the settings page says reports aren't ready yet.
+ */
+export const scheduledReport = pgTable(
+  "scheduled_report",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    createdBy: text("created_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    frequency: text("frequency", { enum: REPORT_FREQUENCIES }).notNull(),
+    formats: json("formats").$type<ReportFormat[]>().notNull(),
+    memberIds: json("member_ids").$type<string[]>().notNull(),
+    emails: json("emails").$type<string[]>().notNull(),
+    paused: boolean("paused").notNull().default(false),
+    lastSentAt: timestamp("last_sent_at"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    index("scheduled_report_organization_id_idx").on(table.organizationId),
+    index("scheduled_report_paused_frequency_idx").on(
+      table.paused,
+      table.frequency
+    ),
+  ]
+);
+
+/**
+ * A hashed SCIM bearer token for one Enterprise SSO workspace. The token
+ * itself is shown once. Missing table: SCIM stays off.
+ */
+export const scimToken = pgTable(
+  "scim_token",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull().unique(),
+    start: text("start").notNull(),
+    createdBy: text("created_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    lastUsedAt: timestamp("last_used_at"),
+    revokedAt: timestamp("revoked_at"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [index("scim_token_organization_id_idx").on(table.organizationId)]
+);
+
+/** SCIM User resource mapped to a workspace member. */
+export const scimUser = pgTable(
+  "scim_user",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    memberId: text("member_id").references(() => member.id, {
+      onDelete: "set null",
+    }),
+    externalId: text("external_id"),
+    userName: text("user_name").notNull(),
+    displayName: text("display_name"),
+    active: boolean("active").notNull().default(true),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    uniqueIndex("scim_user_org_user_name_unique").on(
+      table.organizationId,
+      table.userName
+    ),
+    index("scim_user_organization_id_idx").on(table.organizationId),
+    index("scim_user_user_id_idx").on(table.userId),
+  ]
+);
+
+/** SCIM Group resource. Membership is stored; QRdx roles stay as they are. */
+export const scimGroup = pgTable(
+  "scim_group",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    displayName: text("display_name").notNull(),
+    externalId: text("external_id"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    uniqueIndex("scim_group_org_display_name_unique").on(
+      table.organizationId,
+      table.displayName
+    ),
+    index("scim_group_organization_id_idx").on(table.organizationId),
+  ]
+);
+
+export const scimGroupMember = pgTable(
+  "scim_group_member",
+  {
+    id: text("id").primaryKey(),
+    groupId: text("group_id")
+      .notNull()
+      .references(() => scimGroup.id, { onDelete: "cascade" }),
+    scimUserId: text("scim_user_id")
+      .notNull()
+      .references(() => scimUser.id, { onDelete: "cascade" }),
+  },
+  (table) => [
+    uniqueIndex("scim_group_member_unique").on(table.groupId, table.scimUserId),
+    index("scim_group_member_group_id_idx").on(table.groupId),
   ]
 );
 

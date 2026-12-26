@@ -11,7 +11,12 @@ import { redis } from "@repo/rate-limit";
  * fails the job.
  */
 
-export const CRON_JOBS = ["webhooks", "integrations", "digest"] as const;
+export const CRON_JOBS = [
+  "webhooks",
+  "integrations",
+  "digest",
+  "reports",
+] as const;
 export type CronJob = (typeof CRON_JOBS)[number];
 
 export interface CronRun {

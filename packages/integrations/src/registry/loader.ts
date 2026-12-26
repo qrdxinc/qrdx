@@ -9,10 +9,12 @@ import { googleSheetsIntegration } from "../integrations/google-sheets/config";
 import { hubspotIntegration } from "../integrations/hubspot/config";
 import { klaviyoIntegration } from "../integrations/klaviyo/config";
 import { mailchimpIntegration } from "../integrations/mailchimp/config";
+import { marketoIntegration } from "../integrations/marketo/config";
 import { notionIntegration } from "../integrations/notion/config";
 import { oneDriveIntegration } from "../integrations/onedrive/config";
 import { pipedriveIntegration } from "../integrations/pipedrive/config";
 import { rebrandlyIntegration } from "../integrations/rebrandly/config";
+import { salesforceIntegration } from "../integrations/salesforce/config";
 import { segmentIntegration } from "../integrations/segment/config";
 import { shopifyIntegration } from "../integrations/shopify/config";
 import { shortIoIntegration } from "../integrations/short-io/config";
@@ -94,6 +96,8 @@ export function registerAllIntegrations(): void {
   registry.register(pipedriveIntegration);
   registry.register(segmentIntegration);
   registry.register(zohoCrmIntegration);
+  registry.register(salesforceIntegration);
+  registry.register(marketoIntegration);
 }
 
 /**
@@ -179,6 +183,10 @@ export const INTEGRATION_ENV_VARS: Record<string, IntegrationEnvVars> = {
   "zoho-crm": {
     clientId: "ZOHO_CLIENT_ID",
     clientSecret: "ZOHO_CLIENT_SECRET",
+  },
+  salesforce: {
+    clientId: "SALESFORCE_CLIENT_ID",
+    clientSecret: "SALESFORCE_CLIENT_SECRET",
   },
 };
 

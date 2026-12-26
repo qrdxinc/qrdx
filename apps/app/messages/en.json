@@ -7156,7 +7156,10 @@
             "keyDisconnect": "Disconnect at any time; delete the key in {name} too if you no longer use it.",
             "oauthStart": "Click {button} to start a secure sign-in with {name}.",
             "oauthApprove": "Approve the access QRdx asks for. Tokens are stored encrypted.",
-            "oauthReturn": "You come back here connected, and you can disconnect at any time."
+            "oauthReturn": "You come back here connected, and you can disconnect at any time.",
+            "marketoCreate": "In Marketo, open Admin → LaunchPoint and create a custom service.",
+            "marketoPaste": "Paste the Munchkin account ID, client ID and client secret here. QRdx checks them with Marketo and stores them encrypted.",
+            "marketoDisconnect": "Disconnect at any time; delete the LaunchPoint service in Marketo too if you no longer use it."
           }
         },
         "responseSinkPanel": {
@@ -7190,6 +7193,10 @@
           "zohoLastNameHelp": "Zoho CRM needs a last name to create a lead. When a response has none, QRdx sends the lead without one first, and only if Zoho CRM can't create it that way uses the first name, or else the part of the email before the @.",
           "addALeadForEveryResponse": "Add a lead for every response",
           "addALeadHelp": "Each response also adds a lead linked to the person, which appears in your Leads Inbox in Pipedrive.",
+          "sendScansForAttribution": "Send scans for attribution",
+          "salesforceScanHelp": "Each scan becomes a completed Salesforce Task with the code, place and device. No visitor identity is sent.",
+          "marketoScanHelp": "Each scan becomes a custom activity on a placeholder lead for that code. Enter the activity type id from Marketo.",
+          "marketoActivityTypeId": "Custom activity type id",
           "on": "On",
           "off": "Off",
           "untitledPage": "Untitled page",
@@ -7290,6 +7297,24 @@
               "two": "Create a version with the read_products scope, release it, then install it on this store.",
               "three": "Paste the store domain and the app's client ID and secret (Dev Dashboard → your app → Settings)."
             }
+          }
+        },
+        "marketoKeyForm": {
+          "openName": "Open {name} docs",
+          "munchkinId": "Munchkin account ID",
+          "clientId": "Client ID",
+          "clientSecret": "Client secret",
+          "checkedWithOneReadCall": "Checked with one read call, then stored encrypted. Never shown again.",
+          "reconnectName": "Reconnect {name}",
+          "connectName": "Connect {name}",
+          "save": "Save",
+          "connect": "Connect",
+          "nameConnected": "{name} connected",
+          "couldntConnect": "Couldn't connect. Try again.",
+          "steps": {
+            "one": "In Marketo, open Admin → LaunchPoint and create a custom service.",
+            "two": "Copy the Munchkin account ID from Admin → Web Services.",
+            "three": "Paste the Munchkin ID, client ID and client secret here."
           }
         },
         "sourcePreview": {
@@ -10660,6 +10685,31 @@
             "tooManyLogos": "The logo library is full.",
             "logoTooLarge": "That logo is too large to store in the Brand Kit."
           }
+        },
+        "reports": {
+          "page": {
+            "title": "Scheduled reports",
+            "description": "Email a weekly or monthly scan summary as PDF, CSV, or both.",
+            "sectionHelp": "Owners and admins create the schedules. Recipients can be workspace members or other email addresses.",
+            "unavailable": "Scheduled reports aren't available until the database schema is updated.",
+            "empty": "No scheduled reports yet.",
+            "weekly": "Weekly",
+            "monthly": "Monthly",
+            "paused": "Paused",
+            "recipients": "recipients",
+            "pause": "Pause",
+            "resume": "Resume",
+            "delete": "Delete",
+            "edit": "Edit",
+            "cancel": "Cancel",
+            "frequency": "Frequency",
+            "members": "Workspace members",
+            "externalEmails": "Other email addresses",
+            "create": "Create report",
+            "save": "Save changes",
+            "saved": "Report saved",
+            "deleted": "Report deleted"
+          }
         }
       },
       "themes": {
@@ -10915,8 +10965,28 @@
           "packageNamesHint": "One per line, such as com.example.app.",
           "fingerprints": "SHA-256 certificate fingerprints",
           "fingerprintsHint": "One per line, from your app signing key (Google Play Console, App integrity). Every package above gets each one.",
+          "appStore": "App Store link",
+          "appStoreHint": "Optional. An iPhone or iPad without your app goes here instead of the code's destination.",
+          "playStore": "Google Play link",
+          "playStoreHint": "Optional. An Android phone without your app goes here instead of the code's destination.",
           "save": "Save app links",
           "saved": "App links saved. Phones pick them up when your app is installed or updated."
+        },
+        "gateBranding": {
+          "title": "Gate screen branding",
+          "description": "The default look of the age gate and notice screen on codes that use your custom domains.",
+          "logo": "Default logo",
+          "logoHint": "Shown when a code’s gate has no logo of its own. Use an https image link or upload one.",
+          "upload": "Upload",
+          "accent": "Button color",
+          "accentHint": "A hex color such as #155dfc. The button label is white, so use a dark enough color.",
+          "pickColor": "Pick a color",
+          "planNeeded": "Your plan no longer includes custom domains. You can remove the branding, but not change it.",
+          "save": "Save",
+          "remove": "Remove",
+          "saved": "Branding saved",
+          "removed": "Branding removed",
+          "failed": "Something went wrong. Please try again."
         }
       },
       "team": {
@@ -11528,7 +11598,8 @@
       "authorizeApp": "Authorize app",
       "dynamicQrCodes": "Dynamic QR codes",
       "clientPortal": "Client portal",
-      "brandKit": "Brand Kit"
+      "brandKit": "Brand Kit",
+      "scheduledReports": "Scheduled reports"
     },
     "publicStats": {
       "qrdxHome": "QRdx home",
@@ -12653,6 +12724,7 @@
       "stripeRestrictedKey": "Paste a restricted key: it starts with rk_live_ or rk_test_.",
       "calcomKey": "Paste a Cal.com API key: it starts with cal_live_ (or cal_ for test keys).",
       "shopifyCredentials": "Paste the app's client ID and secret, or an Admin API access token.",
+      "munchkinMissing": "Enter the Munchkin account ID, like 123-ABC-456.",
       "signedOut": "Sign in to connect an account.",
       "checkDetails": "Check the details and try again.",
       "rateLimited": "Rate limit exceeded. Please try again later.",

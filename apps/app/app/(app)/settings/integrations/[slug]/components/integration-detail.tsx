@@ -506,6 +506,7 @@ export function IntegrationDetail({
         features={features}
         howTo={!isNoAccountIntegration(slug)}
         name={name}
+        slug={slug}
       />
 
       {/* Local dev only: production hides integrations that need setup */}

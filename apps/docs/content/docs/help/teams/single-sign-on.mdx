@@ -159,8 +159,7 @@ If the workspace is no longer on Business, nobody can sign in with SSO, includin
 
 ## What isn't supported
 
-- Automatic provisioning and removal (SCIM). Removing someone from your identity provider doesn't remove them from the workspace. Without [required single sign-on](#require-single-sign-on) it doesn't end their QRdx sessions either; remove them on the **Team** page too (see [Remove someone for good](#remove-someone-for-good)).
-- Roles or groups from your identity provider. Everyone joins with the role under **New members**.
+- Roles from your identity provider. Everyone joins with the role under **New members**. Groups pushed over [SCIM](/docs/help/teams/scim) are stored and don't change those roles.
 - More than one connection, or more than one domain, per workspace.
 - Sign-in started from your identity provider with an OIDC connection (it works with SAML: see [Open QRdx from your identity provider](#open-qrdx-from-your-identity-provider)), SAML single logout, and encrypted assertions.
 - Identity providers that aren't reachable from the internet.
@@ -168,5 +167,6 @@ If the workspace is no longer on Business, nobody can sign in with SSO, includin
 ## Related
 
 - [Require two-step verification](/docs/help/teams/require-two-step-verification)
+- [SCIM provisioning](/docs/help/teams/scim)
 - [Team roles](/docs/help/teams/roles)
 - [Keep your account secure](/docs/help/privacy-and-security/account-security)

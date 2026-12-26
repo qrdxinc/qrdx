@@ -48,6 +48,14 @@ internal static class Calls
                 return null;
             },
             ["getHookSamples"] = async (c, ct) => await c.Hooks.SamplesAsync(HookEvent.ScanCreated, ct),
+            ["getTriggerSamples"] = async (c, ct) => await c.Hooks.TriggerSamplesAsync("new_scan", ct),
+            ["subscribeTrigger"] = async (c, ct) => await c.Hooks.SubscribeTriggerAsync("new_scan", "https://example.com/hooks/qrdx", ct),
+            ["unsubscribeTrigger"] = async (c, ct) =>
+            {
+                await c.Hooks.UnsubscribeTriggerAsync("new_scan", "hook1", ct);
+                return null;
+            },
+            ["runAction"] = async (c, ct) => await c.Actions.RunAsync("create_dynamic_code", new ActionInput { DestinationUrl = "https://example.com/menu", Title = "Spring menu" }, ct),
             ["getProfile"] = async (c, ct) => await c.MeAsync(ct),
             ["listThemes"] = async (c, ct) => await c.Themes.ListAsync(ct),
             ["getTheme"] = async (c, ct) => await c.Themes.GetAsync("theme1", ct),

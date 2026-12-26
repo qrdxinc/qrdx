@@ -1,0 +1,53 @@
+---
+title: Zapier and Make
+description: REST Hook triggers and actions for Zapier and Make, plus the app definition templates in the repository.
+---
+
+Zapier and Make can subscribe to QRdx events and create or update dynamic codes through the REST API. Named trigger URLs sit next to the existing [REST Hooks](/docs/webhooks#zapier-make-and-n8n-rest-hooks).
+
+Authenticate with a workspace [API key](/docs/developers/api-keys): `Authorization: Bearer qrdx_…`. Triggers need the Business plan.
+
+## Triggers
+
+| Trigger | Event |
+| --- | --- |
+| `new_scan` | `scan.created` |
+| `new_form_response` | `form.submitted` |
+| `scan_milestone` | `scan.milestone` |
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `POST` | `/v1/hooks/triggers/{trigger}` | Subscribe. Body: `target_url`. Returns `201` with `id` and `secret` |
+| `GET` | `/v1/hooks/triggers/{trigger}` | Sample payloads (Zapier's perform list) |
+| `DELETE` | `/v1/hooks/triggers/{trigger}/{id}` | Unsubscribe (`204`) |
+
+```bash title="Terminal"
+curl https://api.qrdx.dev/v1/hooks/triggers/new_scan \
+  -H "Authorization: Bearer $QRDX_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"target_url": "https://hooks.zapier.com/hooks/standard/123/abc/"}'
+```
+
+## Actions
+
+| Action | Path |
+| --- | --- |
+| Create a dynamic code | `POST /v1/actions/create_dynamic_code` |
+| Update a dynamic code | `POST /v1/actions/update_dynamic_code` (body includes `id`) |
+| Generate a QR image URL | `POST /v1/actions/generate_qr_image` |
+
+`generate_qr_image` takes `data`, optional `size` (64–1024) and `format` (`png` or `svg`), and returns an image URL on `/api/v1/qr`.
+
+## App definition templates
+
+The repository ships templates, not published marketplace apps:
+
+- `packages/integrations/automation/zapier-app.json`
+- `packages/integrations/automation/make-app.json`
+
+Publishing happens in the vendor portals: create an app in the [Zapier Developer Platform](https://developer.zapier.com/) or the [Make Developer Hub](https://www.make.com/en/help/apps/app-builder), recreate the triggers and actions from those files, and submit for review. Until a listing is live, Catch Hook and Custom webhook still work as the [integrations catalogue](/integrations) describes.
+
+## Related
+
+- [Webhooks](/docs/webhooks)
+- [REST API](/docs/developers/rest-api)

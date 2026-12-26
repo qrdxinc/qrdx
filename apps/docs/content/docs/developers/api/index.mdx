@@ -103,6 +103,17 @@ REST Hooks subscriptions for Zapier, Make and n8n.
 | [Get a hook](/docs/developers/api/get-hook) | `GET /hooks/{id}` | `codes:read` | One hook or endpoint of the workspace, by id. |
 | [Unsubscribe](/docs/developers/api/delete-hook) | `DELETE /hooks/{id}` | `codes:write` | Unsubscribes a hook: events stop at once, and its delivery log is deleted with it. |
 | [Get sample events](/docs/developers/api/get-hook-samples) | `GET /hooks/sample` | `codes:read` | Sample payloads of an event, shaped exactly like real deliveries, as a bare array. |
+| [Get trigger samples](/docs/developers/api/get-trigger-samples) | `GET /hooks/triggers/{trigger}` | `codes:read` | Sample payloads for a named Zapier or Make trigger, as a bare array. |
+| [Subscribe a named trigger](/docs/developers/api/subscribe-trigger) | `POST /hooks/triggers/{trigger}` | `codes:write` | Subscribes a URL to one named Zapier or Make trigger (Business). |
+| [Unsubscribe a named trigger](/docs/developers/api/unsubscribe-trigger) | `DELETE /hooks/triggers/{trigger}/{id}` | `codes:write` | Unsubscribes a named Zapier or Make trigger. |
+
+### Actions
+
+Zapier and Make actions: create or update a dynamic code, or return a QR image URL.
+
+| Endpoint | Request | Scope | What it does |
+| --- | --- | --- | --- |
+| [Run a Zapier or Make action](/docs/developers/api/run-action) | `POST /actions/{action}` | `codes:write` | Runs one Zapier or Make action: create a dynamic code, update one, or return a QR image URL. |
 
 ### Themes
 

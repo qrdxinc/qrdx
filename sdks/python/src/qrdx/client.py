@@ -91,6 +91,7 @@ class Client:
         self.aliases = Aliases(self)
         self.conversions = Conversions(self)
         self.hooks = Hooks(self)
+        self.actions = Actions(self)
         self.themes = Themes(self)
         self.barcodes = Barcodes(self)
         self.community = Community(self)
@@ -404,6 +405,26 @@ class Hooks(_Resource):
     def samples(self, event: HookEvent) -> list[WebhookEvent]:
         """Sample payloads of ``event``, shaped like real deliveries (``GET /hooks/sample``)."""
         return self._send(_api.hook_samples(event))
+
+    def trigger_samples(self, trigger: str) -> list[WebhookEvent]:
+        """Sample payloads for a named Zapier or Make trigger."""
+        return self._send(_api.trigger_samples(trigger))
+
+    def subscribe_trigger(self, trigger: str, target_url: str) -> CreatedHook:
+        """Subscribes ``target_url`` to one named trigger. The ``secret`` is shown only once."""
+        return self._send(_api.subscribe_trigger(trigger, target_url))
+
+    def unsubscribe_trigger(self, trigger: str, hook_id: str) -> None:
+        """Unsubscribes a named trigger."""
+        return self._send(_api.unsubscribe_trigger(trigger, hook_id))
+
+
+class Actions(_Resource):
+    """Zapier and Make actions (``client.actions``)."""
+
+    def run(self, action: str, body: Mapping[str, Any]) -> Any:
+        """Runs one named action (``POST /actions/{action}``)."""
+        return self._send(_api.run_action(action, body))
 
 
 class Themes(_Resource):
