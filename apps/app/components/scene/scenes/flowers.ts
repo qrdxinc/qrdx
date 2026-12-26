@@ -1336,3 +1336,30 @@ export const flowers: SceneDefinition = islandScene(
   2.2,
   "land",
 );
+
+// Generate builds its scenes from this scene's own pieces
+// (components/scene/generated/world-parts.ts). Exported only: nothing
+// here changes how this scene is drawn.
+export {
+  theme,
+  roses,
+  dahlias,
+  tulips,
+  salvias,
+  mixed,
+  gravel,
+  whiteRoses,
+  creamTulips,
+  cosmos,
+  breath,
+  beehive,
+  birdbath,
+  standard,
+  bench,
+  gazebo,
+  gardenRoom,
+  timingPiece,
+  roseRing,
+  walk,
+  NIGHT,
+};

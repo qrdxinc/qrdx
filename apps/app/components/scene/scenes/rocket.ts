@@ -1380,3 +1380,27 @@ export const rocket: SceneDefinition = islandScene(
   2.2,
   "coast",
 );
+
+// Generate builds its scenes from this scene's own pieces
+// (components/scene/generated/world-parts.ts). Exported only: nothing
+// here changes how this scene is drawn.
+export {
+  theme,
+  fuelTank,
+  solarPanels,
+  hut,
+  tanksOrHut,
+  hangar,
+  dishes,
+  domes,
+  pipes,
+  concretePad,
+  open,
+  eyeOf,
+  launchPad,
+  timing,
+  landingPad,
+  apronQuiet,
+  rimOf,
+  slab,
+};

@@ -1817,3 +1817,29 @@ export const pizza: SceneDefinition = islandScene(
   2.2,
   "counter",
 );
+
+// Generate builds its scenes from this scene's own pieces
+// (components/scene/generated/world-parts.ts). Exported only: nothing
+// here changes how this scene is drawn.
+export {
+  theme,
+  pepperoni,
+  olives,
+  basil,
+  sausage,
+  peppers,
+  redOnion,
+  charred,
+  cheese,
+  mushrooms,
+  onions,
+  yellowPepper,
+  mozzarella,
+  oil,
+  eyeFood,
+  oliveLine,
+  rosette,
+  quietCheese,
+  sauceRound,
+  kitchen,
+};
