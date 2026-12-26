@@ -12,6 +12,12 @@ import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
 import {
+  type CentreArea,
+  centreArea,
+  centreDamage,
+  inCentre,
+} from "@/components/scene/scenes/centre-piece";
+import {
   ISLAND_QUIET,
   type IslandData,
   MARGIN,
@@ -35,6 +41,14 @@ import { lightnessOf } from "@/components/scene/scenes/organic-kit";
 // 4. The eyes are landmarks: well above everything near them (a food scene
 //    piles them only a little higher, `eyeRise`), their pale moat and
 //    courtyard bare, their spires in sight from the angled view.
+// 5. A scene with one centre piece (the lighthouse, the windmill) clears a
+//    square in the middle of its code the way a logo's space is cleared
+//    (centre-piece.ts: level H, within the logo budget). Straight down,
+//    rule 2 holds everywhere but that square, and the piece's plan stays
+//    inside it; nothing moving is over the code but its sails, in their
+//    own rectangle. The piece is then the landmark, well above everything
+//    on the code and its quiet zone, its top in sight from the angled
+//    view; its eyes are low, their moat and courtyard bare.
 
 beforeAll(() => {
   // Some kits paint on canvases; in node a blank canvas will do
@@ -200,12 +214,15 @@ function codeTops(
   dark: readonly (readonly boolean[])[],
   label: string,
   say: (text: string) => void,
+  centre?: CentreArea,
 ): string[] {
   const size = dark.length;
   const half = size / 2;
   const seen: string[] = [];
   for (let y = -ISLAND_QUIET; y < size + ISLAND_QUIET; y++) {
     for (let x = -ISLAND_QUIET; x < size + ISLAND_QUIET; x++) {
+      // The centre piece's square: cleared, as under a logo (rule 5)
+      if (inCentre(centre, y, x)) continue;
       const inCode = x >= 0 && y >= 0 && x < size && y < size;
       const isDark = inCode && dark[y]?.[x] === true;
       for (const sz of SAMPLES) {
@@ -407,6 +424,8 @@ function eyeChecks(
         }
       }
     }
+    // With a centre piece the eyes are low: it is the landmark (rule 5)
+    if (data.centre) continue;
     // Well above everything near
     let top = 0;
     for (let r = eye.r + 2; r <= eye.r + 4; r++) {
@@ -481,6 +500,54 @@ function eyeChecks(
   }
 }
 
+/**
+ * The centre piece (rule 5): well above everything on the code and its
+ * quiet zone outside its square, its top in sight from the angled camera.
+ */
+function centreChecks(
+  down: Down,
+  tris: readonly Tri[],
+  data: IslandData,
+  size: number,
+  say: (text: string) => void,
+) {
+  const area = data.centre;
+  if (!area) return;
+  const half = size / 2;
+  const x = area.c + area.size / 2 - half;
+  const z = area.r + area.size / 2 - half;
+  const top = down(x, z)?.height ?? 0;
+  let near = 0;
+  for (let r = -ISLAND_QUIET; r < size + ISLAND_QUIET; r++) {
+    for (let c = -ISLAND_QUIET; c < size + ISLAND_QUIET; c++) {
+      if (inCentre(area, r, c)) continue;
+      for (const s of [0.1, 0.5, 0.9]) {
+        near = Math.max(near, down(c - half + s, r - half + s)?.height ?? 0);
+      }
+    }
+  }
+  if (top - near < 2.5) {
+    say(
+      `the centre piece tops ${top.toFixed(2)}, only ${(top - near).toFixed(2)} over the code`,
+    );
+  }
+  const toCamera = new THREE.Vector3(0, 0, 1).applyEuler(
+    new THREE.Euler(
+      (-ISLAND_VIEW.pitch[0] * Math.PI) / 180,
+      (ISLAND_VIEW.yaw[0] * Math.PI) / 180,
+      0,
+      "YXZ",
+    ),
+  );
+  const by = blocked(tris, new THREE.Vector3(x, top + 0.01, z), toCamera, {
+    x0: area.c - half,
+    x1: area.c - half + area.size,
+    z0: area.r - half,
+    z1: area.r - half + area.size,
+  });
+  if (by) say(`the centre piece's top hidden by ${by}`);
+}
+
 function build(id: (typeof ISLAND_IDS)[number], link: string, motion: boolean) {
   const scene = SCENES[id];
   const { dark, size } = getSceneMatrix(link);
@@ -514,6 +581,27 @@ describe("islands: the kit's margins", () => {
     expect(ISLAND_IDS).toEqual(
       expect.arrayContaining(["castle", "pizza", "diwali", "cake", "chai"]),
     );
+  });
+});
+
+describe("islands: the centre piece's square", () => {
+  it("is centred, odd and within the logo budget at level H", () => {
+    // The budget a logo gets (qrdx/core logo-budget.ts): 60% of each block's repair
+    const budgets: Record<number, number> = { 29: 6, 57: 8 };
+    for (const link of LINKS) {
+      const { size } = getSceneMatrix(link);
+      const area = centreArea(size, ISLAND_QUIET);
+      expect(area, link).not.toBeNull();
+      if (!area) continue;
+      expect(area.size % 2).toBe(1);
+      expect(area.r).toBe((size - area.size) / 2);
+      expect(area.c).toBe(area.r);
+      expect(Math.max(...centreDamage(size, area.size))).toBeLessThanOrEqual(
+        budgets[size] as number,
+      );
+    }
+    expect(centreArea(29, ISLAND_QUIET)?.size).toBe(7);
+    expect(centreArea(57, ISLAND_QUIET)?.size).toBe(13);
   });
 });
 
@@ -568,6 +656,7 @@ describe("islands: the turn is the camera's, and from above the island is the co
             dark,
             `${time}s`,
             say,
+            data.centre,
           ).join();
           seen0 ??= seen;
           if (seen !== seen0) say(`at ${time}s straight down differs`);
@@ -582,12 +671,14 @@ describe("islands: the turn is the camera's, and from above the island is the co
               dark,
               `${colour} ${light}`,
               say,
+              data.centre,
             );
           }
         }
         // The eyes
         const tris = trianglesOf(group);
         eyeChecks(topCaster(tris, reach), tris, data, size, say);
+        centreChecks(topCaster(tris, reach), tris, data, size, say);
         expect(problems).toEqual([]);
         // Long builds and many rays: slow on a loaded machine
       }, 240_000);
@@ -609,10 +700,14 @@ const SETTING_IDS = ISLAND_IDS.filter(
 describe("islands: settings", () => {
   it("has the settings, and pizza and Diwali stand in them", () => {
     expect(Object.keys(ISLAND_SETTINGS).sort()).toEqual([
+      "city",
+      "coast",
       "counter",
       "land",
+      "sea",
       "sky",
       "town",
+      "valley",
     ]);
     expect(SCENES.castle.island?.setting ?? "sky").toBe("sky");
     expect(SCENES.pizza.island?.setting).toBe("counter");
@@ -620,6 +715,10 @@ describe("islands: settings", () => {
     expect(SCENES.cake.island?.setting).toBe("counter");
     expect(SCENES.chai.island?.setting).toBe("counter");
     expect(SCENES.flowers.island?.setting).toBe("land");
+    expect(SCENES.village.island?.setting).toBe("valley");
+    expect(SCENES.lighthouse.island?.setting).toBe("sea");
+    expect(SCENES.bengaluru.island?.setting).toBe("city");
+    expect(SCENES.rocket.island?.setting).toBe("coast");
   });
 
   it("lights every setting faced as the sky island is lit faced", () => {
@@ -676,6 +775,7 @@ describe("islands: settings", () => {
                   dark,
                   `t ${turn}, ${key}`,
                   say,
+                  data.centre,
                 ).join();
                 const before = seen.get(key);
                 if (before !== undefined && before !== tops) {

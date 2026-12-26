@@ -1,8 +1,16 @@
 import type { Object3D } from "three";
 import type { Block, BlockLimits } from "../partition";
 
-/** Where a sky-island scene stands: floating, on a counter, in a town, or in open country. */
-export type IslandSetting = "sky" | "counter" | "town" | "land";
+/** Where a sky-island scene stands: floating, on a counter, in a town, in open country, in a valley, in the sea, in a city, or on a coast. */
+export type IslandSetting =
+  | "sky"
+  | "counter"
+  | "town"
+  | "land"
+  | "valley"
+  | "sea"
+  | "city"
+  | "coast";
 
 /** What a scene builder gets: the parts to draw and the code's size. */
 export interface BuildContext {
@@ -119,8 +127,11 @@ export interface SceneDefinition {
      * floats it over a sea of clouds (the default; the castle), `"counter"`
      * sets it on a board on a real-size counter in a warm room (pizza), and
      * `"town"` puts it on the ground as a square in a town that goes on in
-     * every direction under an evening sky (Diwali). The stage draws the
-     * setting's sky, haze and light; the kit draws its ground.
+     * every direction under an evening sky (Diwali); `"land"` stands it in
+     * open country (the flowers), `"valley"` in open country seen from
+     * lower and further out (the village) and `"sea"` at sea level in the
+     * open sea (the lighthouse). The stage draws the setting's sky,
+     * haze and light; the kit draws its ground.
      */
     setting?: IslandSetting;
     /** A full turn in seconds */

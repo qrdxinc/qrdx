@@ -5,7 +5,6 @@ import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import { SCENES } from "@/components/scene/scenes";
-import { bengaluruSubject } from "@/components/scene/scenes/bengaluru";
 import { delhiSubject } from "@/components/scene/scenes/delhi";
 import { jaipurSubject } from "@/components/scene/scenes/jaipur";
 import { londonSubject } from "@/components/scene/scenes/london";
@@ -26,7 +25,6 @@ beforeAll(() => {
 });
 
 const SUBJECTS: PixelSubject[] = [
-  bengaluruSubject,
   delhiSubject,
   mumbaiSubject,
   jaipurSubject,

@@ -4868,7 +4868,7 @@
     "status": "machine"
   },
   "qrScenes.scenes.village.line": {
-    "source": "24d607b3add8",
+    "source": "69e32e058f9b",
     "status": "machine"
   },
   "qrScenes.scenes.cake.name": {
@@ -4888,11 +4888,11 @@
     "status": "machine"
   },
   "qrScenes.scenes.lighthouse.name": {
-    "source": "3d83fdfd947b",
+    "source": "68bd571fcc5b",
     "status": "machine"
   },
   "qrScenes.scenes.lighthouse.line": {
-    "source": "3d4f736ec08c",
+    "source": "3fff267e6081",
     "status": "machine"
   },
   "qrScenes.scenes.samosa.name": {
@@ -4924,7 +4924,7 @@
     "status": "machine"
   },
   "qrScenes.scenes.bengaluru.line": {
-    "source": "aa08dbf825b8",
+    "source": "059dc084d7b8",
     "status": "machine"
   },
   "qrScenes.scenes.backwaters.name": {
@@ -5260,7 +5260,7 @@
     "status": "machine"
   },
   "qrScenes.scenes.rocket.line": {
-    "source": "4fc97b16580b",
+    "source": "199d4b6ab725",
     "status": "machine"
   },
   "qrScenes.scenes.treasure-island.name": {
@@ -5557,18 +5557,6 @@
   },
   "qrScenes.editor.colours.bengaluru.jacaranda": {
     "source": "cebf6c40a684",
-    "status": "machine"
-  },
-  "qrScenes.editor.colours.bengaluru.tabebuia": {
-    "source": "50f7498d2da7",
-    "status": "machine"
-  },
-  "qrScenes.editor.colours.bengaluru.lake": {
-    "source": "520827939415",
-    "status": "machine"
-  },
-  "qrScenes.editor.colours.bengaluru.dusk": {
-    "source": "abd7160c1f46",
     "status": "machine"
   },
   "qrScenes.editor.colours.backwaters.monsoon": {
