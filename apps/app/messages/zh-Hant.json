@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} 年繳",
       "winter30Badge": "{code} · 首期折扣 {percent, number}%",
       "winter30Note": "僅限首個計費週期，優惠至 2026 年 12 月 31 日止。",
-      "note": "結帳將在 Polar 進行，可能另加當地稅費。隨時可取消。",
+      "note": "結帳時可能會加收當地稅金。可隨時取消。",
       "switchTo": "切換至 {plan}",
       "openPortal": "開啟管理入口",
       "failed": "結帳頁面未能開啟，請稍後再試。",
@@ -262,9 +262,9 @@
         "failed": "結帳頁面未能開啟。請稍後再試一次。"
       },
       "intent": {
-        "codeCreated": "您的免費版帳號已建立 {used, number} 個動態 QR 碼，上限為 {limit, number} 個。可免費試用 Pro 14 天，無需信用卡。",
-        "pagePublished": "您的頁面已上線。免費版包含 1 個託管頁面。可免費試用 Pro 14 天，無需信用卡，即可使用無限數量的頁面。",
-        "nearLimit": "您的免費版帳號即將達到使用上限。可免費試用 Pro 14 天，無需信用卡。"
+        "codeCreated": "您的免費版帳號已建立 {used, number} 個動態 QR 碼，上限為 {limit, number} 個。Pro 可讓您無限建立。",
+        "pagePublished": "您的頁面已上線。免費版帳號包含 {pages, plural, other {# 個託管頁面}}。Pro 可讓您無限建立。",
+        "nearLimit": "您的免費版帳號即將達到上限。Pro 可解除此限制。"
       },
       "preview": {
         "note": "無需信用卡，試用結束時也不會扣款。若之後繼續使用 Pro，費用為每月 {month} 或每年 {year}。",
@@ -2675,7 +2675,13 @@
       "resultSummary": "QR 可見度 {visibility, number}・創意度 {creativity, number}・{width, number, ::group-off} px{failed, plural, =0 {} one {・# 個變化版本失敗，未使用點數} other {・# 個變化版本失敗，未使用點數}}。每張圖片使用 1 點 AI 藝術點數；列印尺寸的下載免費。",
       "idleExample": "範例",
       "idleScans": "掃描",
-      "idleLabel": "範例：這個頁面的一般 QR 碼變成了仍可掃描的 AI 藝術圖。"
+      "idleLabel": "範例：這個頁面的一般 QR 碼變成了仍可掃描的 AI 藝術圖。",
+      "afterDownload": {
+        "staticNote": "這張圖片是靜態的：分享後，其連結就無法再變更。若想日後能編輯，可將同一連結繪製成動態 QR 碼；新圖片會使用 1 點額度。",
+        "makeDynamic": "改為動態 QR 碼",
+        "pro": "Pro 每月可製作 {count, number} 張 AI 藝術圖片，並提供無限制的動態 QR 碼。",
+        "dismiss": "關閉"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "連結或文字",
@@ -2722,7 +2728,8 @@
       "clearerCode": "更清晰的 QR 碼",
       "followsYourPrompt": "貼近您的提示詞",
       "interpretsFreely": "自由發揮",
-      "generateVariations": "{count, plural, one {生成 QR 藝術圖} other {生成 # 種變化}}"
+      "generateVariations": "{count, plural, one {生成 QR 藝術圖} other {生成 # 種變化}}",
+      "proAllowance": "Pro 每月可製作 {count, number} 張圖片，升級後立即生效。"
     },
     "artModes": {
       "mode": "模式",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "透明背景",
         "makeManyFromACsv": "以此樣式從 CSV 批次製作",
         "openPrintStudio": "Print Studio（桌卡、海報與標籤）",
-        "nudgeDynamic": "下載免費，且不含浮水印。免費帳號可儲存這個設計，並將它轉為可編輯、可追蹤的動態 QR 碼。免費版包含 {dynamic, number} 個動態 QR 碼、{pages, plural, one {# 個託管頁面} other {# 個託管頁面}}，以及不限數量的靜態 QR 碼。",
-        "nudgeDynamicCta": "儲存並追蹤掃描",
-        "nudgeSave": "下載免費，且不含浮水印。免費帳號可在所有裝置上保存這個設計。免費版包含 {dynamic, number} 個動態 QR 碼、{pages, plural, one {# 個託管頁面} other {# 個託管頁面}}，以及不限數量的靜態 QR 碼。",
-        "nudgeSaveCta": "儲存設計",
+        "afterDownload": {
+          "dynamicTitle": "讓這個 QR 碼在列印後仍可編輯",
+          "dynamicBody": "建立免費帳號，即可將此設計轉為動態 QR 碼。印刷之後，你仍可更改它指向的位置，並依國家、城市和裝置查看掃描數據。免費版包含 {dynamic, plural, one {# 個動態 QR 碼} other {# 個動態 QR 碼}}。",
+          "dynamicCta": "設為可編輯",
+          "saveTitle": "將此設計儲存到你的帳號",
+          "saveBody": "建立免費帳號，即可保留這個設計，並在任何裝置上開啟。免費版包含無限個靜態 QR 碼和 {dynamic, plural, one {# 個動態 QR 碼} other {# 個動態 QR 碼}}。",
+          "saveCta": "儲存設計",
+          "notNow": "暫時不要"
+        },
         "scannedFromAbout": "可從約此距離掃描",
         "setsTheCodeWidthBelow": "設定下方的 QR 碼寬度。",
         "codeWidth": "QR 碼寬度",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "成品尺寸 {width} × {height}",
         "finishedSizeOnPage": "成品尺寸 {width} × {height}（頁面 {pageWidth} × {pageHeight}）",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "QR 碼的 3D 圖片，或可用 3D 列印機列印的模型。",
@@ -2919,34 +2959,6 @@
           "previewPrint": "3D 列印模型的正面視圖",
           "pictureFormat": "3D 圖片 · {file}",
           "totalHeight": "高度"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "更清晰的 QR 碼",
         "followsYourPrompt": "貼近你的提示詞",
         "interpretsFreely": "自由詮釋",
-        "generateVariations": "{count, plural, one {生成 QR 藝術圖} other {生成 # 種變化}}"
+        "generateVariations": "{count, plural, one {生成 QR 藝術圖} other {生成 # 種變化}}",
+        "proAllowance": "Pro 自升級當下起，每月可生成 {count, number} 張圖片。"
       },
       "artCanvas": {
         "downloadPng": "下載 PNG",
@@ -10258,7 +10271,6 @@
           "fullHistory": "回顧每一次掃描，而不只是過去{months, plural, one {1 個月} other { # 個月}}",
           "price": "Pro 每月 {month} 或每年 {year}。",
           "priceSale": "Pro 首期使用 WINTER30 優惠，月繳 {saleMonth} 或年繳 {saleYear}（之後月繳 {month} 或年繳 {year}）。",
-          "upgradeToPro": "升級至 Pro",
           "seePro": "了解 Pro",
           "hide": "隱藏",
           "invite": "或者<link>邀請朋友</link>：朋友建立第一個動態 QR 碼後，你們雙方都能多獲得 {count, number} 個。"
@@ -10952,7 +10964,7 @@
       "activeBody": "你的 {plan} 方案已啟用。",
       "trialTitle": "你的 {plan} 試用已開始",
       "processingTitle": "付款處理中",
-      "processingBody": "Polar 確認付款後，你的方案就會啟用，通常不到一分鐘。本頁面會自動重新檢查約一分鐘。",
+      "processingBody": "付款確認後，您的方案會立即啟用，通常不到 1 分鐘。本頁面會自動重新檢查，約持續 1 分鐘。",
       "checksStopped": "這次花的時間比平常久，本頁面也已停止自動檢查。請過幾分鐘後重新載入。若之後方案仍未變更，請寫信至 <mail>{email}</mail>。",
       "reload": "重新載入",
       "checkNow": "立即檢查",

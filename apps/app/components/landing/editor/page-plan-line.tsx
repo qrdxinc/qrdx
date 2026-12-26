@@ -4,6 +4,7 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { useTranslations } from "next-intl";
 import { createContext, type ReactNode, useContext } from "react";
 import { IntentProOffer } from "@/components/billing/intent-pro-offer";
+import { FREE_HOSTED_PAGES } from "@/lib/free-plan-limits";
 import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 
 // The page editor's plain Free/Pro line (lib/landing/plan-line.ts), shown
@@ -69,7 +70,7 @@ export function PagePlanNote({ variant }: { variant: "upload" | "published" }) {
         </Button>
       </p>
       <IntentProOffer
-        body={intent("pagePublished")}
+        body={intent("pagePublished", { pages: FREE_HOSTED_PAGES })}
         source="page_published"
         wanted
       />

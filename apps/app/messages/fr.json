@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} annuel",
       "winter30Badge": "{code} · {percent, number} % de réduction sur le premier cycle",
       "winter30Note": "Premier cycle de facturation uniquement, jusqu’au 31 décembre 2026.",
-      "note": "Le paiement se fait sur Polar ; des taxes locales peuvent s’ajouter. Résiliation à tout moment.",
+      "note": "Des taxes locales peuvent s’ajouter lors du paiement. Résiliation à tout moment.",
       "switchTo": "Passer à {plan}",
       "openPortal": "Ouvrir le portail",
       "failed": "Le paiement ne s’est pas ouvert. Réessayez dans un instant.",
@@ -262,9 +262,9 @@
         "failed": "Le paiement ne s’est pas ouvert. Réessayez dans un instant."
       },
       "intent": {
-        "codeCreated": "Vous avez créé {used, number} QR codes dynamiques sur {limit, number} avec votre compte Gratuit. Essayez Pro gratuitement pendant 14 jours, sans carte bancaire.",
-        "pagePublished": "Votre page est en ligne. Un compte Gratuit inclut 1 page hébergée. Essayez Pro gratuitement pendant 14 jours, sans carte bancaire, pour avoir des pages illimitées.",
-        "nearLimit": "Vous approchez d’une limite de votre compte Gratuit. Essayez Pro gratuitement pendant 14 jours, sans carte bancaire."
+        "codeCreated": "Vous avez créé {used, number} codes dynamiques sur {limit, number} avec votre compte Gratuit. Avec Pro, ils sont illimités.",
+        "pagePublished": "Votre page est en ligne. Un compte Gratuit inclut {pages, plural, one {# page hébergée} other {# pages hébergées}}. Avec Pro, elles sont illimitées.",
+        "nearLimit": "Vous approchez d’une limite de votre compte Gratuit. Pro la supprime."
       },
       "preview": {
         "note": "Aucune carte bancaire requise, et rien n’est facturé à la fin de l’essai. Si vous restez sur Pro ensuite, le tarif est de {month} par mois ou {year} par an.",
@@ -2675,7 +2675,13 @@
       "resultSummary": "Visibilité du QR {visibility, number} · Créativité {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # variation a échoué et n’a utilisé aucun crédit} other { · # variations ont échoué et n’ont utilisé aucun crédit}}. Chaque image utilise 1 crédit d’art IA ; le téléchargement en taille d’impression est gratuit.",
       "idleExample": "Exemple",
       "idleScans": "Scans",
-      "idleLabel": "Un exemple : le QR code simple de cette page devient une illustration IA qui se scanne toujours."
+      "idleLabel": "Un exemple : le QR code simple de cette page devient une illustration IA qui se scanne toujours.",
+      "afterDownload": {
+        "staticNote": "Cette image est statique : son lien ne peut plus changer une fois partagée. Créez le même lien sous forme de QR code dynamique pour le modifier plus tard ; la nouvelle image utilise 1 crédit.",
+        "makeDynamic": "Le rendre dynamique",
+        "pro": "Pro permet de créer {count, number} images d’art IA par mois, avec des QR codes dynamiques illimités.",
+        "dismiss": "Ignorer"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "Lien ou texte",
@@ -2722,7 +2728,8 @@
       "clearerCode": "Code plus lisible",
       "followsYourPrompt": "Suit votre prompt",
       "interpretsFreely": "Interprète librement",
-      "generateVariations": "{count, plural, one {Générer le QR art} other {Générer # variations}}"
+      "generateVariations": "{count, plural, one {Générer le QR art} other {Générer # variations}}",
+      "proAllowance": "Pro permet de créer {count, number} images par mois, dès que vous passez à l’offre supérieure."
     },
     "artModes": {
       "mode": "Mode",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "Fond transparent",
         "makeManyFromACsv": "En créer plusieurs à partir d’un CSV avec ce style",
         "openPrintStudio": "Print Studio (chevalets, affiches et étiquettes)",
-        "nudgeDynamic": "Votre téléchargement est gratuit, sans filigrane. Un compte gratuit permet d’enregistrer ce design et de le transformer en QR code dynamique que vous pouvez modifier et suivre. L’offre Gratuit comprend {dynamic, number} QR codes dynamiques, {pages, plural, one {# page hébergée} other {# pages hébergées}} et des QR codes statiques illimités.",
-        "nudgeDynamicCta": "Enregistrer et suivre les scans",
-        "nudgeSave": "Votre téléchargement est gratuit, sans filigrane. Un compte gratuit enregistre ce design sur tous vos appareils. L’offre Gratuit comprend {dynamic, number} QR codes dynamiques, {pages, plural, one {# page hébergée} other {# pages hébergées}} et des QR codes statiques illimités.",
-        "nudgeSaveCta": "Enregistrer",
+        "afterDownload": {
+          "dynamicTitle": "Rendre ce code modifiable après impression",
+          "dynamicBody": "Créez un compte gratuit pour transformer ce design en code dynamique. Vous pourrez changer sa destination après l’impression et consulter les scans par pays, ville et appareil. Le plan Gratuit inclut {dynamic, plural, one {# QR code dynamique} other {# QR codes dynamiques}}.",
+          "dynamicCta": "Le rendre modifiable",
+          "saveTitle": "Enregistrer ce design dans votre compte",
+          "saveBody": "Créez un compte gratuit pour conserver ce design et l’ouvrir sur n’importe quel appareil. Le plan Gratuit inclut des QR codes statiques illimités et {dynamic, plural, one {# QR code dynamique} other {# QR codes dynamiques}}.",
+          "saveCta": "Enregistrer le design",
+          "notNow": "Plus tard"
+        },
         "scannedFromAbout": "Scannable à environ",
         "setsTheCodeWidthBelow": "Définit la largeur du code ci-dessous.",
         "codeWidth": "Largeur du code",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "Taille finale : {width} × {height}",
         "finishedSizeOnPage": "Taille finale : {width} × {height} (page {pageWidth} × {pageHeight})",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "Une image 3D du code, ou un modèle à imprimer sur une imprimante 3D.",
@@ -2919,34 +2959,6 @@
           "previewPrint": "Le modèle 3D à imprimer, vu de face",
           "pictureFormat": "Image 3D · {file}",
           "totalHeight": "Hauteur"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "Code plus net",
         "followsYourPrompt": "Fidèle à votre prompt",
         "interpretsFreely": "Interprétation libre",
-        "generateVariations": "{count, plural, one {Générer un QR art} other {Générer # variations}}"
+        "generateVariations": "{count, plural, one {Générer un QR art} other {Générer # variations}}",
+        "proAllowance": "Pro permet de générer {count, number} images par mois, dès le passage à ce plan."
       },
       "artCanvas": {
         "downloadPng": "Télécharger le PNG",
@@ -10258,7 +10271,6 @@
           "fullHistory": "Revoyez tous les scans, pas seulement ceux {months, plural, one {du dernier mois} other {des # derniers mois}}",
           "price": "Pro coûte {month} par mois ou {year} par an.",
           "priceSale": "Pro coûte {saleMonth} par mois ou {saleYear} par an pour le premier cycle avec WINTER30 (puis {month} par mois ou {year} par an).",
-          "upgradeToPro": "Passer à Pro",
           "seePro": "Voir Pro",
           "hide": "Masquer",
           "invite": "Ou <link>invitez un ami</link> : quand il crée son premier QR code dynamique, vous en recevez tous les deux {count, number} de plus."
@@ -10952,7 +10964,7 @@
       "activeBody": "Votre offre {plan} est active.",
       "trialTitle": "Votre essai {plan} a commencé",
       "processingTitle": "Paiement en cours",
-      "processingBody": "Votre offre s’active dès que Polar confirme le paiement, généralement en moins d’une minute. Cette page s’actualise d’elle-même pendant environ une minute.",
+      "processingBody": "Votre offre s’active dès que le paiement est confirmé, généralement en moins d’une minute. Cette page vérifie à nouveau automatiquement pendant environ une minute.",
       "checksStopped": "Cela prend plus de temps que d’habitude et cette page a cessé de vérifier d’elle-même. Rechargez-la dans quelques minutes. Si votre offre n’a toujours pas changé, écrivez à <mail>{email}</mail>.",
       "reload": "Recharger",
       "checkNow": "Vérifier",

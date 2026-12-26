@@ -30,7 +30,12 @@ import {
 import { SeeItOnButton } from "@/components/mockups/see-it-on";
 import { artMockupCode } from "@/lib/mockups/codes";
 import type { AIArtRun } from "./ai-art-run";
-import { type AIArtVariant, ART_QR_VISIBILITY } from "./config";
+import { ArtDownloadOffer } from "./art-download-offer";
+import {
+  type AIArtCredits,
+  type AIArtVariant,
+  ART_QR_VISIBILITY,
+} from "./config";
 import {
   checkScannable,
   downloadImage,
@@ -56,6 +61,10 @@ interface AIArtResultPanelProps {
    * in the studio (the page's idle example); the plain message after that.
    */
   idle?: ReactNode;
+  /** The account's images this month: Free is offered Pro after a download */
+  credits: AIArtCredits | null;
+  /** The style preset `result` was painted in, when it was one */
+  style: string | null;
 }
 
 /** Controls whose use means the visitor has taken the studio over. */
@@ -70,6 +79,8 @@ export function AIArtResultPanel({
   onRetryClearer,
   onLockSeed,
   idle,
+  credits,
+  style,
 }: AIArtResultPanelProps) {
   const t = useTranslations("aiArt.aiArtResult");
   const square = useRef<HTMLDivElement>(null);
@@ -101,6 +112,8 @@ export function AIArtResultPanel({
   const tp = useTranslations("editor.art.artPrint");
   const [checks, setChecks] = useState<(ScanCheckResult | undefined)[]>([]);
   const [selected, setSelected] = useState(0);
+  // The run whose image was downloaded: the offer goes with it.
+  const [downloaded, setDownloaded] = useState<AIArtRun | null>(null);
   const print = useArtPrint("ai_art");
   const artView = useArtView();
   const best = pickBestScannable(checks);
@@ -140,10 +153,13 @@ export function AIArtResultPanel({
     if (!variant) return;
     downloadImage(variant.imageUrl, `qrdx-ai-art-${variant.seed}`);
     track("qr_downloaded", { format: "ai-art", source: "ai_art" });
+    setDownloaded(result);
   };
 
   const handlePrintPack = () => {
-    if (variant && result) void print.download("pack", result, variant);
+    if (!(variant && result)) return;
+    void print.download("pack", result, variant);
+    setDownloaded(result);
   };
   const viewing = Boolean(result && variant && !isGenerating);
 
@@ -285,6 +301,14 @@ export function AIArtResultPanel({
               </Button>
             )}
           </div>
+
+          {downloaded === result && (
+            <ArtDownloadOffer
+              credits={credits}
+              style={style}
+              text={result.text}
+            />
+          )}
 
           <p className="text-muted-foreground text-xs">
             {t("resultSummary", {

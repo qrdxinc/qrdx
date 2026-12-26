@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} tahunan",
       "winter30Badge": "{code} · diskaun {percent, number}% untuk kitaran pertama",
       "winter30Note": "Kitaran pengebilan pertama sahaja, sehingga 31 Disember 2026.",
-      "note": "Pembayaran dibuat di Polar; cukai tempatan mungkin dikenakan. Batalkan pada bila-bila masa.",
+      "note": "Cukai tempatan mungkin dikenakan semasa pembayaran. Batalkan pada bila-bila masa.",
       "switchTo": "Tukar ke {plan}",
       "openPortal": "Buka portal",
       "failed": "Pembayaran tidak dapat dibuka. Cuba lagi sebentar nanti.",
@@ -262,9 +262,9 @@
         "failed": "Pembayaran tidak dibuka. Cuba lagi sebentar nanti."
       },
       "intent": {
-        "codeCreated": "Anda telah membuat {used, number} daripada {limit, number} kod dinamik pada akaun Percuma anda. Cuba Pro percuma selama 14 hari, tanpa kad.",
-        "pagePublished": "Halaman anda sudah disiarkan. Akaun Percuma termasuk 1 halaman dihoskan. Cuba Pro percuma selama 14 hari, tanpa kad, untuk halaman tanpa had.",
-        "nearLimit": "Anda hampir mencapai had pada akaun Percuma anda. Cuba Pro percuma selama 14 hari, tanpa kad."
+        "codeCreated": "Anda telah membuat {used, number} daripada {limit, number} kod dinamik pada akaun Percuma anda. Pro menjadikannya tanpa had.",
+        "pagePublished": "Halaman anda sudah disiarkan. Akaun Percuma termasuk {pages, plural, one {# halaman dihoskan} other {# halaman dihoskan}}. Pro menjadikannya tanpa had.",
+        "nearLimit": "Anda hampir mencapai had pada akaun Percuma anda. Pro menghapuskan had itu."
       },
       "preview": {
         "note": "Tanpa kad, dan tiada caj dikenakan apabila tempoh ini tamat. Jika anda kekal dengan Pro selepas itu, harganya {month} sebulan atau {year} setahun.",
@@ -2675,7 +2675,13 @@
       "resultSummary": "Keterlihatan QR {visibility, number} · Kreativiti {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # variasi gagal dan tidak menggunakan kredit} other { · # variasi gagal dan tidak menggunakan kredit}}. Setiap imej menggunakan 1 kredit seni AI; muat turun saiz cetakan adalah percuma.",
       "idleExample": "Contoh",
       "idleScans": "Imbasan",
-      "idleLabel": "Contoh: kod QR biasa untuk halaman ini menjadi seni AI yang masih boleh diimbas."
+      "idleLabel": "Contoh: kod QR biasa untuk halaman ini menjadi seni AI yang masih boleh diimbas.",
+      "afterDownload": {
+        "staticNote": "Imej ini statik: pautannya tidak boleh diubah selepas anda berkongsinya. Lukis pautan yang sama sebagai kod dinamik untuk mengeditnya kemudian; imej baharu menggunakan 1 kredit.",
+        "makeDynamic": "Jadikan dinamik",
+        "pro": "Pro menghasilkan {count, number} imej seni AI sebulan, serta kod dinamik tanpa had.",
+        "dismiss": "Tutup"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "Pautan atau teks",
@@ -2722,7 +2728,8 @@
       "clearerCode": "Kod lebih jelas",
       "followsYourPrompt": "Ikut prompt anda",
       "interpretsFreely": "Tafsiran bebas",
-      "generateVariations": "{count, plural, one {Jana seni QR} other {Jana # variasi}}"
+      "generateVariations": "{count, plural, one {Jana seni QR} other {Jana # variasi}}",
+      "proAllowance": "Pro menghasilkan {count, number} imej sebulan, sebaik sahaja anda naik taraf."
     },
     "artModes": {
       "mode": "Mod",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "Latar belakang telus",
         "makeManyFromACsv": "Hasilkan banyak kod daripada CSV dengan gaya ini",
         "openPrintStudio": "Print Studio (kad meja, poster & label)",
-        "nudgeDynamic": "Muat turun anda percuma, tanpa tera air. Akaun Percuma boleh menyimpan reka bentuk ini dan menukarnya menjadi kod dinamik yang boleh anda edit dan jejak. Percuma termasuk {dynamic, number} kod QR dinamik, {pages, plural, other {# halaman dihoskan}} dan kod QR statik tanpa had.",
-        "nudgeDynamicCta": "Simpan dan jejak imbasan",
-        "nudgeSave": "Muat turun anda percuma, tanpa tera air. Akaun Percuma menyimpan reka bentuk ini pada setiap peranti. Percuma termasuk {dynamic, number} kod QR dinamik, {pages, plural, other {# halaman dihoskan}} dan kod QR statik tanpa had.",
-        "nudgeSaveCta": "Simpan reka bentuk",
+        "afterDownload": {
+          "dynamicTitle": "Jadikan kod ini boleh diedit selepas dicetak",
+          "dynamicBody": "Cipta akaun percuma untuk menukar reka bentuk ini kepada kod dinamik. Anda boleh mengubah destinasinya selepas dicetak, dan melihat imbasan mengikut negara, bandar dan peranti. Percuma termasuk {dynamic, plural, one {# kod QR dinamik} other {# kod QR dinamik}}.",
+          "dynamicCta": "Jadikan boleh diedit",
+          "saveTitle": "Simpan reka bentuk ini ke akaun anda",
+          "saveBody": "Cipta akaun percuma untuk menyimpan reka bentuk ini dan membukanya pada mana-mana peranti. Percuma termasuk kod statik tanpa had dan {dynamic, plural, one {# kod QR dinamik} other {# kod QR dinamik}}.",
+          "saveCta": "Simpan reka bentuk",
+          "notNow": "Bukan sekarang"
+        },
         "scannedFromAbout": "Diimbas dari sekitar",
         "setsTheCodeWidthBelow": "Menetapkan lebar kod di bawah.",
         "codeWidth": "Lebar kod",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "Saiz siap {width} × {height}",
         "finishedSizeOnPage": "Saiz siap {width} × {height} (halaman {pageWidth} × {pageHeight})",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "Gambar 3D bagi kod ini, atau model untuk dicetak pada pencetak 3D.",
@@ -2919,34 +2959,6 @@
           "previewPrint": "Model cetakan 3D, dilihat dari depan",
           "pictureFormat": "Gambar 3D · {file}",
           "totalHeight": "Ketinggian"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "Kod lebih jelas",
         "followsYourPrompt": "Mengikut prompt anda",
         "interpretsFreely": "Tafsiran bebas",
-        "generateVariations": "{count, plural, one {Jana seni QR} other {Jana # variasi}}"
+        "generateVariations": "{count, plural, one {Jana seni QR} other {Jana # variasi}}",
+        "proAllowance": "Pro menjana {count, number} imej sebulan, mulai saat anda naik taraf."
       },
       "artCanvas": {
         "downloadPng": "Muat turun PNG",
@@ -10258,7 +10271,6 @@
           "fullHistory": "Lihat semula setiap imbasan, bukan sahaja {months, plural, other {# bulan}} lepas",
           "price": "Pro berharga {month} sebulan atau {year} setahun.",
           "priceSale": "Pro ialah {saleMonth} sebulan atau {saleYear} setahun untuk kitaran pertama dengan WINTER30 (kemudian {month} sebulan atau {year} setahun).",
-          "upgradeToPro": "Naik taraf ke Pro",
           "seePro": "Lihat Pro",
           "hide": "Sembunyi",
           "invite": "Atau <link>jemput rakan</link>: apabila mereka membuat kod dinamik pertama mereka, anda berdua mendapat {count, number} lagi."
@@ -10952,7 +10964,7 @@
       "activeBody": "Pelan {plan} anda sudah aktif.",
       "trialTitle": "Percubaan {plan} anda telah bermula",
       "processingTitle": "Pembayaran sedang diproses",
-      "processingBody": "Pelan anda akan aktif sebaik sahaja Polar mengesahkan pembayaran, biasanya dalam masa seminit. Halaman ini akan menyemak semula secara automatik selama kira-kira seminit.",
+      "processingBody": "Pelan anda akan diaktifkan sebaik sahaja pembayaran disahkan, biasanya dalam masa seminit. Halaman ini akan menyemak semula dengan sendirinya selama kira-kira seminit.",
       "checksStopped": "Ia mengambil masa lebih lama daripada biasa dan halaman ini telah berhenti menyemak secara automatik. Muat semula halaman ini dalam beberapa minit. Jika pelan anda masih belum berubah selepas itu, hubungi <mail>{email}</mail>.",
       "reload": "Muat semula",
       "checkNow": "Semak sekarang",

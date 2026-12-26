@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-// "Try Pro free" where Free users already are: Home's "Your code is live"
-// card (home_card) and, without the extra dialog, the playground's
-// dynamic-code limit card (inline_limit), each by the same rule as the
-// other places (components/billing/pro-preview-offer.ts). What the button
+// Pro where Free users already are. Home's "Your code is live" card
+// (home_card) opens checkout and offers no preview: the server only starts
+// one at the code limit. The playground's dynamic-code limit card
+// (inline_limit) leads with checkout and offers "Try Pro free" under it, by
+// the same rule as the other places (components/billing/pro-preview-offer.ts). What the button
 // does depends on where it is. Everywhere but the wall (since 13 Dec 2026):
 // Pro's free trial through Polar's checkout, by the call the upgrade
 // buttons make (startCheckout, POST /api/subscription/checkout with
@@ -24,6 +25,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ShellLimits } from "@/components/limits/plan-limits-provider";
 import en from "@/messages/en.json";
 
+vi.hoisted(() => {
+  process.env.NEXT_PUBLIC_QRDX_PRO_MONTHLY_PRODUCT_ID = "prod_pro_month";
+  process.env.NEXT_PUBLIC_QRDX_PRO_YEARLY_PRODUCT_ID = "prod_pro_year";
+});
 const state = vi.hoisted(() => ({
   calls: [] as string[],
   gate: { buttons: true, waiting: false, askOwner: false, canLift: true },
@@ -83,6 +88,11 @@ vi.mock("@/lib/widget-routes/client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/widget-routes/client")>()),
   ...request,
 }));
+vi.mock("@repo/auth/client", () => ({
+  authClient: {
+    useSession: () => ({ data: { user: { id: "u_ana" } }, isPending: false }),
+  },
+}));
 vi.mock("@/components/billing/checkout-buttons", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("@/components/billing/checkout-buttons")
@@ -93,6 +103,7 @@ vi.mock("@/lib/hooks/use-subscription", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/hooks/use-subscription")>()),
   useSubscription: () => ({
     subscriptionStatus: {
+      plan: "free",
       proPreview: state.proPreview,
       currency: state.currency,
     },
@@ -116,7 +127,7 @@ const { ProPreviewButton } = await import(
 const { PlaygroundLimitCard } = await import(
   "@/components/editor/dynamic-link-toggle"
 );
-const { WallPreviewOffer } = await import("@/components/billing/wall-preview");
+const { WallOffer } = await import("@/components/billing/wall-preview");
 const { BuilderFormBanner } = await import(
   "@/components/code-builder/form-banner"
 );
@@ -150,6 +161,28 @@ const buttons = () =>
   [...container.querySelectorAll("button, a")].map(
     (el) => el.textContent?.trim() ?? "",
   );
+/** The monthly and yearly checkout buttons, whatever they cost today. */
+const checkoutButtons = () =>
+  [...container.querySelectorAll("button")].filter((button) =>
+    button.textContent?.startsWith("Pro · "),
+  );
+/** Every other button and link. */
+const otherButtons = () =>
+  buttons().filter((text) => !text.startsWith("Pro · "));
+
+/** Pressed, the monthly button asked for a paid checkout, without a trial. */
+async function expectPaidCheckout(surface: string) {
+  expect(checkoutButtons()).toHaveLength(2);
+  await act(async () => checkoutButtons()[0]?.click());
+  expect(request.startCheckout).toHaveBeenCalledWith({
+    plan: "pro",
+    interval: "month",
+    surface,
+  });
+  expect(state.visited).toEqual(["https://polar.example/checkout/chk_1"]);
+  expect(state.fetched).toEqual([]);
+}
+
 const offerButton = () =>
   [...container.querySelectorAll("button")].find((button) =>
     button.textContent?.includes(OFFER),
@@ -445,37 +478,20 @@ describe('Home\'s "Your code is live" card', () => {
       </PlanLimitsProvider>,
     );
 
-  it("offers the preview beside See Pro, with the note under the row", async () => {
+  it("opens checkout, and offers no preview", async () => {
     await card({});
-    // Hide sits at the top right, so the row is See Pro and the offer only
-    // (one line on a 390 px phone).
-    expect(buttons()).toEqual(["Hide", "See Pro", OFFER]);
-    expect(
-      [...(offerButton()?.closest(".flex-wrap")?.children ?? [])].map((el) =>
-        el.textContent?.trim(),
-      ),
-    ).toEqual(["See Pro", OFFER]);
-    expect(container.textContent).toContain(PREVIEW_NOTE);
-    expect(container.textContent).toContain("choose which to keep");
-    expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
-      "pro_preview_offer_shown",
-      { source: "home_card", offer: "preview" },
-    );
-    await act(async () => offerButton()?.click());
-    expectPreviewStarted("home_card");
+    expect(otherButtons()).toEqual(["Hide"]);
+    expect(container.textContent).not.toMatch(/no card|try pro free/i);
+    expect(analytics.trackOncePerPageview).not.toHaveBeenCalled();
+    await expectPaidCheckout("home_card");
   });
 
-  it("leaves it out for someone not eligible, or who can't change the plan", async () => {
-    for (const limits of [
-      { proPreview: { eligible: false, endsAt: null } },
-      { proPreview: undefined },
-      { canUpgrade: false },
-    ]) {
-      await card(limits);
-      expect(buttons()).toEqual(["Hide", "See Pro"]);
-      expect(container.textContent).not.toContain(NOTE);
-    }
-    expect(analytics.trackOncePerPageview).not.toHaveBeenCalled();
+  it("links to the plans for someone who can't change this one", async () => {
+    await card({ canUpgrade: false });
+    expect(buttons()).toEqual(["Hide", "See Pro"]);
+    expect(container.querySelector("a")?.getAttribute("href")).toBe(
+      "/pricing?from=home_card",
+    );
   });
 
   it("shows no offer while the card is hidden in this browser", async () => {
@@ -497,10 +513,17 @@ describe("the playground's dynamic-code limit card", () => {
       />,
     );
 
+  it("leads with checkout, as inline_limit", async () => {
+    await limitCard();
+    expect(buttons()[0]).toMatch(/^Pro · /);
+    await expectPaidCheckout("inline_limit");
+  });
+
   it("offers the no-card preview itself, under the buttons, as inline_limit", async () => {
     const started = vi.fn();
     await limitCard(started);
-    expect(buttons()).toEqual(["Upgrade to Pro", "Manage codes", OFFER]);
+    expect(checkoutButtons()).toHaveLength(2);
+    expect(otherButtons()).toEqual(["Manage codes", OFFER]);
     expect(container.textContent).toContain(PREVIEW_NOTE);
     expect(container.textContent).not.toContain("A card is needed");
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
@@ -513,34 +536,28 @@ describe("the playground's dynamic-code limit card", () => {
     expect(started).toHaveBeenCalledTimes(1);
   });
 
-  it("follows the Get Pro dialog's rule", async () => {
-    for (const [name, setup] of [
-      [
-        "not eligible",
-        () => (state.proPreview = { eligible: false, endsAt: null }),
-      ],
-      ["not read yet", () => (state.proPreview = undefined)],
-      [
-        "someone else's workspace",
-        () => (state.gate = { ...state.gate, canLift: false }),
-      ],
-      [
-        "no checkout here",
-        () => (state.gate = { ...state.gate, buttons: false }),
-      ],
-    ] as const) {
-      state.proPreview = { eligible: true, endsAt: null };
-      state.gate = {
-        buttons: true,
-        waiting: false,
-        askOwner: false,
-        canLift: true,
-      };
-      setup();
+  it("no preview for someone not eligible, or whose plan isn't read yet", async () => {
+    for (const preview of [{ eligible: false, endsAt: null }, undefined]) {
+      state.proPreview = preview;
       await limitCard();
-      expect(buttons(), name).toEqual(["Upgrade to Pro", "Manage codes"]);
+      expect(checkoutButtons()).toHaveLength(2);
+      expect(otherButtons()).toEqual(["Manage codes"]);
     }
     expect(analytics.trackOncePerPageview).not.toHaveBeenCalled();
+  });
+
+  it("waits while the right to buy is confirmed", async () => {
+    state.gate = { ...state.gate, waiting: true, canLift: false };
+    await limitCard();
+    expect(checkoutButtons().every((button) => button.disabled)).toBe(true);
+    expect(otherButtons()).toEqual(["Manage codes"]);
+  });
+
+  it("opens the dialog where checkout can't open from here", async () => {
+    // Someone else's workspace, or a deployment that sells no plans.
+    state.gate = { ...state.gate, buttons: false, canLift: false };
+    await limitCard();
+    expect(buttons()).toEqual(["Upgrade to Pro", "Manage codes"]);
   });
 });
 
@@ -559,14 +576,23 @@ describe("the code builder's banner when the code cap stops a save", () => {
         error={error}
         onUpgrade={() => {}}
         unlimitedCodesPlan={unlimitedCodesPlan}
-        wallOffer={<WallPreviewOffer onStarted={onStarted} />}
+        wallOffer={(upgrade) => (
+          <WallOffer onStarted={onStarted} upgrade={upgrade} />
+        )}
       />,
     );
 
-  it("offers the no-card preview under the upgrade, and clears on start", async () => {
+  it("opens checkout from the banner", async () => {
+    await banner();
+    await expectPaidCheckout("inline_limit");
+  });
+
+  it("offers the no-card preview under checkout, and clears on start", async () => {
     const started = vi.fn();
     await banner({ onStarted: started });
-    expect(buttons()).toEqual(["Upgrade to Pro", OFFER]);
+    expect(checkoutButtons()).toHaveLength(2);
+    expect(otherButtons()).toEqual([OFFER]);
+    expect(buttons().at(-1)).toBe(OFFER);
     expect(container.textContent).toContain(PREVIEW_NOTE);
     expect(analytics.trackOncePerPageview).toHaveBeenCalledWith(
       "pro_preview_offer_shown",
@@ -589,12 +615,14 @@ describe("the code builder's banner when the code cap stops a save", () => {
     expect(analytics.trackOncePerPageview).not.toHaveBeenCalled();
   });
 
-  it("not for someone who can't have it", async () => {
+  it("no preview for someone who can't have it", async () => {
     state.proPreview = { eligible: false, endsAt: null };
     await banner();
-    expect(buttons()).toEqual(["Upgrade to Pro"]);
+    expect(checkoutButtons()).toHaveLength(2);
+    expect(otherButtons()).toEqual([]);
+    // Someone else's workspace: the dialog says who can upgrade.
     state.proPreview = { eligible: true, endsAt: null };
-    state.gate = { ...state.gate, canLift: false };
+    state.gate = { ...state.gate, buttons: false, canLift: false };
     await banner();
     expect(buttons()).toEqual(["Upgrade to Pro"]);
   });

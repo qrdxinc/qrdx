@@ -49,17 +49,12 @@ export const CHECKOUT_SURFACES = [
   "pro_preview",
   /** The AI art studio, /ai/art */
   "ai_art_studio",
+  /** After a Free account downloads an image from the AI art studio */
+  "ai_art_download",
   /** The editor's Art tab */
   "art_tab",
   /** Generate on the scenes page (/sekai): its upgrade gate and the Business button when Pro's scenes are used */
   "scenes_generate",
-  // Links that go through /pricing first (?from=<surface>)
-  /** The header's Get Pro button */
-  "header_get_pro",
-  /** The app sidebar's Upgrade row */
-  "sidebar_upgrade",
-  /** The account menu's Upgrade to Pro */
-  "account_menu",
   /** The dashboard home's "your code is live" card */
   "home_card",
   /** After a Free user creates their 2nd or 3rd dynamic code */
@@ -68,6 +63,13 @@ export const CHECKOUT_SURFACES = [
   "page_published",
   /** After a Free user downloads or exports a QR code */
   "post_download",
+  // Links that go through /pricing first (?from=<surface>)
+  /** The header's Get Pro button */
+  "header_get_pro",
+  /** The app sidebar's Upgrade row */
+  "sidebar_upgrade",
+  /** The account menu's Upgrade to Pro */
+  "account_menu",
   /** Scan history past the plan's range (analytics page, a code's analytics) */
   "analytics_locked",
   /** A code option the workspace's plan doesn't include */

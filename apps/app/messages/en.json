@@ -250,7 +250,7 @@
       "yearNoPrice": "{plan} yearly",
       "winter30Badge": "{code} · {percent, number}% off first cycle",
       "winter30Note": "First billing cycle only, through 31 December 2026.",
-      "note": "Checkout is on Polar; local taxes may be added. Cancel anytime.",
+      "note": "Local taxes may be added at checkout. Cancel anytime.",
       "switchTo": "Switch to {plan}",
       "openPortal": "Open portal",
       "failed": "Checkout didn't open. Try again in a moment.",
@@ -273,9 +273,9 @@
         "failed": "Checkout didn't open. Try again in a moment."
       },
       "intent": {
-        "codeCreated": "You've made {used, number} of {limit, number} dynamic codes on your Free account. Try Pro free for 14 days, no card needed.",
-        "pagePublished": "Your page is live. A Free account includes 1 hosted page. Try Pro free for 14 days, no card needed, for unlimited pages.",
-        "nearLimit": "You're close to a limit on your Free account. Try Pro free for 14 days, no card needed."
+        "codeCreated": "You've made {used, number} of {limit, number} dynamic codes on your Free account. Pro makes them unlimited.",
+        "pagePublished": "Your page is live. A Free account includes {pages, plural, one {# hosted page} other {# hosted pages}}. Pro makes them unlimited.",
+        "nearLimit": "You're close to a limit on your Free account. Pro lifts it."
       },
       "preview": {
         "note": "No card needed, and nothing is charged when it ends. If you stay on Pro after that, it's {month} a month or {year} a year.",
@@ -3086,7 +3086,13 @@
       "resultSummary": "QR visibility {visibility, number} · Creativity {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # variation failed and used no credit} other { · # variations failed and used no credit}}. Each image uses 1 AI art credit; the print-size download is free.",
       "idleExample": "Example",
       "idleScans": "Scans",
-      "idleLabel": "An example: the plain QR code for this page becomes AI art that still scans."
+      "idleLabel": "An example: the plain QR code for this page becomes AI art that still scans.",
+      "afterDownload": {
+        "staticNote": "This image is static: its link can't change after you share it. Paint the same link as a dynamic code to edit it later; the new image uses 1 credit.",
+        "makeDynamic": "Make it dynamic",
+        "pro": "Pro makes {count, number} AI art images a month, plus unlimited dynamic codes.",
+        "dismiss": "Dismiss"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "Link or text",
@@ -3133,7 +3139,8 @@
       "clearerCode": "Clearer code",
       "followsYourPrompt": "Follows your prompt",
       "interpretsFreely": "Interprets freely",
-      "generateVariations": "{count, plural, one {Generate QR art} other {Generate # variations}}"
+      "generateVariations": "{count, plural, one {Generate QR art} other {Generate # variations}}",
+      "proAllowance": "Pro makes {count, number} images a month, from the moment you upgrade."
     },
     "artModes": {
       "mode": "Mode",
@@ -3229,10 +3236,15 @@
         "transparentBackground": "Transparent background",
         "makeManyFromACsv": "Make many from a CSV with this style",
         "openPrintStudio": "Print Studio (tents, posters & labels)",
-        "nudgeDynamic": "Your download is free, with no watermark. A free account can save this design and turn it into a dynamic code you can edit and track. Free includes {dynamic, number} dynamic codes, {pages, plural, one {# hosted page} other {# hosted pages}}, and unlimited static codes.",
-        "nudgeDynamicCta": "Save and track scans",
-        "nudgeSave": "Your download is free, with no watermark. A free account saves this design on every device. Free includes {dynamic, number} dynamic codes, {pages, plural, one {# hosted page} other {# hosted pages}}, and unlimited static codes.",
-        "nudgeSaveCta": "Save design",
+        "afterDownload": {
+          "dynamicTitle": "Make this code editable after print",
+          "dynamicBody": "Create a free account to turn this design into a dynamic code. You can change where it points after it's printed, and see scans by country, city and device. Free includes {dynamic, plural, one {# dynamic code} other {# dynamic codes}}.",
+          "dynamicCta": "Make it editable",
+          "saveTitle": "Save this design to your account",
+          "saveBody": "Create a free account to keep this design and open it on any device. Free includes unlimited static codes and {dynamic, plural, one {# dynamic code} other {# dynamic codes}}.",
+          "saveCta": "Save design",
+          "notNow": "Not now"
+        },
         "scannedFromAbout": "Scanned from about",
         "setsTheCodeWidthBelow": "Sets the code width below.",
         "codeWidth": "Code width",
@@ -3800,7 +3812,8 @@
         "clearerCode": "Clearer code",
         "followsYourPrompt": "Follows your prompt",
         "interpretsFreely": "Interprets freely",
-        "generateVariations": "{count, plural, one {Generate QR art} other {Generate # variations}}"
+        "generateVariations": "{count, plural, one {Generate QR art} other {Generate # variations}}",
+        "proAllowance": "Pro makes {count, number} images a month, from the moment you upgrade."
       },
       "artCanvas": {
         "downloadPng": "Download PNG",
@@ -10817,7 +10830,6 @@
           "fullHistory": "Look back over every scan, not only the last {months, plural, one {month} other {# months}}",
           "price": "Pro is {month} a month or {year} a year.",
           "priceSale": "Pro is {saleMonth} a month or {saleYear} a year for the first cycle with WINTER30 (then {month} a month or {year} a year).",
-          "upgradeToPro": "Upgrade to Pro",
           "seePro": "See Pro",
           "hide": "Hide",
           "invite": "Or <link>invite a friend</link>: when they make their first dynamic code, you both get {count, number} more."
@@ -11531,7 +11543,7 @@
       "activeBody": "Your {plan} plan is active.",
       "trialTitle": "Your {plan} trial has started",
       "processingTitle": "Payment processing",
-      "processingBody": "Your plan switches on as soon as Polar confirms the payment, usually within a minute. This page checks again on its own for about a minute.",
+      "processingBody": "Your plan switches on as soon as the payment is confirmed, usually within a minute. This page checks again on its own for about a minute.",
       "checksStopped": "It’s taking longer than usual, and this page has stopped checking on its own. Reload it in a few minutes. If your plan still hasn’t changed after that, write to <mail>{email}</mail>.",
       "reload": "Reload",
       "checkNow": "Check now",

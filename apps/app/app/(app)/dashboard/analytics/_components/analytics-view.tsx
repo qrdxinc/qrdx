@@ -239,14 +239,20 @@ export function AnalyticsView({ data }: { data: AnalyticsData }) {
           )}
         </nav>
         {data.upgrade &&
-          SCAN_RANGE_KEYS.some((key) => SCAN_RANGES[key] > retentionDays) && (
+          SCAN_RANGE_KEYS.some((key) => SCAN_RANGES[key] > retentionDays) &&
+          // Checkout opens from the dialog; the plans page while it's closed.
+          (data.onSale ? (
+            <UpgradeDialogLink className="qd-link" surface="analytics_locked">
+              {t("comparePlans")}
+            </UpgradeDialogLink>
+          ) : (
             <LocaleLink
               className="qd-link"
               href={pricingHref("analytics_locked")}
             >
               {t("comparePlans")}
             </LocaleLink>
-          )}
+          ))}
       </div>
 
       {/* Codes frozen over a Free limit (lib/freeze): left out of every figure below, and said so. */}

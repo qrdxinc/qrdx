@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan}（年払い）",
       "winter30Badge": "{code} · 初回請求サイクルが{percent, number}%オフ",
       "winter30Note": "初回の請求サイクルのみ、2026年12月31日まで有効です。",
-      "note": "お支払いはPolarで行います。現地の税金が加算される場合があります。いつでも解約できます。",
+      "note": "現地の税金が決済時に加算される場合があります。いつでも解約できます。",
       "switchTo": "{plan}に切り替える",
       "openPortal": "ポータルを開く",
       "failed": "チェックアウトを開けませんでした。しばらくしてからもう一度お試しください。",
@@ -262,9 +262,9 @@
         "failed": "チェックアウトを開けませんでした。しばらくしてからもう一度お試しください。"
       },
       "intent": {
-        "codeCreated": "フリーアカウントで{limit, number}個中{used, number}個の動的QRコードを作成しました。Proを14日間無料でお試しいただけます。カードは不要です。",
-        "pagePublished": "ページを公開しました。フリーアカウントにはホスト型ページが1つ含まれます。Proを14日間無料でお試しいただくと、ページを無制限に作成できます。カードは不要です。",
-        "nearLimit": "フリーアカウントの上限が近づいています。Proを14日間無料でお試しいただけます。カードは不要です。"
+        "codeCreated": "フリーアカウントで動的コードを{limit, number}個中{used, number}個作成しました。Proなら無制限です。",
+        "pagePublished": "ページを公開しました。フリーアカウントには{pages, plural, other {#件のホスト型ページ}}が含まれます。Proなら無制限です。",
+        "nearLimit": "フリーアカウントの上限に近づいています。Proなら上限が解除されます。"
       },
       "preview": {
         "note": "カードは不要で、終了時に課金されることもありません。その後もProをご利用の場合は、月額{month}または年額{year}です。",
@@ -2675,7 +2675,13 @@
       "resultSummary": "QRの視認性 {visibility, number} · 創造性 {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · {failed} 件のバリエーションが失敗し、クレジットは消費されませんでした}}。画像1枚につきAIアートクレジットを1消費します。印刷サイズのダウンロードは無料です。",
       "idleExample": "例",
       "idleScans": "スキャン",
-      "idleLabel": "例：このページの通常のQRコードが、スキャンできるAIアートになります。"
+      "idleLabel": "例：このページの通常のQRコードが、スキャンできるAIアートになります。",
+      "afterDownload": {
+        "staticNote": "この画像は静的です。共有した後はリンクを変更できません。後から編集したい場合は、同じリンクを動的QRコードとして描き直してください。新しい画像にはクレジットを1つ使用します。",
+        "makeDynamic": "動的QRコードにする",
+        "pro": "Proでは、AIアート画像を月に{count, number}枚作成でき、動的QRコードも無制限に利用できます。",
+        "dismiss": "閉じる"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "リンクまたはテキスト",
@@ -2722,7 +2728,8 @@
       "clearerCode": "より読み取りやすく",
       "followsYourPrompt": "プロンプトに忠実",
       "interpretsFreely": "自由に解釈",
-      "generateVariations": "{count, plural, one {QRアートを生成} other {#件のバリエーションを生成}}"
+      "generateVariations": "{count, plural, one {QRアートを生成} other {#件のバリエーションを生成}}",
+      "proAllowance": "Proでは、アップグレードした時点から月に{count, number}枚の画像を作成できます。"
     },
     "artModes": {
       "mode": "モード",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "背景を透明にする",
         "makeManyFromACsv": "このスタイルでCSVから一括作成",
         "openPrintStudio": "プリントスタジオ（テント型カード・ポスター・ラベル）",
-        "nudgeDynamic": "ダウンロードは無料で、透かしも入りません。フリーアカウントなら、このデザインを保存して、編集やトラッキングができる動的QRコードに変えられます。フリープランには、動的QRコード{dynamic, number}個、{pages, plural, one {ホスト型ページ#件} other {ホスト型ページ#件}}、無制限の静的QRコードが含まれます。",
-        "nudgeDynamicCta": "保存してスキャンを追跡",
-        "nudgeSave": "ダウンロードは無料で、透かしも入りません。フリーアカウントなら、このデザインをすべてのデバイスで保存できます。フリープランには、動的QRコード{dynamic, number}個、{pages, plural, one {ホスト型ページ#件} other {ホスト型ページ#件}}、無制限の静的QRコードが含まれます。",
-        "nudgeSaveCta": "デザインを保存",
+        "afterDownload": {
+          "dynamicTitle": "印刷後も編集できるコードにする",
+          "dynamicBody": "無料アカウントを作成すると、このデザインを動的QRコードに変えられます。印刷後でもリンク先を変更でき、国・都市・デバイス別のスキャンも確認できます。フリーには{dynamic, plural, one {動的QRコードが#個} other {動的QRコードが#個}}含まれます。",
+          "dynamicCta": "編集可能にする",
+          "saveTitle": "このデザインをアカウントに保存",
+          "saveBody": "無料アカウントを作成すると、このデザインを保管し、どのデバイスでも開けます。フリーには無制限の静的QRコードと{dynamic, plural, one {動的QRコード#個} other {動的QRコード#個}}が含まれます。",
+          "saveCta": "デザインを保存",
+          "notNow": "今はしない"
+        },
         "scannedFromAbout": "スキャン可能な距離の目安",
         "setsTheCodeWidthBelow": "下でコードの幅を設定します。",
         "codeWidth": "コードの幅",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "仕上がりサイズ {width} × {height}",
         "finishedSizeOnPage": "仕上がりサイズ {width} × {height}（ページ {pageWidth} × {pageHeight}）",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "コードの3D画像、または3Dプリンターで出力するモデルです。",
@@ -2919,34 +2959,6 @@
           "previewPrint": "正面から見た3Dプリント用モデル",
           "pictureFormat": "3D画像 · {file}",
           "totalHeight": "高さ"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "より読み取りやすく",
         "followsYourPrompt": "プロンプトに忠実",
         "interpretsFreely": "自由に解釈",
-        "generateVariations": "{count, plural, one {QRアートを生成} other {#件のバリエーションを生成}}"
+        "generateVariations": "{count, plural, one {QRアートを生成} other {#件のバリエーションを生成}}",
+        "proAllowance": "Proでは、アップグレードした時点から毎月{count, number}枚の画像を作成できます。"
       },
       "artCanvas": {
         "downloadPng": "PNGをダウンロード",
@@ -10258,7 +10271,6 @@
           "fullHistory": "直近{months, plural, other {#か月}}だけでなく、すべてのスキャンを振り返れます",
           "price": "Pro は月額 {month}、または年額 {year} です。",
           "priceSale": "Proは、WINTER30で最初の期間は月額{saleMonth}または年額{saleYear}です(その後は月額{month}または年額{year})。",
-          "upgradeToPro": "Proにアップグレード",
           "seePro": "Proを見る",
           "hide": "非表示",
           "invite": "または<link>友達を招待</link>：友達が最初の動的QRコードを作成すると、お二人とも動的コードがさらに {count, number} 個もらえます。"
@@ -10952,7 +10964,7 @@
       "activeBody": "{plan} プランが有効です。",
       "trialTitle": "{plan}のトライアルを開始しました",
       "processingTitle": "お支払いを処理中です",
-      "processingBody": "Polarで支払いが確認され次第、プランが有効になります。通常は1分以内です。このページは約1分間、自動で再確認します。",
+      "processingBody": "お支払いが確認され次第、プランが有効になります。通常は1分以内です。このページは約1分間、自動的に再確認します。",
       "checksStopped": "通常より時間がかかっており、このページの自動確認は停止しました。数分後に再読み込みしてください。それでもプランが変わらない場合は、<mail>{email}</mail>までご連絡ください。",
       "reload": "再読み込み",
       "checkNow": "今すぐ確認",
