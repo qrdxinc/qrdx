@@ -27,6 +27,8 @@ const state = vi.hoisted(() => {
     role: "owner" as string,
     paid: "pro" as "free" | "pro" | "business",
     plan: null as null | "free" | "pro" | "business",
+    /** What a running trial gives (getTrialPlanForScope) */
+    trial: "free" as "free" | "pro" | "business",
     /** Rate limit keys that answer "blocked" */
     blocked: [] as string[],
     checked: [] as string[],
@@ -93,6 +95,7 @@ vi.mock("@/lib/plans", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/plans")>()),
   getPlanForScope: async () => state.plan ?? state.paid,
   getPaidPlanForScope: async () => state.paid,
+  getTrialPlanForScope: async () => state.trial,
 }));
 vi.mock("@/lib/scenes/scene-check", () => ({
   loadServerSceneCheck: async () => state.check,
@@ -172,6 +175,7 @@ beforeEach(() => {
   state.role = "owner";
   state.paid = "pro";
   state.plan = null;
+  state.trial = "free";
   state.blocked = [];
   state.checked = [];
   check = vi.fn<GeneratedSceneCheck>(async () => PASSED);
@@ -361,10 +365,20 @@ describe("POST /api/scenes/generate", () => {
   it("answers 402 on a Pro trial: it starts with the first payment", async () => {
     state.paid = "free";
     state.plan = "pro";
+    state.trial = "pro";
     const response = await generate();
     expect(response.status).toBe(402);
     const { allowance: shown } = await allowance();
     expect(shown).toMatchObject({ plan: "free", limit: 0, unpaidPlan: "pro" });
+  });
+
+  it("answers 402 on a Pro preview, which reads as Free: no payment is coming", async () => {
+    state.paid = "free";
+    state.plan = "pro";
+    const response = await generate();
+    expect(response.status).toBe(402);
+    const { allowance: shown } = await allowance();
+    expect(shown).toMatchObject({ plan: "free", limit: 0, unpaidPlan: null });
   });
 
   it("answers 402 on Pro with the month used up, pointing to Business", async () => {

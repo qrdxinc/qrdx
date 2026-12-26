@@ -151,6 +151,11 @@ describe("PRODUCT_FACTS", () => {
       // month, Pro 5 and Business 20 (lib/plan-allowances.ts, SCENE_GENERATE_PER_MONTH).
       proScenesGeneratedPerMonth: 5,
       businessScenesGeneratedPerMonth: 20,
+      // QR Sekai (components/scene/catalog.ts RELEASED_SCENES), and Generate's
+      // description length and daily tries (lib/scenes/config.ts)
+      sekaiScenes: 10,
+      scenePromptMax: 200,
+      sceneDailyAttempts: 10,
       // lib/plan-allowances.ts, PLAN_LIMITS.*.storageBytes, maxFileBytes,
       // formResponsesPerMonth and pro.teamMembers
       freeStorage: "50 MB",

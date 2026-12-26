@@ -30,7 +30,12 @@ const EXAMPLES = ["a", "b", "c"] as const;
 const nextMonth = (now = new Date()) =>
   new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
 
-/** The box, its chips and its button: the live form, or the gate's picture of it. */
+/**
+ * The box, its chips and its button: the live form, or the gate's picture
+ * of it. The picture leaves the button out (`submitLabel` null): faded
+ * behind the gate's copy, its blue showed through as a band, next to the
+ * gate's own button, the one blue there.
+ */
 function PromptBox({
   busy = false,
   disabled = false,
@@ -49,7 +54,7 @@ function PromptBox({
   onChange?: (prompt: string) => void;
   onSubmit?: () => void;
   prompt: string;
-  submitLabel: string;
+  submitLabel: string | null;
   children?: ReactNode;
 }) {
   const t = useTranslations("qrScenes.generate");
@@ -114,18 +119,20 @@ function PromptBox({
           </button>
         ))}
       </div>
-      <div className="flex items-center gap-2">
-        <Button
-          className="flex-1"
-          disabled={locked || !canSendPrompt(prompt)}
-          size="sm"
-          type="submit"
-        >
-          {busy ? <ModuleOrbit /> : <Bot />}
-          {submitLabel}
-        </Button>
-        {children}
-      </div>
+      {submitLabel !== null && (
+        <div className="flex items-center gap-2">
+          <Button
+            className="flex-1"
+            disabled={locked || !canSendPrompt(prompt)}
+            size="sm"
+            type="submit"
+          >
+            {busy ? <ModuleOrbit /> : <Bot />}
+            {submitLabel}
+          </Button>
+          {children}
+        </div>
+      )}
       {footer}
     </form>
   );
@@ -198,7 +205,8 @@ export function GenerateSection({
   const allowance = answer.allowance;
   const signedOut = !(answer.signedIn && allowance);
   // Free, and a trial or a Pro preview (they keep Free's AI allowances
-  // until the first payment): the faded gate
+  // until a payment): the faded gate. Only a trial, which has a payment
+  // coming, adds that Generate starts with it; a preview reads as Free.
   if (signedOut || allowance.limit === 0) {
     const trial = !signedOut && allowance.unpaidPlan !== null;
     return (
@@ -240,7 +248,7 @@ export function GenerateSection({
                 disabled
                 id={`${ids.prompt}-sample`}
                 prompt={t("examples.a")}
-                submitLabel={t("submit")}
+                submitLabel={null}
               />
             </div>
           }

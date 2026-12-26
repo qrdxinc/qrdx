@@ -114,6 +114,8 @@ jobs:
             - apps/app/types/content-type-ids.ts
             - apps/app/types/qr-content.ts
             - apps/app/components/sections/ai-art/preset-meta.ts
+            - apps/app/components/scene/catalog.ts
+            - apps/app/lib/scenes/config.ts
             # The engine the docs' live examples render with, and the packages the
             # docs site imports
             - packages/qrdx/**
