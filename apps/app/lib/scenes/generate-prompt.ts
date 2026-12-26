@@ -66,7 +66,8 @@ const GROUND_GUIDE: Record<GroundId, { suits: string; looks: string }> = {
   },
   site: {
     suits: "a rocket launch, a space centre (always with its rocket)",
-    looks: "night (navy, red), mars (rust orange, blue), nebula (purple, orange)",
+    looks:
+      "night (navy, red), mars (rust orange, blue), nebula (purple, orange)",
   },
 };
 
@@ -196,7 +197,7 @@ export const SCENE_EXAMPLES: readonly {
       light: [
         { part: "rowing-boats", weight: 2 },
         { part: "lobster-pots", weight: 1.5 },
-        { part: "granite-flags", weight: 2 },
+        { part: "flagstones", weight: 2 },
         { part: "washing-lines", weight: 1 },
       ],
       eye: "granite-yard",

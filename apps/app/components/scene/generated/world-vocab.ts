@@ -253,12 +253,22 @@ export const PARTS: readonly PartVocab[] = [
     tall: true,
   }),
   v("brass-bowls", "square", "dark", [2, 4], "wide brass bowls of flowers"),
-  v("rangoli", "square", "light", ALL, "coloured powder patterns on the paving"),
+  v(
+    "rangoli",
+    "square",
+    "light",
+    ALL,
+    "coloured powder patterns on the paving",
+  ),
   v("pale-lamps", "square", "light", [1], "pale clay lamps"),
   v("sweets", "square", "light", [1], "trays of sweets"),
   v("street-lamps", "square", "light", [1], "street lamps", { tall: true }),
-  v("pale-houses", "square", "light", ALL, "whitewashed houses", { tall: true }),
-  v("stalls", "square", "light", [2, 3, 4], "stalls under awnings", { tall: true }),
+  v("pale-houses", "square", "light", ALL, "whitewashed houses", {
+    tall: true,
+  }),
+  v("stalls", "square", "light", [2, 3, 4], "stalls under awnings", {
+    tall: true,
+  }),
   // The flower garden
   v("rose-beds", "garden", "dark", ALL, "beds of red roses", {
     also: ["park", "terraces", "square"],
@@ -330,7 +340,7 @@ export const PARTS: readonly PartVocab[] = [
   }),
   v("tar-sheds", "headland", "dark", [2], "tarred sheds", { tall: true }),
   v("crofts", "headland", "dark", [3, 4], "crofts", { tall: true }),
-  v("granite-flags", "headland", "light", [1, 2, 3], "granite flagstones"),
+  v("flagstones", "headland", "light", [1, 2, 3], "granite flagstones"),
   v("thrift", "headland", "light", ALL, "sea thrift"),
   v("sheep", "headland", "light", ALL, "sheep", {
     also: ["terraces", "garden"],
@@ -380,7 +390,9 @@ export const PARTS: readonly PartVocab[] = [
   v("tanks-and-huts", "site", "dark", [2, 3], "tanks and huts", { tall: true }),
   v("hangars", "site", "dark", [4], "hangars", { tall: true }),
   v("radar-dishes", "site", "light", [1, 2, 3], "radar dishes", { tall: true }),
-  v("observatory-domes", "site", "light", [1, 4], "white domes", { tall: true }),
+  v("observatory-domes", "site", "light", [1, 4], "white domes", {
+    tall: true,
+  }),
   v("launch-pad", "site", "light", [1, 2, 3], "open concrete"),
   v("pipe-runs", "site", "light", [2, 3], "runs of white pipes"),
   v("concrete-pads", "site", "light", [4], "concrete pads"),
@@ -400,7 +412,9 @@ export function eyeFits(
   landmark: boolean,
 ): boolean {
   const vocab = EYES[eye];
-  return landmark ? vocab.grounds.includes(ground) : vocab.alone.includes(ground);
+  return landmark
+    ? vocab.grounds.includes(ground)
+    : vocab.alone.includes(ground);
 }
 
 /** Whether a part may stand on a ground. */
@@ -433,7 +447,11 @@ export type EyeId = (typeof EYE_IDS)[number];
 export interface EyeVocab {
   id: EyeId;
   home: GroundId;
-  /** The grounds it's drawn on when a landmark stands in the middle (the eyes are low then) */
+  /**
+   * The grounds it's drawn on when a landmark stands in the middle (the
+   * eyes are low then, the landmark 2.5 over the code), and its home. A tall
+   * eye (the yew room's topiaries) would stand over a landmark.
+   */
   grounds: readonly GroundId[];
   /**
    * The grounds where it stands up on its own, with no landmark: its core
@@ -471,7 +489,7 @@ export const EYES: Record<EyeId, EyeVocab> = {
   "yew-room": {
     id: "yew-room",
     home: "garden",
-    grounds: ["garden", "park", "terraces", "square"],
+    grounds: ["garden", "square"],
     alone: ["garden", "park", "terraces", "square"],
     label: "a clipped yew hedge round a gravel court, a topiary in the middle",
   },
@@ -479,7 +497,9 @@ export const EYES: Record<EyeId, EyeVocab> = {
     id: "stone-yard",
     home: "terraces",
     grounds: ["terraces", "headland"],
-    alone: ["headland"],
+    // Alone on the headland its core was 0.39 over the heather on the short
+    // link, under the 0.4 the headland asks: only with the lighthouse
+    alone: [],
     label:
       "a dry-stone wall round a threshing floor, a vegetable patch in the middle",
   },

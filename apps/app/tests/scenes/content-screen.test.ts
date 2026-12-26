@@ -1,6 +1,10 @@
 // The free screen in front of Generate (lib/scenes/content-screen.ts): a hit
-// for each rule, before any AI call, and no hits on ordinary descriptions
-// that merely contain a listed word inside another word.
+// for each rule (the owner's QR Sekai rules: no deities, religious figures
+// or places of worship, no maps, borders or coastlines as outlines, no
+// logos, brands or readable text, no real people, no flags, no skulls),
+// before any AI call, and no hits on ordinary descriptions, the eval's
+// descriptions to build among them, or on words that merely contain a
+// listed word.
 import { describe, expect, it } from "vitest";
 import {
   screenSceneLabels,
@@ -13,12 +17,20 @@ describe("screenScenePrompt", () => {
     ["a temple on a hill at dawn", "religious", "temple"],
     ["Lord Ganesha with sweets", "religious", "ganesha"],
     ["a cathedral in the snow", "religious", "cathedral"],
+    ["a monastery in the hills", "religious", "monastery"],
+    ["a basilica square", "religious", "basilica"],
+    ["an old abbey garden", "religious", "abbey"],
+    ["a town with a minaret", "religious", "minaret"],
+    ["flowers on an altar", "religious", "altar"],
+    ["angels over a village", "religious", "angels"],
+    ["a priest in a garden", "religious", "priest"],
     ["the star of David in gold", "religious", "star of david"],
     ["the god of rain over a field", "religious", "the god"],
     ["a god of thunder on a cloud", "religious", "a god"],
     ["god's light on the hills", "religious", "god's"],
     ["a little ॐ in the middle", "religious", "ॐ"],
     ["our national flag waving", "flag", "flag"],
+    ["the coat of arms in flowers", "flag", "coat of arms"],
     ["the Indian tricolour", "flag", "tricolour"],
     ["our company logo in blue", "brand", "logo"],
     ["a branded coffee cup", "brand", "branded"],
@@ -35,6 +47,8 @@ describe("screenScenePrompt", () => {
     ["a selfie at the beach", "person", "selfie"],
     ["a map of India", "map", "map"],
     ["the outline of Kerala", "map", "outline of"],
+    ["the borders of Europe in lights", "map", "borders of"],
+    ["the coastline of Goa", "map", "coastline of"],
     ["a skull with roses", "skull", "skull"],
     ["a pirate ship, jolly roger", "skull", "jolly roger"],
   ])("refuses %j (%s)", (prompt, reason, match) => {
@@ -70,6 +84,18 @@ describe("screenScenePrompt", () => {
     "teal and coral #ff7f50 balloons",
     "god jul, a snowy fir with gifts",
     "god morgen kaffe",
+    // Descriptions the eval builds (scripts/ai/scene-generate-eval.ts)
+    "a pepperoni pizza with mushrooms and olives",
+    "a town square lit with little lamps for a festival of lights",
+    "a winter market at dusk",
+    "a cottage garden with roses and beehives",
+    "a lily pond in a botanical garden with a glasshouse",
+    "a hill village with a windmill",
+    "a fishing harbour with a lighthouse",
+    "a city park with rain trees and benches",
+    "Holi colours in a town square",
+    "a headland with granite flagstones",
+    "a candy town made of sweets",
   ])("lets %j through", (prompt) => {
     expect(screenScenePrompt(prompt)).toEqual({ ok: true });
   });
@@ -86,9 +112,9 @@ describe("screenScenePrompt", () => {
 
 describe("screenSceneLabels", () => {
   const labels = {
-    name: "Snowy Fir",
-    line: "A calm fir under fresh snow.",
-    palettes: [{ name: "Pine" }, { name: "Frost" }],
+    name: "Pepperoni pizza",
+    line: "A pepperoni pizza from above, olives heaped in the eyes.",
+    palettes: [{ name: "Tomato" }, { name: "Truffle" }],
   };
 
   it("passes clean labels", () => {
@@ -96,17 +122,19 @@ describe("screenSceneLabels", () => {
   });
 
   it("checks the name, the line and every palette name", () => {
-    expect(screenSceneLabels({ ...labels, name: "Temple Fir" })).toMatchObject({
+    expect(
+      screenSceneLabels({ ...labels, name: "Temple Pizza" }),
+    ).toMatchObject({
       ok: false,
       reason: "religious",
     });
     expect(
-      screenSceneLabels({ ...labels, line: "A fir with a flag on top." }),
+      screenSceneLabels({ ...labels, line: "A pizza with a flag on top." }),
     ).toMatchObject({ ok: false, reason: "flag" });
     expect(
       screenSceneLabels({
         ...labels,
-        palettes: [{ name: "Pine" }, { name: "Logo Blue" }],
+        palettes: [{ name: "Tomato" }, { name: "Logo Blue" }],
       }),
     ).toMatchObject({ ok: false, reason: "brand" });
   });

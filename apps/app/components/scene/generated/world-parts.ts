@@ -1,7 +1,7 @@
-import type { CentreSlot } from "../scenes/centre-piece";
 import * as B from "../scenes/bengaluru";
 import { bengaluruCity } from "../scenes/bengaluru-city";
 import * as C from "../scenes/cake";
+import type { CentreSlot } from "../scenes/centre-piece";
 import * as T from "../scenes/chai";
 import * as D from "../scenes/diwali";
 import * as F from "../scenes/flowers";
@@ -28,12 +28,7 @@ import { rocketSite } from "../scenes/rocket-site";
 import type { SceneDefinition } from "../scenes/types";
 import * as V from "../scenes/village";
 import { valley } from "../scenes/village-valley";
-import {
-  type CentreId,
-  type EyeId,
-  type GroundId,
-  PARTS,
-} from "./world-vocab";
+import { type CentreId, type EyeId, type GroundId, PARTS } from "./world-vocab";
 
 // What draws Generate's vocabulary (./world-vocab.ts): every id to the live
 // scene's own code. The grounds are the live scenes' islands exactly as
@@ -321,7 +316,7 @@ const PART_DRAWS: Record<string, Part> = {
   "slate-cottages": L.cottages,
   "tar-sheds": L.shed,
   crofts: L.croft,
-  "granite-flags": L.flags,
+  flagstones: L.flags,
   thrift: L.thrift,
   sheep: L.sheep,
   "lobster-pots": L.pots,

@@ -59,7 +59,7 @@ const { SCORE_CODE_WIDTH } = await import(
   "@/components/scene/scene-score-props"
 );
 
-const ID = "Fir0Example1";
+const ID = "Piz0Example1";
 const SPEC: SceneSpec = (() => {
   const spec = sanitizeSceneSpec(SCENE_EXAMPLES[0]!.answer);
   if (!spec) throw new Error("The first prompt example no longer sanitises");
@@ -94,7 +94,7 @@ beforeEach(() => {
 });
 
 describe("the safety ladder", () => {
-  it("has three palettes to check in the example spec", () => {
+  it("has more than one palette to check in the example spec", () => {
     expect(PALETTES.length).toBeGreaterThan(1);
     expect(generatedScenesBuilt()).toBe(true);
   });
@@ -131,9 +131,13 @@ describe("the safety ladder", () => {
     expect(record.built).toEqual([0, 1, 2]);
   });
 
-  it("holds each link to its own bar: 75 is enough on the long link, not the short one", async () => {
+  it("holds each link to its own bar: the long link's is enough there, not on the short one", async () => {
     const { score } = scorer(({ link, safety }) =>
-      link === LONG_LINK ? SCAN_BARS.long : safety === 0 ? 99 : 100,
+      link === LONG_LINK
+        ? SCAN_BARS.long
+        : safety === 0
+          ? SCAN_BARS.short - 1
+          : SCAN_BARS.short,
     );
     const result = await checkGeneratedScene(SPEC, ID, {
       deadlineMs: far(),

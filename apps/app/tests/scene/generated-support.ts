@@ -1,3 +1,4 @@
+import type * as THREE from "three";
 import { sanitizeSceneSpec } from "@/components/scene/generated/sanitize";
 import type {
   SceneSpec,
@@ -5,10 +6,11 @@ import type {
 } from "@/components/scene/generated/spec";
 import type { TopViewPixels } from "@/components/scene/generated/top-raster";
 
-// Generated scenes for the tests: six hand-written specs (no AI), one for
-// each kind a generated scene is held against (food, festival square,
-// garden, countryside, coast with its landmark, city), written as the model
-// writes them and made strict by the sanitiser, so they test it too.
+// Generated scenes for the tests: seven hand-written specs (no AI), at
+// least one for each kind a generated scene is held against (food twice: a
+// pizza and a tart; a festival square, a garden, countryside, a coast with
+// its landmark, a city park with its landmark), written as the model writes
+// them and made strict by the sanitiser, so they test it too.
 
 type Answer = Omit<SceneSpecModelOutput, "refused" | "refusal">;
 
@@ -25,196 +27,198 @@ export function strict(a: SceneSpecModelOutput): SceneSpec {
   return spec;
 }
 
-export const HAND_ANSWERS: readonly (readonly [string, SceneSpecModelOutput])[] =
+export const HAND_ANSWERS: readonly (readonly [
+  string,
+  SceneSpecModelOutput,
+])[] = [
   [
-    [
-      "margherita",
-      answer({
-        name: "Margherita",
-        line: "A margherita from above: basil and olives on melted mozzarella.",
-        ground: "dish",
-        dark: [
-          { part: "basil-leaves", weight: 3 },
-          { part: "black-olives", weight: 2 },
-          { part: "pepperoni", weight: 1 },
-        ],
-        light: [
-          { part: "melted-cheese", weight: 4 },
-          { part: "mozzarella", weight: 3 },
-          { part: "mushrooms", weight: 1 },
-        ],
-        eye: "pepperoni-heap",
-        centre: null,
-        festive: false,
-        palettes: [
-          { name: "Basil", look: "basil" },
-          { name: "Tomato", look: "tomato" },
-        ],
-      }),
-    ],
-    [
-      "berry-tart",
-      answer({
-        name: "Berry tart",
-        line: "A berry tart: blueberries, blackberries and cherries on cream.",
-        ground: "cake",
-        dark: [
-          { part: "blueberries", weight: 3 },
-          { part: "blackberries", weight: 2 },
-          { part: "mixed-fruit", weight: 2 },
-          { part: "cherries", weight: 1 },
-        ],
-        light: [
-          { part: "buttercream", weight: 4 },
-          { part: "cream-rosettes", weight: 1 },
-          { part: "sugar-pearls", weight: 1 },
-        ],
-        eye: "berry-heap",
-        centre: null,
-        festive: false,
-        palettes: [
-          { name: "Berry", look: "berry" },
-          { name: "Pistachio", look: "pistachio" },
-        ],
-      }),
-    ],
-    [
-      "lamp-square",
-      answer({
-        name: "Festival of lights",
-        line: "A town square lit with clay lamps, rangoli and flower bowls.",
-        ground: "square",
-        dark: [
-          { part: "clay-lamps", weight: 4 },
-          { part: "brass-bowls", weight: 2 },
-          { part: "tulip-beds", weight: 1 },
-          { part: "neem-trees", weight: 1 },
-        ],
-        light: [
-          { part: "rangoli", weight: 4 },
-          { part: "sweets", weight: 1 },
-          { part: "market", weight: 1 },
-        ],
-        eye: "yew-room",
-        centre: null,
-        festive: true,
-        palettes: [
-          { name: "Marigold", look: "marigold" },
-          { name: "Kumkum", look: "kumkum" },
-        ],
-      }),
-    ],
-    [
-      "cottage-garden",
-      answer({
-        name: "Cottage garden",
-        line: "Rose and tulip beds round gravel paths, beehives and a few sheep.",
-        ground: "garden",
-        dark: [
-          { part: "rose-beds", weight: 3 },
-          { part: "tulip-beds", weight: 2 },
-          { part: "lily-ponds", weight: 1 },
-          { part: "orchard", weight: 1 },
-        ],
-        light: [
-          { part: "gravel-paths", weight: 3 },
-          { part: "white-roses", weight: 2 },
-          { part: "sheep", weight: 1 },
-          { part: "beehives", weight: 1 },
-        ],
-        eye: "yew-room",
-        centre: null,
-        festive: false,
-        palettes: [
-          { name: "Sunset", look: "sunset" },
-          { name: "Rose", look: "rose" },
-        ],
-      }),
-    ],
-    [
-      "harbour-light",
-      answer({
-        name: "Harbour light",
-        line: "A granite headland of crofts and boats, its lighthouse in the middle.",
-        ground: "headland",
-        dark: [
-          { part: "heather", weight: 2 },
-          { part: "granite-tors", weight: 2 },
-          { part: "slate-cottages", weight: 2 },
-          { part: "crofts", weight: 1 },
-        ],
-        light: [
-          { part: "granite-flags", weight: 2 },
-          { part: "thrift", weight: 2 },
-          { part: "rowing-boats", weight: 1 },
-          { part: "lobster-pots", weight: 1 },
-          { part: "hay-bales", weight: 1 },
-        ],
-        eye: "granite-yard",
-        centre: "lighthouse",
-        festive: false,
-        palettes: [
-          { name: "Teal", look: "teal" },
-          { name: "Classic", look: "classic" },
-        ],
-      }),
-    ],
-    [
-      "sheep-valley",
-      answer({
-        name: "Sheep valley",
-        line: "A hill village of cottages and orchards, sheep grazing the lanes.",
-        ground: "terraces",
-        dark: [
-          { part: "cottages", weight: 2 },
-          { part: "orchard", weight: 2 },
-          { part: "heather", weight: 1 },
-          { part: "village-lanes", weight: 1 },
-        ],
-        light: [
-          { part: "cobbles", weight: 3 },
-          { part: "sheep", weight: 2 },
-          { part: "hay-bales", weight: 1 },
-          { part: "market", weight: 1 },
-        ],
-        eye: "yew-room",
-        centre: null,
-        festive: false,
-        palettes: [
-          { name: "Terracotta", look: "terracotta" },
-          { name: "Village", look: "mixed" },
-          { name: "Slate", look: "slate" },
-        ],
-      }),
-    ],
-    [
-      "city-park",
-      answer({
-        name: "Park in bloom",
-        line: "A city park of rain trees and lily ponds round its glasshouse.",
-        ground: "park",
-        dark: [
-          { part: "rain-trees", weight: 3 },
-          { part: "lily-ponds", weight: 2 },
-          { part: "rose-beds", weight: 1 },
-          { part: "hedges", weight: 1 },
-        ],
-        light: [
-          { part: "pink-trees", weight: 2 },
-          { part: "white-beds", weight: 2 },
-          { part: "park-benches", weight: 2 },
-          { part: "paving", weight: 1 },
-        ],
-        eye: "hedge-pond",
-        centre: "glasshouse",
-        festive: false,
-        palettes: [
-          { name: "Gulmohar", look: "gulmohar" },
-          { name: "Jacaranda", look: "jacaranda" },
-        ],
-      }),
-    ],
-  ];
+    "margherita",
+    answer({
+      name: "Margherita",
+      line: "A margherita from above: basil and olives on melted mozzarella.",
+      ground: "dish",
+      dark: [
+        { part: "basil-leaves", weight: 3 },
+        { part: "black-olives", weight: 2 },
+        { part: "pepperoni", weight: 1 },
+      ],
+      light: [
+        { part: "melted-cheese", weight: 4 },
+        { part: "mozzarella", weight: 3 },
+        { part: "mushrooms", weight: 1 },
+      ],
+      eye: "pepperoni-heap",
+      centre: null,
+      festive: false,
+      palettes: [
+        { name: "Basil", look: "basil" },
+        { name: "Tomato", look: "tomato" },
+      ],
+    }),
+  ],
+  [
+    "berry-tart",
+    answer({
+      name: "Berry tart",
+      line: "A berry tart: blueberries, blackberries and cherries on cream.",
+      ground: "cake",
+      dark: [
+        { part: "blueberries", weight: 3 },
+        { part: "blackberries", weight: 2 },
+        { part: "mixed-fruit", weight: 2 },
+        { part: "cherries", weight: 1 },
+      ],
+      light: [
+        { part: "buttercream", weight: 4 },
+        { part: "cream-rosettes", weight: 1 },
+        { part: "sugar-pearls", weight: 1 },
+      ],
+      eye: "berry-heap",
+      centre: null,
+      festive: false,
+      palettes: [
+        { name: "Berry", look: "berry" },
+        { name: "Pistachio", look: "pistachio" },
+      ],
+    }),
+  ],
+  [
+    "lamp-square",
+    answer({
+      name: "Festival of lights",
+      line: "A town square lit with clay lamps, rangoli and flower bowls.",
+      ground: "square",
+      dark: [
+        { part: "clay-lamps", weight: 4 },
+        { part: "brass-bowls", weight: 2 },
+        { part: "tulip-beds", weight: 1 },
+        { part: "neem-trees", weight: 1 },
+      ],
+      light: [
+        { part: "rangoli", weight: 4 },
+        { part: "sweets", weight: 1 },
+        { part: "market", weight: 1 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: true,
+      palettes: [
+        { name: "Marigold", look: "marigold" },
+        { name: "Kumkum", look: "kumkum" },
+      ],
+    }),
+  ],
+  [
+    "cottage-garden",
+    answer({
+      name: "Cottage garden",
+      line: "Rose and tulip beds round gravel paths, beehives and a few sheep.",
+      ground: "garden",
+      dark: [
+        { part: "rose-beds", weight: 3 },
+        { part: "tulip-beds", weight: 2 },
+        { part: "lily-ponds", weight: 1 },
+        { part: "orchard", weight: 1 },
+      ],
+      light: [
+        { part: "gravel-paths", weight: 3 },
+        { part: "white-roses", weight: 2 },
+        { part: "sheep", weight: 1 },
+        { part: "beehives", weight: 1 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [
+        { name: "Sunset", look: "sunset" },
+        { name: "Rose", look: "rose" },
+      ],
+    }),
+  ],
+  [
+    "harbour-light",
+    answer({
+      name: "Harbour light",
+      line: "A granite headland of crofts and boats, its lighthouse in the middle.",
+      ground: "headland",
+      dark: [
+        { part: "heather", weight: 2 },
+        { part: "granite-tors", weight: 2 },
+        { part: "slate-cottages", weight: 2 },
+        { part: "crofts", weight: 1 },
+      ],
+      light: [
+        { part: "flagstones", weight: 2 },
+        { part: "thrift", weight: 2 },
+        { part: "rowing-boats", weight: 1 },
+        { part: "lobster-pots", weight: 1 },
+        { part: "hay-bales", weight: 1 },
+      ],
+      eye: "granite-yard",
+      centre: "lighthouse",
+      festive: false,
+      palettes: [
+        { name: "Teal", look: "teal" },
+        { name: "Classic", look: "classic" },
+      ],
+    }),
+  ],
+  [
+    "sheep-valley",
+    answer({
+      name: "Sheep valley",
+      line: "A hill village of cottages and orchards, sheep grazing the lanes.",
+      ground: "terraces",
+      dark: [
+        { part: "cottages", weight: 2 },
+        { part: "orchard", weight: 2 },
+        { part: "heather", weight: 1 },
+        { part: "village-lanes", weight: 1 },
+      ],
+      light: [
+        { part: "cobbles", weight: 3 },
+        { part: "sheep", weight: 2 },
+        { part: "hay-bales", weight: 1 },
+        { part: "market", weight: 1 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [
+        { name: "Terracotta", look: "terracotta" },
+        { name: "Village", look: "mixed" },
+        { name: "Slate", look: "slate" },
+      ],
+    }),
+  ],
+  [
+    "city-park",
+    answer({
+      name: "Park in bloom",
+      line: "A city park of rain trees and lily ponds round its glasshouse.",
+      ground: "park",
+      dark: [
+        { part: "rain-trees", weight: 3 },
+        { part: "lily-ponds", weight: 2 },
+        { part: "rose-beds", weight: 1 },
+        { part: "hedges", weight: 1 },
+      ],
+      light: [
+        { part: "pink-trees", weight: 2 },
+        { part: "white-beds", weight: 2 },
+        { part: "park-benches", weight: 2 },
+        { part: "paving", weight: 1 },
+      ],
+      eye: "hedge-pond",
+      centre: "glasshouse",
+      festive: false,
+      palettes: [
+        { name: "Gulmohar", look: "gulmohar" },
+        { name: "Jacaranda", look: "jacaranda" },
+      ],
+    }),
+  ],
+];
 
 /** The hand-written specs, strict. */
 export const HAND_SPECS: readonly (readonly [string, SceneSpec])[] =
@@ -233,4 +237,30 @@ export function moduleLightness(raster: TopViewPixels, x: number, y: number) {
       0.114 * (d[i + 2] as number)) /
     255
   );
+}
+
+/**
+ * Vertex colours the island kit drew from a key no palette has: its
+ * fallback magenta, scaled (red and blue equal, no green).
+ */
+export function missingColours(group: THREE.Object3D): number {
+  let count = 0;
+  group.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    const lists = [
+      mesh.geometry?.getAttribute?.("color"),
+      (mesh as unknown as THREE.InstancedMesh).instanceColor ?? undefined,
+    ];
+    for (const attribute of lists) {
+      if (!attribute) continue;
+      const { array, itemSize } = attribute as THREE.BufferAttribute;
+      for (let i = 0; i + 2 < array.length; i += itemSize) {
+        const r = array[i] as number;
+        const g = array[i + 1] as number;
+        const b = array[i + 2] as number;
+        if (g === 0 && r > 0 && r === b) count += 1;
+      }
+    }
+  });
+  return count;
 }

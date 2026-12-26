@@ -6,7 +6,7 @@ import {
   HERO_IDS,
   LIGHT_IDS,
 } from "@/components/scene/catalog";
-import { ISLAND_SETTINGS } from "@/components/scene/island-sky";
+import { ISLAND_SETTINGS, ISLAND_VIEW } from "@/components/scene/island-sky";
 import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";

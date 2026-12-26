@@ -93,12 +93,12 @@ const day = (iso: string | Date) =>
 const NOTHING_USED = "Nothing was used from your allowance.";
 
 export function sceneContentError(reason: SpecRefusal): HttpError {
-  // Not against the rules: the forms can't draw it yet (generate-prompt.ts)
+  // Not against the rules: no ground builds it well yet (generate-prompt.ts)
   if (reason === "unsupported") {
     return new HttpError(
       422,
       "SCENE_NOT_DRAWABLE",
-      `We can't draw that yet. Try a tree, a fir, a cake, a pizza or a pie, a flower bed, hedges or a pumpkin patch. ${NOTHING_USED}`,
+      `We can't build that yet. Try a pizza, a cake, a tray of chai, a town square, a flower garden, a village, a coast, a city park or a rocket launch. ${NOTHING_USED}`,
       undefined,
       undefined,
       { reason },

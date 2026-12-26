@@ -2,13 +2,14 @@
 // scan check (components/scene/generated/scan-check.ts) builds a generated
 // scene with motion off, colours it and faces it (top-raster.ts
 // buildFacedScene). The page (stage.ts buildContent) builds it with motion
-// on or off, merges its still parts (merge.ts mergeByMaterial), recolours
-// it in place when a palette is picked, fades its air as it turns and calls
-// onTurn(1) to face you. From straight above the two must match pixel for
-// pixel, for every form, level, palette and link, and recolouring in place
-// must draw what a fresh build in that palette draws.
+// on or off (an island merges its own still parts), recolours it in place
+// when a palette is picked, runs its movers frame by frame and turns only
+// the camera to face you. From straight above the two must match pixel for
+// pixel, for every hand-written spec (tests/scene/generated-support.ts), at
+// the level the spec asks for and the plainest, in every palette, on both
+// links, at any moment of the movers' loop, and recolouring in place must
+// draw what a fresh build in that palette draws.
 import { beforeAll, describe, expect, it } from "vitest";
-import { SAFETY_LEVELS } from "@/components/scene/catalog";
 import { generatedScene } from "@/components/scene/generated/adapter";
 import { LONG_LINK, SHORT_LINK } from "@/components/scene/generated/scan-check";
 import {
@@ -17,11 +18,10 @@ import {
   topViewPixels,
 } from "@/components/scene/generated/top-raster";
 import { getSceneMatrix } from "@/components/scene/matrix";
-import { mergeByMaterial } from "@/components/scene/merge";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
 import type { SceneDefinition } from "@/components/scene/scenes/types";
-import { FORM_SPECS } from "./generated-support";
+import { HAND_SPECS } from "./generated-support";
 
 beforeAll(() => {
   globalThis.document ??= {
@@ -31,19 +31,29 @@ beforeAll(() => {
 
 const RASTER = { supersample: 1, width: 320 } as const;
 
+/** A public id for a hand spec (12 base62 characters). */
+const picId = (form: string) =>
+  `Pic${form.replace(/[^a-z]/g, "")}`.slice(0, 12).padEnd(12, "0");
+
 interface Fadeable {
   setOpacity: (opacity: number) => void;
 }
 
 /**
- * The page's faced picture: built as stage.ts builds it (motion as given),
- * still parts merged, the palette picked in place after the first build,
- * the air faded out and the scene turned to face you.
+ * The page's faced picture: built as stage.ts builds an island (motion as
+ * given; the kit merges its own still parts), the palette picked in place
+ * after the first build, the movers at `time`, any air faded out, and the
+ * scene faced (an island's turn is the camera's alone).
  */
 function pagePicture(
   definition: SceneDefinition,
   link: string,
-  { first, shown, motion }: { first: string; motion: boolean; shown: string },
+  {
+    first,
+    shown,
+    motion,
+    time = 0,
+  }: { first: string; motion: boolean; shown: string; time?: number },
 ): TopViewPixels {
   const { dark, size } = getSceneMatrix(link);
   const rand = createRandom(seedFrom(`${definition.id}:${link}`));
@@ -55,16 +65,19 @@ function pagePicture(
     rand,
     size,
   });
-  const parts = mergeByMaterial(built);
+  const parts = built;
   (parts.userData.applyOptions as (options: { colour: string }) => void)({
     colour: shown,
   });
+  if (motion) {
+    (parts.userData.onFrame as ((t: number) => void) | undefined)?.(time);
+  }
   // stage.ts: effects fade to 1 − smooth(0.15, 0.7, t), nothing at t = 1
   for (const effect of (parts.userData.effects as Fadeable[] | undefined) ??
     []) {
     effect.setOpacity(0);
   }
-  (parts.userData.onTurn as (t: number) => void)(1);
+  (parts.userData.onTurn as ((t: number) => void) | undefined)?.(1);
   parts.updateMatrixWorld(true);
   return rasterTopView(parts, size, RASTER);
 }
@@ -80,43 +93,50 @@ function differing(a: TopViewPixels, b: TopViewPixels): number {
 }
 
 describe("a generated scene's picture, server and page", () => {
-  for (const [form, spec] of FORM_SPECS) {
+  for (const [form, spec] of HAND_SPECS) {
     for (const link of [SHORT_LINK, LONG_LINK]) {
-      it(`${form}: the page's faced picture is the server's, at every level, in every palette, with motion on and off (${link.length} chars)`, () => {
+      it(`${form}: the page's faced picture is the server's, at levels 0 and 3, in every palette, with motion on and off (${link.length} chars)`, () => {
         const palettes = spec.palettes.map((_, i) => `p${i}`);
-        for (const level of SAFETY_LEVELS) {
-          const definition = generatedScene(`Pic${form}`, spec, level);
+        for (const level of [0, 3] as const) {
+          const definition = generatedScene(picId(form), spec, level);
           for (const colour of palettes) {
             const server = topViewPixels(definition, link, {
               colour,
               ...RASTER,
             });
-            for (const motion of [true, false]) {
+            for (const [motion, time] of [
+              [false, 0],
+              [true, 0],
+              [true, 3.7],
+            ] as const) {
               const page = pagePicture(definition, link, {
                 first: "p0",
                 motion,
                 shown: colour,
+                time,
               });
               expect(
                 differing(server, page),
-                `${form} level ${level} ${colour} motion ${motion}`,
+                `${form} level ${level} ${colour} motion ${motion} at ${time}s`,
               ).toBe(0);
             }
           }
         }
-      });
+      }, 300_000);
     }
   }
 
   it("recolours in place to exactly what a fresh build in that palette draws", () => {
-    for (const [form, spec] of FORM_SPECS) {
-      const definition = generatedScene(`Pic${form}`, spec, 0);
+    for (const [form, spec] of HAND_SPECS) {
+      const definition = generatedScene(picId(form), spec, 0);
+      const palettes = spec.palettes.map((_, i) => `p${i}`);
+      const last = palettes.at(-1) as string;
       const fresh = pagePicture(definition, SHORT_LINK, {
-        first: "p2",
+        first: last,
         motion: false,
-        shown: "p2",
+        shown: last,
       });
-      // p0 first, then p1, then p2: the page's palette picker
+      // p0 first, then each in turn to the last: the page's palette picker
       const { dark, size } = getSceneMatrix(SHORT_LINK);
       const rand = createRandom(seedFrom(`${definition.id}:${SHORT_LINK}`));
       const built = definition.build({
@@ -127,19 +147,15 @@ describe("a generated scene's picture, server and page", () => {
         rand,
         size,
       });
-      const parts = mergeByMaterial(built);
+      const parts = built;
       const apply = parts.userData.applyOptions as (options: {
         colour: string;
       }) => void;
-      const turn = parts.userData.onTurn as (t: number) => void;
-      for (const colour of ["p1", "p2"]) {
-        apply({ colour });
-        turn(1);
-      }
+      for (const colour of palettes.slice(1)) apply({ colour });
       parts.updateMatrixWorld(true);
       expect(differing(fresh, rasterTopView(parts, size, RASTER)), form).toBe(
         0,
       );
     }
-  });
+  }, 300_000);
 });

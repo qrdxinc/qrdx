@@ -99,7 +99,7 @@ const { POST } = await import("@/app/api/scenes/generate/route");
 const allowanceRoute = await import("@/app/api/scenes/allowance/route");
 const { runSceneGenerate } = await import("@/lib/scenes/generate-run");
 const { handleError } = await import("@/lib/error-response");
-const { FIR_ANSWER, FIR_SPEC, modelAnswer, sceneRow, useSceneTable } =
+const { EXAMPLE_ANSWER, EXAMPLE_SPEC, modelAnswer, sceneRow, useSceneTable } =
   await import("./fixtures");
 
 const gateway = installFakeGateway();
@@ -118,7 +118,7 @@ const rows = () => fakeDb.rows("generatedScene") as Record<string, unknown>[];
 const IP = "203.0.113.7";
 
 function generate(
-  body: unknown = { prompt: "a snowy fir tree with red baubles" },
+  body: unknown = { prompt: "a pepperoni pizza with mushrooms and olives" },
   signal?: AbortSignal,
 ) {
   return POST(
@@ -146,7 +146,7 @@ async function runWithBudget(
   try {
     const result = await runSceneGenerate({
       scope: { userId: "u1", organizationId: "ws-a", role: "owner" },
-      prompt: "a snowy fir tree",
+      prompt: "a pepperoni pizza",
       req: new Request("http://localhost/api/scenes/generate", {
         headers: { "x-real-ip": IP },
       }),
@@ -177,7 +177,7 @@ beforeEach(() => {
 
 describe("POST /api/scenes/generate", () => {
   it("keeps a scene: stores the spec, safety, scores, tokens and cost, and uses one of the month's scenes", async () => {
-    gateway.respondWith(() => modelAnswer(FIR_ANSWER));
+    gateway.respondWith(() => modelAnswer(EXAMPLE_ANSWER));
     const response = await generate();
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("private, no-store");
@@ -188,9 +188,9 @@ describe("POST /api/scenes/generate", () => {
     expect(body).toEqual({
       scene: {
         id: row.publicId,
-        name: "Snowy Fir",
-        line: FIR_SPEC.line,
-        spec: { ...FIR_SPEC, safety: 1 },
+        name: EXAMPLE_SPEC.name,
+        line: EXAMPLE_SPEC.line,
+        spec: { ...EXAMPLE_SPEC, safety: 1 },
         createdAt: (row.createdAt as Date).toISOString(),
       },
       allowance: {
@@ -207,9 +207,9 @@ describe("POST /api/scenes/generate", () => {
       organizationId: "ws-a",
       userId: "u1",
       status: "ready",
-      prompt: "a snowy fir tree with red baubles",
-      name: "Snowy Fir",
-      spec: { ...FIR_SPEC, safety: 1 },
+      prompt: "a pepperoni pizza with mushrooms and olives",
+      name: EXAMPLE_SPEC.name,
+      spec: { ...EXAMPLE_SPEC, safety: 1 },
       safety: 1,
       scores: PASSED.ok ? PASSED.scores : null,
       plan: "pro",
@@ -225,7 +225,7 @@ describe("POST /api/scenes/generate", () => {
     // The check scored the same spec, by the public id, inside the budget.
     expect(check).toHaveBeenCalledTimes(1);
     const [spec, id, options] = check.mock.calls[0]!;
-    expect(spec).toEqual(FIR_SPEC);
+    expect(spec).toEqual(EXAMPLE_SPEC);
     expect(id).toBe(row.publicId);
     expect(options.deadlineMs).toBeGreaterThan(Date.now());
     expect(options.deadlineMs).toBeLessThanOrEqual(Date.now() + 25_000);
@@ -237,7 +237,7 @@ describe("POST /api/scenes/generate", () => {
   });
 
   it("asks the gateway for Google only, no prompt training, minimal thinking, at most 1,500 output tokens, one call", async () => {
-    gateway.respondWith(() => modelAnswer(FIR_ANSWER));
+    gateway.respondWith(() => modelAnswer(EXAMPLE_ANSWER));
     expect((await generate()).status).toBe(200);
     expect(gateway.calls).toHaveLength(1);
     const { body, headers } = gateway.calls[0]!;
@@ -251,14 +251,14 @@ describe("POST /api/scenes/generate", () => {
     expect(headers["ai-language-model-id"]).toBe("google/gemini-3-flash");
     // The description goes as the user's message, the rules as the system's.
     const sent = JSON.stringify(body.prompt);
-    expect(sent).toContain("a snowy fir tree with red baubles");
+    expect(sent).toContain("a pepperoni pizza with mushrooms and olives");
     expect(sent).toContain("refusal");
   });
 
   it("logs one line a try, without the description", async () => {
     const info = vi.spyOn(console, "info").mockImplementation(() => {});
     try {
-      gateway.respondWith(() => modelAnswer(FIR_ANSWER));
+      gateway.respondWith(() => modelAnswer(EXAMPLE_ANSWER));
       expect((await generate()).status).toBe(200);
       const lines = info.mock.calls
         .map(([line]) => String(line))
@@ -274,7 +274,7 @@ describe("POST /api/scenes/generate", () => {
       });
       expect(logged.modelMs).toBeGreaterThanOrEqual(0);
       expect(logged.checkMs).toBeGreaterThanOrEqual(0);
-      expect(lines[0]).not.toContain("fir tree");
+      expect(lines[0]).not.toContain("mushrooms and olives");
     } finally {
       info.mockRestore();
     }
@@ -304,7 +304,7 @@ describe("POST /api/scenes/generate", () => {
   });
 
   it("rate limits per person and per IP", async () => {
-    gateway.respondWith(() => modelAnswer(FIR_ANSWER));
+    gateway.respondWith(() => modelAnswer(EXAMPLE_ANSWER));
     expect((await generate()).status).toBe(200);
     expect(state.checked).toEqual([
       "scene-generate:user:u1",
@@ -386,7 +386,7 @@ describe("POST /api/scenes/generate", () => {
 
   it("answers 422 to the model's refusal, records its cost and doesn't count it", async () => {
     gateway.respondWith(() =>
-      modelAnswer({ ...FIR_ANSWER, refused: true, refusal: "brand" }),
+      modelAnswer({ ...EXAMPLE_ANSWER, refused: true, refusal: "brand" }),
     );
     const response = await generate({
       prompt: "a fir in a famous sports team's colours",
@@ -409,9 +409,9 @@ describe("POST /api/scenes/generate", () => {
     });
   });
 
-  it("answers 422 'can't draw that yet' to a subject the forms can't draw, and doesn't count it", async () => {
+  it("answers 422 'can't build that yet' to a subject no ground builds well, and doesn't count it", async () => {
     gateway.respondWith(() =>
-      modelAnswer({ ...FIR_ANSWER, refused: true, refusal: "unsupported" }),
+      modelAnswer({ ...EXAMPLE_ANSWER, refused: true, refusal: "unsupported" }),
     );
     const response = await generate({ prompt: "a snowman on a hill" });
     expect(response.status).toBe(422);
@@ -420,7 +420,7 @@ describe("POST /api/scenes/generate", () => {
       code: "SCENE_NOT_DRAWABLE",
       data: { reason: "unsupported" },
     });
-    expect(body.message).toContain("We can't draw that yet.");
+    expect(body.message).toContain("We can't build that yet.");
     expect(body.message).toContain("Nothing was used from your allowance.");
     expect(rows()[0]).toMatchObject({
       status: "refused",
@@ -435,7 +435,7 @@ describe("POST /api/scenes/generate", () => {
 
   it("refuses labels the model wrote that break the rules, like a refusal", async () => {
     gateway.respondWith(() =>
-      modelAnswer({ ...FIR_ANSWER, name: "Temple Fir" }),
+      modelAnswer({ ...EXAMPLE_ANSWER, name: "Temple Pizza" }),
     );
     const response = await generate();
     expect(response.status).toBe(422);
@@ -448,7 +448,7 @@ describe("POST /api/scenes/generate", () => {
   it("repairs an answer once: the second call gets the issues, and both calls' cost is recorded", async () => {
     let call = 0;
     gateway.respondWith(() =>
-      ++call === 1 ? modelAnswer("{ not json") : modelAnswer(FIR_ANSWER),
+      ++call === 1 ? modelAnswer("{ not json") : modelAnswer(EXAMPLE_ANSWER),
     );
     const response = await generate();
     expect(response.status).toBe(200);
@@ -489,7 +489,7 @@ describe("POST /api/scenes/generate", () => {
   });
 
   it("answers 422 when no safety level scans, keeps the scores and doesn't count it", async () => {
-    gateway.respondWith(() => modelAnswer(FIR_ANSWER));
+    gateway.respondWith(() => modelAnswer(EXAMPLE_ANSWER));
     const scores = { short: [64, 70], long: [40, 52] };
     check.mockResolvedValueOnce({ ok: false, reason: "not-scannable", scores });
     const response = await generate();
@@ -506,7 +506,7 @@ describe("POST /api/scenes/generate", () => {
   });
 
   it("answers 504 when the check runs out of time", async () => {
-    gateway.respondWith(() => modelAnswer(FIR_ANSWER));
+    gateway.respondWith(() => modelAnswer(EXAMPLE_ANSWER));
     check.mockResolvedValueOnce({ ok: false, reason: "timeout" });
     const response = await generate();
     expect(response.status).toBe(504);
