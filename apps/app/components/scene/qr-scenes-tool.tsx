@@ -201,9 +201,9 @@ const sameChoice = (a: SceneChoice, b: SceneChoice) =>
   a.sky === b.sky &&
   a.backdrop === b.backdrop;
 
-/** A generated scene, a link and a palette: what the page's local check scores. */
-const checkKey = (gen: string, link: string, colour: string) =>
-  `${gen}\u0000${link}\u0000${colour}`;
+/** A generated scene, a link, a palette and a light: what the page's local check scores. */
+const checkKey = (gen: string, link: string, colour: string, light: string) =>
+  `${gen}\u0000${link}\u0000${colour}\u0000${light}`;
 
 const sameRect = (a: FrameRect | null, b: FrameRect) =>
   a !== null &&
@@ -321,6 +321,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
           fromQuery.gen,
           shared.link ?? CANONICAL_ORIGIN,
           fromQuery.colour,
+          fromQuery.light,
         );
       }
       setChoice(
@@ -486,22 +487,25 @@ export function QrScenesTool({ heading }: { heading: string }) {
    */
   const showGenerated = useCallback(
     async (scene: { id: string; spec: SceneSpec }, signal?: AbortSignal) => {
-      const { drawnLink: forLink } = latest.current;
+      const { choice: before, drawnLink: forLink } = latest.current;
+      // Checked in the light it will be drawn in: the stage's
+      const forLight = before.light;
       const { safety } = await checkSceneLocally({
         colour: "p0",
         from: toSafetyLevel(scene.spec.safety),
         id: scene.id,
+        light: forLight,
         link: forLink,
         signal,
         spec: scene.spec,
       });
-      settled.current = checkKey(scene.id, forLink, "p0");
+      settled.current = checkKey(scene.id, forLink, "p0", forLight);
       const now = latest.current;
       now.commit(
         generatedChoice(scene.id, {
           backdrop: now.choice.backdrop,
           colour: "p0",
-          light: now.choice.light,
+          light: forLight,
           safety,
         }),
       );
@@ -551,19 +555,21 @@ export function QrScenesTool({ heading }: { heading: string }) {
     );
   }, [choice.gen, generated?.status, g]);
 
-  // A generated scene on another link or palette than the one checked:
-  // the local check again (no AI), from the server's safety level up
+  // A generated scene on another link, palette or light than the one
+  // checked: the local check again (no AI), from the server's safety level up
   useEffect(() => {
     const gen = choice.gen;
     if (!(gen && genScene)) return;
     const colour = choice.colour;
-    const key = checkKey(gen, drawnLink, colour);
+    const light = choice.light;
+    const key = checkKey(gen, drawnLink, colour, light);
     if (settled.current === key) return;
     const controller = new AbortController();
     checkSceneLocally({
       colour,
       from: toSafetyLevel(genScene.spec.safety),
       id: gen,
+      light,
       link: drawnLink,
       signal: controller.signal,
       spec: genScene.spec,
@@ -571,7 +577,9 @@ export function QrScenesTool({ heading }: { heading: string }) {
       ({ safety }) => {
         settled.current = key;
         setChoice((current) =>
-          current.gen === gen && current.colour === colour
+          current.gen === gen &&
+          current.colour === colour &&
+          current.light === light
             ? { ...current, safety }
             : current,
         );
@@ -583,7 +591,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
       },
     );
     return () => controller.abort();
-  }, [choice.gen, choice.colour, drawnLink, genScene]);
+  }, [choice.gen, choice.colour, choice.light, drawnLink, genScene]);
 
   const shareUrl = () =>
     `${window.location.origin}${window.location.pathname}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}`;
