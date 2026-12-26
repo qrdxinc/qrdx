@@ -263,3 +263,53 @@ describe("the world adapter's build", () => {
     }
   }, 120_000);
 });
+
+/** Triangles drawn once (an instanced mesh's per instance), as the kit builds them. */
+function triangles(group: THREE.Object3D): number {
+  let total = 0;
+  group.traverse((object) => {
+    const mesh = object as THREE.InstancedMesh;
+    if (!(mesh.isMesh && mesh.visible)) return;
+    const geometry = mesh.geometry;
+    const count =
+      (geometry.index?.count ?? geometry.getAttribute("position").count) / 3;
+    total += count * (mesh.isInstancedMesh ? mesh.count : 1);
+  });
+  return total;
+}
+
+describe("the world adapter's triangle budget", () => {
+  // The page draws a frame at the angle about four times over (the shadow,
+  // the depth and the colour passes): Chrome on Metal counted 2.49 M at the
+  // angle on the long link for this mix on another cake whose count here
+  // was 631k (26 Dec; the live cake 2.25 M). The bound leaves 3% of room;
+  // without the shares, the eval's
+  // first birthday cake counted 3.35 M (2.28 M with them).
+  it("keeps a cake of its heaviest parts under the long link's budget: blackberries, rosettes and meringues fill at most their share", () => {
+    const tart = HAND_SPECS.find(([id]) => id === "berry-tart")?.[1];
+    if (!tart) throw new Error("no berry-tart hand spec");
+    const heavy: SceneSpec = {
+      ...tart,
+      dark: [
+        { part: "blueberries", weight: 5 },
+        { part: "mixed-fruit", weight: 5 },
+        { part: "blackberries", weight: 5 },
+      ],
+      light: [
+        { part: "sugar-pearls", weight: 5 },
+        { part: "cream-rosettes", weight: 5 },
+        { part: "meringues", weight: 5 },
+      ],
+    };
+    const { group } = build(heavy, 0, LONG_LINK);
+    expect(triangles(group)).toBeLessThan(650_000);
+    const onlyHeavy: SceneSpec = {
+      ...tart,
+      dark: [{ part: "blackberries", weight: 5 }],
+      light: [{ part: "cream-rosettes", weight: 5 }],
+    };
+    expect(triangles(build(onlyHeavy, 0, LONG_LINK).group)).toBeLessThan(
+      600_000,
+    );
+  }, 120_000);
+});

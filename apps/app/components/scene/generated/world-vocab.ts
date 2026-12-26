@@ -187,6 +187,15 @@ export interface PartVocab {
   tall?: boolean;
   /** What it is, for the model */
   label: string;
+  /**
+   * The most of its side's rectangles of a size it may fill (0 to 1), for a
+   * part with many triangles: the long link at the angle stays under the
+   * island kit's 2.5 M (world-adapter.ts tableOf). Measured in Node, one part
+   * filling every dark (or light) rectangle of a cake on the long link:
+   * blackberries 1.23 M triangles, cream rosettes 0.99 M, meringues 0.88 M,
+   * chocolate squares 0.42 M.
+   */
+  maxShare?: number;
 }
 
 const ALL: readonly Size[] = [1, 2, 3, 4];
@@ -196,7 +205,7 @@ const v = (
   side: "dark" | "light",
   sizes: readonly Size[],
   label: string,
-  extra: Pick<PartVocab, "also" | "tall"> = {},
+  extra: Pick<PartVocab, "also" | "tall" | "maxShare"> = {},
 ): PartVocab => ({ id, home, side, sizes, label, ...extra });
 
 export const PARTS: readonly PartVocab[] = [
@@ -216,7 +225,9 @@ export const PARTS: readonly PartVocab[] = [
   v("olive-oil", "dish", "light", [1, 2], "a drizzle of oil"),
   // The cake
   v("blueberries", "cake", "dark", [1, 2, 3], "blueberries"),
-  v("blackberries", "cake", "dark", [1, 2, 4], "blackberries"),
+  v("blackberries", "cake", "dark", [1, 2, 4], "blackberries", {
+    maxShare: 0.05,
+  }),
   v("cherries", "cake", "dark", [1, 2, 4], "dark cherries"),
   v("chocolate-curls", "cake", "dark", [2, 3], "dark chocolate curls"),
   v("chocolate-squares", "cake", "dark", ALL, "chocolate squares"),
@@ -225,8 +236,10 @@ export const PARTS: readonly PartVocab[] = [
   v("mixed-fruit", "cake", "dark", [3, 4], "berries and fruit heaped"),
   v("buttercream", "cake", "light", ALL, "piped buttercream"),
   v("sugar-pearls", "cake", "light", [1, 2, 3], "sugar pearls"),
-  v("meringues", "cake", "light", ALL, "meringue kisses"),
-  v("cream-rosettes", "cake", "light", [1, 2, 4], "cream rosettes"),
+  v("meringues", "cake", "light", ALL, "meringue kisses", { maxShare: 0.15 }),
+  v("cream-rosettes", "cake", "light", [1, 2, 4], "cream rosettes", {
+    maxShare: 0.15,
+  }),
   v("marshmallows", "cake", "light", [1], "marshmallows"),
   v("white-chocolate", "cake", "light", [2, 3], "white chocolate curls"),
   v("macarons", "cake", "light", [4], "pale macarons"),

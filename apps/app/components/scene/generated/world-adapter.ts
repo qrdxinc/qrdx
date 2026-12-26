@@ -23,10 +23,10 @@ import {
   partDraw,
 } from "./world-parts";
 import {
-  type EyeId,
   EYES,
-  type GroundId,
+  type EyeId,
   GROUNDS,
+  type GroundId,
   partVocab,
   type Size,
 } from "./world-vocab";
@@ -115,11 +115,38 @@ function tableOf(
       const vocab = partVocab(entry.part);
       if (!vocab?.sizes.includes(size)) continue;
       const drawn = onGround(entry.part, spec.ground);
-      list.push([guard && vocab.tall ? guard(drawn, side) : drawn, entry.weight]);
+      list.push([
+        guard && vocab.tall ? guard(drawn, side) : drawn,
+        entry.weight,
+      ]);
     }
-    if (list.length > 0) return row(list);
     const fallback = plain[size - 1] as Part;
-    return row([[guard ? guard(fallback, side) : fallback, 1]]);
+    const plainEntry: [Part, number] = [
+      guard ? guard(fallback, side) : fallback,
+      1,
+    ];
+    if (list.length === 0) return row([plainEntry]);
+    // A part with many triangles fills at most its share (PartVocab
+    // maxShare) of these rectangles; the rest goes to the spec's other
+    // parts, or to the live scene's own plain part when there are none.
+    const shares = spec[side]
+      .filter((entry) => partVocab(entry.part)?.sizes.includes(size))
+      .map((entry) => partVocab(entry.part)?.maxShare);
+    let rest = list.reduce(
+      (sum, [, weight], i) => (shares[i] === undefined ? sum + weight : sum),
+      0,
+    );
+    if (rest === 0) {
+      list.push(plainEntry);
+      rest = 1;
+    }
+    for (const [i, share] of shares.entries()) {
+      const entry = list[i] as [Part, number];
+      if (share !== undefined) {
+        entry[1] = Math.min(entry[1], (share / (1 - share)) * rest);
+      }
+    }
+    return row(list);
   };
   return { 1: bySize(1), 2: bySize(2), 3: bySize(3), 4: bySize(4) };
 }
@@ -267,4 +294,3 @@ export function worldScene(
     ? { ...scene, island: { ...scene.island, view: draw.view } }
     : scene;
 }
-
