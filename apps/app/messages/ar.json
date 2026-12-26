@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} سنويًا",
       "winter30Badge": "{code} · خصم {percent, number}% على الدورة الأولى",
       "winter30Note": "لدورة الفوترة الأولى فقط، حتى 31 ديسمبر 2026.",
-      "note": "تتم عملية الدفع عبر Polar، وقد تُضاف ضرائب محلية. يمكنك الإلغاء في أي وقت.",
+      "note": "قد تُضاف الضرائب المحلية عند الدفع. يمكنك الإلغاء في أي وقت.",
       "switchTo": "التبديل إلى {plan}",
       "openPortal": "فتح البوابة",
       "failed": "تعذّر فتح صفحة الدفع. حاول مرة أخرى بعد قليل.",
@@ -262,9 +262,9 @@
         "failed": "لم تُفتح صفحة الدفع. حاول مرة أخرى بعد قليل."
       },
       "intent": {
-        "codeCreated": "أنشأت {used, number} من أصل {limit, number} من رموز QR الديناميكية في حسابك المجاني. جرّب Pro مجانًا لمدة 14 يومًا، دون الحاجة إلى بطاقة.",
-        "pagePublished": "صفحتك الآن متاحة. يتضمن الحساب المجاني 1 صفحة مستضافة. جرّب Pro مجانًا لمدة 14 يومًا دون الحاجة إلى بطاقة، للحصول على صفحات غير محدودة.",
-        "nearLimit": "أنت قريب من أحد الحدود في حسابك المجاني. جرّب Pro مجانًا لمدة 14 يومًا، دون الحاجة إلى بطاقة."
+        "codeCreated": "لقد أنشأت {used, number} من أصل {limit, number} من الرموز الديناميكية في حسابك المجاني. تجعلها Pro غير محدودة.",
+        "pagePublished": "صفحتك منشورة الآن. يتضمن الحساب المجاني {pages, plural, one {صفحة مستضافة واحدة} two {صفحتين مستضافتين} few {# صفحات مستضافة} many {# صفحة مستضافة} other {# صفحة مستضافة}}. تجعلها Pro غير محدودة.",
+        "nearLimit": "أنت قريب من الحد الأقصى في حسابك المجاني. تزيل Pro هذا الحد."
       },
       "preview": {
         "note": "لا حاجة إلى بطاقة، ولن يُخصم أي مبلغ عند انتهاء الفترة. إذا واصلت استخدام Pro بعد ذلك، فالسعر {month} في الشهر أو {year} في السنة.",
@@ -2675,7 +2675,13 @@
       "resultSummary": "وضوح رمز QR {visibility, number} · الإبداع {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · فشلت # نسخة ولم تستهلك أي رصيد} other { · فشلت # نسخ ولم تستهلك أي رصيد}}. تستهلك كل صورة 1 رصيد فن بالذكاء الاصطناعي، وتنزيل حجم الطباعة مجاني.",
       "idleExample": "مثال",
       "idleScans": "المسح",
-      "idleLabel": "مثال: يتحول رمز QR العادي لهذه الصفحة إلى فن بالذكاء الاصطناعي يمكن مسحه."
+      "idleLabel": "مثال: يتحول رمز QR العادي لهذه الصفحة إلى فن بالذكاء الاصطناعي يمكن مسحه.",
+      "afterDownload": {
+        "staticNote": "هذه الصورة ثابتة: لا يمكن تغيير رابطها بعد مشاركتها. ارسم الرابط نفسه كرمز QR ديناميكي لتعدّله لاحقًا؛ تستهلك الصورة الجديدة 1 رصيد.",
+        "makeDynamic": "اجعله ديناميكيًا",
+        "pro": "تتيح خطة Pro إنشاء {count, number} صورة فنية بالذكاء الاصطناعي شهريًا، إضافة إلى رموز ديناميكية غير محدودة.",
+        "dismiss": "إغلاق"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "رابط أو نص",
@@ -2722,7 +2728,8 @@
       "clearerCode": "رمز أوضح",
       "followsYourPrompt": "يتبع وصفك",
       "interpretsFreely": "تفسير حر",
-      "generateVariations": "{count, plural, one {إنشاء فن QR} two {إنشاء # نسختين} few {إنشاء # نسخ} many {إنشاء # نسخة} other {إنشاء # نسخة}}"
+      "generateVariations": "{count, plural, one {إنشاء فن QR} two {إنشاء # نسختين} few {إنشاء # نسخ} many {إنشاء # نسخة} other {إنشاء # نسخة}}",
+      "proAllowance": "تتيح خطة Pro إنشاء {count, number} صورة شهريًا، منذ لحظة الترقية."
     },
     "artModes": {
       "mode": "الوضع",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "خلفية شفافة",
         "makeManyFromACsv": "أنشئ عدة رموز من ملف CSV بهذا النمط",
         "openPrintStudio": "استوديو الطباعة (لافتات مكتبية وملصقات وبطاقات)",
-        "nudgeDynamic": "تنزيلك مجاني وبلا علامة مائية. يمكن لحساب مجاني حفظ هذا التصميم وتحويله إلى رمز QR ديناميكي يمكنك تعديله وتتبعه. يتضمن الباقة المجانية {dynamic, number} رموز QR ديناميكية، و{pages, plural, one {# صفحة مستضافة} other {# صفحات مستضافة}}، ورموز QR ثابتة غير محدودة.",
-        "nudgeDynamicCta": "احفظ وتتبّع عمليات المسح",
-        "nudgeSave": "تنزيلك مجاني وبلا علامة مائية. يحفظ الحساب المجاني هذا التصميم على جميع أجهزتك. يتضمن الباقة المجانية {dynamic, number} رموز QR ديناميكية، و{pages, plural, one {# صفحة مستضافة} other {# صفحات مستضافة}}، ورموز QR ثابتة غير محدودة.",
-        "nudgeSaveCta": "حفظ التصميم",
+        "afterDownload": {
+          "dynamicTitle": "اجعل هذا الرمز قابلاً للتعديل بعد الطباعة",
+          "dynamicBody": "أنشئ حسابًا مجانيًا لتحويل هذا التصميم إلى رمز QR ديناميكي. يمكنك تغيير وجهته بعد الطباعة، وعرض عمليات المسح حسب البلد والمدينة والجهاز. تتضمن الخطة المجانية {dynamic, plural, one {رمز QR ديناميكي واحد} two {رمزي QR ديناميكيين} few {# رموز QR ديناميكية} many {# رمز QR ديناميكي} other {# رمز QR ديناميكي}}.",
+          "dynamicCta": "اجعله قابلاً للتعديل",
+          "saveTitle": "احفظ هذا التصميم في حسابك",
+          "saveBody": "أنشئ حسابًا مجانيًا للاحتفاظ بهذا التصميم وفتحه على أي جهاز. تتضمن الخطة المجانية رموز QR ثابتة غير محدودة و{dynamic, plural, one {رمز QR ديناميكي واحد} two {رمزي QR ديناميكيين} few {# رموز QR ديناميكية} many {# رمز QR ديناميكي} other {# رمز QR ديناميكي}}.",
+          "saveCta": "حفظ التصميم",
+          "notNow": "ليس الآن"
+        },
         "scannedFromAbout": "يُمسح من مسافة تقارب",
         "setsTheCodeWidthBelow": "يحدد عرض الرمز أدناه.",
         "codeWidth": "عرض الرمز",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "الحجم النهائي {width} × {height}",
         "finishedSizeOnPage": "الحجم النهائي {width} × {height} (الصفحة {pageWidth} × {pageHeight})",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "صورة 3D للرمز، أو نموذج للطباعة على طابعة 3D.",
@@ -2919,34 +2959,6 @@
           "previewPrint": "نموذج الطباعة 3D كما يظهر من الأمام",
           "pictureFormat": "صورة 3D · {file}",
           "totalHeight": "الارتفاع"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "رمز أوضح",
         "followsYourPrompt": "يتبع وصفك",
         "interpretsFreely": "تفسير حر",
-        "generateVariations": "{count, plural, one {إنشاء فن QR} two {إنشاء تنويعين} few {إنشاء # تنويعات} many {إنشاء # تنويعًا} other {إنشاء # تنويع}}"
+        "generateVariations": "{count, plural, one {إنشاء فن QR} two {إنشاء تنويعين} few {إنشاء # تنويعات} many {إنشاء # تنويعًا} other {إنشاء # تنويع}}",
+        "proAllowance": "تنشئ خطة Pro عدد {count, number} صورة شهريًا، اعتبارًا من لحظة الترقية."
       },
       "artCanvas": {
         "downloadPng": "تنزيل PNG",
@@ -10258,7 +10271,6 @@
           "fullHistory": "اطّلع على كل عمليات المسح، لا على آخر {months, plural, one {شهر} two {شهرين} few {# أشهر} many {# شهرًا} other {# شهر}} فقط",
           "price": "سعر Pro هو {month} شهريًا أو {year} سنويًا.",
           "priceSale": "سعر Pro هو {saleMonth} شهريًا أو {saleYear} سنويًا للدورة الأولى باستخدام WINTER30 (ثم {month} شهريًا أو {year} سنويًا).",
-          "upgradeToPro": "الترقية إلى Pro",
           "seePro": "عرض Pro",
           "hide": "إخفاء",
           "invite": "أو <link>ادعُ صديقًا</link>: عندما ينشئ أول رمز ديناميكي له، تحصلان معًا على {count, number} إضافية."
@@ -10952,7 +10964,7 @@
       "activeBody": "خطتك {plan} مفعّلة.",
       "trialTitle": "بدأت تجربة {plan}",
       "processingTitle": "جارٍ معالجة الدفع",
-      "processingBody": "تُفعَّل خطتك فور تأكيد Polar للدفع، وعادةً خلال دقيقة. تعيد هذه الصفحة الفحص تلقائياً لمدة دقيقة تقريباً.",
+      "processingBody": "سيتم تفعيل خطتك فور تأكيد الدفع، وعادةً يستغرق ذلك أقل من دقيقة. تعيد هذه الصفحة التحقق تلقائيًا لمدة دقيقة تقريبًا.",
       "checksStopped": "استغرق الأمر وقتاً أطول من المعتاد، وتوقفت هذه الصفحة عن الفحص تلقائياً. أعد تحميلها بعد بضع دقائق. وإذا لم تتغير خطتك بعد ذلك، فراسلنا على <mail>{email}</mail>.",
       "reload": "إعادة التحميل",
       "checkNow": "تحقق الآن",

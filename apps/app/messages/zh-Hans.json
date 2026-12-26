@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} 年付",
       "winter30Badge": "{code} · 首个计费周期立减 {percent, number}%",
       "winter30Note": "仅限首个计费周期，有效期至 2026 年 12 月 31 日。",
-      "note": "结账在 Polar 上进行，可能会加收当地税费。可随时取消。",
+      "note": "结账时可能会加收当地税费。可随时取消。",
       "switchTo": "切换到 {plan}",
       "openPortal": "打开管理门户",
       "failed": "结账页面未能打开，请稍后再试。",
@@ -262,9 +262,9 @@
         "failed": "结账页面未能打开。请稍后再试。"
       },
       "intent": {
-        "codeCreated": "你的免费版账户已创建 {used, number} 个动态二维码，上限为 {limit, number} 个。免费试用 Pro 14 天，无需绑定银行卡。",
-        "pagePublished": "你的页面已上线。免费版包含 1 个托管页面。免费试用 Pro 14 天，无需绑定银行卡，即可使用不限数量的页面。",
-        "nearLimit": "你的免费版账户即将达到使用上限。免费试用 Pro 14 天，无需绑定银行卡。"
+        "codeCreated": "您的免费版账户已创建 {used, number} 个动态码，上限为 {limit, number} 个。升级到 Pro 后不再限制数量。",
+        "pagePublished": "您的页面已上线。免费版包含 {pages, plural, one {# 个托管页面} other {# 个托管页面}}。升级到 Pro 后不再限制数量。",
+        "nearLimit": "您的免费版账户即将达到使用上限。Pro 可解除该限制。"
       },
       "preview": {
         "note": "无需绑定银行卡，试用结束时不会扣费。如果之后继续使用 Pro，价格为每月 {month} 或每年 {year}。",
@@ -2675,7 +2675,13 @@
       "resultSummary": "二维码可见度 {visibility, number} · 创意度 {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · # 个变体生成失败，未消耗点数}}。每张图片消耗 1 个 AI 艺术点数；印刷尺寸下载免费。",
       "idleExample": "示例",
       "idleScans": "扫描",
-      "idleLabel": "示例：本页面的普通二维码变成了仍可扫描的 AI 艺术图。"
+      "idleLabel": "示例：本页面的普通二维码变成了仍可扫描的 AI 艺术图。",
+      "afterDownload": {
+        "staticNote": "这张图片是静态的：分享之后，其中的链接就无法再更改。将同一链接绘制为动态二维码，之后即可编辑；新图片会使用 1 个额度。",
+        "makeDynamic": "改为动态二维码",
+        "pro": "Pro 每月可生成 {count, number} 张 AI 艺术图片，并提供不限数量的动态二维码。",
+        "dismiss": "关闭"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "链接或文本",
@@ -2722,7 +2728,8 @@
       "clearerCode": "二维码更清晰",
       "followsYourPrompt": "紧贴您的提示词",
       "interpretsFreely": "自由发挥",
-      "generateVariations": "{count, plural, one {生成二维码艺术图} other {生成 # 个变体}}"
+      "generateVariations": "{count, plural, one {生成二维码艺术图} other {生成 # 个变体}}",
+      "proAllowance": "Pro 每月可生成 {count, number} 张图片，升级后立即生效。"
     },
     "artModes": {
       "mode": "模式",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "透明背景",
         "makeManyFromACsv": "用此样式从 CSV 批量生成",
         "openPrintStudio": "打印工作室（台卡、海报和标签）",
-        "nudgeDynamic": "下载免费，不带水印。免费账户可以保存此设计，并将其变成可编辑、可追踪的动态二维码。免费版包含 {dynamic, number} 个动态二维码、{pages, plural, one {# 个托管页面} other {# 个托管页面}}，以及不限数量的静态二维码。",
-        "nudgeDynamicCta": "保存并追踪扫描",
-        "nudgeSave": "下载免费，不带水印。免费账户可在所有设备上保存此设计。免费版包含 {dynamic, number} 个动态二维码、{pages, plural, one {# 个托管页面} other {# 个托管页面}}，以及不限数量的静态二维码。",
-        "nudgeSaveCta": "保存设计",
+        "afterDownload": {
+          "dynamicTitle": "让这个二维码在打印后仍可编辑",
+          "dynamicBody": "创建免费账户，即可将此设计变为动态二维码。打印之后，你仍可更改它的指向目标，并按国家、城市和设备查看扫描情况。免费版包含 {dynamic, plural, one {# 个动态二维码} other {# 个动态二维码}}。",
+          "dynamicCta": "设为可编辑",
+          "saveTitle": "将此设计保存到你的账户",
+          "saveBody": "创建免费账户，即可保留此设计，并在任何设备上打开。免费版包含不限数量的静态二维码和 {dynamic, plural, one {# 个动态二维码} other {# 个动态二维码}}。",
+          "saveCta": "保存设计",
+          "notNow": "暂不"
+        },
         "scannedFromAbout": "可扫描距离约",
         "setsTheCodeWidthBelow": "将设置下方的二维码宽度。",
         "codeWidth": "二维码宽度",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "成品尺寸 {width} × {height}",
         "finishedSizeOnPage": "成品尺寸 {width} × {height}（页面 {pageWidth} × {pageHeight}）",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "二维码的 3D 图片，或可用 3D 打印机打印的模型。",
@@ -2919,34 +2959,6 @@
           "previewPrint": "3D 打印模型正面视图",
           "pictureFormat": "3D 图片 · {file}",
           "totalHeight": "高度"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "更清晰的二维码",
         "followsYourPrompt": "贴合你的提示词",
         "interpretsFreely": "自由发挥",
-        "generateVariations": "{count, plural, =1 {生成二维码艺术图} other {生成 # 个变体}}"
+        "generateVariations": "{count, plural, =1 {生成二维码艺术图} other {生成 # 个变体}}",
+        "proAllowance": "升级后，Pro 每月可生成 {count, number} 张图片。"
       },
       "artCanvas": {
         "downloadPng": "下载 PNG",
@@ -10258,7 +10271,6 @@
           "fullHistory": "回顾每一次扫描，而不只是最近{months, plural, one {一个月} other {# 个月}}",
           "price": "Pro 每月 {month}，或每年 {year}。",
           "priceSale": "首个周期使用 WINTER30，Pro 每月 {saleMonth} 或每年 {saleYear}（之后每月 {month} 或每年 {year}）。",
-          "upgradeToPro": "升级到 Pro",
           "seePro": "查看 Pro",
           "hide": "隐藏",
           "invite": "或者<link>邀请好友</link>：好友制作第一个动态二维码后，你们双方都可以多获得 {count, number} 个。"
@@ -10952,7 +10964,7 @@
       "activeBody": "你的 {plan} 套餐已生效。",
       "trialTitle": "您的 {plan} 试用已开始",
       "processingTitle": "付款处理中",
-      "processingBody": "Polar 确认付款后，您的套餐会立即生效，通常在一分钟内。本页面会自动重新检查，持续约一分钟。",
+      "processingBody": "付款确认后，您的套餐会立即生效，通常在一分钟内。本页面会自动重新检查，持续约一分钟。",
       "checksStopped": "处理时间比平时更长，本页面已停止自动检查。请几分钟后重新加载。如果之后您的套餐仍未变更，请发邮件至 <mail>{email}</mail>。",
       "reload": "重新加载",
       "checkNow": "立即检查",

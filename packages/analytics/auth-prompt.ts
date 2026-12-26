@@ -1,3 +1,4 @@
+import type { DownloadPromptProps } from "./events";
 import { track } from "./track";
 
 /**
@@ -140,22 +141,30 @@ export function takeAuthPrompt(
  */
 export function trackAuthPromptShown(
   prompt: AuthPrompt,
-  kind: AuthPromptKind
+  kind: AuthPromptKind,
+  details: DownloadPromptProps = {}
 ): void {
   const surface = cleanSurface(prompt.surface);
   if (kind === "dialog") rememberAuthPrompt({ ...prompt, surface });
-  track("auth_prompt_shown", { reason: prompt.reason, surface, kind });
+  track("auth_prompt_shown", {
+    reason: prompt.reason,
+    surface,
+    kind,
+    ...details,
+  });
 }
 
 /** auth_prompt_dismissed: closed without signing in, or a nudge waved off. */
 export function trackAuthPromptDismissed(
   prompt: AuthPrompt,
-  kind: AuthPromptKind
+  kind: AuthPromptKind,
+  details: DownloadPromptProps = {}
 ): void {
   if (kind === "dialog") forgetAuthPrompt();
   track("auth_prompt_dismissed", {
     reason: prompt.reason,
     surface: cleanSurface(prompt.surface),
     kind,
+    ...details,
   });
 }

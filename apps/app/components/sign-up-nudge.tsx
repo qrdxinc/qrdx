@@ -24,8 +24,9 @@ import {
 /**
  * Whether a sign-up line may show: `wanted` (the moment came), the session
  * has loaded with nobody signed in, this browser hasn't waved it off, and
- * it hasn't appeared in this tab yet (or is on screen now). Decided after
- * mount, so the server HTML never differs.
+ * it hasn't appeared in this tab yet (or is on screen now; the one after a
+ * download has no such cap). Decided after mount, so the server HTML never
+ * differs.
  */
 export function useSignUpNudge(id: SignUpNudgeId, wanted: boolean) {
   const { data: session, isPending } = authClient.useSession();
@@ -38,14 +39,15 @@ export function useSignUpNudge(id: SignUpNudgeId, wanted: boolean) {
     if (!(wanted && signedOut) || state !== "unknown") return;
     setState(isNudgeDismissed(id) || isNudgeCapped(id) ? "blocked" : "allowed");
   }, [id, wanted, signedOut, state]);
-  // Once its moment has passed, it doesn't come back in this tab.
+  // Its moment has passed: the next one is decided afresh (a nudge that
+  // shows once per tab is capped by then).
   useEffect(() => {
-    if (!wanted && state === "allowed") setState("blocked");
+    if (!wanted && state !== "unknown") setState("unknown");
   }, [wanted, state]);
 
   return {
     shown: wanted && signedOut && state === "allowed",
-    /** Waved off for good in this browser. */
+    /** Waved off in this browser (lib/sign-up-nudges.ts says for how long). */
     dismiss: () => {
       dismissNudge(id);
       setState("blocked");
@@ -67,7 +69,6 @@ export function SignUpNudge({
   onCta,
   onDismiss,
   stacked = false,
-  prominent = false,
   className,
 }: {
   id: SignUpNudgeId;
@@ -79,8 +80,6 @@ export function SignUpNudge({
   onDismiss: () => void;
   /** The buttons under the text, for a narrow column. */
   stacked?: boolean;
-  /** A clearer banner after a download, still dismissible and not a paywall. */
-  prominent?: boolean;
   className?: string;
 }) {
   const t = useTranslations("auth.nudge");
@@ -96,10 +95,7 @@ export function SignUpNudge({
   return (
     <div
       className={cn(
-        "text-muted-foreground flex gap-3 text-pretty",
-        prominent
-          ? "bg-muted/60 rounded-md border px-3 py-3 text-sm"
-          : "text-xs",
+        "text-muted-foreground flex gap-3 text-xs text-pretty",
         stacked ? "flex-col items-start gap-2" : "items-start",
         className,
       )}
@@ -113,11 +109,11 @@ export function SignUpNudge({
         )}
       >
         <Button
-          className={prominent ? "h-8 px-3 text-sm" : "h-7 px-2.5 text-xs"}
+          className="h-7 px-2.5 text-xs"
           onClick={onCta}
           size="sm"
           type="button"
-          variant={prominent ? "default" : "outline"}
+          variant="outline"
         >
           {cta}
         </Button>

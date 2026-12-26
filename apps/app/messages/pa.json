@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} ਸਾਲਾਨਾ",
       "winter30Badge": "{code} · ਪਹਿਲੇ ਬਿਲਿੰਗ ਚੱਕਰ ਤੇ {percent, number}% ਛੂਟ",
       "winter30Note": "ਸਿਰਫ਼ ਪਹਿਲੇ ਬਿਲਿੰਗ ਚੱਕਰ ਲਈ, 31 ਦਸੰਬਰ 2026 ਤੱਕ।",
-      "note": "ਚੈੱਕਆਊਟ Polar 'ਤੇ ਹੈ; ਸਥਾਨਕ ਟੈਕਸ ਜੁੜ ਸਕਦੇ ਹਨ। ਕਦੇ ਵੀ ਰੱਦ ਕਰੋ।",
+      "note": "ਚੈੱਕਆਊਟ ਵੇਲੇ ਸਥਾਨਕ ਟੈਕਸ ਜੋੜੇ ਜਾ ਸਕਦੇ ਹਨ। ਕਦੇ ਵੀ ਰੱਦ ਕਰੋ।",
       "switchTo": "{plan} 'ਤੇ ਬਦਲੋ",
       "openPortal": "ਪੋਰਟਲ ਖੋਲ੍ਹੋ",
       "failed": "ਚੈੱਕਆਊਟ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
@@ -262,9 +262,9 @@
         "failed": "ਚੈੱਕਆਊਟ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
       },
       "intent": {
-        "codeCreated": "ਤੁਸੀਂ ਆਪਣੇ ਫ਼ਰੀ ਖਾਤੇ ਵਿੱਚ {limit, number} ਵਿੱਚੋਂ {used, number} ਡਾਇਨਾਮਿਕ ਕੋਡ ਬਣਾ ਲਏ ਹਨ। Pro ਨੂੰ 14 ਦਿਨ ਮੁਫ਼ਤ ਅਜ਼ਮਾਓ, ਕਾਰਡ ਦੀ ਲੋੜ ਨਹੀਂ।",
-        "pagePublished": "ਤੁਹਾਡਾ ਪੰਨਾ ਲਾਈਵ ਹੈ। ਫ਼ਰੀ ਖਾਤੇ ਵਿੱਚ 1 ਹੋਸਟ ਕੀਤਾ ਪੰਨਾ ਸ਼ਾਮਲ ਹੈ। ਅਣਗਿਣਤ ਪੰਨਿਆਂ ਲਈ Pro ਨੂੰ 14 ਦਿਨ ਮੁਫ਼ਤ ਅਜ਼ਮਾਓ, ਕਾਰਡ ਦੀ ਲੋੜ ਨਹੀਂ।",
-        "nearLimit": "ਤੁਸੀਂ ਆਪਣੇ ਫ਼ਰੀ ਖਾਤੇ ਦੀ ਇੱਕ ਸੀਮਾ ਦੇ ਨੇੜੇ ਹੋ। Pro ਨੂੰ 14 ਦਿਨ ਮੁਫ਼ਤ ਅਜ਼ਮਾਓ, ਕਾਰਡ ਦੀ ਲੋੜ ਨਹੀਂ।"
+        "codeCreated": "ਤੁਸੀਂ ਆਪਣੇ ਫ਼ਰੀ ਖਾਤੇ ਵਿੱਚ {limit, number} ਵਿੱਚੋਂ {used, number} ਡਾਇਨਾਮਿਕ ਕੋਡ ਬਣਾ ਲਏ ਹਨ। Pro ਨਾਲ ਇਹ ਅਸੀਮਤ ਹੋ ਜਾਂਦੇ ਹਨ।",
+        "pagePublished": "ਤੁਹਾਡਾ ਪੰਨਾ ਲਾਈਵ ਹੈ। ਫ਼ਰੀ ਖਾਤੇ ਵਿੱਚ {pages, plural, one {# ਹੋਸਟ ਕੀਤਾ ਪੰਨਾ} other {# ਹੋਸਟ ਕੀਤੇ ਪੰਨੇ}} ਸ਼ਾਮਲ ਹਨ। Pro ਨਾਲ ਇਹ ਅਸੀਮਤ ਹੋ ਜਾਂਦੇ ਹਨ।",
+        "nearLimit": "ਤੁਸੀਂ ਆਪਣੇ ਫ਼ਰੀ ਖਾਤੇ ਦੀ ਇੱਕ ਹੱਦ ਦੇ ਨੇੜੇ ਹੋ। Pro ਇਹ ਹੱਦ ਹਟਾ ਦਿੰਦਾ ਹੈ।"
       },
       "preview": {
         "note": "ਕਾਰਡ ਦੀ ਲੋੜ ਨਹੀਂ, ਅਤੇ ਟ੍ਰਾਇਲ ਖ਼ਤਮ ਹੋਣ ਤੇ ਕੁਝ ਨਹੀਂ ਕੱਟਿਆ ਜਾਵੇਗਾ। ਜੇ ਤੁਸੀਂ ਉਸ ਤੋਂ ਬਾਅਦ Pro ਤੇ ਰਹਿੰਦੇ ਹੋ, ਤਾਂ ਇਹ {month} ਮਹੀਨਾ ਜਾਂ {year} ਸਾਲਾਨਾ ਹੈ।",
@@ -2675,7 +2675,13 @@
       "resultSummary": "QR ਦਿੱਖ {visibility, number} · ਰਚਨਾਤਮਕਤਾ {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # ਰੂਪ ਫੇਲ੍ਹ ਹੋਇਆ ਅਤੇ ਕੋਈ ਕ੍ਰੈਡਿਟ ਨਹੀਂ ਵਰਤਿਆ} other { · # ਰੂਪ ਫੇਲ੍ਹ ਹੋਏ ਅਤੇ ਕੋਈ ਕ੍ਰੈਡਿਟ ਨਹੀਂ ਵਰਤਿਆ}}। ਹਰ ਤਸਵੀਰ 1 AI ਕਲਾ ਕ੍ਰੈਡਿਟ ਵਰਤਦੀ ਹੈ; ਛਪਾਈ-ਆਕਾਰ ਡਾਊਨਲੋਡ ਫ਼ਰੀ ਹੈ।",
       "idleExample": "ਨਮੂਨਾ",
       "idleScans": "ਸਕੈਨ ਹੁੰਦਾ ਹੈ",
-      "idleLabel": "ਨਮੂਨਾ: ਇਸ ਪੇਜ ਲਈ ਸਾਦਾ QR ਕੋਡ AI ਕਲਾ ਬਣ ਜਾਂਦਾ ਹੈ ਜੋ ਫਿਰ ਵੀ ਸਕੈਨ ਹੁੰਦੀ ਹੈ।"
+      "idleLabel": "ਨਮੂਨਾ: ਇਸ ਪੇਜ ਲਈ ਸਾਦਾ QR ਕੋਡ AI ਕਲਾ ਬਣ ਜਾਂਦਾ ਹੈ ਜੋ ਫਿਰ ਵੀ ਸਕੈਨ ਹੁੰਦੀ ਹੈ।",
+      "afterDownload": {
+        "staticNote": "ਇਹ ਤਸਵੀਰ ਸਟੈਟਿਕ ਹੈ: ਸਾਂਝੀ ਕਰਨ ਤੋਂ ਬਾਅਦ ਇਸ ਦਾ ਲਿੰਕ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਬਾਅਦ ਵਿੱਚ ਬਦਲਣ ਲਈ ਇਸੇ ਲਿੰਕ ਨੂੰ ਡਾਇਨਾਮਿਕ ਕੋਡ ਵਜੋਂ ਪੇਂਟ ਕਰੋ; ਨਵੀਂ ਤਸਵੀਰ 1 ਕ੍ਰੈਡਿਟ ਵਰਤਦੀ ਹੈ।",
+        "makeDynamic": "ਡਾਇਨਾਮਿਕ ਬਣਾਓ",
+        "pro": "Pro ਨਾਲ ਮਹੀਨੇ ਵਿੱਚ {count, number} AI ਆਰਟ ਤਸਵੀਰਾਂ ਬਣਦੀਆਂ ਹਨ, ਨਾਲ ਹੀ ਅਸੀਮਤ ਡਾਇਨਾਮਿਕ ਕੋਡ।",
+        "dismiss": "ਬੰਦ ਕਰੋ"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "ਲਿੰਕ ਜਾਂ ਟੈਕਸਟ",
@@ -2722,7 +2728,8 @@
       "clearerCode": "ਸਾਫ਼ ਕੋਡ",
       "followsYourPrompt": "ਤੁਹਾਡੇ ਪ੍ਰੌਂਪਟ ਦਾ ਪਾਲਣ ਕਰਦਾ ਹੈ",
       "interpretsFreely": "ਖੁੱਲ੍ਹ ਕੇ ਵਿਆਖਿਆ ਕਰਦਾ ਹੈ",
-      "generateVariations": "{count, plural, one {QR ਕਲਾ ਬਣਾਓ} other {# ਰੂਪ ਬਣਾਓ}}"
+      "generateVariations": "{count, plural, one {QR ਕਲਾ ਬਣਾਓ} other {# ਰੂਪ ਬਣਾਓ}}",
+      "proAllowance": "Pro ਨਾਲ ਅੱਪਗ੍ਰੇਡ ਕਰਨ ਦੇ ਸਮੇਂ ਤੋਂ ਹੀ ਮਹੀਨੇ ਵਿੱਚ {count, number} ਤਸਵੀਰਾਂ ਬਣਦੀਆਂ ਹਨ।"
     },
     "artModes": {
       "mode": "ਮੋਡ",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "ਪਾਰਦਰਸ਼ੀ ਪਿਛੋਕੜ",
         "makeManyFromACsv": "ਇਸ ਸਟਾਈਲ ਨਾਲ CSV ਤੋਂ ਕਈ ਬਣਾਓ",
         "openPrintStudio": "Print Studio (ਟੈਂਟ, ਪੋਸਟਰ ਅਤੇ ਲੇਬਲ)",
-        "nudgeDynamic": "ਤੁਹਾਡਾ ਡਾਊਨਲੋਡ ਮੁਫ਼ਤ ਹੈ, ਬਿਨਾਂ ਵਾਟਰਮਾਰਕ ਦੇ। ਇੱਕ ਫ਼ਰੀ ਖਾਤਾ ਇਸ ਡਿਜ਼ਾਈਨ ਨੂੰ ਸੇਵ ਕਰ ਸਕਦਾ ਹੈ ਅਤੇ ਇਸਨੂੰ ਡਾਇਨਾਮਿਕ QR ਕੋਡ ਵਿੱਚ ਬਦਲ ਸਕਦਾ ਹੈ, ਜਿਸਨੂੰ ਤੁਸੀਂ ਸੋਧ ਅਤੇ ਟ੍ਰੈਕ ਕਰ ਸਕਦੇ ਹੋ। ਫ਼ਰੀ ਵਿੱਚ {dynamic, number} ਡਾਇਨਾਮਿਕ ਕੋਡ, {pages, plural, one {# ਹੋਸਟ ਕੀਤਾ ਪੰਨਾ} other {# ਹੋਸਟ ਕੀਤੇ ਪੰਨੇ}} ਅਤੇ ਅਸੀਮਤ ਸਟੈਟਿਕ ਕੋਡ ਸ਼ਾਮਲ ਹਨ।",
-        "nudgeDynamicCta": "ਸੇਵ ਕਰੋ ਤੇ ਸਕੈਨ ਟ੍ਰੈਕ ਕਰੋ",
-        "nudgeSave": "ਤੁਹਾਡਾ ਡਾਊਨਲੋਡ ਮੁਫ਼ਤ ਹੈ, ਬਿਨਾਂ ਵਾਟਰਮਾਰਕ ਦੇ। ਇੱਕ ਫ਼ਰੀ ਖਾਤਾ ਇਸ ਡਿਜ਼ਾਈਨ ਨੂੰ ਹਰ ਡਿਵਾਈਸ ਉੱਤੇ ਸੇਵ ਕਰਦਾ ਹੈ। ਫ਼ਰੀ ਵਿੱਚ {dynamic, number} ਡਾਇਨਾਮਿਕ ਕੋਡ, {pages, plural, one {# ਹੋਸਟ ਕੀਤਾ ਪੰਨਾ} other {# ਹੋਸਟ ਕੀਤੇ ਪੰਨੇ}} ਅਤੇ ਅਸੀਮਤ ਸਟੈਟਿਕ ਕੋਡ ਸ਼ਾਮਲ ਹਨ।",
-        "nudgeSaveCta": "ਡਿਜ਼ਾਈਨ ਸੇਵ ਕਰੋ",
+        "afterDownload": {
+          "dynamicTitle": "ਪ੍ਰਿੰਟ ਤੋਂ ਬਾਅਦ ਵੀ ਇਸ ਕੋਡ ਨੂੰ ਬਦਲਣਯੋਗ ਬਣਾਓ",
+          "dynamicBody": "ਇਸ ਡਿਜ਼ਾਈਨ ਨੂੰ ਡਾਇਨਾਮਿਕ ਕੋਡ ਵਿੱਚ ਬਦਲਣ ਲਈ ਮੁਫ਼ਤ ਖਾਤਾ ਬਣਾਓ। ਪ੍ਰਿੰਟ ਹੋਣ ਤੋਂ ਬਾਅਦ ਵੀ ਤੁਸੀਂ ਬਦਲ ਸਕਦੇ ਹੋ ਕਿ ਇਹ ਕਿੱਥੇ ਲੈ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਦੇਸ਼, ਸ਼ਹਿਰ ਤੇ ਡਿਵਾਈਸ ਮੁਤਾਬਕ ਸਕੈਨ ਵੇਖ ਸਕਦੇ ਹੋ। ਫ਼ਰੀ ਵਿੱਚ {dynamic, plural, one {# ਡਾਇਨਾਮਿਕ ਕੋਡ} other {# ਡਾਇਨਾਮਿਕ ਕੋਡ}} ਸ਼ਾਮਲ ਹਨ।",
+          "dynamicCta": "ਬਦਲਣਯੋਗ ਬਣਾਓ",
+          "saveTitle": "ਇਸ ਡਿਜ਼ਾਈਨ ਨੂੰ ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ ਸੇਵ ਕਰੋ",
+          "saveBody": "ਇਹ ਡਿਜ਼ਾਈਨ ਰੱਖਣ ਅਤੇ ਕਿਸੇ ਵੀ ਡਿਵਾਈਸ ਉੱਤੇ ਖੋਲ੍ਹਣ ਲਈ ਮੁਫ਼ਤ ਖਾਤਾ ਬਣਾਓ। ਫ਼ਰੀ ਵਿੱਚ ਅਸੀਮਿਤ ਸਟੈਟਿਕ ਕੋਡ ਅਤੇ {dynamic, plural, one {# ਡਾਇਨਾਮਿਕ ਕੋਡ} other {# ਡਾਇਨਾਮਿਕ ਕੋਡ}} ਸ਼ਾਮਲ ਹਨ।",
+          "saveCta": "ਡਿਜ਼ਾਈਨ ਸੇਵ ਕਰੋ",
+          "notNow": "ਹੁਣ ਨਹੀਂ"
+        },
         "scannedFromAbout": "ਲਗਭਗ ਇੰਨੀ ਦੂਰੀ ਤੋਂ ਸਕੈਨ ਹੋਇਆ",
         "setsTheCodeWidthBelow": "ਹੇਠਾਂ ਕੋਡ ਦੀ ਚੌੜਾਈ ਤੈਅ ਕਰਦਾ ਹੈ।",
         "codeWidth": "ਕੋਡ ਦੀ ਚੌੜਾਈ",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "ਤਿਆਰ ਆਕਾਰ {width} × {height}",
         "finishedSizeOnPage": "ਤਿਆਰ ਆਕਾਰ {width} × {height} (ਪੰਨਾ {pageWidth} × {pageHeight})",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "ਕੋਡ ਦੀ 3D ਤਸਵੀਰ, ਜਾਂ 3D ਪ੍ਰਿੰਟਰ 'ਤੇ ਪ੍ਰਿੰਟ ਕਰਨ ਲਈ ਮਾਡਲ।",
@@ -2919,34 +2959,6 @@
           "previewPrint": "3D ਪ੍ਰਿੰਟ ਮਾਡਲ, ਸਾਹਮਣਿਓਂ ਦੇਖਿਆ",
           "pictureFormat": "3D ਤਸਵੀਰ · {file}",
           "totalHeight": "ਉਚਾਈ"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "ਸਾਫ਼ ਕੋਡ",
         "followsYourPrompt": "ਤੁਹਾਡੇ ਪ੍ਰੋਂਪਟ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ",
         "interpretsFreely": "ਆਜ਼ਾਦੀ ਨਾਲ ਸਮਝਦਾ ਹੈ",
-        "generateVariations": "{count, plural, one {QR ਆਰਟ ਬਣਾਓ} other {# ਵੇਰੀਏਸ਼ਨਾਂ ਬਣਾਓ}}"
+        "generateVariations": "{count, plural, one {QR ਆਰਟ ਬਣਾਓ} other {# ਵੇਰੀਏਸ਼ਨਾਂ ਬਣਾਓ}}",
+        "proAllowance": "Pro ਅੱਪਗ੍ਰੇਡ ਕਰਨ ਦੇ ਪਲ ਤੋਂ ਹੀ ਮਹੀਨੇ ਵਿੱਚ {count, number} ਤਸਵੀਰਾਂ ਬਣਾਉਂਦਾ ਹੈ।"
       },
       "artCanvas": {
         "downloadPng": "PNG ਡਾਊਨਲੋਡ ਕਰੋ",
@@ -10258,7 +10271,6 @@
           "fullHistory": "ਹਰ ਸਕੈਨ ਵਾਪਸ ਵੇਖੋ, ਸਿਰਫ਼ ਪਿਛਲੇ {months, plural, one {ਮਹੀਨੇ} other {# ਮਹੀਨਿਆਂ}} ਦੇ ਨਹੀਂ",
           "price": "Pro {month} ਪ੍ਰਤੀ ਮਹੀਨਾ ਜਾਂ {year} ਪ੍ਰਤੀ ਸਾਲ ਹੈ।",
           "priceSale": "WINTER30 ਨਾਲ ਪਹਿਲੇ ਚੱਕਰ ਲਈ Pro ਮਹੀਨੇ ਦਾ {saleMonth} ਜਾਂ ਸਾਲ ਦਾ {saleYear} ਹੈ (ਫਿਰ ਮਹੀਨੇ ਦਾ {month} ਜਾਂ ਸਾਲ ਦਾ {year})।",
-          "upgradeToPro": "Pro ਤੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ",
           "seePro": "Pro ਵੇਖੋ",
           "hide": "ਲੁਕਾਓ",
           "invite": "ਜਾਂ <link>ਕਿਸੇ ਦੋਸਤ ਨੂੰ ਸੱਦਾ ਦਿਓ</link>: ਜਦੋਂ ਉਹ ਆਪਣਾ ਪਹਿਲਾ ਡਾਇਨੈਮਿਕ ਕੋਡ ਬਣਾਉਂਦੇ ਹਨ, ਤਾਂ ਤੁਹਾਨੂੰ ਦੋਵਾਂ ਨੂੰ {count, number} ਹੋਰ ਮਿਲਦੇ ਹਨ।"
@@ -10952,7 +10964,7 @@
       "activeBody": "ਤੁਹਾਡਾ {plan} ਪਲਾਨ ਚਾਲੂ ਹੈ।",
       "trialTitle": "ਤੁਹਾਡਾ {plan} ਟ੍ਰਾਇਲ ਸ਼ੁਰੂ ਹੋ ਗਿਆ ਹੈ",
       "processingTitle": "ਅਦਾਇਗੀ ਦੀ ਪ੍ਰਕਿਰਿਆ ਚੱਲ ਰਹੀ ਹੈ",
-      "processingBody": "ਜਿਵੇਂ ਹੀ Polar ਅਦਾਇਗੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰਦਾ ਹੈ, ਤੁਹਾਡਾ ਪਲਾਨ ਚਾਲੂ ਹੋ ਜਾਂਦਾ ਹੈ, ਆਮ ਤੌਰ 'ਤੇ ਇੱਕ ਮਿੰਟ ਦੇ ਅੰਦਰ। ਇਹ ਪੰਨਾ ਲਗਭਗ ਇੱਕ ਮਿੰਟ ਲਈ ਆਪਣੇ ਆਪ ਫਿਰ ਜਾਂਚਦਾ ਹੈ।",
+      "processingBody": "ਭੁਗਤਾਨ ਦੀ ਪੁਸ਼ਟੀ ਹੁੰਦੇ ਹੀ ਤੁਹਾਡਾ ਪਲਾਨ ਚਾਲੂ ਹੋ ਜਾਂਦਾ ਹੈ, ਆਮ ਤੌਰ 'ਤੇ ਇੱਕ ਮਿੰਟ ਦੇ ਅੰਦਰ। ਇਹ ਪੰਨਾ ਲਗਭਗ ਇੱਕ ਮਿੰਟ ਤੱਕ ਆਪਣੇ ਆਪ ਦੁਬਾਰਾ ਜਾਂਚ ਕਰਦਾ ਰਹਿੰਦਾ ਹੈ।",
       "checksStopped": "ਇਸ ਨੂੰ ਆਮ ਨਾਲੋਂ ਜ਼ਿਆਦਾ ਸਮਾਂ ਲੱਗ ਰਿਹਾ ਹੈ, ਅਤੇ ਇਸ ਪੰਨੇ ਨੇ ਆਪਣੇ ਆਪ ਜਾਂਚਣਾ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ। ਕੁਝ ਮਿੰਟਾਂ ਵਿੱਚ ਇਸ ਨੂੰ ਫਿਰ ਲੋਡ ਕਰੋ। ਜੇ ਉਸ ਤੋਂ ਬਾਅਦ ਵੀ ਤੁਹਾਡਾ ਪਲਾਨ ਨਹੀਂ ਬਦਲਿਆ, ਤਾਂ <mail>{email}</mail> 'ਤੇ ਲਿਖੋ।",
       "reload": "ਫਿਰ ਲੋਡ ਕਰੋ",
       "checkNow": "ਹੁਣ ਜਾਂਚੋ",

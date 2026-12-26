@@ -1,8 +1,10 @@
 // Quiet sign-up lines for signed-out visitors, at moments they already want
 // something (components/sign-up-nudge.tsx): after a download, on a return
 // visit whose design came back from this browser, after a bulk run. Each
-// can be waved off for good in this browser (localStorage). When storage is
-// blocked the line still shows, and waving it off lasts until a reload.
+// can be waved off for good in this browser (localStorage), except the one
+// after a download: "Not now" rests it for a week, and the third one is for
+// good. When storage is blocked the line still shows, and waving it off
+// lasts until a reload.
 // Client-safe; every read and write is wrapped, so private windows and
 // blocked storage never break the page.
 
@@ -17,6 +19,17 @@ export type SignUpNudge = (typeof SIGN_UP_NUDGES)[number];
 const DISMISSED_KEY = "qrdx:sign-up-nudges";
 /** Nudges shown in this tab already (sessionStorage): once per visit is enough. */
 const SHOWN_KEY = "qrdx:sign-up-nudges-shown";
+
+/** "Not now" after a download: `{ after_download: { count, until } }`. */
+const COOLDOWN_KEY = "qrdx:sign-up-nudge-cooldowns";
+/** Downloads made in this tab (sessionStorage), for the prompt's events. */
+const DOWNLOADS_KEY = "qrdx:sign-up-nudge-downloads";
+
+/** Nudges whose "Not now" rests them instead of ending them. */
+const RESTING_NUDGES: ReadonlySet<SignUpNudge> = new Set(["after_download"]);
+export const NUDGE_REST_MS = 7 * 24 * 60 * 60 * 1000;
+/** This many "Not now"s, and it doesn't come back in this browser. */
+export const NUDGE_MAX_DISMISSALS = 3;
 
 type StorageLike = Pick<Storage, "getItem" | "setItem">;
 
@@ -56,24 +69,107 @@ function addToSet(storage: StorageLike | null, key: string, id: string) {
 // Kept for this page load too, for browsers that refuse storage.
 const dismissedHere = new Set<string>();
 const shownHere = new Set<string>();
+const restingHere = new Map<string, Rest>();
+let downloadsHere = 0;
 
+/** How often a nudge was waved off, and until when it rests. */
+interface Rest {
+  count: number;
+  until: number;
+}
+const NEVER_RESTED: Rest = { count: 0, until: 0 };
+
+function readRests(storage: StorageLike | null): Record<string, Rest> {
+  try {
+    const parsed: unknown = JSON.parse(storage?.getItem(COOLDOWN_KEY) ?? "{}");
+    if (!parsed || typeof parsed !== "object") return {};
+    return Object.fromEntries(
+      Object.entries(parsed).filter(
+        ([, rest]) =>
+          Number.isInteger(rest?.count) &&
+          rest.count > 0 &&
+          Number.isFinite(rest?.until),
+      ),
+    );
+  } catch {
+    return {};
+  }
+}
+
+const restOf = (id: SignUpNudge, storage: StorageLike | null): Rest =>
+  readRests(storage)[id] ?? restingHere.get(id) ?? NEVER_RESTED;
+
+/** Whether the line stays away: for good, or for the week after "Not now". */
 export function isNudgeDismissed(
   id: SignUpNudge,
   storage: StorageLike | null = browserStorage("local"),
+  now: number = Date.now(),
 ): boolean {
-  return dismissedHere.has(id) || readSet(storage, DISMISSED_KEY).has(id);
+  // "Don't show this again", as every nudge once said, still holds.
+  if (dismissedHere.has(id) || readSet(storage, DISMISSED_KEY).has(id)) {
+    return true;
+  }
+  if (!RESTING_NUDGES.has(id)) return false;
+  const { count, until } = restOf(id, storage);
+  if (count >= NUDGE_MAX_DISMISSALS) return true;
+  // A clock set back must not stretch the week.
+  return now < until && until - now <= NUDGE_REST_MS;
 }
 
-/** Waves the line off for good in this browser. */
+/** How many times "Not now" was pressed on it in this browser. */
+export function nudgeDismissCount(
+  id: SignUpNudge,
+  storage: StorageLike | null = browserStorage("local"),
+): number {
+  return restOf(id, storage).count;
+}
+
+/** Waves the line off: for good, or for a week where it rests. */
 export function dismissNudge(
   id: SignUpNudge,
   storage: StorageLike | null = browserStorage("local"),
+  now: number = Date.now(),
 ): void {
-  dismissedHere.add(id);
-  addToSet(storage, DISMISSED_KEY, id);
+  if (!RESTING_NUDGES.has(id)) {
+    dismissedHere.add(id);
+    addToSet(storage, DISMISSED_KEY, id);
+    return;
+  }
+  const rest = {
+    count: nudgeDismissCount(id, storage) + 1,
+    until: now + NUDGE_REST_MS,
+  };
+  restingHere.set(id, rest);
+  try {
+    storage?.setItem(
+      COOLDOWN_KEY,
+      JSON.stringify({ ...readRests(storage), [id]: rest }),
+    );
+  } catch {
+    // Blocked or full: it rests until a reload.
+  }
 }
 
-/** The line appeared in this tab already (it shows once per visit). */
+/** Counts a download in this tab and returns its number: 1 for the first. */
+export function nextDownloadIndex(
+  storage: StorageLike | null = browserStorage("session"),
+): number {
+  let stored = 0;
+  try {
+    stored = Number(storage?.getItem(DOWNLOADS_KEY) ?? 0);
+  } catch {
+    stored = 0;
+  }
+  downloadsHere =
+    Math.max(downloadsHere, Number.isInteger(stored) ? stored : 0) + 1;
+  try {
+    storage?.setItem(DOWNLOADS_KEY, String(downloadsHere));
+  } catch {
+    // Counted for this page load only.
+  }
+  return downloadsHere;
+}
+
 /**
  * Playground nudges that share a per-visit cap. `after_download` is left
  * out: a download is the moment to offer an account, even if the return-
@@ -85,6 +181,7 @@ export const PLAYGROUND_NUDGES: ReadonlySet<SignUpNudge> = new Set([
 
 export const MAX_PLAYGROUND_NUDGES_PER_VISIT = 1;
 
+/** The line appeared in this tab already (it shows once per visit). */
 export function wasNudgeShown(
   id: SignUpNudge,
   storage: StorageLike | null = browserStorage("session"),
@@ -93,7 +190,8 @@ export function wasNudgeShown(
 }
 
 /**
- * Whether showing `id` is capped for this tab: either `id` already appeared
+ * Whether showing `id` is capped for this tab: never for the one after a
+ * download, which follows each download; for the rest, either `id` already appeared
  * in this visit, or it is a playground nudge and the per-visit playground cap
  * has already been reached.
  */
@@ -101,6 +199,7 @@ export function isNudgeCapped(
   id: SignUpNudge,
   storage: StorageLike | null = browserStorage("session"),
 ): boolean {
+  if (RESTING_NUDGES.has(id)) return false;
   if (wasNudgeShown(id, storage)) return true;
   if (!PLAYGROUND_NUDGES.has(id)) return false;
   const shown = new Set([...shownHere, ...readSet(storage, SHOWN_KEY)]);
@@ -197,5 +296,7 @@ export function designRestoredThisVisit(): boolean {
 export function __resetSignUpNudgesForTests() {
   dismissedHere.clear();
   shownHere.clear();
+  restingHere.clear();
+  downloadsHere = 0;
   visitStartedWithDesign = null;
 }

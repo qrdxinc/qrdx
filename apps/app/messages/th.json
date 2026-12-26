@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} รายปี",
       "winter30Badge": "{code} · ลด {percent, number}% สำหรับรอบบิลแรก",
       "winter30Note": "เฉพาะรอบบิลแรกเท่านั้น ถึงวันที่ 31 ธันวาคม 2026",
-      "note": "การชำระเงินทำผ่าน Polar อาจมีภาษีท้องถิ่นเพิ่มเติม ยกเลิกได้ทุกเมื่อ",
+      "note": "อาจมีภาษีท้องถิ่นเพิ่มเติมตอนชำระเงิน ยกเลิกได้ทุกเมื่อ",
       "switchTo": "เปลี่ยนเป็น {plan}",
       "openPortal": "เปิดพอร์ทัล",
       "failed": "หน้าชำระเงินไม่เปิด โปรดลองอีกครั้งในอีกสักครู่",
@@ -262,9 +262,9 @@
         "failed": "หน้าชำระเงินไม่เปิด โปรดลองอีกครั้งในอีกสักครู่"
       },
       "intent": {
-        "codeCreated": "คุณสร้าง QR Code แบบไดนามิกไปแล้ว {used, number} จาก {limit, number} รายการในบัญชีฟรี ลองใช้ Pro ฟรี 14 วัน ไม่ต้องใช้บัตร",
-        "pagePublished": "หน้าเว็บของคุณเผยแพร่แล้ว บัญชีฟรีมีหน้าเว็บที่โฮสต์ได้ 1 หน้า ลองใช้ Pro ฟรี 14 วัน ไม่ต้องใช้บัตร เพื่อสร้างหน้าเว็บได้ไม่จำกัด",
-        "nearLimit": "บัญชีฟรีของคุณใกล้ถึงขีดจำกัดแล้ว ลองใช้ Pro ฟรี 14 วัน ไม่ต้องใช้บัตร"
+        "codeCreated": "คุณสร้าง QR Code แบบไดนามิกไปแล้ว {used, number} จาก {limit, number} รายการในบัญชีฟรี Pro ช่วยให้สร้างได้ไม่จำกัด",
+        "pagePublished": "หน้าเว็บของคุณออนไลน์แล้ว บัญชีฟรีมี {pages, plural, other {# หน้าเว็บที่โฮสต์}} Pro ช่วยให้สร้างได้ไม่จำกัด",
+        "nearLimit": "คุณใกล้ถึงขีดจำกัดของบัญชีฟรีแล้ว Pro ช่วยปลดขีดจำกัดนี้"
       },
       "preview": {
         "note": "ไม่ต้องใช้บัตร และจะไม่มีการเรียกเก็บเงินเมื่อสิ้นสุดช่วงทดลอง หากคุณใช้ Pro ต่อ ราคา {month} ต่อเดือน หรือ {year} ต่อปี",
@@ -2675,7 +2675,13 @@
       "resultSummary": "ความชัดของ QR {visibility, number} · ความคิดสร้างสรรค์ {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · ล้มเหลว # รูปแบบและไม่ใช้เครดิต} other { · ล้มเหลว # รูปแบบและไม่ใช้เครดิต}} แต่ละภาพใช้เครดิตภาพ AI 1 เครดิต ส่วนการดาวน์โหลดขนาดสำหรับพิมพ์ไม่เสียค่าใช้จ่าย",
       "idleExample": "ตัวอย่าง",
       "idleScans": "การสแกน",
-      "idleLabel": "ตัวอย่าง: QR Code ธรรมดาของหน้านี้กลายเป็นงานศิลป์จาก AI ที่ยังสแกนได้"
+      "idleLabel": "ตัวอย่าง: QR Code ธรรมดาของหน้านี้กลายเป็นงานศิลป์จาก AI ที่ยังสแกนได้",
+      "afterDownload": {
+        "staticNote": "รูปภาพนี้เป็นแบบคงที่ ลิงก์ของรูปจะเปลี่ยนไม่ได้หลังจากที่คุณแชร์ไปแล้ว หากต้องการแก้ไขภายหลัง ให้สร้างลิงก์เดิมเป็น QR Code แบบไดนามิก รูปใหม่จะใช้ 1 เครดิต",
+        "makeDynamic": "ทำให้เป็นไดนามิก",
+        "pro": "Pro สร้างภาพ AI art ได้ {count, number} ภาพต่อเดือน พร้อม QR Code แบบไดนามิกไม่จำกัด",
+        "dismiss": "ปิด"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "ลิงก์หรือข้อความ",
@@ -2722,7 +2728,8 @@
       "clearerCode": "โค้ดชัดขึ้น",
       "followsYourPrompt": "ตรงตามพรอมต์ของคุณ",
       "interpretsFreely": "ตีความอย่างอิสระ",
-      "generateVariations": "{count, plural, one {สร้างภาพ QR อาร์ต} other {สร้าง # แบบ}}"
+      "generateVariations": "{count, plural, one {สร้างภาพ QR อาร์ต} other {สร้าง # แบบ}}",
+      "proAllowance": "Pro สร้างภาพได้ {count, number} ภาพต่อเดือน นับตั้งแต่ตอนที่คุณอัปเกรด"
     },
     "artModes": {
       "mode": "โหมด",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "พื้นหลังโปร่งใส",
         "makeManyFromACsv": "สร้างหลายรายการจาก CSV ด้วยสไตล์นี้",
         "openPrintStudio": "Print Studio (ป้ายตั้งโต๊ะ โปสเตอร์ และฉลาก)",
-        "nudgeDynamic": "ดาวน์โหลดฟรี และไม่มีลายน้ำ บัญชีฟรีสามารถบันทึกดีไซน์นี้และเปลี่ยนเป็น QR Code แบบไดนามิกที่แก้ไขและติดตามได้ แผนฟรีมี QR Code แบบไดนามิก {dynamic, number} รายการ, {pages, plural, other {หน้าเว็บที่โฮสต์ # หน้า}} และ QR Code แบบคงที่ไม่จำกัด",
-        "nudgeDynamicCta": "บันทึกและติดตามการสแกน",
-        "nudgeSave": "ดาวน์โหลดฟรี และไม่มีลายน้ำ บัญชีฟรีจะบันทึกดีไซน์นี้ไว้ในทุกอุปกรณ์ แผนฟรีมี QR Code แบบไดนามิก {dynamic, number} รายการ, {pages, plural, other {หน้าเว็บที่โฮสต์ # หน้า}} และ QR Code แบบคงที่ไม่จำกัด",
-        "nudgeSaveCta": "บันทึกดีไซน์",
+        "afterDownload": {
+          "dynamicTitle": "ทำให้โค้ดนี้แก้ไขได้หลังพิมพ์",
+          "dynamicBody": "สร้างบัญชีฟรีเพื่อเปลี่ยนดีไซน์นี้เป็น QR Code แบบไดนามิก คุณเปลี่ยนปลายทางได้แม้พิมพ์ไปแล้ว และดูการสแกนตามประเทศ เมือง และอุปกรณ์ได้ ฟรีมี {dynamic, plural, one {QR Code แบบไดนามิก # โค้ด} other {QR Code แบบไดนามิก # โค้ด}}",
+          "dynamicCta": "ทำให้แก้ไขได้",
+          "saveTitle": "บันทึกดีไซน์นี้ไว้ในบัญชีของคุณ",
+          "saveBody": "สร้างบัญชีฟรีเพื่อเก็บดีไซน์นี้ไว้และเปิดบนอุปกรณ์ไหนก็ได้ ฟรีมี QR Code แบบคงที่ไม่จำกัด และ {dynamic, plural, one {QR Code แบบไดนามิก # โค้ด} other {QR Code แบบไดนามิก # โค้ด}}",
+          "saveCta": "บันทึกดีไซน์",
+          "notNow": "ไว้ก่อน"
+        },
         "scannedFromAbout": "สแกนได้จากระยะประมาณ",
         "setsTheCodeWidthBelow": "กำหนดความกว้างของโค้ดด้านล่าง",
         "codeWidth": "ความกว้างโค้ด",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "ขนาดสำเร็จ {width} × {height}",
         "finishedSizeOnPage": "ขนาดสำเร็จ {width} × {height} (หน้ากระดาษ {pageWidth} × {pageHeight})",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "ภาพ 3D ของ QR Code หรือโมเดลสำหรับพิมพ์ด้วยเครื่องพิมพ์ 3D",
@@ -2919,34 +2959,6 @@
           "previewPrint": "โมเดลพิมพ์ 3 มิติ มองจากด้านหน้า",
           "pictureFormat": "ภาพ 3 มิติ · {file}",
           "totalHeight": "ความสูง"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "โค้ดชัดขึ้น",
         "followsYourPrompt": "ทำตามพรอมต์ของคุณ",
         "interpretsFreely": "ตีความอย่างอิสระ",
-        "generateVariations": "{count, plural, one {สร้าง QR art} other {สร้าง # แบบ}}"
+        "generateVariations": "{count, plural, one {สร้าง QR art} other {สร้าง # แบบ}}",
+        "proAllowance": "Pro สร้างรูปภาพได้ {count, number} รูปต่อเดือน นับตั้งแต่ตอนที่อัปเกรด"
       },
       "artCanvas": {
         "downloadPng": "ดาวน์โหลด PNG",
@@ -10258,7 +10271,6 @@
           "fullHistory": "ย้อนดูทุกการสแกน ไม่ใช่แค่ {months, plural, other {# เดือน}}ล่าสุด",
           "price": "Pro ราคา {month} ต่อเดือน หรือ {year} ต่อปี",
           "priceSale": "Pro ราคา {saleMonth} ต่อเดือน หรือ {saleYear} ต่อปีสำหรับรอบแรกเมื่อใช้ WINTER30 (จากนั้น {month} ต่อเดือน หรือ {year} ต่อปี)",
-          "upgradeToPro": "อัปเกรดเป็น Pro",
           "seePro": "ดู Pro",
           "hide": "ซ่อน",
           "invite": "หรือ<link>ชวนเพื่อน</link>: เมื่อเพื่อนสร้างโค้ดแบบไดนามิกครั้งแรก ทั้งคุณและเพื่อนจะได้เพิ่มอีกคนละ {count, number}"
@@ -10952,7 +10964,7 @@
       "activeBody": "แพ็กเกจ {plan} ของคุณเปิดใช้งานแล้ว",
       "trialTitle": "การทดลองใช้ {plan}ของคุณเริ่มต้นแล้ว",
       "processingTitle": "กำลังประมวลผลการชำระเงิน",
-      "processingBody": "แพ็กเกจของคุณจะเปิดใช้งานทันทีที่ Polar ยืนยันการชำระเงิน ซึ่งโดยปกติใช้เวลาไม่เกินหนึ่งนาที หน้านี้จะตรวจสอบซ้ำเองประมาณหนึ่งนาที",
+      "processingBody": "แพ็กเกจของคุณจะเริ่มใช้งานทันทีที่การชำระเงินได้รับการยืนยัน โดยปกติใช้เวลาไม่เกิน 1 นาที หน้านี้จะตรวจสอบซ้ำให้เองประมาณ 1 นาที",
       "checksStopped": "ใช้เวลานานกว่าปกติ และหน้านี้หยุดตรวจสอบเองแล้ว โปรดโหลดหน้านี้ใหม่ในอีกสักครู่ หากแพ็กเกจยังไม่เปลี่ยนแปลง โปรดเขียนอีเมลถึง <mail>{email}</mail>",
       "reload": "โหลดใหม่",
       "checkNow": "ตรวจสอบตอนนี้",

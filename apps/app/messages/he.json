@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} שנתי",
       "winter30Badge": "{code} · {percent, number}% הנחה על מחזור החיוב הראשון",
       "winter30Note": "למחזור החיוב הראשון בלבד, עד 31 בדצמבר 2026.",
-      "note": "התשלום מתבצע ב-Polar; ייתכן שיתווספו מיסים מקומיים. אפשר לבטל בכל עת.",
+      "note": "ייתכן שיתווספו מסים מקומיים בקופה. אפשר לבטל בכל עת.",
       "switchTo": "מעבר ל-{plan}",
       "openPortal": "פתיחת הפורטל",
       "failed": "דף התשלום לא נפתח. נסה שוב בעוד רגע.",
@@ -262,9 +262,9 @@
         "failed": "מסך התשלום לא נפתח. נסו שוב בעוד רגע."
       },
       "intent": {
-        "codeCreated": "יצרת {used, number} מתוך {limit, number} קודי QR דינמיים בחשבון החינמי שלך. נסה את Pro בחינם למשך 14 ימים, בלי כרטיס אשראי.",
-        "pagePublished": "הדף שלך פעיל. חשבון חינמי כולל דף מתארח אחד, 1 בלבד. אפשר לנסות Pro בחינם למשך 14 ימים, ללא צורך בכרטיס, לקבלת דפים ללא הגבלה.",
-        "nearLimit": "אתה קרוב למגבלה בחשבון החינמי שלך. נסה את Pro בחינם למשך 14 ימים, בלי כרטיס אשראי."
+        "codeCreated": "יצרת {used, number} מתוך {limit, number} קודי QR דינמיים בחשבון החינמי שלך. עם Pro אין הגבלה על מספרם.",
+        "pagePublished": "הדף שלך פורסם. חשבון חינמי כולל {pages, plural, one {דף מתארח #} other {# דפים מתארחים}}. עם Pro אין הגבלה על מספרם.",
+        "nearLimit": "אתה קרוב למגבלה בחשבון החינמי שלך. Pro מסיר אותה."
       },
       "preview": {
         "note": "לא צריך כרטיס אשראי, ולא יתבצע חיוב בסיום התקופה. אם תישאר ב-Pro אחרי זה, המחיר הוא {month} לחודש או {year} לשנה.",
@@ -2675,7 +2675,13 @@
       "resultSummary": "נראות QR {visibility, number} · יצירתיות {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # וריאציה נכשלה ולא נוצל קרדיט} other { · # וריאציות נכשלו ולא נוצל קרדיט}}. כל תמונה משתמשת ב-1 קרדיט אמנות AI; ההורדה בגודל הדפסה חינמית.",
       "idleExample": "דוגמה",
       "idleScans": "סריקות",
-      "idleLabel": "דוגמה: קוד ה-QR הרגיל של הדף הזה הופך לאמנות AI שעדיין נסרקת."
+      "idleLabel": "דוגמה: קוד ה-QR הרגיל של הדף הזה הופך לאמנות AI שעדיין נסרקת.",
+      "afterDownload": {
+        "staticNote": "התמונה הזו סטטית: אי אפשר לשנות את הקישור שלה אחרי השיתוף. אפשר לצייר את אותו קישור כקוד דינמי כדי לערוך אותו מאוחר יותר; התמונה החדשה משתמשת ב-1 קרדיט.",
+        "makeDynamic": "להפוך לדינמי",
+        "pro": "ב-Pro אפשר ליצור {count, number} תמונות אמנות AI בחודש, וגם קודי QR דינמיים ללא הגבלה.",
+        "dismiss": "סגירה"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "קישור או טקסט",
@@ -2722,7 +2728,8 @@
       "clearerCode": "קוד ברור יותר",
       "followsYourPrompt": "נצמד לפרומפט שלך",
       "interpretsFreely": "פרשנות חופשית",
-      "generateVariations": "{count, plural, one {יצירת אמנות QR} other {יצירת # וריאציות}}"
+      "generateVariations": "{count, plural, one {יצירת אמנות QR} other {יצירת # וריאציות}}",
+      "proAllowance": "ב-Pro אפשר ליצור {count, number} תמונות בחודש, מרגע השדרוג."
     },
     "artModes": {
       "mode": "מצב",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "רקע שקוף",
         "makeManyFromACsv": "יצירת קודים רבים מקובץ CSV בסגנון הזה",
         "openPrintStudio": "סטודיו להדפסה (שלטי שולחן, פוסטרים ותוויות)",
-        "nudgeDynamic": "ההורדה חינמית וללא סימן מים. חשבון חינמי יכול לשמור את העיצוב הזה ולהפוך אותו לקוד QR דינמי שאפשר לערוך ולעקוב אחריו. התוכנית החינמית כוללת {dynamic, number} קודי QR דינמיים, {pages, plural, one {# דף מתארח} other {# דפים מתארחים}}, וקודי QR סטטיים ללא הגבלה.",
-        "nudgeDynamicCta": "שמירה ומעקב אחר סריקות",
-        "nudgeSave": "ההורדה חינמית וללא סימן מים. חשבון חינמי שומר את העיצוב הזה בכל המכשירים. התוכנית החינמית כוללת {dynamic, number} קודי QR דינמיים, {pages, plural, one {# דף מתארח} other {# דפים מתארחים}}, וקודי QR סטטיים ללא הגבלה.",
-        "nudgeSaveCta": "שמירת העיצוב",
+        "afterDownload": {
+          "dynamicTitle": "להפוך את הקוד לניתן לעריכה גם אחרי ההדפסה",
+          "dynamicBody": "צרו חשבון חינמי כדי להפוך את העיצוב הזה לקוד QR דינמי. אפשר לשנות את היעד שאליו הוא מפנה גם אחרי ההדפסה, ולראות סריקות לפי מדינה, עיר ומכשיר. החבילה החינמית כוללת {dynamic, plural, one {קוד QR דינמי #} other {# קודי QR דינמיים}}.",
+          "dynamicCta": "להפוך לניתן לעריכה",
+          "saveTitle": "לשמור את העיצוב בחשבון",
+          "saveBody": "צרו חשבון חינמי כדי לשמור את העיצוב ולפתוח אותו בכל מכשיר. החבילה החינמית כוללת קודי QR סטטיים ללא הגבלה ו-{dynamic, plural, one {קוד QR דינמי #} other {# קודי QR דינמיים}}.",
+          "saveCta": "שמירת העיצוב",
+          "notNow": "לא עכשיו"
+        },
         "scannedFromAbout": "נסרק מטווח של כ-",
         "setsTheCodeWidthBelow": "קובע את רוחב הקוד למטה.",
         "codeWidth": "רוחב הקוד",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "הגודל הסופי {width} × {height}",
         "finishedSizeOnPage": "הגודל הסופי {width} × {height} (דף {pageWidth} × {pageHeight})",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "תמונת 3D של הקוד, או מודל להדפסה במדפסת 3D.",
@@ -2919,34 +2959,6 @@
           "previewPrint": "מודל ההדפסה 3D, מבט מלפנים",
           "pictureFormat": "תמונת 3D · {file}",
           "totalHeight": "גובה"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "קוד ברור יותר",
         "followsYourPrompt": "נצמד להנחיה",
         "interpretsFreely": "פרשנות חופשית",
-        "generateVariations": "{count, plural, one {ליצור אמנות QR} other {ליצור # וריאציות}}"
+        "generateVariations": "{count, plural, one {ליצור אמנות QR} other {ליצור # וריאציות}}",
+        "proAllowance": "ב-Pro אפשר ליצור {count, number} תמונות בחודש, מרגע השדרוג."
       },
       "artCanvas": {
         "downloadPng": "הורדת PNG",
@@ -10258,7 +10271,6 @@
           "fullHistory": "צפייה בכל הסריקות, לא רק {months, plural, one {בחודש האחרון} other {ב-# החודשים האחרונים}}",
           "price": "Pro עולה {month} בחודש או {year} בשנה.",
           "priceSale": "Pro עולה {saleMonth} לחודש או {saleYear} לשנה במחזור הראשון עם WINTER30 (ולאחר מכן {month} לחודש או {year} לשנה).",
-          "upgradeToPro": "שדרוג ל-Pro",
           "seePro": "הצגת Pro",
           "hide": "הסתרה",
           "invite": "או <link>להזמין חבר</link>: כשהוא ייצור את הקוד הדינמי הראשון שלו, שניכם תקבלו עוד {count, number}."
@@ -10952,7 +10964,7 @@
       "activeBody": "התוכנית {plan} שלך פעילה.",
       "trialTitle": "תקופת הניסיון של {plan} התחילה",
       "processingTitle": "התשלום בעיבוד",
-      "processingBody": "התוכנית שלך תופעל ברגע ש-Polar יאשר את התשלום, בדרך כלל תוך דקה. הדף הזה יבדוק שוב מעצמו במשך כדקה.",
+      "processingBody": "התוכנית שלך תופעל מיד לאחר אישור התשלום, בדרך כלל תוך דקה. הדף הזה יבדוק שוב באופן אוטומטי במשך כדקה.",
       "checksStopped": "זה לוקח יותר זמן מהרגיל, והדף הפסיק לבדוק מעצמו. טען אותו מחדש בעוד כמה דקות. אם התוכנית שלך עדיין לא השתנתה, כתוב ל-<mail>{email}</mail>.",
       "reload": "טעינה מחדש",
       "checkNow": "בדיקה עכשיו",

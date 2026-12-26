@@ -11,6 +11,10 @@ import { Button } from "@repo/design-system/components/ui/button";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useAvailability } from "@/components/availability-provider";
+import {
+  CheckoutButtons,
+  useCheckoutChoice,
+} from "@/components/billing/checkout-buttons";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { pricingHref } from "@/lib/checkout-surface";
 import { useSubscription } from "@/lib/hooks/use-subscription";
@@ -55,6 +59,8 @@ export function PostDownloadUpgrade({
   onCta?: () => void;
 }) {
   const t = useTranslations("nav.postDownloadUpgrade");
+  // The checkout buttons carry the sale's badge and prices themselves.
+  const checkout = useCheckoutChoice("pro").choice.kind !== "none";
   if (!copy.listMonth || !copy.listYear) return null;
 
   const body = copy.saleOn
@@ -76,7 +82,7 @@ export function PostDownloadUpgrade({
     >
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1 space-y-2">
-          {copy.saleOn ? (
+          {copy.saleOn && !checkout ? (
             <Badge variant="outline">
               {t("saleBadge", {
                 code: WINTER30_CODE,
@@ -90,17 +96,26 @@ export function PostDownloadUpgrade({
             <li>{t("unlimitedDynamic")}</li>
             <li>{t("fullAnalytics", { months: FREE_SCAN_HISTORY_MONTHS })}</li>
           </ul>
-          <Button asChild size="sm">
-            <Link
-              href={pricingHref(POST_DOWNLOAD_SURFACE)}
-              onClick={() => {
-                track("pricing_opened", { surface: POST_DOWNLOAD_SURFACE });
-                onCta?.();
-              }}
-            >
-              {copy.saleOn ? t("saleCta", { code: WINTER30_CODE }) : t("cta")}
-            </Link>
-          </Button>
+          <CheckoutButtons
+            fallback={
+              <Button asChild size="sm">
+                <Link
+                  href={pricingHref(POST_DOWNLOAD_SURFACE)}
+                  onClick={() => {
+                    track("pricing_opened", { surface: POST_DOWNLOAD_SURFACE });
+                    onCta?.();
+                  }}
+                >
+                  {copy.saleOn
+                    ? t("saleCta", { code: WINTER30_CODE })
+                    : t("cta")}
+                </Link>
+              </Button>
+            }
+            onNavigate={onCta}
+            size="sm"
+            surface={POST_DOWNLOAD_SURFACE}
+          />
         </div>
         <Button
           aria-label={t("dismiss")}
@@ -175,6 +190,7 @@ export function PostDownloadUpgradeHost({ now }: { now?: Date } = {}) {
       return;
     }
     markPostDownloadUpgradeShown();
+    track("post_download_upgrade_shown", { surface: POST_DOWNLOAD_SURFACE });
     setVisible(true);
   }, [
     wanted,

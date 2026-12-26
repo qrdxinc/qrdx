@@ -365,6 +365,15 @@ export function offersArtUpgrade(
   return sells && credits !== null && credits.plan !== "business";
 }
 
+/**
+ * Free's images are nearly out (one left, or none): the upgrade is offered
+ * already, before a run is refused.
+ */
+export const artNearlyOut = (credits: AIArtCredits | null): boolean =>
+  credits?.plan === "free" &&
+  credits.remaining !== null &&
+  credits.remaining <= 1;
+
 /** The plan that lifts an art allowance: Business above Pro, else Pro. */
 export const artUpgradePlan = (credits: AIArtCredits | null): PaidPlan =>
   credits?.plan === "pro" ? "business" : "pro";

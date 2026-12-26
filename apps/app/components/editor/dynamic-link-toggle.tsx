@@ -24,12 +24,13 @@ import {
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { useAvailability } from "@/components/availability-provider";
+import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import {
   IntentProOffer,
-  intentPreviewAtCount,
+  intentOfferAtCount,
 } from "@/components/billing/intent-pro-offer";
 import { ProPreviewButton } from "@/components/billing/pro-preview-button";
-import { useWallPreviewOffer } from "@/components/billing/wall-preview";
+import { useWallOffer } from "@/components/billing/wall-preview";
 import {
   currentBuilderRequest,
   openPlaygroundBuilder,
@@ -358,6 +359,8 @@ export function DynamicLimitCard({
   message,
   onUpgrade,
   invite = false,
+  checkout = false,
+  waiting = false,
   preview = false,
   onPreviewStarted,
 }: {
@@ -368,6 +371,13 @@ export function DynamicLimitCard({
    * lib/invites): one line under the upgrade, never instead of it.
    */
   invite?: boolean;
+  /**
+   * Their purchase lifts this workspace (PlaygroundLimitCard says when):
+   * the buttons open checkout, in place of the Get Pro dialog's button.
+   */
+  checkout?: boolean;
+  /** `checkout` is still being confirmed: shown, not clickable yet */
+  waiting?: boolean;
   /**
    * "Try Pro free" under the buttons, without the extra dialog
    * (PlaygroundLimitCard says when). This card only shows at the
@@ -383,13 +393,24 @@ export function DynamicLimitCard({
   useEffect(() => {
     track("limit_gate_shown", { limit: "dynamic_codes", plan: "free" });
   }, []);
+  const upgrade = (
+    <Button onClick={onUpgrade} size="sm">
+      {t("upgradeToPro")}
+    </Button>
+  );
   return (
     <div className="space-y-2 text-xs">
       <p>{message}</p>
+      {checkout && (
+        <CheckoutButtons
+          fallback={upgrade}
+          size="sm"
+          surface="inline_limit"
+          waiting={waiting}
+        />
+      )}
       <div className="flex flex-wrap gap-2">
-        <Button onClick={onUpgrade} size="sm">
-          {t("upgradeToPro")}
-        </Button>
+        {!checkout && upgrade}
         <Button asChild size="sm" variant="outline">
           <Link href={dashboardEntry("codes")}>{t("manageCodes")}</Link>
         </Button>
@@ -426,16 +447,18 @@ export function DynamicLimitCard({
 }
 
 /**
- * The playground's limit card, offering the no-card Pro preview itself
- * (this is the wall: the server just refused one more dynamic code), to
- * whoever useWallPreviewOffer says may have it
- * (components/billing/wall-preview.tsx).
+ * The playground's limit card, opening checkout itself and, under it,
+ * offering the no-card Pro preview (this is the wall: the server just
+ * refused one more dynamic code), each to whoever useWallOffer says may
+ * have it (components/billing/wall-preview.tsx).
  */
 export function PlaygroundLimitCard(
-  props: Omit<ComponentProps<typeof DynamicLimitCard>, "preview">,
+  props: Omit<
+    ComponentProps<typeof DynamicLimitCard>,
+    "checkout" | "waiting" | "preview"
+  >,
 ) {
-  const preview = useWallPreviewOffer();
-  return <DynamicLimitCard {...props} preview={preview} />;
+  return <DynamicLimitCard {...props} {...useWallOffer()} />;
 }
 
 // A choice on the panel's surface: nothing at rest, a soft fill on hover,
@@ -949,7 +972,7 @@ export function DynamicLinkToggle() {
             </Button>
           </div>
           {createdUsage &&
-            intentPreviewAtCount(createdUsage.used, createdUsage.limit) && (
+            intentOfferAtCount(createdUsage.used, createdUsage.limit) && (
               <IntentProOffer
                 body={intent("codeCreated", {
                   used: createdUsage.used,

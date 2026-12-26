@@ -53,6 +53,20 @@ export type DownloadLook =
   | "plain";
 
 /**
+ * What the panel after a signed-out download (reason "after_download") says
+ * about it: which download of this tab it followed, the file and content
+ * type, whether the code can be made dynamic, and how often the panel was
+ * waved off in this browser. Never the content.
+ */
+export interface DownloadPromptProps {
+  download_index?: number;
+  format?: string;
+  content_type?: string;
+  can_be_dynamic?: boolean;
+  dismiss_count?: number;
+}
+
+/**
  * How a downloaded code looks (apps/app/lib/analytics/download-look.ts):
  * yes/no flags and ids from the engine's fixed lists. Never a color, the
  * frame's text, a logo or the content.
@@ -155,13 +169,15 @@ export interface AnalyticsEvents {
     reason: AuthPromptReason;
     surface: string;
     kind: AuthPromptKind;
-  };
+  } & DownloadPromptProps;
   /** Closed without signing in, or a sign-up line waved off for good. */
   auth_prompt_dismissed: {
     reason: AuthPromptReason;
     surface: string;
     kind: AuthPromptKind;
-  };
+  } & DownloadPromptProps;
+  /** The button in the panel after a signed-out download was pressed. */
+  post_download_prompt_cta_clicked: DownloadPromptProps;
   sign_out: NoProps;
   /** Settings → Account: the account moved to a new address (never the address). */
   email_changed: NoProps;
@@ -326,6 +342,16 @@ export interface AnalyticsEvents {
    * ("ai_requests", "pro_feature", "dynamic_codes") and the plan it hit.
    */
   limit_gate_shown: { limit: string; plan: string };
+  /**
+   * A signed-in Free account saw the Pro offer after a download: which one
+   * (apps/app/lib/checkout-surface.ts: "post_download", "ai_art_download").
+   */
+  post_download_upgrade_shown: { surface: string };
+  /**
+   * "Make it dynamic" beside a finished AI art image on /ai/art: the style
+   * preset's id, if one was used. Never the content.
+   */
+  ai_art_dynamic_bridge_clicked: { style?: string };
   /**
    * A link to /pricing was followed (the header's Get Pro, the sidebar's
    * Upgrade, a limit's upgrade link, the Home card, "Compare plans"): which

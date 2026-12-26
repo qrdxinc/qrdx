@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   type CheckoutClient,
   checkoutIdFrom,
+  dodoReturnFrom,
   resolveCheckoutOutcome,
   resolveVisitOutcome,
   type SubscriptionView,
@@ -516,5 +517,92 @@ describe("successConversionOf", () => {
         subscriptions: [row({ status: "active" })],
       }),
     ).toBeNull();
+  });
+});
+
+// What /success shows and what it counts, for each way back from checkout.
+// "late" is the webhook not having written the row yet.
+describe("every way back from checkout", () => {
+  const SUB = "sub_dodo_1";
+  const visit = async ({
+    provider,
+    returned,
+    stored,
+  }: {
+    provider: "dodo" | "polar";
+    returned: string;
+    stored: string | null;
+  }) => {
+    const subscriptions = stored ? [row({ id: SUB, status: stored })] : [];
+    const link =
+      provider === "dodo"
+        ? {
+            checkoutId: null,
+            dodoSubscriptionId: SUB,
+            dodoReturn: dodoReturnFrom(returned),
+          }
+        : { checkoutId: CHECKOUT, client: client({ status: returned }) };
+    const outcome = await resolve({ ...link, subscriptions });
+    const conversion = successConversionOf({
+      checkoutId: link.checkoutId,
+      dodoSubscriptionId: provider === "dodo" ? SUB : null,
+      outcome,
+      subscriptions,
+    });
+    return [outcome.kind, conversion?.kind ?? null];
+  };
+
+  it.each([
+    // Dodo: `status` on the return URL, then the stored row.
+    ["dodo", "active", "active", "active", "purchase"],
+    ["dodo", "succeeded", "active", "active", "purchase"],
+    ["dodo", "active", "trialing", "active", "trial"],
+    ["dodo", "active", null, "processing", null],
+    ["dodo", "succeeded", null, "processing", null],
+    ["dodo", "", null, "processing", null],
+    ["dodo", "pending", null, "processing", null],
+    ["dodo", "active", "incomplete", "processing", null],
+    ["dodo", "failed", null, "failed", null],
+    ["dodo", "failed", "incomplete", "failed", null],
+    ["dodo", "failed", "incomplete_expired", "failed", null],
+    ["dodo", "cancelled", null, "incomplete", null],
+    ["dodo", "cancelled", "canceled", "incomplete", null],
+    ["dodo", "active", "canceled", "ended", null],
+    // The row is the authority: a typed or stale status loses no sale.
+    ["dodo", "failed", "active", "active", "purchase"],
+    // Polar: the checkout's own status, then the stored row.
+    ["polar", "succeeded", "active", "active", "purchase"],
+    ["polar", "succeeded", "trialing", "active", "trial"],
+    ["polar", "succeeded", null, "processing", null],
+    ["polar", "confirmed", null, "processing", null],
+    ["polar", "failed", null, "failed", null],
+    ["polar", "expired", null, "incomplete", null],
+    ["polar", "succeeded", "canceled", "ended", null],
+  ] as const)(
+    "%s says %j, the row is %j: %s, counts %j",
+    async (provider, returned, stored, kind, conversion) => {
+      expect(await visit({ provider, returned, stored })).toEqual([
+        kind,
+        conversion,
+      ]);
+    },
+  );
+
+  it("a failed Dodo payment with no subscription to name is said too", async () => {
+    const back = { checkoutId: null, client: null };
+    expect(await resolve({ ...back, dodoReturn: "failed" })).toEqual({
+      kind: "failed",
+    });
+    expect(await resolve({ ...back, dodoReturn: "ok" })).toEqual({
+      kind: "unknown",
+    });
+  });
+
+  it("reads only the statuses it knows", () => {
+    expect(dodoReturnFrom("Active")).toBe("ok");
+    expect(dodoReturnFrom(["failed", "active"])).toBe("failed");
+    for (const value of [undefined, "", "constructor", "nope", 3]) {
+      expect(dodoReturnFrom(value)).toBe(null);
+    }
   });
 });
