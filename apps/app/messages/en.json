@@ -2914,11 +2914,11 @@
     "generate": {
       "title": "Generate a scene",
       "label": "Describe your scene",
-      "placeholder": "For example: a maple tree in autumn",
+      "placeholder": "For example: a fishing harbour with a lighthouse",
       "examples": {
-        "a": "A snowy fir tree with red baubles",
-        "b": "A three tier strawberry birthday cake",
-        "c": "A margherita pizza fresh from the oven"
+        "a": "A fishing harbour with a lighthouse",
+        "b": "A Black Forest cake",
+        "c": "A park with jacaranda trees, a bandstand and coconut carts"
       },
       "submit": "Generate",
       "generating": "Building your scene…",
@@ -2940,7 +2940,7 @@
       },
       "errors": {
         "content": "We can't build that. Scenes can't show religious figures or places of worship, flags, logos or brand names, text, real people, maps or skulls. Nothing was used from your allowance.",
-        "cantDraw": "We can't draw that yet. Try a tree, a fir, a cake, a pizza or a pie, a flower bed, hedges or a pumpkin patch. Nothing was used from your allowance.",
+        "cantDraw": "We can't draw that yet. Try a pizza, a cake, a tray of chai, a town square, a walled flower garden, a hill village, a seaside headland, a city park or a rocket launch. Nothing was used from your allowance.",
         "notScannable": "That one didn't come out right, so it wasn't kept. Nothing was used from your allowance. Try again or describe it another way.",
         "failed": "That one didn't come out right, so it wasn't kept. Nothing was used from your allowance. Try again or describe it another way.",
         "timeout": "It took too long, so it wasn't kept. Nothing was used from your allowance. Try again or describe it another way.",
