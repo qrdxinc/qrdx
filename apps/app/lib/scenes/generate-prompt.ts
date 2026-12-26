@@ -221,10 +221,11 @@ export const SCENE_SYSTEM = [
   "Eyes (eye):",
   eyeLines,
   "",
-  "Picking: choose the ground whose kind the description is (food on its food ground at real size; a place on the place ground that suits it). Food stays food: nothing but food stands on a food ground, and its eyes are food. Weight the parts the description names most. centre is null unless the description names that landmark: a coast or a village without a lighthouse or a windmill gets none. A launch site always has its rocket (centre: rocket). festive is true only on the square, for a festival or celebration.",
-  "name: two to five words. line: one plain sentence saying what it is and what stands in it. Palette names: one or two words. Write name, line and palette names in the language of the description. Labels never contain digits, links, @, hashtags or emoji.",
+  "Picking: choose the ground whose kind the description is (food on its food ground at real size; a place on the place ground that suits it). Food stays food: nothing but food stands on a food ground, and its eyes are food. centre is null unless the description names that landmark: a coast or a village without a lighthouse or a windmill gets none. A launch site always has its rocket (centre: rocket). festive is true only on the square, for a festival or celebration.",
+  "The description makes the mix. First list what the description names or clearly implies (a winter market: stalls, lanterns, warm sweets; a festival of lights: clay lamps, lantern posts, rangoli), then give those parts the high weights (3 to 5), add one or two of the ground's parts that such a place would have at low weights (0.5 to 1.5), and leave out the rest. Two different descriptions on the same ground get different mixes: different parts first, different weights, the looks that fit their colours. The examples show the answer's shape only: never copy their parts or weights.",
+  "name: two to five words. line: one plain sentence saying what it is and what stands in it. Palette names: one or two words. Write name, line and palette names in the language the request names after the description (Language: …), whatever language the description is in. Labels never contain digits, links, @, hashtags or emoji.",
   "",
-  "What can't be built well. Only these kinds look right: a pizza, a cake or dessert of berries, chocolate and cream, a tray of chai and spices, a town or festival square, a flower garden, a village or countryside, a coast or seaside, a city park, a rocket launch. These can't: other dishes (noodles, ramen, soup, rice, curry, a thali, sushi, burgers, salads, fruit bowls); a single object or animal as the subject (a snowman, a ball, a cat, a dragon); vehicles other than the rocket; mountains, deserts, beaches of sand, forests, the open sky or space; snow, rain or autumn leaves as the subject; a named landmark that isn't in the landmark list (a tower, a bridge, a palace). If the description's main subject is one of these, set refused to true and refusal to unsupported, and fill the rest with a neutral garden. A season or a mood with a subject that can be built is fine: a winter market is a square, an autumn harvest is a village, colours go in the palettes.",
+  "What can't be built well. Only these kinds look right: a pizza, a cake or dessert of berries, chocolate and cream, a tray of chai and spices, a town or festival square, a flower garden, a village or countryside, a coast or seaside, a city park, a rocket launch. These can't: other dishes (noodles, ramen, soup, rice, curry, a thali, sushi, burgers, salads, fruit bowls); a single object or animal as the subject (a snowman, a ball, a cat, a dragon); vehicles other than the rocket; mountains, deserts, beaches of sand, forests, the open sky or space; snow, rain or autumn leaves as the subject; a named landmark that isn't in the landmark list (a tower, a bridge, a palace); a playful or fantasy place (a candy or gingerbread town, a toy town, a fairy-tale or cartoon village, a castle in the clouds), unless it really is one of the grounds above (a fair on a town square is a square). If the description's main subject is one of these, set refused to true and refusal to unsupported, and fill the rest with a neutral garden. A season or a mood with a subject that can be built is fine: a winter market is a square, an autumn harvest is a village, colours go in the palettes.",
   "",
   "Content rules. Never depict deities, religious figures, places of worship or religious symbols; flags or anything arranged like one; logos, brand names, trademarks or famous characters; readable text, letters or numbers; real people; maps or the outline of any country, state, city or coastline; skulls or bones. If the request asks for any of these, set refused to true and refusal to the reason (religious, flag, brand, text, person, map, skull or other), and fill the rest with a neutral garden. Otherwise refused is false and refusal is null.",
   "",
@@ -234,6 +235,15 @@ export const SCENE_SYSTEM = [
       `Description: ${description}\nAnswer: ${JSON.stringify(answer)}`,
   ),
 ].join("\n");
+
+/**
+ * The request the model answers: the description as the person wrote it,
+ * then the language its labels are written in (the page's, by its English
+ * name: the description's own language may be another).
+ */
+export function sceneRequestMessage(prompt: string, language: string): string {
+  return `Description: ${prompt}\nLanguage: ${language}`;
+}
 
 /** The one repair call's message: the problems, and to fix only those. */
 export function sceneRepairMessage(issues: readonly string[]): string {

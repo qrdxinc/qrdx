@@ -52,7 +52,10 @@ vi.mock(
 vi.mock("@repo/auth/server", () => ({
   auth: { api: { getSession: async () => null } },
 }));
-vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
+vi.mock("next/headers", () => ({
+  headers: async () => new Headers(),
+  cookies: async () => new Map<string, { value: string }>(),
+}));
 vi.mock("@/lib/scope", async () => {
   const { UnauthorizedError } = await import("@/types/errors");
   const scope = () => {
@@ -253,6 +256,29 @@ describe("POST /api/scenes/generate", () => {
     const sent = JSON.stringify(body.prompt);
     expect(sent).toContain("a pepperoni pizza with mushrooms and olives");
     expect(sent).toContain("refusal");
+  });
+
+  it("writes the labels in the page's language, by its English name, and in English without one", async () => {
+    gateway.respondWith(() => modelAnswer(EXAMPLE_ANSWER));
+    const sentFor = async (body: Record<string, unknown>) => {
+      gateway.calls.length = 0;
+      expect(
+        (
+          await generate({
+            prompt: "a pepperoni pizza with mushrooms and olives",
+            ...body,
+          })
+        ).status,
+      ).toBe(200);
+      return JSON.stringify(gateway.calls[0]?.body.prompt);
+    };
+    expect(await sentFor({ locale: "fr" })).toContain(
+      "Description: a pepperoni pizza with mushrooms and olives\\nLanguage: French",
+    );
+    expect(await sentFor({ locale: "ja" })).toContain("Language: Japanese");
+    // Nothing sent, or a language QRdx doesn't have: the app's rule, here English
+    expect(await sentFor({})).toContain("Language: English");
+    expect(await sentFor({ locale: "xx" })).toContain("Language: English");
   });
 
   it("logs one line a try, without the description", async () => {

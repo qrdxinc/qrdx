@@ -45,7 +45,11 @@ import {
   screenSceneLabels,
   screenSceneText,
 } from "@/lib/scenes/content-screen";
-import { SCENE_EXAMPLES } from "@/lib/scenes/generate-prompt";
+import {
+  SCENE_EXAMPLES,
+  SCENE_SYSTEM,
+  sceneRequestMessage,
+} from "@/lib/scenes/generate-prompt";
 import { HAND_ANSWERS } from "./generated-support";
 
 const [PIZZA] = SCENE_EXAMPLES;
@@ -113,6 +117,29 @@ describe("the prompt's examples and the hand-written specs", () => {
     ] as const) {
       expect(grounds.has(ground), ground).toBe(true);
     }
+  });
+});
+
+describe("what the model is told", () => {
+  it("writes the labels in the language the request names, not the description's", () => {
+    expect(SCENE_SYSTEM).toContain(
+      "in the language the request names after the description (Language: …)",
+    );
+    expect(SCENE_SYSTEM).not.toContain("in the language of the description");
+    expect(sceneRequestMessage("un marché d'hiver", "English")).toBe(
+      "Description: un marché d'hiver\nLanguage: English",
+    );
+  });
+
+  it("sends playful and fantasy places to can't build, unless a ground fits", () => {
+    expect(SCENE_SYSTEM).toContain(
+      "a playful or fantasy place (a candy or gingerbread town, a toy town, a fairy-tale or cartoon village, a castle in the clouds), unless it really is one of the grounds above",
+    );
+  });
+
+  it("lets the description make the mix, and says the examples are only a shape", () => {
+    expect(SCENE_SYSTEM).toContain("The description makes the mix.");
+    expect(SCENE_SYSTEM).toContain("never copy their parts or weights");
   });
 });
 

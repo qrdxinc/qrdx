@@ -209,6 +209,7 @@ async function main(): Promise<void> {
   const { SCENE_MAX_OUTPUT_TOKENS, SCENE_REQUEST_BUDGET_MS } = await import(
     "../../lib/scenes/config"
   );
+  const { DEFAULT_LOCALE, LOCALE_CONFIG } = await import("@repo/i18n/config");
   const { SCENE_SYSTEM } = await import("../../lib/scenes/generate-prompt");
   const { costMicrosOf, emptyTally, generateSceneSpec } = await import(
     "../../lib/scenes/generate-model"
@@ -468,6 +469,7 @@ async function main(): Promise<void> {
     try {
       const outcome = await generateSceneSpec({
         prompt: c.prompt,
+        language: LOCALE_CONFIG[DEFAULT_LOCALE].englishName,
         signal: new AbortController().signal,
         deadline: Date.now() + SCENE_REQUEST_BUDGET_MS,
         tally,

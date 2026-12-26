@@ -1,5 +1,6 @@
 import "server-only";
 
+import { DEFAULT_LOCALE, LOCALE_CONFIG, type Locale } from "@repo/i18n/config";
 import { createRateLimiter, slidingWindow } from "@repo/rate-limit";
 import type { GeneratedSceneCheck } from "@/components/scene/generated/check-types";
 import type { SceneSpec, SpecRefusal } from "@/components/scene/generated/spec";
@@ -72,6 +73,8 @@ export interface RunSceneGenerateOptions {
   scope: Pick<ActiveScope, "userId" | "organizationId" | "role">;
   /** The description, trimmed and within its length */
   prompt: string;
+  /** The page's language: the scene's name, line and palette names are written in it (default English) */
+  locale?: Locale;
   /** The incoming request, for the per-IP rate limit */
   req: Request;
   signal: AbortSignal;
@@ -228,6 +231,7 @@ const costFields = (tally: SceneTally): SceneRowPatch => ({
 export async function runSceneGenerate({
   scope,
   prompt,
+  locale = DEFAULT_LOCALE,
   req,
   signal,
   model,
@@ -292,6 +296,7 @@ export async function runSceneGenerate({
   try {
     const result = await generateSceneSpec({
       prompt,
+      language: LOCALE_CONFIG[locale].englishName,
       signal,
       deadline,
       tally,
