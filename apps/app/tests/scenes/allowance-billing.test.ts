@@ -6,6 +6,8 @@
 //
 //   lib/scenes/allowance.ts getSceneAllowance / unpaidPlan
 //   → lib/plans.ts getPaidPlanForScope → getPaidOwnerPlanForOrganization
+//     (unpaidPlan also getTrialPlanForScope: a running trial's plan, for
+//     the gate's "It starts with your first payment."; never a Pro preview's)
 //     (the best plan among the workspace's owners and billing members)
 //   → getAiPlan → lib/subscription.ts getMyActiveSubscription (the
 //     member's entitled row, either provider) and liftsAiAllowance (not
@@ -249,7 +251,7 @@ describe("Free, and both providers in one workspace", () => {
     expect(await unpaidPlan(SCOPE)).toBeNull();
   });
 
-  it("a Pro preview: nothing until a payment, and its plan for the gate's line", async () => {
+  it("a Pro preview: nothing, and no trial line (no payment is coming)", async () => {
     seedMember("u_owner", "owner");
     fakeDb.seed("proPreview", [
       {
@@ -260,7 +262,7 @@ describe("Free, and both providers in one workspace", () => {
       },
     ]);
     expect(await allowanceNow()).toMatchObject({ plan: "free", limit: 0 });
-    expect(await unpaidPlan(SCOPE)).toBe("pro");
+    expect(await unpaidPlan(SCOPE)).toBeNull();
   });
 
   it("an owner on Polar Pro and a billing member on Dodo Business: the better plan", async () => {

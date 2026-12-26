@@ -17,15 +17,13 @@ vi.mock(
 type Plan = "free" | "pro" | "business";
 const plans = vi.hoisted(() => ({
   paid: new Map<string, Plan>(),
-  /** What a trial or a Pro preview gives (getPlanForScope) */
-  any: new Map<string, Plan>(),
+  /** What a running trial gives (getTrialPlanForScope); a Pro preview gives nothing here */
+  trial: new Map<string, Plan>(),
 }));
 vi.mock("@/lib/plans", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/plans")>()),
-  getPlanForScope: async (scope: { organizationId: string }) =>
-    plans.any.get(scope.organizationId) ??
-    plans.paid.get(scope.organizationId) ??
-    "free",
+  getTrialPlanForScope: async (scope: { organizationId: string }) =>
+    plans.trial.get(scope.organizationId) ?? "free",
   getPaidPlanForScope: async (scope: { organizationId: string }) =>
     plans.paid.get(scope.organizationId) ?? "free",
 }));
@@ -73,7 +71,7 @@ beforeEach(() => {
   vi.setSystemTime(NOW);
   fakeDb.resetAll();
   plans.paid.clear();
-  plans.any.clear();
+  plans.trial.clear();
   seq = 0;
   useSceneTable();
 });
@@ -102,9 +100,10 @@ describe("getSceneAllowance", () => {
     });
   });
 
-  it("gives Free, a Pro trial and a Pro preview nothing, and says which plan the trial would give", async () => {
-    plans.any.set("ws-trial", "pro");
-    plans.any.set("ws-preview", "pro");
+  it("gives Free, a Pro trial and a Pro preview nothing, and says which plan only a trial would give", async () => {
+    // A trial has a payment coming; a Pro preview has none (lib/plans.ts
+    // getTrialPlanForScope counts it as Free)
+    plans.trial.set("ws-trial", "pro");
     for (const workspace of ["ws-free", "ws-trial", "ws-preview"]) {
       expect(await getSceneAllowance(scope("u1", workspace))).toMatchObject({
         plan: "free",
@@ -114,7 +113,9 @@ describe("getSceneAllowance", () => {
     }
     expect(await unpaidPlan(scope("u1", "ws-free"))).toBeNull();
     expect(await unpaidPlan(scope("u1", "ws-trial"))).toBe("pro");
+    expect(await unpaidPlan(scope("u1", "ws-preview"))).toBeNull();
     plans.paid.set("ws-paid", "pro");
+    plans.trial.set("ws-paid", "pro");
     expect(await unpaidPlan(scope("u1", "ws-paid"))).toBeNull();
   });
 

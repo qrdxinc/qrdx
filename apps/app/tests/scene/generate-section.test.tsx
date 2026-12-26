@@ -292,7 +292,7 @@ describe("the Generate section's states", () => {
     useAuthStore.setState({ openAuthDialog: real });
   });
 
-  it("Free: the faded gate, no trial line", async () => {
+  it("Free, and a Pro preview (no payment coming, so the same answer): the faded gate, no trial line", async () => {
     await show(
       answer({
         allowance: allowance({ plan: "free", limit: 0, used: 0, remaining: 0 }),
@@ -306,7 +306,7 @@ describe("the Generate section's states", () => {
     expect(text()).not.toContain("Sign in");
   });
 
-  it("a trial or a Pro preview: the gate says it starts with the first payment", async () => {
+  it("a trial: the gate says it starts with the first payment", async () => {
     await show(
       answer({
         allowance: allowance({

@@ -205,7 +205,8 @@ export function GenerateSection({
   const allowance = answer.allowance;
   const signedOut = !(answer.signedIn && allowance);
   // Free, and a trial or a Pro preview (they keep Free's AI allowances
-  // until the first payment): the faded gate
+  // until a payment): the faded gate. Only a trial, which has a payment
+  // coming, adds that Generate starts with it; a preview reads as Free.
   if (signedOut || allowance.limit === 0) {
     const trial = !signedOut && allowance.unpaidPlan !== null;
     return (

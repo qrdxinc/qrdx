@@ -23,8 +23,9 @@ export interface SceneAllowanceResponse {
         /** The person's role may generate (owners, admins and members) */
         canGenerate: boolean;
         /**
-         * The plan a trial or a Pro preview gives the workspace, which
-         * Generate doesn't use until the first payment; null when none.
+         * The plan a running trial gives the workspace, which Generate
+         * doesn't use until the trial's first payment; null when none. A
+         * Pro preview isn't a trial (no payment is coming): null.
          */
         unpaidPlan: Plan | null;
       })
