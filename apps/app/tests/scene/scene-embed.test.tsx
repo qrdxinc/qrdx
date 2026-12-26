@@ -27,6 +27,7 @@ vi.mock("@/components/scene/scenes", () => ({
     village: { id: "village" },
     cake: { id: "cake" },
     lighthouse: { id: "lighthouse" },
+    bonsai: { id: "bonsai" },
   },
 }));
 
@@ -148,14 +149,14 @@ describe("the framed scene", () => {
     window.history.replaceState(
       null,
       "",
-      "/sekai/embed?scene=village&colour=mixed&light=night#link=https%3A%2F%2Fexample.com%2Fmenu",
+      "/sekai/embed?scene=bonsai&colour=maple&light=night#link=https%3A%2F%2Fexample.com%2Fmenu",
     );
     try {
       const canvas = await draw();
       expect(canvas.getAttribute("aria-label")).toContain("Castle");
       const back = container.querySelector("a")?.getAttribute("href") ?? "";
       expect(back).toContain("?scene=castle&");
-      expect(back).not.toContain("village");
+      expect(back).not.toContain("bonsai");
       // The link still comes through
       expect(back).toContain("#link=https%3A%2F%2Fexample.com%2Fmenu");
       expect(errors).not.toHaveBeenCalled();

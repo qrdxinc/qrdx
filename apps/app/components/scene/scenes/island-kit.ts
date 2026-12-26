@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { BackdropId, LightId } from "../catalog";
 import { ISLAND_SETTINGS, ISLAND_VIEW } from "../island-sky";
+import { type CentreArea, type CentreSlot, centreArea } from "./centre-piece";
 import type { BuildContext, IslandSetting, SceneDefinition } from "./types";
 
 /**
@@ -13,7 +14,9 @@ import type { BuildContext, IslandSetting, SceneDefinition } from "./types";
  * (1×1 up to 3×2), so things can be bigger than a module. The ground rises
  * in a terraced hill to the back; the three finder eyes are the scene's
  * landmarks on flat plateaus inside their pale separators; the timing rows
- * link them and the alignment patterns are small set pieces. Under the
+ * link them and the alignment patterns are small set pieces. A scene may
+ * instead stand one landmark in the middle, in a square cleared the way a
+ * logo's is (`centre`, centre-piece.ts), and keep its eyes low. Under the
  * island hangs a cliff in strata that tapers to a point; streams pour off
  * the rim; balloons, birds and small rocks float round it, outside the
  * code. The stage draws the sky, the clouds and the camera (stage.ts,
@@ -469,7 +472,9 @@ export type Role =
   | "core"
   | "align"
   | "timing"
-  | "data";
+  | "data"
+  /** The cleared square under a scene's one centre piece (centre-piece.ts) */
+  | "centre";
 
 /** Back (far from the camera), middle or front of the island. */
 export type Zone = "back" | "middle" | "front";
@@ -545,6 +550,8 @@ export interface Kit {
   add: (object: THREE.Object3D) => void;
   /** The aligned patterns' middles, [row, column] */
   aligns: readonly (readonly [number, number])[];
+  /** The cleared square in the middle, when the scene has a centre piece */
+  centre: CentreSlot | null;
   eyes: readonly EyeSlot[];
   /** Off the sky, how far the island's ground goes down under its top (the theme's `foot`) */
   foot: number;
@@ -617,6 +624,11 @@ export interface IslandSpec {
   apron?: (k: Kit, r: number, c: number, g: number) => void;
   /** An alignment pattern's set piece, at its middle module */
   align?: (k: Kit, r: number, c: number, g: number) => void;
+  /**
+   * The scene's one landmark, in a square cleared in the middle of the
+   * code the way a logo's is (centre-piece.ts): left out, no square
+   */
+  centre?: (k: Kit, slot: CentreSlot) => void;
   /** The parts for dark rectangles */
   dark: SlotTable;
   /** An eye's landmark */
@@ -897,6 +909,8 @@ const SHAPES: readonly (readonly [number, number, number])[] = [
 
 /** What the island's group carries for the stage and the tests. */
 export interface IslandData {
+  /** The square cleared for the centre piece, when there is one */
+  centre?: CentreArea;
   /** The finder eyes' landmarks */
   eyes: readonly EyeSlot[];
   /** The theme's `eyeRise`, when it gives one */
@@ -1015,6 +1029,8 @@ export function buildIsland(
     [N - 7, 0],
   ] as const;
   const version = (N - 17) / 4;
+  // The centre piece's square, cleared like a logo's (none without the piece)
+  const area = spec.centre ? centreArea(N, Q) : null;
   const centres = ALIGN_TABLE[version] ?? [];
   const aligns: [number, number][] = [];
   for (const ar of centres) {
@@ -1023,7 +1039,13 @@ export function buildIsland(
         (ar < 9 && ac < 9) ||
         (ar < 9 && ac > N - 10) ||
         (ar > N - 10 && ac < 9);
-      if (!nearEye) aligns.push([ar, ac]);
+      const inSquare =
+        !!area &&
+        ar + 2 >= area.r &&
+        ar - 2 < area.r + area.size &&
+        ac + 2 >= area.c &&
+        ac - 2 < area.c + area.size;
+      if (!(nearEye || inSquare)) aligns.push([ar, ac]);
     }
   }
   const role = (r: number, c: number): Role => {
@@ -1037,6 +1059,15 @@ export function buildIsland(
         if (y >= 2 && y <= 4 && x >= 2 && x <= 4) return "core";
         return "court";
       }
+    }
+    if (
+      area &&
+      r >= area.r &&
+      c >= area.c &&
+      r < area.r + area.size &&
+      c < area.c + area.size
+    ) {
+      return "centre";
     }
     for (const [ar, ac] of aligns) {
       if (Math.abs(r - ar) <= 2 && Math.abs(c - ac) <= 2) return "align";
@@ -1121,6 +1152,15 @@ export function buildIsland(
       for (let c = ac - 2; c <= ac + 2; c++) ground.set(gkey(r, c), g);
     }
   }
+  if (area) {
+    const mid = (area.size - 1) / 2;
+    const g = rawGround(cx(area.c + mid), cz(area.r + mid));
+    for (let r = area.r; r < area.r + area.size; r++) {
+      for (let c = area.c; c < area.c + area.size; c++) {
+        ground.set(gkey(r, c), g);
+      }
+    }
+  }
   const G = (r: number, c: number) => ground.get(gkey(r, c)) ?? 0;
 
   const group = new THREE.Group();
@@ -1165,6 +1205,9 @@ export function buildIsland(
       z0: zOf(r),
     })),
     aligns,
+    centre: area
+      ? { ...area, g: G(area.r, area.c), x0: xOf(area.c), z0: zOf(area.r) }
+      : null,
     add,
     geoOf,
     mover: (m) => {
@@ -1204,6 +1247,12 @@ export function buildIsland(
     place([xOf(ac - 2), zOf(ar - 2), xOf(ac + 3), zOf(ar + 3)], "align", () =>
       (spec.align ?? hedgeGarden)(k, ar, ac, G(ar, ac)),
     );
+  }
+  const square = k.centre;
+  const piece = spec.centre;
+  if (square && piece) {
+    const { x0, z0, size } = square;
+    place([x0, z0, x0 + size, z0 + size], "centre", () => piece(k, square));
   }
 
   // ---------------------------------------------------------------- the data modules, joined
@@ -1335,6 +1384,7 @@ export function buildIsland(
   let triangles = 0;
   for (const geo of geos) triangles += geo.triangles;
   const data: IslandData = {
+    ...(area ? { centre: area } : {}),
     eyes: k.eyes,
     ...(theme.eyeRise === undefined ? {} : { eyeRise: theme.eyeRise }),
     footprints,

@@ -430,6 +430,127 @@ export const LAND_LIGHTS: Record<LightId, IslandLight> = {
 };
 
 /** What the stage draws round an island in each setting. */
+/**
+ * The city's light: a park on the ground in the middle of a modern city
+ * (Bengaluru): apartment blocks and glass towers round it, the haze of the
+ * city towards the horizon. Faced, it is the sky island's light.
+ */
+export const CITY_LIGHTS: Record<LightId, IslandLight> = {
+  // A clear morning, the far towers pale in a white haze
+  day: {
+    ...ISLAND_LIGHTS.day,
+    sky: {
+      top: 0x3e_7e_d4,
+      mid: 0x96_c0_ec,
+      horizon: 0xee_f0_ee,
+      below: 0xe2_e6_e8,
+      sun: 0xff_f6_e0,
+    },
+    hemisphere: {
+      sky: 0xb8_d2_ff,
+      ground: 0xd6_d0_c2,
+      intensity: [1.3, 1.5],
+      faced: { sky: 0xb4_d0_ff, ground: 0xee_e0_d6 },
+    },
+    sun: {
+      azimuth: -22,
+      colour: [0xff_ee_d6, 0xff_f8_f0],
+      elevation: 34,
+      intensity: [3.2, 2.8],
+    },
+    fog: 0xe0_e6_ea,
+  },
+  // A low sun over the city, the haze amber, the towers' glass catching it
+  golden: {
+    ...ISLAND_LIGHTS.golden,
+    sky: {
+      top: 0x4e_74_c4,
+      mid: 0xcc_b0_a8,
+      horizon: 0xff_cc_96,
+      below: 0xf0_bc_8c,
+      sun: 0xff_d4_96,
+    },
+    hemisphere: {
+      sky: 0xff_d8_b8,
+      ground: 0xa8_7c_5c,
+      intensity: [1.1, 1.5],
+      faced: { sky: 0xac_cb_ff, ground: 0xe9_d6_cf },
+    },
+    sun: {
+      azimuth: -26,
+      colour: [0xff_b8_70, 0xff_f6_ea],
+      elevation: 17,
+      intensity: [3.7, 2.8],
+    },
+    exposure: [0.9, 1],
+    bloom: { strength: 0.45, radius: 0.6, threshold: 2 },
+    fog: 0xf2_c6_9e,
+  },
+  // Night: a deep blue sky, the city's glow low at the horizon
+  night: {
+    ...ISLAND_LIGHTS.night,
+    sky: {
+      top: 0x07_0c_26,
+      mid: 0x1e_24_54,
+      horizon: 0x7a_5c_7e,
+      below: 0x46_38_5a,
+      sun: 0x9f_b3_ff,
+    },
+    hemisphere: {
+      sky: 0x66_6a_a4,
+      ground: 0x5a_42_3c,
+      intensity: [0.6, 0.8],
+      faced: { sky: 0x5a_6b_b0, ground: 0x2a_24_40 },
+    },
+    bloom: { strength: 0.6, radius: 0.5, threshold: 1.8 },
+    fog: 0x3e_32_54,
+  },
+};
+
+/**
+ * The coast's light: a launch site on the ground by the sea, the sky open
+ * over the water, a sea haze at the horizon. Faced, it is the sky island's
+ * light (the city's faced values, which are the sky island's).
+ */
+export const COAST_LIGHTS: Record<LightId, IslandLight> = {
+  // A clear morning over the sea, the horizon pale with sea haze
+  day: {
+    ...CITY_LIGHTS.day,
+    sky: {
+      top: 0x2e_70_d0,
+      mid: 0x86_ba_ec,
+      horizon: 0xe4_ee_f2,
+      below: 0xd2_e2_ea,
+      sun: 0xff_f6_e0,
+    },
+    fog: 0xd8_e6_ee,
+  },
+  // A low sun over the water, the sky amber at the horizon
+  golden: {
+    ...CITY_LIGHTS.golden,
+    sky: {
+      top: 0x46_6c_c0,
+      mid: 0xc4_ac_b0,
+      horizon: 0xff_c8_90,
+      below: 0xf0_b8_8a,
+      sun: 0xff_d4_96,
+    },
+    fog: 0xf0_c4_9c,
+  },
+  // Night: a deep blue sky full of stars, no glow at the horizon but the sea's
+  night: {
+    ...CITY_LIGHTS.night,
+    sky: {
+      top: 0x05_09_20,
+      mid: 0x14_1e_4a,
+      horizon: 0x3a_46_78,
+      below: 0x22_2a_50,
+      sun: 0x9f_b3_ff,
+    },
+    fog: 0x26_2e_54,
+  },
+};
+
 export interface IslandSettingLook {
   /** How far a backdrop that isn't the light's own tints the sky (the counter's walls take it instead) */
   backdropMix: number;
@@ -485,5 +606,41 @@ export const ISLAND_SETTINGS: Record<IslandSetting, IslandSettingLook> = {
     shadow: 2,
     // On the ground the camera looks down more steeply, so the garden fills the frame
     view: { closer: 1.5, pitch: 36, wide: 1 },
+  },
+  // In a valley: the land's light, the camera lower and further out than
+  // the land's, so the valley, its river and the mountains behind show
+  valley: {
+    backdropMix: ISLAND_BACKDROP_MIX * 0.7,
+    clouds: false,
+    fog: [0.5, 6],
+    lights: LAND_LIGHTS,
+    shadow: 2,
+    view: { closer: 1.12, pitch: 24, wide: 1.05 },
+  },
+  // At sea level on a headland: the land's light and haze, the camera
+  // lower and further out, so the sea and the coast show round the rock
+  sea: {
+    backdropMix: ISLAND_BACKDROP_MIX * 0.7,
+    clouds: false,
+    fog: [0.6, 6],
+    lights: LAND_LIGHTS,
+    shadow: 2,
+    view: { closer: 1.08, pitch: 28, wide: 1.1 },
+  },
+  city: {
+    backdropMix: ISLAND_BACKDROP_MIX * 0.7,
+    clouds: false,
+    fog: [0.4, 3.2],
+    lights: CITY_LIGHTS,
+    shadow: 1.8,
+    view: { closer: 1.45, wide: 1.1 },
+  },
+  coast: {
+    backdropMix: ISLAND_BACKDROP_MIX * 0.7,
+    clouds: false,
+    fog: [0.8, 5],
+    lights: COAST_LIGHTS,
+    shadow: 1.8,
+    view: { closer: 1.35, wide: 1.1 },
   },
 };

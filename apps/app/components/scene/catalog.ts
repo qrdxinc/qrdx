@@ -73,8 +73,12 @@ export const RELEASED_SCENES = [
   "pizza",
   "diwali",
   "cake",
+  "lighthouse",
   "flowers",
+  "village",
   "chai",
+  "bengaluru",
+  "rocket",
 ] as const satisfies readonly HeroId[];
 export type ReleasedSceneId = (typeof RELEASED_SCENES)[number];
 
@@ -195,7 +199,7 @@ export const HERO_CHOICES = {
     },
   },
   bengaluru: {
-    colours: ["raintree", "gulmohar", "jacaranda", "tabebuia", "lake", "dusk"],
+    colours: ["raintree", "gulmohar", "jacaranda"],
     frames: ["fine"],
     defaults: {
       colour: "raintree",
@@ -753,7 +757,6 @@ export const DEFAULT_HERO: ReleasedSceneId = "castle";
  * stage draws them calm), so the editor offers neither for them.
  */
 export const PLAIN_HEROES: readonly HeroId[] = [
-  "bengaluru",
   "delhi",
   "mumbai",
   "jaipur",
@@ -771,7 +774,6 @@ export const isPlainHero = (scene: HeroId) => PLAIN_HEROES.includes(scene);
  * them either.
  */
 export const WEATHER_HEROES: readonly HeroId[] = [
-  "village",
   "bonsai",
   "cactus",
   "banyan",
@@ -800,11 +802,9 @@ export const WEATHER_HEROES: readonly HeroId[] = [
   "tamil-nadu",
   "punjab",
   "west-bengal",
-  "lighthouse",
   "balloons",
   "carousel",
   "hot-air-balloons",
-  "rocket",
   "treasure-island",
   "beach",
   "sunflower",
@@ -824,6 +824,10 @@ export const ISLAND_HEROES: readonly HeroId[] = [
   "cake",
   "flowers",
   "chai",
+  "village",
+  "lighthouse",
+  "bengaluru",
+  "rocket",
 ];
 export const isIslandHero = (scene: HeroId) => ISLAND_HEROES.includes(scene);
 

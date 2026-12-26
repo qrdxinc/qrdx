@@ -54,6 +54,12 @@ export interface LandLook {
   hill: { height: number };
   /** How high the hills behind rise (1 = rolling country) */
   hills?: number;
+  /**
+   * Where the hills behind stop climbing, in spans of the top behind the
+   * island (left out, they climb as far as the land goes): the land past
+   * it stays level, low enough for what stands on it to show the sky
+   */
+  plateau?: number;
   /** The island's rim round its code and quiet zone (the theme's `rim`) */
   rim: number;
   /** Lit windows of the farmhouses by day, at golden hour and at night */
@@ -108,21 +114,33 @@ export function landShape(k: Kit, look: LandLook): Land {
     const u = (x + z) / (2 * HALF);
     return look.hill.height * K * Math.max(0, (0.45 - u) / 1.45) ** 1.25;
   };
+  // Past the plateau the island's own hill stops climbing too
+  const level =
+    look.plateau === undefined
+      ? Number.POSITIVE_INFINITY
+      : island(
+          -(look.plateau * S + edge * 0.6) * sin,
+          -(look.plateau * S + edge * 0.6) * cos,
+        );
   const at = (x: number, z: number) => {
     const out = Math.max(Math.abs(x), Math.abs(z)) - edge;
-    const near = island(x, z);
+    const near = Math.min(island(x, z), level);
     // Rolling ground, more of it further out
     const roll =
       (noise(k, x / (11 * K), z / (11 * K)) - 0.5) * 2.2 * K +
       (noise(k, x / (5 * K) + 40, z / (5 * K)) - 0.5) * 0.8 * K;
     // Behind the square the land climbs into hills
-    const behind = Math.max(0, -ahead(x, z) - edge * 0.6);
+    const climb = Math.max(0, -ahead(x, z) - edge * 0.6);
+    const behind =
+      look.plateau === undefined ? climb : Math.min(climb, look.plateau * S);
+    // (rising from the island's edge, so the land meets its terraces there)
     const ridge =
       hills *
       (behind / S) ** 1.35 *
       S *
       0.16 *
-      (0.75 + 0.5 * noise(k, lateral(x, z) / (14 * K) + 7, 3));
+      (0.75 + 0.5 * noise(k, lateral(x, z) / (14 * K) + 7, 3)) *
+      smooth(0.5, 9 * K, out);
     const far = near + roll * smooth(2, 14, out) + ridge;
     // In front of the square the land stays low, under the view
     const front = smooth(edge * 0.4, edge * 1.1, ahead(x, z));

@@ -1,605 +1,1236 @@
 import * as THREE from "three";
-import { createRandom } from "../random";
+import type { CentreSlot } from "./centre-piece";
 import {
-  type Ambience,
-  accentMarks,
-  barkTexture,
-  bladeAtlas,
-  blossomAtlas,
-  type CardPose,
-  coneCrown,
-  coneShape,
-  crownSprays,
-  crownWood,
-  Foliage,
-  foliageMaterial,
-  foliageState,
-  frameHero,
-  grassFlowers,
-  grassHedge,
-  type LeafPaint,
-  leafCardAtlas,
-  type Module,
-  moduleGrid,
-  needleAtlas,
-  ORGANIC_HERO,
-  ORGANIC_LIGHT,
-  ORGANIC_VIEW,
-  organicBase,
-  organicSide,
-  paleMarks,
-  setFoliageTurn,
-  smoothStep,
-  sprayCrown,
-  type TileFamilies,
-  tileTone,
-  trunkGeometry,
-  turnCurves,
-} from "./organic-kit";
-import {
-  chimneyOf,
-  foldBody,
-  type HouseLook,
-  hillBody,
-  type PlacedSet,
-  placeCards,
-  risingAir,
-  shiftedGrid,
-  softHouse,
-} from "./organic-solids";
-import { QUIET } from "./tile";
-import type { BuildContext, SceneDefinition } from "./types";
+  bigBlossom,
+  buildIsland,
+  type EyeSlot,
+  eachModule,
+  type IslandTheme,
+  islandScene,
+  type Kit,
+  LIT,
+  type Part,
+  type Slot,
+  type SlotTable,
+} from "./island-kit";
+import { ball } from "./island-settings";
+import { LAND_PALETTE, puff } from "./land-settings";
+import type { SceneDefinition } from "./types";
+import { type CottageLook, cottage, roof } from "./village-houses";
+import { VALLEY_PALETTE, valley } from "./village-valley";
 
 /**
- * A hill village in the organic look. Seen from straight above it is a
- * plain code: the dark modules round the hilltop in its roofs' family, the
- * rest in the meadow's greens, the finder eyes deep green. At an angle the
- * tiles pale to stone and a green hill stands on them, a path winding up
- * it to a few soft plastered houses with tiled roofs, round trees and
- * small firs from the organic kit among them (each leaf and bough risen
- * from its own module), grass and flowers round its foot and in the eyes,
- * smoke from the chimneys. As it turns the hill and its houses fold down
- * into the slab and every leaf comes down onto its module. The colour
- * choice is the roofs.
+ * The hill village (QR Sekai): a village of plastered houses on a terraced
+ * hillside in a valley, standing on the ground (the `valley` setting: the
+ * land's light, seen from lower and further out).
+ *
+ * - The code: dark modules are the houses' roofs (tiles, slate or old
+ *   brown tiles; the colour picks them), dark kitchen gardens and fruit
+ *   trees; light modules are the pale cobbled lanes and little squares,
+ *   with thatched cottages, wells, market stalls under pale awnings,
+ *   haystacks and lamps. The hill's terraces (the kit's `hill`) step the
+ *   village up to the back, retaining walls between them.
+ * - The windmill: one, in the middle of the code, in a square cleared for
+ *   it as a logo's space is (centre-piece.ts): a white tower mill under a
+ *   dark cap on a grassy knoll in a cobbled square, its sails turning
+ *   inside the square.
+ * - The eyes: low rings of dry-stone wall round a pale threshing floor,
+ *   with a dark kitchen garden on the core. From above: a dark ring, a
+ *   pale ring, a dark core.
+ * - The quiet zone: a pale cobbled lane round the village, with lamps,
+ *   benches, pots of white flowers and troughs; past it the village's
+ *   kitchen gardens and orchards on their terraces.
+ * - Round it (village-valley.ts): terraced fields and hamlets, forest, a
+ *   river with a stone bridge, the mountains behind, and morning mist in
+ *   the valley.
+ *
+ * Dark tops stay at most `TOP_DARK` light and pale ones at least
+ * `TOP_PALE`: a roof's slopes are all of a house that shows from above.
  */
 
 export const VILLAGE_IDS = ["mixed", "terracotta", "slate"] as const;
-type VillageId = (typeof VILLAGE_IDS)[number];
 
-interface VillageLook extends TileFamilies {
-  /** Each house's roof tiles in turn: base, deep, light (CSS) */
-  roofs: readonly (readonly [string, string, string])[];
-  /** The accent marks' colours on a few tiles round the hilltop, seen from above */
-  flecks: readonly number[];
-}
+/** Pale ground a shade brighter at night, so the lanes stay light by moonlight. */
+const NIGHT = [1, 1, 1.2] as const;
 
-const MEADOW = [0x2c_7a_34, 0x24_6c_2e, 0x35_86_3a, 0x1f_62_30];
-const TERRACOTTA = ["#c0583a", "#7a2e1c", "#e08a5a"] as const;
-const SLATE = ["#5e6e86", "#2e3a4c", "#90a0b6"] as const;
-const OCHRE = ["#b0703a", "#5e3418", "#d8a262"] as const;
+const BASE = {
+  ...LAND_PALETTE,
+  ...VALLEY_PALETTE,
+  // The code's ground: dark garden earth under the houses, pale cobbles between
+  lawn: [0x14_1a_0e, 0x16_1c_10, 0x12_18_0c],
+  lawnSide: 0x8a_7e_68,
+  path: [0xee_e8_da, 0xf0_ea_de, 0xea_e4_d4],
+  pathSide: 0xb2_a6_90,
+  quiet: [0xdc_d6_c6, 0xde_d8_c8],
+  court: 0xf2_ec_de,
+  moat: 0xf0_ea_dc,
+  moatSide: 0xa8_9c_86,
+  // The terraces' retaining walls and the island's grass
+  rim: [0x6c_a0_46, 0x72_a6_4a, 0x66_9a_42],
+  rimSide: 0x8c_80_6a,
+  bank: 0x9c_90_7a,
+  bankLow: 0x80_74_60,
+  soil: 0x6a_52_3a,
+  earth: 0x5a_44_30,
+  // Houses
+  wallLow: 0xb8_a8_90,
+  plinth: 0xa8_9e_8e,
+  sill: 0xe8_e0_d0,
+  door: [0x5a_3a_28, 0x3a_5a_6c, 0x6c_2e_24],
+  geranium: 0xe0_3c_3a,
+  planter: 0x8a_5a_3a,
+  chimney: 0xb0_6a_4a,
+  chimneyTop: 0x2a_22_1e,
+  window: 0xf6_dc_96,
+  windowTop: 0xe8_e0_d0,
+  // Dark gardens: fruit trees, rows of greens
+  darkLeafTop: [0x14_28_14, 0x18_2c_16, 0x12_24_12],
+  darkLeafSide: [0x22_3e_1e, 0x26_44_20],
+  trunk: 0x5a_42_2c,
+  vegLeaf: [0x1e_3c_1c, 0x24_44_20],
+  soilDark: 0x2c_22_18,
+  // Pale things
+  thatch: [0xf2_e6_b8, 0xf4_e8_be, 0xf0_e2_b0],
+  thatchEdge: 0xb8_96_58,
+  stone: [0xee_e8_dc, 0xea_e4_d6],
+  stoneSide: 0xb4_aa_9a,
+  straw: [0xf2_e2_aa, 0xf0_de_a0],
+  strawSide: 0xd0_b0_70,
+  awning: [0xf6_f0_e6, 0xf2_cc_c4, 0xcc_de_f0],
+  awningPole: 0x8a_6a_4a,
+  crate: 0xc8_9a_62,
+  fruit: [0xe0_4a_2a, 0xf0_b0_2a, 0x7a_b0_3a],
+  bench: 0xf0_ea_de,
+  potTop: 0xf0_d8_c4,
+  potSide: 0xc8_8a_62,
+  whiteFlower: [0xfc_fa_f4, 0xf8_f4_ea],
+  water: 0xd6_ea_f2,
+  lampPole: 0x2e_2a_26,
+  lampHead: 0xf4_ee_dc,
+  // The tower mills
+  millWall: 0xf6_f2_ea,
+  millWallLow: 0xd8_d0_c2,
+  millLedge: 0x2e_2a_26,
+  millCap: [0x3a_2c_24, 0x36_2a_22],
+  millCapEdge: 0x6a_4e_3a,
+  millBase: [0x2a_28_24, 0x2e_2c_28],
+  millBaseSide: 0x7a_72_66,
+  sail: 0xf2_ea_d8,
+  sailFrame: 0x34_26_1c,
+  ringWall: [0x2c_2a_26, 0x30_2e_2a],
+  ringWallSide: [0x8a_80_72, 0x7e_74_66],
+  ringWallLow: 0x5e_56_4a,
+} as const;
 
-const LOOKS: Record<VillageId, VillageLook> = {
-  mixed: {
-    canopy: [0x8a_34_22, 0x4a_5a_7a, 0x7a_4a_22, 0x7c_30_20],
-    ground: MEADOW,
-    eye: 0x1d_5c_2c,
-    flecks: [0xc0_58_3a],
-    roofs: [TERRACOTTA, SLATE, OCHRE],
+const theme: IslandTheme = {
+  base: "mixed",
+  crystals: false,
+  depth: 0.9,
+  flow: null,
+  foot: 1.2,
+  // A hillside: terraces stepping up to the back, the eyes on hilltops
+  hill: { bumps: 0.9, height: 3, noise: 0.45 },
+  palettes: {
+    mixed: {
+      ...BASE,
+      roofTop: [0x4a_1a_0e, 0x3c_1c_10, 0x1e_24_2c, 0x46_14_14],
+      roofEdge: [0xc0_5a_34, 0xa8_52_34, 0x6a_78_88, 0xb8_44_3a],
+      walls: [0xf4_ee_e2, 0xf2_e0_c2, 0xf0_d2_b4, 0xe6_e2_d6, 0xf6_e4_b8],
+    },
+    terracotta: {
+      ...BASE,
+      roofTop: [0x40_16_08, 0x3a_14_06, 0x46_1a_0a, 0x38_12_06],
+      roofEdge: [0xc8_60_38, 0xbc_58_32, 0xd0_68_3c, 0xb4_52_30],
+      walls: [0xf2_d8_a8, 0xee_c8_98, 0xf4_e2_c4, 0xe8_bc_8c, 0xf6_ea_d2],
+      millCap: [0x5a_22_16, 0x52_1e_14],
+      sail: 0xf0_dc_b8,
+    },
+    slate: {
+      ...BASE,
+      roofTop: [0x20_26_30, 0x26_2c_36, 0x1c_22_2a, 0x2c_30_38],
+      roofEdge: [0x6a_78_8a, 0x74_80_90, 0x60_6e_80, 0x7a_84_94],
+      walls: [0xd8_d4_cc, 0xc8_c2_b8, 0xe2_de_d4, 0xbc_b6_ac, 0xee_ea_e0],
+      millCap: [0x26_2c_36, 0x2a_30_3a],
+      sail: 0xe6_e4_de,
+      thatch: [0xec_e6_d8, 0xe8_e2_d2, 0xee_e8_dc],
+      thatchEdge: 0x9a_92_84,
+    },
   },
-  terracotta: {
-    canopy: [0x7a_2e_1c, 0x6c_28_18, 0x84_36_20, 0x62_24_16],
-    ground: MEADOW,
-    eye: 0x1d_5c_2c,
-    flecks: [0xd0_6a_3a],
-    roofs: [TERRACOTTA],
-  },
-  slate: {
-    canopy: [0x4a_5a_7a, 0x42_52_6e, 0x52_64_8a, 0x3c_4a_66],
-    ground: MEADOW,
-    eye: 0x1d_5c_2c,
-    flecks: [0x6a_84_b0],
-    roofs: [SLATE],
-  },
+  rim: 4,
+  setting: "valley",
+  shape: "square",
+  vines: false,
 };
 
-const STONE = [0xd4_cc_b8, 0xc6_bd_a6] as const;
-/** The plaster of each house in turn, and the colour of its door */
-const WALLS = ["#f4e8d0", "#f2dcb6", "#f4e0d8", "#ece8dc"] as const;
-const DOORS = [0x6a_4a_2e, 0x3a_5a_7a, 0x7a_3a_2a, 0x4a_6a_3a] as const;
-/** The round trees' and the firs' tones */
-const LEAVES = [0x9a_d0_5a, 0x7c_bc_48, 0x62_a8_3e, 0x4c_92_36] as const;
-const LEAF_SHADE = 0x2e_62_48;
-const NEEDLES = [0x4c_96_58, 0x3e_86_50, 0x34_78_52, 0x2e_6e_48] as const;
-const LEAF: LeafPaint = {
-  heart: "#a8c49a",
-  shape: "oval",
-  tip: "#f6ffe4",
-  vein: "#f2ffd8",
-};
-/** The hill's grass from its foot to its top, and its path's stone */
-const HILL = [0x4e_8e_38, 0x5c_9c_3e, 0x6e_ac_46, 0x7e_b6_4e] as const;
-const PATH = 0xe6_d8_b8;
+/** Towards the angled camera. */
+const CAMERA = [
+  Math.sin((38 * Math.PI) / 180),
+  0,
+  Math.cos((38 * Math.PI) / 180),
+] as const;
 
-const SIDE = organicSide(false);
-/** How far the slab reaches past the code at an angle, in modules */
-const MARGIN = 0.3;
-
-/** Where a house stands: its angle round the hill from the view's corner, how far out (a share of the hill's radius), its size and its turn. */
-interface HouseSpot {
-  a: number;
-  r: number;
-  wide: number;
-  deep: number;
-  tall: number;
-  turn: number;
-  chimney: boolean;
+/** Whether a module lies within the band round an eye that must stay low (so its low walled garden stays in sight). */
+function byEye(k: Kit, r: number, c: number) {
+  return k.eyes.some(
+    (e) => r > e.r - 7 && r < e.r + 13 && c > e.c - 7 && c < e.c + 13,
+  );
 }
 
-const HOUSES: readonly HouseSpot[] = [
-  { a: 0, r: 0, wide: 4.2, deep: 3.2, tall: 2.6, turn: 0.1, chimney: true },
-  {
-    a: -0.95,
-    r: 0.5,
-    wide: 3.4,
-    deep: 2.7,
-    tall: 2.1,
-    turn: Math.PI / 2 - 0.12,
-    chimney: false,
-  },
-  {
-    a: 0.85,
-    r: 0.52,
-    wide: 3.6,
-    deep: 2.8,
-    tall: 2.2,
-    turn: -0.08,
-    chimney: true,
-  },
-  {
-    a: 0.05,
-    r: 0.66,
-    wide: 3,
-    deep: 2.5,
-    tall: 1.9,
-    turn: 0.15,
-    chimney: false,
-  },
-  {
-    a: 2.4,
-    r: 0.5,
-    wide: 3.4,
-    deep: 2.6,
-    tall: 2,
-    turn: Math.PI / 2 + 0.1,
-    chimney: true,
-  },
-  { a: -2.5, r: 0.5, wide: 3.2, deep: 2.6, tall: 2, turn: 0.2, chimney: false },
-];
-
-/** Where a tree stands, the same way; `fir` for a small fir, else a round tree. */
-const TREES: readonly { a: number; r: number; fir: boolean; tall: number }[] = [
-  { a: -0.42, r: 0.76, fir: false, tall: 1 },
-  { a: 0.5, r: 0.86, fir: false, tall: 0.85 },
-  { a: 1.45, r: 0.66, fir: false, tall: 1.1 },
-  { a: -1.6, r: 0.72, fir: false, tall: 1 },
-  { a: 3.1, r: 0.42, fir: true, tall: 1.25 },
-  { a: -2.05, r: 0.3, fir: false, tall: 1.15 },
-  { a: 1.95, r: 0.3, fir: true, tall: 1.1 },
-];
-
-interface LookParts {
-  accents: number;
-  sets: Foliage[];
-  group: THREE.Group;
-  /** The houses (they fold with the hill) */
-  houses: THREE.Group;
-  turn: (k: number, t: number) => void;
-}
-
-export function buildVillage({
-  choice,
-  dark,
-  motion,
-  rand,
-  size,
-}: BuildContext): THREE.Group {
-  const half = size / 2;
-  const tile = half + QUIET + 2;
-  const group = new THREE.Group();
-  const grid = moduleGrid(dark);
-  const { cells, darks } = grid;
-  const grow = (size / 29) ** 0.42;
-  const big = (size / 29) ** 0.8;
-  const seed = Math.floor(rand() * 1_000_000);
-
-  // ---- The hill: a round dome over most of the code, a path winding up it
-  const hillRadius = half * 0.97;
-  const hillHeight = half * 0.46;
-  const pathFrom = SIDE.front - 1.1;
-  const pathAt = (x: number, z: number) => {
-    const r = Math.hypot(x, z) / hillRadius;
-    if (r > 0.98 || r < 0.12) return false;
-    // A band winding up from the view's left foot to the hilltop
-    const along = pathFrom + (1 - r) * 2.6;
-    const d = Math.atan2(z, x) - along;
-    const off = Math.abs(Math.atan2(Math.sin(d), Math.cos(d))) * r * hillRadius;
-    return off < 0.75 * grow;
+/** A roof's paints, one of four (tiles, old tiles, slate, red) as the colour has them. */
+function roofPaint(k: Kit) {
+  const pick = Math.floor(k.rand() * 4);
+  return {
+    top: k.p("roofTop", { pick, jit: 0.02 }),
+    edge: k.p("roofEdge", { pick }),
   };
-  const hill = hillBody({
-    colours: HILL,
-    height: hillHeight,
-    radius: hillRadius,
-    seed: seed % 13,
-  });
-  // The path's stone, laid over the grass's colours
-  {
-    const geometry = hill.mesh.geometry;
-    const position = geometry.attributes.position as THREE.BufferAttribute;
-    const colour = geometry.attributes.color as THREE.BufferAttribute;
-    const stone = new THREE.Color(PATH);
-    for (let i = 0; i < position.count; i++) {
-      if (pathAt(position.getX(i), position.getZ(i))) {
-        colour.setXYZ(i, stone.r, stone.g, stone.b);
-      }
+}
+
+/** A house's look: how many storeys (fewer near an eye), its wall and its roof. */
+function houseLook(k: Kit, r: number, c: number, span: number): CottageLook {
+  // One storey or two (shadows from taller ones would grey the pale lanes)
+  const low = byEye(k, r, c);
+  const storeys = !low && k.rand() < (span > 1.5 ? 0.55 : 0.4) ? 2 : 1;
+  return {
+    boxes: true,
+    chimney: k.rand() > 0.35,
+    hip: k.rand() > 0.7,
+    roof: roofPaint(k),
+    steep: k.R(0.38, 0.5),
+    storeys,
+    wall: k.p("walls", { pick: Math.floor(k.rand() * 5) }),
+  };
+}
+
+// ------------------------------------------------------------------ the dark parts
+
+/**
+ * Houses over a dark rectangle: a row of them, one or two modules each and
+ * as deep as the rectangle (two rows when it's deeper than two), each its
+ * own height, wall and roof.
+ */
+const houses: Part = (k, s) => {
+  const alongX = s.w >= s.h;
+  const long = alongX ? s.w : s.h;
+  const deep = alongX ? s.h : s.w;
+  const rows = deep > 2 ? Math.ceil(deep / 2) : 1;
+  for (let row = 0; row < rows; row++) {
+    const d0 = Math.floor((row * deep) / rows);
+    const d1 = Math.floor(((row + 1) * deep) / rows);
+    let i = 0;
+    while (i < long) {
+      const n = Math.min(long - i, k.rand() > 0.55 && long - i >= 2 ? 2 : 1);
+      const [c0, c1, r0, r1] = alongX
+        ? [s.c + i, s.c + i + n, s.r + d0, s.r + d1]
+        : [s.c + d0, s.c + d1, s.r + i, s.r + i + n];
+      const x0 = k.X0(c0);
+      const z0 = k.Z0(r0);
+      const x1 = k.X0(c1);
+      const z1 = k.Z0(r1);
+      cottage(
+        k,
+        x0,
+        z0,
+        x1,
+        z1,
+        s.g,
+        houseLook(k, r0, c0, Math.max(x1 - x0, z1 - z0)),
+      );
+      i += n;
     }
   }
-  const heightAt = hill.heightAt;
-  const body = new THREE.Group();
-  body.add(hill.mesh);
-  body.userData.keep = true;
-  group.add(body);
+};
 
-  // ---- Tiles: round the hilltop in the roofs' family, the meadow outside
-  const core = hillRadius * 0.62;
-  const canopyOf = (cell: Module) => !cell.eye && cell.r < core;
-  const canopy = cells.map(canopyOf);
-  const base = organicBase({ grid, tile });
-  group.add(...base.objects);
-  const tones = {} as Record<VillageId, THREE.Color[]>;
-  for (const id of VILLAGE_IDS) {
-    tones[id] = cells.map((cell) =>
-      tileTone(
-        LOOKS[id],
-        cell,
-        canopy[cell.index] === true,
-        seed % 97,
-        new THREE.Color(),
-      ),
+/** A barn over a bigger dark rectangle: one long roof on timber walls, its big doors open. */
+const barn: Part = (k, s) => {
+  const timber = k.p("barnWall", { pick: Math.floor(k.rand() * 2) });
+  const ridge = cottage(
+    k,
+    s.x0,
+    s.z0,
+    s.x1,
+    s.z1,
+    s.g,
+    {
+      chimney: false,
+      cheap: true,
+      hip: false,
+      roof: roofPaint(k),
+      steep: 0.36,
+      storeys: 2,
+      wall: timber,
+    },
+    { ins: 0.12 },
+  );
+  void ridge;
+  const door = { top: k.p("door", { pick: 0 }) };
+  const alongX = s.w >= s.h;
+  const H = 0.2 + 0.44 * 2;
+  if (alongX)
+    k.solid.cbox(
+      (s.x0 + s.x1) / 2,
+      s.z1 - 0.12 + 0.015,
+      0.5,
+      0.03,
+      s.g,
+      s.g + H * 0.72,
+      door,
     );
-  }
+  else
+    k.solid.cbox(
+      s.x1 - 0.12 + 0.015,
+      (s.z0 + s.z1) / 2,
+      0.03,
+      0.5,
+      s.g,
+      s.g + H * 0.72,
+      door,
+    );
+};
 
-  // ---- Where the houses and trees stand on the hill
-  const placeOn = (a: number, r: number) => {
-    const angle = SIDE.front + a;
-    const x = Math.cos(angle) * r * hillRadius;
-    const z = Math.sin(angle) * r * hillRadius;
-    return new THREE.Vector3(x, heightAt(x, z), z);
-  };
-  /** The lowest ground under a footprint, so nothing floats on the slope */
-  const footOf = (at: THREE.Vector3, reach: number) => {
-    let low = Number.POSITIVE_INFINITY;
-    for (let k = 0; k < 8; k++) {
-      const a = (k / 8) * Math.PI * 2;
-      low = Math.min(
-        low,
-        heightAt(at.x + Math.cos(a) * reach, at.z + Math.sin(a) * reach),
+/** Fruit trees in a dark garden: dark rounded crowns on short trunks, one a module. */
+const orchard: Part = (k, s) =>
+  eachModule(k, s, (m) => {
+    const x = (m.x0 + m.x1) / 2 + k.R(-0.03, 0.03);
+    const z = (m.z0 + m.z1) / 2 + k.R(-0.03, 0.03);
+    const leaf = {
+      top: k.p("darkLeafTop"),
+      side: k.p("darkLeafSide"),
+      low: k.p("darkLeafSide"),
+    };
+    const tall = k.R(0.35, 0.75);
+    k.solid.cbox(x, z, 0.08, 0.08, m.g, m.g + tall, {
+      top: leaf.top,
+      side: k.p("trunk"),
+    });
+    puff(
+      k.leaf,
+      x,
+      m.g + tall - 0.1,
+      z,
+      0.38,
+      k.R(0.5, 0.75),
+      leaf,
+      0.2,
+      k.rand() * 3,
+    );
+    puff(
+      k.leaf,
+      x + k.R(-0.08, 0.08),
+      m.g + tall + 0.2,
+      z + k.R(-0.08, 0.08),
+      0.28,
+      0.4,
+      leaf,
+      0,
+      k.rand() * 3,
+    );
+  });
+
+/** A kitchen garden: dark earth in rows of cabbages and beans on canes. */
+const kitchen: Part = (k, s) =>
+  eachModule(k, s, (m) => {
+    const leaf = {
+      top: k.p("vegLeaf"),
+      side: k.p("vegLeaf"),
+      low: k.p("soilDark"),
+    };
+    const beans = k.rand() > 0.6;
+    for (let i = 0; i < 3; i++) {
+      const z = m.z0 + 0.2 + i * 0.3;
+      if (beans) {
+        k.leaf.cbox((m.x0 + m.x1) / 2, z, 0.8, 0.12, m.g, m.g + k.R(0.4, 0.6), {
+          ...leaf,
+          sway: [m.g, 0.6],
+        });
+      } else {
+        for (let j = 0; j < 3; j++) {
+          puff(
+            k.leaf,
+            m.x0 + 0.2 + j * 0.3,
+            m.g,
+            z,
+            0.13,
+            0.16,
+            leaf,
+            0,
+            i + j,
+          );
+        }
+      }
+    }
+  });
+
+/** A dark mixed rectangle: mostly houses, now and then a garden among them. */
+const lane: Part = (k, s) => {
+  if (s.w * s.h >= 2 && k.rand() < 0.2) {
+    orchard(k, s);
+    return;
+  }
+  houses(k, s);
+};
+
+// ------------------------------------------------------------------ the pale parts
+
+/** Cobbles: a few pale setts on the lane, now and then a drain or a step. */
+const cobbles: Part = (k, s) =>
+  eachModule(k, s, (m) => {
+    const stone = { top: k.p("stone", { lit: NIGHT }), side: k.p("stoneSide") };
+    for (let i = 0; i < 3; i++) {
+      k.solid.cbox(
+        m.x0 + k.R(0.15, 0.85),
+        m.z0 + k.R(0.15, 0.85),
+        k.R(0.12, 0.2),
+        k.R(0.1, 0.16),
+        m.g,
+        m.g + 0.018,
+        stone,
       );
     }
-    return low;
-  };
-  const housePlaces = HOUSES.map((spot) => {
-    const at = placeOn(spot.a, spot.r);
-    at.y = footOf(at, Math.max(spot.wide, spot.deep) * big * 0.5) - 0.15;
-    return at;
-  });
-  /** The houses' sizes, and their chimneys' tops (for the smoke) */
-  const houseSizes = HOUSES.map((spot) => ({
-    depth: spot.deep * big,
-    height: spot.tall * grow,
-    rise: spot.deep * big * 0.55,
-    width: spot.wide * big,
-  }));
-  const chimneys = HOUSES.flatMap((spot, i) =>
-    spot.chimney
-      ? [
-          chimneyOf(houseSizes[i] as (typeof houseSizes)[number])
-            .applyAxisAngle(new THREE.Vector3(0, 1, 0), spot.turn)
-            .add(housePlaces[i] as THREE.Vector3),
-        ]
-      : [],
-  );
-
-  // ---- What every look shares: how the cards are drawn
-  const state = foliageState();
-  const blades = foliageMaterial(bladeAtlas(), state, "blade", 0.7);
-  const leafCards = foliageMaterial(leafCardAtlas(LEAF), state, "card");
-  const needleCards = foliageMaterial(needleAtlas(), state, "card");
-  const flowerCards = foliageMaterial(blossomAtlas(), state, "card", 0.5);
-  const bark = barkTexture("bark");
-  bark.repeat.set(1, 1);
-  const firWood = new THREE.MeshStandardMaterial({
-    color: 0xc8_b8_a8,
-    map: bark,
-    roughness: 0.9,
   });
 
-  // The trees' wood stands on the hill and folds with it (shared by every look)
-  const treePlaces = TREES.map((spot) => placeOn(spot.a, spot.r));
-  const houseTop = Math.max(
-    ...HOUSES.map(
-      (spot, i) =>
-        (housePlaces[i] as THREE.Vector3).y +
-        (spot.tall + spot.deep * 0.6) * grow,
-    ),
-  );
-
-  const lookParts = (id: VillageId): LookParts => {
-    const look = LOOKS[id];
-    const random = createRandom(seed + 10);
-    const parts = new THREE.Group();
-    const tileOf = (cell: Module) => tones[id][cell.index] as THREE.Color;
-
-    // The houses: soft plaster, tiled roofs in this look's colours
-    const houses = new THREE.Group();
-    for (const [i, spot] of HOUSES.entries()) {
-      const roof = look.roofs[i % look.roofs.length] as HouseLook["roof"];
-      const house = softHouse({
-        ...(houseSizes[i] as (typeof houseSizes)[number]),
-        chimney: spot.chimney,
-        look: {
-          door: DOORS[i % DOORS.length] as number,
-          roof,
-          trim: 0xfa_f6_ee,
-          wall: WALLS[i % WALLS.length] as string,
-        },
-      });
-      const at = housePlaces[i] as THREE.Vector3;
-      house.group.position.copy(at);
-      house.group.rotation.y = spot.turn;
-      houses.add(house.group);
-    }
-
-    // The trees: round ones and small firs from the kit, each on its own spot
-    const cards: CardPose[] = [];
-    const boughs: CardPose[] = [];
-    const wood = new THREE.Group();
-    for (const [i, spot] of TREES.entries()) {
-      const at = treePlaces[i] as THREE.Vector3;
-      const local = shiftedGrid(grid, at.x, at.z);
-      const tall = spot.tall * grow;
-      if (spot.fir) {
-        const reach = 2.6 * big;
-        const shape = coneShape({
-          apex: 7 * tall,
-          base: 1 * tall,
-          reach,
-          tiers: 4,
-        });
-        const crown = coneCrown({
-          canopy: (cell) => cell.r < reach,
-          grid: local,
-          leaf: 2.5 * grow,
-          rand: random,
-          shape,
-          sprays: 12,
-          tileOf,
-          tones: NEEDLES,
-        });
-        boughs.push(...placeCards(crown.boughs, at.x, at.y - 0.2, at.z));
-        const trunk = new THREE.Mesh(
-          trunkGeometry({ height: 1.6 * tall, radius: 0.32 * grow }),
-          firWood,
-        );
-        trunk.position.set(at.x, at.y - 0.3, at.z);
-        trunk.castShadow = true;
-        wood.add(trunk);
-      } else {
-        const sprays = crownSprays(
-          {
-            axis: -Math.PI / 4,
-            base: 1.7 * tall,
-            open: 0.35,
-            reach: [2.7 * big, 2.4 * big],
-            tiers: 3,
-            top: 6 * tall,
-          },
-          random,
-        );
-        cards.push(
-          ...placeCards(
-            sprayCrown({
-              grid: local,
-              leaf: 1.7 * grow,
-              rand: random,
-              sprays,
-              sun: SIDE.sun,
-              tileOf,
-              tones: { lit: LEAVES, mix: 0.35, shade: LEAF_SHADE },
-              view: SIDE.toward,
-            }),
-            at.x,
-            at.y - 0.2,
-            at.z,
-          ),
-        );
-        const tree = crownWood({
-          colour: 0xd8_c8_b8,
-          limbGap: 1.6 * tall,
-          radius: 0.42 * grow,
-          rand: random,
-          rings: 1,
-          sprays,
-        }).group;
-        tree.position.set(at.x, at.y - 0.2, at.z);
-        wood.add(tree);
-      }
-    }
-    const crowns = new Foliage(
-      cards,
-      leafCards.material,
-      leafCards.depth,
-      random,
-    );
-    const firs = new Foliage(
-      boughs,
-      needleCards.material,
-      needleCards.depth,
-      random,
-    );
-    parts.add(crowns.mesh, firs.mesh);
-    const sets = [crowns, firs];
-
-    // Grass and flowers round the hill's foot and in the eyes
-    const offHill = (cell: Module) => cell.r < hillRadius - 0.4 && !cell.eye;
-    const meadow = darks.filter((cell) => !offHill(cell));
-    const blooms = grassFlowers({
-      cells: meadow,
-      colours: [0xff_ff_ff, 0xff_e0_6a, 0xf6_c8_e0],
-      grow,
-      rand: random,
-      tileOf,
+/** A thatched cottage: pale straw roof, its walls whitewashed. */
+const thatched: Part = (k, s) => {
+  const alongX = s.w >= s.h;
+  const n = alongX ? s.w : s.h;
+  for (let i = 0; i < n; i += 2) {
+    const step = Math.min(2, n - i);
+    const [x0, z0, x1, z1] = alongX
+      ? [k.X0(s.c + i), s.z0, k.X0(s.c + i + step), s.z1]
+      : [s.x0, k.Z0(s.r + i), s.x1, k.Z0(s.r + i + step)];
+    const thatch = k.p("thatch", { lit: NIGHT });
+    cottage(k, x0, z0, x1, z1, s.g, {
+      chimney: false,
+      hip: true,
+      roof: { top: thatch, edge: k.p("thatchEdge") },
+      steep: 0.5,
+      storeys: 1,
+      wall: k.p("walls", { pick: 0 }),
     });
-    const flowers = new Foliage(
-      blooms,
-      flowerCards.material,
-      flowerCards.depth,
-      random,
-    );
-    parts.add(flowers.mesh);
-    sets.push(flowers);
-    const tufts = grassHedge({
-      blades,
-      cells: meadow,
-      colours: [0x7c_c8_3a, 0x6a_b8_30, 0x8e_d0_46, 0x5c_aa_2c],
-      grow: grow * 0.55,
-      inner: 0.5,
-      rand: random,
-    });
-    if (tufts) parts.add(tufts);
-
-    const marks = accentMarks({
-      colours: look.flecks,
-      dark,
-      grid,
-      into: parts,
-      kind: (i) => (i % 3 === 0 ? "round" : "dot"),
-      rand: random,
-      share: 0.5,
-      where: (cell) => canopy[cell.index] === true,
-    });
-    const pale = new THREE.Color(STONE[0]);
-    // The houses and the trees' wood stand on the hill and fold with it
-    houses.add(wood);
-    body.add(houses);
-    return {
-      accents: marks.placed.length,
-      group: parts,
-      houses,
-      sets,
-      turn(k, t) {
-        for (const set of sets) {
-          set.mesh.visible = t < 0.995;
-          set.turn(k);
-        }
-        if (tufts) {
-          tufts.visible = k < 0.985;
-          tufts.scale.y = Math.max(0.001, 1 - smoothStep(0.1, 0.9, k));
-        }
-        paleMarks(marks.materials, pale, base.stone.uStone.value);
-      },
-    };
-  };
-
-  // ---- A look is built when it is first shown, and kept
-  const living = new THREE.Group();
-  living.userData.keep = true;
-  group.add(living);
-  const built: Partial<Record<VillageId, LookParts>> = {};
-  const lookOf = (id: VillageId): LookParts => {
-    let parts = built[id];
-    if (!parts) {
-      parts = lookParts(id);
-      living.add(parts.group);
-      built[id] = parts;
-    }
-    return parts;
-  };
-  // ---- The air: smoke from the chimneys (built only with motion on)
-  const effects: Ambience[] = [];
-  if (motion) {
-    for (const [i, top] of chimneys.entries()) {
-      const smoke = risingAir({
-        at: top,
-        colour: 0xf4_f2_ee,
-        count: 7,
-        height: 7 * grow,
-        opacity: 0.32 - i * 0.03,
-        size: 2.6 * grow,
-        speed: 0.7,
-        width: 1.6 * grow,
-      });
-      effects.push(smoke);
-      group.add(smoke.object);
-    }
   }
+};
 
-  let current: VillageId = VILLAGE_IDS[0];
-  let turned = 0;
-  const onTurn = (t: number) => {
-    turned = t;
-    const curves = turnCurves(t, motion === true);
-    base.turn(t, curves, MARGIN);
-    setFoliageTurn(state, curves);
-    lookOf(current).turn(curves.k, t);
-    foldBody(body, curves.k);
-  };
-  group.userData.onTurn = onTurn;
-  group.userData.applyOptions = (options: { colour: string }) => {
-    current = (VILLAGE_IDS as readonly string[]).includes(options.colour)
-      ? (options.colour as VillageId)
-      : VILLAGE_IDS[0];
-    const look = LOOKS[current];
-    for (const id of VILLAGE_IDS) {
-      const parts = id === current ? lookOf(id) : built[id];
-      if (parts) {
-        parts.group.visible = id === current;
-        parts.houses.visible = id === current;
-      }
-    }
-    state.uTip.value.setHex(0xe8_e8_6a);
-    state.uTipMix.value = 0.5;
-    base.paint(
-      { bed: look.ground[1] as number, stone: STONE },
-      (cell) => tones[current][cell.index] as THREE.Color,
-    );
-    group.userData.accentCount = lookOf(current).accents;
-    onTurn(turned);
-  };
-  if (motion) {
-    group.userData.onFrame = (time: number) => {
-      state.uTime.value = time;
-    };
-    group.userData.effects = effects;
+/** A market stall: a pale striped awning over a counter of fruit and crates. */
+function stallAt(k: Kit, m: Slot) {
+  const x0 = m.x0 + 0.1;
+  const x1 = m.x1 - 0.1;
+  const z0 = m.z0 + 0.1;
+  const z1 = m.z1 - 0.1;
+  const g = m.g;
+  const pole = { top: k.p("awningPole"), side: k.p("awningPole") };
+  for (const [x, z] of [
+    [x0 + 0.06, z0 + 0.06],
+    [x1 - 0.06, z0 + 0.06],
+    [x0 + 0.06, z1 - 0.06],
+    [x1 - 0.06, z1 - 0.06],
+  ] as const) {
+    k.solid.cbox(x, z, 0.04, 0.04, g, g + 0.62, pole);
   }
-
-  frameHero(group, {
-    footprint: (t) => tile * base.widthAt(t, MARGIN),
-    half,
-    tallest: houseTop,
-    tile,
+  k.solid.box(x0 + 0.1, g, z0 + 0.2, x1 - 0.1, g + 0.3, z1 - 0.2, {
+    top: k.p("crate"),
+    side: k.p("crate"),
   });
-  /** For checks: each look's cards, built on demand */
-  group.userData.pieceSets = (id: VillageId): PlacedSet[] => lookOf(id).sets;
-  group.userData.applyOptions({ colour: choice?.colour ?? VILLAGE_IDS[0] });
-  return group;
+  for (let i = 0; i < 6; i++) {
+    k.solid.cbox(
+      x0 + 0.18 + (i % 3) * 0.2,
+      z0 + 0.3 + Math.floor(i / 3) * 0.22,
+      0.12,
+      0.12,
+      g + 0.3,
+      g + 0.36,
+      { top: k.p("fruit"), side: k.p("fruit") },
+    );
+  }
+  const stripe = k.p("awning", {
+    pick: 1 + Math.floor(k.rand() * 2),
+    lit: NIGHT,
+  });
+  const plain = k.p("awning", { pick: 0, lit: NIGHT });
+  roof(
+    k,
+    x0,
+    z0,
+    x1,
+    z1,
+    g + 0.62,
+    0.22,
+    { top: plain, edge: stripe },
+    stripe,
+    {
+      courses: 1,
+    },
+  );
 }
 
-/** The scene: calm light and one soft shadow, chimney smoke, a quick soft turn. */
-export const village: SceneDefinition = {
-  id: "village",
-  limits: { maxW: 1, maxH: 1 },
-  angled: ORGANIC_VIEW,
-  ...ORGANIC_LIGHT,
-  hero: ORGANIC_HERO,
-  build: buildVillage,
+/** Market stalls along a lane. */
+const market: Part = (k, s) =>
+  eachModule(k, s, (m) => (k.rand() < 0.6 ? stallAt(k, m) : cobbles(k, m)));
+
+/** A well: a pale stone ring under a little pale roof on posts. */
+const well: Part = (k, s) => {
+  const x = (s.x0 + s.x1) / 2;
+  const z = (s.z0 + s.z1) / 2;
+  const g = s.g;
+  const stone = { top: k.p("stone", { lit: NIGHT }), side: k.p("stoneSide") };
+  k.solid.prism(x, z, g, g + 0.3, 0.32, 10, stone.top, stone.side);
+  k.solid.prism(
+    x,
+    z,
+    g + 0.3,
+    g + 0.31,
+    0.22,
+    10,
+    k.p("water", { lit: NIGHT }),
+    stone.side,
+  );
+  const post = { top: k.p("stone", { lit: NIGHT }), side: k.p("awningPole") };
+  k.solid.cbox(x - 0.28, z, 0.05, 0.05, g + 0.3, g + 0.75, post);
+  k.solid.cbox(x + 0.28, z, 0.05, 0.05, g + 0.3, g + 0.75, post);
+  const pale = k.p("thatch", { lit: NIGHT });
+  roof(
+    k,
+    x - 0.4,
+    z - 0.3,
+    x + 0.4,
+    z + 0.3,
+    g + 0.75,
+    0.22,
+    { top: pale, edge: k.p("thatchEdge") },
+    k.p("awningPole"),
+  );
 };
+
+/** A haystack or two: pale rounded stacks of straw. */
+const hay: Part = (k, s) =>
+  eachModule(k, s, (m) => {
+    const x = (m.x0 + m.x1) / 2 + k.R(-0.05, 0.05);
+    const z = (m.z0 + m.z1) / 2 + k.R(-0.05, 0.05);
+    const straw = k.p("straw", { lit: NIGHT });
+    ball(
+      k.solid,
+      x,
+      m.g + 0.22,
+      z,
+      0.36,
+      { top: straw, side: k.p("strawSide") },
+      {
+        segments: 9,
+        squash: 1.15,
+        tiers: 5,
+      },
+    );
+  });
+
+/** A lamp on a pale stone foot, lit at night. */
+function lampAt(k: Kit, x: number, z: number, g: number) {
+  k.solid.cbox(x, z, 0.14, 0.14, g, g + 0.08, {
+    top: k.p("stone", { lit: NIGHT }),
+    side: k.p("stoneSide"),
+  });
+  k.solid.cbox(x, z, 0.04, 0.04, g + 0.08, g + 0.72, { top: k.p("lampPole") });
+  k.glow.cbox(x, z, 0.13, 0.13, g + 0.62, g + 0.8, {
+    top: k.p("lampHead", { lit: LIT.lamp }),
+    side: k.p("window", { lit: LIT.window }),
+  });
+}
+
+/** A little square: cobbles, a lamp, a bench and pots of white flowers. */
+const square: Part = (k, s) => {
+  cobbles(k, s);
+  const x = (s.x0 + s.x1) / 2;
+  const z = (s.z0 + s.z1) / 2;
+  lampAt(k, s.x0 + 0.3, s.z0 + 0.3, s.g);
+  benchAt(k, x, z + 0.15, s.g);
+  potAt(k, s.x1 - 0.3, s.z1 - 0.3, s.g);
+};
+
+/** A pale stone bench, along x. */
+function benchAt(k: Kit, x: number, z: number, g: number) {
+  const b = { top: k.p("bench", { lit: NIGHT }), side: k.p("stoneSide") };
+  k.solid.box(x - 0.32, g + 0.14, z - 0.1, x + 0.32, g + 0.2, z + 0.1, b);
+  k.solid.cbox(x - 0.24, z, 0.08, 0.16, g, g + 0.14, b);
+  k.solid.cbox(x + 0.24, z, 0.08, 0.16, g, g + 0.14, b);
+}
+
+/** A pale terracotta pot of white flowers. */
+function potAt(k: Kit, x: number, z: number, g: number) {
+  k.solid.prism(
+    x,
+    z,
+    g,
+    g + 0.2,
+    0.15,
+    8,
+    k.p("potTop", { lit: NIGHT }),
+    k.p("potSide"),
+  );
+  const white = k.p("whiteFlower", { lit: NIGHT });
+  puff(
+    k.leaf,
+    x,
+    g + 0.18,
+    z,
+    0.15,
+    0.16,
+    { top: white, side: white, low: white },
+    0,
+    x + z,
+  );
+}
+
+/** Blossom trees and haystacks stand clear of the eyes; near one, cobbles take their place. */
+const guard =
+  (part: Part, low: Part): Part =>
+  (k, s) =>
+    k.eyes.some(
+      (e) =>
+        s.r + s.h > e.r - 7 &&
+        s.r < e.r + 13 &&
+        s.c + s.w > e.c - 7 &&
+        s.c < e.c + 13,
+    )
+      ? low(k, s)
+      : part(k, s);
+
+// ------------------------------------------------------------------ the eyes, the mill, timing, alignment, the lane
+
+/**
+ * An eye: a ring of dry-stone wall on the dark ring (low round piers at
+ * its corners, gateways at the front and the right), the pale threshing
+ * floor inside it bare, and a dark kitchen garden on the core, rows of
+ * cabbages and beans. From above: a dark ring, a pale ring, a dark core.
+ * The windmill stands in the middle of the code.
+ */
+const gardenEye = (k: Kit, eye: EyeSlot) => {
+  const { g, x0, z0 } = eye;
+  const wall = {
+    top: k.p("ringWall"),
+    side: k.p("ringWallSide"),
+    low: k.p("ringWallLow"),
+  };
+  const WH = 0.72;
+  const inset = 0.1;
+  /** A wall run along x or z on module row/column `at` (its near edge), a gateway in module 3 if asked. */
+  const run = (alongX: boolean, at: number, gate: boolean) => {
+    const a0 = alongX ? x0 + 1 : z0 + 1;
+    const a1 = alongX ? x0 + 6 : z0 + 6;
+    const pieces: [number, number][] = gate
+      ? [
+          [a0, a0 + 2.12],
+          [a0 + 2.88, a1],
+        ]
+      : [[a0, a1]];
+    for (const [s0, s1] of pieces) {
+      if (alongX)
+        k.solid.box(
+          s0,
+          g,
+          at + inset + 0.1,
+          s1,
+          g + WH,
+          at + 1 - inset - 0.1,
+          wall,
+        );
+      else
+        k.solid.box(
+          at + inset + 0.1,
+          g,
+          s0,
+          at + 1 - inset - 0.1,
+          g + WH,
+          s1,
+          wall,
+        );
+      // Coping stones along the top
+      const n = Math.max(1, Math.round((s1 - s0) / 0.34));
+      for (let i = 0; i < n; i++) {
+        const m = s0 + ((i + 0.5) * (s1 - s0)) / n;
+        const h = g + WH + k.R(0.05, 0.11);
+        if (alongX) k.solid.cbox(m, at + 0.5, 0.26, 0.6, g + WH, h, wall);
+        else k.solid.cbox(at + 0.5, m, 0.6, 0.26, g + WH, h, wall);
+      }
+    }
+    if (gate) {
+      // A lintel over the gateway
+      const m = (alongX ? x0 : z0) + 3.5;
+      if (alongX)
+        k.solid.box(
+          m - 0.5,
+          g + WH + 0.1,
+          at + 0.2,
+          m + 0.5,
+          g + WH + 0.26,
+          at + 0.8,
+          wall,
+        );
+      else
+        k.solid.box(
+          at + 0.2,
+          g + WH + 0.1,
+          m - 0.5,
+          at + 0.8,
+          g + WH + 0.26,
+          m + 0.5,
+          wall,
+        );
+    }
+  };
+  run(true, z0, false);
+  run(true, z0 + 6, true);
+  run(false, x0, false);
+  run(false, x0 + 6, true);
+  // Low round piers at the corners, capped with stone
+  const cap = k.p("ringWall");
+  for (const [cx, cz] of [
+    [x0 + 0.5, z0 + 0.5],
+    [x0 + 6.5, z0 + 0.5],
+    [x0 + 0.5, z0 + 6.5],
+    [x0 + 6.5, z0 + 6.5],
+  ] as const) {
+    k.solid.prism(cx, cz, g, g + 0.92, 0.42, 10, wall.top, wall.side, wall.low);
+    k.solid.cone(cx, cz, g + 0.92, 0.46, 0.26, 10, cap);
+  }
+  // The kitchen garden on the core
+  kitchen(k, {
+    area: 9,
+    c: eye.c + 2,
+    dark: true,
+    g,
+    h: 3,
+    r: eye.r + 2,
+    w: 3,
+    x0: x0 + 2,
+    x1: x0 + 5,
+    z0: z0 + 2,
+    z1: z0 + 5,
+    zone: "middle",
+  });
+};
+
+/**
+ * The windmill, in the middle of the code, in the square cleared for it
+ * as a logo's is (centre-piece.ts): a white tower mill in tiers under a
+ * dark cap, on a dark stone base on its knoll, a round terrace raised in
+ * the middle of the square behind a retaining wall like the hillside's.
+ * The knoll's top is the code (dark garden earth, pale cobbles), so from
+ * above only the mill's own disc reads otherwise; its sails turn towards
+ * the camera inside the square.
+ */
+const millCentre = (k: Kit, slot: CentreSlot) => {
+  const { g, x0, z0, size: n } = slot;
+  // Sized with its square: 1 for the 7-module square of a short link
+  const u = n / 7;
+  const x = x0 + n / 2;
+  const z = z0 + n / 2;
+  // The knoll: the modules near the middle raised a step, each its colour
+  const KH = 0.36 * u;
+  const bank = k.p("bank");
+  const bankLow = k.p("bankLow");
+  for (let r = 1; r < n - 1; r++) {
+    for (let c = 1; c < n - 1; c++) {
+      if (Math.hypot(c + 0.5 - n / 2, r + 0.5 - n / 2) > 2.6 * u) continue;
+      const dark = k.isDark(slot.r + r, slot.c + c);
+      const top = dark
+        ? k.p("lawn", { jit: 0.03 })
+        : k.p("path", { jit: 0.012, lit: NIGHT });
+      k.solid.box(x0 + c, g, z0 + r, x0 + c + 1, g + KH, z0 + r + 1, {
+        top,
+        side: bank,
+        low: bankLow,
+      });
+    }
+  }
+  let y = g + KH;
+  // The dark stone base, the white tower in tiers
+  k.solid.prism(
+    x,
+    z,
+    y,
+    y + 0.3 * u,
+    1.7 * u,
+    12,
+    k.p("millBase"),
+    k.p("millBaseSide"),
+  );
+  y += 0.3 * u;
+  const ledge = k.p("millLedge");
+  const white = k.p("millWall");
+  const whiteLow = k.p("millWallLow");
+  let r = 1.45 * u;
+  const tiers = 5;
+  const th = 0.95 * u;
+  for (let i = 0; i < tiers; i++) {
+    k.solid.prism(
+      x,
+      z,
+      y,
+      y + th,
+      r,
+      14,
+      ledge,
+      white,
+      i === 0 ? whiteLow : white,
+    );
+    // A window on the side towards the camera, its sill as dark as the ledge
+    if (i > 0) {
+      const wx = x + CAMERA[0] * (r + 0.005);
+      const wz = z + CAMERA[2] * (r + 0.005);
+      k.glow.cbox(wx, wz, 0.18 * u, 0.18 * u, y + th * 0.3, y + th * 0.7, {
+        top: ledge,
+        side: k.p("window", { lit: LIT.window }),
+      });
+    }
+    y += th;
+    r *= 0.93;
+  }
+  // The gallery and the cap
+  k.solid.prism(
+    x,
+    z,
+    y,
+    y + 0.09 * u,
+    r + 0.24 * u,
+    14,
+    ledge,
+    k.p("millCapEdge"),
+  );
+  y += 0.09 * u;
+  const capTop = k.p("millCap");
+  ball(
+    k.solid,
+    x,
+    y,
+    z,
+    r + 0.08 * u,
+    { top: capTop, side: k.p("millCapEdge") },
+    {
+      segments: 12,
+      squash: 0.8,
+      tiers: 6,
+    },
+  );
+  k.solid.cone(
+    x,
+    z,
+    y + (r + 0.08 * u) * 0.8 - 0.05 * u,
+    0.09 * u,
+    0.36 * u,
+    6,
+    capTop,
+  );
+  // The sails, a mesh of their own turning about the hub, towards the camera
+  const holder = new THREE.Group();
+  const sails = k.geoOf({ holder, untracked: true });
+  const L = 2.9 * u;
+  const frame = k.p("sailFrame");
+  const cloth = k.p("sail");
+  const blade = (a: number) => {
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    const at = (p: number, v: number, w: number) =>
+      [c * p - s * v, s * p + c * v, w] as const;
+    const slab = (
+      u0: number,
+      v0: number,
+      u1: number,
+      v1: number,
+      d: number,
+      paint: number,
+    ) => {
+      const ids = [paint, paint, paint, paint] as const;
+      sails.quad(
+        [at(u0, v0, d), at(u1, v0, d), at(u1, v1, d), at(u0, v1, d)],
+        [0, 0, 1],
+        ids,
+      );
+      sails.quad(
+        [at(u0, v1, -d), at(u1, v1, -d), at(u1, v0, -d), at(u0, v0, -d)],
+        [0, 0, -1],
+        ids,
+      );
+    };
+    // The stock, then the sail's lattice and cloth beside it
+    const wide = 0.6 * u;
+    slab(-0.05 * u, 0, 0.05 * u, L, 0.035 * u, frame);
+    slab(0.05 * u, L * 0.2, wide, L * 0.97, 0.01 * u, cloth);
+    for (let j = 0; j < 7; j++) {
+      const v = L * (0.22 + j * 0.125);
+      slab(0.05 * u, v, wide + 0.02 * u, v + 0.035 * u, 0.016 * u, frame);
+    }
+    slab(wide - 0.02 * u, L * 0.2, wide + 0.02 * u, L * 0.97, 0.016 * u, frame);
+  };
+  for (let i = 0; i < 4; i++) blade((i * Math.PI) / 2);
+  const hubR = r + 0.22 * u;
+  holder.position.set(x + CAMERA[0] * hubR, y + 0.12 * u, z + CAMERA[2] * hubR);
+  holder.rotation.y = (38 * Math.PI) / 180;
+  k.sails(
+    holder,
+    [x0 + 0.04, z0 + 0.04, x0 + n - 0.04, z0 + n - 0.04],
+    (time) => {
+      holder.rotation.z = k.motion ? -time * 0.9 : 0.35;
+    },
+  );
+};
+
+/** A timing module: a small house on a dark one, cobbles with a lamp now and then on a light one. */
+const timingPiece = (
+  k: Kit,
+  r: number,
+  c: number,
+  g: number,
+  dark: boolean,
+) => {
+  const x0 = k.X0(c);
+  const z0 = k.Z0(r);
+  if (dark) {
+    cottage(k, x0, z0, x0 + 1, z0 + 1, g, {
+      boxes: false,
+      chimney: k.rand() > 0.5,
+      hip: k.rand() > 0.5,
+      roof: roofPaint(k),
+      steep: 0.45,
+      storeys: 1,
+      wall: k.p("walls", { pick: Math.floor(k.rand() * 5) }),
+    });
+    return;
+  }
+  const m: Slot = {
+    area: 1,
+    c,
+    dark,
+    g,
+    h: 1,
+    r,
+    w: 1,
+    x0,
+    x1: x0 + 1,
+    z0,
+    z1: z0 + 1,
+    zone: "middle",
+  };
+  cobbles(k, m);
+  if ((r + c) % 4 === 0) lampAt(k, x0 + 0.5, z0 + 0.5, g);
+};
+
+/**
+ * An alignment pattern: a little square of houses (the dark ring), a pale
+ * cobbled square inside with benches, and a well house with a dark roof in
+ * the middle.
+ */
+const wellSquare = (k: Kit, ar: number, ac: number, g: number) => {
+  for (let r = ar - 2; r <= ar + 2; r++) {
+    for (let c = ac - 2; c <= ac + 2; c++) {
+      const ring = Math.max(Math.abs(r - ar), Math.abs(c - ac));
+      const x0 = k.X0(c);
+      const z0 = k.Z0(r);
+      if (ring === 2) {
+        cottage(k, x0, z0, x0 + 1, z0 + 1, g, {
+          boxes: false,
+          chimney: (r + c) % 3 === 0,
+          hip: (r * 7 + c) % 2 === 0,
+          roof: roofPaint(k),
+          steep: 0.45,
+          storeys: 1 + ((r * 3 + c) % 2),
+          wall: k.p("walls", { pick: (r + 2 * c) % 5 }),
+        });
+      } else if (ring === 1) {
+        const stone = {
+          top: k.p("stone", { lit: NIGHT }),
+          side: k.p("stoneSide"),
+        };
+        k.solid.cbox(x0 + 0.5, z0 + 0.5, 0.5, 0.5, g, g + 0.015, stone);
+      }
+    }
+  }
+  // The well house in the middle: a dark roof on four posts over the well
+  const x0 = k.X0(ac);
+  const z0 = k.Z0(ar);
+  const stone = { top: k.p("stone", { lit: NIGHT }), side: k.p("stoneSide") };
+  k.solid.prism(
+    x0 + 0.5,
+    z0 + 0.5,
+    g,
+    g + 0.26,
+    0.3,
+    10,
+    stone.top,
+    stone.side,
+  );
+  const post = { top: k.p("roofTop", { pick: 1 }), side: k.p("awningPole") };
+  for (const [px, pz] of [
+    [0.14, 0.14],
+    [0.86, 0.14],
+    [0.14, 0.86],
+    [0.86, 0.86],
+  ] as const) {
+    k.solid.cbox(x0 + px, z0 + pz, 0.06, 0.06, g, g + 0.6, post);
+  }
+  roof(
+    k,
+    x0 + 0.05,
+    z0 + 0.05,
+    x0 + 0.95,
+    z0 + 0.95,
+    g + 0.6,
+    0.4,
+    roofPaint(k),
+    k.p("awningPole"),
+    { hip: true },
+  );
+};
+
+/** The lane round the village (the quiet zone): pale cobbles, lamps, benches and pots along it. */
+const ringLane = (k: Kit, r: number, c: number, g: number) => {
+  const { N, Q } = k;
+  const x0 = k.X0(c);
+  const z0 = k.Z0(r);
+  const stone = { top: k.p("stone", { lit: NIGHT }), side: k.p("stoneSide") };
+  // Setts, four a module, the joints between them a shade darker
+  for (const [a, b] of [
+    [0.05, 0.49],
+    [0.51, 0.95],
+  ] as const) {
+    for (const [u, v] of [
+      [0.05, 0.49],
+      [0.51, 0.95],
+    ] as const) {
+      k.solid.box(x0 + u, g, z0 + a, x0 + v, g + 0.014, z0 + b, stone);
+    }
+  }
+  // Things along its outer edge, every few modules
+  const outer = r === -Q || r === N + Q - 1 || c === -Q || c === N + Q - 1;
+  if (!outer) return;
+  const along = r === -Q || r === N + Q - 1 ? c : r;
+  const beat = (((along + 3) % 6) + 6) % 6;
+  const corner = (r === -Q || r === N + Q - 1) && (c === -Q || c === N + Q - 1);
+  if (corner) {
+    potAt(k, x0 + 0.5, z0 + 0.5, g);
+    return;
+  }
+  if (byEye(k, r, c)) {
+    if (beat === 2) potAt(k, x0 + 0.5, z0 + 0.5, g);
+    return;
+  }
+  if (beat === 0) lampAt(k, x0 + 0.5, z0 + 0.5, g);
+  else if (beat === 3) {
+    const alongX = r === -Q || r === N + Q - 1;
+    if (alongX) benchAt(k, x0 + 0.5, z0 + 0.5, g);
+    else {
+      const b = { top: k.p("bench", { lit: NIGHT }), side: k.p("stoneSide") };
+      k.solid.box(
+        x0 + 0.4,
+        g + 0.14,
+        z0 + 0.18,
+        x0 + 0.6,
+        g + 0.2,
+        z0 + 0.82,
+        b,
+      );
+      k.solid.cbox(x0 + 0.5, z0 + 0.26, 0.16, 0.08, g, g + 0.14, b);
+      k.solid.cbox(x0 + 0.5, z0 + 0.74, 0.16, 0.08, g, g + 0.14, b);
+    }
+  } else if (beat === 5) potAt(k, x0 + 0.5, z0 + 0.5, g);
+  else if (beat === 1) {
+    // A stone trough of white flowers
+    const b = { top: k.p("bench", { lit: NIGHT }), side: k.p("stoneSide") };
+    k.solid.box(x0 + 0.2, g, z0 + 0.2, x0 + 0.8, g + 0.18, z0 + 0.8, b);
+    const white = k.p("whiteFlower", { lit: NIGHT });
+    for (const [u, v] of [
+      [0.35, 0.35],
+      [0.65, 0.4],
+      [0.45, 0.66],
+    ] as const) {
+      puff(
+        k.leaf,
+        x0 + u,
+        g + 0.16,
+        z0 + v,
+        0.14,
+        0.14,
+        { top: white, side: white, low: white },
+        0,
+        u + v,
+      );
+    }
+  }
+};
+
+// ------------------------------------------------------------------ the tables
+
+const dark: SlotTable = {
+  1: {
+    back: [
+      [houses, 4],
+      [orchard, 1],
+      [kitchen, 0.6],
+    ],
+    middle: [
+      [houses, 4],
+      [kitchen, 0.8],
+      [orchard, 0.8],
+    ],
+    front: [
+      [houses, 4],
+      [orchard, 1],
+      [kitchen, 0.6],
+    ],
+  },
+  2: {
+    back: [
+      [houses, 4],
+      [orchard, 1],
+      [kitchen, 0.6],
+    ],
+    middle: [
+      [houses, 4],
+      [kitchen, 0.8],
+      [lane, 1],
+    ],
+    front: [
+      [houses, 4],
+      [orchard, 1],
+      [lane, 1],
+    ],
+  },
+  3: {
+    back: [
+      [houses, 3],
+      [barn, 1],
+      [lane, 1.5],
+    ],
+    middle: [
+      [houses, 3],
+      [lane, 1.5],
+      [barn, 0.8],
+    ],
+    front: [
+      [houses, 3],
+      [lane, 1.5],
+      [orchard, 0.6],
+    ],
+  },
+  4: {
+    back: [
+      [houses, 3],
+      [lane, 2],
+      [barn, 0.8],
+    ],
+    middle: [
+      [houses, 3],
+      [lane, 2],
+      [barn, 0.6],
+    ],
+    front: [
+      [houses, 3],
+      [lane, 2],
+    ],
+  },
+};
+
+const light: SlotTable = {
+  1: {
+    back: [
+      [cobbles, 3],
+      [hay, 0.6],
+      [square, 0.4],
+      [thatched, 0.6],
+    ],
+    middle: [
+      [cobbles, 3],
+      [market, 0.8],
+      [square, 0.5],
+      [thatched, 0.6],
+    ],
+    front: [
+      [cobbles, 3],
+      [square, 0.6],
+      [market, 0.6],
+      [hay, 0.4],
+    ],
+  },
+  2: {
+    back: [
+      [cobbles, 2],
+      [thatched, 1.5],
+      [hay, 0.8],
+      [market, 0.6],
+    ],
+    middle: [
+      [cobbles, 2],
+      [market, 1.2],
+      [thatched, 1.2],
+      [well, 0.5],
+    ],
+    front: [
+      [cobbles, 2.5],
+      [market, 1],
+      [thatched, 1],
+    ],
+  },
+  3: {
+    back: [
+      [thatched, 2],
+      [cobbles, 1.5],
+      [market, 1],
+    ],
+    middle: [
+      [market, 1.5],
+      [thatched, 1.5],
+      [cobbles, 1.5],
+      [well, 0.6],
+    ],
+    front: [
+      [cobbles, 2],
+      [thatched, 1.5],
+      [market, 1.2],
+    ],
+  },
+  4: {
+    back: [
+      [thatched, 2],
+      [market, 1.5],
+      [bigBlossom, 1],
+      [cobbles, 1],
+    ],
+    middle: [
+      [market, 2],
+      [thatched, 1.5],
+      [well, 0.8],
+      [bigBlossom, 0.8],
+    ],
+    front: [
+      [thatched, 1.5],
+      [market, 1.5],
+      [cobbles, 1.5],
+    ],
+  },
+};
+
+for (const zone of ["back", "middle", "front"] as const) {
+  for (const area of [1, 2, 3, 4] as const) {
+    light[area][zone] = light[area][zone].map(([part, w]) => [
+      part === bigBlossom || part === hay ? guard(part, cobbles) : part,
+      w,
+    ]);
+  }
+}
+
+export const village: SceneDefinition = islandScene(
+  "village",
+  (context) =>
+    buildIsland(context, {
+      theme,
+      dark,
+      light,
+      eye: gardenEye,
+      centre: millCentre,
+      timing: timingPiece,
+      align: wellSquare,
+      quiet: ringLane,
+      groundLit: NIGHT,
+      apron: (k, r, c, g) => valley.apron(k, r, c, g, theme.rim),
+      lightGround: () => undefined,
+      props: (k) => valley.props(k, theme),
+    }),
+  2.2,
+  "valley",
+);
