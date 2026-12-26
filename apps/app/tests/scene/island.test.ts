@@ -63,9 +63,7 @@ beforeAll(() => {
   } as unknown as Document;
 });
 
-
 const ISLAND_IDS = HERO_IDS.filter((id) => SCENES[id].island);
-
 
 function build(id: (typeof ISLAND_IDS)[number], link: string, motion: boolean) {
   const scene = SCENES[id];

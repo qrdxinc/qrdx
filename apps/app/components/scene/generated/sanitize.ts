@@ -16,8 +16,8 @@ import {
   type EyeId,
   eyeFits,
   GROUND_IDS,
-  type GroundId,
   GROUNDS,
+  type GroundId,
   partFits,
   partVocab,
 } from "./world-vocab";
@@ -79,8 +79,7 @@ function fitText(value: unknown, max: number): string {
 }
 
 /** A look's own name as a palette name ("raintree" → "Raintree"). */
-const lookName = (look: string) =>
-  look.charAt(0).toUpperCase() + look.slice(1);
+const lookName = (look: string) => look.charAt(0).toUpperCase() + look.slice(1);
 
 /** A ground's palettes, looks of its own, each with the live scene's swatch. */
 function sanitizePalettes(raw: unknown, ground: GroundId): SpecPalette[] {

@@ -29,7 +29,6 @@ export const SAMPLES = [0.02, 0.25, 0.5, 0.75, 0.98];
 /** The motion's moments the checks look at, in seconds. */
 export const TIMES = [0, 1.3, 7.3, 41];
 
-
 /** One triangle in world space: corners and their colours (linear). */
 export interface Tri {
   c: Float64Array;
