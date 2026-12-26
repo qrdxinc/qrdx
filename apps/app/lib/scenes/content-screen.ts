@@ -1,7 +1,10 @@
 import type { SpecRefusal } from "@/components/scene/generated/spec";
 
 // The free screen in front of Generate (generate spec, section 2, "Content
-// rules, enforced twice"): a description whose words hit one of these lists
+// rules, enforced twice"; the owner's rules for QR Sekai scenes: no deities,
+// religious figures or places of worship, no maps, borders or coastlines as
+// outlines, no logos, brands or readable text, no real people, no flags, no
+// skulls): a description whose words hit one of these lists
 // is refused before any AI call, and the same lists check the name, line
 // and palette names the model writes. Whole words only, case and accents
 // ignored, in English plus common transliterations; the model's own refusal
@@ -76,6 +79,17 @@ const WORDS: Record<Screened, readonly string[]> = {
     "stupa",
     "shrine",
     "shrines",
+    "monastery",
+    "monasteries",
+    "basilica",
+    "abbey",
+    "minaret",
+    "minarets",
+    "altar",
+    "angel",
+    "angels",
+    "priest",
+    "priests",
     "crucifix",
     "swastika",
     "menorah",
@@ -141,11 +155,18 @@ const PHRASES: Record<Screened, readonly string[]> = {
     "lord rama",
     "lord ram",
   ],
-  flag: [],
+  flag: ["coat of arms"],
   brand: [],
   text: ["that says", "which says", "saying the"],
   person: ["portrait of", "photo of", "prime minister"],
-  map: ["map of", "outline of", "border of", "silhouette of"],
+  map: [
+    "map of",
+    "outline of",
+    "border of",
+    "borders of",
+    "coastline of",
+    "silhouette of",
+  ],
   skull: ["jolly roger"],
 };
 
