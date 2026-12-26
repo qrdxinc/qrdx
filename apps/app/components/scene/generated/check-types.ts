@@ -7,11 +7,15 @@ import type { SceneSpec } from "./spec";
 // the safety ladder 0 → 3. The server's runner (lib/scenes/generate-run.ts)
 // takes any function of this type, so its tests use a fake.
 
-/** Engine scan scores (0-100), one per palette in the spec's order. */
+/**
+ * Engine scan scores (0-100), one per palette and light: palette by palette
+ * in the spec's order, each in the lights' order (./scan-bars.ts
+ * SCAN_LIGHTS), up to the first score under its bar.
+ */
 export interface GeneratedSceneScores {
-  /** On https://qrdx.dev: 100 is the bar */
+  /** On https://qrdx.dev (bar: SCAN_BARS.short) */
   short: number[];
-  /** On the 105-character link the scene tests use: 75 is the bar */
+  /** On the 105-character link the scene tests use (bar: SCAN_BARS.long) */
   long: number[];
 }
 

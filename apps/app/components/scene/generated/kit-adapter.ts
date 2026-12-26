@@ -1,7 +1,7 @@
 import type { SafetyLevel } from "../catalog";
 import type { SceneDefinition } from "../scenes/types";
-import { organicAdapter } from "./organic-adapter";
 import type { SceneSpec } from "./spec";
+import { worldScene } from "./world-adapter";
 
 // THE one function Generate still needs (generate spec, section 2, "The
 // adapter"; lane G1 phase B): a generated scene's spec turned into a scene
@@ -9,7 +9,8 @@ import type { SceneSpec } from "./spec";
 // section, "Your scenes", the share links, the page's local check and the
 // server's scan check) calls it through ./adapter.ts `generatedScene`.
 //
-// Phase B wrote it for the organic look (./organic-adapter.ts). Were it null
+// It draws a generated scene as a QR Sekai scene, built from the live
+// scenes' own parts on the island kit (./world-adapter.ts). Were it null
 // again:
 // - ./adapter.ts `generatedScene` throws GeneratedSceneNotBuiltError;
 // - lib/scenes/scene-check.ts has no scan check, so the server answers
@@ -29,20 +30,21 @@ import type { SceneSpec } from "./spec";
 //   page and the scan check pass those to `build`'s `choice.colour` and to
 //   the built group's `userData.applyOptions({ colour, light })`, which
 //   recolours in place (no rebuild);
-// - draw `safety` as the ladder says: 0 as the spec says; 1 reach × 0.85 and
-//   shapes shrunk to fit; 2 no shapes on light modules, accents halved, lift
-//   0; 3 no shapes, accents or topper, heights only (the plainest picture,
-//   which must pass the scan check for every spec; a failure there is a bug);
+// - draw `safety` as the ladder says (./world-adapter.ts): 0 as the spec
+//   says; 1 every light rectangle the ground's flattest light part; 2 and
+//   every dark rectangle its live scene's most-used dark part; 3 the live
+//   scene's island as plain as it gets (its own eye, no landmark, nothing
+//   borrowed), which must pass the scan check for every spec (a failure
+//   there is a bug);
 // - keep the dark modules dark and the light ones light from straight
-//   above (the faced view) for every palette, as the kit's built-in scenes
-//   do, and set `userData.onTurn(t)` like them;
-// - be a calm scene (`hero.calm: true`): the stage's one light, no stage
-//   sky. One change from the first draft of this contract: the organic
-//   look's scenes bring their own air (a season's snow, petals, leaves,
-//   rain, fireflies), so a generated scene in that look does too, with
-//   motion on only (`userData.effects`; none with reduced motion, and none
-//   in the picture from straight above).
-// It may ignore the frame (`choice.frame` is "fine") and the light (Day).
+//   above (the faced view) for every palette, as the live scenes do (the
+//   island kit's TOP_DARK and TOP_PALE), and turn only the camera (the
+//   stage's island turn): no `userData.onTurn`;
+// - stand on the ground, never in the sky (only the castle floats), with
+//   one landmark at most, in the middle, and plain eyes.
+// It may ignore the frame (`choice.frame` is "fine"); the page offers day,
+// golden and night (catalog.ts `generatedChoice`), and the server's scan
+// check holds each (./scan-bars.ts SCAN_LIGHTS).
 // lib/scenes/config.ts SCENE_KIT names the kit it draws with.
 
 /** Turns a generated scene's spec into a scene at a safety level. */
@@ -51,5 +53,5 @@ export type GeneratedSceneAdapter = (
   safety: SafetyLevel,
 ) => SceneDefinition;
 
-/** The kit's adapter: the organic look's. */
-export const sceneKitAdapter: GeneratedSceneAdapter | null = organicAdapter;
+/** The kit's adapter: QR Sekai's island, from the live scenes' parts. */
+export const sceneKitAdapter: GeneratedSceneAdapter | null = worldScene;

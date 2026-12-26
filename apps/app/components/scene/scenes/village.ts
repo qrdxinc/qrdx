@@ -1234,3 +1234,27 @@ export const village: SceneDefinition = islandScene(
   2.2,
   "valley",
 );
+
+// Generate builds its scenes from this scene's own pieces
+// (components/scene/generated/world-parts.ts). Exported only: nothing
+// here changes how this scene is drawn.
+export {
+  barn,
+  cobbles,
+  gardenEye,
+  hay,
+  houses,
+  kitchen,
+  lane,
+  market,
+  millCentre,
+  NIGHT,
+  orchard,
+  ringLane,
+  square,
+  thatched,
+  theme,
+  timingPiece,
+  well,
+  wellSquare,
+};

@@ -1694,3 +1694,28 @@ export const chai: SceneDefinition = {
     view: VIEW,
   },
 };
+
+// Generate builds its scenes from this scene's own pieces
+// (components/scene/generated/world-parts.ts). Exported only: nothing
+// here changes how this scene is drawn.
+export {
+  aniseHeaps,
+  biscuitStacks,
+  cinnamonBundle,
+  cloveLine,
+  clovePiles,
+  cloveRing,
+  enamel,
+  eyeTray,
+  jaggery,
+  milkCups,
+  plainRim,
+  quietEnamel,
+  ruskStacks,
+  stall,
+  sugarBowls,
+  sugarStacks,
+  teaHeaps,
+  theme,
+  tumblers,
+};

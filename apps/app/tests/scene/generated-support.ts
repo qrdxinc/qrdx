@@ -1,127 +1,228 @@
-// Shared by the generated scenes' picture tests (generated-adapter,
-// generated-fuzz, generated-picture): a spec for every form, and the code
-// from straight above read module by module.
-import {
-  type SceneSpec,
-  SPEC_FORMS,
-  type SpecForm,
+import type * as THREE from "three";
+import { sanitizeSceneSpec } from "@/components/scene/generated/sanitize";
+import type {
+  SceneSpec,
+  SceneSpecModelOutput,
 } from "@/components/scene/generated/spec";
 import type { TopViewPixels } from "@/components/scene/generated/top-raster";
 
-type Thing = SceneSpec["things"][number];
-export const thing = (patch: Partial<Thing> & Pick<Thing, "thing">): Thing => ({
-  on: "dark",
-  where: "inside",
-  zone: null,
-  kind: "counted",
-  amount: 0.3,
-  span: 1,
-  rise: 0,
-  colour: 0,
-  ...patch,
+// Generated scenes for the tests: seven hand-written specs (no AI), at
+// least one for each kind a generated scene is held against (food twice: a
+// pizza and a tart; a festival square, a garden, countryside, a coast with
+// its landmark, a city park with its landmark), written as the model writes
+// them and made strict by the sanitiser, so they test it too.
+
+type Answer = Omit<SceneSpecModelOutput, "refused" | "refusal">;
+
+const answer = (a: Answer): SceneSpecModelOutput => ({
+  refused: false,
+  refusal: null,
+  ...a,
 });
 
-const PALETTES: SceneSpec["palettes"] = [
-  {
-    name: "Leaf",
-    family: ["#1e6e3c", "#2c844a", "#4a9a3a"],
-    accents: ["#c8202e", "#e0a020"],
-    pale: ["#fff0c8"],
-    eye: "#1d5c2c",
-  },
-  {
-    name: "Berry",
-    family: ["#5a142a", "#a8183a", "#e0587a"],
-    accents: ["#c81c30", "#3a3a7a"],
-    pale: ["#fff4f6"],
-    eye: "#1f3a24",
-  },
-  {
-    name: "Ember",
-    family: ["#8a3a08", "#c25a10", "#e08a18"],
-    accents: ["#ffe8a0", "#2858c0"],
-    pale: ["#fff4d0"],
-    eye: "#6a2a08",
-  },
-];
-
-/** A spec drawing `form` with a little of everything: tones, a zone, two shapes, things, an eye piece, a topper and air. */
-export function formSpec(form: SpecForm): SceneSpec {
-  return {
-    version: 1,
-    name: `Test ${form}`,
-    line: `A test scene drawn as a ${form}.`,
-    subject: {
-      form,
-      reach: 0.72,
-      height: 0.6,
-      tiers: 3,
-      lobes: form === "cluster" ? 5 : 0,
-      trunk: form === "crown" ? 0.05 : 0,
-      rim: form === "dish" ? 0.14 : 0,
-      lift: 0.3,
-      tone: "rings",
-      wall: form === "dish" ? "crust" : form === "cluster" ? "bark" : "cream",
-    },
-    zones: [{ zone: "edge", t: 0.8, v: 0.7 }],
-    shapes: [
-      {
-        shape: "heart",
-        points: 5,
-        size: 0.3,
-        offset: [0.2, 0.1],
-        onDark: 0,
-        onLight: 0,
-        raised: 0,
-      },
-      {
-        shape: "star",
-        points: 6,
-        size: 0.25,
-        offset: [-0.3, -0.2],
-        onDark: 1,
-        onLight: -1,
-        raised: 0,
-      },
-    ],
-    things: [
-      thing({ thing: "ornament", kind: "accent", amount: 0.8 }),
-      thing({ thing: "apple", zone: "body", amount: 0.3 }),
-      thing({ thing: "flower", on: "light", where: "outside", amount: 0.2 }),
-      thing({ thing: "strawberry", rise: 0.05, span: 2, amount: 0.1 }),
-    ],
-    eyePiece: "gift",
-    topper: "star",
-    motif: "leaf",
-    ambience: form === "cone" ? "snow" : "petals",
-    palettes: PALETTES,
-    safety: 0,
-  };
+/** A model-style answer as a strict spec; throws when the sanitiser can't make one. */
+export function strict(a: SceneSpecModelOutput): SceneSpec {
+  const spec = sanitizeSceneSpec(a);
+  if (!spec) throw new Error(`not a spec: ${a.name}`);
+  return spec;
 }
 
-export const FORM_SPECS: readonly (readonly [string, SceneSpec])[] = [
-  ...SPEC_FORMS.map((form) => [form, formSpec(form)] as const),
-  // A savoury crust: the pizza's cheese and dollops
+export const HAND_ANSWERS: readonly (readonly [
+  string,
+  SceneSpecModelOutput,
+])[] = [
   [
-    "pizza",
-    {
-      ...formSpec("dish"),
-      things: [
-        ...formSpec("dish").things.slice(0, 1),
-        thing({ thing: "tomato", amount: 0.2 }),
-        thing({ thing: "leaf", amount: 0.2 }),
+    "margherita",
+    answer({
+      name: "Margherita",
+      line: "A margherita from above: basil and olives on melted mozzarella.",
+      ground: "dish",
+      dark: [
+        { part: "basil-leaves", weight: 3 },
+        { part: "black-olives", weight: 2 },
+        { part: "pepperoni", weight: 1 },
       ],
-    },
+      light: [
+        { part: "melted-cheese", weight: 4 },
+        { part: "mozzarella", weight: 3 },
+        { part: "mushrooms", weight: 1 },
+      ],
+      eye: "pepperoni-heap",
+      centre: null,
+      festive: false,
+      palettes: [
+        { name: "Basil", look: "basil" },
+        { name: "Tomato", look: "tomato" },
+      ],
+    }),
   ],
-  // A cluster with clay walls is a patch of pumpkins
   [
-    "pumpkins",
-    {
-      ...formSpec("cluster"),
-      subject: { ...formSpec("cluster").subject, wall: "clay" },
-    },
+    "berry-tart",
+    answer({
+      name: "Berry tart",
+      line: "A berry tart: blueberries, blackberries and cherries on cream.",
+      ground: "cake",
+      dark: [
+        { part: "blueberries", weight: 3 },
+        { part: "blackberries", weight: 2 },
+        { part: "mixed-fruit", weight: 2 },
+        { part: "cherries", weight: 1 },
+      ],
+      light: [
+        { part: "buttercream", weight: 4 },
+        { part: "cream-rosettes", weight: 1 },
+        { part: "sugar-pearls", weight: 1 },
+      ],
+      eye: "berry-heap",
+      centre: null,
+      festive: false,
+      palettes: [
+        { name: "Berry", look: "berry" },
+        { name: "Pistachio", look: "pistachio" },
+      ],
+    }),
+  ],
+  [
+    "lamp-square",
+    answer({
+      name: "Festival of lights",
+      line: "A town square lit with clay lamps, rangoli and flower bowls.",
+      ground: "square",
+      dark: [
+        { part: "clay-lamps", weight: 4 },
+        { part: "brass-bowls", weight: 2 },
+        { part: "tulip-beds", weight: 1 },
+        { part: "neem-trees", weight: 1 },
+      ],
+      light: [
+        { part: "rangoli", weight: 4 },
+        { part: "sweets", weight: 1 },
+        { part: "market", weight: 1 },
+      ],
+      eye: "haveli-court",
+      centre: null,
+      festive: true,
+      palettes: [
+        { name: "Marigold", look: "marigold" },
+        { name: "Kumkum", look: "kumkum" },
+      ],
+    }),
+  ],
+  [
+    "cottage-garden",
+    answer({
+      name: "Cottage garden",
+      line: "Rose and tulip beds round gravel paths, beehives and a few sheep.",
+      ground: "garden",
+      dark: [
+        { part: "rose-beds", weight: 3 },
+        { part: "tulip-beds", weight: 2 },
+        { part: "lily-ponds", weight: 1 },
+        { part: "orchard", weight: 1 },
+      ],
+      light: [
+        { part: "gravel-paths", weight: 3 },
+        { part: "white-roses", weight: 2 },
+        { part: "sheep", weight: 1 },
+        { part: "beehives", weight: 1 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [
+        { name: "Sunset", look: "sunset" },
+        { name: "Rose", look: "rose" },
+      ],
+    }),
+  ],
+  [
+    "harbour-light",
+    answer({
+      name: "Harbour light",
+      line: "A granite headland of crofts and boats, its lighthouse in the middle.",
+      ground: "headland",
+      dark: [
+        { part: "heather", weight: 2 },
+        { part: "granite-tors", weight: 2 },
+        { part: "slate-cottages", weight: 2 },
+        { part: "crofts", weight: 1 },
+      ],
+      light: [
+        { part: "flagstones", weight: 2 },
+        { part: "thrift", weight: 2 },
+        { part: "rowing-boats", weight: 1 },
+        { part: "lobster-pots", weight: 1 },
+        { part: "hay-bales", weight: 1 },
+      ],
+      eye: "granite-yard",
+      centre: "lighthouse",
+      festive: false,
+      palettes: [
+        { name: "Teal", look: "teal" },
+        { name: "Classic", look: "classic" },
+      ],
+    }),
+  ],
+  [
+    "sheep-valley",
+    answer({
+      name: "Sheep valley",
+      line: "A hill village of cottages and orchards, sheep grazing the lanes.",
+      ground: "terraces",
+      dark: [
+        { part: "cottages", weight: 2 },
+        { part: "orchard", weight: 2 },
+        { part: "heather", weight: 1 },
+        { part: "village-lanes", weight: 1 },
+      ],
+      light: [
+        { part: "cobbles", weight: 3 },
+        { part: "sheep", weight: 2 },
+        { part: "hay-bales", weight: 1 },
+        { part: "market", weight: 1 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [
+        { name: "Terracotta", look: "terracotta" },
+        { name: "Village", look: "mixed" },
+        { name: "Slate", look: "slate" },
+      ],
+    }),
+  ],
+  [
+    "city-park",
+    answer({
+      name: "Park in bloom",
+      line: "A city park of rain trees and lily ponds round its glasshouse.",
+      ground: "park",
+      dark: [
+        { part: "rain-trees", weight: 3 },
+        { part: "lily-ponds", weight: 2 },
+        { part: "rose-beds", weight: 1 },
+        { part: "hedges", weight: 1 },
+      ],
+      light: [
+        { part: "pink-trees", weight: 2 },
+        { part: "white-beds", weight: 2 },
+        { part: "park-benches", weight: 2 },
+        { part: "paving", weight: 1 },
+      ],
+      eye: "hedge-pond",
+      centre: "glasshouse",
+      festive: false,
+      palettes: [
+        { name: "Gulmohar", look: "gulmohar" },
+        { name: "Jacaranda", look: "jacaranda" },
+      ],
+    }),
   ],
 ];
+
+/** The hand-written specs, strict. */
+export const HAND_SPECS: readonly (readonly [string, SceneSpec])[] =
+  HAND_ANSWERS.map(([id, a]) => [id, strict(a)] as const);
 
 /** sRGB lightness (0–1) of the middle pixel of module (`x`, `y`) in a top raster. */
 export function moduleLightness(raster: TopViewPixels, x: number, y: number) {
@@ -139,24 +240,27 @@ export function moduleLightness(raster: TopViewPixels, x: number, y: number) {
 }
 
 /**
- * Modules that break the rule from straight above: a dark module lighter
- * than an accent may be (0.38, the kit's FLECK_MAX, with a hair for
- * rounding), or a light module darker than the cream floor's band.
+ * Vertex colours the island kit drew from a key no palette has: its
+ * fallback magenta, scaled (red and blue equal, no green).
  */
-export function topViewBreaks(
-  raster: TopViewPixels,
-  dark: readonly (readonly boolean[])[],
-): string[] {
-  const breaks: string[] = [];
-  for (let y = 0; y < raster.modules; y++) {
-    for (let x = 0; x < raster.modules; x++) {
-      const l = moduleLightness(raster, x, y);
-      if (dark[y]?.[x] === true ? l > 0.4 : l < 0.85) {
-        breaks.push(
-          `(${x},${y}) ${dark[y]?.[x] ? "dark" : "light"} ${l.toFixed(3)}`,
-        );
+export function missingColours(group: THREE.Object3D): number {
+  let count = 0;
+  group.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    const lists = [
+      mesh.geometry?.getAttribute?.("color"),
+      (mesh as unknown as THREE.InstancedMesh).instanceColor ?? undefined,
+    ];
+    for (const attribute of lists) {
+      if (!attribute) continue;
+      const { array, itemSize } = attribute as THREE.BufferAttribute;
+      for (let i = 0; i + 2 < array.length; i += itemSize) {
+        const r = array[i] as number;
+        const g = array[i + 1] as number;
+        const b = array[i + 2] as number;
+        if (g === 0 && r > 0 && r === b) count += 1;
       }
     }
-  }
-  return breaks;
+  });
+  return count;
 }

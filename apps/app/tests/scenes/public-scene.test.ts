@@ -76,7 +76,7 @@ vi.mock("@/lib/plans", async (importOriginal) => ({
 
 const sceneRoute = await import("@/app/api/scenes/[id]/route");
 const mineRoute = await import("@/app/api/scenes/mine/route");
-const { FIR_SPEC, sceneRow, useSceneTable } = await import("./fixtures");
+const { EXAMPLE_SPEC, sceneRow, useSceneTable } = await import("./fixtures");
 
 const IP = "198.51.100.4";
 const params = (id: string) => ({ params: Promise.resolve({ id }) });
@@ -124,14 +124,14 @@ describe("GET /api/scenes/{id}", () => {
     const body = await response.json();
     expect(body).toEqual({
       id: "Abc123XYZ789",
-      name: FIR_SPEC.name,
-      line: FIR_SPEC.line,
-      spec: FIR_SPEC,
+      name: EXAMPLE_SPEC.name,
+      line: EXAMPLE_SPEC.line,
+      spec: EXAMPLE_SPEC,
       createdAt: "2026-12-10T08:00:00.000Z",
     });
     const text = JSON.stringify(body);
     for (const secret of [
-      "a snowy fir tree",
+      "a pepperoni pizza",
       "ws-a",
       "u1",
       "costMicros",
@@ -256,8 +256,8 @@ describe("GET /api/scenes/mine", () => {
     expect(page1.items).toHaveLength(24);
     expect(page1.items[0]).toEqual({
       id: "Scene0000029",
-      name: FIR_SPEC.name,
-      swatch: FIR_SPEC.palettes[0]?.family,
+      name: EXAMPLE_SPEC.name,
+      swatch: EXAMPLE_SPEC.palettes[0]?.family,
       createdAt: new Date(base + 29 * 60_000).toISOString(),
     });
     expect(page1.nextCursor).toEqual(expect.any(String));

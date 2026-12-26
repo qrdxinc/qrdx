@@ -2088,3 +2088,34 @@ export const bengaluru: SceneDefinition = islandScene(
   2.2,
   "city",
 );
+
+// Generate builds its scenes from this scene's own pieces
+// (components/scene/generated/world-parts.ts). Exported only: nothing
+// here changes how this scene is drawn.
+export {
+  avenue,
+  bandstand,
+  bandstandRing,
+  bench,
+  bigTree,
+  bungalow,
+  coconutCart,
+  cover,
+  eyeOf,
+  hedgeRow,
+  kiosk,
+  lilacTree,
+  open,
+  parkCentre,
+  parkEdge,
+  pergola,
+  pinkTree,
+  pond,
+  promenade,
+  shrubs,
+  theme,
+  trees,
+  walk,
+  whiteBed,
+  whiteBungalow,
+};

@@ -1,0 +1,207 @@
+// The vocabulary a generated scene is built from (components/scene/
+// generated/world-vocab.ts, world-parts.ts), held to the island kit's own
+// picture checks (tests/scene/island.test.ts), so any spec the sanitiser
+// keeps can be drawn:
+// - every eye on every ground it may stand on, with a landmark and without
+//   one, reads as an eye on both links (its core over what's near, its
+//   moat and court bare) and leaves a landmark its clear square; an eye
+//   that can't stand alone somewhere (world-vocab.ts `alone`) is the one
+//   the kit's check fails there;
+// - every part on every ground it may stand on (its own, and the grounds it
+//   lists) stays in its rectangle, keeps dark tops dark and light ones
+//   light, and has its colours in every one of the ground's palettes.
+import { beforeAll, describe, expect, it } from "vitest";
+import { generatedScene } from "@/components/scene/generated/adapter";
+import {
+  LONG_LINK,
+  SCAN_LIGHTS,
+  SHORT_LINK,
+} from "@/components/scene/generated/scan-check";
+import type { SceneSpec } from "@/components/scene/generated/spec";
+import {
+  CENTRE_IDS,
+  CENTRES,
+  EYE_IDS,
+  EYES,
+  type EyeId,
+  GROUND_IDS,
+  GROUNDS,
+  type GroundId,
+  type PartVocab,
+  partsFor,
+} from "@/components/scene/generated/world-vocab";
+import { getSceneMatrix } from "@/components/scene/matrix";
+import { partitionDark } from "@/components/scene/partition";
+import { createRandom, seedFrom } from "@/components/scene/random";
+import { missingColours, strict } from "./generated-support";
+import { islandProblems } from "./island-checks";
+
+beforeAll(() => {
+  globalThis.document ??= {
+    createElement: () => ({ width: 0, height: 0, getContext: () => null }),
+  } as unknown as Document;
+});
+
+const weighted = (parts: readonly PartVocab[]) =>
+  parts.map((p) => ({ part: p.id, weight: 1 }));
+
+/** A spec on `ground` with the given parts, eye and landmark, in all its looks. */
+function specOf(
+  ground: GroundId,
+  {
+    dark = partsFor(ground, "dark")
+      .filter((p) => p.home === ground)
+      .slice(0, 5),
+    light = partsFor(ground, "light")
+      .filter((p) => p.home === ground)
+      .slice(0, 5),
+    eye,
+    centre,
+  }: {
+    centre: (typeof CENTRE_IDS)[number] | null;
+    dark?: readonly PartVocab[];
+    eye: EyeId;
+    light?: readonly PartVocab[];
+  },
+): SceneSpec {
+  return strict({
+    refused: false,
+    refusal: null,
+    name: "World test",
+    line: "A ground drawn for the vocabulary test.",
+    ground,
+    dark: weighted(dark),
+    light: weighted(light),
+    eye,
+    centre,
+    festive: GROUNDS[ground].festive,
+    palettes: GROUNDS[ground].looks.map((look) => ({ name: "Look", look })),
+  });
+}
+
+/** The kit's problems with a spec at level 0 on a link, and its missing colours. */
+function check(spec: SceneSpec, link: string, lights: readonly string[]) {
+  const definition = generatedScene("World0000000", spec, 0);
+  const { dark, size } = getSceneMatrix(link);
+  const rand = createRandom(seedFrom(`${definition.id}:${link}`));
+  const group = definition.build({
+    blocks: partitionDark(dark, definition.limits, rand),
+    choice: { colour: "p0", frame: "fine", light: "day" },
+    dark,
+    motion: true,
+    rand,
+    size,
+  });
+  const colours = spec.palettes.map((_, i) => `p${i}`);
+  const problems = islandProblems(group, dark, size, colours, lights);
+  const apply = group.userData.applyOptions as (options: {
+    colour: string;
+    light: string;
+  }) => void;
+  let missing = 0;
+  for (const colour of colours) {
+    for (const light of lights) {
+      apply({ colour, light });
+      missing += missingColours(group);
+    }
+  }
+  return { missing, problems };
+}
+
+/** Every ground an eye may stand on, with or without a landmark there. */
+const EYE_CASES: [GroundId, EyeId, (typeof CENTRE_IDS)[number] | null][] = [];
+for (const eye of EYE_IDS) {
+  for (const ground of GROUND_IDS) {
+    const centre = CENTRE_IDS.find((c) => CENTRES[c].ground === ground) ?? null;
+    if (EYES[eye].alone.includes(ground) && !GROUNDS[ground].needs) {
+      EYE_CASES.push([ground, eye, null]);
+    }
+    if (EYES[eye].grounds.includes(ground) && centre) {
+      EYE_CASES.push([ground, eye, centre]);
+    }
+  }
+}
+
+describe("every eye, on every ground it may stand on", () => {
+  it("covers every eye and every ground", () => {
+    expect(new Set(EYE_CASES.map(([, eye]) => eye)).size).toBe(EYE_IDS.length);
+    expect(new Set(EYE_CASES.map(([ground]) => ground)).size).toBe(
+      GROUND_IDS.length,
+    );
+  });
+
+  for (const [ground, eye, centre] of EYE_CASES) {
+    it(`${eye} on the ${ground}${centre ? ` with the ${centre}` : ", alone"}: reads as an eye on both links`, () => {
+      const spec = specOf(ground, { eye, centre });
+      for (const link of [SHORT_LINK, LONG_LINK]) {
+        const { missing, problems } = check(spec, link, SCAN_LIGHTS);
+        expect(problems, `${link.length} chars`).toEqual([]);
+        expect(missing, `${link.length} chars`).toBe(0);
+      }
+    }, 300_000);
+  }
+
+  it("is refused alone where the kit's eye check fails it: the hedged pond on the park", () => {
+    // Why world-vocab.ts keeps the park's hedged pond for a park with its
+    // glasshouse: alone, the pond's core is no higher than the trees near it
+    const definition = generatedScene(
+      "World0000000",
+      {
+        ...specOf("park", { eye: "hedge-pond", centre: "glasshouse" }),
+        centre: null,
+      },
+      0,
+    );
+    const { dark, size } = getSceneMatrix(SHORT_LINK);
+    const rand = createRandom(seedFrom(`${definition.id}:${SHORT_LINK}`));
+    const group = definition.build({
+      blocks: partitionDark(dark, definition.limits, rand),
+      choice: { colour: "p0", frame: "fine", light: "day" },
+      dark,
+      motion: true,
+      rand,
+      size,
+    });
+    const problems = islandProblems(group, dark, size, ["p0"], ["day"]);
+    expect(problems.some((p) => p.includes("eye"))).toBe(true);
+  }, 120_000);
+});
+
+/** A ground's parts on both sides, six at most a side per spec, every one once. */
+function partChunks(ground: GroundId) {
+  const dark = partsFor(ground, "dark");
+  const light = partsFor(ground, "light");
+  const count = Math.max(
+    Math.ceil(dark.length / 6),
+    Math.ceil(light.length / 6),
+  );
+  const slice = (list: PartVocab[], i: number) => {
+    const per = Math.ceil(list.length / count);
+    const part = list.slice(i * per, (i + 1) * per);
+    return part.length > 0 ? part : list.slice(0, 1);
+  };
+  return Array.from({ length: count }, (_, i) => ({
+    dark: slice(dark, i),
+    light: slice(light, i),
+  }));
+}
+
+describe("every part, on every ground it may stand on", () => {
+  for (const ground of GROUND_IDS) {
+    const vocab = GROUNDS[ground];
+    it(`the ${ground}: every part that may stand there passes the kit's checks in all its palettes`, () => {
+      for (const chunk of partChunks(ground)) {
+        const centre = vocab.needs ?? null;
+        const spec = specOf(ground, {
+          ...chunk,
+          eye: centre ? vocab.eye : (vocab.eyeAlone ?? vocab.eye),
+          centre,
+        });
+        const { missing, problems } = check(spec, SHORT_LINK, SCAN_LIGHTS);
+        const ids = [...chunk.dark, ...chunk.light].map((p) => p.id).join(", ");
+        expect(problems, ids).toEqual([]);
+        expect(missing, ids).toBe(0);
+      }
+    }, 600_000);
+  }
+});

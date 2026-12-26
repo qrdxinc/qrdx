@@ -1161,3 +1161,27 @@ export const diwali: SceneDefinition = islandScene(
   2.2,
   "town",
 );
+
+// Generate builds its scenes from this scene's own pieces
+// (components/scene/generated/world-parts.ts). Exported only: nothing
+// here changes how this scene is drawn.
+export {
+  CALM,
+  diyas,
+  fireworks,
+  lampRing,
+  lanternPost,
+  lanternsAndWalls,
+  lightsOn,
+  neemTree,
+  paleDiyas,
+  pavedEdge,
+  potted,
+  quietFloor,
+  rangoli,
+  rangoliOn,
+  sweets,
+  theme,
+  trees,
+  urli,
+};

@@ -501,6 +501,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
         generatedChoice(scene.id, {
           backdrop: now.choice.backdrop,
           colour: "p0",
+          light: now.choice.light,
           safety,
         }),
       );
@@ -626,11 +627,10 @@ export function QrScenesTool({ heading }: { heading: string }) {
     }
   }, [drawnLink]);
   const { colours, frames } = HERO_CHOICES[choice.scene];
-  // A generated scene is calm: its palettes and a backdrop, no light, frame or sky
+  // A generated scene offers its palettes, the light and a backdrop (no frame
+  // or sky); the server's scan check held every light before it was kept
   const plain =
-    Boolean(choice.gen) ||
-    isPlainHero(choice.scene) ||
-    hasOwnWeather(choice.scene);
+    !choice.gen && (isPlainHero(choice.scene) || hasOwnWeather(choice.scene));
   const genPalettes = genScene?.spec.palettes ?? [];
   // A sky island offers the light, and draws its own sky
   const island = !choice.gen && isIslandHero(choice.scene);
@@ -935,7 +935,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
               )}
             </section>
           )}
-          {plain || island ? null : (
+          {plain || island || choice.gen ? null : (
             <section className="px-4 py-4">
               <GroupLabel id={ids.sky}>{e("sky")}</GroupLabel>
               {segment<SkyId>(

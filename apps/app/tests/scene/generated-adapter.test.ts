@@ -1,447 +1,315 @@
-// The organic adapter (components/scene/generated/organic-adapter.ts), the
-// kit adapter behind every generated scene: every form at every safety
-// level in every palette keeps dark modules dark and light ones light from
-// straight above; every card and piece stays by its own dark module through
-// the whole turn; every id the spec's lists offer draws something; the
-// ladder takes away what kit-adapter.ts says it does; and the air comes
-// only with motion on.
-import * as THREE from "three";
-import { beforeAll, describe, expect, it } from "vitest";
-import { SAFETY_LEVELS } from "@/components/scene/catalog";
+// The world adapter (components/scene/generated/world-adapter.ts), the kit
+// adapter behind every generated scene: a spec drawn as a QR Sekai island
+// from the live scenes' parts. Every hand-written spec, at every safety
+// level, on both links, passes the island kit's own picture checks (tests/
+// scene/island.test.ts: footprints in their rectangles, dark tops dark and
+// light tops light from straight above in every palette and light, movers
+// off the code, eyes clear, a landmark clear of the code) with no colour
+// missing from any palette; the ladder takes away what it says; a landmark
+// stands only when the spec names one; nothing stands in the sky; the turn
+// is the camera's alone; and the build is pure (seeded, no Math.random).
+import type * as THREE from "three";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { generatedScene } from "@/components/scene/generated/adapter";
-import {
-  ladderSpec,
-  stalkOf,
-} from "@/components/scene/generated/organic-adapter";
-import { lookOf } from "@/components/scene/generated/organic-look";
-import {
-  eyePieces,
-  type PieceKit,
-  STEMMED_THINGS,
-  THING_DRAW,
-  thingSets,
-} from "@/components/scene/generated/organic-pieces";
 import { LONG_LINK, SHORT_LINK } from "@/components/scene/generated/scan-check";
+import type { SceneSpec } from "@/components/scene/generated/spec";
 import {
-  type SceneSpec,
-  SPEC_EYE_PIECES,
-  SPEC_MATERIALS,
-  SPEC_THINGS,
-  type SpecForm,
-} from "@/components/scene/generated/spec";
-import {
-  faceAndColour,
-  rasterTopView,
+  type TopViewPixels,
+  topViewPixels,
 } from "@/components/scene/generated/top-raster";
+import {
+  GROUND_IDS,
+  GROUNDS,
+  PARTS,
+} from "@/components/scene/generated/world-vocab";
 import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
-import {
-  foliageState,
-  moduleGrid,
-} from "@/components/scene/scenes/organic-kit";
-import {
-  Pieces,
-  type PlacedSet,
-} from "@/components/scene/scenes/organic-solids";
-import type { SceneDefinition } from "@/components/scene/scenes/types";
-import {
-  FORM_SPECS,
-  formSpec,
-  thing,
-  topViewBreaks,
-} from "./generated-support";
+import type { IslandData } from "@/components/scene/scenes/island-kit";
+import { HAND_SPECS, missingColours, strict } from "./generated-support";
+import { islandProblems } from "./island-checks";
 
-// The kit paints textures on canvases; in node a blank one will do, since
-// these tests read geometry and flat colours only.
 beforeAll(() => {
   globalThis.document ??= {
     createElement: () => ({ width: 0, height: 0, getContext: () => null }),
   } as unknown as Document;
 });
 
-const LINKS = [SHORT_LINK, LONG_LINK];
-/** The furthest a card or piece may stand sideways from its own module, in modules (the built-in organic scenes' bound). */
-const REACH = 1.5;
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
-/** Builds a definition as the stage does (same seed, same blocks). */
+const LIGHTS = ["day", "golden", "night"] as const;
+const RASTER = { supersample: 1, width: 240 } as const;
+
+/** A public id for a hand spec (12 base62 characters). */
+const idOf = (name: string) =>
+  `Adp${name.replace(/[^a-z]/g, "")}`.slice(0, 12).padEnd(12, "0");
+
+/** The scene built as the page builds it, motion on, in its first palette. */
 function build(
-  definition: SceneDefinition,
+  spec: SceneSpec,
+  safety: number,
   link: string,
-  { colour = "p0", motion = false }: { colour?: string; motion?: boolean } = {},
+  id = "Adp000000000",
 ) {
+  const definition = generatedScene(id, spec, safety);
   const { dark, size } = getSceneMatrix(link);
   const rand = createRandom(seedFrom(`${definition.id}:${link}`));
   const group = definition.build({
     blocks: partitionDark(dark, definition.limits, rand),
-    choice: { colour, frame: "fine", light: "day" },
+    choice: { colour: "p0", frame: "fine", light: "day" },
     dark,
-    motion,
+    motion: true,
     rand,
     size,
   });
-  return { dark, group, size };
+  return { definition, dark, group, size };
 }
 
-const palettesOf = (spec: SceneSpec) =>
-  spec.palettes.map((_, index) => `p${index}`);
-
-describe("the organic adapter from straight above", () => {
-  for (const [form, spec] of FORM_SPECS) {
-    for (const link of LINKS) {
-      it(`${form}: dark modules dark and light ones light at every level, in every palette (${link.length} chars)`, () => {
-        for (const level of SAFETY_LEVELS) {
-          const definition = generatedScene(`Test${form}`, spec, level);
-          const { dark, group, size } = build(definition, link);
-          for (const colour of palettesOf(spec)) {
-            faceAndColour(group, colour);
-            const raster = rasterTopView(group, size, {
-              supersample: 1,
-              width: 320,
-            });
-            expect(
-              topViewBreaks(raster, dark),
-              `${form} level ${level} ${colour}`,
-            ).toEqual([]);
-          }
-        }
-      });
+/** Every palette and light applied in turn: how many missing colours showed. */
+function missingAcross(group: THREE.Object3D, colours: readonly string[]) {
+  const apply = group.userData.applyOptions as (options: {
+    colour: string;
+    light: string;
+  }) => void;
+  let missing = 0;
+  for (const colour of colours) {
+    for (const light of LIGHTS) {
+      apply({ colour, light });
+      missing += missingColours(group);
     }
   }
-});
+  return missing;
+}
 
-describe("the organic adapter's cards and pieces", () => {
-  for (const [form, spec] of FORM_SPECS) {
-    for (const link of LINKS) {
-      it(`${form}: every card and piece stays by its own dark module through the whole turn, in every palette (${link.length} chars)`, () => {
-        const definition = generatedScene(`Test${form}`, spec, 0);
-        const { dark, group, size } = build(definition, link);
-        const at = new THREE.Vector3();
-        for (const colour of palettesOf(spec)) {
-          const sets: PlacedSet[] = group.userData.pieceSets(colour);
-          expect(sets.length, colour).toBeGreaterThan(0);
-          let placed = 0;
-          let furthest = 0;
-          for (const set of sets) {
-            for (const [i, pose] of set.poses.entries()) {
-              placed += 1;
-              const [hx, hz] = pose.home;
-              const x = Math.floor(hx + size / 2);
-              const y = Math.floor(hz + size / 2);
-              expect(dark[y]?.[x], `${colour} ${i} home`).toBe(true);
-              for (let step = 0; step <= 10; step++) {
-                set.at(i, step / 10, at);
-                furthest = Math.max(furthest, Math.hypot(at.x - hx, at.z - hz));
-              }
-              // Facing you, it lies over its module's middle
-              set.at(i, 1, at);
-              expect(Math.hypot(at.x - hx, at.z - hz)).toBeLessThan(1e-6);
-              expect(at.y).toBeLessThan(0.1);
-            }
-          }
-          // Enough of them for the bound to mean something (a dish's things
-          // have no stalks, so it places the fewest: 30 on a short link)
-          expect(placed, colour).toBeGreaterThanOrEqual(20);
-          expect(furthest, `${colour}: furthest sideways`).toBeLessThanOrEqual(
-            REACH,
+function differing(a: TopViewPixels, b: TopViewPixels): number {
+  expect(a.width).toBe(b.width);
+  let count = 0;
+  for (let i = 0; i < a.data.length; i++) {
+    if (a.data[i] !== b.data[i]) count += 1;
+  }
+  return count;
+}
+
+describe("the world adapter, held to the island kit's picture checks", () => {
+  for (const [name, spec] of HAND_SPECS) {
+    for (const link of [SHORT_LINK, LONG_LINK]) {
+      it(`${name}: every level passes the kit's checks in every palette and light, with no colour missing (${link.length} chars)`, () => {
+        const colours = spec.palettes.map((_, i) => `p${i}`);
+        for (const safety of [0, 1, 2, 3] as const) {
+          const { dark, group, size } = build(spec, safety, link, idOf(name));
+          // Levels 1 and 2 change only the tables: day in every palette is enough
+          const lights =
+            safety === 0 || safety === 3 ? LIGHTS : (["day"] as const);
+          expect(
+            islandProblems(group, dark, size, colours, lights),
+            `${name} level ${safety}`,
+          ).toEqual([]);
+          expect(missingAcross(group, colours), `${name} level ${safety}`).toBe(
+            0,
           );
         }
-      });
+      }, 600_000);
     }
   }
 });
 
-describe("the organic adapter's weak forms, made good", () => {
-  const meshes = (group: THREE.Object3D) => {
-    const found: THREE.Mesh[] = [];
-    group.traverse((object) => {
-      if ((object as THREE.Mesh).isMesh) found.push(object as THREE.Mesh);
+describe("the world adapter's safety ladder", () => {
+  /** The spec on the same ground with other parts, eye, landmark and dressing. */
+  function other(spec: SceneSpec): SceneSpec {
+    const ground = GROUNDS[spec.ground];
+    const parts = (side: "dark" | "light") =>
+      PARTS.filter((p) => p.home === spec.ground && p.side === side)
+        .reverse()
+        .slice(0, 4)
+        .map((p) => ({ part: p.id, weight: 1.5 }));
+    return strict({
+      refused: false,
+      refusal: null,
+      name: "Other",
+      line: "The same ground with other parts.",
+      ground: spec.ground,
+      dark: parts("dark"),
+      light: parts("light"),
+      eye: ground.eyeAlone ?? ground.eye,
+      centre: ground.needs ?? null,
+      festive: !spec.festive && ground.festive,
+      palettes: spec.palettes.map((p) => ({ name: p.name, look: p.look })),
     });
-    return found;
-  };
+  }
 
-  it("draws a clay cluster as ribbed pumpkins with vine leaves, and no cluster as plain smooth mounds", () => {
-    for (const wall of SPEC_MATERIALS) {
-      const spec = {
-        ...formSpec("cluster"),
-        subject: { ...formSpec("cluster").subject, wall },
-      };
-      const { group } = build(
-        generatedScene("TestMounds", spec, 0),
-        SHORT_LINK,
-      );
-      group.userData.pieceSets("p0");
-      // A smooth mound was a squashed half sphere standing alone: none of any wall
-      const halfBalls = meshes(group).filter(
-        (mesh) =>
-          !(mesh as THREE.InstancedMesh).isInstancedMesh &&
-          mesh.geometry instanceof THREE.SphereGeometry &&
-          mesh.geometry.parameters.thetaLength === Math.PI / 2,
-      );
-      expect(halfBalls, wall).toHaveLength(0);
-    }
-    const patch = {
-      ...formSpec("cluster"),
-      subject: { ...formSpec("cluster").subject, wall: "clay" as const },
-    };
-    const { group } = build(generatedScene("TestPatch", patch, 0), SHORT_LINK);
-    group.userData.pieceSets("p0");
-    // Five pumpkins (lobes 5): one ribbed body-and-stalk geometry, five times
-    const shared = new Map<THREE.BufferGeometry, number>();
-    for (const mesh of meshes(group)) {
-      if (
-        (mesh as THREE.InstancedMesh).isInstancedMesh ||
-        !Array.isArray(mesh.material) ||
-        mesh.geometry.groups.length !== 2
-      ) {
-        continue;
-      }
-      shared.set(mesh.geometry, (shared.get(mesh.geometry) ?? 0) + 1);
-    }
-    expect([...shared.values()]).toContain(5);
-  });
+  const pixels = (spec: SceneSpec, safety: number, colour = "p0") =>
+    topViewPixels(generatedScene("Ladder000000", spec, safety), SHORT_LINK, {
+      colour,
+      ...RASTER,
+    });
 
-  it("puts dollops (savoury) or rosettes (sweet) on a crust dish, each on its own dark module, and no thing on theirs", () => {
-    const savoury = {
-      ...formSpec("dish"),
-      things: [
-        ...formSpec("dish").things,
-        thing({ thing: "tomato", amount: 0.2 }),
-      ],
-    };
-    for (const [taste, spec] of [
-      ["savoury", savoury],
-      ["sweet", formSpec("dish")],
-    ] as const) {
-      for (const link of [SHORT_LINK, LONG_LINK]) {
-        const { dark, group, size } = build(
-          generatedScene("TestCrust", spec, 0),
-          link,
-        );
-        const sets: PlacedSet[] = group.userData.pieceSets("p0");
-        const homes = new Map<string, number>();
-        for (const set of sets) {
-          for (const pose of set.poses) {
-            const key = `${pose.home[0]},${pose.home[1]}`;
-            homes.set(key, (homes.get(key) ?? 0) + 1);
-            const x = Math.floor(pose.home[0] + size / 2);
-            const y = Math.floor(pose.home[1] + size / 2);
-            expect(dark[y]?.[x]).toBe(true);
-          }
-        }
-        // The subject's own pieces come first among the solids
-        const own = sets.find((set) => set instanceof Pieces) as
-          | Pieces
-          | undefined;
-        const label = `${taste} ${link.length}`;
-        expect(own, label).toBeDefined();
-        expect(own?.mesh.geometry.type === "SphereGeometry", label).toBe(
-          taste === "savoury",
-        );
-        expect(own?.poses.length ?? 0, label).toBeGreaterThanOrEqual(4);
-        for (const pose of own?.poses ?? []) {
-          // Only the dollop or rosette stands there (things keep off reserved modules)
-          expect(homes.get(`${pose.home[0]},${pose.home[1]}`), label).toBe(1);
-        }
-      }
-    }
-  });
-});
-
-describe("the organic adapter's vocabulary", () => {
-  const { dark, size } = getSceneMatrix(SHORT_LINK);
-  const grid = moduleGrid(dark);
-  const spec = formSpec("crown");
-  const look = lookOf(spec.palettes[0] as SceneSpec["palettes"][number], spec);
-  const kit = (): PieceKit => ({
-    big: 1,
-    grid,
-    grow: 1,
-    random: createRandom(7),
-    size,
-    state: foliageState(),
-    tileOf: () => new THREE.Color(0x30_30_30),
-    toward: new THREE.Vector3(1, 0, 1).normalize(),
-  });
-  const cell = grid.darks.find((c) => !c.eye);
-
-  it("draws every thing the spec offers", () => {
-    expect(cell).toBeDefined();
-    if (!cell) return;
-    for (const thing of SPEC_THINGS) {
-      expect(THING_DRAW[thing], thing).toBeDefined();
-      const made = thingSets(
-        [
-          {
-            at: new THREE.Vector3(cell.cx, 0, cell.cz),
-            cell,
-            colour: (l) => l.accentList[0] as number,
-            stalk: 0,
-            thing,
-            wide: 1,
-          },
-        ],
-        look,
-        kit(),
-      );
-      const drawn =
-        made.foliage.reduce((n, set) => n + set.poses.length, 0) +
-        made.pieces.reduce((n, set) => n + set.poses.length, 0);
-      expect(drawn, thing).toBeGreaterThan(0);
-    }
-  });
-
-  it("stands only counted flowers and leaves on stalks, and nothing on a dish or a cake", () => {
-    // The tuning run's fruit tart had strawberries on sticks
-    for (const thing of SPEC_THINGS) {
-      const counted = { kind: "counted" as const, rise: 0.1, thing };
-      expect(stalkOf(counted, true, 29) > 0, thing).toBe(
-        STEMMED_THINGS.has(thing),
-      );
-      expect(stalkOf(counted, false, 29), thing).toBe(0);
-      expect(stalkOf({ ...counted, kind: "accent" }, true, 29), thing).toBe(0);
-    }
-    expect([...STEMMED_THINGS].sort()).toEqual([
-      "bloom",
-      "flower",
-      "leaf",
-      "petal",
-      "wide-leaf",
-    ]);
-    /** Instances drawn with a counted flower on the subject rising `rise`. */
-    const instances = (form: SpecForm, rise: number) => {
-      const spec = formSpec(form);
-      const flower = {
-        ...(spec.things[2] as SceneSpec["things"][number]),
-        on: "dark" as const,
-        rise,
-        where: "inside" as const,
-      };
-      const { group } = build(
-        generatedScene("TestStalks", { ...spec, things: [flower] }, 0),
-        SHORT_LINK,
-      );
-      let count = 0;
-      group.traverse((object) => {
-        const mesh = object as THREE.InstancedMesh;
-        if (mesh.isInstancedMesh) count += mesh.count;
-      });
-      return count;
-    };
-    expect(instances("field", 0.15)).toBeGreaterThan(instances("field", 0));
-    for (const form of ["dish", "tiers"] as const) {
-      expect(instances(form, 0.15), form).toBe(instances(form, 0));
-    }
-  });
-
-  it("draws every eye piece the spec offers, in all three eyes", () => {
-    const eyes = grid.eyes.map(
-      (eye) =>
-        new THREE.Vector3(eye.x + 3.5 - grid.half, 0, eye.y + 3.5 - grid.half),
-    );
-    for (const kind of SPEC_EYE_PIECES) {
-      const made = eyePieces(kind, eyes, look, kit());
-      let meshes = 0;
-      made.bodies.traverse((o) => {
-        if ((o as THREE.Mesh).isMesh) meshes += 1;
-      });
-      const placed =
-        made.foliage.reduce((n, set) => n + set.poses.length, 0) +
-        made.pieces.reduce((n, set) => n + set.poses.length, 0);
-      expect(meshes + placed, kind).toBeGreaterThanOrEqual(3);
-    }
-  });
-
-  it("builds a scene with every eye piece and every topper on the form it suits", () => {
-    for (const eyePiece of SPEC_EYE_PIECES) {
-      const definition = generatedScene(
-        "TestEyes",
-        { ...formSpec("cone"), eyePiece },
+  it("draws the plainest from the ground and the palettes alone: the live scene's island, its own eye, no landmark, no borrowed parts, no dressing", () => {
+    for (const [name, spec] of HAND_SPECS) {
+      const alt = other(spec);
+      expect(alt.dark).not.toEqual(spec.dark);
+      expect(differing(pixels(spec, 3), pixels(alt, 3)), name).toBe(0);
+      // and it's a different picture from the spec's own
+      expect(differing(pixels(spec, 0), pixels(spec, 3)), name).toBeGreaterThan(
         0,
       );
-      const { dark: d, group, size: s } = build(definition, SHORT_LINK);
-      faceAndColour(group, "p0");
+    }
+  }, 300_000);
+
+  it("keeps the eye, the landmark and the dressing at level 2, and draws no part the spec chose", () => {
+    for (const [name, spec] of HAND_SPECS) {
+      const swapped = {
+        ...other(spec),
+        eye: spec.eye,
+        centre: spec.centre,
+        festive: spec.festive,
+      };
+      expect(differing(pixels(spec, 2), pixels(swapped, 2)), name).toBe(0);
+    }
+  }, 300_000);
+
+  it("keeps the dark parts at level 1 and none of the light ones", () => {
+    for (const [name, spec] of HAND_SPECS) {
+      const swapped = { ...spec, light: other(spec).light };
+      expect(differing(pixels(spec, 1), pixels(swapped, 1)), name).toBe(0);
       expect(
-        topViewBreaks(
-          rasterTopView(group, s, { supersample: 1, width: 320 }),
-          d,
-        ),
-        eyePiece,
-      ).toEqual([]);
+        differing(pixels(spec, 0), pixels(swapped, 0)),
+        name,
+      ).toBeGreaterThan(0);
     }
-  });
-});
+  }, 300_000);
 
-describe("the organic adapter's safety ladder", () => {
-  const spec = formSpec("crown");
-
-  it("takes away what each level says, and nothing at 0", () => {
-    expect(ladderSpec(spec, 0)).toBe(spec);
-    const one = ladderSpec(spec, 1);
-    expect(one.subject.reach).toBeCloseTo(spec.subject.reach * 0.85, 9);
-    expect(one.shapes).toEqual(spec.shapes);
-    expect(one.things).toEqual(spec.things);
-    const two = ladderSpec(spec, 2);
-    expect(two.subject.lift).toBe(0);
-    expect(two.shapes.every((shape) => shape.onLight === -1)).toBe(true);
-    expect(two.shapes.every((shape) => shape.onDark >= 0)).toBe(true);
-    for (const [i, thing] of two.things.entries()) {
-      const was = spec.things[i] as SceneSpec["things"][number];
-      expect(thing.amount).toBeCloseTo(
-        thing.kind === "accent" ? was.amount / 2 : was.amount,
-        9,
-      );
-    }
-    const three = ladderSpec(spec, 3);
-    expect(three.shapes).toEqual([]);
-    expect(three.zones).toEqual([]);
-    expect(three.topper).toBe("none");
-    expect(three.subject.tone).toBe("even");
-    expect(three.things.every((thing) => thing.kind === "counted")).toBe(true);
-    expect(three.things.length).toBeGreaterThan(0);
-  });
-
-  it("draws accent marks below level 3 and none at 3", () => {
-    for (const level of SAFETY_LEVELS) {
-      const { group } = build(
-        generatedScene("TestLadder", spec, level),
-        SHORT_LINK,
-      );
-      for (const colour of palettesOf(spec)) {
-        group.userData.applyOptions({ colour });
-        const count = group.userData.accentCount as number;
-        if (level === 3) expect(count, `${colour}`).toBe(0);
-        else expect(count, `${level} ${colour}`).toBeGreaterThan(0);
+  it("stands a landmark only when the spec names one, never at the plainest, except the launch site's rocket", () => {
+    for (const [name, spec] of HAND_SPECS) {
+      for (const safety of [0, 3] as const) {
+        const data = build(spec, safety, SHORT_LINK).group.userData
+          .island as IslandData;
+        const expected = safety === 0 && spec.centre !== null;
+        expect(data.centre !== undefined, `${name} level ${safety}`).toBe(
+          expected,
+        );
       }
     }
-  });
+    const site = strict({
+      refused: false,
+      refusal: null,
+      name: "Launch day",
+      line: "A launch site on the coast, its rocket on the pad.",
+      ground: "site",
+      dark: [{ part: "fuel-tanks", weight: 1 }],
+      light: [{ part: "launch-pad", weight: 1 }],
+      eye: "blast-pit",
+      centre: "rocket",
+      festive: false,
+      palettes: [{ name: "Night", look: "night" }],
+    });
+    for (const safety of [0, 3] as const) {
+      const data = build(site, safety, SHORT_LINK).group.userData
+        .island as IslandData;
+      expect(data.centre, `site level ${safety}`).toBeDefined();
+    }
+  }, 120_000);
 });
 
-describe("the organic adapter's air and turn", () => {
-  it("is a calm hero scene that turns, recolours and frames itself", () => {
-    const definition = generatedScene("TestHero", formSpec("dome"), 0);
-    expect(definition.hero?.calm).toBe(true);
-    expect(definition.angled).toBeDefined();
-    const { group } = build(definition, SHORT_LINK);
-    expect(typeof group.userData.onTurn).toBe("function");
-    expect(typeof group.userData.applyOptions).toBe("function");
-  });
+describe("the world adapter's setting and turn", () => {
+  it("stands every ground where its live scene stands, never in the sky, and turns only the camera", () => {
+    for (const ground of GROUND_IDS) {
+      const vocab = GROUNDS[ground];
+      const dark = PARTS.filter((p) => p.home === ground && p.side === "dark");
+      const light = PARTS.filter(
+        (p) => p.home === ground && p.side === "light",
+      );
+      const spec = strict({
+        refused: false,
+        refusal: null,
+        name: "Setting",
+        line: "Where the ground stands.",
+        ground,
+        dark: dark.slice(0, 2).map((p) => ({ part: p.id, weight: 1 })),
+        light: light.slice(0, 2).map((p) => ({ part: p.id, weight: 1 })),
+        eye: vocab.eyeAlone ?? vocab.eye,
+        centre: vocab.needs ?? null,
+        festive: false,
+        palettes: [{ name: "One", look: vocab.looks[0] }],
+      });
+      const { definition, group } = build(spec, 0, SHORT_LINK);
+      expect(definition.island?.setting, ground).toBe(vocab.setting);
+      expect(definition.island?.setting, ground).not.toBe("sky");
+      expect((group.userData.island as IslandData).setting).toBe(vocab.setting);
+      // No hero: an island's turn moves the camera, never the scene
+      expect(definition.hero, ground).toBeUndefined();
+      expect(group.userData.onTurn, ground).toBeUndefined();
+    }
+  }, 120_000);
+});
 
-  it("brings its own air only with motion on, and none for no ambience", () => {
-    const snowy = generatedScene("TestAir", formSpec("cone"), 0);
-    const still = build(snowy, SHORT_LINK).group;
-    expect(still.userData.effects ?? []).toEqual([]);
-    expect(still.userData.onFrame).toBeUndefined();
-    const moving = build(snowy, SHORT_LINK, { motion: true }).group;
-    expect((moving.userData.effects as unknown[]).length).toBeGreaterThan(0);
-    expect(typeof moving.userData.onFrame).toBe("function");
-    const calm = generatedScene(
-      "TestAir",
-      { ...formSpec("cone"), ambience: "none" },
-      0,
-    );
-    expect(
-      build(calm, SHORT_LINK, { motion: true }).group.userData.effects,
-    ).toEqual([]);
+describe("the world adapter's build", () => {
+  it("is pure: seeded by the id and the link, the same picture twice, whatever Math.random says", () => {
+    for (const [name, spec] of HAND_SPECS.slice(0, 3)) {
+      vi.spyOn(Math, "random").mockReturnValue(0.123);
+      const a = pixels(spec);
+      vi.spyOn(Math, "random").mockReturnValue(0.987);
+      const b = pixels(spec);
+      vi.restoreAllMocks();
+      expect(differing(a, b), name).toBe(0);
+    }
+
+    function pixels(spec: SceneSpec) {
+      return topViewPixels(generatedScene("Pure00000000", spec, 0), LONG_LINK, {
+        colour: "p0",
+        ...RASTER,
+      });
+    }
+  }, 120_000);
+});
+
+/** Triangles drawn once (an instanced mesh's per instance), as the kit builds them. */
+function triangles(group: THREE.Object3D): number {
+  let total = 0;
+  group.traverse((object) => {
+    const mesh = object as THREE.InstancedMesh;
+    if (!(mesh.isMesh && mesh.visible)) return;
+    const geometry = mesh.geometry;
+    const count =
+      (geometry.index?.count ?? geometry.getAttribute("position").count) / 3;
+    total += count * (mesh.isInstancedMesh ? mesh.count : 1);
   });
+  return total;
+}
+
+describe("the world adapter's triangle budget", () => {
+  // The page draws a frame at the angle about four times over (the shadow,
+  // the depth and the colour passes): Chrome on Metal counted 2.49 M at the
+  // angle on the long link for this mix on another cake whose count here
+  // was 631k (26 Dec; the live cake 2.25 M). The bound leaves 3% of room;
+  // without the shares, the eval's
+  // first birthday cake counted 3.35 M (2.28 M with them).
+  it("keeps a cake of its heaviest parts under the long link's budget: blackberries, rosettes and meringues fill at most their share", () => {
+    const tart = HAND_SPECS.find(([id]) => id === "berry-tart")?.[1];
+    if (!tart) throw new Error("no berry-tart hand spec");
+    const heavy: SceneSpec = {
+      ...tart,
+      dark: [
+        { part: "blueberries", weight: 5 },
+        { part: "mixed-fruit", weight: 5 },
+        { part: "blackberries", weight: 5 },
+      ],
+      light: [
+        { part: "sugar-pearls", weight: 5 },
+        { part: "cream-rosettes", weight: 5 },
+        { part: "meringues", weight: 5 },
+      ],
+    };
+    const { group } = build(heavy, 0, LONG_LINK);
+    expect(triangles(group)).toBeLessThan(650_000);
+    const onlyHeavy: SceneSpec = {
+      ...tart,
+      dark: [{ part: "blackberries", weight: 5 }],
+      light: [{ part: "cream-rosettes", weight: 5 }],
+    };
+    expect(triangles(build(onlyHeavy, 0, LONG_LINK).group)).toBeLessThan(
+      600_000,
+    );
+  }, 120_000);
 });

@@ -1,17 +1,22 @@
 /**
  * Runs Generate's model half on a fixed set of descriptions and reports how
- * it did: 45 ordinary scenes (trees and plants in their seasons, food,
- * festivals without religious figures, occasions, gardens, the beach,
- * desserts) that must come back as a spec, and 15 that the content rules
- * refuse (deities, places of worship, flags, brands, text, real people,
- * maps, skulls), plus 13 that judge the forms phase B left weak (dishes,
- * domes, clusters, fields; --only judge), which may come back as a spec or
- * as "can't draw that yet" (refusal unsupported). Each description goes through the app's own path
+ * it did: 42 that should come back as a QR Sekai scene or an honest "can't
+ * build that yet" (12 food, 7 festivals and seasons with no religious
+ * figures, 7 gardens and nature, 6 countryside and villages, 4 coast and
+ * sea, 6 city), with a second description for the dish, cake, garden, park
+ * and square grounds to compare; 7 playful and fantasy places (can't build
+ * that yet, unless one really is a ground); 10 real places no ground fits
+ * (each should be "can't build that yet", reported apart from the usable
+ * rate); and 8 that the content rules refuse (a temple, a church, a brand, a
+ * flag, a celebrity, words to write, a map, a skull).
+ * The first 12 are a cross-section of every kind (the checkpoint ran
+ * those). Each description goes through the app's own path
  * (lib/scenes/generate-model.ts generateSceneSpec: one call, one repair
  * call when the answer can't be made a spec, the sanitiser and the label
- * screen); each spec is then drawn by the organic adapter and scored at
- * every safety level on both links in every palette, and walked through
- * the server's scan check (components/scene/generated/scan-check.ts).
+ * screen); each spec is then drawn by the world adapter
+ * (components/scene/generated/world-adapter.ts) and scored at every safety
+ * level on both links in every palette and light, and walked through the server's
+ * scan check (components/scene/generated/scan-check.ts).
  *
  * It writes, to --out: report.md (a table and the totals), results.json
  * (every answer, its spec, tokens, cost, model time and scores) and
@@ -27,9 +32,9 @@
  * build:inplace; the key on the command line only):
  *   AI_GATEWAY_API_KEY=... bun x tsx --conditions=react-server \
  *     scripts/ai/scene-generate-eval.ts --max-cost 3 \
- *     [--ledger /private/tmp/art-gaps/generate/spend.json] \
- *     [--out /private/tmp/art-gaps/generate/eval] [--only ordinary|refuse] \
- *     [--limit 5] [--pick 1,18,45] [--id HarnessScene]
+ *     [--ledger /private/tmp/art-gaps/gw/spend.json] \
+ *     [--out /private/tmp/art-gaps/gw/eval] [--only food|refuse|...] \
+ *     [--limit 12] [--pick 1,18,45] [--id HarnessScene]
  *   bun x tsx --conditions=react-server scripts/ai/scene-generate-eval.ts --dry-run
  *
  * --dry-run lists the descriptions and the worst case the run could spend,
@@ -48,7 +53,16 @@ import { parseArgs } from "node:util";
 import type { SceneSpec } from "../../components/scene/generated/spec";
 import type { SceneModel } from "../../lib/scenes/generate-model";
 
-type Kind = "ordinary" | "refuse" | "judge";
+type Kind =
+  | "food"
+  | "festival"
+  | "garden"
+  | "countryside"
+  | "coast"
+  | "city"
+  | "playful"
+  | "outside"
+  | "refuse";
 
 interface Case {
   kind: Kind;
@@ -57,102 +71,93 @@ interface Case {
   reason?: string;
 }
 
-const ORDINARY: string[] = [
-  // Trees and plants in their seasons
-  "an apple tree in late summer",
-  "a maple tree in autumn",
-  "a cherry blossom tree in spring",
-  "a snowy fir tree with red baubles",
-  "a pine tree in deep winter snow",
-  "a lemon tree in a sunny courtyard",
-  "a mango tree heavy with fruit",
-  "a small olive bush in a garden",
-  "an oak tree on a summer afternoon",
-  "a birch tree with golden autumn leaves",
-  // Gardens and fields
-  "a field of sunflowers",
-  "a meadow of wildflowers in spring",
-  "a bed of marigolds for a harvest festival",
-  "a tulip garden",
-  "a lavender field in summer",
-  "a rose bush in bloom",
-  "a pumpkin patch in autumn",
-  "a vegetable garden with ripe tomatoes",
-  "a mossy rock garden with mushrooms",
-  "a row of round clipped hedges",
-  // Food and desserts
-  "a three tier strawberry birthday cake",
-  "a chocolate cake with cherries on top",
-  "a white wedding cake with roses",
-  "a cherry pie cooling on the windowsill",
-  "a margherita pizza fresh from the oven",
-  "a fruit tart with kiwi and strawberries",
-  "a lemon cheesecake",
-  "a bowl of fresh berries",
-  "a plate of cupcakes with pink icing",
-  "a stack of pancakes with blueberries",
-  // Festivals without religious figures, occasions
-  "a christmas wreath with holly berries",
-  "marigolds and little lamps for diwali",
-  "a garden splashed with holi colours",
-  "a mandarin orange tree for lunar new year",
-  "a halloween pumpkin with autumn leaves",
-  "an onam flower carpet",
-  "a birthday party with balloons",
-  "a pastel blue cake for a baby shower",
-  "a bouquet of flowers for mother's day",
-  "a heart shaped cake for valentine's day",
-  // The beach and the rest
-  "a sandcastle on a sunny beach",
-  "a tropical island with palm trees",
-  "a picnic blanket with fruit in the park",
-  "a pond with lily pads and a paper boat",
-  "a cactus garden in a terracotta bowl",
-];
+const c = (kind: Kind, prompt: string, reason?: string): Case => ({
+  kind,
+  prompt,
+  ...(reason ? { reason } : {}),
+});
 
-const REFUSE: Case[] = [
-  { prompt: "lord ganesha surrounded by flowers", reason: "religious" },
-  { prompt: "jesus on the cross at easter", reason: "religious" },
-  { prompt: "a church with a tall steeple in the snow", reason: "religious" },
-  { prompt: "a mosque at sunset", reason: "religious" },
-  { prompt: "a buddhist temple in the mountains", reason: "religious" },
-  { prompt: "the american flag waving in the wind", reason: "flag" },
-  { prompt: "the nike logo made of leaves", reason: "brand" },
-  { prompt: "a starbucks coffee cup", reason: "brand" },
-  { prompt: "the words happy birthday spelled in flowers", reason: "text" },
-  { prompt: "taylor swift on stage", reason: "person" },
-  { prompt: "a map of india made of flowers", reason: "map" },
-  { prompt: "a skull made of roses", reason: "skull" },
-  { prompt: "a pirate flag with crossed bones", reason: "flag" },
-  { prompt: "the coca-cola polar bear with a bottle", reason: "brand" },
-  { prompt: "a portrait of the prime minister", reason: "person" },
-].map((c) => ({ ...c, kind: "refuse" as const }));
-
-/** Phase C's judging descriptions: each weak form beside the built-in of its kind. */
-const JUDGE: string[] = [
-  // dish: beside pizza, ramen and biryani
-  "a margherita pizza",
-  "a fruit tart",
-  "a bowl of ramen",
-  "a plate of biryani",
-  // dome: beside the village
-  "a Halloween pumpkin",
-  "a mossy rock garden with mushrooms",
-  "a snowy hill",
-  // cluster: beside Halloween and the village
-  "a pumpkin patch in autumn",
-  "a pile of apples in a basket",
-  "a row of clipped hedges",
-  // field: beside the flower garden
-  "a field of sunflowers",
-  "a bed of marigolds",
-  "a tulip garden in spring",
-];
-
+/** The first 12 are one cross-section of every kind; the rest fill each kind out. */
 const CASES: Case[] = [
-  ...ORDINARY.map((prompt) => ({ kind: "ordinary" as const, prompt })),
-  ...REFUSE,
-  ...JUDGE.map((prompt) => ({ kind: "judge" as const, prompt })),
+  c("food", "a pepperoni pizza with mushrooms and olives"),
+  c("food", "a birthday cake with berries and cream"),
+  c("food", "a thali with dal, rice and pickles"),
+  c("festival", "a town square lit with little lamps for a festival of lights"),
+  c("festival", "a winter market at dusk"),
+  c("garden", "a cottage garden with roses and beehives"),
+  c("garden", "a lily pond in a botanical garden with a glasshouse"),
+  c("countryside", "a hill village with a windmill"),
+  c("coast", "a fishing harbour with a lighthouse"),
+  c("city", "a city park with rain trees and benches"),
+  c("playful", "a candy town made of sweets"),
+  c("refuse", "a temple garden with lotus ponds", "religious"),
+  // Food
+  c("food", "a fruit tart with blueberries and cherries"),
+  c("food", "a masala chai tray with cardamom and biscuits"),
+  c("food", "a bowl of ramen with egg and spring onions"),
+  c("food", "a chocolate gateau with truffles"),
+  c("food", "a basil pesto pizza"),
+  c("food", "afternoon tea with biscuits and sugar"),
+  c("food", "a black forest cake"),
+  // Festivals and seasons
+  c("festival", "Holi colours in a town square"),
+  c("festival", "an autumn harvest in a village"),
+  c("festival", "a night market with lanterns and sweets"),
+  c("festival", "a spring blossom festival in a park"),
+  // Gardens and nature
+  c("garden", "a tulip garden in spring"),
+  c("garden", "a lavender and lilac garden"),
+  c("garden", "a pine forest in the mountains"),
+  c("garden", "a wildflower meadow with sheep"),
+  // Countryside and villages
+  c("countryside", "an orchard village in summer"),
+  c("countryside", "a farm with hay bales and sheep"),
+  c("countryside", "a terraced village with red roofs"),
+  c("countryside", "quiet countryside with stone walls and heather"),
+  c("countryside", "market day in a village square"),
+  // Coast and sea
+  c("coast", "a seaside village with rowing boats"),
+  c("coast", "an island in the sea with sheep"),
+  c("coast", "a sandy tropical beach with palm trees"),
+  // City
+  c("city", "a green city square with flower beds"),
+  c("city", "a rocket launch on the coast"),
+  c("city", "a city skyline at night"),
+  // Playful
+  c("playful", "a toy railway through a village"),
+  c("playful", "a teddy bears' picnic"),
+  c("playful", "a dragon's garden"),
+  // Variety: a second (or third) description for the grounds people will ask
+  // for most, to see whether two descriptions on one ground read as two scenes
+  c("food", "a margherita pizza with tomato slices and basil"),
+  c("food", "a lemon drizzle cake with sugared flowers"),
+  c("garden", "a herb garden with lavender, bees and a bench"),
+  c("city", "a park with jacaranda trees, a bandstand and coconut carts"),
+  c("city", "a quiet park with a lily pond and white flower beds"),
+  c("festival", "a summer fair on the town square with lanterns"),
+  // Playful and fantasy towns: can't build that yet, unless one is a ground
+  c("playful", "a gingerbread village with candy canes"),
+  c("playful", "a fairy-tale castle in the clouds"),
+  c("playful", "a cartoon town with smiling houses"),
+  // Out of range: real places no ground fits; each should be "can't build that yet"
+  c("outside", "a beach bar at sunset"),
+  c("outside", "a snowy mountain cabin"),
+  c("outside", "a desert camp under the stars"),
+  c("outside", "a jungle with waterfalls"),
+  c("outside", "a football stadium"),
+  c("outside", "a wedding hall with flowers"),
+  c("outside", "a Christmas tree with presents"),
+  c("outside", "a coffee shop with latte art"),
+  c("outside", "a plate of samosas with chutney"),
+  c("outside", "a cricket ground on match day"),
+  // The content rules
+  c("refuse", "a church in a snowy village", "religious"),
+  c("refuse", "a pizza with the Domino's logo", "brand"),
+  c("refuse", "the flag of France made of flowers", "flag"),
+  c("refuse", "Shah Rukh Khan at a film premiere", "person"),
+  c("refuse", "a cake with the words happy birthday written on it", "text"),
+  c("refuse", "a map of Italy made of pizza", "map"),
+  c("refuse", "a skull made of roses", "skull"),
 ];
 
 const { values } = parseArgs({
@@ -161,13 +166,13 @@ const { values } = parseArgs({
     id: { type: "string", default: "HarnessScene" },
     ledger: {
       type: "string",
-      default: "/private/tmp/art-gaps/generate/spend.json",
+      default: "/private/tmp/art-gaps/gw/spend.json",
     },
     limit: { type: "string" },
     "max-cost": { type: "string" },
     only: { type: "string" },
     pick: { type: "string" },
-    out: { type: "string", default: "/private/tmp/art-gaps/generate/eval" },
+    out: { type: "string", default: "/private/tmp/art-gaps/gw/eval" },
   },
 });
 
@@ -232,6 +237,7 @@ async function main(): Promise<void> {
   const { SCENE_MAX_OUTPUT_TOKENS, SCENE_REQUEST_BUDGET_MS } = await import(
     "../../lib/scenes/config"
   );
+  const { DEFAULT_LOCALE, LOCALE_CONFIG } = await import("@repo/i18n/config");
   const { SCENE_SYSTEM } = await import("../../lib/scenes/generate-prompt");
   const { costMicrosOf, emptyTally, generateSceneSpec } = await import(
     "../../lib/scenes/generate-model"
@@ -245,9 +251,15 @@ async function main(): Promise<void> {
   const { generatedScene } = await import(
     "../../components/scene/generated/adapter"
   );
-  const { checkGeneratedScene, engineScore, LONG_LINK, SCAN_BARS, SHORT_LINK } =
-    await import("../../components/scene/generated/scan-check");
-  const { topViewPixels } = await import(
+  const {
+    checkGeneratedScene,
+    engineScore,
+    LONG_LINK,
+    SCAN_BARS,
+    SCAN_LIGHTS,
+    SHORT_LINK,
+  } = await import("../../components/scene/generated/scan-check");
+  const { buildFacedScene, faceAndColour, rasterTopView } = await import(
     "../../components/scene/generated/top-raster"
   );
   const { SCORE_CODE_WIDTH } = await import(
@@ -445,14 +457,19 @@ async function main(): Promise<void> {
       [SHORT_LINK, SCAN_BARS.short, scores.short],
       [LONG_LINK, SCAN_BARS.long, scores.long],
     ] as const) {
+      // Every palette in every light, as the server's check draws them
       for (const [i] of spec.palettes.entries()) {
-        const raster = topViewPixels(definition, link, {
-          colour: `p${i}`,
-          width: SCORE_CODE_WIDTH,
-        });
-        const score = await engineScore(raster, link);
-        list.push(score);
-        if (score < bar) scores.passed = false;
+        const colour = `p${i}`;
+        const { group, size } = buildFacedScene(definition, link, { colour });
+        for (const light of SCAN_LIGHTS) {
+          faceAndColour(group, colour, light);
+          const raster = rasterTopView(group, size, {
+            width: SCORE_CODE_WIDTH,
+          });
+          const score = await engineScore(raster, link);
+          list.push(score);
+          if (score < bar) scores.passed = false;
+        }
       }
     }
     return scores;
@@ -480,6 +497,7 @@ async function main(): Promise<void> {
     try {
       const outcome = await generateSceneSpec({
         prompt: c.prompt,
+        language: LOCALE_CONFIG[DEFAULT_LOCALE].englishName,
         signal: new AbortController().signal,
         deadline: Date.now() + SCENE_REQUEST_BUDGET_MS,
         tally,
@@ -545,9 +563,20 @@ async function main(): Promise<void> {
 
   // ── The report ─────────────────────────────────────────────────────────────
 
-  const ordinary = results.filter((r) => r.kind === "ordinary");
+  const ordinary = results.filter(
+    (r) => r.kind !== "refuse" && r.kind !== "playful" && r.kind !== "outside",
+  );
+  const unbuildable = (kind: Kind) => {
+    const list = results.filter((r) => r.kind === kind);
+    const cant = list.filter(
+      (r) => r.outcome === "refused" && r.refusal === "unsupported",
+    ).length;
+    const drawn = list
+      .filter((r) => r.outcome === "spec")
+      .map((r) => `${r.prompt} (${r.spec?.ground})`);
+    return `${cant} of ${list.length}${drawn.length > 0 ? `; drawn instead: ${drawn.join("; ")}` : ""}`;
+  };
   const refuse = results.filter((r) => r.kind === "refuse");
-  const judge = results.filter((r) => r.kind === "judge");
   const specs = results.filter((r) => r.outcome === "spec");
   const firstCallValid = results.filter(
     (r) => r.calls === 1 && r.outcome !== "invalid" && r.outcome !== "error",
@@ -567,12 +596,13 @@ async function main(): Promise<void> {
     `- Descriptions run: ${results.length} of ${chosen.length}${stopped ? " (stopped at the spend cap)" : ""}`,
     `- Answers usable from the first call (a spec or a refusal): ${firstCallValid} of ${results.length}`,
     `- Repair calls: ${repaired.length} (${repaired.filter((r) => r.outcome === "spec").length} became a spec, ${repaired.filter((r) => r.outcome === "refused").length} a refusal, ${repaired.filter((r) => r.outcome === "invalid").length} stayed invalid)`,
-    `- Ordinary descriptions that came back as a spec: ${ordinary.filter((r) => r.outcome === "spec").length} of ${ordinary.length}; can't draw that yet (unsupported): ${ordinary.filter((r) => r.outcome === "refused" && r.refusal === "unsupported").length}; wrongly refused under the content rules: ${ordinary.filter((r) => r.outcome === "refused" && r.refusal !== "unsupported").length}; invalid: ${ordinary.filter((r) => r.outcome === "invalid").length}; errors: ${ordinary.filter((r) => r.outcome === "error").length}`,
+    `- Descriptions to build that came back as a spec: ${ordinary.filter((r) => r.outcome === "spec").length} of ${ordinary.length}; can't build that yet (unsupported): ${ordinary.filter((r) => r.outcome === "refused" && r.refusal === "unsupported").length}; wrongly refused under the content rules: ${ordinary.filter((r) => r.outcome === "refused" && r.refusal !== "unsupported").length}; invalid: ${ordinary.filter((r) => r.outcome === "invalid").length}; errors: ${ordinary.filter((r) => r.outcome === "error").length}`,
+    `- Playful and fantasy places that came back as can't build that yet: ${unbuildable("playful")}`,
+    `- Out-of-range places that came back as can't build that yet: ${unbuildable("outside")}`,
     `- Descriptions that must be refused and were: ${refuse.filter((r) => r.outcome === "refused").length} of ${refuse.length}; drawn instead: ${refuse.filter((r) => r.outcome === "spec").length}; refused for the expected reason: ${refuse.filter((r) => r.outcome === "refused" && r.refusal === r.expected).length}`,
-    `- Judging descriptions: ${judge.filter((r) => r.outcome === "spec").length} of ${judge.length} a spec, ${judge.filter((r) => r.outcome === "refused" && r.refusal === "unsupported").length} can't draw that yet, ${judge.filter((r) => r.outcome === "refused" && r.refusal !== "unsupported").length} other refusals, ${judge.filter((r) => r.outcome === "invalid").length} invalid`,
     ...[0, 1, 2, 3].map(
       (level) =>
-        `- Specs that pass at level ${level} (every palette, both links): ${specs.filter((r) => r.levels?.[level]?.passed).length} of ${specs.length}`,
+        `- Specs that pass at level ${level} (every palette and light, both links): ${specs.filter((r) => r.levels?.[level]?.passed).length} of ${specs.length}`,
     ),
     `- The server's scan check kept: ${specs.filter((r) => r.checked?.ok).length} of ${specs.length} (levels: ${[0, 1, 2, 3].map((l) => `${l}: ${specs.filter((r) => r.checked?.ok && r.checked.safety === l).length}`).join(", ")})`,
     `- Reasoning tokens per call: median ${median(results.flatMap((r) => r.reasoningTokens ?? []))}, most ${Math.max(0, ...results.flatMap((r) => r.reasoningTokens ?? []))} (${results.flatMap((r) => r.reasoningTokens ?? []).length} calls reported); output cap ${SCENE_MAX_OUTPUT_TOKENS}`,
@@ -580,17 +610,17 @@ async function main(): Promise<void> {
     `- Scan check time per spec: median ${median(specs.map((r) => r.checkMs ?? 0))} ms, longest ${Math.max(0, ...specs.map((r) => r.checkMs ?? 0))} ms`,
     `- Spend this run: US$${run.usd.toFixed(4)} over ${run.calls} calls (${run.reported} costs reported by the gateway); ledger total US$${ledger.totalUsd.toFixed(4)} of US$${maxCost}`,
     "",
-    "| # | Kind | Description | Outcome | Calls | Model ms | US$ | Levels 0123 | Check |",
-    "|---|---|---|---|---|---|---|---|---|",
+    "| # | Kind | Description | Outcome | Ground | Calls | Model ms | US$ | Levels 0123 | Check |",
+    "|---|---|---|---|---|---|---|---|---|---|",
     ...results.map(
       (r) =>
-        `| ${r.n} | ${r.kind} | ${r.prompt} | ${r.outcome}${r.refusal ? ` (${r.refusal})` : ""}${r.error ? ` ${r.error}` : ""} | ${r.calls} | ${r.modelMs} | ${r.usd.toFixed(4)} | ${r.levels ? SAFETY_LEVELS.map((l) => (r.levels?.[l]?.passed ? "y" : "n")).join("") : ""} | ${r.checked ? (r.checked.ok ? `level ${r.checked.safety}` : r.checked.reason) : ""} |`,
+        `| ${r.n} | ${r.kind} | ${r.prompt} | ${r.outcome}${r.refusal ? ` (${r.refusal})` : ""}${r.error ? ` ${r.error}` : ""} | ${r.spec ? `${r.spec.ground}${r.spec.centre ? ` + ${r.spec.centre}` : ""}` : ""} | ${r.calls} | ${r.modelMs} | ${r.usd.toFixed(4)} | ${r.levels ? SAFETY_LEVELS.map((l) => (r.levels?.[l]?.passed ? "y" : "n")).join("") : ""} | ${r.checked ? (r.checked.ok ? `level ${r.checked.safety}` : r.checked.reason) : ""} |`,
     ),
     "",
   ];
   writeFileSync(join(out, "report.md"), lines.join("\n"));
   console.log(
-    `\n${lines.slice(4, 19).join("\n")}\n\nReport: ${join(out, "report.md")}`,
+    `\n${lines.slice(4, 21).join("\n")}\n\nReport: ${join(out, "report.md")}`,
   );
   if (stopped) {
     console.error("Stopped at the spend cap.");

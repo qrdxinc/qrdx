@@ -207,7 +207,7 @@ describe("reserveScene", () => {
     const fresh = rows().filter((row) => row.prompt === "a fir");
     expect(fresh.filter((row) => row.status === "pending")).toHaveLength(1);
     // Every try names the kit that draws it
-    expect(fresh.every((row) => row.kit === "organic")).toBe(true);
+    expect(fresh.every((row) => row.kit === "sekai")).toBe(true);
     expect(
       fresh.filter(
         (row) => row.status === "failed" && row.failure === "allowance",

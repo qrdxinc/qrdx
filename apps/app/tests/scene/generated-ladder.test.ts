@@ -13,9 +13,17 @@ import { SCENE_EXAMPLES } from "@/lib/scenes/generate-prompt";
 
 const record = vi.hoisted(() => ({
   built: [] as number[],
+  faced: [] as { colour: string; key: string; link: string }[],
   drawn: new WeakMap<
     object,
-    { colour: string; id: string; key: string; link: string; width: number }
+    {
+      colour: string;
+      id: string;
+      key: string;
+      light: string;
+      link: string;
+      width: number;
+    }
   >(),
 }));
 
@@ -26,11 +34,42 @@ vi.mock("@/components/scene/generated/kit-adapter", () => ({
   },
 }));
 
+type StubGroup = {
+  userData: {
+    colour: string;
+    id: string;
+    key: string;
+    light: string;
+    link: string;
+  };
+};
+
 vi.mock("@/components/scene/generated/top-raster", () => ({
-  topViewPixels: (
+  buildFacedScene: (
     definition: { id: string; key: string },
     link: string,
-    { colour, width }: { colour: string; width: number },
+    { colour }: { colour: string },
+  ) => {
+    record.faced.push({ colour, key: definition.key, link });
+    const group: StubGroup = {
+      userData: {
+        colour,
+        id: definition.id,
+        key: definition.key,
+        light: "day",
+        link,
+      },
+    };
+    return { group, size: 21 };
+  },
+  faceAndColour: (group: StubGroup, colour: string, light: string) => {
+    group.userData.colour = colour;
+    group.userData.light = light;
+  },
+  rasterTopView: (
+    group: StubGroup,
+    _size: number,
+    { width }: { width: number },
   ) => {
     const raster = {
       data: new Uint8ClampedArray(4),
@@ -38,20 +77,13 @@ vi.mock("@/components/scene/generated/top-raster", () => ({
       quiet: 4,
       width: 1,
     };
-    record.drawn.set(raster, {
-      colour,
-      id: definition.id,
-      key: definition.key,
-      link,
-      width,
-    });
+    record.drawn.set(raster, { ...group.userData, width });
     return raster;
   },
 }));
 
-const { checkGeneratedScene, LONG_LINK, SCAN_BARS, SHORT_LINK } = await import(
-  "@/components/scene/generated/scan-check"
-);
+const { checkGeneratedScene, LONG_LINK, SCAN_BARS, SCAN_LIGHTS, SHORT_LINK } =
+  await import("@/components/scene/generated/scan-check");
 const { generatedScene, generatedScenesBuilt } = await import(
   "@/components/scene/generated/adapter"
 );
@@ -59,7 +91,7 @@ const { SCORE_CODE_WIDTH } = await import(
   "@/components/scene/scene-score-props"
 );
 
-const ID = "Fir0Example1";
+const ID = "Piz0Example1";
 const SPEC: SceneSpec = (() => {
   const spec = sanitizeSceneSpec(SCENE_EXAMPLES[0]!.answer);
   if (!spec) throw new Error("The first prompt example no longer sanitises");
@@ -68,7 +100,17 @@ const SPEC: SceneSpec = (() => {
 const PALETTES = SPEC.palettes.map((_, index) => `p${index}`);
 const far = () => Date.now() + 60_000;
 
-type Drawn = { colour: string; key: string; link: string; safety: number };
+type Drawn = {
+  colour: string;
+  key: string;
+  light: string;
+  link: string;
+  safety: number;
+};
+
+/** Every palette in every light, in the check's order, for one link. */
+const everyLight = (link: string) =>
+  PALETTES.flatMap((p) => SCAN_LIGHTS.map((light) => [link, p, light]));
 
 /** A scorer that answers `scoreAt(drawn)` and keeps what it was asked. */
 function scorer(scoreAt: (drawn: Drawn) => number) {
@@ -80,6 +122,7 @@ function scorer(scoreAt: (drawn: Drawn) => number) {
     const entry = {
       colour: drawn.colour,
       key: drawn.key,
+      light: drawn.light,
       link,
       safety: Number(drawn.key.slice(drawn.key.lastIndexOf(":s") + 2)),
     };
@@ -91,15 +134,16 @@ function scorer(scoreAt: (drawn: Drawn) => number) {
 
 beforeEach(() => {
   record.built = [];
+  record.faced = [];
 });
 
 describe("the safety ladder", () => {
-  it("has three palettes to check in the example spec", () => {
+  it("has more than one palette to check in the example spec", () => {
     expect(PALETTES.length).toBeGreaterThan(1);
     expect(generatedScenesBuilt()).toBe(true);
   });
 
-  it("settles on level 0 when everything passes there, short link first, every palette", async () => {
+  it("settles on level 0 when everything passes there, short link first, every palette in every light", async () => {
     const { asked, score } = scorer(() => 100);
     const result = await checkGeneratedScene(SPEC, ID, {
       deadlineMs: far(),
@@ -109,15 +153,50 @@ describe("the safety ladder", () => {
       ok: true,
       safety: 0,
       scores: {
-        short: PALETTES.map(() => 100),
-        long: PALETTES.map(() => 100),
+        short: everyLight(SHORT_LINK).map(() => 100),
+        long: everyLight(LONG_LINK).map(() => 100),
       },
     });
-    expect(asked.map((a) => [a.link, a.colour])).toEqual([
+    expect(asked.map((a) => [a.link, a.colour, a.light])).toEqual([
+      ...everyLight(SHORT_LINK),
+      ...everyLight(LONG_LINK),
+    ]);
+    expect(record.built).toEqual([0]);
+    // Each palette is built once a link and recoloured for each light
+    expect(record.faced.map((f) => [f.link, f.colour])).toEqual([
       ...PALETTES.map((p) => [SHORT_LINK, p]),
       ...PALETTES.map((p) => [LONG_LINK, p]),
     ]);
-    expect(record.built).toEqual([0]);
+  });
+
+  it("checks the lights the page offers: day, golden and night", () => {
+    expect([...SCAN_LIGHTS]).toEqual(["day", "golden", "night"]);
+  });
+
+  it("goes up a level when only the night fails, on the long link's last palette", async () => {
+    const lastPalette = PALETTES.at(-1);
+    const { asked, score } = scorer(({ colour, light, link, safety }) =>
+      safety === 0 &&
+      link === LONG_LINK &&
+      colour === lastPalette &&
+      light === "night"
+        ? SCAN_BARS.long - 1
+        : 100,
+    );
+    const result = await checkGeneratedScene(SPEC, ID, {
+      deadlineMs: far(),
+      score,
+    });
+    expect(result.ok && result.safety).toBe(1);
+    const levelZero = asked.filter((a) => a.safety === 0);
+    expect(levelZero).toHaveLength(
+      everyLight(SHORT_LINK).length + everyLight(LONG_LINK).length,
+    );
+    expect(levelZero.at(-1)).toMatchObject({
+      colour: lastPalette,
+      light: "night",
+      link: LONG_LINK,
+    });
   });
 
   it("goes up to level 2 when 0 and 1 fail", async () => {
@@ -131,9 +210,13 @@ describe("the safety ladder", () => {
     expect(record.built).toEqual([0, 1, 2]);
   });
 
-  it("holds each link to its own bar: 75 is enough on the long link, not the short one", async () => {
+  it("holds each link to its own bar: the long link's is enough there, not on the short one", async () => {
     const { score } = scorer(({ link, safety }) =>
-      link === LONG_LINK ? SCAN_BARS.long : safety === 0 ? 99 : 100,
+      link === LONG_LINK
+        ? SCAN_BARS.long
+        : safety === 0
+          ? SCAN_BARS.short - 1
+          : SCAN_BARS.short,
     );
     const result = await checkGeneratedScene(SPEC, ID, {
       deadlineMs: far(),
@@ -165,9 +248,9 @@ describe("the safety ladder", () => {
   });
 
   it("stops a level at its first score under the bar", async () => {
-    // Level 0: the second palette on the short link fails
-    const { asked, score } = scorer(({ colour, safety }) =>
-      safety === 0 && colour === "p1" ? 50 : 100,
+    // Level 0: the second palette at golden on the short link fails
+    const { asked, score } = scorer(({ colour, light, safety }) =>
+      safety === 0 && colour === "p1" && light === "golden" ? 50 : 100,
     );
     const result = await checkGeneratedScene(SPEC, ID, {
       deadlineMs: far(),
@@ -175,7 +258,11 @@ describe("the safety ladder", () => {
     });
     expect(result.ok && result.safety).toBe(1);
     const levelZero = asked.filter((a) => a.safety === 0);
-    expect(levelZero.map((a) => a.colour)).toEqual(["p0", "p1"]);
+    expect(levelZero.map((a) => [a.colour, a.light])).toEqual([
+      ...SCAN_LIGHTS.map((light) => ["p0", light]),
+      ["p1", "day"],
+      ["p1", "golden"],
+    ]);
   });
 
   it("answers timeout once the deadline has passed, before or between scores", async () => {

@@ -1299,3 +1299,31 @@ export const cake: SceneDefinition = {
     view: { aim: VIEW_AIM, closer: VIEW_CLOSER },
   },
 };
+
+// Generate builds its scenes from this scene's own pieces
+// (components/scene/generated/world-parts.ts). Exported only: nothing
+// here changes how this scene is drawn.
+export {
+  berryLine,
+  berryRing,
+  blackberries,
+  blueberries,
+  buttercream,
+  cherries,
+  chips,
+  curls,
+  eyeFood,
+  fruit,
+  macarons,
+  marshmallows,
+  meringues,
+  party,
+  pearls,
+  plainRim,
+  quietFrost,
+  rosettes,
+  squares,
+  theme,
+  truffles,
+  whiteCurls,
+};
