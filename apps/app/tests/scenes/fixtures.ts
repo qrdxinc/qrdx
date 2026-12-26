@@ -8,26 +8,32 @@ import type {
 import { SCENE_EXAMPLES } from "@/lib/scenes/generate-prompt";
 import { fakeDb } from "../support/fake-db";
 
-/** What Postgres fills in on insert (packages/database/schema.ts, generatedScene). */
-export function useSceneTable() {
-  fakeDb.defaults("generatedScene", () => ({
-    userId: null,
-    status: "pending",
-    name: null,
-    spec: null,
-    specVersion: 1,
-    kit: "pixel",
-    safety: 0,
-    scores: null,
-    failure: null,
-    plan: null,
-    modelId: null,
-    inputTokens: 0,
-    outputTokens: 0,
-    costMicros: 0,
-    createdAt: new Date(),
-    finishedAt: null,
-  }));
+/**
+ * What Postgres fills in on insert (packages/database/schema.ts,
+ * generatedScene; generated-scene-schema.test.ts holds them equal).
+ */
+export const sceneDefaults = (): Record<string, unknown> => ({
+  userId: null,
+  status: "pending",
+  name: null,
+  spec: null,
+  specVersion: 2,
+  kit: "sekai",
+  safety: 0,
+  scores: null,
+  failure: null,
+  plan: null,
+  modelId: null,
+  inputTokens: 0,
+  outputTokens: 0,
+  costMicros: 0,
+  createdAt: new Date(),
+  finishedAt: null,
+});
+
+/** The fake generated_scene table: `defaults` (sceneDefaults) and the unique public id. */
+export function useSceneTable(defaults = sceneDefaults) {
+  fakeDb.defaults("generatedScene", defaults);
   fakeDb.unique("generatedScene", "publicId");
 }
 

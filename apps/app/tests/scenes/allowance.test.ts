@@ -29,7 +29,11 @@ vi.mock("@/lib/plans", async (importOriginal) => ({
 }));
 
 const { fakeDb } = await import("../support/fake-db");
-const { useSceneTable } = await import("./fixtures");
+const { SCENE_SPEC_VERSION } = await import(
+  "@/components/scene/generated/spec"
+);
+const { SCENE_KIT } = await import("@/lib/scenes/config");
+const { sceneDefaults, useSceneTable } = await import("./fixtures");
 const {
   attemptCapReached,
   getSceneAllowance,
@@ -220,8 +224,13 @@ describe("reserveScene", () => {
     });
   });
 
-  it("writes a pending row with a 12-character public id and the plan", async () => {
+  it("writes a pending row with a 12-character public id, the plan, the spec version and the kit", async () => {
     plans.paid.set("ws-a", "business");
+    // No column defaults for the two: the insert must write them itself
+    useSceneTable(() => {
+      const { specVersion: _version, kit: _kit, ...rest } = sceneDefaults();
+      return rest;
+    });
     const outcome = await reserveScene(scope("u1", "ws-a"), {
       prompt: "a lotus pond",
       plan: "business",
@@ -237,8 +246,12 @@ describe("reserveScene", () => {
         status: "pending",
         prompt: "a lotus pond",
         plan: "business",
+        specVersion: SCENE_SPEC_VERSION,
+        kit: SCENE_KIT,
       }),
     ]);
+    // What they are today: spec v2, drawn by the QR Sekai kit
+    expect([SCENE_SPEC_VERSION, SCENE_KIT]).toEqual([2, "sekai"]);
   });
 
   it("refuses a try past the month's spend cap and marks it paused, not an attempt", async () => {

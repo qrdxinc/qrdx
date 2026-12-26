@@ -17,6 +17,7 @@ import {
   type SQL,
   sum,
 } from "drizzle-orm";
+import { SCENE_SPEC_VERSION } from "@/components/scene/generated/spec";
 import { env } from "@/env";
 import { SCENE_GENERATE_PER_MONTH } from "@/lib/plan-allowances";
 import { getPaidPlanForScope, getTrialPlanForScope } from "@/lib/plans";
@@ -332,7 +333,9 @@ export async function reserveScene(
           status: "pending",
           prompt,
           plan,
-          // The kit that checks and draws it (the column's default is phase A's "pixel")
+          // The spec version and the kit that checks and draws it, written
+          // from their constants rather than left to the columns' defaults
+          specVersion: SCENE_SPEC_VERSION,
           kit: SCENE_KIT,
         })
         .returning({ createdAt: generatedScene.createdAt });
