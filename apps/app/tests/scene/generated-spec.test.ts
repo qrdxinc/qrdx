@@ -137,9 +137,22 @@ describe("what the model is told", () => {
     );
   });
 
-  it("lets the description make the mix, and says the examples are only a shape", () => {
+  it("lets the description make the mix and the first look, and says the examples are only a shape", () => {
     expect(SCENE_SYSTEM).toContain("The description makes the mix.");
-    expect(SCENE_SYSTEM).toContain("never copy their parts or weights");
+    expect(SCENE_SYSTEM).toContain(
+      "Lead each side with a part the description names or implies, never with one it rules out",
+    );
+    expect(SCENE_SYSTEM).toContain(
+      "give it the look whose colours fit this description best rather than the ground's first look",
+    );
+    expect(SCENE_SYSTEM).toContain("never copy their parts, weights or looks");
+  });
+
+  it("sends snow, indoor places and sports grounds to can't build", () => {
+    expect(SCENE_SYSTEM).toContain("(a snowy cabin or a ski slope is snow)");
+    expect(SCENE_SYSTEM).toContain(
+      "indoor places (any hall, shop, café, restaurant or room); sports grounds and stadiums;",
+    );
   });
 });
 
