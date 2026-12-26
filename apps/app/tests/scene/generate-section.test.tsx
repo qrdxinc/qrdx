@@ -267,6 +267,9 @@ describe("the Generate section's states", () => {
     const sample = preview.querySelector("textarea") as HTMLTextAreaElement;
     expect(sample.disabled).toBe(true);
     expect(sample.value).toBe(en.qrScenes.generate.examples.a);
+    // No Generate button in the picture: faded behind the copy, its blue
+    // showed through next to the gate's own button
+    expect(preview.querySelector("button[type=submit]")).toBeNull();
     expect(container.querySelector("[data-figure='Prompt']")).not.toBeNull();
   });
 
