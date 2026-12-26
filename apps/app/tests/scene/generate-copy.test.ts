@@ -7,21 +7,11 @@ import { describe, expect, it } from "vitest";
 import { GROUND_IDS } from "@/components/scene/generated/world-vocab";
 import { screenScenePrompt } from "@/lib/scenes/content-screen";
 import en from "@/messages/en.json";
+import { GROUND_NAMES } from "./generate-kinds";
 
 const copy = en.qrScenes.generate;
 
-/** How the line names each ground; a new ground fails here until it's named. */
-const NAMED: Record<(typeof GROUND_IDS)[number], string> = {
-  dish: "a pizza",
-  cake: "a cake",
-  tray: "a tray of chai",
-  square: "a town square",
-  garden: "a walled flower garden",
-  terraces: "a hill village",
-  headland: "a seaside headland",
-  park: "a city park",
-  site: "a rocket launch",
-};
+const NAMED = GROUND_NAMES;
 
 const examples = Object.values(copy.examples);
 

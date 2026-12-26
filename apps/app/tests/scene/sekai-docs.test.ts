@@ -6,8 +6,16 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { RELEASED_SCENES } from "@/components/scene/catalog";
+import { LIGHT_IDS, RELEASED_SCENES } from "@/components/scene/catalog";
+import {
+  CENTRE_IDS,
+  CENTRES,
+  type CentreId,
+  GROUND_IDS,
+  type GroundId,
+} from "@/components/scene/generated/world-vocab";
 import en from "@/messages/en.json";
+import { GROUND_NAMES } from "./generate-kinds";
 
 const page = readFileSync(
   path.join(
@@ -43,6 +51,33 @@ describe("the 3D scenes docs page", () => {
     }
     // No typed allowance: the numbers are only ever tokens.
     expect(generate).not.toMatch(/\b\d+ (?:generated )?scenes a month/);
+  });
+
+  it("says what Generate builds: every ground, its landmarks, the lights, and the honest can't-build", () => {
+    const builds = generate.slice(generate.indexOf("### What it builds"));
+    expect(builds.length).toBeGreaterThan(0);
+    const grounds = GROUND_IDS.map((g) => GROUND_NAMES[g]);
+    expect(builds).toContain(
+      `${grounds.slice(0, -1).join(", ")} or ${grounds.at(-1)}.`,
+    );
+    // Each landmark, on its own ground (the launch site always has its rocket)
+    const landmarks: Record<CentreId, [GroundId, string]> = {
+      lighthouse: ["headland", "headland can have its lighthouse"],
+      windmill: ["terraces", "hill village its windmill"],
+      glasshouse: ["park", "park its glasshouse"],
+      rocket: ["site", "launch site always has its rocket"],
+    };
+    for (const id of CENTRE_IDS) {
+      const [ground, line] = landmarks[id];
+      expect(CENTRES[id].ground).toBe(ground);
+      expect(builds).toContain(line);
+    }
+    const lights = LIGHT_IDS.map((l) => en.qrScenes.editor.lights[l]);
+    expect(builds).toContain(
+      `(${lights.slice(0, -1).join(", ").toLowerCase()} and ${lights.at(-1)?.toLowerCase()})`,
+    );
+    expect(builds).toMatch(/can't draw that yet[^.]*\. Nothing is used/);
+    expect(generate).toContain("refused or that it can't build yet");
   });
 
   it("is in the docs sidebar under Features", () => {
