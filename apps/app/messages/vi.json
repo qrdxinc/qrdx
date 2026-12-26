@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Tạo một cảnh",
       "label": "Mô tả cảnh của bạn",
-      "placeholder": "Ví dụ: một cây phong mùa thu",
+      "placeholder": "Ví dụ: một bến cảng đánh cá có ngọn hải đăng",
       "examples": {
-        "a": "Một cây thông phủ tuyết với những quả cầu đỏ",
-        "b": "Một chiếc bánh sinh nhật dâu tây ba tầng",
-        "c": "Một chiếc pizza margherita vừa ra lò"
+        "a": "Một bến cảng đánh cá có ngọn hải đăng",
+        "b": "Một chiếc bánh Black Forest",
+        "c": "Một công viên có cây phượng tím, nhà hòa nhạc ngoài trời và xe bán dừa"
       },
       "submit": "Tạo",
       "generating": "Đang dựng cảnh của bạn…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "Chúng tôi không thể dựng cảnh này. Cảnh không thể có nhân vật hay nơi thờ tự tôn giáo, cờ, logo hay tên thương hiệu, chữ, người thật, bản đồ hoặc đầu lâu. Hạn mức của bạn không bị trừ.",
-        "cantDraw": "Hiện chúng tôi chưa vẽ được cảnh này. Hãy thử cây, cây thông, bánh ngọt, pizza hoặc bánh nướng, luống hoa, hàng rào cây hoặc ruộng bí ngô. Hạn mức của bạn không bị trừ.",
+        "cantDraw": "Chúng tôi chưa thể vẽ được nội dung này. Bạn thử một chiếc pizza, một chiếc bánh, một khay trà chai, một quảng trường thị trấn, một khu vườn hoa có tường bao, một ngôi làng trên đồi, một mũi đất ven biển, một công viên thành phố hoặc một vụ phóng tên lửa nhé. Hạn mức của bạn chưa bị trừ.",
         "notScannable": "Kết quả chưa đạt nên chúng tôi không giữ lại. Hạn mức của bạn không bị trừ. Hãy thử lại hoặc mô tả theo cách khác.",
         "failed": "Kết quả chưa đạt nên chúng tôi không giữ lại. Hạn mức của bạn không bị trừ. Hãy thử lại hoặc mô tả theo cách khác.",
         "timeout": "Quá trình mất quá nhiều thời gian nên chúng tôi không giữ lại. Hạn mức của bạn không bị trừ. Hãy thử lại hoặc mô tả theo cách khác.",

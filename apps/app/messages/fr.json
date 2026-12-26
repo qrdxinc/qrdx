@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Générer une scène",
       "label": "Décrivez votre scène",
-      "placeholder": "Par exemple : un érable en automne",
+      "placeholder": "Par exemple : un port de pêche avec un phare",
       "examples": {
-        "a": "Un sapin enneigé avec des boules rouges",
-        "b": "Un gâteau d’anniversaire à la fraise à trois étages",
-        "c": "Une pizza margherita à la sortie du four"
+        "a": "Un port de pêche avec un phare",
+        "b": "Un gâteau forêt-noire",
+        "c": "Un parc avec des jacarandas, un kiosque à musique et des chariots de noix de coco"
       },
       "submit": "Générer",
       "generating": "Création de votre scène…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "Nous ne pouvons pas créer cela. Les scènes ne peuvent pas montrer de figures religieuses ni de lieux de culte, de drapeaux, de logos ou de noms de marque, de texte, de personnes réelles, de cartes ou de crânes. Rien n’a été décompté de votre quota.",
-        "cantDraw": "Nous ne savons pas encore dessiner cela. Essayez un arbre, un sapin, un gâteau, une pizza ou une tarte, un parterre de fleurs, des haies ou un champ de citrouilles. Rien n’a été décompté de votre quota.",
+        "cantDraw": "Nous ne savons pas encore dessiner cela. Essayez une pizza, un gâteau, un plateau de chai, une place de ville, un jardin fleuri clos de murs, un village perché, un promontoire en bord de mer, un parc urbain ou un lancement de fusée. Rien n’a été décompté de votre quota.",
         "notScannable": "Le résultat n’était pas satisfaisant, il n’a donc pas été conservé. Rien n’a été décompté de votre quota. Réessayez ou décrivez-le autrement.",
         "failed": "Le résultat n’était pas satisfaisant, il n’a donc pas été conservé. Rien n’a été décompté de votre quota. Réessayez ou décrivez-le autrement.",
         "timeout": "Cela a pris trop de temps, il n’a donc pas été conservé. Rien n’a été décompté de votre quota. Réessayez ou décrivez-le autrement.",

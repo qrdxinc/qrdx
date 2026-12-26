@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Jana adegan",
       "label": "Huraikan adegan anda",
-      "placeholder": "Contohnya: pokok maple pada musim luruh",
+      "placeholder": "Contohnya: pelabuhan nelayan dengan rumah api",
       "examples": {
-        "a": "Pokok fir bersalji dengan bebola hiasan merah",
-        "b": "Kek hari jadi strawberi tiga tingkat",
-        "c": "Piza margherita baru keluar dari ketuhar"
+        "a": "Pelabuhan nelayan dengan rumah api",
+        "b": "Kek Black Forest",
+        "c": "Taman dengan pokok jacaranda, pentas muzik dan kereta sorong kelapa"
       },
       "submit": "Jana",
       "generating": "Membina babak anda…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "Kami tidak dapat membina itu. Babak tidak boleh memaparkan tokoh agama atau tempat ibadat, bendera, logo atau nama jenama, teks, orang sebenar, peta atau tengkorak. Tiada apa-apa digunakan daripada kuota anda.",
-        "cantDraw": "Kami belum dapat melukis itu. Cuba pokok, pokok fir, kek, piza atau pai, batas bunga, pagar tanaman atau kebun labu. Tiada apa-apa digunakan daripada kuota anda.",
+        "cantDraw": "Kami belum dapat melukis itu. Cuba pizza, kek, dulang teh chai, dataran bandar, taman bunga berdinding, perkampungan di bukit, tanjung tepi laut, taman bandar atau pelancaran roket. Tiada apa-apa yang digunakan daripada kuota anda.",
         "notScannable": "Hasilnya kurang menjadi, jadi ia tidak disimpan. Tiada apa-apa digunakan daripada kuota anda. Cuba lagi atau terangkannya dengan cara lain.",
         "failed": "Hasilnya kurang menjadi, jadi ia tidak disimpan. Tiada apa-apa digunakan daripada kuota anda. Cuba lagi atau terangkannya dengan cara lain.",
         "timeout": "Ia mengambil masa terlalu lama, jadi ia tidak disimpan. Tiada apa-apa digunakan daripada kuota anda. Cuba lagi atau terangkannya dengan cara lain.",

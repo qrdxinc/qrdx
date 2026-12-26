@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Buat adegan",
       "label": "Deskripsikan adegan Anda",
-      "placeholder": "Misalnya: pohon maple di musim gugur",
+      "placeholder": "Contoh: pelabuhan nelayan dengan mercusuar",
       "examples": {
-        "a": "Pohon cemara bersalju dengan bola hias merah",
-        "b": "Kue ulang tahun stroberi tiga tingkat",
-        "c": "Pizza margherita yang baru keluar dari oven"
+        "a": "Pelabuhan nelayan dengan mercusuar",
+        "b": "Kue Black Forest",
+        "c": "Taman dengan pohon jacaranda, panggung musik, dan gerobak kelapa"
       },
       "submit": "Buat",
       "generating": "Membuat adegan Anda…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "Kami tidak dapat membuatnya. Adegan tidak boleh menampilkan tokoh agama atau tempat ibadah, bendera, logo atau nama merek, teks, orang sungguhan, peta, atau tengkorak. Jatah Anda tidak terpakai sama sekali.",
-        "cantDraw": "Kami belum bisa menggambarnya. Coba pohon, cemara, kue, pizza atau pai, petak bunga, pagar tanaman, atau kebun labu. Jatah Anda tidak terpakai sama sekali.",
+        "cantDraw": "Kami belum bisa menggambar itu. Coba pizza, kue, nampan berisi chai, alun-alun kota, taman bunga berdinding, desa di perbukitan, tanjung tepi laut, taman kota, atau peluncuran roket. Tidak ada kuota Anda yang terpakai.",
         "notScannable": "Hasilnya kurang tepat, jadi tidak disimpan. Jatah Anda tidak terpakai sama sekali. Coba lagi atau deskripsikan dengan cara lain.",
         "failed": "Hasilnya kurang tepat, jadi tidak disimpan. Jatah Anda tidak terpakai sama sekali. Coba lagi atau deskripsikan dengan cara lain.",
         "timeout": "Prosesnya terlalu lama, jadi tidak disimpan. Jatah Anda tidak terpakai sama sekali. Coba lagi atau deskripsikan dengan cara lain.",

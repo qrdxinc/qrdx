@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Sahne oluştur",
       "label": "Sahnenizi tarif edin",
-      "placeholder": "Örneğin: sonbaharda bir akçaağaç",
+      "placeholder": "Örneğin: fenerli bir balıkçı limanı",
       "examples": {
-        "a": "Kırmızı süslerle donatılmış, karla kaplı bir ladin ağacı",
-        "b": "Üç katlı çilekli doğum günü pastası",
-        "c": "Fırından yeni çıkmış bir margherita pizza"
+        "a": "Fenerli bir balıkçı limanı",
+        "b": "Bir Kara Orman pastası",
+        "c": "Jakaranda ağaçları, bir müzik kiosku ve hindistan cevizi arabaları olan bir park"
       },
       "submit": "Oluştur",
       "generating": "Sahneniz hazırlanıyor…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "Bunu oluşturamıyoruz. Sahnelerde dinî figürler veya ibadet yerleri, bayraklar, logolar veya marka adları, metin, gerçek kişiler, haritalar ya da kuru kafalar gösterilemez. Hakkınızdan hiçbir şey düşülmedi.",
-        "cantDraw": "Bunu henüz çizemiyoruz. Bir ağaç, ladin, pasta, pizza veya turta, çiçek tarhı, çit ya da balkabağı tarlası deneyin. Hakkınızdan hiçbir şey düşülmedi.",
+        "cantDraw": "Bunu henüz çizemiyoruz. Bir pizza, bir pasta, bir tepsi çay, bir kasaba meydanı, surlarla çevrili bir çiçek bahçesi, bir tepe köyü, deniz kenarında bir burun, bir şehir parkı veya bir roket fırlatma deneyin. Hakkınızdan hiçbir şey düşülmedi.",
         "notScannable": "Sonuç istediğimiz gibi çıkmadı, bu yüzden kaydedilmedi. Hakkınızdan hiçbir şey düşülmedi. Tekrar deneyin veya başka bir şekilde tarif edin.",
         "failed": "Sonuç istediğimiz gibi çıkmadı, bu yüzden kaydedilmedi. Hakkınızdan hiçbir şey düşülmedi. Tekrar deneyin veya başka bir şekilde tarif edin.",
         "timeout": "Çok uzun sürdü, bu yüzden kaydedilmedi. Hakkınızdan hiçbir şey düşülmedi. Tekrar deneyin veya başka bir şekilde tarif edin.",

@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Genera una scena",
       "label": "Descrivi la tua scena",
-      "placeholder": "Ad esempio: un acero in autunno",
+      "placeholder": "Per esempio: un porto di pescatori con un faro",
       "examples": {
-        "a": "Un abete innevato con palline rosse",
-        "b": "Una torta di compleanno alla fragola a tre piani",
-        "c": "Una pizza margherita appena sfornata"
+        "a": "Un porto di pescatori con un faro",
+        "b": "Una torta Foresta Nera",
+        "c": "Un parco con jacaranda, un palco per la banda e carretti del cocco"
       },
       "submit": "Genera",
       "generating": "Sto creando la tua scena…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "Non possiamo crearla. Le scene non possono mostrare figure religiose o luoghi di culto, bandiere, loghi o marchi, testo, persone reali, mappe o teschi. Non è stato scalato nulla dal tuo limite.",
-        "cantDraw": "Non sappiamo ancora disegnarlo. Prova un albero, un abete, una torta, una pizza o una crostata, un’aiuola, delle siepi o un campo di zucche. Non è stato scalato nulla dal tuo limite.",
+        "cantDraw": "Per ora non siamo in grado di disegnarlo. Prova con una pizza, una torta, un vassoio di chai, una piazza cittadina, un giardino fiorito circondato da mura, un borgo collinare, un promontorio sul mare, un parco cittadino o il lancio di un razzo. Non è stato scalato nulla dal tuo limite.",
         "notScannable": "Non è venuta bene, quindi non è stata conservata. Non è stato scalato nulla dal tuo limite. Riprova o descrivila in un altro modo.",
         "failed": "Non è venuta bene, quindi non è stata conservata. Non è stato scalato nulla dal tuo limite. Riprova o descrivila in un altro modo.",
         "timeout": "Ci ha messo troppo, quindi non è stata conservata. Non è stato scalato nulla dal tuo limite. Riprova o descrivila in un altro modo.",

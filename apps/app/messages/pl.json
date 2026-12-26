@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Wygeneruj scenę",
       "label": "Opisz swoją scenę",
-      "placeholder": "Na przykład: klon jesienią",
+      "placeholder": "Na przykład: port rybacki z latarnią morską",
       "examples": {
-        "a": "Zaśnieżona jodła z czerwonymi bombkami",
-        "b": "Truskawkowy tort urodzinowy na trzech piętrach",
-        "c": "Pizza margherita prosto z pieca"
+        "a": "Port rybacki z latarnią morską",
+        "b": "Tort szwarcwaldzki",
+        "c": "Park z drzewami jakarandy, muszlą koncertową i wózkami z kokosami"
       },
       "submit": "Generuj",
       "generating": "Budujemy Twoją scenę…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "Nie możemy tego zbudować. Sceny nie mogą przedstawiać postaci religijnych ani miejsc kultu, flag, logo ani nazw marek, tekstu, prawdziwych osób, map ani czaszek. Nic nie zostało odliczone z Twojego limitu.",
-        "cantDraw": "Tego jeszcze nie umiemy narysować. Spróbuj drzewa, jodły, ciasta, pizzy lub placka, rabaty kwiatowej, żywopłotów albo dyniowego pola. Nic nie zostało odliczone z Twojego limitu.",
+        "cantDraw": "Tego jeszcze nie umiemy narysować. Spróbuj pizzy, ciasta, tacki z chai, rynku miejskiego, ogrodu kwiatowego otoczonego murem, wioski na wzgórzu, przylądka nad morzem, parku miejskiego albo startu rakiety. Nic nie zostało odliczone z Twojego limitu.",
         "notScannable": "Ta scena nie wyszła tak, jak trzeba, więc jej nie zachowano. Nic nie zostało odliczone z Twojego limitu. Spróbuj ponownie lub opisz ją inaczej.",
         "failed": "Ta scena nie wyszła tak, jak trzeba, więc jej nie zachowano. Nic nie zostało odliczone z Twojego limitu. Spróbuj ponownie lub opisz ją inaczej.",
         "timeout": "To trwało zbyt długo, więc scenę odrzucono. Nic nie zostało odliczone z Twojego limitu. Spróbuj ponownie lub opisz ją inaczej.",
