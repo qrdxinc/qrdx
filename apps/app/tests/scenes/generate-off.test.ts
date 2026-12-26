@@ -1,16 +1,15 @@
-// Generate (a 3D scene from a description) is off in this release:
-// SCENE_GENERATE_RELEASED in packages/availability/releases.ts. These tests
-// run with the real switch, so they fail the day it's turned on, on purpose:
-// turning it on is a deliberate change, made after the generated_scene SQL
-// is applied to the live database. They hold that, while it's off:
+// Generate (a 3D scene from a description) switched back off: the rollback,
+// SCENE_GENERATE_RELEASED = false in packages/availability/releases.ts.
+// Generate is released, so these tests force the switch off (vi.mock below)
+// and hold that turning it off still closes everything, while it's off:
 // - no deployment offers it, whatever its variables say;
 // - every route under app/api/scenes answers 404 before it reads the
 //   session, the body, the rate limits, the database or the model;
 // - a share link to a generated scene (?gen=…) opens a built-in scene, and
 //   the page asks the server nothing about one;
 // - the account export doesn't read generated scenes.
-// Generate's own tests force the switch on (vi.mock of
-// @repo/availability/releases) and test the feature itself.
+// tests/scenes/generate-on.test.ts holds the real switch, on; Generate's own
+// tests force it on and test the feature itself.
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -27,6 +26,10 @@ const touched = vi.hoisted(() => {
   };
 });
 
+// The rollback: the switch off, whatever the code ships with
+vi.mock("@repo/availability/releases", () => ({
+  SCENE_GENERATE_RELEASED: false,
+}));
 vi.mock(
   "drizzle-orm",
   async () => (await import("../support/fake-db")).drizzle,
@@ -131,7 +134,7 @@ afterEach(() => {
 });
 
 describe("the switch", () => {
-  it("is off, in one place", () => {
+  it("is off here, in one place the rules read too", () => {
     expect(SCENE_GENERATE_RELEASED).toBe(false);
     expect(availability.SCENE_GENERATE_RELEASED).toBe(false);
   });

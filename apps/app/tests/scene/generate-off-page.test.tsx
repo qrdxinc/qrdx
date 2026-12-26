@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-// The scenes page as this release ships it (components/scene/qr-scenes-tool.tsx
-// with the copy the page sends, components/scene/page-messages.ts): Generate
-// is off in code (SCENE_GENERATE_RELEASED, packages/availability/releases.ts),
+// The scenes page with Generate switched back off, the rollback
+// (components/scene/qr-scenes-tool.tsx with the copy the page sends,
+// components/scene/page-messages.ts): the release switch forced off
+// (SCENE_GENERATE_RELEASED, packages/availability/releases.ts; it ships on),
 // so the page asks the server nothing about it, names it nowhere, and the
 // picker holds only the released scenes (catalog.ts RELEASED_SCENES). A
 // link to a hidden scene or to a generated one opens the default scene, with
@@ -15,6 +16,9 @@ import { isReleasedScene, RELEASED_SCENES } from "@/components/scene/catalog";
 import { SCENES_PAGE_MESSAGES } from "@/components/scene/page-messages";
 import en from "@/messages/en.json";
 
+vi.mock("@repo/availability/releases", () => ({
+  SCENE_GENERATE_RELEASED: false,
+}));
 vi.mock(
   "@repo/design-system/lib/clean-fonts",
   () => import("../support/clean-fonts"),

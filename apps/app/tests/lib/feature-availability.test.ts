@@ -36,8 +36,9 @@ import {
 import { toAvailabilityView } from "@/lib/integration-availability-view";
 
 // The rules as built, with Generate's release switch on (packages/
-// availability/releases.ts SCENE_GENERATE_RELEASED; off in this release,
-// which tests/scenes/generate-off.test.ts holds)
+// availability/releases.ts SCENE_GENERATE_RELEASED, on since its release),
+// forced so these tests hold either way; tests/scenes/generate-off.test.ts
+// holds it off
 vi.mock("@repo/availability/releases", () => ({
   SCENE_GENERATE_RELEASED: true,
 }));
