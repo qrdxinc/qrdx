@@ -105,8 +105,8 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     setting: "town",
     label: "a paved town square, an old town all round it at dusk",
     looks: ["kumkum", "peacock", "marigold"],
-    eye: "yew-room",
-    eyeAlone: "yew-room",
+    eye: "haveli-court",
+    eyeAlone: "haveli-court",
     festive: true,
   },
   garden: {
@@ -443,6 +443,7 @@ export const EYE_IDS = [
   "pepperoni-heap",
   "berry-heap",
   "tea-tray",
+  "haveli-court",
   "yew-room",
   "stone-yard",
   "granite-yard",
@@ -493,11 +494,19 @@ export const EYES: Record<EyeId, EyeVocab> = {
     alone: ["tray"],
     label: "a small iron tray with tea leaves heaped in its well",
   },
+  "haveli-court": {
+    id: "haveli-court",
+    home: "square",
+    grounds: ["square"],
+    alone: ["square"],
+    label:
+      "a haveli's walls of lit windows round a courtyard with a rangoli, an old neem tree in the middle",
+  },
   "yew-room": {
     id: "yew-room",
     home: "garden",
-    grounds: ["garden", "square"],
-    alone: ["garden", "park", "terraces", "square"],
+    grounds: ["garden"],
+    alone: ["garden", "park", "terraces"],
     label: "a clipped yew hedge round a gravel court, a topiary in the middle",
   },
   "stone-yard": {

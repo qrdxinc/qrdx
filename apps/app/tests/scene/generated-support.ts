@@ -99,7 +99,7 @@ export const HAND_ANSWERS: readonly (readonly [
         { part: "sweets", weight: 1 },
         { part: "market", weight: 1 },
       ],
-      eye: "yew-room",
+      eye: "haveli-court",
       centre: null,
       festive: true,
       palettes: [

@@ -28,6 +28,7 @@ import { rocketSite } from "../scenes/rocket-site";
 import type { SceneDefinition } from "../scenes/types";
 import * as V from "../scenes/village";
 import { valley } from "../scenes/village-valley";
+import { haveliCourt } from "./haveli-court";
 import { type CentreId, type EyeId, type GroundId, PARTS } from "./world-vocab";
 
 // What draws Generate's vocabulary (./world-vocab.ts): every id to the live
@@ -371,6 +372,7 @@ export const EYE_DRAWS: Record<EyeId, (k: Kit, eye: EyeSlot) => void> = {
   "pepperoni-heap": P.eyeFood,
   "berry-heap": C.eyeFood,
   "tea-tray": T.eyeTray,
+  "haveli-court": haveliCourt,
   "yew-room": F.gardenRoom,
   "stone-yard": V.gardenEye,
   "granite-yard": L.yardEye,

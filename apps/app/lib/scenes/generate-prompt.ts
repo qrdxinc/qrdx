@@ -171,7 +171,7 @@ export const SCENE_EXAMPLES: readonly {
         { part: "stalls", weight: 2 },
         { part: "sweets", weight: 1 },
       ],
-      eye: "yew-room",
+      eye: "haveli-court",
       centre: null,
       festive: true,
       palettes: [
