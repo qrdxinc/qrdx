@@ -399,6 +399,13 @@ export const PARTS: readonly PartVocab[] = [
 ];
 
 export const PART_IDS = PARTS.map((p) => p.id) as [string, ...string[]];
+/** The parts for the code's dark modules, and those for its light ones: the model's two lists */
+export const DARK_PART_IDS = PARTS.filter((p) => p.side === "dark").map(
+  (p) => p.id,
+) as [string, ...string[]];
+export const LIGHT_PART_IDS = PARTS.filter((p) => p.side === "light").map(
+  (p) => p.id,
+) as [string, ...string[]];
 const PARTS_BY_ID = new Map(PARTS.map((p) => [p.id, p]));
 
 export function partVocab(id: string): PartVocab | undefined {

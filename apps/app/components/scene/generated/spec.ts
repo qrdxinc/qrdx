@@ -2,10 +2,12 @@ import { z } from "zod";
 import {
   CENTRE_IDS,
   CENTRES,
+  DARK_PART_IDS,
   EYE_IDS,
   eyeFits,
   GROUND_IDS,
   GROUNDS,
+  LIGHT_PART_IDS,
   LOOK_IDS,
   PART_IDS,
   partFits,
@@ -211,15 +213,19 @@ export const sceneSpecSchema = sceneSpecShape.superRefine((spec, ctx) => {
 // The choices without `version`, `kind`, `setting` (the ground's), the
 // swatches and `safety`, numbers without bounds (structured output reads
 // bounds poorly; the sanitiser clamps them and drops what doesn't fit),
-// plus the refusal.
+// plus the refusal. Each part list holds only its own side's parts: one
+// list of all 120 in both arrays was more branching than the model's
+// structured output serves (the gateway refused the schema, 26 Dec).
 export const sceneSpecModelSchema = z.object({
   refused: z.boolean(),
   refusal: z.enum(SPEC_REFUSALS).nullable(),
   name: z.string(),
   line: z.string(),
   ground: z.enum(GROUND_IDS),
-  dark: z.array(z.object({ part: z.enum(PART_IDS), weight: z.number() })),
-  light: z.array(z.object({ part: z.enum(PART_IDS), weight: z.number() })),
+  dark: z.array(z.object({ part: z.enum(DARK_PART_IDS), weight: z.number() })),
+  light: z.array(
+    z.object({ part: z.enum(LIGHT_PART_IDS), weight: z.number() }),
+  ),
   eye: z.enum(EYE_IDS),
   centre: z.enum(CENTRE_IDS).nullable(),
   festive: z.boolean(),
