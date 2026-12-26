@@ -36,8 +36,9 @@ import {
   SCENE_LINK_MAX,
 } from "@/lib/scene-link";
 
-// Generate's release switch (packages/availability/releases.ts): off, as
-// this release ships it, except where a test reads a generated scene's link
+// Generate's release switch (packages/availability/releases.ts; it ships
+// on): forced off for the built-in scenes' links, so they hold either way,
+// and on where a test reads a generated scene's link
 const release = vi.hoisted(() => ({ generate: false }));
 vi.mock("@repo/availability/releases", () => ({
   get SCENE_GENERATE_RELEASED() {
