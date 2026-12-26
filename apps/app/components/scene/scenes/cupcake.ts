@@ -5,8 +5,7 @@ import { latheBody } from "./organic-solids";
 /**
  * A cupcake about 1 across at its top, standing on y = 0: a ridged paper
  * case, a swirl of icing and a berry. The organic cake's (before the cake
- * stood on a party table); Generate's `tiers` form still draws it
- * (generated/organic-pieces.ts, through cake.ts).
+ * stood on a party table).
  */
 export function cupcake(
   size: number,

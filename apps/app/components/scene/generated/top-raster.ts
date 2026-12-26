@@ -1,13 +1,13 @@
 import * as THREE from "three";
 import type { LightId } from "../catalog";
-import { getSceneMatrix } from "../matrix";
+import { getSceneMatrix, QUIET_ZONE } from "../matrix";
 import { partitionDark } from "../partition";
 import { createRandom, seedFrom } from "../random";
 import { QUIET } from "../scenes/tile";
 import type { SceneDefinition } from "../scenes/types";
 
 /**
- * A pixel scene's faced view drawn without a browser or a GPU, for the
+ * A scene's faced view drawn without a browser or a GPU, for the
  * server's scan check: the scene is built as the stage builds it (same seed,
  * same blocks), turned to face you, and every mesh's triangles are drawn
  * from straight above (the stage's faced camera is orthographic) with flat
@@ -90,7 +90,10 @@ export function rasterTopView(
   }: Pick<TopViewOptions, "width" | "supersample"> = {},
 ): TopViewPixels {
   const across = Math.round(width * supersample);
-  const half = size / 2 + QUIET;
+  // An island's quiet zone is the code's own (4 modules), a tile scene's 2,
+  // as the stage frames them (stage.ts `codePixels`)
+  const quiet = group.userData.island ? QUIET_ZONE : QUIET;
+  const half = size / 2 + quiet;
   const scale = across / (half * 2);
   const depth = new Float32Array(across * across).fill(-Infinity);
   // Linear colours; white where nothing is drawn
@@ -226,7 +229,7 @@ export function rasterTopView(
       data[out + 3] = 255;
     }
   }
-  return { data, height: width, modules: size, quiet: QUIET, width };
+  return { data, height: width, modules: size, quiet, width };
 }
 
 /** The faced view of `definition` for `link` in `colour`, built and drawn. */

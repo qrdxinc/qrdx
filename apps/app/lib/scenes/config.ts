@@ -56,7 +56,7 @@ export const SCENE_FALLBACK_PRICE = {
 } as const;
 
 /** The adapter that checks and draws generated scenes (generated_scene.kit). */
-export const SCENE_KIT = "organic";
+export const SCENE_KIT = "sekai";
 
 /** Your scenes: one page of the list. */
 export const SCENE_LIST_PAGE_SIZE = 24;

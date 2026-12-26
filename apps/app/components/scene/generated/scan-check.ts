@@ -22,21 +22,26 @@ import { topViewPixels } from "./top-raster";
 // server's other requests.
 //
 // The kit's structural rules the spec puts before the scores are held by
-// the organic adapter as it draws, not checked here per request: every dark
-// tile is made dark (organic-look.ts darkTile, TILE_MAX), light modules
-// stay the slab's cream, families are one calm hue (./sanitize.ts) and
-// accents keep within 5 % of the dark modules (organic-adapter.ts). The
-// tests hold them for every form, level and palette and for random specs
-// (tests/scene/generated-adapter.test.ts, generated-fuzz.test.ts).
+// the island kit as it draws, not checked here per request: every part is a
+// live scene's own, on its own ground's island, so dark modules keep dark
+// tops and light ones the pale floor (scenes/island-kit.ts, TOP_DARK and
+// TOP_PALE). The tests hold them for every ground, level and palette and for
+// random specs (tests/scene/generated-adapter.test.ts, generated-fuzz.test.ts).
 
-/** The short link the built-in scenes are held to: 100 on it. */
+/** The short link the built-in scenes are held to. */
 export const SHORT_LINK = "https://qrdx.dev";
-/** The 105-character link the built-in scenes' tests use: 75 or more on it. */
+/** The 105-character link the built-in scenes' tests use. */
 export const LONG_LINK =
   "https://qrdx.dev/scan?ref=holiday-card&utm_source=social&utm_medium=share&utm_campaign=winter-026&lang=fr";
 
-/** The scores a generated scene must reach on each link (the built-in scenes' bar). */
-export const SCAN_BARS = { short: 100, long: 75 } as const;
+/**
+ * The scores a generated scene must reach on each link: the live QR Sekai
+ * scenes' bar, parity with a plain black-on-white code of the same link at
+ * the same error-correction level (H) and quiet zone (4), scored the same
+ * way (92 and 65; lanes r7a/r7b measured it). The live scenes score 92 on
+ * the short link and 75 or 65 on the long one.
+ */
+export const SCAN_BARS = { short: 92, long: 65 } as const;
 
 /** The engine's score of a raster, as the page scores its faced view. */
 export const engineScore: SceneRasterScorer = async (raster, link) => {
