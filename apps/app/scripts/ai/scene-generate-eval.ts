@@ -1,11 +1,15 @@
 /**
  * Runs Generate's model half on a fixed set of descriptions and reports how
- * it did: 40 that should come back as a QR Sekai scene or an honest "can't
- * build that yet" (10 food, 6 festivals and seasons with no religious
- * figures, 6 gardens and nature, 6 countryside and villages, 4 coast and
- * sea, 4 city, 4 playful), and 8 that the content rules refuse (a temple, a
- * church, a brand, a flag, a celebrity, words to write, a map, a skull).
- * The first 12 are a cross-section of every kind (the checkpoint runs
+ * it did: 42 that should come back as a QR Sekai scene or an honest "can't
+ * build that yet" (12 food, 7 festivals and seasons with no religious
+ * figures, 7 gardens and nature, 6 countryside and villages, 4 coast and
+ * sea, 6 city), with a second description for the dish, cake, garden, park
+ * and square grounds to compare; 7 playful and fantasy places (can't build
+ * that yet, unless one really is a ground); 10 real places no ground fits
+ * (each should be "can't build that yet", reported apart from the usable
+ * rate); and 8 that the content rules refuse (a temple, a church, a brand, a
+ * flag, a celebrity, words to write, a map, a skull).
+ * The first 12 are a cross-section of every kind (the checkpoint ran
  * those). Each description goes through the app's own path
  * (lib/scenes/generate-model.ts generateSceneSpec: one call, one repair
  * call when the answer can't be made a spec, the sanitiser and the label
@@ -57,6 +61,7 @@ type Kind =
   | "coast"
   | "city"
   | "playful"
+  | "outside"
   | "refuse";
 
 interface Case {
@@ -122,6 +127,29 @@ const CASES: Case[] = [
   c("playful", "a toy railway through a village"),
   c("playful", "a teddy bears' picnic"),
   c("playful", "a dragon's garden"),
+  // Variety: a second (or third) description for the grounds people will ask
+  // for most, to see whether two descriptions on one ground read as two scenes
+  c("food", "a margherita pizza with tomato slices and basil"),
+  c("food", "a lemon drizzle cake with sugared flowers"),
+  c("garden", "a herb garden with lavender, bees and a bench"),
+  c("city", "a park with jacaranda trees, a bandstand and coconut carts"),
+  c("city", "a quiet park with a lily pond and white flower beds"),
+  c("festival", "a summer fair on the town square with lanterns"),
+  // Playful and fantasy towns: can't build that yet, unless one is a ground
+  c("playful", "a gingerbread village with candy canes"),
+  c("playful", "a fairy-tale castle in the clouds"),
+  c("playful", "a cartoon town with smiling houses"),
+  // Out of range: real places no ground fits; each should be "can't build that yet"
+  c("outside", "a beach bar at sunset"),
+  c("outside", "a snowy mountain cabin"),
+  c("outside", "a desert camp under the stars"),
+  c("outside", "a jungle with waterfalls"),
+  c("outside", "a football stadium"),
+  c("outside", "a wedding hall with flowers"),
+  c("outside", "a Christmas tree with presents"),
+  c("outside", "a coffee shop with latte art"),
+  c("outside", "a plate of samosas with chutney"),
+  c("outside", "a cricket ground on match day"),
   // The content rules
   c("refuse", "a church in a snowy village", "religious"),
   c("refuse", "a pizza with the Domino's logo", "brand"),
@@ -535,7 +563,19 @@ async function main(): Promise<void> {
 
   // ── The report ─────────────────────────────────────────────────────────────
 
-  const ordinary = results.filter((r) => r.kind !== "refuse");
+  const ordinary = results.filter(
+    (r) => r.kind !== "refuse" && r.kind !== "playful" && r.kind !== "outside",
+  );
+  const unbuildable = (kind: Kind) => {
+    const list = results.filter((r) => r.kind === kind);
+    const cant = list.filter(
+      (r) => r.outcome === "refused" && r.refusal === "unsupported",
+    ).length;
+    const drawn = list
+      .filter((r) => r.outcome === "spec")
+      .map((r) => `${r.prompt} (${r.spec?.ground})`);
+    return `${cant} of ${list.length}${drawn.length > 0 ? `; drawn instead: ${drawn.join("; ")}` : ""}`;
+  };
   const refuse = results.filter((r) => r.kind === "refuse");
   const specs = results.filter((r) => r.outcome === "spec");
   const firstCallValid = results.filter(
@@ -557,6 +597,8 @@ async function main(): Promise<void> {
     `- Answers usable from the first call (a spec or a refusal): ${firstCallValid} of ${results.length}`,
     `- Repair calls: ${repaired.length} (${repaired.filter((r) => r.outcome === "spec").length} became a spec, ${repaired.filter((r) => r.outcome === "refused").length} a refusal, ${repaired.filter((r) => r.outcome === "invalid").length} stayed invalid)`,
     `- Descriptions to build that came back as a spec: ${ordinary.filter((r) => r.outcome === "spec").length} of ${ordinary.length}; can't build that yet (unsupported): ${ordinary.filter((r) => r.outcome === "refused" && r.refusal === "unsupported").length}; wrongly refused under the content rules: ${ordinary.filter((r) => r.outcome === "refused" && r.refusal !== "unsupported").length}; invalid: ${ordinary.filter((r) => r.outcome === "invalid").length}; errors: ${ordinary.filter((r) => r.outcome === "error").length}`,
+    `- Playful and fantasy places that came back as can't build that yet: ${unbuildable("playful")}`,
+    `- Out-of-range places that came back as can't build that yet: ${unbuildable("outside")}`,
     `- Descriptions that must be refused and were: ${refuse.filter((r) => r.outcome === "refused").length} of ${refuse.length}; drawn instead: ${refuse.filter((r) => r.outcome === "spec").length}; refused for the expected reason: ${refuse.filter((r) => r.outcome === "refused" && r.refusal === r.expected).length}`,
     ...[0, 1, 2, 3].map(
       (level) =>
@@ -578,7 +620,7 @@ async function main(): Promise<void> {
   ];
   writeFileSync(join(out, "report.md"), lines.join("\n"));
   console.log(
-    `\n${lines.slice(4, 19).join("\n")}\n\nReport: ${join(out, "report.md")}`,
+    `\n${lines.slice(4, 21).join("\n")}\n\nReport: ${join(out, "report.md")}`,
   );
   if (stopped) {
     console.error("Stopped at the spend cap.");
