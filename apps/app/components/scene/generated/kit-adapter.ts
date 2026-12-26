@@ -42,8 +42,9 @@ import { worldScene } from "./world-adapter";
 //   stage's island turn): no `userData.onTurn`;
 // - stand on the ground, never in the sky (only the castle floats), with
 //   one landmark at most, in the middle, and plain eyes.
-// It may ignore the frame (`choice.frame` is "fine"); the page offers Day
-// only (catalog.ts `generatedChoice`), though the islands draw every light.
+// It may ignore the frame (`choice.frame` is "fine"); the page offers day,
+// golden and night (catalog.ts `generatedChoice`), and the server's scan
+// check holds each (./scan-bars.ts SCAN_LIGHTS).
 // lib/scenes/config.ts SCENE_KIT names the kit it draws with.
 
 /** Turns a generated scene's spec into a scene at a safety level. */

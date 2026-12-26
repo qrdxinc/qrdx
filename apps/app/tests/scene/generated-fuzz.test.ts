@@ -4,10 +4,15 @@
 // dressing anywhere) made strict by the sanitiser, each drawn by the world
 // adapter in Node. Every one, as specified and at the plainest, passes the
 // island kit's own picture checks (tests/scene/island.test.ts) on both
-// links in every palette, with no colour missing; and at level 3, the
-// plainest picture the server's scan check can fall back to, every one
-// reaches the bars on both links in every palette (the engine's own score,
-// as the server scores it), or a scene could be kept that nobody can scan.
+// links in every palette and light, with no colour missing; and at level 3,
+// the plainest picture the server's scan check can fall back to, every one
+// reaches the bars on both links in every palette and every light the page
+// offers (the engine's own score, as the server scores it), or a scene
+// could be kept that nobody can scan.
+//
+// The normal suite draws a fixed 9 of the stream's specs, the first on each
+// ground, to stay near 2 minutes. The full run draws all 36:
+//   QRDX_SCENE_FUZZ=full bun x vitest run tests/scene/generated-fuzz.test.ts
 import { beforeAll, describe, expect, it } from "vitest";
 import { generatedScene } from "@/components/scene/generated/adapter";
 import { sanitizeSceneSpec } from "@/components/scene/generated/sanitize";
@@ -15,13 +20,18 @@ import {
   engineScore,
   LONG_LINK,
   SCAN_BARS,
+  SCAN_LIGHTS,
   SHORT_LINK,
 } from "@/components/scene/generated/scan-check";
 import type {
   SceneSpec,
   SceneSpecModelOutput,
 } from "@/components/scene/generated/spec";
-import { topViewPixels } from "@/components/scene/generated/top-raster";
+import {
+  buildFacedScene,
+  faceAndColour,
+  rasterTopView,
+} from "@/components/scene/generated/top-raster";
 import {
   CENTRE_IDS,
   EYE_IDS,
@@ -44,9 +54,11 @@ beforeAll(() => {
   } as unknown as Document;
 });
 
-/** How many sanitised specs the run draws. */
+/** How many sanitised specs the stream makes. */
 const SPECS = 36;
-const BATCH = 6;
+/** All of them with QRDX_SCENE_FUZZ=full, else the first on each ground. */
+const FULL = process.env.QRDX_SCENE_FUZZ === "full";
+const BATCH = 3;
 
 type Random = () => number;
 const one = <T>(r: Random, list: readonly T[]): T =>
@@ -99,6 +111,12 @@ function sanitisedSpecs(): { seed: number; spec: SceneSpec }[] {
 }
 
 const ALL = sanitisedSpecs();
+const RUN = FULL
+  ? ALL
+  : GROUND_IDS.flatMap((ground) => {
+      const first = ALL.find(({ spec }) => spec.ground === ground);
+      return first ? [first] : [];
+    });
 
 describe("generated scenes from random answers", () => {
   it(`the sanitiser makes ${SPECS} random answers strict, on every ground`, () => {
@@ -111,9 +129,13 @@ describe("generated scenes from random answers", () => {
     }
   });
 
-  for (let from = 0; from < SPECS; from += BATCH) {
-    const batch = ALL.slice(from, from + BATCH);
-    it(`specs ${from + 1} to ${from + batch.length}: levels 0 and 3 pass the island kit's checks, and level 3 reaches the bars on both links in every palette`, async () => {
+  it(`draws ${FULL ? `all ${SPECS}` : "the first on each ground"}`, () => {
+    expect(RUN.length).toBe(FULL ? SPECS : GROUND_IDS.length);
+  });
+
+  for (let from = 0; from < RUN.length; from += BATCH) {
+    const batch = RUN.slice(from, from + BATCH);
+    it(`seeds ${batch.map(({ seed }) => seed).join(", ")}: levels 0 and 3 pass the island kit's checks, and level 3 reaches the bars on both links in every palette and light`, async () => {
       for (const { seed, spec } of batch) {
         const id = `Fuzz${String(seed).padStart(8, "0")}`;
         const palettes = spec.palettes.map((_, i) => `p${i}`);
@@ -136,7 +158,7 @@ describe("generated scenes from random answers", () => {
             });
             const where = `seed ${seed} (${spec.ground}) level ${safety} on the ${link.length}-character link`;
             expect(
-              islandProblems(group, dark, size, palettes, ["day", "night"]),
+              islandProblems(group, dark, size, palettes, [...SCAN_LIGHTS]),
               where,
             ).toEqual([]);
             const apply = group.userData.applyOptions as (options: {
@@ -148,14 +170,21 @@ describe("generated scenes from random answers", () => {
             }
             if (safety !== 3) continue;
             for (const colour of palettes) {
-              const score = await engineScore(
-                topViewPixels(definition, link, {
-                  colour,
-                  width: SCORE_CODE_WIDTH,
-                }),
-                link,
-              );
-              expect(score, `${where} ${colour}`).toBeGreaterThanOrEqual(bar);
+              // As the check draws them: one build a palette, relit
+              const faced = buildFacedScene(definition, link, { colour });
+              for (const light of SCAN_LIGHTS) {
+                faceAndColour(faced.group, colour, light);
+                const score = await engineScore(
+                  rasterTopView(faced.group, faced.size, {
+                    width: SCORE_CODE_WIDTH,
+                  }),
+                  link,
+                );
+                expect(
+                  score,
+                  `${where} ${colour} ${light}`,
+                ).toBeGreaterThanOrEqual(bar);
+              }
             }
           }
         }

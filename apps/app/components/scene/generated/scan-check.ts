@@ -6,7 +6,8 @@ import type {
   GeneratedSceneScores,
   SceneRasterScorer,
 } from "./check-types";
-import { topViewPixels } from "./top-raster";
+import { LONG_LINK, SCAN_BARS, SCAN_LIGHTS, SHORT_LINK } from "./scan-bars";
+import { buildFacedScene, faceAndColour, rasterTopView } from "./top-raster";
 
 // The server's scan check of a generated scene before it is kept (generate
 // spec, section 2, "How the scan score is guaranteed"; lib/scenes/
@@ -14,9 +15,11 @@ import { topViewPixels } from "./top-raster";
 // built through ./adapter.ts as the page builds it (id `gen:<id>`, the same
 // seed), turned to face you, drawn from above without a GPU
 // (./top-raster.ts) and scored by the engine on the two links the built-in
-// scenes are held to, for every palette: the short link first (palette 0,
-// then the others), then the long one. The first level where every score
-// reaches its bar is the scene's safety level. It stops at the first score
+// scenes are held to, for every palette in every light the page offers
+// (./scan-bars.ts): the short link first (palette 0, then the others), then
+// the long one; each palette is built once and recoloured for each light, as
+// the page changes lights without a rebuild. The first level where every
+// score reaches its bar is the scene's safety level. It stops at the first score
 // under its bar, between scores it checks the deadline and the request's
 // signal, and it gives the event loop a turn so one check doesn't hold the
 // server's other requests.
@@ -28,20 +31,12 @@ import { topViewPixels } from "./top-raster";
 // TOP_PALE). The tests hold them for every ground, level and palette and for
 // random specs (tests/scene/generated-adapter.test.ts, generated-fuzz.test.ts).
 
-/** The short link the built-in scenes are held to. */
-export const SHORT_LINK = "https://qrdx.dev";
-/** The 105-character link the built-in scenes' tests use. */
-export const LONG_LINK =
-  "https://qrdx.dev/scan?ref=holiday-card&utm_source=social&utm_medium=share&utm_campaign=winter-026&lang=fr";
-
-/**
- * The scores a generated scene must reach on each link: the live QR Sekai
- * scenes' bar, parity with a plain black-on-white code of the same link at
- * the same error-correction level (H) and quiet zone (4), scored the same
- * way (92 and 65; lanes r7a/r7b measured it). The live scenes score 92 on
- * the short link and 75 or 65 on the long one.
- */
-export const SCAN_BARS = { short: 92, long: 65 } as const;
+export {
+  LONG_LINK,
+  SCAN_BARS,
+  SCAN_LIGHTS,
+  SHORT_LINK,
+} from "./scan-bars";
 
 /** The engine's score of a raster, as the page scores its faced view. */
 export const engineScore: SceneRasterScorer = async (raster, link) => {
@@ -82,17 +77,23 @@ export const checkGeneratedScene: GeneratedSceneCheck = async (
       for (const colour of palettes) {
         signal?.throwIfAborted();
         if (Date.now() > deadlineMs) return timedOut;
-        const raster = topViewPixels(definition, link, {
-          colour,
-          width: SCORE_CODE_WIDTH,
-        });
-        const value = await score(raster, link);
-        list.push(value);
-        await yieldTurn();
-        if (value < bar) {
-          passed = false;
-          break;
+        const { group, size } = buildFacedScene(definition, link, { colour });
+        for (const light of SCAN_LIGHTS) {
+          signal?.throwIfAborted();
+          if (Date.now() > deadlineMs) return timedOut;
+          faceAndColour(group, colour, light);
+          const raster = rasterTopView(group, size, {
+            width: SCORE_CODE_WIDTH,
+          });
+          const value = await score(raster, link);
+          list.push(value);
+          await yieldTurn();
+          if (value < bar) {
+            passed = false;
+            break;
+          }
         }
+        if (!passed) break;
       }
       if (!passed) break;
     }

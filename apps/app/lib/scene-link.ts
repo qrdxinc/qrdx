@@ -124,6 +124,7 @@ export function encodeSceneQuery(choice: SceneChoice): string {
       gen: choice.gen,
       s: String(choice.safety ?? 0),
       colour: choice.colour,
+      light: choice.light,
       backdrop: choice.backdrop,
     });
     return `?${params.toString()}`;
@@ -143,7 +144,8 @@ export function encodeSceneQuery(choice: SceneChoice): string {
  * A combination from a query (with or without its `?`); unknown values fall
  * back to defaults. A `gen` that is a public id (12 base62 characters) names
  * a generated scene: `s` (0 to 3, else 0), `colour` (`p0` to `p2`, else
- * `p0`) and `backdrop` come with it and the built-in options are ignored. A
+ * `p0`), `light` (day, golden or night, else day) and `backdrop` come with
+ * it and the built-in options are ignored. A
  * `gen` that isn't one is ignored, and the rest reads as before; so is any
  * `gen` while Generate isn't released.
  */
@@ -157,6 +159,8 @@ export function decodeSceneQuery(search: string): SceneChoice {
       safety: s !== null && /^[0-3]$/.test(s) ? toSafetyLevel(Number(s)) : 0,
       // A palette that isn't p0 to p2 reads as p0 (generatedChoice)
       colour: params.get("colour") ?? undefined,
+      // A light that isn't one reads as day (generatedChoice)
+      light: params.get("light") ?? undefined,
       backdrop: (BACKDROP_IDS as readonly (string | null)[]).includes(backdrop)
         ? (backdrop as BackdropId)
         : undefined,

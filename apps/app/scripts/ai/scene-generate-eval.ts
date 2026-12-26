@@ -11,7 +11,7 @@
  * call when the answer can't be made a spec, the sanitiser and the label
  * screen); each spec is then drawn by the world adapter
  * (components/scene/generated/world-adapter.ts) and scored at every safety
- * level on both links in every palette, and walked through the server's
+ * level on both links in every palette and light, and walked through the server's
  * scan check (components/scene/generated/scan-check.ts).
  *
  * It writes, to --out: report.md (a table and the totals), results.json
@@ -222,9 +222,15 @@ async function main(): Promise<void> {
   const { generatedScene } = await import(
     "../../components/scene/generated/adapter"
   );
-  const { checkGeneratedScene, engineScore, LONG_LINK, SCAN_BARS, SHORT_LINK } =
-    await import("../../components/scene/generated/scan-check");
-  const { topViewPixels } = await import(
+  const {
+    checkGeneratedScene,
+    engineScore,
+    LONG_LINK,
+    SCAN_BARS,
+    SCAN_LIGHTS,
+    SHORT_LINK,
+  } = await import("../../components/scene/generated/scan-check");
+  const { buildFacedScene, faceAndColour, rasterTopView } = await import(
     "../../components/scene/generated/top-raster"
   );
   const { SCORE_CODE_WIDTH } = await import(
@@ -422,14 +428,19 @@ async function main(): Promise<void> {
       [SHORT_LINK, SCAN_BARS.short, scores.short],
       [LONG_LINK, SCAN_BARS.long, scores.long],
     ] as const) {
+      // Every palette in every light, as the server's check draws them
       for (const [i] of spec.palettes.entries()) {
-        const raster = topViewPixels(definition, link, {
-          colour: `p${i}`,
-          width: SCORE_CODE_WIDTH,
-        });
-        const score = await engineScore(raster, link);
-        list.push(score);
-        if (score < bar) scores.passed = false;
+        const colour = `p${i}`;
+        const { group, size } = buildFacedScene(definition, link, { colour });
+        for (const light of SCAN_LIGHTS) {
+          faceAndColour(group, colour, light);
+          const raster = rasterTopView(group, size, {
+            width: SCORE_CODE_WIDTH,
+          });
+          const score = await engineScore(raster, link);
+          list.push(score);
+          if (score < bar) scores.passed = false;
+        }
       }
     }
     return scores;
@@ -547,7 +558,7 @@ async function main(): Promise<void> {
     `- Descriptions that must be refused and were: ${refuse.filter((r) => r.outcome === "refused").length} of ${refuse.length}; drawn instead: ${refuse.filter((r) => r.outcome === "spec").length}; refused for the expected reason: ${refuse.filter((r) => r.outcome === "refused" && r.refusal === r.expected).length}`,
     ...[0, 1, 2, 3].map(
       (level) =>
-        `- Specs that pass at level ${level} (every palette, both links): ${specs.filter((r) => r.levels?.[level]?.passed).length} of ${specs.length}`,
+        `- Specs that pass at level ${level} (every palette and light, both links): ${specs.filter((r) => r.levels?.[level]?.passed).length} of ${specs.length}`,
     ),
     `- The server's scan check kept: ${specs.filter((r) => r.checked?.ok).length} of ${specs.length} (levels: ${[0, 1, 2, 3].map((l) => `${l}: ${specs.filter((r) => r.checked?.ok && r.checked.safety === l).length}`).join(", ")})`,
     `- Reasoning tokens per call: median ${median(results.flatMap((r) => r.reasoningTokens ?? []))}, most ${Math.max(0, ...results.flatMap((r) => r.reasoningTokens ?? []))} (${results.flatMap((r) => r.reasoningTokens ?? []).length} calls reported); output cap ${SCENE_MAX_OUTPUT_TOKENS}`,

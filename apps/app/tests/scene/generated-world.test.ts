@@ -12,7 +12,11 @@
 //   light, and has its colours in every one of the ground's palettes.
 import { beforeAll, describe, expect, it } from "vitest";
 import { generatedScene } from "@/components/scene/generated/adapter";
-import { LONG_LINK, SHORT_LINK } from "@/components/scene/generated/scan-check";
+import {
+  LONG_LINK,
+  SCAN_LIGHTS,
+  SHORT_LINK,
+} from "@/components/scene/generated/scan-check";
 import type { SceneSpec } from "@/components/scene/generated/spec";
 import {
   CENTRE_IDS,
@@ -130,7 +134,7 @@ describe("every eye, on every ground it may stand on", () => {
     it(`${eye} on the ${ground}${centre ? ` with the ${centre}` : ", alone"}: reads as an eye on both links`, () => {
       const spec = specOf(ground, { eye, centre });
       for (const link of [SHORT_LINK, LONG_LINK]) {
-        const { missing, problems } = check(spec, link, ["day"]);
+        const { missing, problems } = check(spec, link, SCAN_LIGHTS);
         expect(problems, `${link.length} chars`).toEqual([]);
         expect(missing, `${link.length} chars`).toBe(0);
       }
@@ -193,7 +197,7 @@ describe("every part, on every ground it may stand on", () => {
           eye: centre ? vocab.eye : (vocab.eyeAlone ?? vocab.eye),
           centre,
         });
-        const { missing, problems } = check(spec, SHORT_LINK, ["day", "night"]);
+        const { missing, problems } = check(spec, SHORT_LINK, SCAN_LIGHTS);
         const ids = [...chunk.dark, ...chunk.light].map((p) => p.id).join(", ");
         expect(problems, ids).toEqual([]);
         expect(missing, ids).toBe(0);
