@@ -953,7 +953,13 @@ namespace qrcodegen {
 
     // Returns a new array of bytes representing the given string encoded in UTF-8.
     private static toUtf8ByteArray(str: string): Array<byte> {
-      str = encodeURI(str);
+      // Modified: half a surrogate pair (an emoji cut in two) becomes U+FFFD, as
+      // TextEncoder writes it; encodeURI throws on one. Whole pairs match first.
+      str = encodeURI(
+        str.replace(/[\ud800-\udbff][\udc00-\udfff]|[\ud800-\udfff]/g, (pair) =>
+          pair.length === 2 ? pair : "\ufffd",
+        ),
+      );
       let result: Array<byte> = [];
       for (let i = 0; i < str.length; i++) {
         if (str.charAt(i) != "%") result.push(str.charCodeAt(i));
