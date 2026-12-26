@@ -80,6 +80,15 @@ describe("the 3D scenes docs page", () => {
     expect(generate).toContain("refused or that it can't build yet");
   });
 
+  it("is the page the AI Features page's Generate row names, QR Sekai", () => {
+    const legal = readFileSync(
+      path.join(import.meta.dirname, "../../content/legal/ai-features.mdx"),
+      "utf8",
+    );
+    expect(legal).toContain("| **3D scene Generate** (on the QR Sekai page) |");
+    expect(legal).not.toContain("3D QR scenes page");
+  });
+
   it("is in the docs sidebar under Features", () => {
     // The AI Features page's Generate text links here (/docs/features/3d-scenes).
     const meta = JSON.parse(
