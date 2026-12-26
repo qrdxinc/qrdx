@@ -1,6 +1,7 @@
 "use client";
 
 import { SCENE_GENERATE_RELEASED } from "@repo/availability/releases";
+import { useLocale } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SCENE_PROMPT_MAX, SCENE_PROMPT_MIN } from "@/lib/scenes/config";
 import type {
@@ -129,6 +130,9 @@ export function useGenerate({
   /** The page's local check and the cross-fade to the new scene; rejects when aborted */
   reveal: (scene: GeneratedSceneView, signal: AbortSignal) => Promise<void>;
 }): GenerateController {
+  // The page's language: the scene's labels are written in it (the route
+  // resolves it as the other actions do)
+  const locale = useLocale();
   const [allowance, setAllowance] = useState<SceneAllowanceResponse | null>(
     null,
   );
@@ -233,7 +237,7 @@ export function useGenerate({
           accept: "application/json",
           "content-type": "application/json",
         },
-        body: JSON.stringify({ prompt: prompt.trim() }),
+        body: JSON.stringify({ locale, prompt: prompt.trim() }),
         signal: controller.signal,
       });
       if (!response.ok) {
@@ -288,7 +292,7 @@ export function useGenerate({
     } finally {
       if (running.current === controller) running.current = null;
     }
-  }, [prompt, refresh]);
+  }, [locale, prompt, refresh]);
 
   const cancel = useCallback(() => {
     if (phase.kind === "generating") running.current?.abort();

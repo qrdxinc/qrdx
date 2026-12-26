@@ -4,6 +4,7 @@
 // GET /api/scenes/allowance and POST /api/scenes/generate through the
 // page's own controller (use-generate.ts), and the page's local check
 // (local-check.ts) with stand-in tools. No network, no AI, no WebGL.
+import type { Locale } from "@repo/i18n/config";
 import { NextIntlClientProvider } from "next-intl";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -147,11 +148,11 @@ const flush = async () => {
   }
 };
 
-async function show(next: SceneAllowanceResponse) {
+async function show(next: SceneAllowanceResponse, locale: Locale = "en") {
   server.allowance = next;
   act(() => {
     root.render(
-      <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+      <NextIntlClientProvider locale={locale} messages={en} timeZone="UTC">
         <Harness />
       </NextIntlClientProvider>,
     );
@@ -398,7 +399,10 @@ describe("a try", () => {
       return pending.promise;
     });
     await submit();
-    expect(server.posts[0]?.body).toEqual({ prompt: "A lantern on a pier" });
+    expect(server.posts[0]?.body).toEqual({
+      locale: "en",
+      prompt: "A lantern on a pier",
+    });
     expect(state()).toBe("generating");
     expect(box()?.readOnly).toBe(true);
     expect(text()).toContain("Building your scene…");
@@ -411,6 +415,17 @@ describe("a try", () => {
     expect(box()?.value).toBe("A lantern on a pier");
     expect(server.allowanceAsks).toBeGreaterThan(asked);
     expect(sounds).not.toContain("error");
+  });
+
+  it("sends the page's language, so the scene's labels are written in it", async () => {
+    await show(answer(), "fr");
+    await type("A lantern on a pier");
+    server.generate.push(async () => json({ code: "SCENE_NOT_DRAWABLE" }, 422));
+    await submit();
+    expect(server.posts[0]?.body).toEqual({
+      locale: "fr",
+      prompt: "A lantern on a pier",
+    });
   });
 
   it.each([
