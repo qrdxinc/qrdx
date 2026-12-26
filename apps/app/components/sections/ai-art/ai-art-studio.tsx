@@ -29,6 +29,7 @@ import { AIArtComingSoon } from "./ai-art-coming-soon";
 import { AIArtPresetGallery } from "./ai-art-preset-gallery";
 import { AIArtResultPanel } from "./ai-art-result";
 import {
+  artNearlyOut,
   createAIArtRunStore,
   lockedSeedFor,
   seedIsInvalid,
@@ -101,6 +102,8 @@ export function AIArtStudio({
   // The style preset the prompt came from, until the prompt is edited.
   const [preset, setPreset] = useState<AIArtPreset | null>(null);
   const presetId = preset?.id ?? null;
+  // The style the images on screen were painted in, for their playground link.
+  const [runStyle, setRunStyle] = useState<string | null>(null);
   const [look, setLook] = useState<ArtLookId | null>(null);
   const [negativePrompt, setNegativePrompt] = useState("");
   const [visibility, setVisibility] = useState<number>(
@@ -178,6 +181,7 @@ export function AIArtStudio({
       if (!written) return;
       request = { ...request, prompt: written };
     }
+    setRunStyle(presetId);
     await art.generate(request, seedsForRun(variations, lockedSeed), meta);
   };
 
@@ -517,11 +521,14 @@ export function AIArtStudio({
               }
             : undefined
         }
-        onRetryClearer={(variant) =>
-          art.retryClearer(currentRequest(), variant, meta)
-        }
+        credits={credits}
+        onRetryClearer={(variant) => {
+          setRunStyle(presetId);
+          art.retryClearer(currentRequest(), variant, meta);
+        }}
         pendingVariations={pendingVariations}
         result={result}
+        style={runStyle}
       />
     </div>
   );
@@ -587,7 +594,11 @@ function CreditsNote({
   const t = useTranslations("aiArt.aiArtStudio");
   const short =
     typeof credits?.remaining === "number" && credits.remaining < variations;
-  const { target, offer: upgrade, waiting } = useArtUpgrade(credits, short);
+  const {
+    target,
+    offer: upgrade,
+    waiting,
+  } = useArtUpgrade(credits, short || artNearlyOut(credits));
   // No images left this month: Generate waits, which is this plan's limit
   // gate (once per studio view while it lasts).
   const noneLeft = signedIn && credits?.remaining === 0;
@@ -645,6 +656,11 @@ function CreditsNote({
           </span>
         )}
       </p>
+      {upgrade && credits.plan === "free" && allowances.pro !== null && (
+        <p className="text-xs">
+          {t("proAllowance", { count: allowances.pro })}
+        </p>
+      )}
       {upgrade && (
         <CheckoutButtons
           plan={target}

@@ -93,11 +93,10 @@ import { emitSound } from "@/components/editor/sound";
 import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { SeeItOnButton } from "@/components/mockups/see-it-on";
-import { SignUpNudge, useSignUpNudge } from "@/components/sign-up-nudge";
+import { useSignUpNudge } from "@/components/sign-up-nudge";
 import { downloadLookProps } from "@/lib/analytics/download-look";
 import { guardExport } from "@/lib/brand-kit/export-guard";
 import { DEFAULT_QR_LOGO } from "@/lib/constants";
-import { FREE_DYNAMIC_CODES, FREE_HOSTED_PAGES } from "@/lib/free-plan-limits";
 import { editorMockupCode } from "@/lib/mockups/codes";
 import {
   fromMillimeters,
@@ -111,7 +110,7 @@ import {
   scanDistanceUnit,
 } from "@/lib/print-size";
 import { styleEngineOptions } from "@/lib/qr-design/engine-options";
-import { isNudgeCapped, isNudgeDismissed } from "@/lib/sign-up-nudges";
+import { isNudgeDismissed, nextDownloadIndex } from "@/lib/sign-up-nudges";
 import { useAuthStore } from "@/store/auth-store";
 import { useQREditorStore } from "@/store/editor-store";
 import { usePlaygroundFocusStore } from "@/store/playground-focus-store";
@@ -134,6 +133,7 @@ import {
   animationFilename,
 } from "./download-animation";
 import { useDownloadDialogStore } from "./download-dialog-store";
+import { type DownloadMade, DownloadNudge } from "./download-nudge";
 import { BULK_FROM_EDITOR_HREF } from "./more-menu";
 
 interface DownloadDialogProps {
@@ -302,27 +302,30 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
     if (!open) setDistanceDraft(null);
   }, [open]);
 
-  // Signed out, the first download of a visit keeps the dialog open for one
-  // line: make it dynamic (a URL) or save the design, with a free account.
-  // Waved off, or once it has shown in this tab, downloads close as before.
+  // Signed out, a download keeps the dialog open for one panel: make the code
+  // editable (a URL) or save the design, with a free account. While "Not now"
+  // holds, downloads close as before.
   const { data: session, isPending: sessionPending } = authClient.useSession();
-  const [justDownloaded, setJustDownloaded] = React.useState(false);
+  const [made, setMade] = React.useState<DownloadMade | null>(null);
   React.useEffect(() => {
-    if (!open) setJustDownloaded(false);
+    if (!open) setMade(null);
   }, [open]);
-  const nudge = useSignUpNudge("after_download", justDownloaded);
+  const nudge = useSignUpNudge("after_download", made !== null);
   const openAuthDialog = useAuthStore((state) => state.openAuthDialog);
   const contentType = useQREditorStore((state) => state.contentType);
   const pageDraft = useQREditorStore((state) => state.pageDraft);
   const canBeDynamic =
     dynamicBlockedReason(contentType, pageDraft) === null &&
     Boolean(value.trim());
-  const afterDownload = () => {
+  /** Says the file is saved, then offers what fits the visitor. */
+  const afterDownload = (message: string, format: string) => {
+    const index = nextDownloadIndex();
     const offerNudge =
-      !(sessionPending || session?.user) &&
-      !isNudgeDismissed("after_download") &&
-      !isNudgeCapped("after_download");
-    if (offerNudge) setJustDownloaded(true);
+      !(sessionPending || session?.user) && !isNudgeDismissed("after_download");
+    // On a phone the panel sits at the bottom, where toasts go.
+    const atTop = offerNudge && window.matchMedia("(max-width: 639px)").matches;
+    toast.success(message, atTop ? { position: "top-center" } : undefined);
+    if (offerNudge) setMade({ index, format });
     else onOpenChange(false);
     offerPostDownloadUpgrade();
   };
@@ -562,8 +565,7 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
         source: "playground",
         ...downloadedProps(),
       });
-      toast.success(t("downloadedFilename", { filename }));
-      afterDownload();
+      afterDownload(t("downloadedFilename", { filename }), format);
     } catch (error) {
       console.error("Error downloading QR code:", error);
       toast.error(
@@ -591,8 +593,10 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
         source: "playground",
         ...downloadedProps(),
       });
-      toast.success(t("downloadedFilename", { filename: animationName }));
-      afterDownload();
+      afterDownload(
+        t("downloadedFilename", { filename: animationName }),
+        animationFormat,
+      );
     } catch (error) {
       console.error("Error downloading animated QR code:", error);
       toast.error(
@@ -641,8 +645,10 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
         source: "playground",
         ...downloadedProps(),
       });
-      toast.success(t("downloadedPrintfilename", { printFilename }));
-      afterDownload();
+      afterDownload(
+        t("downloadedPrintfilename", { printFilename }),
+        `print-${printFormat}`,
+      );
     } catch (error) {
       console.error("Error creating print file:", error);
       toast.error(
@@ -679,8 +685,10 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
         source: "playground",
         ...downloadedProps(),
       });
-      toast.success(t("downloadedFilename", { filename: threeDName }));
-      afterDownload();
+      afterDownload(
+        t("downloadedFilename", { filename: threeDName }),
+        `3d-${threeDSettings.kind === "picture" ? threeDSettings.pictureFile : threeDSettings.printFile}`,
+      );
     } catch (error) {
       console.error("Error downloading the 3D file:", error);
       toast.error(
@@ -1278,27 +1286,14 @@ export function DownloadDialog({ open, onOpenChange }: DownloadDialogProps) {
                 </>
               )}
             </div>
-            {nudge.shown && (
-              <SignUpNudge
-                className="border-t px-6 py-3"
-                cta={canBeDynamic ? t("nudgeDynamicCta") : t("nudgeSaveCta")}
-                id="after_download"
+            {nudge.shown && made && (
+              <DownloadNudge
+                canBeDynamic={canBeDynamic}
+                contentType={contentType}
+                download={made}
                 onCta={startFromNudge}
                 onDismiss={nudge.dismiss}
-                prominent
-                reason="after_download"
-                stacked
-                text={
-                  canBeDynamic
-                    ? t("nudgeDynamic", {
-                        dynamic: FREE_DYNAMIC_CODES,
-                        pages: FREE_HOSTED_PAGES,
-                      })
-                    : t("nudgeSave", {
-                        dynamic: FREE_DYNAMIC_CODES,
-                        pages: FREE_HOSTED_PAGES,
-                      })
-                }
+                qr={printProps}
               />
             )}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t px-6 py-3">

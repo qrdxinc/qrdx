@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} theo năm",
       "winter30Badge": "{code} · Giảm {percent, number}% chu kỳ đầu tiên",
       "winter30Note": "Chỉ áp dụng cho chu kỳ thanh toán đầu tiên, đến hết ngày 31 tháng 12 năm 2026.",
-      "note": "Thanh toán được thực hiện trên Polar; có thể phát sinh thuế địa phương. Hủy bất cứ lúc nào.",
+      "note": "Thuế địa phương có thể được cộng thêm khi thanh toán. Bạn có thể hủy bất cứ lúc nào.",
       "switchTo": "Chuyển sang {plan}",
       "openPortal": "Mở cổng thanh toán",
       "failed": "Không mở được trang thanh toán. Vui lòng thử lại sau giây lát.",
@@ -262,9 +262,9 @@
         "failed": "Trang thanh toán chưa mở được. Bạn hãy thử lại sau giây lát."
       },
       "intent": {
-        "codeCreated": "Bạn đã tạo {used, number}/{limit, number} mã QR động trên tài khoản Miễn phí. Dùng thử Pro miễn phí trong 14 ngày, không cần thẻ.",
-        "pagePublished": "Trang của bạn đã hoạt động. Tài khoản Miễn phí có 1 trang được lưu trữ. Dùng thử Pro miễn phí trong 14 ngày, không cần thẻ, để có số trang không giới hạn.",
-        "nearLimit": "Bạn sắp chạm giới hạn trên tài khoản Miễn phí. Dùng thử Pro miễn phí trong 14 ngày, không cần thẻ."
+        "codeCreated": "Bạn đã tạo {used, number} trên {limit, number} mã QR động với tài khoản Miễn phí. Pro giúp bạn tạo không giới hạn.",
+        "pagePublished": "Trang của bạn đã hoạt động. Tài khoản Miễn phí bao gồm {pages, plural, other {# trang được lưu trữ}}. Pro giúp bạn dùng không giới hạn.",
+        "nearLimit": "Bạn sắp chạm giới hạn của tài khoản Miễn phí. Pro sẽ gỡ bỏ giới hạn này."
       },
       "preview": {
         "note": "Không cần thẻ và sẽ không bị tính phí khi kết thúc dùng thử. Nếu bạn tiếp tục dùng Pro, giá là {month} một tháng hoặc {year} một năm.",
@@ -2675,7 +2675,13 @@
       "resultSummary": "Độ hiển thị QR {visibility, number} · Độ sáng tạo {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} other { · # biến thể thất bại và không tốn tín dụng}}. Mỗi ảnh tốn 1 tín dụng nghệ thuật AI; tải xuống bản kích thước in là miễn phí.",
       "idleExample": "Ví dụ",
       "idleScans": "Lượt quét",
-      "idleLabel": "Ví dụ: mã QR thông thường của trang này trở thành tranh AI mà vẫn quét được."
+      "idleLabel": "Ví dụ: mã QR thông thường của trang này trở thành tranh AI mà vẫn quét được.",
+      "afterDownload": {
+        "staticNote": "Hình ảnh này là tĩnh: liên kết của nó không thể thay đổi sau khi bạn chia sẻ. Hãy tạo cùng liên kết đó dưới dạng mã động để chỉnh sửa sau; hình ảnh mới sẽ dùng 1 lượt tín dụng.",
+        "makeDynamic": "Chuyển sang mã động",
+        "pro": "Pro tạo {count, number} hình ảnh nghệ thuật AI mỗi tháng, cùng mã động không giới hạn.",
+        "dismiss": "Đóng"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "Liên kết hoặc văn bản",
@@ -2722,7 +2728,8 @@
       "clearerCode": "Mã rõ hơn",
       "followsYourPrompt": "Bám sát prompt của bạn",
       "interpretsFreely": "Diễn giải tự do",
-      "generateVariations": "{count, plural, other {Tạo # biến thể}}"
+      "generateVariations": "{count, plural, other {Tạo # biến thể}}",
+      "proAllowance": "Pro tạo {count, number} hình ảnh mỗi tháng, ngay từ lúc bạn nâng cấp."
     },
     "artModes": {
       "mode": "Chế độ",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "Nền trong suốt",
         "makeManyFromACsv": "Tạo hàng loạt từ tệp CSV với kiểu này",
         "openPrintStudio": "Print Studio (standee, poster và nhãn)",
-        "nudgeDynamic": "Bản tải xuống của bạn miễn phí và không có hình mờ. Tài khoản miễn phí có thể lưu thiết kế này và biến nó thành mã động để bạn chỉnh sửa và theo dõi. Gói Miễn phí gồm {dynamic, number} mã QR động, {pages, plural, one {# trang được lưu trữ} other {# trang được lưu trữ}} và không giới hạn mã QR tĩnh.",
-        "nudgeDynamicCta": "Lưu và theo dõi lượt quét",
-        "nudgeSave": "Bản tải xuống của bạn miễn phí và không có hình mờ. Tài khoản miễn phí lưu thiết kế này trên mọi thiết bị của bạn. Gói Miễn phí gồm {dynamic, number} mã QR động, {pages, plural, one {# trang được lưu trữ} other {# trang được lưu trữ}} và không giới hạn mã QR tĩnh.",
-        "nudgeSaveCta": "Lưu thiết kế",
+        "afterDownload": {
+          "dynamicTitle": "Cho phép chỉnh sửa mã sau khi in",
+          "dynamicBody": "Tạo tài khoản miễn phí để biến thiết kế này thành mã QR động. Bạn có thể đổi nơi mã trỏ tới sau khi đã in và xem lượt quét theo quốc gia, thành phố và thiết bị. Gói Miễn phí có {dynamic, plural, other {# mã QR động}}.",
+          "dynamicCta": "Cho phép chỉnh sửa",
+          "saveTitle": "Lưu thiết kế vào tài khoản của bạn",
+          "saveBody": "Tạo tài khoản miễn phí để giữ thiết kế này và mở trên mọi thiết bị. Gói Miễn phí có mã QR tĩnh không giới hạn và {dynamic, plural, other {# mã QR động}}.",
+          "saveCta": "Lưu thiết kế",
+          "notNow": "Để sau"
+        },
         "scannedFromAbout": "Quét được từ khoảng",
         "setsTheCodeWidthBelow": "Đặt chiều rộng mã bên dưới.",
         "codeWidth": "Chiều rộng mã",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "Kích thước hoàn thiện {width} × {height}",
         "finishedSizeOnPage": "Kích thước hoàn thiện {width} × {height} (trang {pageWidth} × {pageHeight})",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "Hình 3D của mã, hoặc mô hình để in bằng máy in 3D.",
@@ -2919,34 +2959,6 @@
           "previewPrint": "Mô hình in 3D, nhìn từ phía trước",
           "pictureFormat": "Ảnh 3D · {file}",
           "totalHeight": "Chiều cao"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "Mã rõ hơn",
         "followsYourPrompt": "Bám sát mô tả của bạn",
         "interpretsFreely": "Diễn giải tự do",
-        "generateVariations": "{count, plural, one {Tạo ảnh QR nghệ thuật} other {Tạo # biến thể}}"
+        "generateVariations": "{count, plural, one {Tạo ảnh QR nghệ thuật} other {Tạo # biến thể}}",
+        "proAllowance": "Gói Pro tạo được {count, number} ảnh mỗi tháng, tính từ lúc bạn nâng cấp."
       },
       "artCanvas": {
         "downloadPng": "Tải xuống PNG",
@@ -10258,7 +10271,6 @@
           "fullHistory": "Xem lại mọi lượt quét, không chỉ {months, plural, other {# tháng gần nhất}}",
           "price": "Pro có giá {month} một tháng hoặc {year} một năm.",
           "priceSale": "Pro có giá {saleMonth} mỗi tháng hoặc {saleYear} mỗi năm cho chu kỳ đầu tiên với mã WINTER30 (sau đó là {month} mỗi tháng hoặc {year} mỗi năm).",
-          "upgradeToPro": "Nâng cấp lên Pro",
           "seePro": "Xem Pro",
           "hide": "Ẩn",
           "invite": "Hoặc <link>mời một người bạn</link>: khi họ tạo mã động đầu tiên, cả hai bạn đều nhận thêm {count, number}."
@@ -10952,7 +10964,7 @@
       "activeBody": "Gói {plan} của bạn đã được kích hoạt.",
       "trialTitle": "Bản dùng thử {plan} của bạn đã bắt đầu",
       "processingTitle": "Đang xử lý thanh toán",
-      "processingBody": "Gói của bạn sẽ được bật ngay khi Polar xác nhận thanh toán, thường trong vòng một phút. Trang này sẽ tự kiểm tra lại trong khoảng một phút.",
+      "processingBody": "Gói của bạn sẽ được kích hoạt ngay khi thanh toán được xác nhận, thường trong vòng một phút. Trang này sẽ tự kiểm tra lại trong khoảng một phút.",
       "checksStopped": "Việc này đang mất nhiều thời gian hơn bình thường và trang này đã ngừng tự kiểm tra. Hãy tải lại trang sau vài phút. Nếu sau đó gói của bạn vẫn chưa thay đổi, hãy viết thư cho <mail>{email}</mail>.",
       "reload": "Tải lại",
       "checkNow": "Kiểm tra ngay",

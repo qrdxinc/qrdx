@@ -568,7 +568,7 @@
     "status": "machine"
   },
   "nav.checkoutButtons.note": {
-    "source": "aad8d0267275",
+    "source": "e88c3338c85d",
     "status": "machine"
   },
   "nav.checkoutButtons.switchTo": {
@@ -640,15 +640,15 @@
     "status": "machine"
   },
   "nav.proPreview.intent.codeCreated": {
-    "source": "3a66148b34bb",
+    "source": "b702b234ce23",
     "status": "machine"
   },
   "nav.proPreview.intent.pagePublished": {
-    "source": "d239c077fbb8",
+    "source": "37be6da3d91c",
     "status": "machine"
   },
   "nav.proPreview.intent.nearLimit": {
-    "source": "7217ecf8baa9",
+    "source": "6466ededa9ef",
     "status": "machine"
   },
   "nav.proPreview.preview.note": {
@@ -8161,22 +8161,6 @@
   },
   "editor.actionBar.downloadDialog.openPrintStudio": {
     "source": "00db4609843b",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.nudgeDynamic": {
-    "source": "16675aa85119",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.nudgeDynamicCta": {
-    "source": "870f2d398653",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.nudgeSave": {
-    "source": "2755d4944c16",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.nudgeSaveCta": {
-    "source": "039de9dce407",
     "status": "machine"
   },
   "editor.actionBar.downloadDialog.scannedFromAbout": {
@@ -32475,10 +32459,6 @@
     "source": "dc6a8769a710",
     "status": "machine"
   },
-  "app.dashboard.home.codeLiveCard.upgradeToPro": {
-    "source": "acb320d7f3e3",
-    "status": "machine"
-  },
   "app.dashboard.home.codeLiveCard.seePro": {
     "source": "5fb2bb5f2347",
     "status": "machine"
@@ -34668,7 +34648,7 @@
     "status": "machine"
   },
   "app.success.processingBody": {
-    "source": "3d5325f8f61e",
+    "source": "b8ea94de4e66",
     "status": "machine"
   },
   "app.success.checksStopped": {
@@ -41081,6 +41061,58 @@
   },
   "mockups.subjects.postcard.alt": {
     "source": "08b7189e75bb",
+    "status": "machine"
+  },
+  "aiArt.aiArtResult.afterDownload.staticNote": {
+    "source": "9a2fca12e5a8",
+    "status": "machine"
+  },
+  "aiArt.aiArtResult.afterDownload.makeDynamic": {
+    "source": "10603b2672ba",
+    "status": "machine"
+  },
+  "aiArt.aiArtResult.afterDownload.pro": {
+    "source": "eb5b9f308074",
+    "status": "machine"
+  },
+  "aiArt.aiArtResult.afterDownload.dismiss": {
+    "source": "48845bff334a",
+    "status": "machine"
+  },
+  "aiArt.aiArtStudio.proAllowance": {
+    "source": "d1e9351a7146",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.dynamicTitle": {
+    "source": "38f5e15ceedc",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.dynamicBody": {
+    "source": "00ffcbb59a11",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.dynamicCta": {
+    "source": "fe6b60f3ca57",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.saveTitle": {
+    "source": "b57877b4aba7",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.saveBody": {
+    "source": "9cd5e6a7367c",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.saveCta": {
+    "source": "039de9dce407",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.notNow": {
+    "source": "a0e63d7c7125",
+    "status": "machine"
+  },
+  "editor.art.aiArtPanel.proAllowance": {
+    "source": "d1e9351a7146",
     "status": "machine"
   }
 }

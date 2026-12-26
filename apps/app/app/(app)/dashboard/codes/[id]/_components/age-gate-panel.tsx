@@ -16,6 +16,7 @@ import { PlanLock } from "@/app/(app)/dashboard/codes/[id]/_components/routing-p
 import { PageSection } from "@/components/app-shell/page-section";
 import { useAvailability } from "@/components/availability-provider";
 import { useLocaleRouter as useRouter } from "@/components/i18n/locale-link";
+import { useProFeatureGate } from "@/components/limits/use-pro-feature-gate";
 import {
   AGE_GATE_BUTTON_MAX,
   AGE_GATE_CHECKBOX_MAX,
@@ -30,7 +31,6 @@ import {
 } from "@/lib/age-gate/shared";
 import { UploadButton } from "@/lib/files/components/upload-button";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
-import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 
 interface Draft {
   ageOn: boolean;
@@ -247,7 +247,7 @@ export function AgeGatePanel({
   const t = useTranslations("app.dashboard.codes.ageGatePanel");
   const locale = useLocale();
   const router = useRouter();
-  const openUpgradeDialog = useGetProDialogStore((s) => s.openUpgradeDialog);
+  const openGate = useProFeatureGate();
   const [view, setView] = useState(initial);
   const [draft, setDraft] = useState(() => toDraft(initial.ageGate));
   const [isSaving, startSaving] = useTransition();
@@ -265,7 +265,7 @@ export function AgeGatePanel({
       );
       if (!result.success) {
         if (result.error.code === "PLAN_REQUIRED") {
-          openUpgradeDialog(plan ?? "pro", { surface: "code_options" });
+          openGate(plan ?? "pro", { surface: "code_options" });
         }
         toast.error(result.error.message);
         return;

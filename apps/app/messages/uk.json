@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} щороку",
       "winter30Badge": "{code} · знижка {percent, number}% на перший період оплати",
       "winter30Note": "Лише для першого періоду оплати, до 31 грудня 2026 року.",
-      "note": "Оплата відбувається через Polar; можуть додатися місцеві податки. Скасувати можна будь-коли.",
+      "note": "Місцеві податки можуть бути додані під час оформлення замовлення. Скасувати можна будь-коли.",
       "switchTo": "Перейти на {plan}",
       "openPortal": "Відкрити портал",
       "failed": "Оплата не відкрилася. Спробуйте ще раз за мить.",
@@ -262,9 +262,9 @@
         "failed": "Не вдалося відкрити оформлення замовлення. Спробуйте ще раз за мить."
       },
       "intent": {
-        "codeCreated": "Ви створили {used, number} із {limit, number} динамічних QR-кодів на безкоштовному акаунті. Спробуйте Pro безкоштовно 14 днів, картка не потрібна.",
-        "pagePublished": "Вашу сторінку опубліковано. Безкоштовний акаунт має 1 розміщену сторінку. Спробуйте Pro безкоштовно 14 днів, картка не потрібна, і отримайте необмежену кількість сторінок.",
-        "nearLimit": "Ви наближаєтеся до ліміту на безкоштовному акаунті. Спробуйте Pro безкоштовно 14 днів, картка не потрібна."
+        "codeCreated": "Ви створили {used, number} із {limit, number} динамічних QR-кодів на безкоштовному акаунті. У Pro їх кількість необмежена.",
+        "pagePublished": "Вашу сторінку опубліковано. Безкоштовний акаунт містить {pages, plural, one {# розміщену сторінку} few {# розміщені сторінки} many {# розміщених сторінок} other {# розміщеної сторінки}}. У Pro їх кількість необмежена.",
+        "nearLimit": "Ви наближаєтеся до ліміту на безкоштовному акаунті. Pro знімає це обмеження."
       },
       "preview": {
         "note": "Картка не потрібна, і після завершення нічого не спишеться. Якщо ви залишитеся на Pro, це коштуватиме {month} на місяць або {year} на рік.",
@@ -2675,7 +2675,13 @@
       "resultSummary": "Видимість QR {visibility, number} · Креативність {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # варіація не вдалася й не витратила кредитів} few { · # варіації не вдалися й не витратили кредитів} many { · # варіацій не вдалося й не витратили кредитів} other { · # варіації не вдалися й не витратили кредитів}}. Кожне зображення витрачає 1 кредит AI-арту; завантаження для друку безкоштовне.",
       "idleExample": "Приклад",
       "idleScans": "Скани",
-      "idleLabel": "Приклад: звичайний QR-код цієї сторінки стає AI-артом, який усе ще сканується."
+      "idleLabel": "Приклад: звичайний QR-код цієї сторінки стає AI-артом, який усе ще сканується.",
+      "afterDownload": {
+        "staticNote": "Це зображення статичне: посилання в ньому не можна змінити після того, як ви ним поділитеся. Створіть те саме посилання як динамічний QR-код, щоб згодом його редагувати; нове зображення використає 1 кредит.",
+        "makeDynamic": "Зробити динамічним",
+        "pro": "Pro дає змогу створювати {count, number} AI-зображень на місяць, а також необмежену кількість динамічних кодів.",
+        "dismiss": "Закрити"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "Посилання або текст",
@@ -2722,7 +2728,8 @@
       "clearerCode": "Чіткіший код",
       "followsYourPrompt": "Точно за запитом",
       "interpretsFreely": "Вільна інтерпретація",
-      "generateVariations": "{count, plural, one {Згенерувати QR-арт} few {Згенерувати # варіації} many {Згенерувати # варіацій} other {Згенерувати # варіації}}"
+      "generateVariations": "{count, plural, one {Згенерувати QR-арт} few {Згенерувати # варіації} many {Згенерувати # варіацій} other {Згенерувати # варіації}}",
+      "proAllowance": "Pro дає {count, number} зображень на місяць із моменту переходу на цей план."
     },
     "artModes": {
       "mode": "Режим",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "Прозоре тло",
         "makeManyFromACsv": "Створити багато кодів із CSV у цьому стилі",
         "openPrintStudio": "Print Studio (тенти, постери та етикетки)",
-        "nudgeDynamic": "Ваше завантаження безкоштовне, без водяного знака. Безкоштовний обліковий запис дає змогу зберегти цей дизайн і перетворити його на динамічний QR-код, який можна редагувати й відстежувати. У плані «Безкоштовний»: {dynamic, number} динамічних кодів, {pages, plural, one {# розміщена сторінка} few {# розміщені сторінки} many {# розміщених сторінок} other {# розміщеної сторінки}} та необмежена кількість статичних кодів.",
-        "nudgeDynamicCta": "Зберегти й стежити",
-        "nudgeSave": "Ваше завантаження безкоштовне, без водяного знака. Безкоштовний обліковий запис зберігає цей дизайн на всіх ваших пристроях. У плані «Безкоштовний»: {dynamic, number} динамічних кодів, {pages, plural, one {# розміщена сторінка} few {# розміщені сторінки} many {# розміщених сторінок} other {# розміщеної сторінки}} та необмежена кількість статичних кодів.",
-        "nudgeSaveCta": "Зберегти дизайн",
+        "afterDownload": {
+          "dynamicTitle": "Зробіть цей код редагованим після друку",
+          "dynamicBody": "Створіть безкоштовний обліковий запис, щоб перетворити цей дизайн на динамічний QR-код. Ви зможете змінити, куди він веде, вже після друку, і бачити сканування за країнами, містами та пристроями. У безкоштовному плані: {dynamic, plural, one {# динамічний QR-код} few {# динамічні QR-коди} many {# динамічних QR-кодів} other {# динамічного QR-коду}}.",
+          "dynamicCta": "Зробити редагованим",
+          "saveTitle": "Збережіть дизайн у своєму акаунті",
+          "saveBody": "Створіть безкоштовний обліковий запис, щоб зберегти цей дизайн і відкривати його на будь-якому пристрої. У безкоштовному плані: необмежена кількість статичних QR-кодів і {dynamic, plural, one {# динамічний QR-код} few {# динамічні QR-коди} many {# динамічних QR-кодів} other {# динамічного QR-коду}}.",
+          "saveCta": "Зберегти дизайн",
+          "notNow": "Не зараз"
+        },
         "scannedFromAbout": "Сканування приблизно з",
         "setsTheCodeWidthBelow": "Задає ширину коду нижче.",
         "codeWidth": "Ширина коду",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "Готовий розмір {width} × {height}",
         "finishedSizeOnPage": "Готовий розмір {width} × {height} (сторінка {pageWidth} × {pageHeight})",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3D",
           "hint": "3D-зображення коду або модель для друку на 3D-принтері.",
@@ -2919,34 +2959,6 @@
           "previewPrint": "3D-модель для друку, вигляд спереду",
           "pictureFormat": "3D-зображення · {file}",
           "totalHeight": "Висота"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "Чіткіший код",
         "followsYourPrompt": "Точно за вашим запитом",
         "interpretsFreely": "Вільна інтерпретація",
-        "generateVariations": "{count, plural, one {Створити QR-арт} few {Створити # варіації} many {Створити # варіацій} other {Створити # варіації}}"
+        "generateVariations": "{count, plural, one {Створити QR-арт} few {Створити # варіації} many {Створити # варіацій} other {Створити # варіації}}",
+        "proAllowance": "Pro створює {count, number} зображень на місяць, з моменту оновлення плану."
       },
       "artCanvas": {
         "downloadPng": "Завантажити PNG",
@@ -10258,7 +10271,6 @@
           "fullHistory": "{months, plural, =1 {Переглядайте всі сканування, а не лише за останній місяць} one {Переглядайте всі сканування, а не лише за останні # місяць} few {Переглядайте всі сканування, а не лише за останні # місяці} many {Переглядайте всі сканування, а не лише за останні # місяців} other {Переглядайте всі сканування, а не лише за останні # місяця}}",
           "price": "Pro коштує {month} на місяць або {year} на рік.",
           "priceSale": "Pro коштує {saleMonth} на місяць або {saleYear} на рік у перший період із WINTER30 (далі {month} на місяць або {year} на рік).",
-          "upgradeToPro": "Перейти на Pro",
           "seePro": "Про Pro",
           "hide": "Сховати",
           "invite": "Або <link>запросіть друга</link>: коли він створить свій перший динамічний QR-код, ви обоє отримаєте ще {count, number}."
@@ -10952,7 +10964,7 @@
       "activeBody": "Ваш план {plan} активний.",
       "trialTitle": "Пробний період {plan} розпочато",
       "processingTitle": "Платіж обробляється",
-      "processingBody": "План буде активовано, щойно Polar підтвердить платіж, зазвичай протягом хвилини. Ця сторінка сама перевіряє статус приблизно хвилину.",
+      "processingBody": "Ваш тарифний план активується одразу після підтвердження оплати, зазвичай протягом хвилини. Ця сторінка сама перевіряє статус приблизно протягом хвилини.",
       "checksStopped": "Це триває довше, ніж зазвичай, і сторінка припинила автоматичну перевірку. Перезавантажте її за кілька хвилин. Якщо після цього план не змінився, напишіть на <mail>{email}</mail>.",
       "reload": "Перезавантажити",
       "checkNow": "Перевірити зараз",

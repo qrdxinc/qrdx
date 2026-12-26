@@ -239,7 +239,7 @@
       "yearNoPrice": "{plan} yıllık",
       "winter30Badge": "{code} · İlk dönemde %{percent, number} indirim",
       "winter30Note": "Yalnızca ilk faturalandırma dönemi için geçerlidir, 31 Aralık 2026’ya kadar.",
-      "note": "Ödeme Polar üzerinden yapılır; yerel vergiler eklenebilir. İstediğiniz zaman iptal edebilirsiniz.",
+      "note": "Yerel vergiler ödeme sırasında eklenebilir. İstediğiniz zaman iptal edebilirsiniz.",
       "switchTo": "{plan} planına geç",
       "openPortal": "Portalı aç",
       "failed": "Ödeme sayfası açılmadı. Lütfen biraz sonra tekrar deneyin.",
@@ -262,9 +262,9 @@
         "failed": "Ödeme sayfası açılmadı. Birazdan tekrar deneyin."
       },
       "intent": {
-        "codeCreated": "Ücretsiz hesabınızda {limit, number} dinamik koddan {used, number} tanesini oluşturdunuz. Pro’yu 14 gün boyunca ücretsiz deneyin, kart gerekmez.",
-        "pagePublished": "Sayfanız yayında. Ücretsiz hesap 1 barındırılan sayfa içerir. Sınırsız sayfa için Pro’yu 14 gün boyunca ücretsiz deneyin, kart gerekmez.",
-        "nearLimit": "Ücretsiz hesabınızdaki bir sınıra yaklaştınız. Pro’yu 14 gün boyunca ücretsiz deneyin, kart gerekmez."
+        "codeCreated": "Ücretsiz hesabınızda {limit, number} dinamik QR koddan {used, number} tanesini oluşturdunuz. Pro ile sınırsız olur.",
+        "pagePublished": "Sayfanız yayında. Ücretsiz hesap {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} içerir. Pro ile sınırsız olur.",
+        "nearLimit": "Ücretsiz hesabınızda bir sınıra yaklaştınız. Pro bu sınırı kaldırır."
       },
       "preview": {
         "note": "Kart gerekmez ve deneme bittiğinde ücret alınmaz. Sonrasında Pro’da kalırsanız aylık {month} veya yıllık {year} olur.",
@@ -2675,7 +2675,13 @@
       "resultSummary": "QR görünürlüğü {visibility, number} · Yaratıcılık {creativity, number} · {width, number, ::group-off} px{failed, plural, =0 {} one { · # varyasyon başarısız oldu ve kredi harcamadı} other { · # varyasyon başarısız oldu ve kredi harcamadı}}. Her görsel 1 yapay zekâ sanatı kredisi kullanır; baskı boyutunda indirme ücretsizdir.",
       "idleExample": "Örnek",
       "idleScans": "Tarama",
-      "idleLabel": "Örnek: bu sayfanın sade QR kodu, hâlâ taranabilen yapay zekâ sanatına dönüşüyor."
+      "idleLabel": "Örnek: bu sayfanın sade QR kodu, hâlâ taranabilen yapay zekâ sanatına dönüşüyor.",
+      "afterDownload": {
+        "staticNote": "Bu görsel statik: paylaştıktan sonra bağlantısı değiştirilemez. Daha sonra düzenleyebilmek için aynı bağlantıyı dinamik QR kod olarak yeniden oluşturun; yeni görsel 1 kredi kullanır.",
+        "makeDynamic": "Dinamik yap",
+        "pro": "Pro ile ayda {count, number} yapay zekâ sanatı görseli oluşturabilir, ayrıca sınırsız dinamik QR kod kullanabilirsiniz.",
+        "dismiss": "Kapat"
+      }
     },
     "aiArtStudio": {
       "linkOrText": "Bağlantı veya metin",
@@ -2722,7 +2728,8 @@
       "clearerCode": "Daha net kod",
       "followsYourPrompt": "İsteminizi izler",
       "interpretsFreely": "Serbestçe yorumlar",
-      "generateVariations": "{count, plural, one {QR sanatı oluştur} other {# varyasyon oluştur}}"
+      "generateVariations": "{count, plural, one {QR sanatı oluştur} other {# varyasyon oluştur}}",
+      "proAllowance": "Pro ile yükselttiğiniz andan itibaren ayda {count, number} görsel oluşturabilirsiniz."
     },
     "artModes": {
       "mode": "Mod",
@@ -2818,10 +2825,15 @@
         "transparentBackground": "Şeffaf arka plan",
         "makeManyFromACsv": "Bu stille bir CSV’den çok sayıda oluşturun",
         "openPrintStudio": "Baskı Stüdyosu (masa kartları, posterler ve etiketler)",
-        "nudgeDynamic": "İndirmeniz ücretsizdir ve filigran içermez. Ücretsiz bir hesap bu tasarımı kaydedebilir ve düzenleyip takip edebileceğiniz dinamik bir QR koda dönüştürebilir. Ücretsiz planda {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod bulunur.",
-        "nudgeDynamicCta": "Kaydet ve taramaları izle",
-        "nudgeSave": "İndirmeniz ücretsizdir ve filigran içermez. Ücretsiz bir hesap bu tasarımı tüm cihazlarınızda kaydeder. Ücretsiz planda {dynamic, number} dinamik kod, {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} ve sınırsız statik kod bulunur.",
-        "nudgeSaveCta": "Tasarımı kaydet",
+        "afterDownload": {
+          "dynamicTitle": "Bu kodu baskıdan sonra düzenlenebilir yapın",
+          "dynamicBody": "Bu tasarımı dinamik QR koda dönüştürmek için ücretsiz bir hesap oluşturun. Yazdırıldıktan sonra yönlendirdiği yeri değiştirebilir, taramaları ülke, şehir ve cihaza göre görebilirsiniz. Ücretsiz plan {dynamic, plural, one {# dinamik QR kod} other {# dinamik QR kod}} içerir.",
+          "dynamicCta": "Düzenlenebilir yap",
+          "saveTitle": "Bu tasarımı hesabınıza kaydedin",
+          "saveBody": "Bu tasarımı saklamak ve her cihazda açmak için ücretsiz bir hesap oluşturun. Ücretsiz plan sınırsız statik QR kod ve {dynamic, plural, one {# dinamik QR kod} other {# dinamik QR kod}} içerir.",
+          "saveCta": "Tasarımı kaydet",
+          "notNow": "Şimdi değil"
+        },
         "scannedFromAbout": "Yaklaşık şu mesafeden taranır",
         "setsTheCodeWidthBelow": "Aşağıdaki kod genişliğini belirler.",
         "codeWidth": "Kod genişliği",
@@ -2881,6 +2893,34 @@
         },
         "finishedSize": "Bitmiş boyut {width} × {height}",
         "finishedSizeOnPage": "Bitmiş boyut {width} × {height} (sayfa {pageWidth} × {pageHeight})",
+        "animated": "Animated",
+        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
+        "animation": {
+          "preset": "Animation",
+          "format": "File",
+          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
+          "previewFailed": "The animation preview couldn't be drawn.",
+          "presets": {
+            "cta-pulse": "CTA pulse",
+            "frame-entrance": "Frame entrance",
+            "gradient-shimmer": "Gradient shimmer",
+            "module-wave": "Module wave reveal",
+            "tv-lower-third": "TV lower-third overlay"
+          },
+          "presetHints": {
+            "cta-pulse": "A SCAN ME badge pulses under the code.",
+            "frame-entrance": "A frame and badge fade in around the still code.",
+            "gradient-shimmer": "A light sheen crosses the modules.",
+            "module-wave": "A highlight wave travels down the code.",
+            "tv-lower-third": "The code sits beside a sliding CTA panel."
+          },
+          "formatHints": {
+            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
+            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
+            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
+            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
+          }
+        },
         "threeD": {
           "tile": "3B",
           "hint": "Kodun 3B bir görseli ya da 3B yazıcıda basılacak bir model.",
@@ -2919,34 +2959,6 @@
           "previewPrint": "3D baskı modeli, önden görünüm",
           "pictureFormat": "3D resim · {file}",
           "totalHeight": "Yükseklik"
-        },
-        "animated": "Animated",
-        "animationSummary": "Scan-safe motion for screens, signage and social video. Finder patterns and the quiet zone stay locked.",
-        "animation": {
-          "preset": "Animation",
-          "format": "File",
-          "scanSafe": "Finder eyes, quiet zone and contrast stay locked on every frame so the code still scans.",
-          "previewFailed": "The animation preview couldn't be drawn.",
-          "presets": {
-            "cta-pulse": "CTA pulse",
-            "frame-entrance": "Frame entrance",
-            "gradient-shimmer": "Gradient shimmer",
-            "module-wave": "Module wave reveal",
-            "tv-lower-third": "TV lower-third overlay"
-          },
-          "presetHints": {
-            "cta-pulse": "A SCAN ME badge pulses under the code.",
-            "frame-entrance": "A frame and badge fade in around the still code.",
-            "gradient-shimmer": "A light sheen crosses the modules.",
-            "module-wave": "A highlight wave travels down the code.",
-            "tv-lower-third": "The code sits beside a sliding CTA panel."
-          },
-          "formatHints": {
-            "gif": "Best for email, slides and older players · looping, at most 256 colors a frame.",
-            "webm": "Best for the web and transparent overlays, when the browser can record WebM.",
-            "mp4": "Best for TV, social video and phones, when the browser can record MP4.",
-            "lottie": "Best for apps and the web · JSON with each frame as a PNG."
-          }
         }
       },
       "editButton": {
@@ -3389,7 +3401,8 @@
         "clearerCode": "Daha net kod",
         "followsYourPrompt": "İstemi izler",
         "interpretsFreely": "Serbestçe yorumlar",
-        "generateVariations": "{count, plural, one {QR sanatı oluştur} other {# varyasyon oluştur}}"
+        "generateVariations": "{count, plural, one {QR sanatı oluştur} other {# varyasyon oluştur}}",
+        "proAllowance": "Pro, yükselttiğiniz andan itibaren ayda {count, number} görsel üretir."
       },
       "artCanvas": {
         "downloadPng": "PNG indir",
@@ -10258,7 +10271,6 @@
           "fullHistory": "Yalnızca son {months, plural, one {ayı} other {# ayı}} değil, tüm taramalara geri dönüp bakın",
           "price": "Pro, ayda {month} veya yılda {year}.",
           "priceSale": "Pro, WINTER30 ile ilk dönem için ayda {saleMonth} veya yılda {saleYear} (sonrasında ayda {month} veya yılda {year}).",
-          "upgradeToPro": "Pro’ya yükselt",
           "seePro": "Pro’yu gör",
           "hide": "Gizle",
           "invite": "Ya da <link>bir arkadaşınızı davet edin</link>: ilk dinamik QR kodunu oluşturduğunda ikinizin de hesabına {count, number} kod daha eklenir."
@@ -10952,7 +10964,7 @@
       "activeBody": "{plan} planınız etkin.",
       "trialTitle": "{plan} denemeniz başladı",
       "processingTitle": "Ödeme işleniyor",
-      "processingBody": "Planınız, Polar ödemeyi onayladığı anda devreye girer; bu genellikle bir dakika içinde olur. Bu sayfa yaklaşık bir dakika boyunca kendiliğinden yeniden kontrol eder.",
+      "processingBody": "Planınız, ödeme onaylanır onaylanmaz etkinleşir; bu genellikle bir dakika içinde gerçekleşir. Bu sayfa yaklaşık bir dakika boyunca kendiliğinden yeniden kontrol eder.",
       "checksStopped": "Normalden uzun sürüyor ve bu sayfa kendiliğinden kontrol etmeyi bıraktı. Birkaç dakika sonra sayfayı yeniden yükleyin. Bundan sonra da planınız değişmediyse <mail>{email}</mail> adresine yazın.",
       "reload": "Yeniden yükle",
       "checkNow": "Şimdi kontrol et",

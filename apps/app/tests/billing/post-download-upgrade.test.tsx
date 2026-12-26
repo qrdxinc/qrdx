@@ -8,12 +8,17 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import en from "@/messages/en.json";
 
+vi.hoisted(() => {
+  process.env.NEXT_PUBLIC_QRDX_PRO_MONTHLY_PRODUCT_ID = "prod_pro_month";
+  process.env.NEXT_PUBLIC_QRDX_PRO_YEARLY_PRODUCT_ID = "prod_pro_year";
+});
 const state = vi.hoisted(() => ({
   session: {
     data: { user: { id: "u_ana" } } as { user: { id: string } } | null,
     isPending: false,
   },
   plan: "free" as "free" | "pro" | "business",
+  billing: true,
   events: [] as [string, Record<string, unknown>][],
 }));
 
@@ -31,16 +36,22 @@ vi.mock("@/lib/hooks/use-subscription", () => ({
   useSubscription: () => ({
     subscriptionStatus: { plan: state.plan, currency: "USD" },
     isPending: false,
+    isError: false,
   }),
 }));
 vi.mock("@/components/availability-provider", () => ({
-  useAvailability: () => ({ showsPricing: true, has: () => true }),
+  useAvailability: () => ({ showsPricing: true, has: () => state.billing }),
 }));
 vi.mock("@repo/analytics", () => ({
   track: (event: string, props: Record<string, unknown>) => {
     state.events.push([event, props]);
   },
+  trackAdsConversion: () => {},
 }));
+const startCheckout = vi.hoisted(() =>
+  vi.fn(async (_input: Record<string, unknown>) => ({ reason: "failed" })),
+);
+vi.mock("@/lib/widget-routes/client", () => ({ startCheckout }));
 
 const { PostDownloadUpgrade, PostDownloadUpgradeHost } = await import(
   "@/components/billing/post-download-upgrade"
@@ -90,7 +101,9 @@ beforeEach(() => {
   usePostDownloadUpgradeStore.setState({ wanted: false });
   state.session = { data: { user: { id: "u_ana" } }, isPending: false };
   state.plan = "free";
+  state.billing = true;
   state.events = [];
+  startCheckout.mockClear();
   localStorage.clear();
   sessionStorage.clear();
   container = document.createElement("div");
@@ -106,6 +119,27 @@ afterEach(() => {
 });
 
 describe("PostDownloadUpgrade", () => {
+  it("opens checkout from the card, as post_download", async () => {
+    render(<PostDownloadUpgrade copy={saleCopy} onDismiss={() => undefined} />);
+    const pro = [...container.querySelectorAll("button")].filter((button) =>
+      button.textContent?.startsWith("Pro · "),
+    );
+    expect(pro).toHaveLength(2);
+    expect(container.querySelector("a")).toBe(null);
+    await act(async () => pro[0]?.click());
+    expect(startCheckout).toHaveBeenCalledWith({
+      plan: "pro",
+      interval: "month",
+      surface: "post_download",
+    });
+  });
+});
+
+describe("PostDownloadUpgrade where checkout can't open", () => {
+  beforeEach(() => {
+    state.billing = false;
+  });
+
   it("highlights WINTER30 while the sale is on", () => {
     render(<PostDownloadUpgrade copy={saleCopy} onDismiss={() => undefined} />);
     const text = container.textContent ?? "";
@@ -160,9 +194,13 @@ describe("PostDownloadUpgradeHost", () => {
     expect(
       container.querySelector("[data-testid=post-download-upgrade]"),
     ).toBeTruthy();
+    expect(state.events).toEqual([
+      ["post_download_upgrade_shown", { surface: "post_download" }],
+    ]);
   });
 
   it("uses the standard offer after WINTER30 ends", () => {
+    state.billing = false;
     render(<PostDownloadUpgradeHost now={new Date("2027-01-01T00:00:00Z")} />);
     act(() => {
       usePostDownloadUpgradeStore.getState().offer();
