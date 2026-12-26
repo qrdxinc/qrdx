@@ -226,6 +226,7 @@
           "linkControls": "Passwords, start and end dates, and scan limits",
           "aiArt": "{aiArt, plural, one {# AI art image} other {# AI art images}} a month",
           "readyArt": "{readyArt, plural, one {# ready-made design} other {# ready-made designs}} a month from the AI art gallery",
+          "sceneGenerate": "{scenes, plural, one {# 3D scene} other {# 3D scenes}} a month that AI builds from your description",
           "unlimited": "Unlimited dynamic codes, hosted pages and scan history"
         },
         "business": {

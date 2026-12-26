@@ -10,6 +10,7 @@ import {
   AI_ART_PER_MONTH,
   CUSTOM_DOMAINS,
   READY_ART_ALLOWANCE,
+  SCENE_GENERATE_PER_MONTH,
 } from "@/lib/plan-allowances";
 import { PLAN_LIMITS } from "@/lib/plans";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
@@ -36,6 +37,8 @@ function english(options?: Parameters<typeof buildUpgradeHighlights>[0]) {
           return t("pro.aiArt", { aiArt: line.aiArt });
         case "readyArt":
           return t("pro.readyArt", { readyArt: line.readyArt });
+        case "sceneGenerate":
+          return t("pro.sceneGenerate", { scenes: line.scenes });
         default:
           return t(`pro.${line.key}`);
       }
@@ -61,8 +64,16 @@ describe("Pro's list", () => {
       "Passwords, start and end dates, and scan limits",
       `${AI_ART_PER_MONTH.pro} AI art images a month`,
       `${READY_ART_ALLOWANCE.pro.count} ready-made designs a month from the AI art gallery`,
+      `${SCENE_GENERATE_PER_MONTH.pro} 3D scenes a month that AI builds from your description`,
       "Unlimited dynamic codes, hosted pages and scan history",
     ]);
+  });
+
+  it("drops Generate's scenes where the deployment doesn't offer it (unreleased, or no AI key)", () => {
+    const lines = english({ sceneGenerate: false }).pro;
+    expect(lines).not.toContainEqual(expect.stringContaining("3D scene"));
+    // The rest stays as it was.
+    expect(lines).toHaveLength(english().pro.length - 1);
   });
 
   it("drops the ready-made designs where the deployment says so", () => {
@@ -79,6 +90,11 @@ describe("Pro's list", () => {
     expect(pro.emailAlerts).toBe(true);
     expect(pro.linkControls).toBe(true);
     expect(pro.aiArtPerMonth).toBe(AI_ART_PER_MONTH.pro);
+    // Generate's allowance isn't in PLAN_LIMITS: lib/scenes/allowance.ts
+    // reads SCENE_GENERATE_PER_MONTH, which Free has none of.
+    expect(SCENE_GENERATE_PER_MONTH.pro).toBeGreaterThan(
+      SCENE_GENERATE_PER_MONTH.free,
+    );
     expect(pro.dynamicCodes).toBe(Number.POSITIVE_INFINITY);
     expect(pro.landingPages).toBe(Number.POSITIVE_INFINITY);
     expect(pro.analyticsRetentionDays).toBe(Number.POSITIVE_INFINITY);
@@ -89,6 +105,7 @@ describe("Pro's list", () => {
       customDomains: false,
       email: false,
       aiArt: false,
+      sceneGenerate: false,
     }).pro;
     expect(lines).toEqual([
       `A back-half you choose instead of a random one [${host}/q/spring-menu]`,

@@ -123,8 +123,11 @@ export function buildLlmsTxt(input: LlmsTxtInput): string {
     {
       title: "QR Sekai (3D QR code scenes)",
       url: "/sekai",
-      description:
-        "A small 3D scene that turns to face you as a static QR code for your link, exactly as typed; no account, nothing stored",
+      description: `A small 3D scene that turns to face you as a static QR code for your link, exactly as typed; no account, nothing stored${
+        offers("sceneGenerate")
+          ? ". A paid workspace can also have AI build a new scene from a description, kept so its share link opens it"
+          : ""
+      }`,
     },
     offers("aiThemes") && {
       title: "AI theme designer",

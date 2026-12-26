@@ -1,0 +1,91 @@
+---
+title: 3D QR scenes (QR Sekai)
+description: Put your link in a small 3D scene that turns to face you as a working QR code, then share it, download it or embed it on your site.
+icon: Package
+---
+
+[QR Sekai](/sekai) puts your link in a small 3D world: a castle on a floating island, a pizza on a pizzeria counter, a lighthouse on a headland. At an angle it's a scene. Turn it to face you and the view rises until it looks straight down on it, and its top lines up into a working QR code for your link.
+
+It's free and needs no account. The code is a plain static QR code for the link exactly as you typed it, so it never expires and has no scan limit.
+
+## Make one
+
+1. Open [QR Sekai](/sekai) and paste your link under **Link**. It has to be a full web address that starts with `https://` or `http://`. Until you paste one, the page shows an example.
+2. Pick a scene under **Scene**, or press **Shuffle** for a random scene and style.
+3. Under **Style**, choose its colours and the rest (below).
+4. Click the scene, press Space or press **See the code** to turn it to face you. On a phone, tap it. Scan it with your phone's camera to check it opens your link.
+
+The score under the scene says how well it reads as a code once it faces you. It's worked out in your browser.
+
+## The scenes
+
+There are {facts.sekaiScenes} scenes:
+
+- **Castle**: three castles on an island floating over the clouds, each finder eye a castle inside a moat.
+- **Pizza**: a pizza on its board on a pizzeria counter, with a wood-fired oven glowing behind it.
+- **Diwali lamps**: a town square lit up for Diwali, with lamps, lanterns and rangoli.
+- **Celebration cake**: a cake on a party table, with candles, gifts and balloons.
+- **Lighthouse**: a striped lighthouse on the rocky end of a headland, with the sea round it.
+- **Flower garden**: a walled garden of flower beds and clipped hedges.
+- **Hill village**: a village of cottages and lanes on a hillside, with a windmill in the middle.
+- **Chai**: a spread of chai on the tray of a roadside chai stall.
+- **Bengaluru**: a park in the garden city, with its glasshouse and the city round it.
+- **Rocket**: a rocket on its pad at a launch site on a coast.
+
+In every scene the dark squares of the code are dark things (lawn, roofs, sauce, ganache) and the light squares are pale ones (paths, cheese, cream), so it scans once it faces you. Some scenes move a little: leaves sway, windmills turn, candle flames flicker. If your device is set to reduce motion, they stay still and the turn happens at once.
+
+## Style
+
+- **Colour**: each scene has its own sets of colours.
+- **Light**: day, golden hour or night. Every scene eases to a clear, even light as it faces you, so the light you pick changes the look, not the scan.
+- **Backdrop**: the soft studio colour behind the scene.
+- **Frame**: what runs round the code, such as a fine border or a plain floor, where the scene has a choice.
+
+## Share, download and embed
+
+**Share** or **Download** opens what you can take away. Everything in it is made in your browser from the scene on the screen:
+
+- **Link to this scene**: opens the same scene with your link for anyone you send it to. The scene and its style are in the address; your link is in the part after `#`, which browsers don't send to any server.
+- **Picture, facing you**: a PNG of the scene as a code. It scans; try it at the size you'll use before you print it.
+- **Picture, at an angle**: a PNG for posts. It doesn't scan.
+- **Video of the turn**: a short MP4 of the scene turning to face you and back. It's only offered in browsers that can make one.
+- **The plain code**: your link as an ordinary QR code, as a PNG or an SVG.
+- **Embed on your site**: an iframe of the scene that turns to its code when it's clicked. Copy the code and paste it into your page.
+
+**QR code editor** takes your link to the [playground](/playground), where you can design an ordinary code for it.
+
+## What's stored
+
+Nothing, for the scenes above. The page draws the scene and the code in your browser, your link isn't sent to QRdx or saved, and a share link carries it where servers don't see it.
+
+## If the scene doesn't show
+
+The scenes need WebGL. In a browser that has it off or doesn't support it, the page shows your plain code and a picture of the scene instead, so you still get a code that works.
+
+<IfAvailable feature="sceneGenerate" title="Generate a scene">
+
+On Pro and Business you can also describe a scene and have AI build it for your code. Generate is above the scenes in the **Scene** tab.
+
+1. Sign in, and pick the workspace whose plan you want to use.
+2. Under **Describe your scene**, write what you'd like to see, up to {facts.scenePromptMax} characters.
+3. Press **Generate**. QRdx builds the scene and checks that it scans before it shows it. This takes a little while.
+
+A new scene opens on the page like a built-in one, with your link, and joins **Your scenes** in the same tab. Share it, download it and embed it like any other scene. Its share link names the scene, not your description, and still keeps your link after the `#`. The description stays private to your workspace.
+
+### Allowance
+
+Pro includes {facts.proScenesGeneratedPerMonth} generated scenes a month and Business {facts.businessScenesGeneratedPerMonth}, shared by the workspace. The allowance resets on the first of each month (UTC). Only a scene you get counts: a description that's refused, a scene that fails or doesn't scan, and a try that takes too long use none of it. Free has no allowance, and a Pro trial gets its allowance from its first payment.
+
+Owners, admins and members of the workspace can generate; billing members and viewers can't. Each person can make up to {facts.sceneDailyAttempts} tries a day, whatever comes of them, and there's a monthly cap on tries that keep nothing.
+
+### What it won't build
+
+Scenes can't show religious figures or places of worship, flags, logos or brand names, text, real people, maps or skulls. A description that asks for one is refused, and nothing is used from your allowance. If Generate is paused for the month, the page says until when; the built-in scenes keep working.
+
+### Deleting a scene
+
+Delete a scene from **Your scenes** with its options menu. Its share links then open a built-in scene with the same link, and embeds of it show the plain code. Deleting doesn't give the scene back to your allowance.
+
+Your description goes to an AI model to build the scene; your link never does, because the scene is drawn in your browser. [AI Features](/legal/ai-features) says what's sent, to whom and what's kept.
+
+</IfAvailable>

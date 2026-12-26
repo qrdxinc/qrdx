@@ -69,7 +69,8 @@ export function GetProDialog({
 }: GetProDialogProps) {
   const t = useTranslations("nav.getProDialog");
   // Headline features; nothing this deployment can't offer (custom domains,
-  // scan emails, AI art, and the ee/ features without a licence key).
+  // scan emails, AI art, Generate on the scenes page, and the ee/ features
+  // without a licence key).
   // The plans page and the guarantee only where the plans are sold and
   // /pricing is here (not qrdx.dev's, on a self-hosted copy).
   const { has, showsPricing } = useAvailability();
@@ -77,6 +78,7 @@ export function GetProDialog({
     customDomains: has("customDomains"),
     email: has("email"),
     aiArt: has("aiArt"),
+    sceneGenerate: has("sceneGenerate"),
     whiteLabel: has("whiteLabel"),
     conversions: has("conversions"),
   });
@@ -97,6 +99,10 @@ export function GetProDialog({
       case "readyArt":
         return {
           text: t("highlights.pro.readyArt", { readyArt: line.readyArt }),
+        };
+      case "sceneGenerate":
+        return {
+          text: t("highlights.pro.sceneGenerate", { scenes: line.scenes }),
         };
       default:
         return { text: t(`highlights.pro.${line.key}`) };

@@ -7,6 +7,7 @@ import {
   AI_ART_PER_MONTH,
   CUSTOM_DOMAINS,
   READY_ART_ALLOWANCE,
+  SCENE_GENERATE_PER_MONTH,
 } from "@/lib/plan-allowances";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
 
@@ -23,6 +24,7 @@ export type ProHighlight =
   | { key: "linkControls" }
   | { key: "aiArt"; aiArt: number }
   | { key: "readyArt"; readyArt: number }
+  | { key: "sceneGenerate"; scenes: number }
   | { key: "unlimited" };
 
 export type BusinessHighlight =
@@ -43,8 +45,9 @@ export interface UpgradeHighlights {
  * The pricing page lists every limit; this is the short version. Lines a
  * deployment can't offer are left out: custom domains only where they can
  * be added, scan emails only where email is sent, AI art only where it's
- * set up, white-label and conversion tracking only where the server has
- * the QRdx licence (packages/availability/rules.ts).
+ * set up, Generate on the scenes page only where it's released and set up,
+ * white-label and conversion tracking only where the server has the QRdx
+ * licence (packages/availability/rules.ts).
  */
 export function buildUpgradeHighlights(
   options: {
@@ -53,6 +56,8 @@ export function buildUpgradeHighlights(
     aiArt?: boolean;
     /** The ready-made AI art gallery's designs (lib/ready-art), shown with AI art */
     readyArt?: boolean;
+    /** Generate on the scenes page (lib/scenes), availability's `sceneGenerate` */
+    sceneGenerate?: boolean;
     whiteLabel?: boolean;
     conversions?: boolean;
   } = {},
@@ -75,6 +80,9 @@ export function buildUpgradeHighlights(
   }
   if (options.readyArt !== false && options.aiArt !== false) {
     pro.push({ key: "readyArt", readyArt: READY_ART_ALLOWANCE.pro.count });
+  }
+  if (options.sceneGenerate !== false) {
+    pro.push({ key: "sceneGenerate", scenes: SCENE_GENERATE_PER_MONTH.pro });
   }
   pro.push({ key: "unlimited" });
   return {
