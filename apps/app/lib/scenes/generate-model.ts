@@ -184,11 +184,11 @@ function refusalOf(raw: unknown): SpecRefusal | null {
     : "other";
 }
 
-/** A spec, its labels screened; or why there's none. */
-function outcomeOf(raw: unknown): SpecOutcome {
+/** A spec, its labels screened; or why there's none. `prompt` seeds what the answer leaves open. */
+function outcomeOf(raw: unknown, prompt: string): SpecOutcome {
   const refused = refusalOf(raw);
   if (refused) return { kind: "refused", reason: refused };
-  const { spec, issues } = sanitizeSceneSpecDetailed(raw);
+  const { spec, issues } = sanitizeSceneSpecDetailed(raw, { seed: prompt });
   if (!spec) return { kind: "invalid", issues };
   const labels = screenSceneLabels(spec);
   if (!labels.ok) return { kind: "refused", reason: labels.reason };
@@ -240,7 +240,7 @@ export async function generateSceneSpec({
     tally.inputTokens += answer.inputTokens;
     tally.outputTokens += answer.outputTokens;
     tally.costMicros += answer.costMicros;
-    outcome = outcomeOf(answer.output);
+    outcome = outcomeOf(answer.output, prompt);
     if (outcome.kind !== "invalid") return outcome;
     messages.push(
       { role: "assistant", content: answer.text || "{}" },

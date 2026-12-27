@@ -254,7 +254,8 @@ export const sceneSpecModelSchema = z.object({
   light: z.array(
     z.object({ part: z.enum(LIGHT_PART_IDS), weight: z.number() }),
   ),
-  surround: z.enum(SURROUND_IDS),
+  /** Null when the description implies none: the sanitiser picks one by the description */
+  surround: z.enum(SURROUND_IDS).nullable(),
   shape: z.enum(SHAPE_IDS).nullable(),
   eye: z.enum(EYE_IDS),
   centre: z.enum(CENTRE_IDS).nullable(),
