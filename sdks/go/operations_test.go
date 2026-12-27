@@ -191,6 +191,39 @@ func TestEveryOperation(t *testing.T) {
 				}
 				wantQuery(t, req, "event=scan.created")
 			}},
+		{"getTriggerSamples", func() (any, error) { return c.Hooks.TriggerSamples(ctx, "new_scan") },
+			func(t *testing.T, result any, req recorded) {
+				samples := result.([]WebhookEvent)
+				if len(samples) == 0 || samples[0].Type == "" {
+					t.Errorf("samples = %+v", samples)
+				}
+				wantPath(t, req, "/v1/hooks/triggers/new_scan")
+			}},
+		{"subscribeTrigger", func() (any, error) {
+			return c.Hooks.SubscribeTrigger(ctx, "new_scan", "https://example.com/hook")
+		}, func(t *testing.T, result any, req recorded) {
+			if result.(*CreatedHook).Secret == "" {
+				t.Error("no secret")
+			}
+			wantPath(t, req, "/v1/hooks/triggers/new_scan")
+		}},
+		{"unsubscribeTrigger", func() (any, error) {
+			return nil, c.Hooks.UnsubscribeTrigger(ctx, "new_scan", "h1")
+		}, func(t *testing.T, result any, req recorded) {
+			wantPath(t, req, "/v1/hooks/triggers/new_scan/h1")
+		}},
+		{"runAction", func() (any, error) {
+			return c.Actions.Run(ctx, "create_dynamic_code", map[string]any{
+				"destinationUrl": "https://example.com/menu",
+				"title":          "Spring menu",
+			})
+		}, func(t *testing.T, result any, req recorded) {
+			got := result.(map[string]any)
+			if got["id"] == nil && got["image_url"] == nil {
+				t.Errorf("action = %+v", result)
+			}
+			wantPath(t, req, "/v1/actions/create_dynamic_code")
+		}},
 		{"getProfile", func() (any, error) { return c.Me(ctx) },
 			func(t *testing.T, result any, req recorded) {
 				if profile := result.(*Profile); profile.Email == "" {
@@ -302,8 +335,8 @@ func TestEveryOperation(t *testing.T) {
 			t.Errorf("no test calls %s (%s %s)", op.id, op.method, op.path)
 		}
 	}
-	if len(m.spec.ops) != 32 {
-		t.Errorf("the document has %d operations; this client was written for 32", len(m.spec.ops))
+	if len(m.spec.ops) != 36 {
+		t.Errorf("the document has %d operations; this client was written for 36", len(m.spec.ops))
 	}
 }
 

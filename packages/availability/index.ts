@@ -3,4 +3,5 @@
 // slugs, never variable names or values. Pure and client-safe; the app
 // passes its environment in. README.md has the rest.
 
+export * from "./releases";
 export * from "./rules";

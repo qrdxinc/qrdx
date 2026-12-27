@@ -104,6 +104,31 @@ export function checkoutIdFrom(value: unknown): string | null {
   return typeof id === "string" && CHECKOUT_ID.test(id) ? id : null;
 }
 
+/**
+ * What Dodo's return URL says became of the payment (`status`). It never
+ * switches a plan on or records a conversion (anyone can type it): only the
+ * webhook's row does. It says when there's no use waiting for that row.
+ */
+export type DodoReturn = "ok" | "failed" | "incomplete";
+
+const DODO_RETURNS: Record<string, DodoReturn> = {
+  active: "ok",
+  succeeded: "ok",
+  trialing: "ok",
+  failed: "failed",
+  cancelled: "incomplete",
+  canceled: "incomplete",
+  expired: "incomplete",
+};
+
+/** Null when the link has no status, or one this page doesn't know. */
+export function dodoReturnFrom(value: unknown): DodoReturn | null {
+  const status = Array.isArray(value) ? value[0] : value;
+  if (typeof status !== "string") return null;
+  const key = status.trim().toLowerCase();
+  return Object.hasOwn(DODO_RETURNS, key) ? (DODO_RETURNS[key] ?? null) : null;
+}
+
 const statusOf = (error: unknown): number | undefined => {
   const status = (error as { statusCode?: unknown } | null)?.statusCode;
   return typeof status === "number" ? status : undefined;
@@ -119,6 +144,8 @@ export interface ResolveOutcomeOptions {
   checkoutId: string | null;
   /** Dodo's return URL names the subscription (`subscription_id`). */
   dodoSubscriptionId?: string | null;
+  /** And what became of the payment (`status`, dodoReturnFrom) */
+  dodoReturn?: DodoReturn | null;
   /** Null when signed out */
   userId: string | null;
   /** Null when this deployment has no Polar access token */
@@ -150,6 +177,7 @@ export interface PolarLookupFailure {
 export async function resolveCheckoutOutcome({
   checkoutId,
   dodoSubscriptionId = null,
+  dodoReturn = null,
   userId,
   client,
   subscriptions,
@@ -172,16 +200,24 @@ export async function resolveCheckoutOutcome({
   const otherwise = (outcome: CheckoutOutcome) =>
     current ? active(current) : outcome;
 
+  // Dodo said the payment failed or was called off: no row will switch the
+  // plan on, so there's nothing to wait for.
+  const refused =
+    dodoReturn === "failed" || dodoReturn === "incomplete"
+      ? ({ kind: dodoReturn } as const)
+      : null;
   if (dodoSubscriptionId) {
     const row = subscriptions.find((item) => item.id === dodoSubscriptionId);
     if (row) {
       if (entitled(row)) return active(row);
+      if (refused) return otherwise(refused);
       return otherwise(
         STARTING.has(row.status) ? { kind: "processing" } : { kind: "ended" },
       );
     }
-    return otherwise({ kind: "processing" });
+    return otherwise(refused ?? { kind: "processing" });
   }
+  if (refused && !checkoutId) return otherwise(refused);
   if (checkoutId) {
     // The webhook has written this checkout's subscription: it's the answer.
     const row = subscriptions.find((item) => item.checkoutId === checkoutId);

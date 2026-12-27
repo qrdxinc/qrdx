@@ -143,6 +143,24 @@ describe("required variables", () => {
     ).toBeUndefined();
   });
 
+  it("takes Generate's switch and monthly cap as optional, the cap only as a number of dollars", async () => {
+    const unset = await load(REQUIRED_VALUES);
+    expect(unset.SCENE_GENERATE_ENABLED).toBeUndefined();
+    expect(unset.SCENE_GENERATE_MONTHLY_USD).toBeUndefined();
+    const set = await load({
+      ...REQUIRED_VALUES,
+      SCENE_GENERATE_ENABLED: "0",
+      SCENE_GENERATE_MONTHLY_USD: "12.5",
+    });
+    expect(set.SCENE_GENERATE_ENABLED).toBe("0");
+    expect(set.SCENE_GENERATE_MONTHLY_USD).toBe("12.5");
+    const errors = quietErrors();
+    await expect(
+      load({ ...REQUIRED_VALUES, SCENE_GENERATE_MONTHLY_USD: "twenty-ish" }),
+    ).rejects.toThrow("SCENE_GENERATE_MONTHLY_USD");
+    expect(errors.mock.calls.flat().join("\n")).not.toContain("twenty-ish");
+  });
+
   it("names an invalid optional variable without printing its value", async () => {
     const errors = quietErrors();
     await expect(

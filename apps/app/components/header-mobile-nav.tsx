@@ -23,6 +23,7 @@ import {
   LocaleLink as Link,
   useLocalizeHref,
 } from "@/components/i18n/locale-link";
+import { NavNewTag } from "@/components/nav-new-tag";
 import { MOBILE_ROWS, mobileGroups } from "@/config/navigation";
 import { type HeaderLink, useResolveLink } from "./header-nav";
 
@@ -81,6 +82,7 @@ function GroupLink({
               className="size-3 text-muted-foreground"
             />
           )}
+          <NavNewTag className="ms-1.5" newUntil={link.newUntil} />
         </span>
         {link.short && (
           <span className="text-sm text-muted-foreground">{link.short}</span>

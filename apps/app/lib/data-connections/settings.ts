@@ -300,6 +300,10 @@ export interface ResponseSinkInput {
   createLead?: boolean;
   /** Klaviyo only: the list people who consent are subscribed to */
   listId?: string;
+  /** Salesforce / Marketo: also send scans */
+  sendScans?: boolean;
+  /** Marketo only: custom activity type id for scans */
+  activityTypeId?: number;
 }
 
 /**
@@ -308,7 +312,14 @@ export interface ResponseSinkInput {
  */
 export async function saveResponseSink(
   scope: ActiveScope,
-  provider: "hubspot" | "klaviyo" | "mailchimp" | "pipedrive" | "zoho-crm",
+  provider:
+    | "hubspot"
+    | "klaviyo"
+    | "mailchimp"
+    | "marketo"
+    | "pipedrive"
+    | "salesforce"
+    | "zoho-crm",
   input: ResponseSinkInput,
 ): Promise<void> {
   const connection = await requireConnection(scope.userId, provider);
@@ -340,16 +351,32 @@ export async function saveResponseSink(
     }
     patch.listId = input.listId;
   }
+  if (provider === "marketo" && input.activityTypeId) {
+    patch.activityTypeId = input.activityTypeId;
+  }
   const sync = stateOnSave(
     readSyncState(metadata.sync),
     input.enabled,
     scope.organizationId,
   );
-  await patchSettings(connection.id, metadata, patch, sync ? { sync } : {});
+  const scansSync =
+    provider === "salesforce" || provider === "marketo"
+      ? stateOnSave(
+          readSyncState(metadata.scansSync),
+          input.sendScans === true,
+          scope.organizationId,
+        )
+      : undefined;
+  await patchSettings(connection.id, metadata, patch, {
+    ...(sync ? { sync } : {}),
+    ...(scansSync ? { scansSync } : {}),
+  });
   // Turned on, or saved out of "Stopped" (a list picked again, a field
   // fixed): what waited goes out now, like "Retry now", so the panel shows
   // how it went instead of waiting for the next response or the worker.
-  if (sync && sync !== OFF) await runSavedStreams(connection.id);
+  if ((sync && sync !== OFF) || (scansSync && scansSync !== OFF)) {
+    await runSavedStreams(connection.id);
+  }
 }
 
 /** Runs a connection's streams after a save turned one on (never throws). */

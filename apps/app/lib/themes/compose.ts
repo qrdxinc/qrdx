@@ -29,7 +29,7 @@ import {
   type StyleFamily,
   UNSCANNABLE,
 } from "./blocks";
-import { contrastRatio, worstContrast } from "./color";
+import { contrastRatio, FRAME_TEXT_CONTRAST, worstContrast } from "./color";
 
 /** Seeded pseudo-random numbers (mulberry32). */
 export function createRandom(seed: number) {
@@ -65,7 +65,7 @@ export interface ComposedTheme {
 export const MODULE_CONTRAST = 4.5;
 export const EYE_CONTRAST = 3;
 /** Frame label vs what it sits on (the frame, or the code's background) */
-export const FRAME_TEXT_CONTRAST = 4.5;
+export { FRAME_TEXT_CONTRAST } from "./color";
 
 // Most frames set their label on the frame color, but some (border,
 // rounded-border, phone, focus, gradient-border, menu-card: the engine

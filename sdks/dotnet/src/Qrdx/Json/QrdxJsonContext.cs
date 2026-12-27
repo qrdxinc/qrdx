@@ -42,6 +42,9 @@ internal sealed record HookInput(
     [property: JsonPropertyName("target_url")] string TargetUrl,
     [property: JsonPropertyName("events")] IReadOnlyList<HookEvent> Events);
 
+internal sealed record TriggerInput(
+    [property: JsonPropertyName("target_url")] string TargetUrl);
+
 /// <summary>
 /// Every type the client reads or writes, compiled ahead of time: no reflection at run time, so the
 /// library trims and runs under Native AOT. Properties are the API's camelCase (Hook and WebhookEvent
@@ -59,6 +62,10 @@ internal sealed record HookInput(
 [JsonSerializable(typeof(PathAliasInput))]
 [JsonSerializable(typeof(ConversionInput))]
 [JsonSerializable(typeof(HookInput))]
+[JsonSerializable(typeof(TriggerInput))]
+[JsonSerializable(typeof(ActionInput))]
+[JsonSerializable(typeof(System.Text.Json.JsonElement))]
+[JsonSerializable(typeof(DataEnvelope<System.Text.Json.JsonElement>))]
 [JsonSerializable(typeof(BarcodeRenderRequest))]
 [JsonSerializable(typeof(BarcodeInput))]
 [JsonSerializable(typeof(BarcodeUpdate))]

@@ -106,6 +106,7 @@ public sealed class QrdxClient : IDisposable
         Aliases = new AliasesService(_api);
         Conversions = new ConversionsService(_api);
         Hooks = new HooksService(_api);
+        Actions = new ActionsService(_api);
         Themes = new ThemesService(_api);
         Barcodes = new BarcodesService(_api);
         Community = new CommunityService(_api);
@@ -123,6 +124,9 @@ public sealed class QrdxClient : IDisposable
 
     /// <summary>Webhook subscriptions (Business).</summary>
     public HooksService Hooks { get; }
+
+    /// <summary>Zapier and Make actions.</summary>
+    public ActionsService Actions { get; }
 
     /// <summary>Saved designs.</summary>
     public ThemesService Themes { get; }

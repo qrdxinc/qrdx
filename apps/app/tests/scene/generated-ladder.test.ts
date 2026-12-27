@@ -1,0 +1,263 @@
+// The server's scan check of a generated scene (components/scene/generated/
+// scan-check.ts) walking the safety ladder, with a stand-in kit adapter and
+// a stand-in raster, so the check's own order, its stops, its deadline and
+// its signal are held apart from any picture, and that it builds the scene
+// as the page does (id gen:<id>, a key per level). The real adapter's
+// pictures are held by generated-adapter.test.ts and generated-fuzz.test.ts,
+// and the check's raster against the page's own build by
+// generated-picture.test.ts.
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { sanitizeSceneSpec } from "@/components/scene/generated/sanitize";
+import type { SceneSpec } from "@/components/scene/generated/spec";
+import { SCENE_EXAMPLES } from "@/lib/scenes/generate-prompt";
+
+const record = vi.hoisted(() => ({
+  built: [] as number[],
+  drawn: new WeakMap<
+    object,
+    { colour: string; id: string; key: string; link: string; width: number }
+  >(),
+}));
+
+vi.mock("@/components/scene/generated/kit-adapter", () => ({
+  sceneKitAdapter: (_spec: unknown, safety: number) => {
+    record.built.push(safety);
+    return { id: "stub", name: "Stub", safety };
+  },
+}));
+
+vi.mock("@/components/scene/generated/top-raster", () => ({
+  topViewPixels: (
+    definition: { id: string; key: string },
+    link: string,
+    { colour, width }: { colour: string; width: number },
+  ) => {
+    const raster = {
+      data: new Uint8ClampedArray(4),
+      height: 1,
+      quiet: 4,
+      width: 1,
+    };
+    record.drawn.set(raster, {
+      colour,
+      id: definition.id,
+      key: definition.key,
+      link,
+      width,
+    });
+    return raster;
+  },
+}));
+
+const { checkGeneratedScene, LONG_LINK, SCAN_BARS, SHORT_LINK } = await import(
+  "@/components/scene/generated/scan-check"
+);
+const { generatedScene, generatedScenesBuilt } = await import(
+  "@/components/scene/generated/adapter"
+);
+const { SCORE_CODE_WIDTH } = await import(
+  "@/components/scene/scene-score-props"
+);
+
+const ID = "Fir0Example1";
+const SPEC: SceneSpec = (() => {
+  const spec = sanitizeSceneSpec(SCENE_EXAMPLES[0]!.answer);
+  if (!spec) throw new Error("The first prompt example no longer sanitises");
+  return spec;
+})();
+const PALETTES = SPEC.palettes.map((_, index) => `p${index}`);
+const far = () => Date.now() + 60_000;
+
+type Drawn = { colour: string; key: string; link: string; safety: number };
+
+/** A scorer that answers `scoreAt(drawn)` and keeps what it was asked. */
+function scorer(scoreAt: (drawn: Drawn) => number) {
+  const asked: Drawn[] = [];
+  const score = (raster: object, link: string) => {
+    const drawn = record.drawn.get(raster);
+    if (!drawn) throw new Error("A raster the check didn't draw");
+    expect(drawn.link).toBe(link);
+    const entry = {
+      colour: drawn.colour,
+      key: drawn.key,
+      link,
+      safety: Number(drawn.key.slice(drawn.key.lastIndexOf(":s") + 2)),
+    };
+    asked.push(entry);
+    return scoreAt(entry);
+  };
+  return { asked, score };
+}
+
+beforeEach(() => {
+  record.built = [];
+});
+
+describe("the safety ladder", () => {
+  it("has three palettes to check in the example spec", () => {
+    expect(PALETTES.length).toBeGreaterThan(1);
+    expect(generatedScenesBuilt()).toBe(true);
+  });
+
+  it("settles on level 0 when everything passes there, short link first, every palette", async () => {
+    const { asked, score } = scorer(() => 100);
+    const result = await checkGeneratedScene(SPEC, ID, {
+      deadlineMs: far(),
+      score,
+    });
+    expect(result).toEqual({
+      ok: true,
+      safety: 0,
+      scores: {
+        short: PALETTES.map(() => 100),
+        long: PALETTES.map(() => 100),
+      },
+    });
+    expect(asked.map((a) => [a.link, a.colour])).toEqual([
+      ...PALETTES.map((p) => [SHORT_LINK, p]),
+      ...PALETTES.map((p) => [LONG_LINK, p]),
+    ]);
+    expect(record.built).toEqual([0]);
+  });
+
+  it("goes up to level 2 when 0 and 1 fail", async () => {
+    const { score } = scorer(({ safety }) => (safety < 2 ? 40 : 100));
+    const result = await checkGeneratedScene(SPEC, ID, {
+      deadlineMs: far(),
+      score,
+    });
+    expect(result.ok).toBe(true);
+    expect(result.ok && result.safety).toBe(2);
+    expect(record.built).toEqual([0, 1, 2]);
+  });
+
+  it("holds each link to its own bar: 75 is enough on the long link, not the short one", async () => {
+    const { score } = scorer(({ link, safety }) =>
+      link === LONG_LINK ? SCAN_BARS.long : safety === 0 ? 99 : 100,
+    );
+    const result = await checkGeneratedScene(SPEC, ID, {
+      deadlineMs: far(),
+      score,
+    });
+    expect(result.ok && result.safety).toBe(1);
+  });
+
+  it("answers not scannable with the last level's scores when every level fails, and logs level 3", async () => {
+    const errors = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    const { score } = scorer(() => 10);
+    const result = await checkGeneratedScene(SPEC, ID, {
+      deadlineMs: far(),
+      score,
+    });
+    expect(result).toEqual({
+      ok: false,
+      reason: "not-scannable",
+      scores: { short: [10], long: [] },
+    });
+    expect(record.built).toEqual([0, 1, 2, 3]);
+    expect(errors).toHaveBeenCalledTimes(1);
+    expect(String(errors.mock.calls[0]?.[0])).toContain(
+      "scene_generate.level3_failed",
+    );
+    errors.mockRestore();
+  });
+
+  it("stops a level at its first score under the bar", async () => {
+    // Level 0: the second palette on the short link fails
+    const { asked, score } = scorer(({ colour, safety }) =>
+      safety === 0 && colour === "p1" ? 50 : 100,
+    );
+    const result = await checkGeneratedScene(SPEC, ID, {
+      deadlineMs: far(),
+      score,
+    });
+    expect(result.ok && result.safety).toBe(1);
+    const levelZero = asked.filter((a) => a.safety === 0);
+    expect(levelZero.map((a) => a.colour)).toEqual(["p0", "p1"]);
+  });
+
+  it("answers timeout once the deadline has passed, before or between scores", async () => {
+    expect(
+      await checkGeneratedScene(SPEC, ID, {
+        deadlineMs: Date.now() - 1,
+        score: () => 100,
+      }),
+    ).toEqual({ ok: false, reason: "timeout" });
+
+    // The clock passes the deadline during the first score
+    const deadlineMs = Date.now() + 1000;
+    let now = deadlineMs - 1000;
+    const clock = vi.spyOn(Date, "now").mockImplementation(() => now);
+    const { asked, score } = scorer(() => {
+      now = deadlineMs + 1;
+      return 100;
+    });
+    try {
+      const result = await checkGeneratedScene(SPEC, ID, { deadlineMs, score });
+      expect(result).toEqual({ ok: false, reason: "timeout" });
+      expect(asked).toHaveLength(1);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it("stops on the request's signal with its reason", async () => {
+    const controller = new AbortController();
+    const reason = new Error("the person went away");
+    controller.abort(reason);
+    await expect(
+      checkGeneratedScene(SPEC, ID, {
+        deadlineMs: far(),
+        score: () => 100,
+        signal: controller.signal,
+      }),
+    ).rejects.toBe(reason);
+
+    const later = new AbortController();
+    const { asked, score } = scorer(() => {
+      later.abort(reason);
+      return 100;
+    });
+    await expect(
+      checkGeneratedScene(SPEC, ID, {
+        deadlineMs: far(),
+        score,
+        signal: later.signal,
+      }),
+    ).rejects.toBe(reason);
+    expect(asked).toHaveLength(1);
+  });
+
+  it("builds the scene as the page does: id gen:<id>, a key per level, at the score pill's width", async () => {
+    const { score } = scorer(({ safety }) => (safety < 3 ? 0 : 100));
+    const keys = new Set<string>();
+    const ids = new Set<string>();
+    const widths = new Set<number>();
+    const scoreAll = (raster: object, link: string) => {
+      const drawn = record.drawn.get(raster);
+      if (drawn) {
+        keys.add(drawn.key);
+        ids.add(drawn.id);
+        widths.add(drawn.width);
+      }
+      return score(raster, link);
+    };
+    const result = await checkGeneratedScene(SPEC, ID, {
+      deadlineMs: far(),
+      score: scoreAll,
+    });
+    expect(result.ok && result.safety).toBe(3);
+    expect([...ids]).toEqual([`gen:${ID}`]);
+    expect([...keys]).toEqual([0, 1, 2, 3].map((s) => `gen:${ID}:s${s}`));
+    expect([...widths]).toEqual([SCORE_CODE_WIDTH]);
+    // The page's build for the same id and level is the same definition
+    for (const safety of [0, 1, 2, 3] as const) {
+      expect(generatedScene(ID, SPEC, safety)).toMatchObject({
+        id: `gen:${ID}`,
+        key: `gen:${ID}:s${safety}`,
+      });
+    }
+  });
+});

@@ -1,5 +1,5 @@
-// The quiet sign-up lines: waved off for good in this browser, shown once a
-// visit, and the "keep your designs" line only on a return visit. Storage
+// The quiet sign-up lines: waved off for good in this browser (the one after
+// a download rests for a week instead), shown once a visit, and the "keep your designs" line only on a return visit. Storage
 // is a fake; blocked storage must never break the page.
 import { beforeEach, describe, expect, it } from "vitest";
 import {
@@ -10,7 +10,9 @@ import {
   isNudgeCapped,
   isNudgeDismissed,
   markNudgeShown,
+  nextDownloadIndex,
   noteEditorVisitStart,
+  nudgeDismissCount,
   wasNudgeShown,
 } from "@/lib/sign-up-nudges";
 
@@ -44,15 +46,15 @@ beforeEach(() => {
 describe("dismissing a nudge", () => {
   it("is remembered in this browser, per nudge", () => {
     const local = fakeStorage();
-    expect(isNudgeDismissed("after_download", local)).toBe(false);
-    dismissNudge("after_download", local);
-    expect(isNudgeDismissed("after_download", local)).toBe(true);
     expect(isNudgeDismissed("keep_designs", local)).toBe(false);
+    dismissNudge("keep_designs", local);
+    expect(isNudgeDismissed("keep_designs", local)).toBe(true);
+    expect(isNudgeDismissed("after_download", local)).toBe(false);
     // A new page load reads it back from storage.
     __resetSignUpNudgesForTests();
-    expect(isNudgeDismissed("after_download", local)).toBe(true);
+    expect(isNudgeDismissed("keep_designs", local)).toBe(true);
     expect(JSON.parse(local.store.get("qrdx:sign-up-nudges") ?? "")).toEqual([
-      "after_download",
+      "keep_designs",
     ]);
   });
 
@@ -64,9 +66,9 @@ describe("dismissing a nudge", () => {
 
   it("ignores a stored value that isn't a list", () => {
     const local = fakeStorage({ "qrdx:sign-up-nudges": '{"oops":1}' });
-    expect(isNudgeDismissed("after_download", local)).toBe(false);
-    dismissNudge("after_download", local);
-    expect(isNudgeDismissed("after_download", local)).toBe(true);
+    expect(isNudgeDismissed("bulk_done", local)).toBe(false);
+    dismissNudge("bulk_done", local);
+    expect(isNudgeDismissed("bulk_done", local)).toBe(true);
   });
 
   it("shows once a visit", () => {
@@ -76,6 +78,69 @@ describe("dismissing a nudge", () => {
     __resetSignUpNudgesForTests();
     expect(wasNudgeShown("keep_designs", session)).toBe(true);
     expect(wasNudgeShown("after_download", session)).toBe(false);
+  });
+});
+
+describe('"Not now" after a download', () => {
+  const NOW = Date.UTC(2026, 11, 26);
+  const DAY = 24 * 60 * 60 * 1000;
+
+  it("rests it for a week, and the third one is for good", () => {
+    const local = fakeStorage();
+    let now = NOW;
+    for (const count of [1, 2]) {
+      expect(isNudgeDismissed("after_download", local, now)).toBe(false);
+      dismissNudge("after_download", local, now);
+      expect(nudgeDismissCount("after_download", local)).toBe(count);
+      // A new page load, up to the last moment of the week.
+      __resetSignUpNudgesForTests();
+      expect(isNudgeDismissed("after_download", local, now + 7 * DAY - 1)).toBe(
+        true,
+      );
+      now += 7 * DAY;
+    }
+    dismissNudge("after_download", local, now);
+    __resetSignUpNudgesForTests();
+    expect(nudgeDismissCount("after_download", local)).toBe(3);
+    expect(isNudgeDismissed("after_download", local, now + 365 * DAY)).toBe(
+      true,
+    );
+  });
+
+  it('keeps an earlier "Don\'t show this again"', () => {
+    const local = fakeStorage({ "qrdx:sign-up-nudges": '["after_download"]' });
+    expect(isNudgeDismissed("after_download", local, NOW)).toBe(true);
+  });
+
+  it("rests until a reload when storage is blocked", () => {
+    expect(() => dismissNudge("after_download", blocked, NOW)).not.toThrow();
+    expect(isNudgeDismissed("after_download", blocked, NOW)).toBe(true);
+    expect(nudgeDismissCount("after_download", blocked)).toBe(1);
+  });
+
+  it("ignores stored values it can't read", () => {
+    for (const bad of [
+      "not json",
+      "null",
+      "[1]",
+      '{"after_download":null}',
+      '{"after_download":{"count":"3","until":1}}',
+      '{"after_download":{"count":3}}',
+    ]) {
+      const local = fakeStorage({ "qrdx:sign-up-nudge-cooldowns": bad });
+      expect(isNudgeDismissed("after_download", local, NOW), bad).toBe(false);
+    }
+  });
+
+  it("counts the downloads of this tab", () => {
+    const session = fakeStorage();
+    expect(nextDownloadIndex(session)).toBe(1);
+    expect(nextDownloadIndex(session)).toBe(2);
+    __resetSignUpNudgesForTests();
+    expect(nextDownloadIndex(session)).toBe(3);
+    __resetSignUpNudgesForTests();
+    expect(nextDownloadIndex(blocked)).toBe(1);
+    expect(nextDownloadIndex(blocked)).toBe(2);
   });
 });
 
@@ -141,8 +206,9 @@ describe("playground nudge cap", () => {
     markNudgeShown("keep_designs", session);
     expect(isNudgeCapped("keep_designs", session)).toBe(true);
     expect(isNudgeCapped("after_download", session)).toBe(false);
+    // It follows every download, so showing it doesn't use it up.
     markNudgeShown("after_download", session);
-    expect(isNudgeCapped("after_download", session)).toBe(true);
+    expect(isNudgeCapped("after_download", session)).toBe(false);
     // Non-playground nudges are unaffected by the playground cap.
     expect(isNudgeCapped("bulk_done", session)).toBe(false);
   });

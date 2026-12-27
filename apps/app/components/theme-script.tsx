@@ -5,18 +5,23 @@ import {
   // DEFAULT_FONT_SERIF,
   defaultThemeState,
 } from "@/config/qr";
+import { FRAMED_PAGE_PATTERN } from "@/lib/framed-pages";
 
 /**
  * Theme script that runs before React hydration to prevent FOUC
  * and ensure QR editor state is available early.
  *
  * This script initializes the QR editor theme state from localStorage
- * independently of Zustand and loads any required Google Fonts.
+ * independently of Zustand and loads any required Google Fonts. It leaves
+ * storage alone on QR Sekai's embed, which sits in other sites' pages
+ * (lib/framed-pages.ts).
  */
 export function ThemeScript() {
   const scriptContent = `
     // ----- THEME INITIALIZATION -----
     (function() {
+      // Framed on someone else's page: no storage at all.
+      if (new RegExp(${JSON.stringify(FRAMED_PAGE_PATTERN)}).test(location.pathname)) return;
       const storageKey = "editor-storage";
       const root = document.documentElement;
       const defaultState = ${JSON.stringify(defaultThemeState)};

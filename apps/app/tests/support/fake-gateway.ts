@@ -11,7 +11,11 @@ export interface GatewayCall {
   body: any;
 }
 
-type Respond = (call: GatewayCall) => Response | Promise<Response>;
+/** `signal` is the request's own, for a reply that streams until aborted */
+type Respond = (
+  call: GatewayCall,
+  signal?: AbortSignal,
+) => Response | Promise<Response>;
 
 const GATEWAY = "https://ai-gateway.vercel.sh/";
 
@@ -37,7 +41,7 @@ export function installFakeGateway() {
       };
       calls.push(call);
       if (!respond) throw new Error("No fake gateway response set");
-      return respond(call);
+      return respond(call, init?.signal ?? undefined);
     }),
   );
   return {

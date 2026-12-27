@@ -1,0 +1,95 @@
+// Shared by the generated-scene tests: the generated_scene table's column
+// defaults for the fake database, a row builder, and model answers.
+import { sanitizeSceneSpec } from "@/components/scene/generated/sanitize";
+import type {
+  SceneSpec,
+  SceneSpecModelOutput,
+} from "@/components/scene/generated/spec";
+import { SCENE_EXAMPLES } from "@/lib/scenes/generate-prompt";
+import { fakeDb } from "../support/fake-db";
+
+/** What Postgres fills in on insert (packages/database/schema.ts, generatedScene). */
+export function useSceneTable() {
+  fakeDb.defaults("generatedScene", () => ({
+    userId: null,
+    status: "pending",
+    name: null,
+    spec: null,
+    specVersion: 1,
+    kit: "pixel",
+    safety: 0,
+    scores: null,
+    failure: null,
+    plan: null,
+    modelId: null,
+    inputTokens: 0,
+    outputTokens: 0,
+    costMicros: 0,
+    createdAt: new Date(),
+    finishedAt: null,
+  }));
+  fakeDb.unique("generatedScene", "publicId");
+}
+
+/** A model answer the sanitiser keeps as it is: the first of the prompt's examples. */
+export const FIR_ANSWER: SceneSpecModelOutput = SCENE_EXAMPLES[0]!.answer;
+
+export const FIR_SPEC: SceneSpec = (() => {
+  const spec = sanitizeSceneSpec(FIR_ANSWER);
+  if (!spec) throw new Error("The fir example no longer sanitises");
+  return spec;
+})();
+
+let seq = 0;
+
+/** A generated_scene row (a ready Snowy Fir in ws-a by u1, made now) with `patch` over it. */
+export function sceneRow(patch: Record<string, unknown> = {}) {
+  seq += 1;
+  return {
+    id: `row${String(seq).padStart(6, "0")}`,
+    publicId: `Pub${String(seq).padStart(9, "0")}`,
+    organizationId: "ws-a",
+    userId: "u1",
+    status: "ready",
+    prompt: "a snowy fir tree with red baubles",
+    name: FIR_SPEC.name,
+    spec: FIR_SPEC,
+    safety: 1,
+    scores: { short: [100, 100], long: [92, 90] },
+    plan: "pro",
+    modelId: "google/gemini-3-flash",
+    inputTokens: 1200,
+    outputTokens: 600,
+    costMicros: 4100,
+    createdAt: new Date(),
+    finishedAt: new Date(),
+    ...patch,
+  };
+}
+
+/** A language model answer from the gateway, its text the given JSON. */
+export function modelAnswer(
+  output: unknown,
+  { cost = "0.0041", input = 1200, out = 600 } = {},
+): Response {
+  return Response.json({
+    content: [
+      {
+        type: "text",
+        text: typeof output === "string" ? output : JSON.stringify(output),
+      },
+    ],
+    finishReason: { unified: "stop", raw: "STOP" },
+    usage: {
+      inputTokens: {
+        total: input,
+        noCache: input,
+        cacheRead: 0,
+        cacheWrite: 0,
+      },
+      outputTokens: { total: out, text: out, reasoning: 0 },
+    },
+    providerMetadata: { gateway: { cost, generationId: "gen_test" } },
+    warnings: [],
+  });
+}

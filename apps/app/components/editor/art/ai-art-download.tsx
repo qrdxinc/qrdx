@@ -34,6 +34,7 @@ import { downloadImage } from "@/components/sections/ai-art/image-utils";
 import { ART_PRINT_DPI, ART_WEB_SIZE, printFacts } from "@/lib/art-print/pack";
 import { artMockupCode } from "@/lib/mockups/codes";
 import { soundEvent } from "@/lib/sound/emit";
+import { offerPostDownloadUpgrade } from "@/store/post-download-upgrade-store";
 import { useArtPrint } from "./ai-art-download-print";
 import { applyResultAsImageQR } from "./art-canvas";
 
@@ -70,6 +71,7 @@ export function AIArtDownloadDialog({
     if (format === "png") {
       downloadImage(variant.imageUrl, `qrdx-ai-art-${variant.seed}`);
       track("qr_downloaded", { format: "ai-art", source: "playground" });
+      offerPostDownloadUpgrade();
       onOpenChange(false);
       return;
     }
@@ -78,7 +80,10 @@ export function AIArtDownloadDialog({
       result,
       variant,
     );
-    if (done) onOpenChange(false);
+    if (done) {
+      offerPostDownloadUpgrade();
+      onOpenChange(false);
+    }
   };
 
   const turnIntoImageQR = async () => {

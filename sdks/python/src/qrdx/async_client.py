@@ -91,6 +91,7 @@ class AsyncClient:
         self.aliases = AsyncAliases(self)
         self.conversions = AsyncConversions(self)
         self.hooks = AsyncHooks(self)
+        self.actions = AsyncActions(self)
         self.themes = AsyncThemes(self)
         self.barcodes = AsyncBarcodes(self)
         self.community = AsyncCommunity(self)
@@ -408,6 +409,26 @@ class AsyncHooks(_Resource):
     async def samples(self, event: HookEvent) -> list[WebhookEvent]:
         """Sample payloads of ``event``, shaped like real deliveries (``GET /hooks/sample``)."""
         return await self._send(_api.hook_samples(event))
+
+    async def trigger_samples(self, trigger: str) -> list[WebhookEvent]:
+        """Sample payloads for a named Zapier or Make trigger."""
+        return await self._send(_api.trigger_samples(trigger))
+
+    async def subscribe_trigger(self, trigger: str, target_url: str) -> CreatedHook:
+        """Subscribes ``target_url`` to one named trigger. The ``secret`` is shown only once."""
+        return await self._send(_api.subscribe_trigger(trigger, target_url))
+
+    async def unsubscribe_trigger(self, trigger: str, hook_id: str) -> None:
+        """Unsubscribes a named trigger."""
+        return await self._send(_api.unsubscribe_trigger(trigger, hook_id))
+
+
+class AsyncActions(_Resource):
+    """Zapier and Make actions (``client.actions``)."""
+
+    async def run(self, action: str, body: Mapping[str, Any]) -> Any:
+        """Runs one named action (``POST /actions/{action}``)."""
+        return await self._send(_api.run_action(action, body))
 
 
 class AsyncThemes(_Resource):

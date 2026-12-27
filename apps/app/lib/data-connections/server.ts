@@ -28,6 +28,10 @@ import {
   UnsupportedRegionError,
   verifyContentSourceCredentials,
 } from "@repo/integrations";
+import {
+  mintMarketoToken,
+  parseMarketoCredentials,
+} from "@repo/integrations/src/integrations/marketo";
 import { and, eq, inArray } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { env } from "@/env";
@@ -103,6 +107,35 @@ export async function getFreshConnection(
       })
       .where(eq(integration.id, connection.id));
     return { ...connection, accessToken: renewed.accessToken, metadata };
+  }
+  if (provider === "marketo" && connection.refreshToken) {
+    const expires = String(connection.metadata?.tokenExpiresAt ?? "");
+    if (!expires || Date.parse(expires) - Date.now() < 10 * 60_000) {
+      let parsed: unknown = null;
+      try {
+        parsed = JSON.parse(connection.refreshToken) as unknown;
+      } catch {
+        parsed = null;
+      }
+      const credentials = parseMarketoCredentials(parsed);
+      if (credentials) {
+        const minted = await mintMarketoToken(credentials);
+        const metadata = {
+          ...connection.metadata,
+          munchkinId: credentials.munchkinId,
+          tokenExpiresAt: minted.expiresAt.toISOString(),
+        };
+        await db
+          .update(integration)
+          .set({
+            accessToken: encryptApiKey(minted.accessToken),
+            metadata,
+            updatedAt: new Date(),
+          })
+          .where(eq(integration.id, connection.id));
+        return { ...connection, accessToken: minted.accessToken, metadata };
+      }
+    }
   }
   return connection;
 }
@@ -319,6 +352,7 @@ const DATA_OAUTH_PROVIDERS = new Set([
   "klaviyo",
   "mailchimp",
   "pipedrive",
+  "salesforce",
   "zoho-crm",
 ]);
 
@@ -326,7 +360,12 @@ const DATA_OAUTH_PROVIDERS = new Set([
  * Their account details are all in the token response, or there are none to
  * read (Klaviyo's would need a scope QRdx doesn't ask for): no call to make.
  */
-const METADATA_FROM_TOKEN = new Set(["klaviyo", "pipedrive", "zoho-crm"]);
+const METADATA_FROM_TOKEN = new Set([
+  "klaviyo",
+  "pipedrive",
+  "salesforce",
+  "zoho-crm",
+]);
 
 /**
  * Runs right after the token exchange, before the row is saved. Slack: the

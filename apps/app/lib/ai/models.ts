@@ -12,7 +12,8 @@ export type AITextTask =
   | "qr-theme-generation"
   | "prompt-enhancement"
   | "code-suggestions"
-  | "docs-chat";
+  | "docs-chat"
+  | "scene-generation";
 export type AITask = AITextTask | "art";
 
 /** Options for one provider, as `providerOptions[name]` takes them. */
@@ -128,6 +129,13 @@ export const AI_MODELS: { [T in AITextTask]: AIModelChoice } & {
     providers: ["anthropic"],
   },
   /**
+   * Generate on the scenes page: one scene spec as structured output
+   * (components/scene/generated/spec.ts). Gemini for the same reason as the
+   * theme: the spec's schema is all enums and numbers, and the sanitiser
+   * clamps what bounds the schema can't carry.
+   */
+  "scene-generation": { model: "google/gemini-3-flash", providers: GOOGLE },
+  /**
    * AI QR art. GPT Image 2 since 3 November 2026: in scripts/ai/art-eval.ts
    * 7 of 12 of its images scanned as drawn and the rest needed the lightest
    * blend, against 2 of 12 for Nano Banana 2.1.
@@ -135,10 +143,25 @@ export const AI_MODELS: { [T in AITextTask]: AIModelChoice } & {
   art: GPT_IMAGE_2,
 };
 
-/** Text-call options each model creator's provider reads. */
+/**
+ * Text-call options each model creator's provider reads.
+ *
+ * Google: every Google text task is on Gemini 3, which takes a thinking
+ * level (a Gemini 2.5 model would need `thinkingBudget` instead). The
+ * 128-token `thinkingBudget` sent before wasn't kept to: now and then a
+ * theme designer call reasoned about 1,440 tokens and stopped at the
+ * 1,500-token output cap with under 50 tokens of answer. Sending the same
+ * captured designer requests 80 times each (21 Dec 2026), the budget was
+ * cut off by its thinking 5 times, "low" 2 times in 40 and "minimal"
+ * never, with no reasoning tokens and the same cost per call. Generate's
+ * scene spec showed the same: on 10 tree descriptions
+ * (scripts/ai/scene-generate-eval.ts) the budget gave 6 usable first
+ * answers, "minimal" 10 with 0 reasoning tokens.
+ */
 const TEXT_OPTIONS: Record<string, ProviderOptionValues> = {
-  // A short reasoning budget: the theme tool streams one small JSON object.
-  google: { thinkingConfig: { includeThoughts: false, thinkingBudget: 128 } },
+  google: {
+    thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
+  },
 };
 
 /** "anthropic" for "anthropic/claude-haiku-5.5". */

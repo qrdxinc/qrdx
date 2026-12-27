@@ -28,7 +28,7 @@ module Qrdx
     USER_AGENT = "qrdx-ruby/#{VERSION} ruby/#{RUBY_VERSION}".freeze
 
     attr_reader :base_url, :timeout, :max_retries, :max_retry_wait,
-                :codes, :aliases, :conversions, :hooks, :themes, :barcodes, :community, :art
+                :codes, :aliases, :conversions, :hooks, :actions, :themes, :barcodes, :community, :art
 
     # +headers+ are added to every request. +adapter+ sends the requests (see NetHTTPAdapter);
     # +sleep+ waits between retries (a callable taking seconds). Tests pass their own.
@@ -45,8 +45,9 @@ module Qrdx
       @headers = { "User-Agent" => USER_AGENT }.merge(headers.transform_keys(&:to_s)).freeze
       @adapter = adapter
       @sleep = sleep
-      @codes, @aliases, @conversions, @hooks, @themes, @barcodes, @community, @art =
-        [Codes, Aliases, Conversions, Hooks, Themes, Barcodes, Community, Art].map { |resource| resource.new(self) }
+      resources = [Codes, Aliases, Conversions, Hooks, Actions, Themes, Barcodes, Community, Art]
+      @codes, @aliases, @conversions, @hooks, @actions, @themes, @barcodes, @community, @art =
+        resources.map { |resource| resource.new(self) }
       freeze
     end
 

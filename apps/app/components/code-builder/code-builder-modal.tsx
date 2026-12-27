@@ -74,9 +74,9 @@ import type { ShellData } from "@/components/app-shell/shell-data";
 import { useAvailability } from "@/components/availability-provider";
 import {
   IntentProOffer,
-  intentPreviewAfterCreate,
+  intentOfferAfterCreate,
 } from "@/components/billing/intent-pro-offer";
-import { WallPreviewOffer } from "@/components/billing/wall-preview";
+import { WallOffer } from "@/components/billing/wall-preview";
 import { Skeleton } from "@/components/clean/skeleton";
 import { CopyButton } from "@/components/copy-button";
 import { AccountSourcePicker } from "@/components/data-connections/source-picker";
@@ -949,9 +949,11 @@ export default function CodeBuilderModal({
         plan === "business" ? openUpgradeDialog("business") : openGetProDialog()
       }
       unlimitedCodesPlan={plans?.upgrades.unlimitedCodes}
-      // The code cap stopped it: the no-card Pro preview, after which
-      // the same form saves.
-      wallOffer={<WallPreviewOffer onStarted={() => setError(null)} />}
+      // The code cap stopped it: checkout, or the no-card Pro preview, after
+      // which the same form saves.
+      wallOffer={(upgrade) => (
+        <WallOffer onStarted={() => setError(null)} upgrade={upgrade} />
+      )}
     />
   );
 
@@ -1366,7 +1368,7 @@ export default function CodeBuilderModal({
       )}
       {!editing &&
         createdCap &&
-        intentPreviewAfterCreate(createdCap.used, createdCap.limit) && (
+        intentOfferAfterCreate(createdCap.used, createdCap.limit) && (
           <IntentProOffer
             body={intentT("codeCreated", {
               used: createdCap.used + 1,

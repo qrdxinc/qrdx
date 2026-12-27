@@ -180,6 +180,7 @@ export function IntegrationAbout({
   apiKey,
   canOAuth,
   howTo,
+  slug,
 }: {
   name: string;
   capabilities: IntegrationCapability[];
@@ -187,6 +188,7 @@ export function IntegrationAbout({
   apiKey?: IntegrationApiKeyConfig;
   canOAuth: boolean;
   howTo: boolean;
+  slug?: string;
 }) {
   const t = useTranslations("app.settings.integrations.integrationDetail");
   const capabilityKind = useCapabilityKindLabel();
@@ -237,19 +239,25 @@ export function IntegrationAbout({
         <div className="qs-box space-y-4">
           <h2 className="text-base font-semibold">{t("howToConnect")}</h2>
           <ol className="space-y-3">
-            {(apiKey && !canOAuth
+            {(slug === "marketo"
               ? [
-                  t("howTo.keyCreate", { name }),
-                  apiKey.check === "format"
-                    ? t("howTo.keyPasteFormat", { name })
-                    : t("howTo.keyPaste", { name }),
-                  t("howTo.keyDisconnect", { name }),
+                  t("howTo.marketoCreate"),
+                  t("howTo.marketoPaste"),
+                  t("howTo.marketoDisconnect"),
                 ]
-              : [
-                  t("howTo.oauthStart", { name, button: t("enable") }),
-                  t("howTo.oauthApprove"),
-                  t("howTo.oauthReturn"),
-                ]
+              : apiKey && !canOAuth
+                ? [
+                    t("howTo.keyCreate", { name }),
+                    apiKey.check === "format"
+                      ? t("howTo.keyPasteFormat", { name })
+                      : t("howTo.keyPaste", { name }),
+                    t("howTo.keyDisconnect", { name }),
+                  ]
+                : [
+                    t("howTo.oauthStart", { name, button: t("enable") }),
+                    t("howTo.oauthApprove"),
+                    t("howTo.oauthReturn"),
+                  ]
             ).map((step, idx) => (
               <li key={idx} className="flex items-start gap-3 text-sm">
                 <span className="qs-step">{idx + 1}</span>

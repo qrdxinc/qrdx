@@ -1738,6 +1738,21 @@ export const customDomain = pgTable(
   ]
 );
 
+// A workspace's default look for the age gate's screen on codes that use one
+// of its custom domains (apps/app/lib/age-gate/branding.ts). One row per
+// workspace; no row = the plain scan-page style. Reads tolerate the table not
+// existing yet.
+export const gateBranding = pgTable("gate_branding", {
+  organizationId: text("organization_id")
+    .primaryKey()
+    .references(() => organization.id, { onDelete: "cascade" }),
+  // An https image link
+  logo: text("logo"),
+  // #rrggbb
+  accentColor: text("accent_color"),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
 /** Dynamic QR codes: the printed QR encodes a short link that redirects here. */
 export const qrCode = pgTable(
   "qr_code",
@@ -2688,6 +2703,233 @@ export const readyArtDesign = pgTable(
       table.claimedAt
     ),
     index("ready_art_design_claimed_code_id_idx").on(table.claimedCodeId),
+  ]
+);
+
+export const REPORT_FREQUENCIES = ["weekly", "monthly"] as const;
+export type ReportFrequency = (typeof REPORT_FREQUENCIES)[number];
+export const REPORT_FORMATS = ["pdf", "csv"] as const;
+export type ReportFormat = (typeof REPORT_FORMATS)[number];
+
+/**
+ * A workspace's scheduled scan summary, emailed as PDF and/or CSV.
+ * Missing table: the settings page says reports aren't ready yet.
+ */
+export const scheduledReport = pgTable(
+  "scheduled_report",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    createdBy: text("created_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    frequency: text("frequency", { enum: REPORT_FREQUENCIES }).notNull(),
+    formats: json("formats").$type<ReportFormat[]>().notNull(),
+    memberIds: json("member_ids").$type<string[]>().notNull(),
+    emails: json("emails").$type<string[]>().notNull(),
+    paused: boolean("paused").notNull().default(false),
+    lastSentAt: timestamp("last_sent_at"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    index("scheduled_report_organization_id_idx").on(table.organizationId),
+    index("scheduled_report_paused_frequency_idx").on(
+      table.paused,
+      table.frequency
+    ),
+  ]
+);
+
+/**
+ * A hashed SCIM bearer token for one Enterprise SSO workspace. The token
+ * itself is shown once. Missing table: SCIM stays off.
+ */
+export const scimToken = pgTable(
+  "scim_token",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull().unique(),
+    start: text("start").notNull(),
+    createdBy: text("created_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    lastUsedAt: timestamp("last_used_at"),
+    revokedAt: timestamp("revoked_at"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [index("scim_token_organization_id_idx").on(table.organizationId)]
+);
+
+/** SCIM User resource mapped to a workspace member. */
+export const scimUser = pgTable(
+  "scim_user",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    memberId: text("member_id").references(() => member.id, {
+      onDelete: "set null",
+    }),
+    externalId: text("external_id"),
+    userName: text("user_name").notNull(),
+    displayName: text("display_name"),
+    active: boolean("active").notNull().default(true),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    uniqueIndex("scim_user_org_user_name_unique").on(
+      table.organizationId,
+      table.userName
+    ),
+    index("scim_user_organization_id_idx").on(table.organizationId),
+    index("scim_user_user_id_idx").on(table.userId),
+  ]
+);
+
+/** SCIM Group resource. Membership is stored; QRdx roles stay as they are. */
+export const scimGroup = pgTable(
+  "scim_group",
+  {
+    id: text("id").primaryKey(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    displayName: text("display_name").notNull(),
+    externalId: text("external_id"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    uniqueIndex("scim_group_org_display_name_unique").on(
+      table.organizationId,
+      table.displayName
+    ),
+    index("scim_group_organization_id_idx").on(table.organizationId),
+  ]
+);
+
+export const scimGroupMember = pgTable(
+  "scim_group_member",
+  {
+    id: text("id").primaryKey(),
+    groupId: text("group_id")
+      .notNull()
+      .references(() => scimGroup.id, { onDelete: "cascade" }),
+    scimUserId: text("scim_user_id")
+      .notNull()
+      .references(() => scimUser.id, { onDelete: "cascade" }),
+  },
+  (table) => [
+    uniqueIndex("scim_group_member_unique").on(table.groupId, table.scimUserId),
+    index("scim_group_member_group_id_idx").on(table.groupId),
+  ]
+);
+
+/**
+ * generated_scene.status: being made, kept, refused by the content rules,
+ * not scannable after the safety ladder, failed (model, time, cancelled,
+ * over a cap), or deleted by the workspace.
+ */
+export const GENERATED_SCENE_STATUSES = [
+  "pending",
+  "ready",
+  "refused",
+  "rejected",
+  "failed",
+  "deleted",
+] as const;
+export type GeneratedSceneStatus = (typeof GENERATED_SCENE_STATUSES)[number];
+
+/** A kept scene's engine scan scores, one per palette (short link, long link). */
+export interface GeneratedSceneScores {
+  short: number[];
+  long: number[];
+}
+
+/**
+ * 3D scenes made with Generate on the scenes page (apps/app/lib/scenes): one
+ * row per try that got past the content screen. A ready row holds the scene
+ * spec (components/scene/generated/spec.ts, about 2 to 3 KB), which anyone
+ * with its share link (?gen=<public_id>) loads and draws in their browser;
+ * the code's own link never reaches the server. Ready and deleted rows count
+ * against the workspace's month (pending ones for 3 minutes); every row keeps
+ * what its AI call cost. The prompt is private to the workspace. Deleting
+ * the workspace removes its rows; deleting the account keeps them without
+ * the person.
+ */
+export const generatedScene = pgTable(
+  "generated_scene",
+  {
+    id: text("id").primaryKey(),
+    // 12 base62 characters from the CSPRNG: share links can't be guessed
+    publicId: text("public_id").notNull(),
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    userId: text("user_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    status: text("status", { enum: GENERATED_SCENE_STATUSES })
+      .notNull()
+      .default("pending"),
+    // The person's words (never in the public view; cleared on delete)
+    prompt: text("prompt").notNull(),
+    name: text("name"),
+    spec: jsonb("spec").$type<Record<string, unknown>>(),
+    specVersion: integer("spec_version").notNull().default(1),
+    // The adapter that checked the spec (apps/app lib/scenes/config.ts
+    // SCENE_KIT, "organic"; the default is phase A's "pixel")
+    kit: text("kit").notNull().default("pixel"),
+    // The safety level the server's scan check settled on (0 to 3)
+    safety: integer("safety").notNull().default(0),
+    scores: jsonb("scores").$type<GeneratedSceneScores>(),
+    // Why a try didn't end ready: allowance, refused:<reason>, invalid,
+    // not-scannable, timeout, model, aborted, paused
+    failure: text("failure"),
+    // The paid plan at the time
+    plan: text("plan"),
+    modelId: text("model_id"),
+    inputTokens: integer("input_tokens").notNull().default(0),
+    outputTokens: integer("output_tokens").notNull().default(0),
+    // US dollars × 1,000,000, so sums are exact
+    costMicros: integer("cost_micros").notNull().default(0),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    finishedAt: timestamp("finished_at"),
+  },
+  (table) => [
+    uniqueIndex("generated_scene_public_id_unique").on(table.publicId),
+    // A workspace's month, and its list of scenes, newest first.
+    index("generated_scene_org_created_at_idx").on(
+      table.organizationId,
+      table.createdAt
+    ),
+    // A person's tries today.
+    index("generated_scene_user_created_at_idx").on(
+      table.userId,
+      table.createdAt
+    ),
+    // The month's spend across every workspace.
+    index("generated_scene_created_at_idx").on(table.createdAt),
   ]
 );
 

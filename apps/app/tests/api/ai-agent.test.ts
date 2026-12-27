@@ -726,7 +726,8 @@ describe("the QR agent", () => {
         name: "Navy sticker",
         style: expect.objectContaining({
           fgColor: "#1E3A8A",
-          frame: { style: "sticker", text: "Scan me" },
+          // The designer left the frame uncolored: navy, like the eyes
+          frame: { style: "sticker", text: "Scan me", color: "#1E3A8A" },
           showLogo: false,
         }),
       },

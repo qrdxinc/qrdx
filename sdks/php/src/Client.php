@@ -17,6 +17,7 @@ use Qrdx\Internal\Fields;
 use Qrdx\Internal\Request;
 use Qrdx\Internal\Transport;
 use Qrdx\Model\Profile;
+use Qrdx\Service\Actions;
 use Qrdx\Service\Aliases;
 use Qrdx\Service\Art;
 use Qrdx\Service\Barcodes;
@@ -62,6 +63,7 @@ final class Client
     public readonly Aliases $aliases;
     public readonly Conversions $conversions;
     public readonly Hooks $hooks;
+    public readonly Actions $actions;
     public readonly Themes $themes;
     public readonly Barcodes $barcodes;
     public readonly Community $community;
@@ -123,6 +125,7 @@ final class Client
         $this->aliases = new Aliases($this->transport);
         $this->conversions = new Conversions($this->transport);
         $this->hooks = new Hooks($this->transport);
+        $this->actions = new Actions($this->transport);
         $this->themes = new Themes($this->transport);
         $this->barcodes = new Barcodes($this->transport);
         $this->community = new Community($this->transport);

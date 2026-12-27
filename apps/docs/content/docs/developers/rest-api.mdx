@@ -24,6 +24,8 @@ curl https://api.qrdx.dev/v1/codes -H "Authorization: Bearer $QRDX_API_KEY"
 | `POST /v1/art` | `codes:write` | A QR code painted into AI artwork, checked to scan, on the workspace's monthly AI art images. See [AI art API](/docs/developers/ai-art-api) |
 | `POST /v1/conversions` | `codes:write` | Attribute a sale or sign-up to the scan that led to it (Business). See [Tracking and conversions](/docs/tracking-and-conversions) |
 | `/v1/hooks` | `codes:read`, `codes:write` | Subscribe a URL to events, REST Hooks style, for Zapier, Make and n8n. See [Webhooks](/docs/webhooks) |
+| `/v1/hooks/triggers/{trigger}` | `codes:read`, `codes:write` | Named Zapier and Make triggers: `new_scan`, `new_form_response`, `scan_milestone`. See [Zapier and Make](/docs/developers/zapier-make) |
+| `POST /v1/actions/{action}` | `codes:read`, `codes:write` | Zapier and Make actions: create or update a dynamic code, or return a QR image URL |
 | `GET /v1/themes`, `GET /v1/themes/{id}` | `themes:read` | Saved QR themes: the user's for an OAuth token, the workspace's for an API key |
 | `GET /v1/brand-kit` | `themes:read` | The workspace Brand Kit: approved colors, logos, fonts and frames, the design lock, and the minimum scan score |
 | `GET /v1/me` | `profile:read` | The id, name, email and avatar of the key's creator or the token's user |

@@ -1,0 +1,51 @@
+---
+title: SCIM provisioning
+description: Provision and deprovision workspace members from Okta, Microsoft Entra ID or Google Workspace with SCIM 2.0. Part of Business single sign-on.
+---
+
+SCIM lets your identity provider add people to a QRdx workspace and remove them when they leave, without waiting for the next sign-in. It sits next to [single sign-on](/docs/help/teams/single-sign-on): SSO signs people in, SCIM keeps the member list in step.
+
+<Callout type="info">
+  SCIM is part of the **Business** plan, on a server with single sign-on turned on. See [Seats and workspace limits](/docs/help/teams/seats).
+</Callout>
+
+## Before you start
+
+- You need to be an **owner** or **admin**.
+- Single sign-on should already be set up for the workspace.
+- Generating, rotating or revoking the SCIM token asks you to [confirm it's you](/docs/help/privacy-and-security/two-step-verification#confirm-its-you) first.
+
+## Turn SCIM on
+
+1. In the workspace, go to **Settings** → **Single sign-on**.
+2. Under **SCIM provisioning**, copy the **SCIM base URL**. It looks like `https://qrdx.dev/api/scim/v2` (or your own host).
+3. Click **Generate token**. Copy the token now: QRdx stores only a hash and won't show it again.
+4. In your identity provider, create a SCIM app (or turn on provisioning for the QRdx SSO app). Paste the base URL and the token as a Bearer token.
+
+**Rotate token** issues a new token and revokes the old one at once. **Revoke token** turns SCIM off until you generate another.
+
+## What QRdx supports
+
+| Endpoint | What it does |
+| --- | --- |
+| `GET /ServiceProviderConfig` | Patch on, bulk off, filter on |
+| `GET /Schemas` and `GET /ResourceTypes` | User and Group |
+| `GET/POST /Users`, `GET/PUT/PATCH/DELETE /Users/{id}` | List, filter (`userName eq "…"`), create, update, deactivate, delete |
+| `GET/POST /Groups`, `GET/PUT/PATCH/DELETE /Groups/{id}` | Groups and membership |
+
+`userName` is the person's email address. Creating a user adds them to the workspace as a **member** if a seat is free. Setting `active` to false, or deleting the user, removes them from the workspace. The QRdx account itself stays. The workspace owner can't be deprovisioned over SCIM.
+
+Groups are stored so your identity provider can push membership. They don't change QRdx roles: everyone still joins with the role under **New members** on the Single sign-on page.
+
+## Okta, Entra ID and Google Workspace
+
+- **Okta**: add a SCIM 2.0 app, set the base URL and the token, enable Create Users, Update User Attributes and Deactivate Users.
+- **Microsoft Entra ID**: Enterprise applications → Provisioning, tenant URL = SCIM base URL, secret token = the SCIM token.
+- **Google Workspace**: custom SCIM app, same base URL and token.
+
+Send `Authorization: Bearer <token>` on every request. Failed auth answers `401`.
+
+## Related
+
+- [Single sign-on](/docs/help/teams/single-sign-on)
+- [Team roles](/docs/help/teams/roles)

@@ -12,6 +12,7 @@ import {
   connectLimiter,
   getSessionUserId,
 } from "@/lib/connected-accounts/server";
+import { connectConfirmationNeeded } from "@/lib/data-connections/connect-confirmation";
 import { saveKeyConnection } from "@/lib/data-connections/server";
 import { HttpError } from "@/lib/error-response";
 import { settingsActionText } from "@/lib/i18n/settings-action-text";
@@ -31,6 +32,7 @@ const SCHEMA_ISSUES = [
   "tooLong",
   "noSpaces",
   "storeDomainMissing",
+  "munchkinMissing",
 ] as const;
 
 const token = z
@@ -50,9 +52,20 @@ const inputSchema = z.discriminatedUnion("provider", [
     clientId: token.optional(),
     clientSecret: token.optional(),
   }),
+  z.object({
+    provider: z.literal("marketo"),
+    munchkinId: z.string().trim().min(11, "munchkinMissing").max(16),
+    clientId: token,
+    clientSecret: token,
+  }),
 ]);
 
-const NAMES = { stripe: "Stripe", calcom: "Cal.com", shopify: "Shopify" };
+const NAMES = {
+  stripe: "Stripe",
+  calcom: "Cal.com",
+  shopify: "Shopify",
+  marketo: "Marketo",
+};
 
 /** What's wrong with the pasted key, as its key in the catalog; else null. */
 function keyProblem(
@@ -124,6 +137,9 @@ export async function connectDataSourceAction(
   const input = parsed.data as SourceKeyInput;
   const problem = keyProblem(input);
   if (problem) return { ok: false, error: (await text())(problem) };
+
+  const needed = await connectConfirmationNeeded(input.provider, userId);
+  if (needed) return needed;
 
   try {
     await enforceRateLimits([
