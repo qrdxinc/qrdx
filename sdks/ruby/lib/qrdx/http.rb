@@ -119,6 +119,11 @@ module Qrdx
       ->(response) { model.from_api(json(response)) }
     end
 
+    # The answer's `data`, left as JSON.
+    def data_json
+      ->(response) { field(response, "data") }
+    end
+
     # The whole body is a list.
     def array(model)
       ->(response) { list_of(model, json(response)) }

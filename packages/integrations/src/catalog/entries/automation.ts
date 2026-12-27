@@ -114,10 +114,10 @@ export function isFromQRdx(rawBody: string, header: string, secret: string) {
     slug: "zapier",
     name: "Zapier",
     tagline:
-      "Start Zaps from QRdx scans, milestones and form responses with Webhooks by Zapier.",
+      "Start Zaps from QRdx scans, milestones and form responses, and create or update dynamic codes.",
     description: [
-      "Use a Webhooks by Zapier “Catch Hook” trigger as a QRdx webhook endpoint and every event you pick starts your Zap: add form responses to a CRM, email your team at 1,000 scans, or log each scan.",
-      "A scan.created delivery is one batch of up to 100 scans per minute, so use the data.scans line items to act on each scan.",
+      "Use the named REST Hook triggers (`new_scan`, `new_form_response`, `scan_milestone`) or a Webhooks by Zapier Catch Hook. Every event you pick starts your Zap: add form responses to a CRM, email your team at 1,000 scans, or log each scan.",
+      "Actions can create a dynamic code, update one, or return a QR image URL. A scan.created delivery is one batch of up to 100 scans per minute, so use the data.scans line items to act on each scan.",
     ],
     kind: "guide",
     surface: "integrations",
@@ -126,10 +126,10 @@ export function isFromQRdx(rawBody: string, header: string, secret: string) {
     plan: "business",
     builtBy: "QRdx",
     website: "https://zapier.com",
-    docs: "/docs/webhooks#zapier-make-and-n8n-rest-hooks",
+    docs: "/docs/developers/zapier-make",
     primaryAction: ADD_ENDPOINT,
     secondaryAction: WEBHOOK_DOCS,
-    note: "Webhooks by Zapier is a premium Zapier app.",
+    note: "Webhooks by Zapier is a premium Zapier app. An official QRdx Zapier app is published from the vendor portal, not from this repository.",
     steps: [
       {
         title: "Create a Zap with a Catch Hook trigger",
@@ -154,10 +154,10 @@ export function isFromQRdx(rawBody: string, header: string, secret: string) {
     slug: "make",
     name: "Make",
     tagline:
-      "Run Make scenarios on QRdx scans, milestones and form responses with a custom webhook.",
+      "Run Make scenarios on QRdx scans, milestones and form responses, and create or update dynamic codes.",
     description: [
-      "Start a scenario with Make's Webhooks → Custom webhook module and add its address as a QRdx endpoint. Every event you pick runs the scenario, ready to route into thousands of apps.",
-      "Payloads are JSON envelopes with an id, type, created_at and data, so Make can learn the structure from the first request.",
+      "Subscribe with the named REST Hook triggers or start a scenario with Make's Webhooks → Custom webhook module. Every event you pick runs the scenario, ready to route into thousands of apps.",
+      "Actions can create a dynamic code, update one, or return a QR image URL. Payloads are JSON envelopes with an id, type, created_at and data, so Make can learn the structure from the first request.",
     ],
     kind: "guide",
     surface: "integrations",
@@ -166,7 +166,7 @@ export function isFromQRdx(rawBody: string, header: string, secret: string) {
     plan: "business",
     builtBy: "QRdx",
     website: "https://www.make.com",
-    docs: "/docs/webhooks#zapier-make-and-n8n-rest-hooks",
+    docs: "/docs/developers/zapier-make",
     primaryAction: ADD_ENDPOINT,
     secondaryAction: WEBHOOK_DOCS,
     steps: [

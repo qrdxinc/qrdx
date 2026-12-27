@@ -419,6 +419,15 @@ public sealed class ModelsTests
             yield return (Response("~1hooks~1sample", "get", "200", hookEvent), "IReadOnlyList`1:WebhookEvent");
         }
 
+        yield return (Response("~1hooks~1triggers~1{trigger}", "get", "200", "new_scan"), "IReadOnlyList`1:WebhookEvent");
+        yield return (Response("~1hooks~1triggers~1{trigger}", "post", "201", "created"), "CreatedHook");
+        yield return (Request("~1actions~1{action}", "post", "create"), nameof(ActionInput));
+        yield return (Request("~1actions~1{action}", "post", "update"), nameof(ActionInput));
+        yield return (Request("~1actions~1{action}", "post", "image"), nameof(ActionInput));
+        yield return (Response("~1actions~1{action}", "post", "200", "updated"), "DataEnvelope`1:Code");
+        yield return (Response("~1actions~1{action}", "post", "200", "image"), "DataEnvelope`1:JsonElement");
+        yield return (Response("~1actions~1{action}", "post", "201", "created"), "DataEnvelope`1:Code");
+
         yield return (Response("~1me", "get", "200", "profile"), "DataEnvelope`1:Profile");
         yield return (Response("~1themes", "get", "200", "themes"), "DataEnvelope`1:IReadOnlyList`1:Theme");
         yield return (Response("~1themes~1{themeId}", "get", "200", "theme"), "DataEnvelope`1:Theme");
@@ -451,9 +460,12 @@ public sealed class ModelsTests
         return type;
     }
 
-    private static Type Find(string name) => name == "IReadOnlyList`1"
-        ? typeof(IReadOnlyList<>)
-        : typeof(QrdxClient).Assembly.GetTypes().Single(type => type.Name == name && (type.Namespace == "Qrdx" || type.Namespace == "Qrdx.Json"));
+    private static Type Find(string name) => name switch
+    {
+        "IReadOnlyList`1" => typeof(IReadOnlyList<>),
+        "JsonElement" => typeof(JsonElement),
+        _ => typeof(QrdxClient).Assembly.GetTypes().Single(type => type.Name == name && (type.Namespace == "Qrdx" || type.Namespace == "Qrdx.Json")),
+    };
 
     private static JsonTypeInfo TypeInfo(string model) =>
         QrdxJsonContext.Default.Options.GetTypeInfo(model == "ListEnvelope`1" ? typeof(ListEnvelope<CommunityItem>) : Find(model));

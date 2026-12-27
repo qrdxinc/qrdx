@@ -40,6 +40,8 @@ export interface SendEmailOptions {
   tags?: { name: string; value: string }[];
   /** Throw on failure instead of resolving `{ sent: false }` */
   throwOnError?: boolean;
+  /** Files sent with the email (scheduled reports: PDF and CSV) */
+  attachments?: { filename: string; content: Buffer | string }[];
 }
 
 export type SendEmailResult =
@@ -84,6 +86,7 @@ export function createEmailSender({
     idempotencyKey,
     tags,
     throwOnError = false,
+    attachments,
   }: SendEmailOptions): Promise<SendEmailResult> {
     const requested = Array.isArray(to) ? to : [to];
     // Reserved test and example addresses never get email (reserved-address.ts).
@@ -122,6 +125,10 @@ export function createEmailSender({
           text,
           replyTo,
           tags,
+          attachments: attachments?.map((file) => ({
+            filename: file.filename,
+            content: file.content,
+          })),
           headers: unsubscribeUrl
             ? {
                 "List-Unsubscribe": `<${unsubscribeUrl}>`,

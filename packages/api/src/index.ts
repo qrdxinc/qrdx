@@ -5,6 +5,7 @@ export type {
   RenderOptions,
 } from "./client";
 export {
+  Actions,
   Aliases,
   Art,
   Barcodes,

@@ -23,10 +23,10 @@ import {
 import { PlanLock } from "@/app/(app)/dashboard/codes/[id]/_components/routing-panel";
 import { PageSection } from "@/components/app-shell/page-section";
 import { useLocaleRouter as useRouter } from "@/components/i18n/locale-link";
+import { useProFeatureGate } from "@/components/limits/use-pro-feature-gate";
 import { formatCount } from "@/lib/format-count";
 import type { Translator } from "@/lib/i18n/translator";
 import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
-import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 
 type UpdateInput = Parameters<typeof updateCodeLifecycle>[0];
 
@@ -125,9 +125,8 @@ export function LifecyclePanelForm({
   // The server's messages come in this page's language.
   const locale = useLocale();
   const router = useRouter();
-  const openUpgradeDialog = useGetProDialogStore((s) => s.openUpgradeDialog);
-  const upgrade = () =>
-    openUpgradeDialog(plan ?? "pro", { surface: "code_options" });
+  const openGate = useProFeatureGate();
+  const upgrade = () => openGate(plan ?? "pro", { surface: "code_options" });
   const [view, setView] = useState(initial);
   const [password, setPassword] = useState("");
   const [removePassword, setRemovePassword] = useState(false);

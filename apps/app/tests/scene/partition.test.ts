@@ -46,7 +46,7 @@ describe("scene parts from the code's matrix", () => {
 
   it("builds the same parts for the same link", () => {
     const { dark } = getSceneMatrix(LINKS[1]);
-    const limits = SCENES.rooftops.limits;
+    const limits = SCENES.village.limits;
     const a = partitionDark(dark, limits, createRandom(seedFrom("x")));
     const b = partitionDark(dark, limits, createRandom(seedFrom("x")));
     expect(a).toEqual(b);

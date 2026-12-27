@@ -236,11 +236,12 @@ Each variable switches on only its own feature. An empty value counts as unset; 
 
 ### Scheduled jobs
 
-Two routes do the recurring work: `/api/cron/webhooks` retries failed webhook deliveries and deletes old audit log rows, and `/api/cron/digest` sends the weekly digest. On Vercel, `apps/app/vercel.json` schedules them. Anywhere else, nothing calls them until you do. Set `CRON_SECRET` and call both from your scheduler with it:
+Three routes do the recurring work: `/api/cron/webhooks` retries failed webhook deliveries and deletes old audit log rows, `/api/cron/digest` sends the weekly digest, and `/api/cron/reports` sends scheduled scan reports. On Vercel, `apps/app/vercel.json` schedules them. Anywhere else, nothing calls them until you do. Set `CRON_SECRET` and call them from your scheduler with it:
 
 ```text title="crontab (times in UTC)"
 0 4 * * *  curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://qr.example.com/api/cron/webhooks
 0 9 * * 1  curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://qr.example.com/api/cron/digest?shard=all"
+0 8 * * *  curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://qr.example.com/api/cron/reports
 ```
 
 Without the header, the routes answer `401` in production. [Notifications](/docs/notifications#self-hosting) explains the digest's `shard` parameter.

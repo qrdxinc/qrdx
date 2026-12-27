@@ -93,6 +93,7 @@ const CRON_LABELS = {
     "Webhook retries + data syncs (checked every few minutes, runs when due)",
   integrations: "Data syncs (optional schedule)",
   digest: "Weekly digest (Mondays)",
+  reports: "Scheduled scan reports (daily)",
 };
 
 async function Cron() {

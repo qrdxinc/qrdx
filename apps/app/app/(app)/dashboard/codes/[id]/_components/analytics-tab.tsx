@@ -296,14 +296,23 @@ export async function AnalyticsTab({
           {t.rich("yourPlanKeepsValueValue2", {
             value: retentionText(retentionDays, t),
             value2: upgradeRetentionText(retentionDays, t),
-            link: (chunks) => (
-              <Link
-                className="underline"
-                href={pricingHref("analytics_locked")}
-              >
-                {chunks}
-              </Link>
-            ),
+            // Checkout opens from the dialog; the plans page while it's closed.
+            link: (chunks) =>
+              onSale ? (
+                <UpgradeDialogLink
+                  className="underline"
+                  surface="analytics_locked"
+                >
+                  {chunks}
+                </UpgradeDialogLink>
+              ) : (
+                <Link
+                  className="underline"
+                  href={pricingHref("analytics_locked")}
+                >
+                  {chunks}
+                </Link>
+              ),
           })}
         </p>
       )}

@@ -81,6 +81,16 @@ describe("method results", () => {
     expectTypeOf(qrdx.hooks.samples).returns.resolves.toEqualTypeOf<
       WebhookEvent[]
     >();
+    expectTypeOf(qrdx.hooks.triggerSamples).returns.resolves.toEqualTypeOf<
+      WebhookEvent[]
+    >();
+    expectTypeOf(
+      qrdx.hooks.subscribeTrigger
+    ).returns.resolves.toEqualTypeOf<CreatedHook>();
+    expectTypeOf(
+      qrdx.hooks.unsubscribeTrigger
+    ).returns.resolves.toEqualTypeOf<void>();
+    expectTypeOf(qrdx.actions.run).returns.resolves.toEqualTypeOf<unknown>();
     expectTypeOf(qrdx.themes.get).returns.resolves.toEqualTypeOf<Theme>();
     expectTypeOf(
       qrdx.themes.brandKit

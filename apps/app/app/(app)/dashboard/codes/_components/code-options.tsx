@@ -53,8 +53,9 @@ import { UtmPanel } from "@/app/(app)/dashboard/codes/[id]/_components/utm-panel
 import { useAvailability } from "@/components/availability-provider";
 import { Skeleton } from "@/components/clean/skeleton";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { useProFeatureGate } from "@/components/limits/use-pro-feature-gate";
 import { pricingHref } from "@/lib/checkout-surface";
-import { PLAN_NAMES } from "@/lib/pricing";
+import { type PaidPlan, PLAN_NAMES } from "@/lib/pricing";
 
 /** One icon per option; none repeats in the grid. */
 export const OPTION_ICONS: Record<CodeOptionId, Icon> = {
@@ -194,6 +195,26 @@ export function CodeOptionGrid({
   );
 }
 
+/** "Compare plans" for an option the plan lacks: the Get Pro dialog. */
+function ProOptionLink({
+  plan,
+  children,
+}: {
+  plan: PaidPlan;
+  children: ReactNode;
+}) {
+  const openGate = useProFeatureGate();
+  return (
+    <button
+      className="underline underline-offset-4"
+      onClick={() => openGate(plan, { surface: "code_options" })}
+      type="button"
+    >
+      {children}
+    </button>
+  );
+}
+
 /**
  * Above an option's panel: the plans that unlock it, whether this
  * workspace's plan does, and a link to compare plans.
@@ -217,14 +238,16 @@ export function CodeOptionPlanNote({
         plans: formatPlanList(access.plans, locale),
         value: PLAN_NAMES[plans.plan],
         link: (chunks) =>
-          showsPricing ? (
+          !showsPricing ? null : access.requiredPlan && !access.included ? (
+            <ProOptionLink plan={access.requiredPlan}>{chunks}</ProOptionLink>
+          ) : (
             <Link
               className="underline underline-offset-4"
               href={pricingHref("code_options")}
             >
               {chunks}
             </Link>
-          ) : null,
+          ),
       })}
     </>
   );

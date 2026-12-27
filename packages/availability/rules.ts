@@ -19,6 +19,7 @@ import { EE_LICENSE_ENV, type EeFeature } from "@repo/auth/ee-license";
 import { passkeyRelyingParty } from "@repo/auth/passkey-rp";
 import { isQrdxDeployment } from "./deployment";
 import { isFlagOn } from "./flags";
+import { SCENE_GENERATE_RELEASED } from "./releases";
 import {
   WORKSPACE_PATTERN_PREFIX,
   workspacePattern,
@@ -29,6 +30,8 @@ export const FEATURE_IDS = [
   "aiArt",
   // The docs assistant (Ask AI in the docs)
   "docsChat",
+  // Generate on the scenes page: a new 3D scene from a description
+  "sceneGenerate",
   "customDomains",
   "domainConnect",
   "fileStorage",
@@ -159,6 +162,21 @@ export const FEATURE_RULES: Record<FeatureId, FeatureRule> = {
     name: "Docs assistant (Vercel AI Gateway, docs site)",
     requires: () => ["AI_GATEWAY_API_KEY", "DOCS_ZONE_URL"],
     usable: (ctx) => isDocsChatSwitchedOn(ctx.env.DOCS_CHAT_ENABLED),
+  },
+  sceneGenerate: {
+    // Generate on the scenes page (apps/app/lib/scenes): one text-model call
+    // through the gateway writes a scene spec, checked for scanning before
+    // it's kept; paid plans only. Off everywhere until it's released
+    // (SCENE_GENERATE_RELEASED, ./releases.ts); then off where
+    // SCENE_GENERATE_ENABLED says "0" or "false" (the kill switch; unset
+    // means on). No page goes with it: the scenes page itself stays.
+    name: "Generate 3D scenes (Vercel AI Gateway)",
+    requires: () => ["AI_GATEWAY_API_KEY"],
+    usable: (ctx) =>
+      SCENE_GENERATE_RELEASED &&
+      isSceneGenerateSwitchedOn(ctx.env.SCENE_GENERATE_ENABLED),
+    unusableReason:
+      "Off in code until it's released (SCENE_GENERATE_RELEASED in packages/availability/releases.ts), or switched off here with SCENE_GENERATE_ENABLED=0 or false.",
   },
   customDomains: {
     // Serving domains already verified never depends on this: proxy.ts reads
@@ -537,6 +555,15 @@ export function eeOnEveryPlan(ctx: FeatureContext): boolean {
  * "false" (any other value, or none, leaves it on).
  */
 export function isDocsChatSwitchedOn(value: string | undefined): boolean {
+  const flag = value?.trim().toLowerCase();
+  return !(flag === "0" || flag === "false");
+}
+
+/**
+ * Generate's switch on the scenes page: on unless SCENE_GENERATE_ENABLED is
+ * "0" or "false" (any other value, or none, leaves it on).
+ */
+export function isSceneGenerateSwitchedOn(value: string | undefined): boolean {
   const flag = value?.trim().toLowerCase();
   return !(flag === "0" || flag === "false");
 }

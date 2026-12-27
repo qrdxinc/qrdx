@@ -46,8 +46,11 @@ jobs:
     # (#943, #945) took the qrdx package alone from 16 to 30 minutes, and two
     # full runs were cut off at 45 with the app's tests still going. 75 fits
     # a full run plus a release run's wait of up to 20 minutes for a staging
-    # run of the same code, and still stops a hung job.
-    timeout-minutes: 75
+    # run of the same code, and still stops a hung job. On 2026-12-25 the
+    # qrdx package's tests took 60 minutes (40 on the green run that morning)
+    # and the app's were still going when three full runs, main's own push
+    # run among them, were cut off at 75. 120 leaves room again.
+    timeout-minutes: 120
     # An explicit bash shell runs with -eo pipefail, so a failing command
     # piped into tee still fails its step.
     defaults:

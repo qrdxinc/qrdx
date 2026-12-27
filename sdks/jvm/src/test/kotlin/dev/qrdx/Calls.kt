@@ -1,5 +1,8 @@
 package dev.qrdx
 
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
+
 /** One call per operationId in openapi.json, the Kotlin way. */
 object Calls {
     val operations: Map<String, (QrdxClient) -> Any?> =
@@ -28,6 +31,18 @@ object Calls {
             "getHook" to { it.hooks.get("hook_1") },
             "deleteHook" to { it.hooks.delete("hook_1") },
             "getHookSamples" to { it.hooks.samples(HookEvent.SCAN_CREATED) },
+            "getTriggerSamples" to { it.hooks.triggerSamples("new_scan") },
+            "subscribeTrigger" to { it.hooks.subscribeTrigger("new_scan", "https://example.com/hooks/qrdx") },
+            "unsubscribeTrigger" to { it.hooks.unsubscribeTrigger("new_scan", "hook_1") },
+            "runAction" to {
+                it.actions.run(
+                    "create_dynamic_code",
+                    buildJsonObject {
+                        put("destinationUrl", "https://example.com/menu")
+                        put("title", "Spring menu")
+                    },
+                )
+            },
             "getProfile" to { it.me() },
             "listThemes" to { it.themes.list() },
             "getTheme" to { it.themes.get("theme_1") },

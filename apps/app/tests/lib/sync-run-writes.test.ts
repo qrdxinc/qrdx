@@ -173,6 +173,10 @@ vi.mock("@/lib/events/worker-due", () => ({
 }));
 vi.mock("@/lib/data-connections/server", () => ({
   dataCallsAllowed: () => true,
+  getFreshConnection: async () => ({
+    status: "active",
+    accessToken: "AbCdEfGhIjKlMnOpQrStUvWxYz012345",
+  }),
 }));
 vi.mock("@/lib/data-connections/data", () => ({
   syncPauseReason: async () => store.pause,

@@ -307,6 +307,11 @@ describe("the main buttons and links name their own surface", () => {
     ],
     ["components/sections/ai-art/ai-art-studio.tsx", 'surface="ai_art_studio"'],
     ["components/editor/art/ai-art-panel.tsx", 'surface="art_tab"'],
+    // Generate on the scenes page: its faded gate and the upgrade to Business
+    [
+      "components/scene/generate/generate-section.tsx",
+      'surface="scenes_generate"',
+    ],
     ["components/get-pro-cta.tsx", 'pricingHref("header_get_pro")'],
     ["components/app-shell/upgrade-row.tsx", 'pricingHref("sidebar_upgrade")'],
     [
@@ -320,6 +325,10 @@ describe("the main buttons and links name their own surface", () => {
       'pricingHref("scan_milestone_email", "month")',
     ],
     ["app/(app)/(home)/success/page.tsx", 'pricingHref("success_page")'],
+    [
+      "components/billing/post-download-upgrade.tsx",
+      "pricingHref(POST_DOWNLOAD_SURFACE)",
+    ],
   ])("%s: %s", (file, needle) => {
     expect(read(file)).toContain(needle);
   });
@@ -340,6 +349,7 @@ describe("pricing_opened and upgrade_clicked", () => {
     // The dialog and a limit's link, with the surface they're given
     ["components/get-pro-dialog.tsx", ""],
     ["components/limits/upgrade-button.tsx", ""],
+    ["components/billing/post-download-upgrade.tsx", "POST_DOWNLOAD_SURFACE"],
   ])("a link to /pricing sends pricing_opened: %s", (file, surface) => {
     const source = read(file);
     expect(source).toMatch(

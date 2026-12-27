@@ -19,6 +19,7 @@ import {
   fileAsset,
   folder,
   formResponse,
+  generatedScene,
   integration,
   landingPage,
   landingPageVersion,
@@ -490,6 +491,21 @@ export function exportQueries(userId: string) {
       .from(blogCommentReport)
       .where(eq(blogCommentReport.reporterUserId, userId))
       .orderBy(asc(blogCommentReport.createdAt)),
+
+    // 3D scenes made with Generate (lib/scenes), deleted ones without their
+    // name; read only when the table exists (lib/account/export/entries.ts).
+    generatedScenes: db
+      .select({
+        id: generatedScene.publicId,
+        teamId: generatedScene.organizationId,
+        status: generatedScene.status,
+        prompt: generatedScene.prompt,
+        name: generatedScene.name,
+        createdAt: generatedScene.createdAt,
+      })
+      .from(generatedScene)
+      .where(eq(generatedScene.userId, userId))
+      .orderBy(asc(generatedScene.createdAt)),
 
     folders: db
       .select({

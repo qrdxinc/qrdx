@@ -1,4 +1,4 @@
-// `new Qrdx()`: the QRdx REST API's 32 operations, grouped by the API's tags.
+// `new Qrdx()`: the QRdx REST API's 36 operations, grouped by the API's tags.
 // Method names follow the Python client (sdks/python), in camelCase.
 import {
   type Call,
@@ -155,6 +155,7 @@ export class Qrdx {
   readonly aliases: Aliases;
   readonly conversions: Conversions;
   readonly hooks: Hooks;
+  readonly actions: Actions;
   readonly themes: Themes;
   readonly barcodes: Barcodes;
   readonly community: Community;
@@ -169,6 +170,7 @@ export class Qrdx {
     this.aliases = new Aliases(send);
     this.conversions = new Conversions(send);
     this.hooks = new Hooks(send);
+    this.actions = new Actions(send);
     this.themes = new Themes(send);
     this.barcodes = new Barcodes(send);
     this.community = new Community(send);
@@ -547,6 +549,81 @@ export class Hooks extends Resource {
       }),
       options
     );
+  }
+
+  /** Sample payloads for a named Zapier or Make trigger (`GET /hooks/triggers/{trigger}`). */
+  triggerSamples(
+    trigger: string,
+    options?: RequestOptions
+  ): Promise<WebhookEvent[]> {
+    return this.send(
+      () => ({
+        method: "GET",
+        path: `/hooks/triggers/${id(trigger)}`,
+        read: "json",
+      }),
+      options
+    );
+  }
+
+  /** Subscribes `targetUrl` to one named trigger. The answer's `secret` is shown only once. */
+  subscribeTrigger(
+    trigger: string,
+    targetUrl: string,
+    options?: RequestOptions
+  ): Promise<CreatedHook> {
+    return this.send(() => {
+      if (typeof targetUrl !== "string" || targetUrl === "") {
+        throw new TypeError("targetUrl must be a non-empty string");
+      }
+      return {
+        method: "POST",
+        path: `/hooks/triggers/${id(trigger)}`,
+        body: { target_url: targetUrl },
+        read: "json",
+      };
+    }, options);
+  }
+
+  /** Unsubscribes a named trigger (`DELETE /hooks/triggers/{trigger}/{id}`). */
+  unsubscribeTrigger(
+    trigger: string,
+    hookId: string,
+    options?: RequestOptions
+  ): Promise<void> {
+    return this.send(
+      () => ({
+        method: "DELETE",
+        path: `/hooks/triggers/${id(trigger)}/${id(hookId)}`,
+        read: "none",
+      }),
+      options
+    );
+  }
+}
+
+/** Zapier and Make actions (`qrdx.actions`). */
+export class Actions extends Resource {
+  /**
+   * Runs one named action (`POST /actions/{action}`): create or update a
+   * dynamic code, or return a QR image URL.
+   */
+  run(
+    action: string,
+    body: Record<string, unknown>,
+    options?: RequestOptions
+  ): Promise<unknown> {
+    return this.send(() => {
+      if (body === null || typeof body !== "object" || Array.isArray(body)) {
+        throw new TypeError("action body must be an object");
+      }
+      return {
+        method: "POST",
+        path: `/actions/${id(action)}`,
+        body,
+        read: "data",
+      };
+    }, options);
   }
 }
 

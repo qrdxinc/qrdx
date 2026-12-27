@@ -69,6 +69,10 @@ export function CapMeter({
       )
     : null;
 
+  const link = upgrade && (
+    <UpgradeButton surface={surface} upgrade={upgrade} variant="outline" />
+  );
+
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
       <div className="min-w-0 flex-1 space-y-2">
@@ -98,21 +102,18 @@ export function CapMeter({
           {copy ? `${copy.statusSentence} ${copy.reason}` : note}
         </p>
       </div>
-      {(upgrade || copy) && (
+      {upgrade && (
         <div className="flex shrink-0 flex-col gap-3 self-start sm:self-center">
-          {upgrade && (
-            <UpgradeButton
-              surface={surface}
-              upgrade={upgrade}
-              variant="outline"
-            />
-          )}
-          {copy && (
+          {/* From 90%, checkout itself for someone it lifts; else the link. */}
+          {copy && upgrade?.plan === "pro" ? (
             <IntentProOffer
               body={intent("nearLimit")}
+              fallback={link}
               source={surface}
               wanted
             />
+          ) : (
+            link
           )}
         </div>
       )}

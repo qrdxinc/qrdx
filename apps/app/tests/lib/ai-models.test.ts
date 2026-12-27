@@ -32,6 +32,7 @@ describe("the model map", () => {
         "docs-chat",
         "prompt-enhancement",
         "qr-theme-generation",
+        "scene-generation",
       ].sort(),
     );
     for (const task of TASKS) {
@@ -39,7 +40,7 @@ describe("the model map", () => {
     }
   });
 
-  it("uses Claude Haiku 5.5 for text, Gemini 3 Flash for the theme schema and GPT Image 2 for art", () => {
+  it("uses Claude Haiku 5.5 for text, Gemini 3 Flash for the theme schema and scenes, and GPT Image 2 for art", () => {
     expect(AI_MODELS.base.model).toBe("anthropic/claude-haiku-5.5");
     // The docs assistant: the same small model and pinning as the theme chat.
     expect(AI_MODELS["docs-chat"]).toEqual(AI_MODELS.base);
@@ -51,6 +52,10 @@ describe("the model map", () => {
     );
     expect(AI_MODELS["qr-theme-generation"].model).toBe(
       "google/gemini-3-flash",
+    );
+    // Generate on the scenes page: the same model and pinning as the theme schema.
+    expect(AI_MODELS["scene-generation"]).toEqual(
+      AI_MODELS["qr-theme-generation"],
     );
     expect(AI_MODELS.art).toMatchObject({
       model: "openai/gpt-image-2",
@@ -78,7 +83,7 @@ describe("the model map", () => {
 });
 
 describe("provider options", () => {
-  it("send Google's thinking budget only to Google models", () => {
+  it("send Google's thinking level only to Google models", () => {
     expect(textProviderOptions("base")).toEqual({
       gateway: { disallowPromptTraining: true, only: ["anthropic"] },
     });
@@ -94,9 +99,29 @@ describe("provider options", () => {
     expect(textProviderOptions("qr-theme-generation")).toEqual({
       gateway: { disallowPromptTraining: true, only: ["google", "vertex"] },
       google: {
-        thinkingConfig: { includeThoughts: false, thinkingBudget: 128 },
+        thinkingConfig: { includeThoughts: false, thinkingLevel: "minimal" },
       },
     });
+  });
+
+  it("give every Google text task a Gemini 3 model and a thinking level, never a budget", () => {
+    // Gemini 3 doesn't keep to thinkingBudget (a theme call reasoned 1,437
+    // tokens on a 128 budget and stopped at the output cap); it takes a
+    // level. A Gemini 2.5 model would need the budget instead.
+    const google = TASKS.filter(
+      (task) => task !== "art" && creatorOf(AI_MODELS[task].model) === "google",
+    ) as Exclude<AITask, "art">[];
+    expect(google).toContain("qr-theme-generation");
+    for (const task of google) {
+      expect(AI_MODELS[task].model, task).toMatch(/^google\/gemini-3/);
+      const { thinkingConfig } = textProviderOptions(task).google as {
+        thinkingConfig: Record<string, unknown>;
+      };
+      expect(thinkingConfig, task).toEqual({
+        includeThoughts: false,
+        thinkingLevel: "minimal",
+      });
+    }
   });
 
   it("route the art model to OpenAI only, with no prompt training, and ask Gemini for one square 1K image", () => {

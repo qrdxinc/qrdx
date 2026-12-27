@@ -2,40 +2,144 @@
 
 import { CANONICAL_HOST, CANONICAL_ORIGIN } from "@repo/config";
 import { toast } from "@repo/design-system";
+import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
+import { Button } from "@repo/design-system/components/ui/button";
+import { Input } from "@repo/design-system/components/ui/input";
+import { ScrollArea } from "@repo/design-system/components/ui/scroll-area";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@repo/design-system/components/ui/tabs";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@repo/design-system/components/ui/toggle-group";
+import { cleanFonts } from "@repo/design-system/lib/clean-fonts";
 import { cn } from "@repo/design-system/lib/utils";
-import { Copy, Import, Share, TickCircle } from "iconsax-reactjs";
+import {
+  ArrowLeft,
+  Back,
+  Brush2,
+  Gallery,
+  Import,
+  Link21,
+  Moon,
+  RotateLeft,
+  ScanBarcode,
+  Share,
+  Shuffle,
+  Sun1,
+  Sun as SunIcon,
+} from "iconsax-reactjs";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import {
-  type FormEvent,
+  type ReactNode,
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
 } from "react";
+import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
+import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { useLocalizeHref } from "@/lib/i18n/use-localize-href";
+import { playgroundHref } from "@/lib/playground-links";
 import {
-  DEFAULT_SCENE,
   decodeSceneHash,
+  decodeSceneQuery,
   encodeSceneHash,
+  encodeSceneQuery,
   parseSceneLink,
-  SCENE_IDS,
   SCENE_LINK_MAX,
-  SCENE_PICTURE_SIZE,
   type SceneLinkError,
 } from "@/lib/scene-link";
 import { soundEvent } from "@/lib/sound/emit";
+import { BACKDROP_LOOKS } from "./backdrops";
+import {
+  BACKDROP_IDS,
+  type BackdropId,
+  COMBINATION_COUNT,
+  defaultChoice,
+  generatedChoice,
+  HERO_CHOICES,
+  type HeroId,
+  hasOwnWeather,
+  isIslandHero,
+  isPlainHero,
+  LIGHT_BACKDROPS,
+  LIGHT_IDS,
+  type LightId,
+  RELEASED_SCENES,
+  type SceneChoice,
+  SKY_IDS,
+  type SkyId,
+  shuffleChoice,
+  toSafetyLevel,
+} from "./catalog";
+import {
+  loadGeneratedScene,
+  useGeneratedScene,
+} from "./generate/generated-scenes";
+import { checkSceneLocally } from "./generate/local-check";
+import { useGenerate } from "./generate/use-generate";
+import type { SceneSpec } from "./generated/spec";
 import { SceneFallback } from "./qr-scenes-fallback";
-import { SceneView, type SceneViewHandle } from "./qr-scenes-view";
-import type { SceneId } from "./scenes";
+import { ShareSheet } from "./qr-scenes-share";
+import {
+  SceneView,
+  type SceneViewHandle,
+  type TurnPhase,
+} from "./qr-scenes-view";
+import { SceneScorePill } from "./scene-score-pill";
+import type { FrameRect } from "./stage";
+import { SWATCHES } from "./swatches";
 
-// The /qr-scenes page's tool: a link, a scene, the 3D view that turns into
-// the link's code, and sharing and downloads. Nothing leaves the browser:
-// the link lives in this page's state and its URL hash (lib/scene-link.ts).
+// QR Sekai (/sekai), the 3D scenes in the playground's shell: its top
+// bar (the brand, the way back to the editor, Share and Download), its left
+// panel of tabs (Link, Scene, Style) and the stage filling the rest, with
+// the hint, the turn button and the scan score. On phones, the playground's
+// phone layout: the stage on top, the panel in a sheet under it, Share and
+// Download in a bottom bar. Nothing leaves the browser: the link lives in
+// this page's state and its URL hash, the combination in its query
+// (lib/scene-link.ts), both written with history.replaceState.
 
-/** The plain code's PNG size, px square. */
-const CODE_SIZE = 1024;
+// Generate (AI-built scenes) at the top of the Scene tab: loaded only where
+// the server offers it, so a deployment without it carries none of its code
+const GenerateSection = dynamic(
+  () => import("./generate/generate-section").then((m) => m.GenerateSection),
+  { ssr: false },
+);
 
-/** Whether this browser can make a WebGL context (checked on a spare canvas). */
+// The season's character on the stage's corner, as the playground has
+const SeasonalEditorCanvas = dynamic(
+  () =>
+    import("@/components/seasonal/playground-layer").then(
+      (m) => m.SeasonalEditorCanvas,
+    ),
+  { ssr: false },
+);
+
+const LIGHT_ICONS = { day: Sun1, golden: SunIcon, night: Moon } as const;
+
+/** A small still of each scene at an angle (public/images/qr-scenes), for the Scene cards. */
+export const sceneCardSrc = (scene: HeroId) =>
+  `/images/qr-scenes/${scene}-card.webp`;
+
+// The playground's panel tabs (components/qr-control-panel.tsx): the app's
+// segmented cells edge to edge (styles/clean-playground.css .qp-tabs)
+const listClass =
+  "qp-tablist flex h-11 w-full gap-0 rounded-none bg-transparent p-0";
+const triggerClass =
+  "qp-tab text-muted-foreground hover:text-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground dark:data-[state=active]:border-foreground h-full flex-auto gap-1.5 rounded-none border-0 border-b-2 border-transparent bg-transparent px-1 text-[13px] shadow-none transition-colors data-[state=active]:bg-transparent data-[state=active]:shadow-none dark:data-[state=active]:bg-transparent [&>svg]:@max-[19.5rem]:hidden";
+const scrollAreaClass =
+  "h-full [&_[data-slot=scroll-area-viewport]>div]:!block";
+
+type Tab = "link" | "scene" | "style";
+
 function hasWebGL(): boolean {
   try {
     const canvas = document.createElement("canvas");
@@ -49,41 +153,155 @@ function hasWebGL(): boolean {
   }
 }
 
-function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
+function useMedia(query: string): boolean {
+  const [matches, setMatches] = useState(false);
   useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(query.matches);
+    const list = window.matchMedia(query);
+    const update = () => setMatches(list.matches);
     update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return reduced;
+    list.addEventListener("change", update);
+    return () => list.removeEventListener("change", update);
+  }, [query]);
+  return matches;
 }
 
-const loadCode = () => import("./qr-scenes-code");
+/**
+ * Where the scene goes on the stage: clear of the hint row along its top
+ * and the scan score along its bottom, at an angle and facing you.
+ */
+function framesFor(stage: HTMLElement): {
+  angled: FrameRect;
+  faced: FrameRect;
+} {
+  const box = stage.getBoundingClientRect();
+  const phone = box.width < 640;
+  const top = phone ? 40 : 56;
+  // On phones the panel's sheet overlaps the stage's foot by 12 px
+  const bottom = Math.max(top + 120, box.height - 64);
+  const side = phone ? 12 : 32;
+  const rect = {
+    x: side,
+    y: top,
+    width: Math.max(1, box.width - side * 2),
+    height: bottom - top,
+  };
+  return { angled: rect, faced: rect };
+}
 
-export function QrScenesTool() {
+/** How many changes Undo can go back through. */
+const HISTORY_LIMIT = 50;
+
+const sameChoice = (a: SceneChoice, b: SceneChoice) =>
+  a.gen === b.gen &&
+  a.safety === b.safety &&
+  a.scene === b.scene &&
+  a.colour === b.colour &&
+  a.frame === b.frame &&
+  a.light === b.light &&
+  a.sky === b.sky &&
+  a.backdrop === b.backdrop;
+
+/** A generated scene, a link and a palette: what the page's local check scores. */
+const checkKey = (gen: string, link: string, colour: string) =>
+  `${gen}\u0000${link}\u0000${colour}`;
+
+const sameRect = (a: FrameRect | null, b: FrameRect) =>
+  a !== null &&
+  ["x", "y", "width", "height"].every(
+    (k) => Math.abs(a[k as keyof FrameRect] - b[k as keyof FrameRect]) < 1,
+  );
+
+/** The way back to the site: the mark and the name, linking home (the playground's own). */
+function BrandLink() {
+  return (
+    <Link
+      className="focus-visible:ring-ring/50 flex shrink-0 items-center gap-2 rounded-full outline-none focus-visible:ring-[3px]"
+      href="/"
+    >
+      <QrdxLogo className="fill-secondary-foreground size-6" />
+      <span className="text-secondary-foreground text-base font-semibold">
+        QRdx
+      </span>
+    </Link>
+  );
+}
+
+/** A small label over a group of choices, as the playground's panel writes them. */
+function GroupLabel({ children, id }: { children: string; id?: string }) {
+  return (
+    <p className="text-muted-foreground mb-2 text-xs font-medium" id={id}>
+      {children}
+    </p>
+  );
+}
+
+export function QrScenesTool({ heading }: { heading: string }) {
   const t = useTranslations("qrScenes.tool");
+  const e = useTranslations("qrScenes.editor");
+  // Colour and frame names, keyed by ids from the catalog (a scene test
+  // checks that each one has its English message)
+  const optionName = e as unknown as (key: string) => string;
   const names = useTranslations("qrScenes.scenes");
-  const ids = { input: useId(), message: useId() };
+  const s = useTranslations("qrScenes.share");
+  // Generate's words, read only on its own paths: the page sends them to
+  // the browser only once Generate is released (page.tsx)
+  const scenesCopy = useTranslations("qrScenes");
+  const g = useCallback(
+    (key: "errors.cantShow" | "errors.missing" | "yours.deleted") =>
+      scenesCopy(`generate.${key}`),
+    [scenesCopy],
+  );
+  const u = useTranslations("editor.actionBar.undoRedoButtons");
+  const localize = useLocalizeHref();
+  const ids = {
+    input: useId(),
+    message: useId(),
+    hint: useId(),
+    colour: useId(),
+    light: useId(),
+    backdrop: useId(),
+    frame: useId(),
+    sky: useId(),
+  };
+  const [tab, setTab] = useState<Tab>("link");
+  const [sheet, setSheet] = useState(false);
   const [input, setInput] = useState("");
-  /** The visitor's own link; until they add one, the scene shows an example. */
   const [link, setLink] = useState<string | null>(null);
-  const [scene, setScene] = useState<SceneId>(DEFAULT_SCENE);
+  const [choice, setChoice] = useState<SceneChoice>(defaultChoice());
   const [error, setError] = useState<SceneLinkError | null>(null);
   const [webgl, setWebgl] = useState<"checking" | "yes" | "no">("checking");
   const [canShare, setCanShare] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [busy, setBusy] = useState<"picture" | "png" | "svg" | null>(null);
-  const [hashRead, setHashRead] = useState(false);
-  const reduced = useReducedMotion();
+  const [ready, setReady] = useState(false);
+  const [phase, setPhase] = useState<TurnPhase>("angle");
+  const [frame, setFrame] = useState<FrameRect | null>(null);
+  const [facedFrame, setFacedFrame] = useState<FrameRect | null>(null);
+  const [shown, setShown] = useState(0);
+  const [history, setHistory] = useState<{
+    future: SceneChoice[];
+    past: SceneChoice[];
+  }>({ future: [], past: [] });
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
+  const touch = useMedia("(pointer: coarse)");
   const view = useRef<SceneViewHandle | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
   const drawnLink = link ?? CANONICAL_ORIGIN;
-  const sceneName = names(`${scene}.name`);
+  // A generated scene the choice names: its spec, once loaded and drawable
+  const generated = useGeneratedScene(choice.gen, choice.safety ?? 0);
+  const genScene = generated?.status === "ready" ? generated.scene : null;
+  const sceneName = choice.gen
+    ? (genScene?.name ?? "")
+    : names(`${choice.scene}.name`);
+  const faced = phase === "facing";
+  /**
+   * The generated scene, link and palette whose safety level is known: the
+   * share link's own (`s`, drawn as it says, never scored here) or one the
+   * page's local check settled. Another one is checked before it's trusted.
+   */
+  const settled = useRef<string | null>(null);
 
   useEffect(() => {
     setWebgl(hasWebGL() ? "yes" : "no");
@@ -91,53 +309,283 @@ export function QrScenesTool() {
     return () => clearTimeout(copiedTimer.current);
   }, []);
 
-  // A share link opens on its link and scene; so does a hash typed later.
+  // A share link opens on its combination (query) and link (hash)
   useEffect(() => {
     const read = () => {
+      const fromQuery = decodeSceneQuery(window.location.search);
       const shared = decodeSceneHash(window.location.hash);
+      const params = new URLSearchParams(window.location.search);
+      const hasQuery = params.has("scene") || Boolean(fromQuery.gen);
+      if (fromQuery.gen) {
+        settled.current = checkKey(
+          fromQuery.gen,
+          shared.link ?? CANONICAL_ORIGIN,
+          fromQuery.colour,
+        );
+      }
+      setChoice(
+        hasQuery
+          ? fromQuery
+          : shared.scene
+            ? defaultChoice(shared.scene)
+            : fromQuery,
+      );
       if (shared.link) {
         setLink(shared.link);
         setInput(shared.link);
         setError(null);
       }
-      if (shared.scene) setScene(shared.scene);
     };
     read();
-    setHashRead(true);
+    setReady(true);
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
 
-  // The address keeps the link and the scene, so it can be shared as it is.
+  // The address keeps the combination and the link, so it can be shared as
+  // it is: history.replaceState, no navigation, nothing re-rendered by the router
   useEffect(() => {
-    if (!hashRead) return;
-    const { hash, pathname, search } = window.location;
-    if (!(link || hash || scene !== DEFAULT_SCENE)) return;
-    const next = encodeSceneHash({ link: link ?? undefined, scene });
-    if (hash !== next) {
-      window.history.replaceState(null, "", `${pathname}${search}${next}`);
+    if (!ready) return;
+    const { pathname } = window.location;
+    const next = `${pathname}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}`;
+    if (
+      `${pathname}${window.location.search}${window.location.hash}` !== next
+    ) {
+      window.history.replaceState(window.history.state, "", next);
     }
-  }, [hashRead, link, scene]);
+  }, [ready, choice, link]);
 
-  const onUnavailable = useCallback(() => setWebgl("no"), []);
-
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const parsed = parseSceneLink(input);
-    if (!parsed.ok) {
-      setError(parsed.reason);
+  // The link applies on its own once it's a valid one (a short pause after typing)
+  useEffect(() => {
+    if (!input.trim()) {
+      setError(null);
       return;
     }
-    setError(null);
-    setLink(parsed.link);
+    const timer = setTimeout(() => {
+      const parsed = parseSceneLink(input);
+      if (parsed.ok) {
+        setError(null);
+        setLink(parsed.link);
+      } else {
+        setError(parsed.reason);
+      }
+    }, 650);
+    return () => clearTimeout(timer);
+  }, [input]);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-measures when the stage swaps between the 3D canvas and the plain code
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const update = () => {
+      const next = framesFor(stage);
+      setFrame((p) => (sameRect(p, next.angled) ? p : next.angled));
+      setFacedFrame((p) => (sameRect(p, next.faced) ? p : next.faced));
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [webgl]);
+
+  // Space turns the scene from anywhere on the page, as the hint says
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== " " || event.repeat) return;
+      const target = event.target as HTMLElement | null;
+      if (target && target !== document.body) return;
+      event.preventDefault();
+      view.current?.toggle();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const onUnavailable = useCallback(() => setWebgl("no"), []);
+  const onShown = useCallback(() => setShown((n) => n + 1), []);
+  // Each change the person makes can be undone and redone, as the
+  // playground's can (the address bar's own reads don't count)
+  const commit = (next: SceneChoice) => {
+    if (sameChoice(next, choice)) return;
+    setHistory({
+      past: [...history.past, choice].slice(-HISTORY_LIMIT),
+      future: [],
+    });
+    setChoice(next);
+  };
+  const undo = () => {
+    const previous = history.past.at(-1);
+    if (!previous) return;
+    setHistory({
+      past: history.past.slice(0, -1),
+      future: [...history.future, choice],
+    });
+    setChoice(previous);
+    soundEvent("back");
+  };
+  const redo = () => {
+    const next = history.future.at(-1);
+    if (!next) return;
+    setHistory({
+      past: [...history.past, choice],
+      future: history.future.slice(0, -1),
+    });
+    setChoice(next);
+    soundEvent("forward");
+  };
+  const pick = (next: Partial<SceneChoice>) => commit({ ...choice, ...next });
+  // A light brings the backdrop it suggests; the backdrop can be changed after
+  const pickLight = (light: LightId) =>
+    pick({ light, backdrop: LIGHT_BACKDROPS[light] });
+  const pickScene = (scene: HeroId) => {
+    if (!choice.gen && choice.scene === scene) return;
+    commit({
+      ...defaultChoice(scene),
+      light: choice.light,
+      sky: choice.sky,
+      backdrop: choice.backdrop,
+    });
   };
 
-  const shareUrl = () =>
-    `${window.location.origin}${window.location.pathname}${encodeSceneHash({
-      link: link ?? undefined,
-      scene,
-    })}`;
+  // Undo and redo from the keyboard, as in the playground (not while typing)
+  const undoRef = useRef(undo);
+  const redoRef = useRef(redo);
+  useEffect(() => {
+    undoRef.current = undo;
+    redoRef.current = redo;
+  });
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, [contenteditable=true]")) return;
+      const key = event.key.toLowerCase();
+      if (key === "z" && !event.shiftKey) {
+        event.preventDefault();
+        undoRef.current();
+      } else if ((key === "z" && event.shiftKey) || key === "y") {
+        event.preventDefault();
+        redoRef.current();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
+  // The latest choice, link and commit for Generate's awaits
+  const latest = useRef({ choice, commit, drawnLink, faced });
+  useEffect(() => {
+    latest.current = { choice, commit, drawnLink, faced };
+  });
+
+  /**
+   * Shows a generated scene once the page's local check has scored it on
+   * this link (the server checked only its reference links): the lowest
+   * safety level from the server's that reaches the bar goes into the
+   * choice, and from there into the share link as `s`.
+   */
+  const showGenerated = useCallback(
+    async (scene: { id: string; spec: SceneSpec }, signal?: AbortSignal) => {
+      const { drawnLink: forLink } = latest.current;
+      const { safety } = await checkSceneLocally({
+        colour: "p0",
+        from: toSafetyLevel(scene.spec.safety),
+        id: scene.id,
+        link: forLink,
+        signal,
+        spec: scene.spec,
+      });
+      settled.current = checkKey(scene.id, forLink, "p0");
+      const now = latest.current;
+      now.commit(
+        generatedChoice(scene.id, {
+          backdrop: now.choice.backdrop,
+          colour: "p0",
+          safety,
+        }),
+      );
+      // The new scene at its angle, as it cross-fades in
+      if (now.faced) view.current?.toggle();
+    },
+    [],
+  );
+  const generate = useGenerate({ reveal: showGenerated });
+
+  /** A scene from "Your scenes" */
+  const pickGenerated = async (id: string) => {
+    if (choice.gen === id) return;
+    const loaded = await loadGeneratedScene(id);
+    if (loaded.status !== "ready") {
+      toast.error(
+        loaded.status === "missing"
+          ? g("errors.missing")
+          : g("errors.cantShow"),
+      );
+      return;
+    }
+    try {
+      await showGenerated(loaded.scene);
+    } catch (error) {
+      console.error("qr-scenes: the generated scene can't be shown", error);
+      toast.error(g("errors.cantShow"));
+    }
+  };
+
+  // A generated scene that can't be shown (deleted, or not drawable here):
+  // say so, and the built-in scene its choice falls back to, same link
+  useEffect(() => {
+    const gen = choice.gen;
+    const status = generated?.status;
+    if (!gen || status === "loading" || status === "ready") return;
+    toast.error(
+      status === "missing" ? g("errors.missing") : g("errors.cantShow"),
+    );
+    setChoice((current) =>
+      current.gen === gen
+        ? {
+            ...defaultChoice(current.scene),
+            backdrop: current.backdrop,
+          }
+        : current,
+    );
+  }, [choice.gen, generated?.status, g]);
+
+  // A generated scene on another link or palette than the one checked:
+  // the local check again (no AI), from the server's safety level up
+  useEffect(() => {
+    const gen = choice.gen;
+    if (!(gen && genScene)) return;
+    const colour = choice.colour;
+    const key = checkKey(gen, drawnLink, colour);
+    if (settled.current === key) return;
+    const controller = new AbortController();
+    checkSceneLocally({
+      colour,
+      from: toSafetyLevel(genScene.spec.safety),
+      id: gen,
+      link: drawnLink,
+      signal: controller.signal,
+      spec: genScene.spec,
+    }).then(
+      ({ safety }) => {
+        settled.current = key;
+        setChoice((current) =>
+          current.gen === gen && current.colour === colour
+            ? { ...current, safety }
+            : current,
+        );
+      },
+      (error: unknown) => {
+        if (!controller.signal.aborted) {
+          console.error("qr-scenes: the local scan check failed", error);
+        }
+      },
+    );
+    return () => controller.abort();
+  }, [choice.gen, choice.colour, drawnLink, genScene]);
+
+  const shareUrl = () =>
+    `${window.location.origin}${window.location.pathname}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}`;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(shareUrl());
@@ -149,7 +597,6 @@ export function QrScenesTool() {
       toast.error(t("copyFailed"));
     }
   };
-
   const share = async () => {
     try {
       await navigator.share({ title: t("shareTitle"), url: shareUrl() });
@@ -162,235 +609,567 @@ export function QrScenesTool() {
       toast.error(t("shareFailed"));
     }
   };
-
-  const download = async (kind: "picture" | "png" | "svg") => {
-    if (busy) return;
-    setBusy(kind);
+  const errorMessage = (reason: SceneLinkError) =>
+    reason === "empty"
+      ? t("errors.empty")
+      : reason === "not-a-link"
+        ? t("errors.notALink")
+        : reason === "not-http"
+          ? t("errors.notHttp")
+          : t("errors.tooLong", { max: SCENE_LINK_MAX });
+  const live = webgl === "yes";
+  const host = useMemo(() => {
     try {
-      const { downloadFile, getQRCodeDataUrl, plainCodeProps } =
-        await loadCode();
-      if (kind === "picture") {
-        const picture = view.current?.snapshot(SCENE_PICTURE_SIZE);
-        if (!picture) throw new Error("The scene isn't drawn yet");
-        downloadFile(picture, `qrdx-scene-${scene}.png`);
-      } else {
-        const url = await getQRCodeDataUrl(plainCodeProps(drawnLink), kind, {
-          width: CODE_SIZE,
-          height: CODE_SIZE,
-        });
-        downloadFile(url, `qrdx-scene-code.${kind}`);
-      }
-      soundEvent("download");
-    } catch (downloadError) {
-      console.error("qr-scenes: download failed", downloadError);
-      toast.error(t("downloadFailed"));
-    } finally {
-      setBusy(null);
+      return new URL(drawnLink).host;
+    } catch {
+      return CANONICAL_HOST;
     }
-  };
-
-  const errorMessage = (reason: SceneLinkError) => {
-    switch (reason) {
-      case "empty":
-        return t("errors.empty");
-      case "not-a-link":
-        return t("errors.notALink");
-      case "not-http":
-        return t("errors.notHttp");
-      case "too-long":
-        return t("errors.tooLong", { max: SCENE_LINK_MAX });
-    }
-  };
-  const message = error
-    ? errorMessage(error)
-    : link
-      ? t("linkHint", { max: SCENE_LINK_MAX })
-      : t("example", { host: CANONICAL_HOST });
-
-  return (
-    <div className="ph-no-capture grid w-full gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_auto_1fr] lg:gap-x-12 lg:gap-y-8">
-      <form
-        className="flex flex-col gap-2.5 lg:col-start-2 lg:row-start-1"
-        noValidate
-        onSubmit={submit}
-      >
-        <label
-          className="text-[14px] font-medium text-[var(--hc-ink)]"
-          htmlFor={ids.input}
+  }, [drawnLink]);
+  const { colours, frames } = HERO_CHOICES[choice.scene];
+  // A generated scene is calm: its palettes and a backdrop, no light, frame or sky
+  const plain =
+    Boolean(choice.gen) ||
+    isPlainHero(choice.scene) ||
+    hasOwnWeather(choice.scene);
+  const genPalettes = genScene?.spec.palettes ?? [];
+  // A sky island offers the light, and draws its own sky
+  const island = !choice.gen && isIslandHero(choice.scene);
+  // The iframe snippet for "Embed on your site": the embed in this page's
+  // language (app/[lang]/(stage)/sekai/embed, /sekai/embed in English)
+  const embedCode =
+    typeof window === "undefined"
+      ? null
+      : `<iframe src="${window.location.origin}${localize("/sekai/embed")}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}" width="600" height="600" title="${s("embedTitle")}" style="border:0" loading="lazy"></iframe>`;
+  // Back to the editor with this link in it (the playground reads #url=)
+  const editorHref = link ? playgroundHref({ url: link }) : "/playground";
+  const segment = <T extends string>(
+    value: T,
+    onChange: (next: T) => void,
+    options: readonly T[],
+    label: (id: T) => string,
+    labelledBy: string,
+    icon?: (id: T) => ReactNode,
+  ) => (
+    <ToggleGroup
+      aria-labelledby={labelledBy}
+      className="w-full flex-wrap"
+      onValueChange={(next) => {
+        if (next) onChange(next as T);
+      }}
+      spacing={2}
+      type="single"
+      value={value}
+    >
+      {options.map((id) => (
+        <ToggleGroupItem
+          className={cn(toggleTileClass, "h-9 flex-1 gap-1.5 px-2.5 text-xs")}
+          key={id}
+          value={id}
         >
-          {t("linkLabel")}
-        </label>
-        <div className="flex flex-col gap-2.5 sm:flex-row">
-          <input
-            aria-describedby={ids.message}
-            aria-invalid={error ? true : undefined}
-            autoCapitalize="none"
-            autoComplete="url"
-            autoCorrect="off"
-            className="hc-field min-w-0 flex-1"
-            dir="ltr"
-            id={ids.input}
-            inputMode="url"
-            onChange={(event) => {
-              setInput(event.target.value);
-              if (error) setError(null);
-            }}
-            placeholder={t("linkPlaceholder")}
-            spellCheck={false}
-            type="url"
-            value={input}
-          />
-          <button className="hc-b pri shrink-0" type="submit">
-            {t("draw")}
-          </button>
-        </div>
-        <p
-          aria-live="polite"
-          className={cn(
-            "text-[13.5px] leading-[20px]",
-            error ? "text-[var(--hc-bad)]" : "text-[var(--hc-mute)]",
-          )}
-          id={ids.message}
-        >
-          {message}
-        </p>
-      </form>
+          {icon?.(id)}
+          {label(id)}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  );
 
-      <div className="lg:col-start-1 lg:row-span-3 lg:row-start-1">
-        {webgl === "no" ? (
-          <SceneFallback link={drawnLink} scene={scene} sceneName={sceneName} />
-        ) : webgl === "yes" ? (
-          <SceneView
-            handleRef={view}
-            link={drawnLink}
-            onUnavailable={onUnavailable}
-            reduced={reduced}
-            scene={scene}
-            sceneName={sceneName}
-          />
-        ) : (
-          // Before the check: the frame the view will fill, so nothing moves.
-          <div className="flex flex-col">
-            <div className="aspect-square w-full border border-[var(--hc-line2)] bg-[var(--hc-bg)]" />
-            <div className="h-[62px] border-x border-b border-[var(--hc-line2)] bg-[var(--hc-bg)]" />
-          </div>
-        )}
+  const panel = (
+    <Tabs
+      className="flex min-h-0 w-full flex-1 flex-col gap-0"
+      onValueChange={(next) => setTab(next as Tab)}
+      value={tab}
+    >
+      <div className="qp-tabs @container border-b px-3">
+        <TabsList aria-label={e("tabsLabel")} className={listClass}>
+          <TabsTrigger className={triggerClass} value="link">
+            <Link21 className="size-4" />
+            {e("tabs.link")}
+          </TabsTrigger>
+          <TabsTrigger className={triggerClass} value="scene">
+            <Gallery className="size-4" />
+            {e("tabs.scene")}
+          </TabsTrigger>
+          <TabsTrigger className={triggerClass} value="style">
+            <Brush2 className="size-4" />
+            {e("tabs.style")}
+          </TabsTrigger>
+        </TabsList>
       </div>
 
-      <fieldset className="min-w-0 lg:col-start-2 lg:row-start-2">
-        <legend className="mb-2.5 text-[14px] font-medium text-[var(--hc-ink)]">
-          {t("sceneLegend")}
-        </legend>
-        <div className="border border-[var(--hc-line2)] bg-[var(--hc-bg)]">
-          {SCENE_IDS.map((id) => (
-            <label
-              className={cn(
-                "relative flex cursor-pointer items-start gap-3 border-b border-[var(--hc-line)] px-4 py-3.5 transition-colors duration-150 last:border-b-0",
-                "hover:bg-[var(--hc-bg2)] has-[:checked]:bg-[var(--hc-bg2)]",
-                "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-[var(--hc-blue)]",
-              )}
-              key={id}
-            >
-              <input
-                checked={scene === id}
-                className="sr-only"
-                name="qr-scene"
-                onChange={() => setScene(id)}
-                type="radio"
-                value={id}
-              />
-              <span
-                aria-hidden
-                className={cn(
-                  "mt-[7px] inline-block size-2 shrink-0 border transition-colors duration-150",
-                  scene === id
-                    ? "border-[var(--hc-blue)] bg-[var(--hc-blue)]"
-                    : "border-[var(--hc-node)] bg-transparent",
-                )}
-              />
-              <span className="min-w-0">
-                <span className="block text-[15px] leading-[22px] text-[var(--hc-ink)]">
-                  {names(`${id}.name`)}
-                </span>
-                <span className="block text-[13.5px] leading-[20px] text-[var(--hc-mute)]">
-                  {names(`${id}.line`)}
-                </span>
-              </span>
+      <TabsContent
+        className="mt-0 min-h-0 overflow-hidden data-[state=inactive]:hidden"
+        value="link"
+      >
+        <ScrollArea className={scrollAreaClass}>
+          <section className="space-y-2 px-4 py-4">
+            <label className="text-sm font-medium" htmlFor={ids.input}>
+              {t("linkLabel")}
             </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="flex flex-col gap-6 lg:col-start-2 lg:row-start-3">
-        <fieldset className="flex min-w-0 flex-col gap-2.5">
-          <legend className="mb-2.5 text-[14px] font-medium text-[var(--hc-ink)]">
-            {t("shareLegend")}
-          </legend>
-          <div className="hc-btns">
-            <button className="hc-b sec sm" onClick={copy} type="button">
-              {copied ? (
-                <TickCircle aria-hidden className="hc-ix" />
-              ) : (
-                <Copy aria-hidden className="hc-ix" />
+            <Input
+              aria-describedby={ids.message}
+              aria-invalid={error ? true : undefined}
+              autoCapitalize="none"
+              autoComplete="url"
+              autoCorrect="off"
+              className="mt-2"
+              dir="ltr"
+              id={ids.input}
+              inputMode="url"
+              onChange={(event) => setInput(event.target.value)}
+              placeholder={t("linkPlaceholder")}
+              spellCheck={false}
+              type="url"
+              value={input}
+            />
+            <p
+              aria-live="polite"
+              className={cn(
+                "text-xs",
+                error ? "text-destructive" : "text-muted-foreground",
               )}
-              {copied ? t("copied") : t("copyLink")}
-            </button>
-            {canShare && (
-              <button className="hc-b sec sm" onClick={share} type="button">
-                <Share aria-hidden className="hc-ix" />
-                {t("share")}
-              </button>
-            )}
-          </div>
-          <span aria-live="polite" className="sr-only">
-            {copied ? t("copied") : ""}
-          </span>
-        </fieldset>
-        <fieldset className="flex min-w-0 flex-col gap-2.5">
-          <legend className="mb-2.5 text-[14px] font-medium text-[var(--hc-ink)]">
-            {t("downloadLegend")}
-          </legend>
-          <div className="hc-btns">
-            {webgl === "yes" && (
+              id={ids.message}
+            >
+              {error
+                ? errorMessage(error)
+                : link
+                  ? e("scansOpen", { host })
+                  : t("example", { host: CANONICAL_HOST })}
+            </p>
+            <p className="text-muted-foreground text-xs">
+              {t("linkHint", { max: SCENE_LINK_MAX })}
+            </p>
+          </section>
+        </ScrollArea>
+      </TabsContent>
+
+      <TabsContent
+        className="mt-0 min-h-0 overflow-hidden data-[state=inactive]:hidden"
+        value="scene"
+      >
+        <ScrollArea className={scrollAreaClass}>
+          {generate.offered && (
+            <GenerateSection
+              controller={generate}
+              current={genScene ? { name: genScene.name } : null}
+              currentId={choice.gen ?? null}
+              onDeleted={(id) => {
+                if (latest.current.choice.gen === id) {
+                  setChoice((current) =>
+                    current.gen === id
+                      ? {
+                          ...defaultChoice(current.scene),
+                          backdrop: current.backdrop,
+                        }
+                      : current,
+                  );
+                }
+                toast.success(g("yours.deleted"));
+              }}
+              onPick={pickGenerated}
+            />
+          )}
+          <section className="grid grid-cols-2 gap-2 px-4 py-4">
+            {RELEASED_SCENES.map((id) => (
               <button
-                aria-busy={busy === "picture" || undefined}
-                className="hc-b pri sm"
-                disabled={busy !== null}
-                onClick={() => download("picture")}
+                aria-pressed={!choice.gen && choice.scene === id}
+                className="qp-look flex flex-col items-stretch text-start"
+                key={id}
+                onClick={() => pickScene(id)}
                 type="button"
               >
-                <Import aria-hidden className="hc-ix" />
-                {t("downloadPicture")}
+                <img
+                  alt=""
+                  className="bg-muted aspect-square w-full object-cover"
+                  decoding="async"
+                  height={240}
+                  loading="lazy"
+                  // A still that hasn't been made yet leaves a plain tile
+                  onError={(event) => {
+                    event.currentTarget.style.visibility = "hidden";
+                  }}
+                  src={sceneCardSrc(id)}
+                  width={240}
+                />
+                <span className="px-1 pt-1.5 text-xs font-medium">
+                  {names(`${id}.name`)}
+                </span>
+                <span className="text-muted-foreground line-clamp-2 px-1 text-[11px] leading-snug">
+                  {names(`${id}.line`)}
+                </span>
               </button>
-            )}
-            <button
-              aria-busy={busy === "png" || undefined}
-              className="hc-b sec sm"
-              disabled={busy !== null}
-              onClick={() => download("png")}
+            ))}
+          </section>
+        </ScrollArea>
+      </TabsContent>
+
+      <TabsContent
+        className="mt-0 min-h-0 overflow-hidden data-[state=inactive]:hidden"
+        value="style"
+      >
+        <ScrollArea className={scrollAreaClass}>
+          <div className="flex items-center justify-between gap-2 border-b px-4 py-3">
+            <span className="text-muted-foreground text-xs tabular-nums">
+              {e("combinations", { count: COMBINATION_COUNT })}
+            </span>
+            <Button
+              onClick={() => commit(shuffleChoice())}
+              size="sm"
               type="button"
+              variant="outline"
             >
-              <Import aria-hidden className="hc-ix" />
-              {t("downloadCodePng")}
-            </button>
-            <button
-              aria-busy={busy === "svg" || undefined}
-              className="hc-b sec sm"
-              disabled={busy !== null}
-              onClick={() => download("svg")}
-              type="button"
-            >
-              <Import aria-hidden className="hc-ix" />
-              {t("downloadCodeSvg")}
-            </button>
+              <Shuffle className="size-4" />
+              {e("shuffle")}
+            </Button>
           </div>
-          {webgl === "yes" && (
-            <p className="text-[13px] text-[var(--hc-dim)]">
-              {t("downloadPictureNote", { size: SCENE_PICTURE_SIZE })}
-            </p>
+          <fieldset className="min-w-0 border-b px-4 py-4">
+            <legend className="sr-only">{e("colour")}</legend>
+            <GroupLabel>{e("colour")}</GroupLabel>
+            <div className="grid grid-cols-3 gap-2">
+              {choice.gen
+                ? genPalettes.map((palette, index) => {
+                    const id = `p${index}`;
+                    return (
+                      <button
+                        aria-pressed={choice.colour === id}
+                        className="qp-look flex flex-col items-center"
+                        key={id}
+                        onClick={() => pick({ colour: id })}
+                        type="button"
+                      >
+                        <span aria-hidden className="flex h-7 w-full">
+                          {palette.family.map((c, place) => (
+                            <i
+                              className="flex-1"
+                              key={place}
+                              style={{ background: c }}
+                            />
+                          ))}
+                        </span>
+                        {/* The scene's own words, never translated */}
+                        <span className="qp-look-name text-muted-foreground">
+                          {palette.name}
+                        </span>
+                      </button>
+                    );
+                  })
+                : null}
+              {choice.gen
+                ? null
+                : colours.map((id) => (
+                    <button
+                      aria-pressed={choice.colour === id}
+                      className="qp-look flex flex-col items-center"
+                      key={id}
+                      onClick={() => pick({ colour: id })}
+                      type="button"
+                    >
+                      <span aria-hidden className="flex h-7 w-full">
+                        {SWATCHES[choice.scene][id].map((c) => (
+                          <i
+                            className="flex-1"
+                            key={c}
+                            style={{ background: c }}
+                          />
+                        ))}
+                      </span>
+                      <span className="qp-look-name text-muted-foreground">
+                        {optionName(`colours.${choice.scene}.${id}`)}
+                      </span>
+                    </button>
+                  ))}
+            </div>
+          </fieldset>
+          {plain ? null : (
+            <section className="border-b px-4 py-4">
+              <GroupLabel id={ids.light}>{e("light")}</GroupLabel>
+              {segment<LightId>(
+                choice.light,
+                pickLight,
+                LIGHT_IDS,
+                (id) => e(`lights.${id}`),
+                ids.light,
+                (id) => {
+                  const Icon = LIGHT_ICONS[id];
+                  return <Icon className="size-4" />;
+                },
+              )}
+            </section>
           )}
-        </fieldset>
-      </div>
+          <fieldset className="min-w-0 border-b px-4 py-4">
+            <legend className="sr-only">{e("backdrop")}</legend>
+            <GroupLabel>{e("backdrop")}</GroupLabel>
+            <div className="grid grid-cols-6 gap-2">
+              {BACKDROP_IDS.map((id: BackdropId) => {
+                const [from, to] = BACKDROP_LOOKS[id].swatch;
+                return (
+                  <button
+                    aria-label={e(`backdrops.${id}`)}
+                    aria-pressed={choice.backdrop === id}
+                    className="qp-look flex flex-col items-center"
+                    key={id}
+                    onClick={() => pick({ backdrop: id })}
+                    title={e(`backdrops.${id}`)}
+                    type="button"
+                  >
+                    <span
+                      aria-hidden
+                      className="block aspect-square w-full"
+                      style={{
+                        background: `radial-gradient(circle at 50% 40%, ${from}, ${to})`,
+                      }}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+          {choice.gen ? null : (
+            <section className="border-b px-4 py-4">
+              <GroupLabel id={ids.frame}>{e("frame")}</GroupLabel>
+              {segment<string>(
+                choice.frame,
+                (id) => pick({ frame: id }),
+                frames,
+                (id) => optionName(`frames.${choice.scene}.${id}`),
+                ids.frame,
+              )}
+            </section>
+          )}
+          {plain || island ? null : (
+            <section className="px-4 py-4">
+              <GroupLabel id={ids.sky}>{e("sky")}</GroupLabel>
+              {segment<SkyId>(
+                choice.sky,
+                (id) => pick({ sky: id }),
+                SKY_IDS,
+                (id) => e(`skies.${id}`),
+                ids.sky,
+              )}
+            </section>
+          )}
+        </ScrollArea>
+      </TabsContent>
+    </Tabs>
+  );
+
+  return (
+    <div
+      className={cn(
+        cleanFonts,
+        "qx-clean qx-app qa-calm qx-play ph-no-capture relative isolate flex h-svh flex-col overflow-hidden",
+      )}
+      data-qr-scenes=""
+      data-turn-phase={phase}
+    >
+      <main className="isolate flex flex-1 flex-col overflow-hidden">
+        {/* The top bar, as the playground's (components/editor/action-bar.tsx) */}
+        <div className="border-b">
+          <div className="flex h-14 items-center gap-2 px-3 md:gap-3 md:ps-5 md:pe-4">
+            <BrandLink />
+            <span aria-hidden className="bg-border mx-1 h-5 w-px shrink-0" />
+            <h1 className="min-w-0 truncate text-sm font-medium">{heading}</h1>
+            <div className="ms-auto flex shrink-0 items-center gap-2">
+              <div className="flex items-center gap-1">
+                <Button
+                  aria-label={u("undo")}
+                  disabled={history.past.length === 0}
+                  onClick={undo}
+                  size="icon"
+                  title={u("undo")}
+                  type="button"
+                  variant="ghost"
+                >
+                  <Back className="size-4 rtl:-scale-x-100" />
+                </Button>
+                <Button
+                  aria-label={u("redo")}
+                  disabled={history.future.length === 0}
+                  onClick={redo}
+                  size="icon"
+                  title={u("redo")}
+                  type="button"
+                  variant="ghost"
+                >
+                  <Back className="size-4 -scale-x-100 rtl:scale-x-100" />
+                </Button>
+              </div>
+              <Button asChild size="sm" variant="ghost">
+                <Link href={editorHref}>
+                  <ArrowLeft className="size-4 rtl:-scale-x-100" />
+                  <span className="hidden sm:inline">{e("backToEditor")}</span>
+                  <span className="sr-only sm:hidden">{e("backToEditor")}</span>
+                </Link>
+              </Button>
+              <span
+                aria-hidden
+                className="bg-border hidden h-7 w-px shrink-0 md:block"
+              />
+              <Button
+                className="hidden md:inline-flex"
+                onClick={() => setSheet(true)}
+                size="sm"
+                type="button"
+                variant="outline"
+              >
+                <Share className="size-4" />
+                {t("share")}
+              </Button>
+              <Button
+                className="hidden gap-1.5 md:inline-flex"
+                onClick={() => setSheet(true)}
+                size="sm"
+                type="button"
+              >
+                <Import className="size-4" />
+                {s("download")}
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative isolate flex min-h-0 flex-1 flex-col overflow-hidden md:flex-row">
+          {/* The panel: a sheet under the stage on phones, the left column on wider screens */}
+          <aside className="qp-sheet bg-background relative z-10 order-2 -mt-3 flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-[calc(var(--radius)+0.25rem)] border-t shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.25)] md:order-1 md:mt-0 md:w-[30%] md:max-w-[34rem] md:min-w-[22rem] md:flex-none md:rounded-none md:border-t-0 md:border-e md:shadow-none">
+            <div
+              aria-hidden
+              className="bg-muted-foreground/25 mx-auto mt-2 mb-1 h-1 w-10 shrink-0 rounded-full md:hidden"
+            />
+            {panel}
+          </aside>
+
+          <div
+            className="relative order-1 h-[34svh] min-h-52 shrink-0 overflow-hidden md:order-2 md:h-auto md:min-w-0 md:flex-1"
+            data-season-canvas=""
+            ref={stageRef}
+          >
+            {webgl === "no" ? (
+              <div className="absolute inset-0 p-6">
+                <SceneFallback
+                  accent={
+                    choice.gen
+                      ? (genPalettes[Number(choice.colour.slice(1))]?.eye ??
+                        "#155dfc")
+                      : (SWATCHES[choice.scene][choice.colour]?.[2] ??
+                        "#155dfc")
+                  }
+                  link={drawnLink}
+                  scene={choice.gen ? null : choice.scene}
+                  sceneName={sceneName}
+                />
+              </div>
+            ) : live && !(choice.gen && !genScene && shown === 0) ? (
+              <SceneView
+                choice={choice}
+                faced={facedFrame}
+                frame={frame}
+                handleRef={view}
+                hintId={ids.hint}
+                link={drawnLink}
+                onPhase={setPhase}
+                onShown={onShown}
+                onUnavailable={onUnavailable}
+                prebuild
+                reduced={reduced}
+                sceneName={sceneName}
+              />
+            ) : null}
+            {live && (
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-[6] flex items-center gap-3 px-3 pt-2.5 md:px-4 md:pt-3">
+                {/* On the backdrop, whatever its tone: a pill like the scan score's */}
+                <p
+                  aria-live="polite"
+                  className="bg-background/90 text-muted-foreground inline-flex h-8 min-w-0 items-center gap-1.5 truncate rounded-full border px-3 text-xs shadow-sm backdrop-blur"
+                  id={ids.hint}
+                >
+                  {faced ? (
+                    <>
+                      <ScanBarcode aria-hidden className="size-4 shrink-0" />
+                      {t("scanNow")}
+                    </>
+                  ) : touch ? (
+                    t("hintTouch")
+                  ) : (
+                    t("hint")
+                  )}
+                </p>
+                <Button
+                  className="bg-background/90 pointer-events-auto ms-auto shrink-0 backdrop-blur"
+                  onClick={() => view.current?.toggle()}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  <RotateLeft className="size-4" />
+                  {faced ? t("turnBack") : e("seeCode")}
+                </Button>
+              </div>
+            )}
+            {live && (
+              <SceneScorePill
+                choice={choice}
+                className="absolute bottom-6 left-1/2 z-[6] -translate-x-1/2 md:bottom-4"
+                link={drawnLink}
+                shown={shown}
+                view={view}
+              />
+            )}
+            {/* What the scene draws, kept clear of the season's character */}
+            {live && (faced ? facedFrame : frame) && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute"
+                data-season-keep-clear=""
+                style={(() => {
+                  const rect = (faced ? facedFrame : frame) as FrameRect;
+                  return {
+                    left: rect.x,
+                    top: rect.y,
+                    width: rect.width,
+                    height: rect.height,
+                  };
+                })()}
+              />
+            )}
+          </div>
+
+          {/* The phone's bottom bar: Share, and Download as the main action */}
+          <div className="bg-background order-3 flex shrink-0 items-center gap-2 border-t px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] md:hidden">
+            <Button
+              className="h-10 px-4"
+              onClick={() => setSheet(true)}
+              type="button"
+              variant="outline"
+            >
+              <Share className="size-4" />
+              {t("share")}
+            </Button>
+            <Button
+              className="h-10 flex-1 gap-1.5"
+              onClick={() => setSheet(true)}
+              type="button"
+            >
+              <Import className="size-4" />
+              {s("download")}
+            </Button>
+          </div>
+        </div>
+      </main>
+      <SeasonalEditorCanvas />
+      <ShareSheet
+        canShare={canShare}
+        choice={choice}
+        copied={copied}
+        drawnLink={drawnLink}
+        embedCode={embedCode}
+        onCopy={copy}
+        onOpenChange={setSheet}
+        onShare={share}
+        open={sheet}
+        view={view}
+      />
+      <span aria-live="polite" className="sr-only">
+        {copied ? t("copied") : ""}
+      </span>
     </div>
   );
 }

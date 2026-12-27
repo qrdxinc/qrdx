@@ -67,6 +67,44 @@ describe("next.config.ts redirects for moved pages", () => {
     });
   });
 
+  it("sends QR Sekai's old addresses straight to /sekai with a 308", () => {
+    for (const [from, to] of [
+      ["/qr-scenes", "/sekai"],
+      ["/qr-scenes/embed", "/sekai/embed"],
+      ["/playground/scenes", "/sekai"],
+      ["/playground/scenes/embed", "/sekai/embed"],
+    ]) {
+      expect(firstRule("qrdx.dev", from ?? ""), from).toMatchObject({
+        destination: to,
+        permanent: true,
+      });
+    }
+    for (const [from, to] of [
+      ["/es/qr-scenes", "/:locale/sekai"],
+      ["/pt-br/qr-scenes", "/:locale/sekai"],
+      ["/es/playground/scenes", "/:locale/sekai"],
+      ["/zh-hans/playground/scenes", "/:locale/sekai"],
+      ["/ja/playground/scenes/embed", "/:locale/sekai/embed"],
+    ]) {
+      expect(firstRule("qrdx.dev", from ?? ""), from).toMatchObject({
+        destination: to,
+        permanent: true,
+      });
+    }
+    // Not a language: left alone (a 404, or a custom domain's short link)
+    expect(firstRule("qrdx.dev", "/xx/qr-scenes")).toBeUndefined();
+    expect(firstRule("qrdx.dev", "/xx/playground/scenes")).toBeUndefined();
+    // The new addresses themselves are pages, never redirected
+    for (const path of [
+      "/sekai",
+      "/sekai/embed",
+      "/es/sekai",
+      "/es/sekai/embed",
+    ]) {
+      expect(firstRule("qrdx.dev", path), path).toBeUndefined();
+    }
+  });
+
   it.each(MOVED_PAGES)("serves $source on QRdx's own hosts only", (page) => {
     const rule = rules.find((r) => r.source === page.source);
     const host = rule?.has?.find((condition) => condition.type === "host");

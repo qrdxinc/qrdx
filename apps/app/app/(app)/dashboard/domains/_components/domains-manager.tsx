@@ -55,13 +55,13 @@ import type { CustomDomainView } from "@/app/(app)/dashboard/domains/_lib/domain
 import { PageSection } from "@/components/app-shell/page-section";
 import { InlineLimit } from "@/components/limits/inline-limit";
 import { useShowLimit } from "@/components/limits/limit-dialog";
+import { useProFeatureGate } from "@/components/limits/use-pro-feature-gate";
 import type {
   DomainConnectOffer,
   DomainConnectOffers,
 } from "@/lib/domain-connect/offers";
 import type { ConnectReturn } from "@/lib/domain-connect/return";
 import { dateTimeFormat } from "@/lib/i18n/intl-locale";
-import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 import { AppLinksSection } from "./app-links-section";
 import { DnsRecords } from "./dns-records";
 
@@ -283,7 +283,7 @@ export function DomainsManager({
   const t = useTranslations("app.dashboard.domains.domainsManager");
   const router = useRouter();
   const pathname = usePathname();
-  const openGetProDialog = useGetProDialogStore((s) => s.openGetProDialog);
+  const openGate = useProFeatureGate();
   const showLimit = useShowLimit();
   const [hostname, setHostname] = useState("");
   const [addError, setAddError] = useState<string | null>(null);
@@ -305,7 +305,7 @@ export function DomainsManager({
         }
         setAddError(result.error.message);
         if (result.error.code === "PLAN_REQUIRED" && canUpgrade) {
-          openGetProDialog();
+          openGate("pro", { surface: "domains_gate" });
         }
         return;
       }

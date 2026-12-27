@@ -16,6 +16,8 @@ export const CORE_PATHS = [
   "/api",
   "/docs",
   "/playground",
+  // QR Sekai, the 3D scenes, and its embed (/sekai/embed), in every language.
+  "/sekai",
   "/editor",
   "/dashboard",
   "/settings",

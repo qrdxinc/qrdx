@@ -34,6 +34,16 @@ module QrdxTest
     "getHook" => [Qrdx::Hook, ->(c) { c.hooks.get("hook_1") }],
     "deleteHook" => [NilClass, ->(c) { c.hooks.delete("hook_1") }],
     "getHookSamples" => [Array, ->(c) { c.hooks.samples("scan.created") }],
+    "getTriggerSamples" => [Array, ->(c) { c.hooks.trigger_samples("new_scan") }],
+    "subscribeTrigger" => [
+      Qrdx::CreatedHook,
+      ->(c) { c.hooks.subscribe_trigger("new_scan", target_url: "https://example.com/hooks/qrdx") }
+    ],
+    "unsubscribeTrigger" => [NilClass, ->(c) { c.hooks.unsubscribe_trigger("new_scan", "hook_1") }],
+    "runAction" => [
+      Hash,
+      ->(c) { c.actions.run("create_dynamic_code", { "destinationUrl" => "https://example.com/menu", "title" => "Spring menu" }) }
+    ],
     "getProfile" => [Qrdx::Profile, lambda(&:me)],
     "listThemes" => [Array, ->(c) { c.themes.list }],
     "getTheme" => [Qrdx::Theme, ->(c) { c.themes.get("th_1") }],

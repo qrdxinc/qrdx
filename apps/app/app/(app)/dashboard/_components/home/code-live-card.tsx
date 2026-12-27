@@ -7,17 +7,12 @@ import { Card } from "@repo/design-system/components/ui/card";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import {
-  ProPreviewButton,
-  ProPreviewNote,
-} from "@/components/billing/pro-preview-button";
-import { offersProPreview } from "@/components/billing/pro-preview-offer";
+import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { LocaleLink } from "@/components/i18n/locale-link";
 import { usePlanLimits } from "@/components/limits/plan-limits-provider";
 import { pricingHref } from "@/lib/checkout-surface";
 import { SCAN_MILESTONES } from "@/lib/events/types";
 import { INVITE_BONUS_CODES } from "@/lib/invites/terms";
-import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 import type { CodeLiveCard as CodeLiveCardData } from "./pro-moments-rules";
 
 const hiddenKey = (organizationId: string) =>
@@ -44,10 +39,9 @@ function writeHidden(organizationId: string) {
  * and what Pro adds for a printed one (pro-moments-rules.ts picks the lines
  * this deployment can offer). `invite`: one line under the upgrade about
  * inviting a friend, where invites run and Home's invite card isn't showing
- * (first-run-rules.ts). Someone who may start Pro's free trial gets "Try
- * Pro free" beside "See Pro", with its terms under the row, by the rule the
- * limit cards use (the app shell's proPreview and canUpgrade). "Hide" is
- * remembered in this browser.
+ * (first-run-rules.ts). Someone whose purchase lifts this workspace (the app
+ * shell's canUpgrade) gets the buttons that open checkout; anyone else, the
+ * link to the pricing page. "Hide" is remembered in this browser.
  */
 export function CodeLiveCard({
   organizationId,
@@ -64,15 +58,7 @@ export function CodeLiveCard({
   invite?: boolean;
 }) {
   const t = useTranslations("app.dashboard.home.codeLiveCard");
-  const openUpgradeDialog = useGetProDialogStore((s) => s.openUpgradeDialog);
-  // The card is about Pro: the trial's offer follows the shell's answer
-  // for this person and workspace (components/billing/pro-preview-offer.ts).
-  const limits = usePlanLimits();
-  const preview = offersProPreview({
-    preview: limits?.proPreview,
-    canLift: limits?.canUpgrade === true,
-    plan: "pro",
-  });
+  const canUpgrade = usePlanLimits()?.canUpgrade === true;
   // Hidden until this browser's choice is read, so a hidden card never flashes.
   const [hidden, setHidden] = useState(true);
   useEffect(() => setHidden(readHidden(organizationId)), [organizationId]);
@@ -91,10 +77,21 @@ export function CodeLiveCard({
     }
   };
 
+  const pricing = (
+    <Button asChild className="self-start" size="sm">
+      <LocaleLink
+        href={pricingHref("home_card")}
+        onClick={() => track("pricing_opened", { surface: "home_card" })}
+      >
+        {t("seePro")}
+      </LocaleLink>
+    </Button>
+  );
+
   return (
     <Card className="gap-3 p-5 shadow-none">
       {/* "Hide" sits at the top right, as on the first-steps card, so the
-          row below keeps See Pro and Try Pro free on one line on phones. */}
+          buttons below have the row to themselves on phones. */}
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1 space-y-1">
           <p className="text-sm font-semibold tracking-tight">
@@ -140,31 +137,11 @@ export function CodeLiveCard({
             })
           : t("price", { month: card.month, year: card.year })}
       </p>
-      <div className="flex flex-wrap gap-2">
-        {card.milestoneReached ? (
-          <Button
-            onClick={() => {
-              track("pricing_opened", { surface: "home_card" });
-              openUpgradeDialog("pro", { surface: "home_card" });
-            }}
-            size="sm"
-            type="button"
-          >
-            {t("upgradeToPro")}
-          </Button>
-        ) : (
-          <Button asChild size="sm">
-            <LocaleLink
-              href={pricingHref("home_card")}
-              onClick={() => track("pricing_opened", { surface: "home_card" })}
-            >
-              {t("seePro")}
-            </LocaleLink>
-          </Button>
-        )}
-        {preview && <ProPreviewButton note={false} source="home_card" />}
-      </div>
-      {preview && <ProPreviewNote />}
+      {canUpgrade ? (
+        <CheckoutButtons fallback={pricing} size="sm" surface="home_card" />
+      ) : (
+        pricing
+      )}
       {invite && (
         <p className="text-muted-foreground text-xs text-pretty">
           {t.rich("invite", {

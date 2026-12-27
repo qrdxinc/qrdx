@@ -55,6 +55,8 @@ type Client struct {
 	Conversions *ConversionsService
 	// Hooks are REST hook subscriptions to QRdx's events.
 	Hooks *HooksService
+	// Actions are Zapier and Make actions.
+	Actions *ActionsService
 	// Themes are the workspace's saved themes.
 	Themes *ThemesService
 	// Barcodes are barcode images and saved barcodes.
@@ -132,6 +134,7 @@ func NewClient(opts ...Option) *Client {
 	c.Aliases = &AliasesService{c}
 	c.Conversions = &ConversionsService{c}
 	c.Hooks = &HooksService{c}
+	c.Actions = &ActionsService{c}
 	c.Themes = &ThemesService{c}
 	c.Barcodes = &BarcodesService{c}
 	c.Community = &CommunityService{c}

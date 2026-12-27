@@ -1,23 +1,38 @@
-// The /qr-scenes page's link rules (app/[lang]/(home)/qr-scenes,
+// The 3D scenes page's link rules (app/[lang]/(stage)/sekai,
 // components/scene/qr-scenes-tool.tsx). Pure: no DOM, no three.js.
 //
 // The scene is a plain static code for the link exactly as typed (trimmed):
-// never normalised, shortened or sent anywhere. A share link carries it in
-// the URL hash (#scene=…&link=…), which browsers never send to a server, so
-// it reaches no server log; nothing is stored.
+// never normalised, shortened or sent anywhere. A share link carries the
+// combination in readable query parameters (?scene=cake&colour=berry&…) and
+// the link in the URL hash (#link=…), which browsers never send to a server,
+// so the link reaches no server log; nothing is stored. A generated scene's
+// share link names it by its public id instead (?gen=…&s=…), and the page
+// loads its spec (never the link) from the server; until Generate is
+// released (SCENE_GENERATE_RELEASED) `gen` is ignored.
 
-import type { SceneId } from "@/components/scene/scenes";
+import { SCENE_GENERATE_RELEASED } from "@repo/availability/releases";
+import {
+  BACKDROP_IDS,
+  type BackdropId,
+  DEFAULT_HERO,
+  generatedChoice,
+  type HeroId,
+  isReleasedScene,
+  RELEASED_SCENES,
+  resolveChoice,
+  type SceneChoice,
+  toSafetyLevel,
+} from "@/components/scene/catalog";
+import { isGeneratedSceneId } from "@/components/scene/generated/spec";
 
-/** The scenes in the picker's order (components/scene/scenes/index.ts). */
-export const SCENE_IDS = [
-  "rooftops",
-  "towers",
-  "books",
-  "gifts",
-] as const satisfies readonly SceneId[];
+/**
+ * The scenes on the page, in the picker's order (components/scene/catalog.ts
+ * RELEASED_SCENES). A link to any other scene opens the default one.
+ */
+export const SCENE_IDS = RELEASED_SCENES;
 
-/** The scene a page opens on without one in its hash. */
-export const DEFAULT_SCENE: SceneId = "rooftops";
+/** The scene a page opens on without one in its address. */
+export const DEFAULT_SCENE: HeroId = DEFAULT_HERO;
 
 /** Longest link a scene takes, in characters, so the code stays readable as a scene. */
 export const SCENE_LINK_MAX = 300;
@@ -35,9 +50,9 @@ export type SceneLinkResult =
   | { ok: true; link: string }
   | { ok: false; reason: SceneLinkError };
 
-/** Whether `value` is one of the scenes' ids. */
-export function isSceneId(value: unknown): value is SceneId {
-  return (SCENE_IDS as readonly unknown[]).includes(value);
+/** Whether `value` is the id of a scene on the page (a released one). */
+export function isSceneId(value: unknown): value is HeroId {
+  return isReleasedScene(value);
 }
 
 /**
@@ -71,32 +86,23 @@ export function parseSceneLink(input: string): SceneLinkResult {
   return { ok: true, link };
 }
 
-/**
- * The share link's hash: `#scene=rooftops&link=https%3A%2F%2F…`. Without a
- * link (the page's example), the scene alone.
- */
-export function encodeSceneHash({
-  link,
-  scene,
-}: {
-  link?: string;
-  scene: SceneId;
-}): string {
-  const params = new URLSearchParams({ scene });
-  if (link) params.set("link", link);
-  return `#${params.toString()}`;
+/** The share link's hash: `#link=https%3A%2F%2F…`; none without a link (the page's example). */
+export function encodeSceneHash({ link }: { link?: string }): string {
+  return link ? `#${new URLSearchParams({ link }).toString()}` : "";
 }
 
 /**
- * Reads a share link's hash (with or without its `#`). Only valid values
- * come back: a link that passes parseSceneLink, and one of the scenes' ids.
+ * Reads a share link's hash (with or without its `#`). Only a link that
+ * passes parseSceneLink comes back. Links shared before the options moved to
+ * the query carried the scene here too (`#scene=…&link=…`): a scene that is
+ * still one of ours is read as well.
  */
 export function decodeSceneHash(hash: string): {
   link?: string;
-  scene?: SceneId;
+  scene?: HeroId;
 } {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
-  const result: { link?: string; scene?: SceneId } = {};
+  const result: { link?: string; scene?: HeroId } = {};
   const scene = params.get("scene");
   if (isSceneId(scene)) result.scene = scene;
   const typed = params.get("link");
@@ -105,4 +111,63 @@ export function decodeSceneHash(hash: string): {
     if (parsed.ok) result.link = parsed.link;
   }
   return result;
+}
+
+/**
+ * The query naming a combination: `?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals&backdrop=night`,
+ * or a generated scene's: `?gen=<id>&s=<safety>&colour=p<k>&backdrop=<id>`
+ * (no scene, light, frame or sky: a generated scene is calm).
+ */
+export function encodeSceneQuery(choice: SceneChoice): string {
+  if (choice.gen) {
+    const params = new URLSearchParams({
+      gen: choice.gen,
+      s: String(choice.safety ?? 0),
+      colour: choice.colour,
+      backdrop: choice.backdrop,
+    });
+    return `?${params.toString()}`;
+  }
+  const params = new URLSearchParams({
+    scene: choice.scene,
+    colour: choice.colour,
+    light: choice.light,
+    frame: choice.frame,
+    sky: choice.sky,
+    backdrop: choice.backdrop,
+  });
+  return `?${params.toString()}`;
+}
+
+/**
+ * A combination from a query (with or without its `?`); unknown values fall
+ * back to defaults. A `gen` that is a public id (12 base62 characters) names
+ * a generated scene: `s` (0 to 3, else 0), `colour` (`p0` to `p2`, else
+ * `p0`) and `backdrop` come with it and the built-in options are ignored. A
+ * `gen` that isn't one is ignored, and the rest reads as before; so is any
+ * `gen` while Generate isn't released.
+ */
+export function decodeSceneQuery(search: string): SceneChoice {
+  const params = new URLSearchParams(search.replace(/^\?/, ""));
+  const gen = params.get("gen");
+  if (SCENE_GENERATE_RELEASED && isGeneratedSceneId(gen)) {
+    const s = params.get("s");
+    const backdrop = params.get("backdrop");
+    return generatedChoice(gen, {
+      safety: s !== null && /^[0-3]$/.test(s) ? toSafetyLevel(Number(s)) : 0,
+      // A palette that isn't p0 to p2 reads as p0 (generatedChoice)
+      colour: params.get("colour") ?? undefined,
+      backdrop: (BACKDROP_IDS as readonly (string | null)[]).includes(backdrop)
+        ? (backdrop as BackdropId)
+        : undefined,
+    });
+  }
+  return resolveChoice({
+    scene: params.get("scene"),
+    colour: params.get("colour"),
+    light: params.get("light"),
+    frame: params.get("frame"),
+    sky: params.get("sky"),
+    backdrop: params.get("backdrop"),
+  });
 }

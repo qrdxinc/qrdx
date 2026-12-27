@@ -19,4 +19,53 @@ export const MOVED_PAGES: readonly MovedPage[] = [
     destination: "/customers/flam",
     permanent: true,
   },
+  // The 3D scenes: /qr-scenes, then /playground/scenes (owner, 16 Dec 2026),
+  // now QR Sekai at /sekai (owner, 23 Dec 2026), in every language, with
+  // their embed. Each old address goes straight to the new one. Next keeps
+  // the query (the scene and its look); the browser keeps the #link, which
+  // never reaches a server.
+  {
+    source: "/qr-scenes",
+    destination: "/sekai",
+    permanent: true,
+  },
+  {
+    source: "/qr-scenes/embed",
+    destination: "/sekai/embed",
+    permanent: true,
+  },
+  {
+    source: "/playground/scenes",
+    destination: "/sekai",
+    permanent: true,
+  },
+  {
+    source: "/playground/scenes/embed",
+    destination: "/sekai/embed",
+    permanent: true,
+  },
+];
+
+/**
+ * Translated pages that moved: each language's old URL (/es/qr-scenes,
+ * /es/playground/scenes) to the same language's new one (/es/sekai), query
+ * kept, as a 308 on QRdx's own hosts (next.config.ts puts the languages in
+ * front).
+ */
+export const MOVED_TRANSLATED_PAGES: readonly MovedPage[] = [
+  {
+    source: "/qr-scenes",
+    destination: "/sekai",
+    permanent: true,
+  },
+  {
+    source: "/playground/scenes",
+    destination: "/sekai",
+    permanent: true,
+  },
+  {
+    source: "/playground/scenes/embed",
+    destination: "/sekai/embed",
+    permanent: true,
+  },
 ];

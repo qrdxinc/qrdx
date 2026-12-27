@@ -9,6 +9,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { type ReactNode, Suspense } from "react";
 import { AuthDialogWrapper } from "@/components/auth-dialog-wrapper";
 import { AvailabilityProvider } from "@/components/availability-provider";
+import { PostDownloadUpgradeHost } from "@/components/billing/post-download-upgrade";
 import { ConsentManager } from "@/components/consent/consent-manager";
 import { useCspNonce } from "@/components/csp-nonce";
 import { GetProDialogWrapper } from "@/components/get-pro-dialog-wrapper";
@@ -73,6 +74,7 @@ export function Provider({
                 <Suspense fallback={null}>
                   <AuthDialogWrapper />
                   <GetProDialogWrapper />
+                  <PostDownloadUpgradeHost />
                 </Suspense>
               </NotOnCustomerPages>
               {children}

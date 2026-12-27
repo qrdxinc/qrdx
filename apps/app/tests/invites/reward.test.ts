@@ -6,7 +6,7 @@
 // at most 10 friends; the bonus raises the owner's own workspace's
 // dynamic-code limit and nothing else; it's all off on a self-hosted copy;
 // and missing tables never stop a sign-up or a code.
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   invites: true,
@@ -162,6 +162,13 @@ function seedCode(
   return id;
 }
 
+// The rules count 30 days from the sign-up, so hold the clock two days after
+// it: with the real clock these tests expired with the calendar (23 Dec 2026)
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(SIGNED_UP.getTime() + 2 * DAY));
+});
+
 beforeEach(() => {
   state.invites = true;
   state.affiliates = true;
@@ -195,6 +202,9 @@ beforeEach(() => {
   vi.mocked(sendInviteRewardEmail).mockClear();
   vi.spyOn(console, "info").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
+});
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe("invite codes", () => {

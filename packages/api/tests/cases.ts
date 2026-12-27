@@ -269,6 +269,51 @@ export const CASES: Case[] = [
     },
   },
   {
+    operationId: "getTriggerSamples",
+    auth: "key",
+    run: (qrdx) => qrdx.hooks.triggerSamples("new_scan"),
+    check: (samples) => {
+      expect(samples).toEqual(example("getTriggerSamples", 200, "new_scan"));
+    },
+  },
+  {
+    operationId: "subscribeTrigger",
+    auth: "key",
+    run: (qrdx) =>
+      qrdx.hooks.subscribeTrigger("new_scan", "https://hooks.example.com/qrdx"),
+    check: (hook, call) => {
+      expect(hook).toEqual(example("subscribeTrigger", 201, "created"));
+      expect(call.body).toEqual({
+        target_url: "https://hooks.example.com/qrdx",
+      });
+    },
+  },
+  {
+    operationId: "unsubscribeTrigger",
+    auth: "key",
+    run: (qrdx) =>
+      qrdx.hooks.unsubscribeTrigger("new_scan", "cm5hook00000000000000001"),
+    check: (result) => {
+      expect(result).toBeUndefined();
+    },
+  },
+  {
+    operationId: "runAction",
+    auth: "key",
+    run: (qrdx) =>
+      qrdx.actions.run("create_dynamic_code", {
+        destinationUrl: "https://example.com/menu",
+        title: "Spring menu",
+      }),
+    check: (code, call) => {
+      expect(code).toEqual(exampleData("runAction", 201, "created"));
+      expect(call.body).toEqual({
+        destinationUrl: "https://example.com/menu",
+        title: "Spring menu",
+      });
+    },
+  },
+  {
     operationId: "getProfile",
     auth: "key",
     run: (qrdx) => qrdx.me(),
