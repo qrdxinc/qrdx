@@ -11,8 +11,9 @@ import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
  */
 export function PlanCheckout({ label, href }: { label: string; href: string }) {
   return (
-    <div className="max-w-md py-5">
+    <div className="py-5">
       <CheckoutButtons
+        className="max-w-md"
         fallback={
           <Button asChild>
             <Link href={href}>{label}</Link>
