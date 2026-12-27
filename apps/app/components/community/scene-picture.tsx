@@ -1,14 +1,15 @@
 // A QR Sekai scene on a card's stage or its item page (no "use client":
 // cards render it on the server). Its picture when it has one: the still
-// the publisher's browser took at an angle, or a built-in scene's own. Without
-// one (a server that keeps no pictures) the scene's palette stands in: an
-// island tile in its colours on its backdrop. Either way its palette shows
-// as a row of chips, like a theme's.
+// the publisher's browser took at an angle, or a built-in scene's own.
+// Without one (a server that keeps no pictures), or when it doesn't load,
+// the scene's palette stands in: an island tile in its colours on its
+// backdrop. Either way its palette shows as a row of chips, like a theme's.
 
 import { cn } from "@repo/design-system/lib/utils";
 import type { CSSProperties } from "react";
 import { BACKDROP_LOOKS } from "@/components/scene/backdrops";
 import type { CommunitySceneCard } from "@/lib/community/types";
+import { ScenePictureImage } from "./scene-picture-image";
 import stage from "./stage.module.css";
 
 export function ScenePicture({
@@ -34,14 +35,12 @@ export function ScenePicture({
       }}
     >
       {src ? (
-        <img
-          alt=""
-          className="absolute inset-0 size-full object-cover"
-          decoding="async"
-          height={large ? 960 : 480}
-          loading={eager || large ? "eager" : "lazy"}
+        <ScenePictureImage
+          eager={eager}
+          fallback={<SceneTile swatch={scene.swatch} />}
+          key={src}
+          large={large}
           src={src}
-          width={large ? 960 : 480}
         />
       ) : (
         <SceneTile swatch={scene.swatch} />

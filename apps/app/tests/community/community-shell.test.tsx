@@ -183,6 +183,8 @@ describe("the tab set", () => {
       "All",
       "Frames",
       "Themes",
+      // QR Sekai always has the ten official scenes
+      "QR Sekai",
       "Collections",
     ]);
   });
@@ -200,6 +202,7 @@ describe("the tab set", () => {
       ["AI art", "/community/ai-art"],
       ["Frames", "/community/frames"],
       ["Themes", "/community/themes"],
+      ["QR Sekai", "/community/sekai"],
     ]);
   });
 

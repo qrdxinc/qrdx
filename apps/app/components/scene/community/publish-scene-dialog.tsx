@@ -147,6 +147,9 @@ export function PublishSceneDialog({
     let cancelled = false;
     let url: string | null = null;
     setPicture({ status: "taking" });
+    // A scene from "Your scenes" opens it while its spec is still loading:
+    // the picture waits for it
+    if (generated && !communitySlug && !spec) return;
     take(choice.safety ?? 0).then(
       (blob) => {
         if (cancelled) return;

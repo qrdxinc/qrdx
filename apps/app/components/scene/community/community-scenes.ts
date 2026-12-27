@@ -1,6 +1,5 @@
 "use client";
 
-import { recordCommunitySceneUse } from "@/actions/community-scenes";
 import {
   type CommunitySceneEntry,
   type CommunitySceneShelf,
@@ -133,9 +132,12 @@ export const communitySlugOf = (gen: string | undefined): string | null =>
 export function countCommunityUse(slug: string) {
   if (counted.has(slug)) return;
   counted.add(slug);
-  recordCommunitySceneUse(slug).catch((error: unknown) => {
-    console.error("qr-scenes: the scene's use wasn't counted", error);
-  });
+  // Loaded when a use is counted: the page doesn't need the action before
+  import("@/actions/community-scenes")
+    .then(({ recordCommunitySceneUse }) => recordCommunitySceneUse(slug))
+    .catch((error: unknown) => {
+      console.error("qr-scenes: the scene's use wasn't counted", error);
+    });
 }
 
 const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";

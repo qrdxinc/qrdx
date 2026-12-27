@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { COPY } from "@/app/(app)/(home)/community/[type]/copy";
 import { getAdminUser } from "@/app/(app)/admin/_lib/guard";
 import { GALLERY_GRID } from "@/components/community/browse-sidebar";
 import { STAGE } from "@/components/community/card-layout";
@@ -126,7 +127,8 @@ export default async function CommunityItemPage({
               className="hover:text-foreground"
               href={`/community/${TYPE_SEGMENTS[item.type]}`}
             >
-              {typeLabel.many}
+              {/* The gallery's own heading: "QR Sekai" for scenes, as its tab */}
+              {COPY[item.type].heading}
             </Link>
             <span aria-hidden>/</span>
             <span className="text-foreground truncate">{item.name}</span>
