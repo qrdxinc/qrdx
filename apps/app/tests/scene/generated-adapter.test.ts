@@ -408,6 +408,65 @@ describe("the world adapter's triangle budget", () => {
     }
   }, 120_000);
 
+  // The walled garden's own surroundings (the live flowers' wall, orchard,
+  // glasshouse and countryside) cost about 78k here over the open sea, so
+  // its pale beds and beehives fill at most their share: Chrome on Metal
+  // counted 2.54 M at the angle on the long link for an eval cottage garden
+  // (beehives, white roses) before, 2.41 M after (613k here), and 2.39 M
+  // for every pale bed at once (27 Dec).
+  it("keeps a walled garden of its heaviest beds under the budget: pale beds and beehives fill at most their share", () => {
+    const garden = strict({
+      refused: false,
+      refusal: null,
+      name: "Pale borders",
+      line: "A walled garden of roses, dahlias and tulips with pale borders.",
+      ground: "garden",
+      surround: "walled-country",
+      shape: null,
+      plan: null,
+      lighting: null,
+      dark: [
+        { part: "rose-beds", weight: 3 },
+        { part: "dahlia-beds", weight: 3 },
+        { part: "tulip-beds", weight: 3 },
+      ],
+      light: [
+        { part: "white-roses", weight: 3 },
+        { part: "cream-tulips", weight: 3 },
+        { part: "cosmos", weight: 3 },
+        { part: "babys-breath", weight: 3 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Rose", look: "rose" }],
+    });
+    const cottage: SceneSpec = {
+      ...garden,
+      dark: [
+        { part: "rose-beds", weight: 5 },
+        { part: "mixed-beds", weight: 2 },
+        { part: "dahlia-beds", weight: 1 },
+      ],
+      light: [
+        { part: "beehives", weight: 4 },
+        { part: "gravel-paths", weight: 3 },
+        { part: "white-roses", weight: 2 },
+        { part: "garden-benches", weight: 1 },
+      ],
+    };
+    for (const spec of [
+      garden,
+      cottage,
+      { ...cottage, plan: "parterre" as const, eye: "parterre-yew" as const },
+    ]) {
+      expect(
+        triangles(build(spec, 0, LONG_LINK).group),
+        `${spec.name} ${spec.plan ?? ""}`,
+      ).toBeLessThan(630_000);
+    }
+  }, 120_000);
+
   it("draws Generate's tray in the chai's lean pieces, never the live scene's", () => {
     expect(partDraw("tea-glasses")).toBe(T.lean.tumblers);
     expect(partDraw("cloves")).toBe(T.lean.clovePiles);
