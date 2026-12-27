@@ -11,6 +11,8 @@ import {
   LOOK_IDS,
   looksOf,
   PART_IDS,
+  PLAN_IDS,
+  PLANS,
   partFits,
   partVocab,
   SHAPE_IDS,
@@ -119,6 +121,8 @@ const sceneSpecShape = z.object({
   surround: z.enum(SURROUND_IDS).optional(),
   /** A shape of Generate's own the ground can take (a round cake, a tart); left out, the live scene's */
   shape: z.enum(SHAPE_IDS).optional(),
+  /** A plan of Generate's own for the ground (a parterre, a park round a lake); left out, the live scene's */
+  plan: z.enum(PLAN_IDS).optional(),
   /** Dark rectangles' parts, each with a weight */
   dark: z.array(weighted).min(1).max(SPEC_LIMITS.parts),
   /** Light rectangles' parts, each with a weight */
@@ -167,6 +171,23 @@ export const sceneSpecSchema = sceneSpecShape.superRefine((spec, ctx) => {
       message: `the ${spec.ground} can't be ${spec.shape}`,
     });
   }
+  const plan = spec.plan ? PLANS[spec.plan] : null;
+  if (plan && (plan.ground !== spec.ground || plan.own)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["plan"],
+      message: plan.own
+        ? `the ${spec.plan} plan is the ${spec.ground}'s own: leave it out`
+        : `the ${spec.plan} plan isn't the ${spec.ground}'s`,
+    });
+  }
+  if (plan?.eye && spec.centre === null && spec.eye !== plan.eye) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["eye"],
+      message: `the ${spec.plan} plan draws the ${plan.eye} eye`,
+    });
+  }
   for (const side of ["dark", "light"] as const) {
     const seen = new Set<string>();
     for (const [index, entry] of spec[side].entries()) {
@@ -188,7 +209,7 @@ export const sceneSpecSchema = sceneSpecShape.superRefine((spec, ctx) => {
       seen.add(entry.part);
     }
   }
-  if (!eyeFits(spec.eye, spec.ground, spec.centre !== null)) {
+  if (!eyeFits(spec.eye, spec.ground, spec.centre !== null, spec.plan)) {
     ctx.addIssue({
       code: "custom",
       path: ["eye"],
@@ -257,6 +278,8 @@ export const sceneSpecModelSchema = z.object({
   /** Null when the description implies none: the sanitiser picks one by the description */
   surround: z.enum(SURROUND_IDS).nullable(),
   shape: z.enum(SHAPE_IDS).nullable(),
+  /** Null when the description implies none: the sanitiser picks one by the description */
+  plan: z.enum(PLAN_IDS).nullable(),
   eye: z.enum(EYE_IDS),
   centre: z.enum(CENTRE_IDS).nullable(),
   festive: z.boolean(),

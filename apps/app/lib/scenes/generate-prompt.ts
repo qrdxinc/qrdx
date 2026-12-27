@@ -7,6 +7,8 @@ import {
   type GroundId,
   PARTS,
   type PartVocab,
+  PLANS,
+  plansFor,
   SHAPES,
   SURROUNDS,
   shapesFor,
@@ -94,11 +96,12 @@ function groundBlock(ground: GroundId): string {
   const g = GROUNDS[ground];
   const guide = GROUND_GUIDE[ground];
   const withLandmark = Object.values(EYES)
-    .filter((e) => e.grounds.includes(ground))
+    .filter((e) => e.grounds.includes(ground) && !e.plan)
     .map((e) => e.id);
   const alone = Object.values(EYES)
-    .filter((e) => e.alone.includes(ground))
+    .filter((e) => e.alone.includes(ground) && !e.plan)
     .map((e) => e.id);
+  const plans = plansFor(ground);
   const landmarks = Object.values(CENTRES)
     .filter((c) => c.ground === ground)
     .map((c) => `${c.id} (${c.label})`);
@@ -109,6 +112,9 @@ function groundBlock(ground: GroundId): string {
     shapesFor(ground).length > 0
       ? `  Shapes (shape), null for its own: ${shapesFor(ground).join(", ")}.`
       : "  Shape: null (its own only).",
+    plans.length > 0
+      ? `  Plans (plan), its own first; null when the description implies none: ${plans.join(", ")}.`
+      : "  Plan: null (its own only).",
     `  Dark parts:\n${partLines(ground, "dark")}`,
     `  Light parts:\n${partLines(ground, "light")}`,
     landmarks.length > 0
@@ -134,7 +140,12 @@ const shapeLines = Object.values(SHAPES)
   .join("\n");
 
 const eyeLines = Object.values(EYES)
+  .filter((e) => !e.plan)
   .map((e) => `- ${e.id}: ${e.label}`)
+  .join("\n");
+
+const planLines = Object.values(PLANS)
+  .map((p) => `- ${p.id} (the ${p.ground}): ${p.label}`)
   .join("\n");
 
 /** Three short answers the model can copy the shape of (none is a real person's). */
@@ -164,6 +175,7 @@ export const SCENE_EXAMPLES: readonly {
       centre: null,
       surround: null,
       shape: null,
+      plan: null,
       festive: false,
       palettes: [
         { name: "Tomato", look: "tomato" },
@@ -194,6 +206,7 @@ export const SCENE_EXAMPLES: readonly {
       centre: null,
       surround: "old-town",
       shape: null,
+      plan: null,
       festive: true,
       palettes: [
         { name: "Marigold", look: "marigold" },
@@ -225,6 +238,7 @@ export const SCENE_EXAMPLES: readonly {
       centre: "lighthouse",
       surround: "open-sea",
       shape: null,
+      plan: null,
       festive: false,
       palettes: [
         { name: "Harbour", look: "classic" },
@@ -254,6 +268,7 @@ export const SCENE_EXAMPLES: readonly {
       centre: null,
       surround: "picnic",
       shape: "round",
+      plan: null,
       festive: false,
       palettes: [
         { name: "Berry", look: "berry" },
@@ -279,8 +294,12 @@ export const SCENE_SYSTEM = [
   "Shapes (shape): a shape a ground may take instead of its own (null keeps its own). Only grounds that list shapes take one.",
   shapeLines,
   "",
+  "Plans (plan): how a garden or a park lays out round its code: its own, or a second one. A plan brings its own eyes; only grounds that list plans take one.",
+  planLines,
+  "",
   "Picking: choose the ground whose kind the description is (food on its food ground at real size; a place on the place ground that suits it). The ground is what the place is and the surroundings are where it stands: a paved square stays the square by the sea or among towers (only a green city square of lawns and flower beds is the park), and a garden of flowers or herbs stays the garden in a city (a botanical garden with a glasshouse is the park). Food stays food: nothing but food stands on a food ground, and its eyes are food. centre is null unless the description names that landmark: a coast or a village without a lighthouse or a windmill gets none. A launch site always has its rocket (centre: rocket). festive is true only on the square in the old-town, for a festival of lights or a night celebration (garlands, lights, fireworks); Holi is by day, so a Holi square is festive false with the holi look and colour-powders leading.",
   "The description picks the surroundings. Take the one it names or clearly implies: a birthday or a party is the party-room; baking, fresh from the oven or a home kitchen is the kitchen; chai, street food or a roadside stall is the tea-stall; a picnic, a summer afternoon outdoors or a garden party is the picnic; a wedding, an anniversary or an elegant dinner is the wedding-table. For a place: by the sea, a harbour or an island is open-sea; in a city or among towers is city-blocks; in a valley, by a river or in the hills is valley; in an old town or a market town is old-town; in open country is walled-country. When the description implies none, give null: the program then picks one of the ground's surroundings for it, so never give the ground's own (listed first) unless the description implies it. Two descriptions on the same ground that imply different settings get different surroundings.",
+  "The description picks the plan: a formal garden, a parterre, topiary, clipped yews or a French or Italian garden is parterre; a walled garden, a cottage garden or garden rooms is rooms; a lake, a boating lake, a lakeside or a park with water is lake; a park of lawns under flowering trees is lawns. When the description implies none, give null: the program then picks one for it. Grounds without plans take null.",
   "The description picks the cake's shape: a tart, a pie or a flan is tart; a round cake, a sponge, a cheesecake, a wedding cake or a cake on a picnic is round; a layered birthday cake, a sheet cake or a square cake keeps null. Every other ground's shape is null.",
   "The description makes the mix. First list what the description names or clearly implies (a winter market: stalls, lanterns, warm sweets; a festival of lights: clay lamps, lantern posts, rangoli), then give those parts the high weights (3 to 5), add one or two of the ground's parts that such a place would have at low weights (0.5 to 1.5), and leave out the rest. Lead each side with a part the description names or implies, never with one it rules out (no meat on a vegetable pizza, no chocolate on a fruit cake); when the description names nothing for a side, lead with that side's part closest to it. Two different descriptions on the same ground get different mixes: different parts first, different weights. A margherita leads with tomato-slices and basil-leaves on mozzarella, with the tomato-basil eye, and has no pepperoni. A Holi square leads with colour-powders, a winter market with stalls and lanterns. The first palette is the one people see first: give it the look whose colours fit this description best rather than the ground's first look (Holi takes holi; a winter market takes winter, never marigold; a blue city takes peacock). The examples show the answer's shape only: never copy their parts, weights or looks.",
   "name: two to five words. line: one plain sentence saying what it is and what stands in it. Palette names: one or two words. Write name, line and palette names in the language the request names after the description (Language: …), whatever language the description is in. Labels never contain digits, links, @, hashtags or emoji.",

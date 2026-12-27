@@ -2105,9 +2105,12 @@ export {
   hedgeRow,
   kiosk,
   lilacTree,
+  NIGHT_DIM,
+  NIGHT_LIFT,
   open,
   parkCentre,
   parkEdge,
+  paving,
   pergola,
   pinkTree,
   pond,
@@ -2118,4 +2121,5 @@ export {
   walk,
   whiteBed,
   whiteBungalow,
+  whiteCourt,
 };

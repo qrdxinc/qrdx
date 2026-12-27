@@ -20,8 +20,12 @@ import {
   type GroundId,
   LOOK_SWATCHES,
   looksOf,
+  PLAN_IDS,
+  PLANS,
+  type PlanId,
   partFits,
   partVocab,
+  plansFor,
   SHAPE_IDS,
   SURROUND_IDS,
   SURROUNDS,
@@ -50,7 +54,10 @@ import {
 // When the answer leaves the surroundings open (null: the description
 // implies none), they're picked among those the ground may stand in, its own
 // included, seeded from the description: the same words always get the same
-// pick, and descriptions with no setting don't all stand in one place.
+// pick, and descriptions with no setting don't all stand in one place. A
+// ground with plans of Generate's own (a garden's parterre, a park round a
+// lake) gets its plan the same way; a plan of its own brings its own eye
+// when no landmark stands in the middle.
 //
 // Pure: client- and server-safe, no randomness (a pick is the description's hash).
 
@@ -256,6 +263,18 @@ export function sanitizeSceneSpecDetailed(
   const shapeRaw = known(raw.shape, SHAPE_IDS);
   const shape =
     shapeRaw && shapesFor(groundId).includes(shapeRaw) ? shapeRaw : null;
+  // A plan of another ground's is dropped (the live scene's); left open,
+  // it's picked by the description among the ground's own and Generate's
+  const planRaw = known(raw.plan, PLAN_IDS);
+  const plans = plansFor(groundId);
+  const planOpen = raw.plan === null || raw.plan === undefined;
+  const planPick: PlanId | null =
+    planRaw && PLANS[planRaw].ground === groundId
+      ? planRaw
+      : planOpen && options.seed && plans.length > 1
+        ? seededPick(plans, options.seed, `plan:${groundId}`)
+        : null;
+  const plan = planPick && !PLANS[planPick].own ? planPick : null;
   const dark = sanitizeParts(raw.dark, groundId, "dark");
   const light = sanitizeParts(raw.light, groundId, "light");
   const centreRaw = known(raw.centre, CENTRE_IDS);
@@ -266,12 +285,14 @@ export function sanitizeSceneSpecDetailed(
     (centreRaw && CENTRES[centreRaw].ground === groundId ? centreRaw : null);
   const landmark = centre !== null;
   const eyeRaw = known(raw.eye, EYE_IDS);
+  const planEye = plan && !landmark ? PLANS[plan].eye : undefined;
   const eye: EyeId =
-    eyeRaw && eyeFits(eyeRaw, groundId, landmark)
+    planEye ??
+    (eyeRaw && eyeFits(eyeRaw, groundId, landmark, plan)
       ? eyeRaw
       : landmark
         ? ground.eye
-        : (ground.eyeAlone ?? ground.eye);
+        : (ground.eyeAlone ?? ground.eye));
 
   const candidate = {
     version: SCENE_SPEC_VERSION,
@@ -282,6 +303,7 @@ export function sanitizeSceneSpecDetailed(
     setting: SURROUNDS[surround].setting,
     surround,
     ...(shape ? { shape } : {}),
+    ...(plan ? { plan } : {}),
     dark,
     light,
     eye,

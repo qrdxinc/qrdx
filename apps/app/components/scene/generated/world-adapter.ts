@@ -31,6 +31,7 @@ import {
   partDraw,
   SURROUND_DRAWS,
 } from "./world-parts";
+import { PLAN_DRAWS } from "./world-plans";
 import {
   EYES,
   type EyeId,
@@ -50,9 +51,11 @@ import {
 // parts fill the rectangles and how often, the eye, the landmark in the
 // middle, what stands round it (its surroundings: the live scene's own or
 // another's of its kind), a shape of Generate's own (a round cake, a tart),
-// a town's festival dressing and the palettes. Surroundings and shapes are
-// data (world-vocab.ts SURROUNDS, SHAPES) with their drawings
-// (world-parts.ts, world-food.ts): a new one is an entry, not a branch here.
+// a plan of Generate's own (a garden's parterre, a park round a lake: its
+// walk and edge), a town's festival dressing and the palettes. Surroundings,
+// shapes and plans are data (world-vocab.ts SURROUNDS, SHAPES, PLANS) with
+// their drawings (world-parts.ts, world-food.ts, world-plans.ts): a new one
+// is an entry, not a branch here.
 //
 // The safety ladder (the scan check climbs it when a picture scores under
 // the bar, ./scan-check.ts):
@@ -60,7 +63,8 @@ import {
 // - 1: every light rectangle the ground's flattest light part;
 // - 2: and every dark rectangle the live scene's own most-used dark part;
 // - 3: and the ground's own eye, no landmark, no borrowed parts, no
-//   festival dressing: the live scene's island, as plain as it gets.
+//   festival dressing, its own plan: the live scene's island, as plain as
+//   it gets.
 //
 // The eyes (owner rules: clear and plain, no landmark on an eye). With a
 // landmark in the middle the eyes stay low, as the live scenes with one do.
@@ -296,6 +300,8 @@ export function worldScene(
       : ground.eye
     : spec.eye;
   const festive = !plainest && spec.festive;
+  // A plan of Generate's own lays out the walk and the edge (the plainest keeps the live scene's)
+  const plan = !plainest && spec.plan ? PLAN_DRAWS[spec.plan] : undefined;
   const surroundId = spec.surround ?? ground.surround;
   const surround = SURROUNDS[surroundId];
   const food = isFood(spec.ground) ? spec.ground : null;
@@ -354,6 +360,7 @@ export function worldScene(
         eye,
         ...(centreId === null ? {} : { centre: CENTRE_DRAWS[centreId] }),
         ...draw.hooks,
+        ...plan?.hooks,
         props:
           food && body
             ? (k) => {
