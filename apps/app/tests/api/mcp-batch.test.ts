@@ -5,7 +5,7 @@
 // initialized notification, tools/list, a tool call) still uses one per
 // request. The limiter is the package's own in-memory window, keyed by IP.
 import { MCP_MAX_BATCH_MESSAGES, MCP_REQUESTS_PER_MINUTE } from "@repo/config";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   charges: [] as { key: string; rate: number }[],
@@ -59,9 +59,19 @@ const PROTOCOL = "2025-06-18";
 let ipCounter = 0;
 let rpcId = 0;
 
+// The limiter's windows start on the minute, so a test that ran across one got
+// part of its budget back and a 200 instead of a 429. Only Date is faked.
+const MID_MINUTE = new Date("2026-01-01T00:00:30Z");
+
 beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(MID_MINUTE);
   state.charges = [];
   state.renders = 0;
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 /** A fresh client address, so each test starts with a full minute. */
