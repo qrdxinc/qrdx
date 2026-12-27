@@ -389,8 +389,8 @@ export default async function CommunityItemPage({
               <li>Select Use this scene. It opens on QR Sekai.</li>
               <li>Type your link. The scene turns into its QR code.</li>
               <li>
-                Download it facing you, at an angle or as a video, or embed
-                it. Remix changes its look, and you can publish yours.
+                Download it facing you, at an angle or as a video, or embed it.
+                Remix changes its look, and you can publish yours.
               </li>
             </ol>
             <p className="mt-3 text-xs">

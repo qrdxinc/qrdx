@@ -56,7 +56,10 @@ export class ScenePictureError extends Error {
  * square, at most SCENE_CARD_PICTURE_MAX_BYTES) and written again as WebP.
  */
 export async function cleanScenePicture(bytes: Uint8Array): Promise<Buffer> {
-  if (bytes.byteLength === 0 || bytes.byteLength > SCENE_CARD_PICTURE_MAX_BYTES) {
+  if (
+    bytes.byteLength === 0 ||
+    bytes.byteLength > SCENE_CARD_PICTURE_MAX_BYTES
+  ) {
     throw new ScenePictureError(`size ${bytes.byteLength}`);
   }
   const { default: sharp } = await import("sharp");

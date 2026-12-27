@@ -48,14 +48,12 @@ export const COMMUNITY_CHECK_MESSAGES = {
   sceneMissing: "This scene isn't there any more.",
   sceneNotYours:
     "Only people in the workspace that made this scene can publish it.",
-  sceneLook:
-    "Pick one of the scene's own colours, lights and backdrops.",
+  sceneLook: "Pick one of the scene's own colours, lights and backdrops.",
   sceneAlreadyPublished:
     "This scene, in this look, is already in the community.",
   sceneGateFailed:
     "This scene doesn't scan well enough in this look to publish. Try another colour or light.",
-  sceneCheckTimeout:
-    "Checking the scene took too long. Try again.",
+  sceneCheckTimeout: "Checking the scene took too long. Try again.",
   sceneTryAgain: "That didn't work. Try again.",
 };
 

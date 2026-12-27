@@ -190,8 +190,7 @@ function Help({ type }: { type: GalleryType }) {
           title="Publish a scene"
         >
           On QR Sekai, pick a scene and its colour, light and backdrop, then
-          choose <span className="text-foreground font-medium">Share</span>{" "}
-          and{" "}
+          choose <span className="text-foreground font-medium">Share</span> and{" "}
           <span className="text-foreground font-medium">
             Publish to community
           </span>

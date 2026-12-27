@@ -22,8 +22,8 @@ import {
   trendingItems,
 } from "./queries";
 import { newestReadyArt } from "./ready-art";
-import { officialSceneCards } from "./scene-official";
 import { checkScanGate, type ScanGate } from "./scan-gate";
+import { officialSceneCards } from "./scene-official";
 import { COMMUNITY_TAG, communityState } from "./store";
 import {
   CARD_CACHE_KEY,

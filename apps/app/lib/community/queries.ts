@@ -1,5 +1,6 @@
 import "server-only";
 
+import { SCENE_GENERATE_RELEASED } from "@repo/availability/releases";
 import {
   communityCollectionEntry,
   communityItem,
@@ -32,7 +33,6 @@ import {
   sql,
 } from "drizzle-orm";
 import { unionAll } from "drizzle-orm/pg-core";
-import { SCENE_GENERATE_RELEASED } from "@repo/availability/releases";
 import { OFFICIAL_FRAME_COUNT } from "qrdx";
 import { customFrameSchema, type QRCustomFrame } from "qrdx/types";
 import { decodeKeyset, encodeKeyset } from "@/lib/keyset-cursor";
@@ -55,30 +55,27 @@ import {
 import { OFFICIAL_HANDLE } from "./handles";
 import { readPageTemplate } from "./page-template";
 import { framePreviewStyle } from "./payloads";
+import { publicStyleFromSaved, toPublicStyle } from "./public-style-server";
 import {
   type CommunitySceneEntry,
   readScenePayload,
   sceneCardView,
   sceneSwatch,
 } from "./scene-items";
-import {
-  findOfficialScene,
-  officialSceneCards,
-} from "./scene-official";
+import { findOfficialScene, officialSceneCards } from "./scene-official";
 import { pictureOf, scenePictureUrl } from "./scene-pictures";
-import { publicStyleFromSaved, toPublicStyle } from "./public-style-server";
 import { SEARCH_DOCUMENT } from "./search";
 import type { SitemapItem } from "./sitemap";
 import { guardedRead } from "./store";
 import {
   COMMUNITY_TYPES,
-  itemPath,
   type CommunityCreator,
   type CommunityItemCard,
   type CommunityItemDetail,
   type CommunityItemType,
   type CommunityMaker,
   type CommunityProfileView,
+  itemPath,
   type RankedCard,
 } from "./types";
 import { authorNotBanned } from "./visibility";
@@ -506,7 +503,11 @@ export async function listScenes(
     options.savedBy ||
     options.since
   ) {
-    return listItems({ ...options, type: "scene", limit: options.limit ?? 200 });
+    return listItems({
+      ...options,
+      type: "scene",
+      limit: options.limit ?? 200,
+    });
   }
   const members = options.official
     ? []

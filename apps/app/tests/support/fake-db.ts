@@ -17,7 +17,7 @@
 // onConflictDoNothing/onConflictDoUpdate; raw upserts through db.execute
 // (insert … on conflict (…) do update set …); update set/where/returning (unique
 // keys checked like inserts, `sql` increments like sql`${col} + 1`, and
-// json ->> 'key' reads); jsonb @> '[…]' array tests; delete;
+// json ->> 'key' and json -> 'a' ->> 'key' reads); jsonb @> '[…]' array tests; delete;
 // transaction and batch (rolled back when one throws); db.query.<table>
 // findMany/findFirst without relations. Anything else throws, so a test can never pass
 // on a query the fake silently misread.
@@ -221,18 +221,22 @@ function evaluateSql(expr: SqlExpr, ctx: Ctx): unknown {
       : Number(match[3]);
     return match[2] === "+" ? Number(base) + delta : Number(base) - delta;
   }
-  // JSON text extraction: data->>'key', optionally compared with a value.
-  match = text.match(/^\$0->>'([\w-]+)'( = \$1)?$/);
+  // JSON text extraction: data->>'key' or data -> 'a' ->> 'key', optionally
+  // compared with a value.
+  match = text.match(/^\$0((?: ?-> ?'[\w-]+')*) ?->> ?'([\w-]+)'( = \$1)?$/);
   if (match) {
-    const json = v(0);
-    const field = isObject(json) ? json[match[1] as string] : undefined;
+    let json = v(0);
+    for (const [, key] of (match[1] ?? "").matchAll(/'([\w-]+)'/g)) {
+      json = isObject(json) ? json[key as string] : undefined;
+    }
+    const field = isObject(json) ? json[match[2] as string] : undefined;
     const value =
       field == null
         ? null
         : typeof field === "object"
           ? JSON.stringify(field)
           : String(field);
-    return match[2] ? value !== null && value === String(v(1)) : value;
+    return match[3] ? value !== null && value === String(v(1)) : value;
   }
   // ${column}::jsonb @> '["a"]'::jsonb: a JSON array holding every item.
   match = text.match(/^\$0::jsonb @> '(\[.*\])'::jsonb$/);

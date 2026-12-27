@@ -163,8 +163,12 @@ export function scenePaletteName(payload: ScenePayload): string | null {
  */
 export function sceneDuplicateKey(payload: ScenePayload): unknown {
   if (payload.scene.kind === "built-in") return payload;
-  const { name: _name, line: _line, safety: _safety, ...drawn } =
-    payload.scene.spec;
+  const {
+    name: _name,
+    line: _line,
+    safety: _safety,
+    ...drawn
+  } = payload.scene.spec;
   return {
     scene: {
       kind: "generated",
@@ -208,9 +212,7 @@ export function publicSpec(spec: SceneSpec, itemName: string): SceneSpec {
 // ── The official items: the released scenes, from code ─────────────────────
 
 /** A built-in scene's own look: what its official item holds. */
-export function officialScenePayload(
-  id: ReleasedSceneId,
-): BuiltInScenePayload {
+export function officialScenePayload(id: ReleasedSceneId): BuiltInScenePayload {
   const choice = defaultChoice(id);
   return {
     scene: { kind: "built-in", id },

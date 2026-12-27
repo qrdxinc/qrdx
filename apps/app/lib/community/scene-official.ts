@@ -4,7 +4,10 @@
 // first lines are the scene page's English copy (messages/en.json,
 // qrScenes.scenes); the community pages are in English.
 
-import { RELEASED_SCENES, type ReleasedSceneId } from "@/components/scene/catalog";
+import {
+  RELEASED_SCENES,
+  type ReleasedSceneId,
+} from "@/components/scene/catalog";
 import en from "@/messages/en.json";
 import { OFFICIAL_CREATOR } from "./catalog";
 import {
