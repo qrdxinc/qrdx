@@ -490,6 +490,7 @@ async function main(): Promise<void> {
   interface Result {
     n: number;
     kind: Kind;
+    prompt: string;
     /** A pair's id, and the ground it's meant for */
     pair?: string;
     meant?: string;
