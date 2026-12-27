@@ -525,7 +525,7 @@ export const subscription = pgTable(
   (table) => [
     index("subscription_status_idx").on(table.status),
     index("subscription_user_id_idx").on(table.userId),
-    // /admin/subscriptions, newest first a page at a time.
+    // The console's subscriptions list, newest first a page at a time.
     index("subscription_created_at_id_idx").on(
       table.createdAt.desc().nullsFirst(),
       table.id.desc().nullsFirst()

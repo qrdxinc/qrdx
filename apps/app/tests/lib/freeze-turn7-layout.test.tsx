@@ -114,8 +114,9 @@ const WHEN_IT_ENDS = t("nav.proPreview.whenItEnds");
 
 describe("the Free plan card on Plan & usage (1)", () => {
   // As the page composes it for a Free workspace that may start a preview:
-  // the plan line in the head; Upgrade and the preview at the right of the
-  // footer strip, the trial's terms its note at the left.
+  // the plan line in the head; checkout in the body (plan-checkout.test.tsx);
+  // the preview, the second choice, at the right of the footer strip, its
+  // terms the strip's note at the left.
   const block = () =>
     render(
       <SettingsSection
@@ -125,11 +126,7 @@ describe("the Free plan card on Plan & usage (1)", () => {
           <PlanActions
             manageBilling={null}
             preview={{ source: "plan_usage" }}
-            upgrade={{
-              label: "Upgrade to Pro",
-              href: "/pricing",
-              primary: true,
-            }}
+            upgrade={null}
           />
         }
         id="plan"
@@ -140,7 +137,7 @@ describe("the Free plan card on Plan & usage (1)", () => {
       </SettingsSection>,
     );
 
-  it("keeps the two buttons in one row and the note beside them, once", async () => {
+  it("keeps the preview in one row and the note beside it, once", async () => {
     await block();
     const foot = container.querySelector("section .qs-card-foot");
     expect(foot).not.toBeNull();
@@ -149,9 +146,8 @@ describe("the Free plan card on Plan & usage (1)", () => {
     expect(rest).toEqual([]);
     expect(hasClass(note, "qs-card-note")).toBe(true);
     expect(hasClass(row, "qs-card-acts")).toBe(true);
-    // The row holds exactly the two buttons, each a flex item of its own.
+    // The row holds exactly that button, a flex item of its own.
     expect([...(row?.children ?? [])].map(text)).toEqual([
-      "Upgrade to Pro",
       "Try Pro free for 14 days",
     ]);
     expect(row?.querySelector("p, span.block")).toBeNull();

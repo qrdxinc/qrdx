@@ -11922,7 +11922,8 @@
       "invite": "Je kwam binnen via de uitnodiging van een vriend. Meld je nu aan en je krijgt {count, number} extra dynamische codes zodra je je eerste maakt."
     },
     "nudge": {
-      "dismiss": "Niet meer tonen"
+      "dismiss": "Niet meer tonen",
+      "notNow": "Niet nu"
     },
     "ssoSignIn": {
       "signInWithSso": "Inloggen met SSO",

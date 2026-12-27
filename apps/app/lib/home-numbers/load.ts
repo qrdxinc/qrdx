@@ -3,18 +3,12 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { buildingWithoutDatabase } from "@/lib/build-without-database";
 import { queryHomeNumberCounts } from "@/lib/home-numbers/query";
-import {
-  buildHomeNumbers,
-  type HomeNumberCounts,
-  type HomeNumbers,
-} from "@/lib/home-numbers/stats";
+import type { HomeNumberCounts } from "@/lib/home-numbers/stats";
 import { logError } from "@/lib/log-error";
 
 /**
- * Seconds between database reads (12 hours). The home page is prerendered;
- * with the section on, this also becomes its ISR period (unstable_cache
- * lowers the route's revalidate), so the counts are read at build time and
- * then in the background. A visitor's request never waits on the query.
+ * Seconds between database reads (12 hours): the counts are read at build
+ * time and then in the background, so no request waits on the query.
  */
 export const HOME_NUMBERS_REVALIDATE = 43_200;
 
@@ -62,22 +56,6 @@ function logFailure(error: unknown) {
 export async function getHomeNumberCounts(): Promise<CachedCounts | null> {
   try {
     return await cachedCounts();
-  } catch (error) {
-    logFailure(error);
-    return null;
-  }
-}
-
-/**
- * The numbers for the home page, or null when there are none to show: the
- * first read failed (nothing cached yet), or every count is zero. Never
- * zeros or stand-ins.
- */
-export async function getHomeNumbers(): Promise<HomeNumbers | null> {
-  const cached = await getHomeNumberCounts();
-  if (!cached) return null;
-  try {
-    return buildHomeNumbers(cached.counts, cached.countedAt);
   } catch (error) {
     logFailure(error);
     return null;

@@ -263,10 +263,8 @@ const modules = {
   "app/admin/abuse/actions": () => import("@/app/(app)/admin/abuse/actions"),
   "app/admin/users/support-actions": () =>
     import("@/app/(app)/admin/users/support-actions"),
-  "app/admin/affiliates/actions": () =>
-    import("@/app/(app)/admin/affiliates/actions"),
-  "app/admin/confirm/actions": () =>
-    import("@/app/(app)/admin/confirm/actions"),
+  "app/oauth/confirm/actions": () =>
+    import("@/app/(app)/oauth/confirm/actions"),
 };
 
 // A plausible, valid input for every action (each also gets a reason).
@@ -292,11 +290,6 @@ const sampleInput = {
   role: "user",
   confirmation: "target@example.com",
   newEmail: "new@example.com",
-  affiliateId: "aff_1",
-  commissionId: "commission_1",
-  currency: "usd",
-  amount: 2500,
-  paypalReference: "8AB12345CD678901E",
 };
 
 type Action = (input: unknown) => Promise<{ ok: boolean; error?: string }>;
@@ -344,9 +337,8 @@ beforeEach(() => {
 describe("admin guard", () => {
   it("covers every exported server action", async () => {
     const actions = await allActions();
-    // 5 + 2 + 4 + 10 + 6 (affiliates) + 1 (confirm) at the time of
-    // writing; new ones are picked up here.
-    expect(actions.length).toBeGreaterThanOrEqual(28);
+    // 6 + 2 + 4 + 13 + 1 (confirm) at the time of writing; new ones are picked up here.
+    expect(actions.length).toBeGreaterThanOrEqual(26);
   });
 
   it("rejects non-admins before any query or auth call", async () => {
@@ -594,9 +586,9 @@ describe("with an admin", () => {
     expect(auditInserts()).toEqual([]);
   });
 
-  it("/admin/confirm's check asks for the same confirmation, and changes nothing", async () => {
+  it("/oauth/confirm's check asks for the same confirmation, and changes nothing", async () => {
     const { checkStrongConfirmationAction } = await import(
-      "@/app/(app)/admin/confirm/actions"
+      "@/app/(app)/oauth/confirm/actions"
     );
     state.adminTwoFactor = false;
     expect(await checkStrongConfirmationAction()).toMatchObject({

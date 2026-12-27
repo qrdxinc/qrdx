@@ -34,15 +34,10 @@ import {
   sql,
 } from "drizzle-orm";
 import type { PgColumn } from "drizzle-orm/pg-core";
-import { recordedSurface } from "@/lib/checkout-surface";
 import { JOB_STORE_PROVIDER } from "@/lib/migrate/server/repo";
 import { offsetOf, PAGE_SIZE } from "@/lib/paging";
 import { type Plan, planForSubscriptionProduct } from "@/lib/plans";
-import type {
-  CodeSortKey,
-  SubscriptionSortKey,
-  UserSortKey,
-} from "./list-orders";
+import type { CodeSortKey, UserSortKey } from "./list-orders";
 import type { ListSort, SortDir } from "./list-sort";
 import { dailySeries, daysAgo, startOfUtcDay } from "./series";
 
@@ -51,7 +46,7 @@ export { PAGE_SIZE, parsePage } from "@/lib/paging";
 
 // Same as lib/subscription.ts: these statuses grant a paid plan. A trial
 // ("trialing", Pro's free trial) grants it without paying: the figures
-// count it apart ("on trial"), and MRR leaves it out.
+// count it apart ("on trial").
 const ENTITLED = ["active", "trialing"];
 
 const countSince = (column: PgColumn, since: Date) =>
@@ -255,47 +250,6 @@ export async function listThemes({
   return { total, themes: rows };
 }
 
-// AI usage
-
-const numericSum = (column: PgColumn) =>
-  sql<number>`coalesce(sum(case when ${column} ~ '^[0-9]+$' then ${column}::bigint else 0 end), 0)`.mapWith(
-    Number,
-  );
-
-export async function getAiUsageStats() {
-  const last30d = daysAgo(30);
-
-  const [series, topUsers, byModel] = await Promise.all([
-    dailySeries(aiUsage, aiUsage.createdAt, 30),
-    db
-      .select({
-        userId: aiUsage.userId,
-        email: user.email,
-        name: user.name,
-        total: count(),
-      })
-      .from(aiUsage)
-      .innerJoin(user, eq(user.id, aiUsage.userId))
-      .where(gte(aiUsage.createdAt, last30d))
-      .groupBy(aiUsage.userId, user.email, user.name)
-      .orderBy(desc(count()))
-      .limit(20),
-    db
-      .select({
-        modelId: aiUsage.modelId,
-        total: count(),
-        promptTokens: numericSum(aiUsage.promptTokens),
-        completionTokens: numericSum(aiUsage.completionTokens),
-      })
-      .from(aiUsage)
-      .where(gte(aiUsage.createdAt, last30d))
-      .groupBy(aiUsage.modelId)
-      .orderBy(desc(count())),
-  ]);
-
-  return { series, topUsers, byModel };
-}
-
 // Subscriptions
 
 export function getSubscriptionStatusCounts() {
@@ -304,87 +258,6 @@ export function getSubscriptionStatusCounts() {
     .from(subscription)
     .groupBy(subscription.status)
     .orderBy(desc(count()));
-}
-
-/**
- * MRR estimate from active rows in the DB: paying only, never a trial
- * ("trialing" has charged nothing yet). Polar is deliberately not queried so
- * the panel works for self-hosters; Polar's metrics API could replace this later.
- */
-export async function getEstimatedMrr() {
-  const rows = await db
-    .select({
-      currency: subscription.currency,
-      interval: subscription.recurringInterval,
-      amount: sql<number>`coalesce(sum(${subscription.amount}), 0)`.mapWith(
-        Number,
-      ),
-    })
-    .from(subscription)
-    .where(eq(subscription.status, "active"))
-    .groupBy(subscription.currency, subscription.recurringInterval);
-
-  const byCurrency = new Map<string, number>();
-  for (const row of rows) {
-    const monthly = row.interval === "year" ? row.amount / 12 : row.amount;
-    byCurrency.set(row.currency, (byCurrency.get(row.currency) ?? 0) + monthly);
-  }
-  return Array.from(byCurrency, ([currency, cents]) => ({ currency, cents }));
-}
-
-const SUBSCRIPTION_COLUMNS: Record<SubscriptionSortKey, PgColumn> = {
-  created: subscription.createdAt,
-  periodEnd: subscription.currentPeriodEnd,
-};
-
-export async function listSubscriptions({
-  status,
-  page,
-  sort = { key: "created", dir: "desc" },
-}: {
-  status?: string;
-  page: number;
-  /** One of SUBSCRIPTION_SORT's columns; created, newest first, by default. */
-  sort?: ListSort<SubscriptionSortKey>;
-}) {
-  const where = status ? eq(subscription.status, status) : undefined;
-
-  const [rows, [{ total }]] = await Promise.all([
-    db
-      .select({
-        id: subscription.id,
-        status: subscription.status,
-        amount: subscription.amount,
-        currency: subscription.currency,
-        recurringInterval: subscription.recurringInterval,
-        currentPeriodEnd: subscription.currentPeriodEnd,
-        cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
-        createdAt: subscription.createdAt,
-        metadata: subscription.metadata,
-        userId: user.id,
-        email: user.email,
-      })
-      .from(subscription)
-      .leftJoin(user, eq(user.id, subscription.userId))
-      .where(where)
-      .orderBy(
-        by(sort.dir, SUBSCRIPTION_COLUMNS[sort.key]),
-        desc(subscription.id),
-      )
-      .limit(PAGE_SIZE)
-      .offset(offsetOf(page)),
-    db.select({ total: count() }).from(subscription).where(where),
-  ]);
-
-  return {
-    total,
-    subscriptions: rows.map(({ metadata, ...row }) => ({
-      ...row,
-      // The button or page that led to the payment, as checkout recorded
-      // it (lib/checkout-surface.ts); null before it was recorded.
-      surface: recordedSurface(metadata),
-    })),
-  };
 }
 
 // Integrations

@@ -9,7 +9,7 @@ import { getHomeNumberCounts } from "@/lib/home-numbers/load";
 // deployments (@repo/next-config/home-numbers), and while it does, the
 // counts it shows: the marketing site serves the home page and can't read
 // this app's database. The switch is the value next.config.ts inlined when
-// the app was built (lib/home-numbers/flag.ts), so it changes with the next
+// the app was built, so it changes with the next
 // deploy. The counts are read through lib/home-numbers/load.ts (one
 // read-only statement, cached for HOME_NUMBERS_REVALIDATE); a failed read
 // leaves them out of the document, never an error page. Static, rebuilt in

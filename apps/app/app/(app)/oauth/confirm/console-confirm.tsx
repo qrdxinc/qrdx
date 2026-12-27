@@ -2,8 +2,8 @@
 
 import { Button } from "@repo/design-system/components/ui/button";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { checkStrongConfirmationAction } from "@/app/(app)/admin/confirm/actions";
 import { useConfirmation } from "@/components/confirm-identity/provider";
+import { checkStrongConfirmationAction } from "./actions";
 
 type Status = "checking" | "waiting" | "failed";
 
