@@ -62,7 +62,6 @@ function programFiles(): string[] {
     "app/r",
     "app/(app)/(home)/affiliates",
     "app/(app)/settings/affiliate",
-    "app/(app)/admin/affiliates",
     "components/referral-capture.tsx",
     "../../packages/auth/referral.ts",
     "../../packages/auth/referral-keys.ts",

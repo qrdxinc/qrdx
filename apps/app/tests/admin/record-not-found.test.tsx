@@ -35,10 +35,6 @@ vi.mock("@/app/(app)/admin/_lib/user-360", async (importOriginal) => ({
   ...(await importOriginal<object>()),
   loadProfile: vi.fn(async () => null),
 }));
-vi.mock("@/lib/affiliates/program", async (importOriginal) => ({
-  ...(await importOriginal<object>()),
-  loadAffiliateForAdmin: vi.fn(async () => ({ ready: true, value: null })),
-}));
 
 const NOT_FOUND = "NEXT_HTTP_ERROR_FALLBACK;404";
 const ADMIN_DIR = path.resolve(import.meta.dirname, "../../app/(app)/admin");
@@ -62,36 +58,15 @@ describe("record pages for unknown ids", () => {
     }
   });
 
-  it("answers 404 for an affiliate that doesn't exist", async () => {
-    const { default: Page } = await import(
-      "@/app/(app)/admin/affiliates/[affiliateId]/page"
-    );
-    await expect(
-      Page({
-        params: Promise.resolve({ affiliateId: "no_such" }),
-        searchParams: Promise.resolve({}),
-      }),
-    ).rejects.toMatchObject({ digest: NOT_FOUND });
-  });
-
   it("has no loading.tsx above a record page", () => {
-    for (const dir of [
-      "",
-      "users",
-      "affiliates",
-      "users/[userId]",
-      "affiliates/[affiliateId]",
-    ]) {
+    for (const dir of ["", "users", "users/[userId]"]) {
       expect(existsSync(path.join(ADMIN_DIR, dir, "loading.tsx")), dir).toBe(
         false,
       );
     }
-    // The lists keep theirs, beside their records rather than above them.
+    // The list keeps its own, beside its records rather than above them.
     expect(existsSync(path.join(ADMIN_DIR, "users/(list)/loading.tsx"))).toBe(
       true,
     );
-    expect(
-      existsSync(path.join(ADMIN_DIR, "affiliates/(list)/loading.tsx")),
-    ).toBe(true);
   });
 });

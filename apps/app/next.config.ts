@@ -27,8 +27,6 @@ import {
   ADMIN_CONSOLE_SECRET_MIN_LENGTH,
   adminConsoleAddress,
   adminConsoleRedirects,
-  CONSOLE_ASSET_PREFIX,
-  consoleZoneRewrites,
 } from "@repo/next-config/console-zone";
 // Imported from the package, not from lib/security/csp.ts: the config is
 // compiled with `@repo/*` paths rewritten for this folder, so a package
@@ -136,21 +134,8 @@ const translatedDocs = translatedDocsRedirects({
   has: [{ type: "host", value: `(?:${PLATFORM_HOSTS})` }],
 });
 
-// The back-office console at CONSOLE_ORIGIN serves five /admin sections and
-// its build assets (@repo/next-config/console-zone), on QRdx's own hosts
-// only. Unset, there are no rules and this app serves its own pages.
-const consoleZone = consoleZoneRewrites(env.CONSOLE_ORIGIN, {
-  hosts: `(?:${PLATFORM_HOSTS})`,
-});
-if (consoleZone.length > 0 && !env.CONSOLE_ZONE_KEY) {
-  // Not fatal (the console can fall back to x-forwarded-host), but with its
-  // key rule every page there would redirect back here in a loop.
-  console.warn(
-    "⚠ CONSOLE_ORIGIN is set but CONSOLE_ZONE_KEY isn't: the console can't tell requests that came through this app. Set the same CONSOLE_ZONE_KEY on both.",
-  );
-}
-// The console at its own address (ADMIN_CONSOLE_URL): every /admin URL
-// redirects there instead (@repo/next-config/console-zone), on QRdx's own
+// The back-office console at ADMIN_CONSOLE_URL: every /admin URL
+// redirects there (@repo/next-config/console-zone), on QRdx's own
 // hosts, and lib/admin-console signs admins in through this app's OAuth
 // provider with CONSOLE_ZONE_KEY as the client secret. Without that secret
 // the console can't sign anyone in, so sending admins there would strand
@@ -238,17 +223,14 @@ if (
 
 // Another zone's build assets aren't pages: no page policy on them while
 // that zone is on (its pages keep this app's rules, as the docs' do).
-const zoneAssetPrefixes = [
-  ...(consoleZone.length > 0 ? [CONSOLE_ASSET_PREFIX] : []),
-  ...(siteZone.length > 0 ? [SITE_ASSET_PREFIX] : []),
-].map((prefix) => prefix.slice(1));
+const zoneAssetPrefixes =
+  siteZone.length > 0 ? [SITE_ASSET_PREFIX.slice(1)] : [];
 
 /** Headers that put the app policy on prerendered pages (nonce routes: proxy.ts). */
 const cspHeaders = cspEnabled
   ? [
       {
-        // Not on the other zones' build assets while they're on (the
-        // console's pages are under /admin, which proxy.ts handles).
+        // Not on the site's build assets while it's on.
         source: prerenderedPagesSource(zoneAssetPrefixes),
         has: [{ type: "host" as const, value: `(?:${PLATFORM_HOSTS})` }],
         headers: [
@@ -350,19 +332,17 @@ let nextConfig: NextConfig = {
   // a build that fails while prerendering, to read the error's source lines.
   enablePrerenderSourceMaps: false,
   // Server code reads QRDX_HOME_NUMBERS as its build-time value
-  // (lib/home-numbers/flag.ts). While it's off, the bundler drops the home
-  // page's "QRdx in numbers" branch, client code included. CONSOLE_ORIGIN
-  // too: the rewrites above are fixed when the app is built, so proxy.ts and
-  // the admin nav must follow the same value, never a different one set
-  // later where the server runs. SITE_ORIGIN and SITE_ZONE_GROUPS likewise:
-  // proxy.ts sends the site's key on exactly the requests the rewrites send
-  // to the site. Server only: none reaches client bundles.
+  // (app/zone/home-numbers.json), so it changes with a deploy. ADMIN_CONSOLE_URL
+  // too: the redirects above are fixed when the app is built, so the admin
+  // links must follow the same value, never a different one set later where
+  // the server runs. SITE_ORIGIN and SITE_ZONE_GROUPS likewise: proxy.ts
+  // sends the site's key on exactly the requests the rewrites send to the
+  // site. Server only: none reaches client bundles.
   compiler: {
     ...config.compiler,
     defineServer: {
       ...config.compiler?.defineServer,
       "process.env.QRDX_HOME_NUMBERS": process.env.QRDX_HOME_NUMBERS ?? "",
-      "process.env.CONSOLE_ORIGIN": process.env.CONSOLE_ORIGIN ?? "",
       "process.env.SITE_ORIGIN": process.env.SITE_ORIGIN ?? "",
       "process.env.SITE_ZONE_GROUPS": process.env.SITE_ZONE_GROUPS ?? "",
       "process.env.ADMIN_CONSOLE_URL": process.env.ADMIN_CONSOLE_URL ?? "",
@@ -606,9 +586,6 @@ let nextConfig: NextConfig = {
         // The docs site, when DOCS_ZONE_URL is set (above): first, so the
         // docs' own rules below never see those URLs.
         ...docsZone,
-        // The console's sections, when CONSOLE_ORIGIN is set (above): ahead
-        // of this app's own copies of those pages.
-        ...consoleZone,
         // Markdown for agents that ask for it (Accept: text/markdown): the
         // home page and pricing. Browsers never send text/markdown, so they
         // keep getting HTML. Ahead of the site's rules, so agents get the

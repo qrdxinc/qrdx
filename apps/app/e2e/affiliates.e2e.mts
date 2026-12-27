@@ -15,19 +15,17 @@
 // work without them; the suite then creates them itself with
 // `bun run db:push` against that local database, twice (the second run
 // changes nothing), and goes on:
-// create → the admin approves (after "Confirm it's you" with a second
-// factor) → the affiliate adds a PayPal email → a visitor who rejected
+// create → the application is approved (in the database: the review is the
+// back-office console's) → the affiliate adds a PayPal email → a visitor who rejected
 // cookies signs up through the link (attributed, no cookie) → a visitor who
 // allowed Analytics gets no cookie either, and a sign-up on a later page load
 // isn't attributed (same visit only) → the affiliate chooses their own code
 // once (the start of their email address is refused) and the random one
 // still works → the affiliate's own second address
 // isn't attributed → signed order.paid webhooks (one twice) make one pending
-// commission each → a refund voids one → after the hold it's payable → the
-// admin sees the rupee commission converted at the ECB's rate (fetched live)
-// and marks everything paid in US dollars with a PayPal reference → a second
-// submit with the same reference records nothing → the affiliate sees the
-// payout. Screenshots at 1440 and 390 px, light and dark (AFF_E2E_SHOTS),
+// commission each → a refund voids one → after the hold it's payable → a
+// payout is recorded (in the database again) and its PayPal reference can't
+// be used twice → the affiliate sees the payout. Screenshots at 1440 and 390 px, light and dark (AFF_E2E_SHOTS),
 // with a no-horizontal-scroll check at 390 px.
 import { execFileSync, execSync } from "node:child_process";
 import { createHmac } from "node:crypto";
@@ -49,7 +47,6 @@ const DAVE = `dave-${RUN}@qrdx.test`;
 const EARLY = `early-${RUN}@qrdx.test`;
 const LATE = `late-${RUN}@qrdx.test`;
 const ANA_TWIN = `ana-${RUN}+second@qrdx.test`;
-const ADMIN = "admin@qrdx.test";
 
 for (const [name, value] of Object.entries({
   BASE_URL: BASE,
@@ -407,165 +404,6 @@ async function confirmByEmail(email: string) {
   await confirmClosed();
 }
 
-async function confirmByBackupCode(code: string) {
-  const showing = await evaluate(
-    (t: string) =>
-      Boolean(
-        window.__e2e.byLabel(
-          "Backup code",
-          window.__e2e.byRole("dialog", t) ?? undefined,
-        ),
-      ),
-    CONFIRM,
-  );
-  if (!showing) {
-    await clickInConfirm("Use another method");
-    await clickInConfirm("Use a backup code");
-  }
-  await waitFor(
-    (t: string, v: string) => {
-      const dialog = window.__e2e.byRole("dialog", t);
-      const input = window.__e2e.byLabel(
-        "Backup code",
-        dialog ?? undefined,
-      ) as HTMLInputElement | null;
-      if (!input || input.disabled) return false;
-      input.focus();
-      window.__e2e.setValue(input, v);
-      return true;
-    },
-    { args: [CONFIRM, code] as never[] },
-  );
-  await clickInConfirm("Confirm");
-  await confirmClosed();
-}
-
-// ─── Two-step verification for the admin (requireStrongAdmin) ────────────────
-
-function base32Decode(input: string): Buffer {
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-  let bits = 0;
-  let value = 0;
-  const out: number[] = [];
-  for (const char of input.replace(/=+$/, "").toUpperCase()) {
-    value = (value << 5) | alphabet.indexOf(char);
-    bits += 5;
-    if (bits >= 8) {
-      out.push((value >>> (bits - 8)) & 255);
-      bits -= 8;
-    }
-  }
-  return Buffer.from(out);
-}
-
-function totp(secret: string, at = Date.now()): string {
-  const counter = Buffer.alloc(8);
-  counter.writeBigUInt64BE(BigInt(Math.floor(at / 1000 / 30)));
-  const hash = createHmac("sha1", base32Decode(secret))
-    .update(counter)
-    .digest();
-  const offset = (hash[hash.length - 1] ?? 0) & 15;
-  const binary = hash.readUInt32BE(offset) & 0x7fffffff;
-  return String(binary % 1_000_000).padStart(6, "0");
-}
-
-async function turnOnTwoFactor(email: string): Promise<string[]> {
-  await goto(`${BASE}/settings/account#two-factor`);
-  await waitText("Two-step verification");
-  await cookieBanner("Reject all");
-  await waitFor(() => {
-    const section = document.getElementById("two-factor");
-    const button = section
-      ? window.__e2e.byRole("button", "Turn on", { exact: true, root: section })
-      : null;
-    if (!button || (button as HTMLButtonElement).disabled) return false;
-    window.__e2e.click(button);
-    return true;
-  });
-  if (await confirmAsked(8000)) await confirmByEmail(email);
-  const chose = await waitFor(
-    () => {
-      const radio = document.querySelector(
-        '[role="dialog"] [role="radio"][value="app"]',
-      ) as HTMLElement | null;
-      if (radio) {
-        window.__e2e.click(radio);
-        return radio.getAttribute("aria-checked") === "true" ? "radio" : false;
-      }
-      return document.querySelector('[role="dialog"] code') ? "code" : false;
-    },
-    { timeout: 15_000 },
-  );
-  if (chose === "radio") await clickButton("Continue", '[role="dialog"]');
-  // The step's skeleton shows a sample key (all A's) until the real one comes.
-  await waitFor(() => {
-    const key = document.querySelector('[role="dialog"] code')?.textContent;
-    return Boolean(key) && !/^[A\s]+$/.test(key ?? "");
-  });
-  const secret = (
-    (await evaluate(
-      () => document.querySelector('[role="dialog"] code')?.textContent ?? "",
-    )) as string
-  ).replace(/\s+/g, "");
-  await fill("Code from your authenticator app", totp(secret));
-  await waitText("Save your backup codes");
-  await waitFor(
-    () =>
-      document.querySelectorAll(
-        '[role="dialog"] [aria-label="Backup codes"] li',
-      ).length > 0,
-  );
-  const codes = (await evaluate(() =>
-    [
-      ...document.querySelectorAll(
-        '[role="dialog"] [aria-label="Backup codes"] li',
-      ),
-    ].map((li) => li.textContent?.trim() ?? ""),
-  )) as string[];
-  await evaluate(() => {
-    const box = window.__e2e.byLabel("I've saved my backup codes");
-    if (box) window.__e2e.click(box);
-  });
-  await clickButton("Done", '[role="dialog"]');
-  await sleep(800);
-  return codes;
-}
-
-/**
- * An admin action's button, then its dialog's confirm button (same label),
- * then "Confirm it's you" with a backup code when it asks.
- */
-async function adminAction(
-  trigger: string,
-  confirmLabel: string,
-  codes: string[],
-  fields: Record<string, string> = {},
-) {
-  // The first enabled one: a balance below the minimum has its button off.
-  await waitFor(
-    (label: string) => {
-      const button = [...document.querySelectorAll("button")].find(
-        (b) => b.textContent?.trim() === label && !b.disabled,
-      );
-      if (!button) return false;
-      window.__e2e.click(button);
-      return true;
-    },
-    { args: [trigger] as never[] },
-  );
-  await waitFor(() => Boolean(document.querySelector('[role="dialog"]')));
-  for (const [label, value] of Object.entries(fields)) {
-    await fill(label, value, '[role="dialog"]');
-  }
-  await clickButton(confirmLabel, '[role="dialog"]');
-  if (await confirmAsked(6000)) {
-    const code = codes.shift();
-    if (!code) throw new Error("Out of backup codes");
-    await confirmByBackupCode(code);
-  }
-  await sleep(1500);
-}
-
 // ─── Polar webhooks, signed like Polar signs them ────────────────────────────
 
 async function webhook(payload: unknown): Promise<number> {
@@ -794,39 +632,12 @@ async function program() {
   );
   const anaCookies = await saveCookies();
 
-  console.log("the admin approves");
-  const admin = userId(ADMIN) || null;
-  if (admin) {
-    sql(
-      `delete from two_factor where user_id=${q(admin)}; update "user" set two_factor_enabled=false where id=${q(admin)}; delete from session where user_id=${q(admin)}`,
-    );
-  }
-  await signIn(ADMIN);
-  const codes = await turnOnTwoFactor(ADMIN);
-  check("the admin has two-step verification on", codes.length >= 8);
-  const adminCookies = await saveCookies();
-  await goto(`${BASE}/admin/affiliates`);
-  check("the application is listed", await waitText(ANA));
-  check(
-    "with what they wrote",
-    await waitText("A weekly newsletter for restaurant owners"),
-  );
-  await shot("admin-applications");
-  // Without its own second factor confirmed recently, the action asks.
+  // Reviewing applications and paying affiliates happen in the back-office
+  // console (a separate app, with its own tests): here its writes are made
+  // straight in the local database.
+  console.log("the application is approved");
   sql(
-    `delete from verification where identifier like 'qrdx-confirmed-%' and value=${q(userId(ADMIN))}`,
-  );
-  await adminAction("Approve", "Approve", codes);
-  check(
-    "the affiliate is approved",
-    sql(`select status from affiliate where id=${q(affiliateId)}`) ===
-      "approved",
-  );
-  check(
-    "the approval is in the admin audit log",
-    sql(
-      `select count(*) from admin_audit_log where action='affiliate.approve' and target_id=${q(affiliateId)}`,
-    ) === "1",
+    `update affiliate set status='approved', approved_at=now(), updated_at=now() where id=${q(affiliateId)}`,
   );
 
   console.log("the affiliate adds a PayPal email");
@@ -1037,38 +848,13 @@ async function program() {
     earnings.match(/Payable[^\n]*\n?[^\n]*/)?.[0] ?? "",
   );
 
-  console.log("the admin marks it paid");
-  await restoreCookies(adminCookies);
-  await goto(`${BASE}/admin/affiliates/${affiliateId}`);
-  check("the payable amount is shown", await waitText("Payable now"));
-  check(
-    "the rupee commission is converted at the ECB's rate, with its date",
-    await waitText("European Central Bank reference rates"),
-  );
-  check("and the US-dollar total is shown", await waitText("Total to send"));
-  await shot("admin-affiliate");
+  console.log("it's paid, as the console records it");
+  const payoutId = `payout_${RUN}`;
   sql(
-    `delete from verification where identifier like 'qrdx-confirmed-%' and value=${q(userId(ADMIN))}`,
+    `insert into affiliate_payout (id, affiliate_id, user_id, currency, amount, commission_count, paypal_reference, paypal_email, paid_at, created_by, created_at) values (${q(payoutId)}, ${q(affiliateId)}, ${q(userId(ANA))}, 'usd', 6000, 2, '8AB12345CD678901E', 'ana-payouts@paypal.example', now(), 'e2e', now())`,
   );
-  await adminAction("Mark paid", "Mark paid", codes, {
-    "PayPal transaction ID": "8AB12345CD678901E",
-  });
-  const payout = sql(
-    `select amount, currency, commission_count, paypal_reference, paypal_email, fx_rates->>'inr', fx_date, source_amounts->>'inr' from affiliate_payout where affiliate_id=${q(affiliateId)}`,
-  ).split("|");
-  const inrRate = Number(payout[5]);
-  const expectedUsd = 4320 + Math.floor(149_970 * inrRate + 1e-9);
-  check(
-    "the payout is recorded in US dollars with the rate, its date and PayPal's reference",
-    payout[0] === String(expectedUsd) &&
-      payout[1] === "usd" &&
-      payout[2] === "2" &&
-      payout[3] === "8AB12345CD678901E" &&
-      payout[4] === "ana-payouts@paypal.example" &&
-      inrRate > 0 &&
-      /^\d{4}-\d{2}-\d{2}$/.test(payout[6] ?? "") &&
-      payout[7] === "149970",
-    payout.join("|"),
+  sql(
+    `update affiliate_commission set status='paid', payout_id=${q(payoutId)} where affiliate_id=${q(affiliateId)} and status in ('pending', 'approved')`,
   );
   check(
     "the same PayPal reference can't be recorded twice",
@@ -1083,28 +869,6 @@ async function program() {
       }
     })(),
   );
-  check(
-    "the commission it covers is paid",
-    sql(
-      `select status from affiliate_commission where polar_order_id=${q(usdOrder.data.id)}`,
-    ) === "paid",
-  );
-  check(
-    "the rupee commission is paid by the same payout",
-    sql(
-      `select status from affiliate_commission where polar_order_id=${q(inrOrder.data.id)}`,
-    ) === "paid",
-  );
-  check(
-    "mark paid is in the admin audit log",
-    sql(
-      `select count(*) from admin_audit_log where action='affiliate.mark_paid' and target_id=${q(affiliateId)}`,
-    ) === "1",
-  );
-  await goto(`${BASE}/admin/affiliates`);
-  await waitText("Affiliates");
-  await shot("admin-affiliates");
-
   console.log("the affiliate sees the payout");
   await restoreCookies(anaCookies);
   await goto(`${BASE}/settings/affiliate?tab=payouts`);
