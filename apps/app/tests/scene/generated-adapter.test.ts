@@ -469,6 +469,100 @@ describe("the world adapter's triangle budget", () => {
     }
   }, 120_000);
 
+  // Sheep are among the heaviest light parts (two wool balls, a head and
+  // four legs on most modules): eval round 6's sheep answers counted 3.03 M
+  // (a wildflower meadow, 770k here), 2.71 M (an island, 736k) and 2.67 M
+  // (a farm with hay bales, 700k) in Chrome on Metal at the angle on the
+  // long link. Sheep fill at most 15% of their side and hay bales 40%:
+  // 2.43 M, 2.19 M and 2.25 M now (612k, 617k and 592k here; 27 Dec).
+  it("keeps sheep and hay bales under the budget: they fill at most their share", () => {
+    const meadow = strict({
+      refused: false,
+      refusal: null,
+      name: "Wildflower meadow",
+      line: "A meadow of mixed flower beds and gravel paths where sheep graze.",
+      ground: "garden",
+      surround: "walled-country",
+      shape: null,
+      plan: null,
+      lighting: null,
+      dark: [
+        { part: "mixed-beds", weight: 4 },
+        { part: "rose-beds", weight: 1.5 },
+        { part: "salvia-beds", weight: 1 },
+      ],
+      light: [
+        { part: "sheep", weight: 5 },
+        { part: "gravel-paths", weight: 3 },
+        { part: "cosmos", weight: 2 },
+        { part: "babys-breath", weight: 1.5 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Sunset", look: "sunset" }],
+    });
+    const island = strict({
+      refused: false,
+      refusal: null,
+      name: "Sheep island",
+      line: "A granite headland in the sea with sheep among heather and cottages.",
+      ground: "headland",
+      surround: "open-sea",
+      shape: null,
+      plan: null,
+      lighting: null,
+      dark: [
+        { part: "heather", weight: 4 },
+        { part: "slate-cottages", weight: 2 },
+        { part: "granite-tors", weight: 1.5 },
+        { part: "gorse", weight: 1 },
+      ],
+      light: [
+        { part: "sheep", weight: 4 },
+        { part: "flagstones", weight: 2 },
+        { part: "thrift", weight: 1.5 },
+        { part: "rowing-boats", weight: 1 },
+      ],
+      eye: "granite-yard",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Classic", look: "classic" }],
+    });
+    const farm = strict({
+      refused: false,
+      refusal: null,
+      name: "Farmland harvest",
+      line: "A hillside farm of vegetable rows and hay bales, sheep by the cottages.",
+      ground: "terraces",
+      surround: "walled-country",
+      shape: null,
+      plan: null,
+      lighting: null,
+      dark: [
+        { part: "vegetable-rows", weight: 4 },
+        { part: "cottages", weight: 2 },
+        { part: "orchard", weight: 1.5 },
+      ],
+      light: [
+        { part: "hay-bales", weight: 5 },
+        { part: "sheep", weight: 3 },
+        { part: "cobbles", weight: 1.5 },
+        { part: "wells", weight: 1 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Terracotta", look: "terracotta" }],
+    });
+    for (const spec of [meadow, island, farm]) {
+      expect(
+        triangles(build(spec, 0, LONG_LINK).group),
+        spec.name,
+      ).toBeLessThan(630_000);
+    }
+  }, 120_000);
+
   it("draws Generate's tray in the chai's lean pieces, never the live scene's", () => {
     expect(partDraw("tea-glasses")).toBe(T.lean.tumblers);
     expect(partDraw("cloves")).toBe(T.lean.clovePiles);

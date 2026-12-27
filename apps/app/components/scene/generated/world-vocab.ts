@@ -640,6 +640,7 @@ export const PARTS: readonly PartVocab[] = [
   v("cobbles", "terraces", "light", ALL, "pale cobbles"),
   v("hay-bales", "terraces", "light", [1, 2], "hay bales", {
     also: ["headland", "garden"],
+    maxShare: 0.4,
   }),
   v("village-green", "terraces", "light", [1], "a small village square"),
   v("thatched-cottages", "terraces", "light", ALL, "thatched cottages", {
@@ -666,6 +667,7 @@ export const PARTS: readonly PartVocab[] = [
   v("thrift", "headland", "light", ALL, "sea thrift"),
   v("sheep", "headland", "light", ALL, "sheep", {
     also: ["terraces", "garden"],
+    maxShare: 0.15,
   }),
   v("lobster-pots", "headland", "light", [1, 2], "lobster pots"),
   v("rowing-boats", "headland", "light", [2, 3, 4], "rowing boats drawn up"),
