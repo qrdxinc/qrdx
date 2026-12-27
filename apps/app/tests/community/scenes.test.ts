@@ -287,10 +287,12 @@ describe("publishing a built-in scene", () => {
   });
 
   it("accepts every released look of every released scene (all checked in the browser at release)", async () => {
+    let looks = 0;
     let published = 0;
     for (const id of RELEASED_SCENES) {
       for (const colour of HERO_CHOICES[id].colours) {
         for (const light of LIGHT_IDS) {
+          looks++;
           const look = { colour, light, backdrop: LIGHT_BACKDROPS[light] };
           const attempt = publishScene(
             builtIn({
@@ -311,7 +313,9 @@ describe("publishing a built-in scene", () => {
         }
       }
     }
-    expect(published).toBeGreaterThan(80);
+    // Every look but each scene's own (its official item) went in
+    expect(looks).toBeGreaterThan(RELEASED_SCENES.length);
+    expect(published).toBeGreaterThanOrEqual(looks - RELEASED_SCENES.length);
     // The two looks a raster in Node scores under Chrome's 92 go in too
     const bengaluru = fakeDb
       .rows("communityItem")
