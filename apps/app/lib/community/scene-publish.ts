@@ -34,8 +34,8 @@ import {
   cleanDetails,
   findPublishedDuplicate,
   insertItem,
-  type PublishOptions,
   PublishError,
+  type PublishOptions,
   payloadHash,
 } from "./publish";
 import type { RemixSource } from "./remix";
@@ -442,11 +442,9 @@ export async function publishScene(
       throw new PublishError("VALIDATION_ERROR", (m) => m.unavailable);
     }
     const now = input.now ?? Date.now;
-    const result = await input.check(
-      payload.scene.spec,
-      payload.scene.seed,
-      { deadlineMs: now() + SCENE_CHECK_BUDGET_MS },
-    );
+    const result = await input.check(payload.scene.spec, payload.scene.seed, {
+      deadlineMs: now() + SCENE_CHECK_BUDGET_MS,
+    });
     if (!result.ok) {
       throw new PublishError(
         "SCAN_GATE",
@@ -459,9 +457,15 @@ export async function publishScene(
       short: Math.min(...result.scores.short),
       long: Math.min(...result.scores.long),
     };
+    // The copy's spec carries its level too, as Generate stores it
+    // (lib/scenes/generate-run.ts): the page checks from that level up.
     payload = {
       ...payload,
-      scene: { ...payload.scene, safety: result.safety },
+      scene: {
+        ...payload.scene,
+        safety: result.safety,
+        spec: { ...payload.scene.spec, safety: result.safety },
+      },
     };
   }
 

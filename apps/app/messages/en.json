@@ -2958,7 +2958,46 @@
         "keep": "Keep it",
         "deleted": "This scene was deleted.",
         "deleteFailed": "The scene wasn't deleted. Try again.",
-        "more": "Show more"
+        "more": "Show more",
+        "publish": "Publish to community"
+      }
+    },
+    "community": {
+      "title": "From the community",
+      "empty": "No scenes from the community yet. Publish yours from Share.",
+      "by": "by {by}",
+      "seeAll": "See all in the community",
+      "missing": "This scene isn't in the community any more, so here's the castle with your link.",
+      "cantShow": "This scene from the community can't be shown here, so here's the castle with your link.",
+      "entry": "Publish to community",
+      "entryNote": "The scene in this look, for anyone to use with their own link. Your link isn't shared.",
+      "entryAction": "Publish",
+      "publish": {
+        "title": "Publish to the community",
+        "intro": "Anyone can find it on the community's QR Sekai tab and use it with their own link. Your link isn't shared.",
+        "picture": "Its card's picture: the scene at an angle, with QRdx's address in the code.",
+        "pictureAlt": "The scene at an angle",
+        "pictureFailed": "This browser couldn't take the card's picture. The card will show the scene's colours instead.",
+        "ownLook": "{scene} in this look is already in the community. Change its colour, light or backdrop to publish your own.",
+        "name": "Name",
+        "description": "Description",
+        "descriptionPlaceholder": "Optional: what it suits",
+        "checkBuiltIn": "It must scan in this colour and light. We check when you publish.",
+        "checkGenerated": "It must scan in all its colours and lights. We check when you publish, which can take half a minute.",
+        "madeWithAi": "Its card says it was made with AI. The description you gave Generate stays private.",
+        "cancel": "Cancel",
+        "publish": "Publish",
+        "publishing": "Checking and publishing",
+        "failed": "That didn't work. Try again.",
+        "signIn": "Sign in",
+        "seeIt": "See it",
+        "publishedTitle": "Published",
+        "published": "“{name}” is in the community. Anyone can use it with their own link.",
+        "itemLink": "The scene's page in the community",
+        "copyLink": "Copy link",
+        "copied": "Copied",
+        "done": "Done",
+        "viewIt": "View it"
       }
     }
   },

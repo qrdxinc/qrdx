@@ -9,3 +9,9 @@ export const COMMUNITY_SEARCH_POOL = 500;
 
 export const COMMUNITY_PAGE_MAX = 50;
 export const COMMUNITY_PAGE_DEFAULT = 20;
+
+/** An item's name, in characters. */
+export const NAME_MAX_LENGTH = 60;
+
+/** An item's description, in characters. */
+export const DESCRIPTION_MAX_LENGTH = 500;

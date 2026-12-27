@@ -168,7 +168,8 @@ export const env = validateTogether(() =>
       R2_PUBLIC_BASE_URL: z.url().optional(),
       // Development only: a folder that stands in for the bucket for the
       // ready-made art gallery's images (scripts/ai/ready-art-seed.ts
-      // --local-store writes it); ignored in production
+      // --local-store writes it) and community scenes' card pictures
+      // (lib/community/scene-pictures.ts); ignored in production
       READY_ART_LOCAL_DIR: z.string().min(1).optional(),
 
       // Google Web Risk lookups of destination URLs
