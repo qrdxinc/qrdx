@@ -6,10 +6,11 @@ import type {
 } from "@/components/scene/generated/spec";
 import type { TopViewPixels } from "@/components/scene/generated/top-raster";
 
-// Generated scenes for the tests: seven hand-written specs (no AI), at
+// Generated scenes for the tests: eight hand-written specs (no AI), at
 // least one for each kind a generated scene is held against (food twice: a
-// pizza and a tart; a festival square, a garden, countryside, a coast with
-// its landmark, a city park with its landmark), written as the model writes
+// margherita in the kitchen and a round tart on a picnic; two squares: a festival
+// of lights and Holi by day; a garden, countryside, a coast with its
+// landmark, a city park with its landmark), written as the model writes
 // them and made strict by the sanitiser, so they test it too.
 
 type Answer = Omit<SceneSpecModelOutput, "refused" | "refusal">;
@@ -35,19 +36,23 @@ export const HAND_ANSWERS: readonly (readonly [
     "margherita",
     answer({
       name: "Margherita",
-      line: "A margherita from above: basil and olives on melted mozzarella.",
+      line: "A margherita from above: tomato and basil on melted mozzarella.",
       ground: "dish",
+      surround: "kitchen",
+      shape: null,
+      plan: null,
+      lighting: null,
       dark: [
+        { part: "tomato-slices", weight: 3 },
         { part: "basil-leaves", weight: 3 },
-        { part: "black-olives", weight: 2 },
-        { part: "pepperoni", weight: 1 },
+        { part: "black-olives", weight: 1 },
       ],
       light: [
         { part: "melted-cheese", weight: 4 },
         { part: "mozzarella", weight: 3 },
-        { part: "mushrooms", weight: 1 },
+        { part: "olive-oil", weight: 1 },
       ],
-      eye: "pepperoni-heap",
+      eye: "tomato-basil",
       centre: null,
       festive: false,
       palettes: [
@@ -60,8 +65,12 @@ export const HAND_ANSWERS: readonly (readonly [
     "berry-tart",
     answer({
       name: "Berry tart",
-      line: "A berry tart: blueberries, blackberries and cherries on cream.",
+      line: "A berry tart on a picnic: blueberries, blackberries and cherries on cream.",
       ground: "cake",
+      surround: "picnic",
+      shape: "tart",
+      plan: null,
+      lighting: null,
       dark: [
         { part: "blueberries", weight: 3 },
         { part: "blackberries", weight: 2 },
@@ -88,6 +97,10 @@ export const HAND_ANSWERS: readonly (readonly [
       name: "Festival of lights",
       line: "A town square lit with clay lamps, rangoli and flower bowls.",
       ground: "square",
+      surround: "old-town",
+      shape: null,
+      plan: null,
+      lighting: null,
       dark: [
         { part: "clay-lamps", weight: 4 },
         { part: "brass-bowls", weight: 2 },
@@ -109,11 +122,44 @@ export const HAND_ANSWERS: readonly (readonly [
     }),
   ],
   [
+    "holi-square",
+    answer({
+      name: "Holi in the square",
+      line: "A town square at Holi: heaps of colour powder, rangoli and sweets.",
+      ground: "square",
+      surround: "old-town",
+      shape: null,
+      plan: null,
+      lighting: null,
+      dark: [
+        { part: "colour-powders", weight: 4 },
+        { part: "neem-trees", weight: 1 },
+        { part: "town-houses", weight: 1 },
+      ],
+      light: [
+        { part: "rangoli", weight: 3 },
+        { part: "pale-houses", weight: 2 },
+        { part: "sweets", weight: 1 },
+      ],
+      eye: "haveli-court",
+      centre: null,
+      festive: false,
+      palettes: [
+        { name: "Holi", look: "holi" },
+        { name: "Peacock", look: "peacock" },
+      ],
+    }),
+  ],
+  [
     "cottage-garden",
     answer({
       name: "Cottage garden",
       line: "Rose and tulip beds round gravel paths, beehives and a few sheep.",
       ground: "garden",
+      surround: "walled-country",
+      shape: null,
+      plan: null,
+      lighting: null,
       dark: [
         { part: "rose-beds", weight: 3 },
         { part: "tulip-beds", weight: 2 },
@@ -141,6 +187,10 @@ export const HAND_ANSWERS: readonly (readonly [
       name: "Harbour light",
       line: "A granite headland of crofts and boats, its lighthouse in the middle.",
       ground: "headland",
+      surround: "open-sea",
+      shape: null,
+      plan: null,
+      lighting: null,
       dark: [
         { part: "heather", weight: 2 },
         { part: "granite-tors", weight: 2 },
@@ -169,6 +219,10 @@ export const HAND_ANSWERS: readonly (readonly [
       name: "Sheep valley",
       line: "A hill village of cottages and orchards, sheep grazing the lanes.",
       ground: "terraces",
+      surround: "valley",
+      shape: null,
+      plan: null,
+      lighting: null,
       dark: [
         { part: "cottages", weight: 2 },
         { part: "orchard", weight: 2 },
@@ -197,6 +251,10 @@ export const HAND_ANSWERS: readonly (readonly [
       name: "Park in bloom",
       line: "A city park of rain trees and lily ponds round its glasshouse.",
       ground: "park",
+      surround: "city-blocks",
+      shape: null,
+      plan: null,
+      lighting: null,
       dark: [
         { part: "rain-trees", weight: 3 },
         { part: "lily-ponds", weight: 2 },

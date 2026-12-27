@@ -9,7 +9,16 @@
 //   the kit's check fails there;
 // - every part on every ground it may stand on (its own, and the grounds it
 //   lists) stays in its rectangle, keeps dark tops dark and light ones
-//   light, and has its colours in every one of the ground's palettes.
+//   light, and has its colours in every one of the ground's palettes,
+//   Generate's own looks (the square's Holi and winter) included;
+// - every ground in every surroundings it may stand in (world-vocab.ts
+//   SURROUNDS: the other live scenes' and Generate's picnic and wedding
+//   table) passes the same checks on both links, its setting theirs;
+// - every shape of Generate's own (SHAPES: a round cake, a tart) does too,
+//   on its round island, in every surroundings its ground stands in;
+// - every plan of Generate's own (PLANS: the garden's parterre, the park
+//   round a lake), with its own eye, in every surroundings its ground
+//   stands in, and with the ground's landmark where it has one.
 import { beforeAll, describe, expect, it } from "vitest";
 import { generatedScene } from "@/components/scene/generated/adapter";
 import {
@@ -21,14 +30,26 @@ import type { SceneSpec } from "@/components/scene/generated/spec";
 import {
   CENTRE_IDS,
   CENTRES,
+  type CentreId,
   EYE_IDS,
   EYES,
   type EyeId,
   GROUND_IDS,
   GROUNDS,
   type GroundId,
+  looksOf,
   type PartVocab,
+  PLAN_IDS,
+  PLANS,
+  type PlanId,
   partsFor,
+  plansFor,
+  SHAPES,
+  type ShapeId,
+  SURROUNDS,
+  type SurroundId,
+  shapesFor,
+  surroundsFor,
 } from "@/components/scene/generated/world-vocab";
 import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
@@ -57,11 +78,19 @@ function specOf(
       .slice(0, 5),
     eye,
     centre,
+    surround = GROUNDS[ground].surround,
+    shape = null,
+    plan = null,
+    looks = GROUNDS[ground].looks,
   }: {
     centre: (typeof CENTRE_IDS)[number] | null;
     dark?: readonly PartVocab[];
     eye: EyeId;
     light?: readonly PartVocab[];
+    looks?: readonly string[];
+    plan?: PlanId | null;
+    shape?: ShapeId | null;
+    surround?: SurroundId;
   },
 ): SceneSpec {
   return strict({
@@ -70,12 +99,16 @@ function specOf(
     name: "World test",
     line: "A ground drawn for the vocabulary test.",
     ground,
+    surround,
+    shape,
+    plan,
+    lighting: null,
     dark: weighted(dark),
     light: weighted(light),
     eye,
     centre,
-    festive: GROUNDS[ground].festive,
-    palettes: GROUNDS[ground].looks.map((look) => ({ name: "Look", look })),
+    festive: GROUNDS[ground].festive && SURROUNDS[surround].festive === true,
+    palettes: looks.map((look) => ({ name: "Look", look })),
   });
 }
 
@@ -132,7 +165,9 @@ describe("every eye, on every ground it may stand on", () => {
 
   for (const [ground, eye, centre] of EYE_CASES) {
     it(`${eye} on the ${ground}${centre ? ` with the ${centre}` : ", alone"}: reads as an eye on both links`, () => {
-      const spec = specOf(ground, { eye, centre });
+      // A plan's own eye on its plan
+      const spec = specOf(ground, { eye, centre, plan: EYES[eye].plan });
+      expect(spec.eye).toBe(eye);
       for (const link of [SHORT_LINK, LONG_LINK]) {
         const { missing, problems } = check(spec, link, SCAN_LIGHTS);
         expect(problems, `${link.length} chars`).toEqual([]);
@@ -189,19 +224,155 @@ function partChunks(ground: GroundId) {
 describe("every part, on every ground it may stand on", () => {
   for (const ground of GROUND_IDS) {
     const vocab = GROUNDS[ground];
+    // The live looks, then Generate's own (at most three palettes a spec)
+    const looks = [vocab.looks, looksOf(ground).slice(vocab.looks.length)];
     it(`the ${ground}: every part that may stand there passes the kit's checks in all its palettes`, () => {
-      for (const chunk of partChunks(ground)) {
-        const centre = vocab.needs ?? null;
-        const spec = specOf(ground, {
-          ...chunk,
-          eye: centre ? vocab.eye : (vocab.eyeAlone ?? vocab.eye),
-          centre,
-        });
-        const { missing, problems } = check(spec, SHORT_LINK, SCAN_LIGHTS);
-        const ids = [...chunk.dark, ...chunk.light].map((p) => p.id).join(", ");
-        expect(problems, ids).toEqual([]);
-        expect(missing, ids).toBe(0);
+      for (const palettes of looks.filter((l) => l.length > 0)) {
+        for (const chunk of partChunks(ground)) {
+          const centre = vocab.needs ?? null;
+          const spec = specOf(ground, {
+            ...chunk,
+            eye: centre ? vocab.eye : (vocab.eyeAlone ?? vocab.eye),
+            centre,
+            looks: palettes,
+          });
+          const { missing, problems } = check(spec, SHORT_LINK, SCAN_LIGHTS);
+          const ids = [...chunk.dark, ...chunk.light]
+            .map((p) => p.id)
+            .join(", ");
+          expect(problems, `${palettes.join(", ")}: ${ids}`).toEqual([]);
+          expect(missing, `${palettes.join(", ")}: ${ids}`).toBe(0);
+        }
       }
     }, 600_000);
+  }
+});
+
+/** Every ground in every surroundings it may stand in, other than its own. */
+const SURROUND_CASES: [GroundId, SurroundId][] = GROUND_IDS.flatMap((ground) =>
+  surroundsFor(ground)
+    .filter((surround) => surround !== GROUNDS[ground].surround)
+    .map((surround): [GroundId, SurroundId] => [ground, surround]),
+);
+
+describe("every ground, in every surroundings it may stand in", () => {
+  it("covers every surroundings", () => {
+    const covered = new Set(SURROUND_CASES.map(([, s]) => s));
+    for (const ground of GROUND_IDS) covered.add(GROUNDS[ground].surround);
+    expect(covered.size).toBe(Object.keys(SURROUNDS).length);
+  });
+
+  for (const [ground, surround] of SURROUND_CASES) {
+    it(`the ${ground} in the ${surround}: passes the kit's checks on both links, in its setting`, () => {
+      const vocab = GROUNDS[ground];
+      const centre = vocab.needs ?? null;
+      const spec = specOf(ground, {
+        eye: centre ? vocab.eye : (vocab.eyeAlone ?? vocab.eye),
+        centre,
+        surround,
+      });
+      expect(spec.setting).toBe(SURROUNDS[surround].setting);
+      const definition = generatedScene("World0000000", spec, 0);
+      expect(definition.island?.setting).toBe(SURROUNDS[surround].setting);
+      for (const link of [SHORT_LINK, LONG_LINK]) {
+        const { missing, problems } = check(spec, link, SCAN_LIGHTS);
+        expect(problems, `${link.length} chars`).toEqual([]);
+        expect(missing, `${link.length} chars`).toBe(0);
+      }
+    }, 300_000);
+  }
+});
+
+/** Every plan of Generate's own, in every surroundings its ground stands in, alone and with the ground's landmark. */
+const PLAN_CASES: [GroundId, PlanId, SurroundId, CentreId | null][] =
+  GROUND_IDS.flatMap((ground) =>
+    plansFor(ground)
+      .filter((plan) => !PLANS[plan].own)
+      .flatMap((plan) => {
+        const centre =
+          CENTRE_IDS.find((c) => CENTRES[c].ground === ground) ?? null;
+        return surroundsFor(ground).flatMap((surround) => [
+          [ground, plan, surround, null] as [
+            GroundId,
+            PlanId,
+            SurroundId,
+            CentreId | null,
+          ],
+          ...(centre && surround === GROUNDS[ground].surround
+            ? [
+                [ground, plan, surround, centre] as [
+                  GroundId,
+                  PlanId,
+                  SurroundId,
+                  CentreId | null,
+                ],
+              ]
+            : []),
+        ]);
+      }),
+  );
+
+describe("every plan of Generate's own, in all its ground's surroundings", () => {
+  it("covers every plan, the gardens and the parks", () => {
+    expect(new Set(PLAN_CASES.map(([, plan]) => plan))).toEqual(
+      new Set(PLAN_IDS.filter((p) => !PLANS[p].own)),
+    );
+  });
+
+  for (const [ground, plan, surround, centre] of PLAN_CASES) {
+    it(`the ${ground} laid out as ${plan} in the ${surround}${centre ? ` with the ${centre}` : ""}: passes the kit's checks on both links`, () => {
+      const vocab = GROUNDS[ground];
+      const spec = specOf(ground, {
+        eye: centre ? vocab.eye : (PLANS[plan].eye ?? vocab.eye),
+        centre,
+        plan,
+        surround,
+      });
+      expect(spec.plan).toBe(plan);
+      expect(spec.eye).toBe(centre ? vocab.eye : PLANS[plan].eye);
+      for (const link of [SHORT_LINK, LONG_LINK]) {
+        const { missing, problems } = check(spec, link, SCAN_LIGHTS);
+        expect(problems, `${link.length} chars`).toEqual([]);
+        expect(missing, `${link.length} chars`).toBe(0);
+      }
+    }, 300_000);
+  }
+});
+
+/** Every shape on every ground that may take it, in every surroundings that ground stands in. */
+const SHAPE_CASES: [GroundId, ShapeId, SurroundId][] = GROUND_IDS.flatMap(
+  (ground) =>
+    shapesFor(ground).flatMap((shape) =>
+      surroundsFor(ground).map((surround): [GroundId, ShapeId, SurroundId] => [
+        ground,
+        shape,
+        surround,
+      ]),
+    ),
+);
+
+describe("every shape, on every ground that may take it, in all its surroundings", () => {
+  it("covers every shape", () => {
+    expect(new Set(SHAPE_CASES.map(([, shape]) => shape)).size).toBe(
+      Object.keys(SHAPES).length,
+    );
+  });
+
+  for (const [ground, shape, surround] of SHAPE_CASES) {
+    it(`a ${shape} ${ground} in the ${surround}: passes the kit's checks on both links, on a round island`, () => {
+      const vocab = GROUNDS[ground];
+      const spec = specOf(ground, {
+        eye: vocab.eyeAlone ?? vocab.eye,
+        centre: null,
+        shape,
+        surround,
+      });
+      expect(spec.shape).toBe(shape);
+      for (const link of [SHORT_LINK, LONG_LINK]) {
+        const { missing, problems } = check(spec, link, SCAN_LIGHTS);
+        expect(problems, `${link.length} chars`).toEqual([]);
+        expect(missing, `${link.length} chars`).toBe(0);
+      }
+    }, 300_000);
   }
 });

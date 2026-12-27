@@ -29,7 +29,15 @@ import type { SceneDefinition } from "../scenes/types";
 import * as V from "../scenes/village";
 import { valley } from "../scenes/village-valley";
 import { haveliCourt } from "./haveli-court";
-import { type CentreId, type EyeId, type GroundId, PARTS } from "./world-vocab";
+import { gulal, tomatoBasilEye, tomatoSlices } from "./world-own";
+import { ashokaEye, parterreEye } from "./world-plans";
+import {
+  type CentreId,
+  type EyeId,
+  type GroundId,
+  PARTS,
+  type SurroundId,
+} from "./world-vocab";
 
 // What draws Generate's vocabulary (./world-vocab.ts): every id to the live
 // scene's own code. The grounds are the live scenes' islands exactly as
@@ -47,8 +55,18 @@ type Four<T> = readonly [T, T, T, T];
 export interface GroundDraw {
   theme: IslandTheme;
   hooks: Hooks;
-  /** What stands round the code; `festive` dresses a town for a festival */
+  /**
+   * What stands round the code in the live scene, exactly as it draws it
+   * (with the ground's own surroundings); `festive` dresses a town for a
+   * festival
+   */
   props: (k: Kit, festive: boolean) => void;
+  /**
+   * The ground's own body round the code, for other surroundings: a food's
+   * edge and sides (a pizza's crust, a cake's sides); a place's edge is its
+   * apron, so it has none
+   */
+  body?: (k: Kit) => void;
   /** The live scene's own angled view, where it has one */
   view?: NonNullable<SceneDefinition["island"]>["view"];
   /** The live scene's most-used dark part at each size: the fallback, and the ladder's plain dark */
@@ -63,6 +81,16 @@ export interface GroundDraw {
 }
 
 const none = () => undefined;
+
+/**
+ * How far a generated square's town reaches, in spans of the code and its
+ * quiet zone (the live diwali's is 2.4): the houses far off in the haze go,
+ * so a square with its heaviest parts stays under 2.5 M triangles at the
+ * angle (Chrome on Metal, long link, 27 Dec: a festival square 2.89 M at
+ * 2.4, 2.40 M at 1.5, 2.26 M at 1.3; the heaviest mix of parts 2.41 M at
+ * 1.3). The town still fills the view to the haze.
+ */
+export const TOWN_REACH = 1.3;
 
 export const GROUND_DRAWS: Record<GroundId, GroundDraw> = {
   dish: {
@@ -109,9 +137,19 @@ export const GROUND_DRAWS: Record<GroundId, GroundDraw> = {
     },
     props: (k) => T.stall(k),
     view: T.chai.island?.view,
-    plainDark: [T.tumblers, T.tumblers, T.cinnamonBundle, T.tumblers],
-    plainLight: [T.sugarStacks, T.ruskStacks, T.ruskStacks, T.ruskStacks],
-    calmLight: [T.enamel, T.enamel, T.enamel, T.ruskStacks],
+    plainDark: [
+      T.lean.tumblers,
+      T.lean.tumblers,
+      T.cinnamonBundle,
+      T.lean.tumblers,
+    ],
+    plainLight: [
+      T.lean.sugarStacks,
+      T.lean.ruskStacks,
+      T.lean.ruskStacks,
+      T.lean.ruskStacks,
+    ],
+    calmLight: [T.enamel, T.enamel, T.enamel, T.lean.ruskStacks],
     lowDark: T.teaHeaps,
     lowLight: T.enamel,
   },
@@ -130,6 +168,7 @@ export const GROUND_DRAWS: Record<GroundId, GroundDraw> = {
         windows: [0.6, 1.4, 2.2],
         lights: [0.9, 1.4, 2.2],
         festival: festive,
+        reach: TOWN_REACH,
       });
       if (festive) D.fireworks(k);
     },
@@ -233,6 +272,7 @@ const PART_DRAWS: Record<string, Part> = {
   pepperoni: P.pepperoni,
   "black-olives": P.olives,
   "basil-leaves": P.basil,
+  "tomato-slices": tomatoSlices,
   sausage: P.sausage,
   "green-peppers": P.peppers,
   "red-onion": P.redOnion,
@@ -258,18 +298,18 @@ const PART_DRAWS: Record<string, Part> = {
   marshmallows: C.marshmallows,
   "white-chocolate": C.whiteCurls,
   macarons: C.macarons,
-  "tea-glasses": T.tumblers,
-  cloves: T.clovePiles,
+  "tea-glasses": T.lean.tumblers,
+  cloves: T.lean.clovePiles,
   "tea-leaves": T.teaHeaps,
   jaggery: T.jaggery,
-  "star-anise": T.aniseHeaps,
+  "star-anise": T.lean.aniseHeaps,
   cinnamon: T.cinnamonBundle,
-  "sugar-cubes": T.sugarStacks,
+  "sugar-cubes": T.lean.sugarStacks,
   "bare-enamel": T.enamel,
-  "milk-cups": T.milkCups,
-  biscuits: T.biscuitStacks,
-  "sugar-bowls": T.sugarBowls,
-  rusks: T.ruskStacks,
+  "milk-cups": T.lean.milkCups,
+  biscuits: T.lean.biscuitStacks,
+  "sugar-bowls": T.lean.sugarBowls,
+  rusks: T.lean.ruskStacks,
   "clay-lamps": D.diyas,
   "neem-trees": D.trees,
   bushes: bush,
@@ -277,6 +317,7 @@ const PART_DRAWS: Record<string, Part> = {
   "lantern-posts": D.lanternPost,
   "town-houses": darkHouse,
   "brass-bowls": D.urli,
+  "colour-powders": gulal,
   rangoli: D.rangoli,
   "pale-lamps": D.paleDiyas,
   sweets: D.sweets,
@@ -370,6 +411,7 @@ export function unmatchedParts(): string[] {
 
 export const EYE_DRAWS: Record<EyeId, (k: Kit, eye: EyeSlot) => void> = {
   "pepperoni-heap": P.eyeFood,
+  "tomato-basil": tomatoBasilEye,
   "berry-heap": C.eyeFood,
   "tea-tray": T.eyeTray,
   "haveli-court": haveliCourt,
@@ -378,6 +420,8 @@ export const EYE_DRAWS: Record<EyeId, (k: Kit, eye: EyeSlot) => void> = {
   "granite-yard": L.yardEye,
   "hedge-pond": B.eyeOf,
   "blast-pit": R.eyeOf,
+  "parterre-yew": parterreEye,
+  "ashoka-ring": ashokaEye,
 };
 
 export const CENTRE_DRAWS: Record<
@@ -390,17 +434,59 @@ export const CENTRE_DRAWS: Record<
   rocket: R.launchPad,
 };
 
+// ---------------------------------------------------------------- surroundings
+
+/** What a surroundings' drawing is told about the ground it stands round. */
+export interface SurroundOn {
+  /** Dresses a town for a festival */
+  festive: boolean;
+  /** The ground's theme: its rim and its hill */
+  theme: IslandTheme;
+}
+
+/**
+ * Every surroundings id's drawing (world-vocab.ts SURROUNDS), with the kit
+ * as its home ground's pieces see it (guestKit): the live scenes' own.
+ */
+export const SURROUND_DRAWS: Record<
+  SurroundId,
+  (k: Kit, on: SurroundOn) => void
+> = {
+  // The rooms round food are drawn with the food (world-food.ts FOOD_ROOMS)
+  kitchen: () => undefined,
+  "party-room": () => undefined,
+  "tea-stall": () => undefined,
+  picnic: () => undefined,
+  "wedding-table": () => undefined,
+  "old-town": (k, on) => {
+    townSetting(k, {
+      rim: on.theme.rim,
+      windows: [0.6, 1.4, 2.2],
+      lights: [0.9, 1.4, 2.2],
+      festival: on.festive,
+      reach: TOWN_REACH,
+    });
+    if (on.festive) D.fireworks(k);
+  },
+  "walled-country": (k, on) => flowersGarden.props(k, on.theme),
+  valley: (k, on) => valley.props(k, on.theme),
+  "open-sea": (k) => sea.props(k),
+  "city-blocks": (k, on) => bengaluruCity(k, { rim: on.theme.rim }),
+  "launch-coast": (k, on) => rocketSite(k, { rim: on.theme.rim }),
+};
+
 // ---------------------------------------------------------------- borrowed parts
 
-const guests = new WeakMap<Kit, Map<GroundId, Kit>>();
+const guests = new WeakMap<Kit, Map<string, Kit>>();
 
 /**
  * The kit as a piece from `home` sees it on another ground: the same kit,
  * every paint key prefixed `home:` (its own colours, which the generated
- * palettes carry). One per kit and ground, so a piece that keeps something
+ * palettes carry). `home` is a ground, or a room of Generate's own with
+ * keys of its own (world-food.ts ROOM_KEYS). One per kit and ground, so a piece that keeps something
  * per kit finds it again.
  */
-export function guestKit(k: Kit, home: GroundId): Kit {
+export function guestKit(k: Kit, home: string): Kit {
   let byHome = guests.get(k);
   if (!byHome) {
     byHome = new Map();

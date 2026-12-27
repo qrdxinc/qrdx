@@ -1593,8 +1593,17 @@ function firewood(
  * The kitchen round the pizza: the board, the counter and its wall
  * (island-settings.ts), the oven, and the real things in little groups.
  */
-export function pizzaKitchen(k: Kit, radius: number) {
-  const room = counterSetting(k, { radius });
+export function pizzaKitchen(
+  k: Kit,
+  radius: number,
+  /**
+   * Generate stands other food here (components/scene/generated): its own
+   * stand instead of the board (`board: false`), its foot `lift` over the
+   * counter. Left out, the pizza's board, as the scene draws it.
+   */
+  stand: { board?: boolean; flour?: boolean; lift?: number } = {},
+) {
+  const room = counterSetting(k, { radius, ...stand });
   const { frame, u, counter } = room;
   const geo = frame.solid;
   woodOven(k, room);

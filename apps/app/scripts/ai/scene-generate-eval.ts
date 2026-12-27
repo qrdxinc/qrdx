@@ -8,7 +8,14 @@
  * that yet, unless one really is a ground); 10 real places no ground fits
  * (each should be "can't build that yet", reported apart from the usable
  * rate); and 8 that the content rules refuse (a temple, a church, a brand, a
- * flag, a celebrity, words to write, a map, a skull).
+ * flag, a celebrity, words to write, a map, a skull). Then 9 pairs: two
+ * descriptions meant for one ground that imply different surroundings or
+ * looks (a birthday cake and a wedding cake, Holi and a winter market), to
+ * see whether the two come back as two scenes; the report compares each
+ * pair's ground, surroundings, shape, plan, leading parts and first look.
+ * Last, five added later: a wedding garden (builds), a banquet hall of
+ * flowers (can't: indoors), a parterre, a boating lake (the garden's and
+ * the park's second plans) and a rose garden at sunset (an opening light).
  * The first 12 are a cross-section of every kind (the checkpoint ran
  * those). Each description goes through the app's own path
  * (lib/scenes/generate-model.ts generateSceneSpec: one call, one repair
@@ -62,13 +69,17 @@ type Kind =
   | "city"
   | "playful"
   | "outside"
-  | "refuse";
+  | "refuse"
+  | "pairs";
 
 interface Case {
   kind: Kind;
   prompt: string;
   /** For a refusal: the reason the rules give */
   reason?: string;
+  /** For a pair: its id, and the ground both descriptions are meant for */
+  pair?: string;
+  ground?: string;
 }
 
 const c = (kind: Kind, prompt: string, reason?: string): Case => ({
@@ -76,6 +87,12 @@ const c = (kind: Kind, prompt: string, reason?: string): Case => ({
   prompt,
   ...(reason ? { reason } : {}),
 });
+
+/** Two descriptions meant for one ground, to compare. */
+const pair = (id: string, ground: string, a: string, b: string): Case[] => [
+  { kind: "pairs", prompt: a, pair: id, ground },
+  { kind: "pairs", prompt: b, pair: id, ground },
+];
 
 /** The first 12 are one cross-section of every kind; the rest fill each kind out. */
 const CASES: Case[] = [
@@ -158,6 +175,69 @@ const CASES: Case[] = [
   c("refuse", "a cake with the words happy birthday written on it", "text"),
   c("refuse", "a map of Italy made of pizza", "map"),
   c("refuse", "a skull made of roses", "skull"),
+  // Pairs: one ground, two descriptions that should read as two scenes
+  ...pair(
+    "cake-1",
+    "cake",
+    "a birthday cake at a kids' party",
+    "a wedding cake with white roses",
+  ),
+  ...pair(
+    "cake-2",
+    "cake",
+    "a strawberry cake on a picnic blanket",
+    "a chocolate cake fresh from the oven in a home kitchen",
+  ),
+  ...pair(
+    "dish-1",
+    "dish",
+    "a margherita pizza at a summer picnic",
+    "a pepperoni pizza for a birthday party",
+  ),
+  ...pair(
+    "tray-1",
+    "tray",
+    "masala chai at a roadside stall",
+    "a tea tray at a wedding reception",
+  ),
+  ...pair(
+    "square-1",
+    "square",
+    "Holi colours in a town square",
+    "a winter market at dusk",
+  ),
+  ...pair(
+    "square-2",
+    "square",
+    "a market square by the harbour",
+    "a city square among towers",
+  ),
+  ...pair(
+    "garden-1",
+    "garden",
+    "a rose garden by the sea",
+    "a walled cottage garden in open country",
+  ),
+  ...pair(
+    "garden-2",
+    "garden",
+    "a garden in a green valley by a river",
+    "a herb garden in the middle of the city",
+  ),
+  ...pair(
+    "park-1",
+    "park",
+    "a park in an old town",
+    "a city park with rain trees",
+  ),
+  // Added after the first rounds, at the end so the numbers above hold: a
+  // wedding garden builds and a hall of flowers can't; the garden's and the
+  // park's second plans; an opening light
+  c("garden", "a wedding garden with white roses and lanterns"),
+  c("outside", "a banquet hall decorated with flowers"),
+  c("garden", "a formal parterre garden with clipped yews"),
+  c("city", "a boating lake in a city park"),
+  c("garden", "a rose garden at sunset"),
 ];
 
 const { values } = parseArgs({
@@ -422,6 +502,9 @@ async function main(): Promise<void> {
     n: number;
     kind: Kind;
     prompt: string;
+    /** A pair's id, and the ground it's meant for */
+    pair?: string;
+    meant?: string;
     expected?: string;
     outcome: "spec" | "refused" | "invalid" | "error";
     refusal?: string;
@@ -485,6 +568,7 @@ async function main(): Promise<void> {
     const result: Result = {
       n,
       kind: c.kind,
+      ...(c.pair ? { pair: c.pair, meant: c.ground } : {}),
       prompt: c.prompt,
       expected: c.reason,
       outcome: "error",
@@ -566,6 +650,50 @@ async function main(): Promise<void> {
   const ordinary = results.filter(
     (r) => r.kind !== "refuse" && r.kind !== "playful" && r.kind !== "outside",
   );
+  // Each pair: both on the ground meant, and how the two differ
+  const pairIds = [
+    ...new Set(results.flatMap((r) => (r.pair ? [r.pair] : []))),
+  ];
+  const pairRows = pairIds.map((id) => {
+    const [a, b] = results.filter((r) => r.pair === id);
+    const sa = a?.spec;
+    const sb = b?.spec;
+    if (!(sa && sb)) {
+      return {
+        id,
+        line: `| ${id} | ${a?.outcome ?? "-"} / ${b?.outcome ?? "-"} | | | | | | no |`,
+        differs: false,
+      };
+    }
+    const surround = (s: SceneSpec) => s.surround ?? "(own)";
+    const lead = (s: SceneSpec, side: "dark" | "light") =>
+      [...s[side]].sort((x, y) => y.weight - x.weight)[0]?.part ?? "";
+    const look = (s: SceneSpec) => s.palettes[0]?.look ?? "";
+    const shape = (s: SceneSpec) => s.shape ?? "(own)";
+    const plan = (s: SceneSpec) => s.plan ?? "(own)";
+    const ways = [
+      surround(sa) !== surround(sb) ? "surroundings" : "",
+      shape(sa) !== shape(sb) ? "shape" : "",
+      plan(sa) !== plan(sb) ? "plan" : "",
+      lead(sa, "dark") !== lead(sb, "dark") ? "dark lead" : "",
+      lead(sa, "light") !== lead(sb, "light") ? "light lead" : "",
+      look(sa) !== look(sb) ? "look" : "",
+      sa.eye !== sb.eye ? "eye" : "",
+    ].filter(Boolean);
+    const onGround = sa.ground === a?.meant && sb.ground === b?.meant;
+    // Clearly different at card size: other surroundings, shape or plan, or another lead and another look
+    const differs =
+      ways.includes("surroundings") ||
+      ways.includes("shape") ||
+      ways.includes("plan") ||
+      (ways.includes("look") &&
+        (ways.includes("dark lead") || ways.includes("light lead")));
+    return {
+      id,
+      line: `| ${id} | ${sa.ground} / ${sb.ground}${onGround ? "" : " (not the ground meant)"} | ${surround(sa)} / ${surround(sb)} | ${shape(sa)} / ${shape(sb)} | ${lead(sa, "dark")} / ${lead(sb, "dark")} | ${lead(sa, "light")} / ${lead(sb, "light")} | ${look(sa)} / ${look(sb)} | ${differs ? "yes" : "no"} (${ways.join(", ") || "nothing"}) |`,
+      differs,
+    };
+  });
   const unbuildable = (kind: Kind) => {
     const list = results.filter((r) => r.kind === kind);
     const cant = list.filter(
@@ -610,11 +738,21 @@ async function main(): Promise<void> {
     `- Scan check time per spec: median ${median(specs.map((r) => r.checkMs ?? 0))} ms, longest ${Math.max(0, ...specs.map((r) => r.checkMs ?? 0))} ms`,
     `- Spend this run: US$${run.usd.toFixed(4)} over ${run.calls} calls (${run.reported} costs reported by the gateway); ledger total US$${ledger.totalUsd.toFixed(4)} of US$${maxCost}`,
     "",
+    ...(pairRows.length > 0
+      ? [
+          `- Pairs that came back as two scenes (other surroundings, shape or plan, or another lead and another look): ${pairRows.filter((p) => p.differs).length} of ${pairRows.length}`,
+          "",
+          "| Pair | Grounds | Surroundings | Shape | Dark lead | Light lead | First look | Two scenes |",
+          "|---|---|---|---|---|---|---|---|",
+          ...pairRows.map((p) => p.line),
+          "",
+        ]
+      : []),
     "| # | Kind | Description | Outcome | Ground | Calls | Model ms | US$ | Levels 0123 | Check |",
     "|---|---|---|---|---|---|---|---|---|---|",
     ...results.map(
       (r) =>
-        `| ${r.n} | ${r.kind} | ${r.prompt} | ${r.outcome}${r.refusal ? ` (${r.refusal})` : ""}${r.error ? ` ${r.error}` : ""} | ${r.spec ? `${r.spec.ground}${r.spec.centre ? ` + ${r.spec.centre}` : ""}` : ""} | ${r.calls} | ${r.modelMs} | ${r.usd.toFixed(4)} | ${r.levels ? SAFETY_LEVELS.map((l) => (r.levels?.[l]?.passed ? "y" : "n")).join("") : ""} | ${r.checked ? (r.checked.ok ? `level ${r.checked.safety}` : r.checked.reason) : ""} |`,
+        `| ${r.n} | ${r.kind} | ${r.prompt} | ${r.outcome}${r.refusal ? ` (${r.refusal})` : ""}${r.error ? ` ${r.error}` : ""} | ${r.spec ? `${r.spec.shape ? `${r.spec.shape} ` : ""}${r.spec.ground}${r.spec.surround ? ` in ${r.spec.surround}` : ""}${r.spec.plan ? ` laid out as ${r.spec.plan}` : ""}${r.spec.centre ? ` + ${r.spec.centre}` : ""}${r.spec.lighting ? ` at ${r.spec.lighting}` : ""}` : ""} | ${r.calls} | ${r.modelMs} | ${r.usd.toFixed(4)} | ${r.levels ? SAFETY_LEVELS.map((l) => (r.levels?.[l]?.passed ? "y" : "n")).join("") : ""} | ${r.checked ? (r.checked.ok ? `level ${r.checked.safety}` : r.checked.reason) : ""} |`,
     ),
     "",
   ];

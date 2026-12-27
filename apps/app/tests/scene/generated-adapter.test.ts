@@ -17,6 +17,7 @@ import {
   type TopViewPixels,
   topViewPixels,
 } from "@/components/scene/generated/top-raster";
+import { partDraw } from "@/components/scene/generated/world-parts";
 import {
   GROUND_IDS,
   GROUNDS,
@@ -25,6 +26,7 @@ import {
 import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
+import * as T from "@/components/scene/scenes/chai";
 import type { IslandData } from "@/components/scene/scenes/island-kit";
 import { HAND_SPECS, missingColours, strict } from "./generated-support";
 import { islandProblems } from "./island-checks";
@@ -130,6 +132,10 @@ describe("the world adapter's safety ladder", () => {
       name: "Other",
       line: "The same ground with other parts.",
       ground: spec.ground,
+      surround: spec.surround ?? ground.surround,
+      shape: spec.shape ?? null,
+      plan: null,
+      lighting: null,
       dark: parts("dark"),
       light: parts("light"),
       eye: ground.eyeAlone ?? ground.eye,
@@ -197,6 +203,10 @@ describe("the world adapter's safety ladder", () => {
       name: "Launch day",
       line: "A launch site on the coast, its rocket on the pad.",
       ground: "site",
+      surround: "launch-coast",
+      shape: null,
+      plan: null,
+      lighting: null,
       dark: [{ part: "fuel-tanks", weight: 1 }],
       light: [{ part: "launch-pad", weight: 1 }],
       eye: "blast-pit",
@@ -226,6 +236,10 @@ describe("the world adapter's setting and turn", () => {
         name: "Setting",
         line: "Where the ground stands.",
         ground,
+        surround: vocab.surround,
+        shape: null,
+        plan: null,
+        lighting: null,
         dark: dark.slice(0, 2).map((p) => ({ part: p.id, weight: 1 })),
         light: light.slice(0, 2).map((p) => ({ part: p.id, weight: 1 })),
         eye: vocab.eyeAlone ?? vocab.eye,
@@ -312,4 +326,262 @@ describe("the world adapter's triangle budget", () => {
       600_000,
     );
   }, 120_000);
+
+  // A square draws diwali's town only to TOWN_REACH (world-parts.ts): Chrome
+  // on Metal counted 2.40 M at the angle on the long link for an eval
+  // square whose count here is 652k (27 Dec; 2.89 M with the live town).
+  it("keeps a square under the budget in its lighter town, heaps of colour powder included", () => {
+    const square = HAND_SPECS.find(([id]) => id === "holi-square")?.[1];
+    if (!square) throw new Error("no holi-square hand spec");
+    const heavy: SceneSpec = {
+      ...square,
+      dark: [
+        { part: "colour-powders", weight: 5 },
+        { part: "clay-lamps", weight: 5 },
+        { part: "brass-bowls", weight: 5 },
+      ],
+      light: [
+        { part: "pale-lamps", weight: 5 },
+        { part: "sweets", weight: 5 },
+        { part: "rangoli", weight: 5 },
+      ],
+    };
+    expect(triangles(build(heavy, 0, LONG_LINK).group)).toBeLessThan(690_000);
+    expect(triangles(build(square, 0, LONG_LINK).group)).toBeLessThan(600_000);
+  }, 120_000);
+
+  // Chrome on Metal counted 2.33 M at the angle on the long link for this
+  // tray (an eval answer) at the tea stall, whose count here was 614k, and
+  // 2.30 M in the party room (27 Dec; 2.88 M there before cloves, star
+  // anise, biscuits and milk cups had their shares). Generate draws the
+  // chai's pieces lean (chai.ts `lean`: fewer sides, cracks, holes, cloves
+  // and star-anise seeds), so its heaviest mix, 2.98 M at the tea stall
+  // with the live pieces, counted 2.12 M (540k here) and 2.10 M in the
+  // party room (27 Dec).
+  it("keeps a tray of chai under the budget: its heavy parts fill at most their share, in lean pieces", () => {
+    const tray = strict({
+      refused: false,
+      refusal: null,
+      name: "Masala chai tray",
+      line: "A tea tray of masala chai, cardamom and crisp biscuits.",
+      ground: "tray",
+      surround: "tea-stall",
+      shape: null,
+      plan: null,
+      lighting: null,
+      dark: [
+        { part: "tea-glasses", weight: 4 },
+        { part: "cloves", weight: 2 },
+        { part: "jaggery", weight: 1.5 },
+        { part: "cinnamon", weight: 1.5 },
+      ],
+      light: [
+        { part: "biscuits", weight: 3.5 },
+        { part: "bare-enamel", weight: 2 },
+        { part: "sugar-cubes", weight: 2 },
+        { part: "milk-cups", weight: 1.5 },
+      ],
+      eye: "tea-tray",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Elaichi", look: "elaichi" }],
+    });
+    const heaviest: SceneSpec = {
+      ...tray,
+      dark: [
+        { part: "cloves", weight: 3 },
+        { part: "star-anise", weight: 3 },
+        { part: "tea-glasses", weight: 2 },
+      ],
+      light: [
+        { part: "biscuits", weight: 3 },
+        { part: "milk-cups", weight: 3 },
+      ],
+    };
+    for (const surround of ["tea-stall", "party-room"] as const) {
+      const spec = { ...tray, surround };
+      expect(triangles(build(spec, 0, LONG_LINK).group), surround).toBeLessThan(
+        520_000,
+      );
+      expect(
+        triangles(build({ ...heaviest, surround }, 0, LONG_LINK).group),
+        `the heaviest mix in the ${surround}`,
+      ).toBeLessThan(600_000);
+    }
+  }, 120_000);
+
+  // The walled garden's own surroundings (the live flowers' wall, orchard,
+  // glasshouse and countryside) cost about 78k here over the open sea, so
+  // its pale beds and beehives fill at most their share: Chrome on Metal
+  // counted 2.54 M at the angle on the long link for an eval cottage garden
+  // (beehives, white roses) before, 2.41 M after (613k here), and 2.39 M
+  // for every pale bed at once (27 Dec).
+  it("keeps a walled garden of its heaviest beds under the budget: pale beds and beehives fill at most their share", () => {
+    const garden = strict({
+      refused: false,
+      refusal: null,
+      name: "Pale borders",
+      line: "A walled garden of roses, dahlias and tulips with pale borders.",
+      ground: "garden",
+      surround: "walled-country",
+      shape: null,
+      plan: null,
+      lighting: null,
+      dark: [
+        { part: "rose-beds", weight: 3 },
+        { part: "dahlia-beds", weight: 3 },
+        { part: "tulip-beds", weight: 3 },
+      ],
+      light: [
+        { part: "white-roses", weight: 3 },
+        { part: "cream-tulips", weight: 3 },
+        { part: "cosmos", weight: 3 },
+        { part: "babys-breath", weight: 3 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Rose", look: "rose" }],
+    });
+    const cottage: SceneSpec = {
+      ...garden,
+      dark: [
+        { part: "rose-beds", weight: 5 },
+        { part: "mixed-beds", weight: 2 },
+        { part: "dahlia-beds", weight: 1 },
+      ],
+      light: [
+        { part: "beehives", weight: 4 },
+        { part: "gravel-paths", weight: 3 },
+        { part: "white-roses", weight: 2 },
+        { part: "garden-benches", weight: 1 },
+      ],
+    };
+    for (const spec of [
+      garden,
+      cottage,
+      { ...cottage, plan: "parterre" as const, eye: "parterre-yew" as const },
+    ]) {
+      expect(
+        triangles(build(spec, 0, LONG_LINK).group),
+        `${spec.name} ${spec.plan ?? ""}`,
+      ).toBeLessThan(630_000);
+    }
+  }, 120_000);
+
+  // Sheep are among the heaviest light parts (two wool balls, a head and
+  // four legs on most modules): eval round 6's sheep answers counted 3.03 M
+  // (a wildflower meadow, 770k here), 2.71 M (an island, 736k) and 2.67 M
+  // (a farm with hay bales, 700k) in Chrome on Metal at the angle on the
+  // long link. Sheep fill at most 15% of their side and hay bales 40%:
+  // 2.43 M, 2.19 M and 2.25 M now (612k, 617k and 592k here; 27 Dec).
+  it("keeps sheep and hay bales under the budget: they fill at most their share", () => {
+    const meadow = strict({
+      refused: false,
+      refusal: null,
+      name: "Wildflower meadow",
+      line: "A meadow of mixed flower beds and gravel paths where sheep graze.",
+      ground: "garden",
+      surround: "walled-country",
+      shape: null,
+      plan: null,
+      lighting: null,
+      dark: [
+        { part: "mixed-beds", weight: 4 },
+        { part: "rose-beds", weight: 1.5 },
+        { part: "salvia-beds", weight: 1 },
+      ],
+      light: [
+        { part: "sheep", weight: 5 },
+        { part: "gravel-paths", weight: 3 },
+        { part: "cosmos", weight: 2 },
+        { part: "babys-breath", weight: 1.5 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Sunset", look: "sunset" }],
+    });
+    const island = strict({
+      refused: false,
+      refusal: null,
+      name: "Sheep island",
+      line: "A granite headland in the sea with sheep among heather and cottages.",
+      ground: "headland",
+      surround: "open-sea",
+      shape: null,
+      plan: null,
+      lighting: null,
+      dark: [
+        { part: "heather", weight: 4 },
+        { part: "slate-cottages", weight: 2 },
+        { part: "granite-tors", weight: 1.5 },
+        { part: "gorse", weight: 1 },
+      ],
+      light: [
+        { part: "sheep", weight: 4 },
+        { part: "flagstones", weight: 2 },
+        { part: "thrift", weight: 1.5 },
+        { part: "rowing-boats", weight: 1 },
+      ],
+      eye: "granite-yard",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Classic", look: "classic" }],
+    });
+    const farm = strict({
+      refused: false,
+      refusal: null,
+      name: "Farmland harvest",
+      line: "A hillside farm of vegetable rows and hay bales, sheep by the cottages.",
+      ground: "terraces",
+      surround: "walled-country",
+      shape: null,
+      plan: null,
+      lighting: null,
+      dark: [
+        { part: "vegetable-rows", weight: 4 },
+        { part: "cottages", weight: 2 },
+        { part: "orchard", weight: 1.5 },
+      ],
+      light: [
+        { part: "hay-bales", weight: 5 },
+        { part: "sheep", weight: 3 },
+        { part: "cobbles", weight: 1.5 },
+        { part: "wells", weight: 1 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Terracotta", look: "terracotta" }],
+    });
+    for (const spec of [meadow, island, farm]) {
+      expect(
+        triangles(build(spec, 0, LONG_LINK).group),
+        spec.name,
+      ).toBeLessThan(630_000);
+    }
+  }, 120_000);
+
+  it("draws Generate's tray in the chai's lean pieces, never the live scene's", () => {
+    expect(partDraw("tea-glasses")).toBe(T.lean.tumblers);
+    expect(partDraw("cloves")).toBe(T.lean.clovePiles);
+    expect(partDraw("star-anise")).toBe(T.lean.aniseHeaps);
+    expect(partDraw("sugar-cubes")).toBe(T.lean.sugarStacks);
+    expect(partDraw("milk-cups")).toBe(T.lean.milkCups);
+    expect(partDraw("biscuits")).toBe(T.lean.biscuitStacks);
+    expect(partDraw("sugar-bowls")).toBe(T.lean.sugarBowls);
+    expect(partDraw("rusks")).toBe(T.lean.ruskStacks);
+    const live = new Set<unknown>([
+      T.tumblers,
+      T.clovePiles,
+      T.aniseHeaps,
+      T.sugarStacks,
+      T.milkCups,
+      T.biscuitStacks,
+      T.sugarBowls,
+      T.ruskStacks,
+    ]);
+    for (const { id } of PARTS) expect(live.has(partDraw(id)), id).toBe(false);
+  });
 });

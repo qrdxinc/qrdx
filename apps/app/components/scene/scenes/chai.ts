@@ -279,6 +279,54 @@ const TAU = Math.PI * 2;
 /** How far a part keeps inside its rectangle: a little past the kit's margin. */
 const IN = MARGIN + 0.02;
 
+/**
+ * How finely the chai's pieces are made. The live scene draws them at
+ * `LIVE`; Generate (components/scene/generated) mixes the heaviest of them
+ * and stands them in other rooms, where they would pass its triangle
+ * budget, so it draws them at `LEAN`: fewer sides, cracks, holes, cloves
+ * and stars, the same pieces at the angle.
+ */
+interface ChaiDetail {
+  /** The sides a glass, a cup, a biscuit, a bowl or a mound is turned with, from the live count */
+  sides: (live: number) => number;
+  /** Cracks over a biscuit */
+  cracks: number;
+  /** Biscuits in a stack, at most */
+  biscuits: number;
+  /** The share of a rusk's holes drawn */
+  holes: number;
+  /** The share of the live bevel on a rusk's and a sugar cube's top edge */
+  bevel: number;
+  /** The share of the cloves over a pile drawn */
+  cloves: number;
+  /** Star anise over a heap (the one on top, then round it) */
+  stars: number;
+  /** A glossy seed in some of a star anise's points */
+  seeds: boolean;
+}
+
+const LIVE: ChaiDetail = {
+  sides: (live) => live,
+  cracks: 5,
+  biscuits: Number.POSITIVE_INFINITY,
+  holes: 1,
+  bevel: 1,
+  cloves: 1,
+  stars: 3,
+  seeds: true,
+};
+
+const LEAN: ChaiDetail = {
+  sides: (live) => Math.max(6, Math.round(live * 0.7)),
+  cracks: 3,
+  biscuits: 3,
+  holes: 0.5,
+  bevel: 0,
+  cloves: 0.7,
+  stars: 3,
+  seeds: false,
+};
+
 const centre = (s: Slot) => [(s.x0 + s.x1) / 2, (s.z0 + s.z1) / 2] as const;
 
 /** A smooth noise, 0 to 1 (the kit's hash, eased between whole points). */
@@ -669,7 +717,14 @@ function clove(
 }
 
 /** A star anise: eight boat-shaped points round its middle, a glossy seed in some. */
-function starAnise(k: Kit, x: number, z: number, y: number, r: number) {
+function starAnise(
+  k: Kit,
+  x: number,
+  z: number,
+  y: number,
+  r: number,
+  d: ChaiDetail = LIVE,
+) {
   const top = k.p("anise");
   const side = k.p("aniseSide");
   const a0 = k.rand() * TAU;
@@ -699,7 +754,7 @@ function starAnise(k: Kit, x: number, z: number, y: number, r: number) {
       side,
       h * 0.4,
     );
-    if (k.rand() < 0.5) {
+    if (d.seeds && k.rand() < 0.5) {
       const [sx, sz] = at(0.5, 0);
       orb(
         k.solid,
@@ -828,6 +883,7 @@ function teaGlass(
   y: number,
   r: number,
   h = r * 2.35,
+  d: ChaiDetail = LIVE,
 ) {
   const rim = k.p("glassRim");
   lathe(
@@ -853,7 +909,7 @@ function teaGlass(
       rim,
       k.p("blackTea"),
     ],
-    { cap: k.p("blackTea"), segments: 12 },
+    { cap: k.p("blackTea"), segments: d.sides(12) },
   );
   // A glint on the tea, off the middle
   slab(
@@ -901,6 +957,7 @@ function rusk(
   a: number,
   length: number,
   width: number,
+  d: ChaiDetail = LIVE,
 ) {
   const h = 0.42;
   block(
@@ -914,7 +971,7 @@ function rusk(
     a,
     k.p("ruskEdge"),
     k.p("ruskSide"),
-    0.07,
+    0.07 * d.bevel,
   );
   block(
     k.solid,
@@ -929,7 +986,7 @@ function rusk(
     k.p("rusk"),
   );
   // Its holes: small pale dents in the crumb
-  const n = Math.round(length * width * 9);
+  const n = Math.round(length * width * 9 * d.holes);
   for (let i = 0; i < n; i++) {
     const u = k.R(-length / 2 + 0.16, length / 2 - 0.16);
     const v = k.R(-width / 2 + 0.14, width / 2 - 0.14);
@@ -951,7 +1008,14 @@ function rusk(
 }
 
 /** A pale round biscuit (a nankhatai): a low dome, cracked across its top. */
-function biscuit(k: Kit, x: number, z: number, y: number, r: number) {
+function biscuit(
+  k: Kit,
+  x: number,
+  z: number,
+  y: number,
+  r: number,
+  d: ChaiDetail = LIVE,
+) {
   const top = k.p("biscuit");
   const side = k.p("biscuitSide");
   const h = r * 0.44;
@@ -969,12 +1033,12 @@ function biscuit(k: Kit, x: number, z: number, y: number, r: number) {
       [0.001, h],
     ],
     [side, side, top, top, top, top],
-    { segments: 12 },
+    { segments: d.sides(12) },
   );
   // The cracks: thin slightly darker lines over the dome
   const a0 = k.rand() * TAU;
-  for (let i = 0; i < 5; i++) {
-    const a = a0 + (i / 5) * TAU + k.R(-0.3, 0.3);
+  for (let i = 0; i < d.cracks; i++) {
+    const a = a0 + (i / d.cracks) * TAU + k.R(-0.3, 0.3);
     const d0 = r * k.R(0.1, 0.3);
     const d1 = r * k.R(0.55, 0.78);
     const hAt = (d: number) => h * (1 - (d / r) ** 2 * 0.55) + 0.006;
@@ -1000,7 +1064,14 @@ function biscuit(k: Kit, x: number, z: number, y: number, r: number) {
 }
 
 /** A small white cup of milk, its handle to one side, `r` round its rim. */
-function milkCup(k: Kit, x: number, z: number, y: number, r: number) {
+function milkCup(
+  k: Kit,
+  x: number,
+  z: number,
+  y: number,
+  r: number,
+  d: ChaiDetail = LIVE,
+) {
   const h = r * 1.1;
   const cup = k.p("cup");
   const side = k.p("cupSide");
@@ -1019,7 +1090,7 @@ function milkCup(k: Kit, x: number, z: number, y: number, r: number) {
       [r * 0.9, h - r * 0.16],
     ],
     [side, side, side, cup, cup, cup, k.p("cupIn")],
-    { cap: k.p("milk"), segments: 14 },
+    { cap: k.p("milk"), segments: d.sides(14) },
   );
   // The handle: a small loop out to one side, the same white
   const a = k.R(-0.4, 0.4) + Math.PI * 0.25;
@@ -1076,18 +1147,18 @@ function cells(s: Slot) {
 }
 
 /** Glasses of dark chai standing on the tea: one to a module, or one big one on a 2 × 2. */
-function tumblers(k: Kit, s: Slot) {
+function tumblers(k: Kit, s: Slot, d: ChaiDetail = LIVE) {
   const y = onBed(k);
   const cap = tallest(k, s);
   if (s.w === 2 && s.h === 2) {
     const [x, z] = centre(s);
     const r = 1 - IN - 0.05;
-    teaGlass(k, x, z, y(x, z), r, Math.min(cap, k.R(1.6, 1.95)));
+    teaGlass(k, x, z, y(x, z), r, Math.min(cap, k.R(1.6, 1.95)), d);
     return;
   }
   for (const [x, z] of cells(s)) {
     const r = 0.5 - IN - 0.03;
-    teaGlass(k, x, z, y(x, z), r, Math.min(cap, k.R(0.95, 1.5)));
+    teaGlass(k, x, z, y(x, z), r, Math.min(cap, k.R(0.95, 1.5)), d);
   }
 }
 
@@ -1099,6 +1170,7 @@ function clovePile(
   y: number,
   r: number,
   h: number,
+  d: ChaiDetail = LIVE,
 ) {
   lathe(
     k.solid,
@@ -1119,9 +1191,9 @@ function clovePile(
       k.p("clove", { pick: 0 }),
       k.p("cloveSide"),
     ],
-    { segments: 12 },
+    { segments: d.sides(12) },
   );
-  const n = Math.round(4 + r * 7);
+  const n = Math.round((4 + r * 7) * d.cloves);
   for (let i = 0; i < n; i++) {
     const t = Math.sqrt(k.rand()) * 0.7;
     const a = k.rand() * TAU;
@@ -1134,11 +1206,19 @@ function clovePile(
 }
 
 /** Piles of cloves, one to a module. */
-function clovePiles(k: Kit, s: Slot) {
+function clovePiles(k: Kit, s: Slot, d: ChaiDetail = LIVE) {
   const y = onBed(k);
   const cap = tallest(k, s);
   for (const [x, z] of cells(s)) {
-    clovePile(k, x, z, y(x, z), 0.5 - IN - 0.03, Math.min(cap, k.R(0.5, 0.85)));
+    clovePile(
+      k,
+      x,
+      z,
+      y(x, z),
+      0.5 - IN - 0.03,
+      Math.min(cap, k.R(0.5, 0.85)),
+      d,
+    );
   }
 }
 
@@ -1157,7 +1237,7 @@ function teaHeaps(k: Kit, s: Slot) {
 }
 
 /** Star anise heaped up, one heap to a module: a mound of them, stars over it. */
-function aniseHeaps(k: Kit, s: Slot) {
+function aniseHeaps(k: Kit, s: Slot, d: ChaiDetail = LIVE) {
   const y = onBed(k);
   const cap = tallest(k, s);
   for (const [x, z] of cells(s)) {
@@ -1176,17 +1256,19 @@ function aniseHeaps(k: Kit, s: Slot) {
         [0.001, h * 0.9],
       ],
       [k.p("aniseSide"), k.p("anise"), k.p("aniseSide"), k.p("anise")],
-      { segments: 10 },
+      { segments: d.sides(10) },
     );
-    starAnise(k, x, z, y0 + h * 0.82, r * 0.62);
-    for (let i = 0; i < 2; i++) {
-      const a = (i / 2) * TAU + k.R(-0.4, 0.4);
+    starAnise(k, x, z, y0 + h * 0.82, r * 0.62, d);
+    const round = d.stars - 1;
+    for (let i = 0; i < round; i++) {
+      const a = (i / round) * TAU + k.R(-0.4, 0.4);
       starAnise(
         k,
         x + Math.cos(a) * r * 0.42,
         z + Math.sin(a) * r * 0.42,
         y0 + h * 0.42,
         r * 0.5,
+        d,
       );
     }
   }
@@ -1262,7 +1344,7 @@ function cinnamonBundle(k: Kit, s: Slot) {
 }
 
 /** Sugar cubes stacked up: four on the enamel, two or one over them, sometimes one more on top. */
-function sugarStacks(k: Kit, s: Slot) {
+function sugarStacks(k: Kit, s: Slot, d: ChaiDetail = LIVE) {
   const cap = tallest(k, s);
   for (const [x, z] of cells(s)) {
     const c = 0.36;
@@ -1279,7 +1361,7 @@ function sugarStacks(k: Kit, s: Slot) {
         a + k.R(-0.06, 0.06),
         k.p("sugar"),
         k.p("sugarSide"),
-        size * 0.1,
+        size * 0.1 * d.bevel,
       );
     const ca = Math.cos(a);
     const sa = Math.sin(a);
@@ -1306,7 +1388,7 @@ function sugarStacks(k: Kit, s: Slot) {
 }
 
 /** A white bowl of sugar, heaped, on a module. */
-function sugarBowls(k: Kit, s: Slot) {
+function sugarBowls(k: Kit, s: Slot, d: ChaiDetail = LIVE) {
   const cap = tallest(k, s);
   for (const [x, z] of cells(s)) {
     const r = 0.5 - IN - 0.03;
@@ -1324,7 +1406,7 @@ function sugarBowls(k: Kit, s: Slot) {
         [r * 0.92, h * 0.8],
       ],
       [k.p("cupSide"), bowl, bowl, bowl],
-      { segments: 14 },
+      { segments: d.sides(14) },
     );
     lathe(
       k.solid,
@@ -1338,40 +1420,41 @@ function sugarBowls(k: Kit, s: Slot) {
         [0.001, h * 0.54],
       ],
       [k.p("sugar"), k.p("sugar", { pick: 1 }), k.p("sugar"), k.p("sugar")],
-      { segments: 14 },
+      { segments: d.sides(14) },
     );
   }
 }
 
 /** Small white cups of milk, one to a module. */
-function milkCups(k: Kit, s: Slot) {
+function milkCups(k: Kit, s: Slot, d: ChaiDetail = LIVE) {
   for (const [x, z] of cells(s)) {
-    milkCup(k, x - 0.06, z - 0.06, s.g, 0.5 - IN - 0.12);
+    milkCup(k, x - 0.06, z - 0.06, s.g, 0.5 - IN - 0.12, d);
   }
 }
 
 /** Pale round biscuits stacked, one stack to a module, a little askew. */
-function biscuitStacks(k: Kit, s: Slot) {
+function biscuitStacks(k: Kit, s: Slot, d: ChaiDetail = LIVE) {
   const cap = tallest(k, s);
   for (const [x, z] of cells(s)) {
     const r = 0.5 - IN - 0.05;
     const n = Math.min(
       Math.floor(cap / (r * 0.3)),
       2 + Math.floor(k.rand() * 3),
+      d.biscuits,
     );
     for (let i = 0; i < n; i++) {
       const last = i === n - 1;
       const dx = last ? 0 : k.R(-0.02, 0.02);
-      biscuit(k, x + dx, z - dx, s.g + i * r * 0.3, r);
+      biscuit(k, x + dx, z - dx, s.g + i * r * 0.3, r, d);
     }
   }
 }
 
 /** Rusks stacked flat along a strip, two or three high, each a little turned. */
-function ruskStacks(k: Kit, s: Slot) {
+function ruskStacks(k: Kit, s: Slot, d: ChaiDetail = LIVE) {
   const { angle, length, point, width } = along(s);
   if (length < 1.8) {
-    sugarStacks(k, s);
+    sugarStacks(k, s, d);
     return;
   }
   const cap = tallest(k, s);
@@ -1393,12 +1476,28 @@ function ruskStacks(k: Kit, s: Slot) {
         angle + (j === levels - 1 ? 0 : k.R(-0.02, 0.02)),
         l * (j === 0 ? 1 : k.R(0.94, 0.98)),
         Math.min(0.86, w) * (j === 0 ? 1 : 0.96),
+        d,
       );
     }
   }
 }
 
 // ---------------------------------------------------------------- the eyes, timing and alignment
+
+/**
+ * Generate's lighter chai pieces (`LEAN`): the same fillers with fewer
+ * sides, cracks, holes, cloves and stars. The live scene never uses them.
+ */
+const lean = {
+  aniseHeaps: (k: Kit, s: Slot) => aniseHeaps(k, s, LEAN),
+  biscuitStacks: (k: Kit, s: Slot) => biscuitStacks(k, s, LEAN),
+  clovePiles: (k: Kit, s: Slot) => clovePiles(k, s, LEAN),
+  milkCups: (k: Kit, s: Slot) => milkCups(k, s, LEAN),
+  ruskStacks: (k: Kit, s: Slot) => ruskStacks(k, s, LEAN),
+  sugarBowls: (k: Kit, s: Slot) => sugarBowls(k, s, LEAN),
+  sugarStacks: (k: Kit, s: Slot) => sugarStacks(k, s, LEAN),
+  tumblers: (k: Kit, s: Slot) => tumblers(k, s, LEAN),
+};
 
 /** How high an eye's heap of tea stands over its tray's floor. */
 const HEAP = 2.05;
@@ -1700,6 +1799,7 @@ export const chai: SceneDefinition = {
 // here changes how this scene is drawn.
 export {
   aniseHeaps,
+  bedOf,
   biscuitStacks,
   cinnamonBundle,
   cloveLine,
@@ -1708,6 +1808,7 @@ export {
   enamel,
   eyeTray,
   jaggery,
+  lean,
   milkCups,
   plainRim,
   quietEnamel,

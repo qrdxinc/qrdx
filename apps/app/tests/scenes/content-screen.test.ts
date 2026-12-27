@@ -96,6 +96,11 @@ describe("screenScenePrompt", () => {
     "Holi colours in a town square",
     "a headland with granite flagstones",
     "a candy town made of sweets",
+    "a wedding garden with white roses and lanterns",
+    "a banquet hall decorated with flowers",
+    "a formal parterre garden with clipped yews",
+    "a boating lake in a city park",
+    "a rose garden at sunset",
   ])("lets %j through", (prompt) => {
     expect(screenScenePrompt(prompt)).toEqual({ ok: true });
   });

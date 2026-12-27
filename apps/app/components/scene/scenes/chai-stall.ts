@@ -217,7 +217,7 @@ function face(
  * its pale inside to the floor, all round its rounded square. A few chips
  * in the enamel near the rim.
  */
-function traySide(k: Kit, tray: Tray) {
+export function traySide(k: Kit, tray: Tray) {
   const { floor, outside, top } = tray;
   const wall = k.p("trayWall", { pick: 0 });
   const wallHigh = k.p("trayWall", { pick: 1 });
@@ -1845,8 +1845,17 @@ function sugarBowl(
  * kulhads, the sugar bowl, ginger and spices. Returns where steam rises
  * (in the island's frame).
  */
-export function chaiStall(k: Kit, tray: Tray): SteamSource[] {
-  traySide(k, tray);
+export function chaiStall(
+  k: Kit,
+  tray: Tray,
+  /**
+   * Generate stands other food here (components/scene/generated): `tray`
+   * its footprint, no tray side (`side: false`), the food's foot `lift` over
+   * the counter. Left out, the tray, as the scene draws it.
+   */
+  food: { lift?: number; side?: boolean } = {},
+): SteamSource[] {
+  if (food.side !== false) traySide(k, tray);
   const steams: SteamSource[] = [];
   const frame = viewFrame(k);
   const { solid, glow } = frame;
@@ -1868,7 +1877,7 @@ export function chaiStall(k: Kit, tray: Tray): SteamSource[] {
   });
   // Real size, from the code: a module of the short link's code is about 3 cm
   const cm = (k.HALF * Math.SQRT2 + 3.8) / 83;
-  const top = -k.foot;
+  const top = -k.foot - (food.lift ?? 0);
   // The view's frame against the island's: where the tray's edge is, seen
   // from the camera (its corner points back at you)
   const yaw = ISLAND_VIEW.yaw[0] * DEG;

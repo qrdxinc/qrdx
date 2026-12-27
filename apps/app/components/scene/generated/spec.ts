@@ -9,9 +9,17 @@ import {
   GROUNDS,
   LIGHT_PART_IDS,
   LOOK_IDS,
+  looksOf,
   PART_IDS,
+  PLAN_IDS,
+  PLANS,
   partFits,
   partVocab,
+  SHAPE_IDS,
+  SURROUND_IDS,
+  SURROUNDS,
+  shapesFor,
+  surroundFits,
   WORLD_KINDS,
   WORLD_SETTINGS,
 } from "./world-vocab";
@@ -49,6 +57,13 @@ export const SPEC_REFUSALS = [
   "other",
 ] as const;
 export type SpecRefusal = (typeof SPEC_REFUSALS)[number];
+
+/**
+ * The lights a generated scene can open in (catalog.ts `LIGHT_IDS`, which a
+ * test holds equal; this module stays free of the catalog).
+ */
+export const SPEC_LIGHTS = ["day", "golden", "night"] as const;
+export type SpecLight = (typeof SPEC_LIGHTS)[number];
 
 /** Lower-case #rrggbb. */
 export const HEX_PATTERN = /^#[0-9a-f]{6}$/;
@@ -104,8 +119,23 @@ const sceneSpecShape = z.object({
   ground: z.enum(GROUND_IDS),
   /** The ground's: food or a place */
   kind: z.enum(WORLD_KINDS),
-  /** The ground's: where it stands (never the sky) */
+  /** Where it stands (never the sky): its surroundings' setting */
   setting: z.enum(WORLD_SETTINGS),
+  /**
+   * What stands round the code; left out, the ground's own (the live
+   * scene's). Specs stored before surroundings could be chosen have none
+   */
+  surround: z.enum(SURROUND_IDS).optional(),
+  /** A shape of Generate's own the ground can take (a round cake, a tart); left out, the live scene's */
+  shape: z.enum(SHAPE_IDS).optional(),
+  /** A plan of Generate's own for the ground (a parterre, a park round a lake); left out, the live scene's */
+  plan: z.enum(PLAN_IDS).optional(),
+  /**
+   * The light the page opens it in when its link names none (the person can
+   * change it; the scan check holds every light); left out, day, so specs
+   * stored before it open as they did
+   */
+  lighting: z.enum(SPEC_LIGHTS).optional(),
   /** Dark rectangles' parts, each with a weight */
   dark: z.array(weighted).min(1).max(SPEC_LIMITS.parts),
   /** Light rectangles' parts, each with a weight */
@@ -132,11 +162,43 @@ export const sceneSpecSchema = sceneSpecShape.superRefine((spec, ctx) => {
       message: `the ${spec.ground} is ${ground.kind}`,
     });
   }
-  if (spec.setting !== ground.setting) {
+  const surround = spec.surround ?? ground.surround;
+  if (!surroundFits(surround, spec.ground)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["surround"],
+      message: `the ${spec.ground} doesn't stand in the ${surround}`,
+    });
+  }
+  if (spec.setting !== SURROUNDS[surround].setting) {
     ctx.addIssue({
       code: "custom",
       path: ["setting"],
-      message: `the ${spec.ground} stands in a ${ground.setting} setting`,
+      message: `the ${surround} is a ${SURROUNDS[surround].setting} setting`,
+    });
+  }
+  if (spec.shape && !shapesFor(spec.ground).includes(spec.shape)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["shape"],
+      message: `the ${spec.ground} can't be ${spec.shape}`,
+    });
+  }
+  const plan = spec.plan ? PLANS[spec.plan] : null;
+  if (plan && (plan.ground !== spec.ground || plan.own)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["plan"],
+      message: plan.own
+        ? `the ${spec.plan} plan is the ${spec.ground}'s own: leave it out`
+        : `the ${spec.plan} plan isn't the ${spec.ground}'s`,
+    });
+  }
+  if (plan?.eye && spec.centre === null && spec.eye !== plan.eye) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["eye"],
+      message: `the ${spec.plan} plan draws the ${plan.eye} eye`,
     });
   }
   for (const side of ["dark", "light"] as const) {
@@ -160,7 +222,7 @@ export const sceneSpecSchema = sceneSpecShape.superRefine((spec, ctx) => {
       seen.add(entry.part);
     }
   }
-  if (!eyeFits(spec.eye, spec.ground, spec.centre !== null)) {
+  if (!eyeFits(spec.eye, spec.ground, spec.centre !== null, spec.plan)) {
     ctx.addIssue({
       code: "custom",
       path: ["eye"],
@@ -181,16 +243,16 @@ export const sceneSpecSchema = sceneSpecShape.superRefine((spec, ctx) => {
       message: `the ${spec.ground} always carries its ${ground.needs}`,
     });
   }
-  if (spec.festive && !ground.festive) {
+  if (spec.festive && !(ground.festive && SURROUNDS[surround].festive)) {
     ctx.addIssue({
       code: "custom",
       path: ["festive"],
-      message: `the ${spec.ground} isn't dressed for festivals`,
+      message: `the ${spec.ground} in the ${surround} isn't dressed for festivals`,
     });
   }
   const looks = new Set<string>();
   for (const [index, palette] of spec.palettes.entries()) {
-    if (!(ground.looks as readonly string[]).includes(palette.look)) {
+    if (!looksOf(spec.ground).includes(palette.look)) {
       ctx.addIssue({
         code: "custom",
         path: ["palettes", index, "look"],
@@ -226,6 +288,13 @@ export const sceneSpecModelSchema = z.object({
   light: z.array(
     z.object({ part: z.enum(LIGHT_PART_IDS), weight: z.number() }),
   ),
+  /** Null when the description implies none: the sanitiser picks one by the description */
+  surround: z.enum(SURROUND_IDS).nullable(),
+  shape: z.enum(SHAPE_IDS).nullable(),
+  /** Null when the description implies none: the sanitiser picks one by the description */
+  plan: z.enum(PLAN_IDS).nullable(),
+  /** Null when the description names no time of day (it opens in day) */
+  lighting: z.enum(SPEC_LIGHTS).nullable(),
   eye: z.enum(EYE_IDS),
   centre: z.enum(CENTRE_IDS).nullable(),
   festive: z.boolean(),

@@ -41,7 +41,11 @@ export function useSceneTable(defaults = sceneDefaults) {
 export const EXAMPLE_ANSWER: SceneSpecModelOutput = SCENE_EXAMPLES[0]!.answer;
 
 export const EXAMPLE_SPEC: SceneSpec = (() => {
-  const spec = sanitizeSceneSpec(EXAMPLE_ANSWER);
+  // Seeded by the description the route tests send, as the route seeds it
+  // (the example leaves its surroundings to the description)
+  const spec = sanitizeSceneSpec(EXAMPLE_ANSWER, {
+    seed: "a pepperoni pizza with mushrooms and olives",
+  });
   if (!spec) throw new Error("The pizza example no longer sanitises");
   return spec;
 })();
