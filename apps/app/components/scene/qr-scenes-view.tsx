@@ -1,35 +1,66 @@
 "use client";
 
-import { cn } from "@repo/design-system/lib/utils";
-import { RotateRight } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import {
   type KeyboardEvent,
   type PointerEvent,
   type RefObject,
   useEffect,
-  useId,
   useRef,
   useState,
 } from "react";
-import type { SceneId } from "./scenes";
-import type { Stage } from "./stage";
+import { defaultChoice, RELEASED_SCENES, type SceneChoice } from "./catalog";
+import { generatedDefinition } from "./generate/generated-scenes";
+import type { SceneDefinition } from "./scenes/types";
+import type { CodePixels, FrameRect, Stage } from "./stage";
 
-// The /qr-scenes page's 3D view (qr-scenes-tool.tsx): one canvas, one stage
-// at a time (stage.ts), and the turn between the scene at an angle (0) and
-// the code facing you (1). three.js and the scenes load here only, through
-// dynamic imports, so no other page's bundle carries them.
+// The 3D scenes' view (qr-scenes-tool.tsx, qr-scenes-embed.tsx): one canvas
+// filling the stage and one stage on it for as long as it's on the page
+// (stage.ts): a new scene, frame or link swaps in with a cross-fade, and the
+// colour, light, sky and backdrop change in place, so nothing reloads. The
+// turn runs between the scene at an angle (0) and the code facing you (1).
+// three.js and the scenes load here only, through dynamic imports, so no
+// other page's bundle carries them. A generated scene (`choice.gen`) is
+// built from its spec (generate/generated-scenes.ts): while it loads the
+// scene on screen stays, and if it can't be drawn nothing changes here (the
+// page says so and picks another).
 
 /** A full turn, in seconds, on a cubic in-out ease. */
-const TURN_SECONDS = 2.4;
+const TURN_SECONDS = 1.1;
+/** A calm scene's full turn (stage.ts `calm`): a little slower. */
+const CALM_TURN_SECONDS = 1.2;
 /** The shortest tween, for a nudge that's nearly there. */
-const MIN_TURN_SECONDS = 0.35;
+const MIN_TURN_SECONDS = 0.3;
 /** Pointer travel (px) before a press counts as a drag, not a click. */
 const DRAG_SLOP = 6;
 /** Wheel travel (px) for a full turn. */
 const WHEEL_SPAN = 800;
 /** After the wheel stops (ms), the scene settles at the nearer end. */
 const WHEEL_SETTLE_MS = 350;
+
+/**
+ * The definition a choice draws: a built-in scene, or a generated one at its
+ * safety level (null when that can't be loaded or drawn; logged).
+ */
+async function definitionFor(
+  choice: SceneChoice,
+  scenes: typeof import("./scenes")["SCENES"],
+): Promise<SceneDefinition | null> {
+  if (!choice.gen) return scenes[choice.scene];
+  try {
+    return await generatedDefinition(choice.gen, choice.safety ?? 0);
+  } catch (error) {
+    console.error("qr-scenes: the generated scene can't be drawn", error);
+    return null;
+  }
+}
+
+/** The look that applies in place, carried to the other scenes as they're built. */
+const pickLook = ({ backdrop, light, sky }: SceneChoice) => ({
+  backdrop,
+  light,
+  sky,
+});
 
 const ease = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -40,25 +71,36 @@ const phaseOf = (turn: number): TurnPhase =>
   turn <= 0.001 ? "angle" : turn >= 0.999 ? "facing" : "turning";
 
 export interface SceneViewHandle {
-  /** The current view as a PNG data URL, `size` px square; null before the scene is drawn. */
-  snapshot: (size: number) => string | null;
+  /** The faced code and its quiet zone as pixels (the scan score); null before the scene is drawn */
+  codePixels: (width: number) => CodePixels | null;
+  /** GPU memory in use and the scenes cached (for checks); null before the scene is drawn */
+  info: () => ReturnType<Stage["info"]> | null;
+  /**
+   * The view as a PNG data URL, `size` px square, at the current turn or at
+   * `turn` (0 at an angle, 1 facing you); null before the scene is drawn.
+   */
+  snapshot: (size: number, turn?: number) => string | null;
+  /** The canvas the scene is drawn on (for recording the turn), or null. */
+  stage: () => import("./stage").Stage | null;
+  /** Turns the scene to face you, or back. */
+  toggle: () => void;
 }
 
 interface Tween {
-  from: number;
-  to: number;
-  start: number;
   duration: number;
+  from: number;
+  start: number;
+  to: number;
 }
 
 /**
  * The turn and the drawing loop, outside React: frames run only while
- * something moves (a tween, falling snow) and the canvas is on screen in a
- * visible tab; otherwise a frame is drawn on demand.
+ * something moves (a tween, snow, smoke, the lights' twinkle) and the
+ * canvas is on screen in a visible tab; otherwise a frame is drawn on demand.
  */
 function createTurnControl(report: {
-  phase: (phase: TurnPhase) => void;
   heading: (facing: boolean) => void;
+  phase: (phase: TurnPhase) => void;
 }) {
   let stage: Stage | null = null;
   let turn = 0;
@@ -81,8 +123,10 @@ function createTurnControl(report: {
       apply();
     }
     stage.render(now / 1000);
-    // Snow fades out as the scene faces you (stage.ts): no frames to draw then.
-    const moving = tween !== null || (stage.animated && turn < 0.98);
+    // Snow, smoke and the glow settle as the scene faces you (stage.ts):
+    // no frames to draw then, unless a change is still fading in.
+    const moving =
+      tween !== null || stage.busy || (stage.animated && turn < 0.98);
     if (moving) request();
   };
   const request = () => {
@@ -109,7 +153,12 @@ function createTurnControl(report: {
       from: turn,
       to,
       start: performance.now(),
-      duration: Math.max(MIN_TURN_SECONDS, TURN_SECONDS * distance) * 1000,
+      duration:
+        Math.max(
+          MIN_TURN_SECONDS,
+          (stage?.turnSeconds ??
+            (stage?.calm ? CALM_TURN_SECONDS : TURN_SECONDS)) * distance,
+        ) * 1000,
     };
     request();
   };
@@ -123,6 +172,7 @@ function createTurnControl(report: {
       stage = next;
       if (stage) {
         stage.setTurn(turn);
+        apply();
         request();
       }
     },
@@ -133,11 +183,6 @@ function createTurnControl(report: {
     },
     setReduced(next: boolean) {
       reduced = next;
-    },
-    /** Back to the scene at an angle, with no tween (a new link or scene). */
-    reset() {
-      report.heading(false);
-      jump(0);
     },
     toggle() {
       const facing = tween ? tween.to === 1 : turn >= 0.5;
@@ -158,6 +203,7 @@ function createTurnControl(report: {
       stage?.resize();
       request();
     },
+    redraw: request,
     stop: cancel,
   };
 }
@@ -165,38 +211,75 @@ function createTurnControl(report: {
 type TurnControl = ReturnType<typeof createTurnControl>;
 
 export function SceneView({
-  link,
-  scene,
-  sceneName,
-  reduced,
-  onUnavailable,
+  choice,
+  faced,
+  frame,
   handleRef,
+  hintId,
+  link,
+  onPhase,
+  onShown,
+  onUnavailable,
+  prebuild = false,
+  reduced,
+  sceneName,
 }: {
+  /** The scene, colour, frame, light and sky (scene and frame rebuild; the rest apply in place) */
+  choice: SceneChoice;
+  /** Where the code goes when it faces you (clear of the cookie banner too) */
+  faced: FrameRect | null;
+  /** Where on the canvas the scene sits, clear of the controls (CSS px) */
+  frame: FrameRect | null;
+  handleRef: RefObject<SceneViewHandle | null>;
+  /** The hint line that describes the canvas (Click the scene…) */
+  hintId: string;
   link: string;
-  scene: SceneId;
-  sceneName: string;
-  reduced: boolean;
+  onPhase: (phase: TurnPhase) => void;
+  /** A scene, frame or link is on the stage (the first one, then each change) */
+  onShown?: () => void;
   /** WebGL failed after all, or the scene didn't load: show the still fallback. */
   onUnavailable: () => void;
-  handleRef: RefObject<SceneViewHandle | null>;
+  /** Builds the other scenes for this link in idle time, so switching to one is quick */
+  prebuild?: boolean;
+  reduced: boolean;
+  sceneName: string;
 }) {
   const t = useTranslations("qrScenes.tool");
-  const hintId = useId();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<Stage | null>(null);
+  const [drawn, setDrawn] = useState(false);
   const [phase, setPhase] = useState<TurnPhase>("angle");
   const [facing, setFacing] = useState(false);
-  const [drawn, setDrawn] = useState(false);
+  const report = useRef({ onPhase, onShown });
+  useEffect(() => {
+    report.current = { onPhase, onShown };
+  }, [onPhase, onShown]);
+  const scenesRef = useRef<typeof import("./scenes")["SCENES"] | null>(null);
+  const linkRef = useRef(link);
+  useEffect(() => {
+    linkRef.current = link;
+  }, [link]);
   const [control] = useState<TurnControl>(() =>
-    createTurnControl({ phase: setPhase, heading: setFacing }),
+    createTurnControl({
+      phase: (next) => {
+        setPhase(next);
+        report.current.onPhase(next);
+      },
+      heading: setFacing,
+    }),
   );
   const unavailableRef = useRef(onUnavailable);
+  const frameRef = useRef({ frame, faced });
+  const choiceRef = useRef(choice);
+  useEffect(() => {
+    choiceRef.current = choice;
+  }, [choice]);
   const drag = useRef<{
+    from: number;
     id: number;
+    moved: boolean;
     x: number;
     y: number;
-    from: number;
-    moved: boolean;
   } | null>(null);
   /** A drag ends in a click event too; that click mustn't also turn the scene. */
   const swallowClick = useRef(false);
@@ -209,31 +292,66 @@ export function SceneView({
     control.setReduced(reduced);
   }, [control, reduced]);
 
-  // One stage per link, scene and motion setting, on the same canvas.
+  useEffect(() => {
+    frameRef.current = { frame, faced };
+    stageRef.current?.setFrame(frame, faced);
+    control.redraw();
+  }, [control, frame, faced]);
+
+  /** Builds the page's other scenes for the link on screen, one at a time when idle */
+  const prebuildOthers = (stage: Stage) => {
+    const scenes = scenesRef.current;
+    if (!(prebuild && scenes)) return;
+    for (const id of RELEASED_SCENES) {
+      if (id === choiceRef.current.scene) continue;
+      stage.prebuild({
+        scene: scenes[id],
+        link: linkRef.current,
+        choice: { ...defaultChoice(id), ...pickLook(choiceRef.current) },
+      });
+    }
+  };
+
+  // One stage for the canvas's whole life on the page; only reduced motion
+  // (which changes the post chain) makes a new one. Scenes, frames and
+  // links swap in on it (below).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the first scene and link are read from refs; later ones go to stage.show
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let cancelled = false;
     let stage: Stage | null = null;
-    control.reset();
     Promise.all([import("./stage"), import("./scenes")]).then(
-      ([{ createStage }, { SCENES }]) => {
+      async ([{ createStage }, { SCENES }]) => {
+        if (cancelled) return;
+        scenesRef.current = SCENES;
+        // A generated scene that can't be drawn: the built-in scene its
+        // choice falls back to, until the page picks one
+        const first =
+          (await definitionFor(choiceRef.current, SCENES)) ??
+          SCENES[choiceRef.current.scene];
         if (cancelled) return;
         try {
           stage = createStage(canvas, {
-            link,
-            scene: SCENES[scene],
+            choice: choiceRef.current,
+            link: linkRef.current,
+            scene: first,
             motion: !reduced,
           });
-        } catch {
+        } catch (error) {
+          console.error("qr-scenes: the scene couldn't be drawn", error);
           unavailableRef.current();
           return;
         }
+        stage.setFrame(frameRef.current.frame, frameRef.current.faced);
         stageRef.current = stage;
         control.attach(stage);
         setDrawn(true);
+        report.current.onShown?.();
+        prebuildOthers(stage);
       },
-      () => {
+      (error: unknown) => {
+        console.error("qr-scenes: the scene didn't load", error);
         if (!cancelled) unavailableRef.current();
       },
     );
@@ -243,7 +361,43 @@ export function SceneView({
       stageRef.current = null;
       stage?.dispose();
     };
-  }, [control, link, scene, reduced]);
+  }, [control, reduced]);
+
+  // A new scene, frame or link (or a generated scene's safety level): built
+  // while the old one stays on screen, then cross-faded in, keeping the turn
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the look is read from a ref (it applies in place below)
+  useEffect(() => {
+    const stage = stageRef.current;
+    const scenes = scenesRef.current;
+    if (!(stage && scenes)) return;
+    let cancelled = false;
+    definitionFor(choiceRef.current, scenes)
+      .then((scene) => {
+        if (cancelled || !scene) return false;
+        return stage.show({ scene, link, choice: choiceRef.current });
+      })
+      .then((shown) => {
+        control.redraw();
+        if (cancelled || !shown) return;
+        report.current.onShown?.();
+        prebuildOthers(stage);
+      });
+    control.redraw();
+    return () => {
+      cancelled = true;
+    };
+  }, [control, link, choice.scene, choice.frame, choice.gen, choice.safety]);
+
+  // Colour, light, sky and backdrop change the scene in place
+  useEffect(() => {
+    stageRef.current?.setOptions({
+      backdrop: choice.backdrop,
+      colour: choice.colour,
+      light: choice.light,
+      sky: choice.sky,
+    });
+    control.redraw();
+  }, [control, choice.colour, choice.light, choice.sky, choice.backdrop]);
 
   // Draw only while the canvas is on screen and the tab is visible.
   useEffect(() => {
@@ -299,14 +453,24 @@ export function SceneView({
 
   useEffect(() => {
     handleRef.current = {
-      snapshot: (size) =>
-        stageRef.current?.snapshot(size, size, performance.now() / 1000) ??
-        null,
+      codePixels: (width) => stageRef.current?.codePixels(width) ?? null,
+      info: () => stageRef.current?.info() ?? null,
+      snapshot: (size, turn) =>
+        stageRef.current?.snapshot(
+          size,
+          size,
+          performance.now() / 1000,
+          turn,
+        ) ?? null,
+      stage: () => stageRef.current,
+      toggle: () => {
+        if (stageRef.current) control.toggle();
+      },
     };
     return () => {
       handleRef.current = null;
     };
-  }, [handleRef]);
+  }, [control, handleRef]);
 
   const onPointerDown = (event: PointerEvent<HTMLCanvasElement>) => {
     if (event.button !== 0 || !stageRef.current) return;
@@ -331,7 +495,7 @@ export function SceneView({
     }
     // Right or down turns it to face you; a phone keeps vertical swipes
     // for the page (touch-action: pan-y), so it turns with a sideways drag.
-    const span = Math.max(1, event.currentTarget.clientWidth * 0.75);
+    const span = Math.max(1, event.currentTarget.clientWidth * 0.5);
     control.scrub(current.from + (dx + dy) / span);
   };
   const onPointerEnd = (event: PointerEvent<HTMLCanvasElement>) => {
@@ -356,77 +520,35 @@ export function SceneView({
     if (stageRef.current) control.toggle();
   };
 
-  const stateLabel =
-    phase === "facing"
-      ? t("stateFacing")
-      : phase === "turning"
-        ? t("stateTurning")
-        : t("stateAngle");
-
   return (
-    <div className="flex flex-col">
-      <div
-        className={cn(
-          "hc-fc relative border border-[var(--hc-line2)] bg-[var(--hc-bg)]",
-          phase === "facing" && "on",
-        )}
-      >
-        {/* biome-ignore lint/a11y/useSemanticElements: the canvas itself is the control (focus, Space and Enter, pointer drags), as the page's brief asks; a wrapping <button> would take the drags' pointer events */}
-        <canvas
-          aria-describedby={hintId}
-          aria-label={t("canvasLabel", { scene: sceneName })}
-          aria-pressed={facing}
-          className="block aspect-square w-full cursor-pointer touch-pan-y select-none outline-none focus-visible:outline-2 focus-visible:outline-[var(--hc-blue)] focus-visible:outline-offset-[-2px]"
-          data-scene-canvas=""
-          data-turn-phase={phase}
-          onClick={onClick}
-          onKeyDown={onKeyDown}
-          onPointerCancel={onPointerEnd}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          ref={canvasRef}
-          role="button"
-          tabIndex={0}
-        />
-        {!drawn && (
-          <p
-            aria-hidden
-            className="pointer-events-none absolute inset-0 grid place-items-center text-[13.5px] text-[var(--hc-dim)]"
-          >
-            {t("loading")}
-          </p>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-x border-b border-[var(--hc-line2)] bg-[var(--hc-bg)] px-4 py-3">
+    <>
+      {/* biome-ignore lint/a11y/useSemanticElements: the canvas itself is the control (focus, Space and Enter, pointer drags); a wrapping <button> would take the drags' pointer events */}
+      <canvas
+        aria-describedby={hintId}
+        aria-label={t("canvasLabel", { scene: sceneName })}
+        aria-pressed={facing}
+        className="absolute inset-0 block size-full cursor-pointer touch-pan-y select-none outline-none focus-visible:outline-2 focus-visible:outline-[var(--hc-blue)] focus-visible:outline-offset-[-4px]"
+        data-scene-canvas=""
+        data-turn-phase={phase}
+        onClick={onClick}
+        onKeyDown={onKeyDown}
+        onPointerCancel={onPointerEnd}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        ref={canvasRef}
+        role="button"
+        tabIndex={0}
+      />
+      {!drawn && (
         <p
-          aria-live="polite"
-          className="flex min-w-0 items-center gap-2.5 text-[14px] text-[var(--hc-ink2)]"
+          aria-hidden
+          data-scene-loading=""
+          className="pointer-events-none absolute inset-0 grid place-items-center text-[13.5px] text-[var(--hc-dim)]"
         >
-          <i
-            aria-hidden
-            className={cn(
-              "inline-block size-2 shrink-0 transition-colors duration-200",
-              phase === "facing"
-                ? "bg-[var(--hc-blue)]"
-                : "bg-[var(--hc-node)]",
-            )}
-          />
-          {stateLabel}
+          {t("loading")}
         </p>
-        <button
-          className="hc-b sec sm"
-          disabled={!drawn}
-          onClick={() => control.toggle()}
-          type="button"
-        >
-          <RotateRight aria-hidden className="hc-ix" />
-          {facing ? t("turnBack") : t("turn")}
-        </button>
-      </div>
-      <p className="mt-3 text-[13px] text-[var(--hc-dim)]" id={hintId}>
-        {t("turnHint")}
-      </p>
-    </div>
+      )}
+    </>
   );
 }

@@ -147,6 +147,10 @@ describe("PRODUCT_FACTS", () => {
       freeReadyArt: 1,
       proReadyArtPerMonth: 5,
       businessReadyArtPerMonth: 20,
+      // Generate on the scenes page (owner, 13 Dec 2026): per workspace a calendar
+      // month, Pro 5 and Business 20 (lib/plan-allowances.ts, SCENE_GENERATE_PER_MONTH).
+      proScenesGeneratedPerMonth: 5,
+      businessScenesGeneratedPerMonth: 20,
       // lib/plan-allowances.ts, PLAN_LIMITS.*.storageBytes, maxFileBytes,
       // formResponsesPerMonth and pro.teamMembers
       freeStorage: "50 MB",

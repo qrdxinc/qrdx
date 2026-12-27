@@ -97,6 +97,9 @@ describe("startsDark", () => {
       "/settings/general",
       "/playground",
       "/es/playground",
+      "/sekai",
+      "/ja/sekai",
+      "/sekai/embed",
       "/sign-in",
       "/invite/abc",
       "/admin",
@@ -117,6 +120,7 @@ describe("startsDark", () => {
       "/dashboards",
       "/settingsx",
       "/administrator",
+      "/sekaix",
       null,
     ]) {
       expect(startsDark(path), String(path)).toBe(false);

@@ -12,9 +12,18 @@ import { localeFromSegment } from "@repo/i18n/config";
  * - public analytics pages (/stats/<token>), shared by a code's owner: the
  *   token in the path is the page's only key;
  * - client portals (/portal/<workspace>, agency tools): a workspace's
- *   white-label view for its clients.
+ *   white-label view for its clients;
+ * - QR Sekai's embed (/sekai/embed), framed on other sites.
  */
-const UNTRACKED_PATHS = ["/p", "/q", "/ended", "/scan", "/stats", "/portal"];
+const UNTRACKED_PATHS = [
+  "/p",
+  "/q",
+  "/ended",
+  "/scan",
+  "/stats",
+  "/portal",
+  "/sekai/embed",
+];
 
 const TEMPLATE_DEMO_PATH = /^\/templates\/[^/]+\/[^/]+\/?$/;
 

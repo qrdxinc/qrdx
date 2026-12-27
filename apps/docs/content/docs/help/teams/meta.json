@@ -8,6 +8,7 @@
     "seats",
     "require-two-step-verification",
     "single-sign-on",
+    "scim",
     "audit-log"
   ]
 }

@@ -84,12 +84,19 @@ export function worldUVs(
   uv.needsUpdate = true;
 }
 
-/** A repeating canvas texture drawn by `draw` (sRGB colours). */
+/**
+ * A repeating canvas texture drawn by `draw` (sRGB colours). Without a DOM
+ * (the server's scan check builds scenes to draw their top view, which reads
+ * material colours only) the texture has no picture and `draw` isn't called.
+ */
 export function paintTexture(
   width: number,
   height: number,
   draw: (context: CanvasRenderingContext2D) => void,
 ): THREE.CanvasTexture {
+  if (typeof document === "undefined") {
+    return repeating(new THREE.CanvasTexture());
+  }
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -97,7 +104,10 @@ export function paintTexture(
   if (context) {
     draw(context);
   }
-  const texture = new THREE.CanvasTexture(canvas);
+  return repeating(new THREE.CanvasTexture(canvas));
+}
+
+function repeating(texture: THREE.CanvasTexture): THREE.CanvasTexture {
   texture.wrapS = THREE.RepeatWrapping;
   texture.wrapT = THREE.RepeatWrapping;
   texture.colorSpace = THREE.SRGBColorSpace;

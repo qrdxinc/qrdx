@@ -1,0 +1,172 @@
+{
+  "version": "1.0.0",
+  "platformVersion": "15.0.0",
+  "name": "QRdx",
+  "description": "Start Zaps from QRdx scans, form responses and scan milestones, and create or update dynamic codes.",
+  "authentication": {
+    "type": "custom",
+    "fields": [
+      {
+        "key": "api_key",
+        "label": "API key",
+        "required": true,
+        "type": "password",
+        "helpText": "Create a key in QRdx under Settings → API keys & apps. It needs codes:write for triggers and actions."
+      }
+    ],
+    "test": {
+      "url": "https://api.qrdx.dev/v1/me"
+    },
+    "connectionLabel": "{{bundle.authData.api_key}}"
+  },
+  "triggers": {
+    "new_scan": {
+      "key": "new_scan",
+      "noun": "Scan",
+      "display": {
+        "label": "New Scan",
+        "description": "Triggers when a dynamic code is scanned. A delivery is one batch of up to 100 scans."
+      },
+      "operation": {
+        "type": "hook",
+        "performSubscribe": {
+          "url": "https://api.qrdx.dev/v1/hooks/triggers/new_scan",
+          "method": "POST",
+          "body": { "target_url": "{{bundle.targetUrl}}" }
+        },
+        "performUnsubscribe": {
+          "url": "https://api.qrdx.dev/v1/hooks/triggers/new_scan/{{bundle.subscribeData.id}}",
+          "method": "DELETE"
+        },
+        "perform": { "source": "return bundle.cleanedRequest;" },
+        "performList": {
+          "url": "https://api.qrdx.dev/v1/hooks/triggers/new_scan"
+        }
+      }
+    },
+    "new_form_response": {
+      "key": "new_form_response",
+      "noun": "Form response",
+      "display": {
+        "label": "New Form Response",
+        "description": "Triggers when someone submits a form on a hosted page."
+      },
+      "operation": {
+        "type": "hook",
+        "performSubscribe": {
+          "url": "https://api.qrdx.dev/v1/hooks/triggers/new_form_response",
+          "method": "POST",
+          "body": { "target_url": "{{bundle.targetUrl}}" }
+        },
+        "performUnsubscribe": {
+          "url": "https://api.qrdx.dev/v1/hooks/triggers/new_form_response/{{bundle.subscribeData.id}}",
+          "method": "DELETE"
+        },
+        "perform": { "source": "return bundle.cleanedRequest;" },
+        "performList": {
+          "url": "https://api.qrdx.dev/v1/hooks/triggers/new_form_response"
+        }
+      }
+    },
+    "scan_milestone": {
+      "key": "scan_milestone",
+      "noun": "Milestone",
+      "display": {
+        "label": "Scan Milestone",
+        "description": "Triggers on a code's first scan, then 10, 100, 500 and later milestones."
+      },
+      "operation": {
+        "type": "hook",
+        "performSubscribe": {
+          "url": "https://api.qrdx.dev/v1/hooks/triggers/scan_milestone",
+          "method": "POST",
+          "body": { "target_url": "{{bundle.targetUrl}}" }
+        },
+        "performUnsubscribe": {
+          "url": "https://api.qrdx.dev/v1/hooks/triggers/scan_milestone/{{bundle.subscribeData.id}}",
+          "method": "DELETE"
+        },
+        "perform": { "source": "return bundle.cleanedRequest;" },
+        "performList": {
+          "url": "https://api.qrdx.dev/v1/hooks/triggers/scan_milestone"
+        }
+      }
+    }
+  },
+  "creates": {
+    "create_dynamic_code": {
+      "key": "create_dynamic_code",
+      "noun": "Dynamic code",
+      "display": {
+        "label": "Create Dynamic Code",
+        "description": "Creates a dynamic QR code in the workspace."
+      },
+      "operation": {
+        "perform": {
+          "url": "https://api.qrdx.dev/v1/actions/create_dynamic_code",
+          "method": "POST"
+        },
+        "inputFields": [
+          {
+            "key": "destinationUrl",
+            "label": "Destination URL",
+            "required": true
+          },
+          { "key": "title", "label": "Title", "required": false }
+        ]
+      }
+    },
+    "update_dynamic_code": {
+      "key": "update_dynamic_code",
+      "noun": "Dynamic code",
+      "display": {
+        "label": "Update Dynamic Code",
+        "description": "Changes a dynamic code's destination or title."
+      },
+      "operation": {
+        "perform": {
+          "url": "https://api.qrdx.dev/v1/actions/update_dynamic_code",
+          "method": "POST"
+        },
+        "inputFields": [
+          { "key": "id", "label": "Code ID", "required": true },
+          {
+            "key": "destinationUrl",
+            "label": "Destination URL",
+            "required": false
+          },
+          { "key": "title", "label": "Title", "required": false }
+        ]
+      }
+    },
+    "generate_qr_image": {
+      "key": "generate_qr_image",
+      "noun": "QR image",
+      "display": {
+        "label": "Generate QR Image",
+        "description": "Returns a URL that draws a QR image for the given data."
+      },
+      "operation": {
+        "perform": {
+          "url": "https://api.qrdx.dev/v1/actions/generate_qr_image",
+          "method": "POST"
+        },
+        "inputFields": [
+          { "key": "data", "label": "Data", "required": true },
+          {
+            "key": "size",
+            "label": "Size",
+            "type": "integer",
+            "required": false
+          },
+          {
+            "key": "format",
+            "label": "Format",
+            "choices": ["png", "svg"],
+            "required": false
+          }
+        ]
+      }
+    }
+  }
+}

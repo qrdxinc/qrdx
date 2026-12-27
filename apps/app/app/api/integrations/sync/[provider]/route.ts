@@ -27,7 +27,9 @@ const SINKS = new Set([
   "hubspot",
   "klaviyo",
   "mailchimp",
+  "marketo",
   "pipedrive",
+  "salesforce",
   "segment",
   "zoho-crm",
 ]);
@@ -62,6 +64,8 @@ const responseSinkSchema = z.object({
     .string()
     .regex(/^[A-Za-z0-9]{1,32}$/)
     .optional(),
+  sendScans: z.boolean().optional(),
+  activityTypeId: z.number().int().positive().max(1_000_000).optional(),
 });
 
 const segmentStream = z.object({
@@ -139,7 +143,9 @@ export async function PUT(request: Request, context: RouteContext) {
           | "hubspot"
           | "klaviyo"
           | "mailchimp"
+          | "marketo"
           | "pipedrive"
+          | "salesforce"
           | "zoho-crm",
         parseWithSchema(responseSinkSchema, body),
       );

@@ -58,6 +58,7 @@ import { PageSection } from "@/components/app-shell/page-section";
 import { Skeleton, SkeletonSuspense } from "@/components/clean/skeleton";
 import { InfoHint } from "@/components/help/info-hint";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import { useProFeatureGate } from "@/components/limits/use-pro-feature-gate";
 import type { HintId } from "@/lib/help/hints";
 import { intlLocale } from "@/lib/i18n/intl-locale";
 import type { Translator } from "@/lib/i18n/translator";
@@ -74,7 +75,6 @@ import {
   osmUrl,
   parseLatLng,
 } from "@/lib/scan-location/geo";
-import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 
 /** Above the code builder's dialog (z-[99]), which shows this panel too. */
 const MENU_LAYER = "z-[120]";
@@ -180,7 +180,7 @@ export function PlanLock({
   children: ReactNode;
 }) {
   const t = useTranslations("app.dashboard.codes.routingPanel");
-  const openUpgradeDialog = useGetProDialogStore((s) => s.openUpgradeDialog);
+  const openGate = useProFeatureGate();
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-dashed p-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-muted-foreground flex items-start gap-2 text-sm">
@@ -189,7 +189,7 @@ export function PlanLock({
       </p>
       <Button
         className="shrink-0"
-        onClick={() => openUpgradeDialog(plan, { surface: "code_options" })}
+        onClick={() => openGate(plan, { surface: "code_options" })}
         size="sm"
       >
         <Gem />

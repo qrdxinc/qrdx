@@ -744,6 +744,12 @@ describe("site paths", () => {
     "/dashboard/blog",
     "/es/blog",
     "/site-staticx",
+    // QR Sekai and its embed, in every language: this app's pages
+    "/sekai",
+    "/sekai/embed",
+    "/es/sekai",
+    "/es/sekai/embed",
+    "/ja/sekai",
   ])("%s isn't", (pathname) => {
     expect(siteGroup(pathname)).toBeNull();
     expect(isSitePath(pathname)).toBe(false);
@@ -1124,6 +1130,10 @@ describe("next.config.ts", () => {
     "/zone/home-numbers.json",
     "/zone/availability.json",
     "/site-staticx/x.js",
+    "/sekai?scene=pizza",
+    "/es/sekai",
+    "/es/sekai/embed",
+    "/hi/sekai",
     ...corePathSamples(),
   ];
 

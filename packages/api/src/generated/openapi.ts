@@ -447,6 +447,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/hooks/triggers/{trigger}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description The named trigger
+                 * @example new_scan
+                 */
+                trigger: "new_scan" | "new_form_response" | "scan_milestone";
+            };
+            cookie?: never;
+        };
+        /**
+         * Get trigger samples
+         * @description Sample payloads for a named Zapier or Make trigger, as a bare array.
+         *
+         *     `new_scan` samples `scan.created`, `new_form_response` samples `form.submitted`, and `scan_milestone` samples `scan.milestone`. Same shape as `GET /hooks/sample`.
+         *
+         *     **Scope:** `codes:read` or `codes:write`, for API keys and OAuth tokens alike.
+         */
+        get: operations["getTriggerSamples"];
+        put?: never;
+        /**
+         * Subscribe a named trigger
+         * @description Subscribes a URL to one named Zapier or Make trigger (Business).
+         *
+         *     Send `target_url` (or Zapier's `hookUrl`). The trigger name picks the event: `new_scan`, `new_form_response` or `scan_milestone`. The response includes the signing `secret`, shown only once.
+         *
+         *     With a signed-in browser session instead of a key or token, it needs a recent "Confirm it's you" (`CONFIRMATION_REQUIRED` otherwise).
+         *
+         *     **Scope:** `codes:write`, for API keys and OAuth tokens alike.
+         */
+        post: operations["subscribeTrigger"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hooks/triggers/{trigger}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description The named trigger
+                 * @example new_scan
+                 */
+                trigger: "new_scan" | "new_form_response" | "scan_milestone";
+                /**
+                 * @description The hook's `id`
+                 * @example cm5hook0zapier0scans00001
+                 */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Unsubscribe a named trigger
+         * @description Unsubscribes a named Zapier or Make trigger.
+         *
+         *     Same as `DELETE /hooks/{id}`: events stop at once, and the delivery log is deleted with the hook. A hook that is already gone is a `404`.
+         *
+         *     **Scope:** `codes:write`, for API keys and OAuth tokens alike.
+         */
+        delete: operations["unsubscribeTrigger"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/actions/{action}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description The action to run
+                 * @example create_dynamic_code
+                 */
+                action: "create_dynamic_code" | "update_dynamic_code" | "generate_qr_image";
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run a Zapier or Make action
+         * @description Runs one Zapier or Make action: create a dynamic code, update one, or return a QR image URL.
+         *
+         *     `create_dynamic_code` takes the same body as `POST /codes` for one code. `update_dynamic_code` takes `id` plus the fields to change. `generate_qr_image` takes `data` and optional `size` and `format`, and needs only `codes:read`.
+         *
+         *     **Scope:** `codes:write`, for API keys and OAuth tokens alike.
+         */
+        post: operations["runAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me": {
         parameters: {
             query?: never;
@@ -2263,6 +2368,19 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /**
+         * @description `LIMIT_REACHED`: The workspace has as many active dynamic codes as its plan includes (10 on Free).
+         *
+         *     `PLAN_REQUIRED`: The feature isn't on the workspace's plan: bulk creation, custom back-halves and custom domains (with their path aliases) need Pro; conversions and hooks need Business.
+         */
+        Error402_LimitReached_PlanRequired: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
         /** @description `PLAN_REQUIRED`: The feature isn't on the workspace's plan: bulk creation, custom back-halves and custom domains (with their path aliases) need Pro; conversions and hooks need Business. */
         Error402_PlanRequired: {
             headers: {
@@ -3643,6 +3761,216 @@ export interface operations {
             400: components["responses"]["Error400_ValidationError"];
             401: components["responses"]["Error401_Unauthorized_InvalidToken"];
             403: components["responses"]["Error403_InsufficientScope_CodesRead"];
+            429: components["responses"]["Error429_RateLimited"];
+            500: components["responses"]["Error500_InternalError"];
+        };
+    };
+    getTriggerSamples: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description The named trigger
+                 * @example new_scan
+                 */
+                trigger: "new_scan" | "new_form_response" | "scan_milestone";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sample payloads (a bare array) */
+            200: {
+                headers: {
+                    "X-RateLimit-Limit": components["headers"]["X-RateLimit-Limit"];
+                    "X-RateLimit-Remaining": components["headers"]["X-RateLimit-Remaining"];
+                    "X-RateLimit-Reset": components["headers"]["X-RateLimit-Reset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WebhookEvent"][];
+                };
+            };
+            401: components["responses"]["Error401_Unauthorized_InvalidToken"];
+            403: components["responses"]["Error403_InsufficientScope_CodesRead"];
+            404: components["responses"]["Error404_NotFound"];
+            429: components["responses"]["Error429_RateLimited"];
+            500: components["responses"]["Error500_InternalError"];
+        };
+    };
+    subscribeTrigger: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description The named trigger
+                 * @example new_scan
+                 */
+                trigger: "new_scan" | "new_form_response" | "scan_milestone";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "target_url": "https://hooks.zapier.com/hooks/catch/123456/abcdef/"
+                 *     }
+                 */
+                "application/json": {
+                    /** @description Where QRdx posts the events */
+                    target_url: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Subscribed; `secret` is shown only here */
+            201: {
+                headers: {
+                    "X-RateLimit-Limit": components["headers"]["X-RateLimit-Limit"];
+                    "X-RateLimit-Remaining": components["headers"]["X-RateLimit-Remaining"];
+                    "X-RateLimit-Reset": components["headers"]["X-RateLimit-Reset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        /** @description Where events are posted; only the origin unless the caller manages hooks (`codes:write`) */
+                        target_url: string;
+                        events: ("scan.created" | "scan.milestone" | "code.created" | "code.updated" | "form.submitted")[];
+                        /** @description The event, when the subscription has exactly one */
+                        event: ("scan.created" | "scan.milestone" | "code.created" | "code.updated" | "form.submitted") | null;
+                        active: boolean;
+                        /**
+                         * Format: date-time
+                         * @description Created (ISO 8601, UTC)
+                         */
+                        created_at: string;
+                        /** @description Signing secret for the `X-QRdx-Signature` header, shown only in this response */
+                        secret: string;
+                    };
+                };
+            };
+            400: components["responses"]["Error400_ValidationError"];
+            401: components["responses"]["Error401_Unauthorized_InvalidToken"];
+            402: components["responses"]["Error402_PlanRequired_LimitReached"];
+            403: components["responses"]["Error403_InsufficientScope_Forbidden_LimitReached_ConfirmationRequired_CodesWrite"];
+            404: components["responses"]["Error404_NotFound"];
+            413: components["responses"]["Error413_PayloadTooLarge"];
+            415: components["responses"]["Error415_UnsupportedMediaType"];
+            429: components["responses"]["Error429_RateLimited"];
+            500: components["responses"]["Error500_InternalError"];
+        };
+    };
+    unsubscribeTrigger: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description The named trigger
+                 * @example new_scan
+                 */
+                trigger: "new_scan" | "new_form_response" | "scan_milestone";
+                /**
+                 * @description The hook's `id`
+                 * @example cm5hook0zapier0scans00001
+                 */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Unsubscribed (no body) */
+            204: {
+                headers: {
+                    "X-RateLimit-Limit": components["headers"]["X-RateLimit-Limit"];
+                    "X-RateLimit-Remaining": components["headers"]["X-RateLimit-Remaining"];
+                    "X-RateLimit-Reset": components["headers"]["X-RateLimit-Reset"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["Error400_ValidationError"];
+            401: components["responses"]["Error401_Unauthorized_InvalidToken"];
+            403: components["responses"]["Error403_InsufficientScope_Forbidden_CodesWrite"];
+            404: components["responses"]["Error404_NotFound"];
+            429: components["responses"]["Error429_RateLimited"];
+            500: components["responses"]["Error500_InternalError"];
+        };
+    };
+    runAction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description The action to run
+                 * @example create_dynamic_code
+                 */
+                action: "create_dynamic_code" | "update_dynamic_code" | "generate_qr_image";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    destinationUrl?: string;
+                    title?: string;
+                    id?: string;
+                    data?: string;
+                    size?: number;
+                    /** @enum {string} */
+                    format?: "png" | "svg";
+                };
+            };
+        };
+        responses: {
+            /** @description The updated code, or a QR image URL */
+            200: {
+                headers: {
+                    "X-RateLimit-Limit": components["headers"]["X-RateLimit-Limit"];
+                    "X-RateLimit-Remaining": components["headers"]["X-RateLimit-Remaining"];
+                    "X-RateLimit-Reset": components["headers"]["X-RateLimit-Reset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Code"];
+                    } | {
+                        data: {
+                            image_url: string;
+                            /** @enum {string} */
+                            format: "png" | "svg";
+                            size: number;
+                        };
+                    };
+                };
+            };
+            /** @description The created code */
+            201: {
+                headers: {
+                    "X-RateLimit-Limit": components["headers"]["X-RateLimit-Limit"];
+                    "X-RateLimit-Remaining": components["headers"]["X-RateLimit-Remaining"];
+                    "X-RateLimit-Reset": components["headers"]["X-RateLimit-Reset"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Code"];
+                    };
+                };
+            };
+            400: components["responses"]["Error400_ValidationError"];
+            401: components["responses"]["Error401_Unauthorized_InvalidToken"];
+            402: components["responses"]["Error402_LimitReached_PlanRequired"];
+            403: components["responses"]["Error403_InsufficientScope_Forbidden_LimitReached_CodesWrite"];
+            404: components["responses"]["Error404_NotFound"];
+            413: components["responses"]["Error413_PayloadTooLarge"];
+            415: components["responses"]["Error415_UnsupportedMediaType"];
             429: components["responses"]["Error429_RateLimited"];
             500: components["responses"]["Error500_InternalError"];
         };

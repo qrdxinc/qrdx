@@ -38,7 +38,10 @@ import { toggleTileClass } from "@/components/editor/control-sections/toggle-til
 import { useDynamicLinkStore } from "@/components/editor/dynamic-link-toggle";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { AIArtPresetGallery } from "@/components/sections/ai-art/ai-art-preset-gallery";
-import { lockedSeedFor } from "@/components/sections/ai-art/ai-art-run";
+import {
+  artNearlyOut,
+  lockedSeedFor,
+} from "@/components/sections/ai-art/ai-art-run";
 import { ArtLookChips } from "@/components/sections/ai-art/art-look-chips";
 import {
   ArtLookWriteButton,
@@ -66,6 +69,7 @@ import { useArtUpgrade } from "@/components/sections/ai-art/use-art-upgrade";
 import { ART_MODEL_LABEL, ART_SUPPORTS_SEED } from "@/lib/ai/art-models";
 import { pricingHref } from "@/lib/checkout-surface";
 import { useControlsTabFromUrl } from "@/lib/hooks/use-controls-tab-from-url";
+import { AI_ART_PER_MONTH } from "@/lib/plan-allowances";
 import { useArtSessionStore } from "@/store/art-session-store";
 import { useAuthStore } from "@/store/auth-store";
 import { useQREditorStore } from "@/store/editor-store";
@@ -685,7 +689,11 @@ function CreditsLine({
   const t = useTranslations("editor.art.aiArtPanel");
   const short =
     typeof credits?.remaining === "number" && credits.remaining < variations;
-  const { target, offer: upgrade, waiting } = useArtUpgrade(credits, short);
+  const {
+    target,
+    offer: upgrade,
+    waiting,
+  } = useArtUpgrade(credits, short || artNearlyOut(credits));
   // The plans only where they're sold and /pricing is here.
   const { showsPricing } = useAvailability();
   const className = "text-muted-foreground text-xs text-pretty";
@@ -747,6 +755,11 @@ function CreditsLine({
           </span>
         )}
       </p>
+      {upgrade && credits.plan === "free" && (
+        <p className="text-foreground text-xs">
+          {t("proAllowance", { count: AI_ART_PER_MONTH.pro })}
+        </p>
+      )}
       {upgrade && (
         <CheckoutButtons
           plan={target}

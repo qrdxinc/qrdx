@@ -57,6 +57,10 @@
       "description": "REST Hooks subscriptions for Zapier, Make and n8n."
     },
     {
+      "name": "Actions",
+      "description": "Zapier and Make actions: create or update a dynamic code, or return a QR image URL."
+    },
+    {
       "name": "Themes",
       "description": "The user's saved QR designs."
     },
@@ -3216,6 +3220,638 @@
         }
       }
     },
+    "/hooks/triggers/{trigger}": {
+      "parameters": [
+        {
+          "name": "trigger",
+          "in": "path",
+          "required": true,
+          "description": "The named trigger",
+          "schema": {
+            "type": "string",
+            "enum": ["new_scan", "new_form_response", "scan_milestone"]
+          },
+          "example": "new_scan"
+        }
+      ],
+      "get": {
+        "operationId": "getTriggerSamples",
+        "summary": "Get trigger samples",
+        "tags": ["Hooks"],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "oauth2": ["codes:read"]
+          }
+        ],
+        "description": "Sample payloads for a named Zapier or Make trigger, as a bare array.\n\n`new_scan` samples `scan.created`, `new_form_response` samples `form.submitted`, and `scan_milestone` samples `scan.milestone`. Same shape as `GET /hooks/sample`.\n\n**Scope:** `codes:read` or `codes:write`, for API keys and OAuth tokens alike.",
+        "responses": {
+          "200": {
+            "description": "Sample payloads (a bare array)",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WebhookEvent"
+                  },
+                  "description": "Payloads shaped exactly like real deliveries, newest first: recent data from the workspace, or a fixed example when it has none"
+                },
+                "examples": {
+                  "new_scan": {
+                    "value": [
+                      {
+                        "id": "evt_sample",
+                        "type": "scan.created",
+                        "created_at": "2026-01-05T09:30:00.000Z",
+                        "data": {
+                          "window_started_at": "2026-01-05T09:30:00.000Z",
+                          "window_seconds": 60,
+                          "count": 1,
+                          "scans": [
+                            {
+                              "scan_id": "cm0sample0scan0000000000",
+                              "code": {
+                                "id": "cm0sample0code0000000000",
+                                "slug": "aB3dE5f",
+                                "title": "Spring menu"
+                              },
+                              "scanned_at": "2026-01-05T09:30:00.000Z",
+                              "country": "DE",
+                              "region": "BE",
+                              "city": "Berlin",
+                              "device_type": "mobile",
+                              "os": "iOS",
+                              "browser": "Safari",
+                              "referer": null,
+                              "source": "qr"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401_Unauthorized_InvalidToken"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403_InsufficientScope_CodesRead"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404_NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429_RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500_InternalError"
+          }
+        }
+      },
+      "post": {
+        "operationId": "subscribeTrigger",
+        "summary": "Subscribe a named trigger",
+        "tags": ["Hooks"],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "oauth2": ["codes:write"]
+          }
+        ],
+        "description": "Subscribes a URL to one named Zapier or Make trigger (Business).\n\nSend `target_url` (or Zapier's `hookUrl`). The trigger name picks the event: `new_scan`, `new_form_response` or `scan_milestone`. The response includes the signing `secret`, shown only once.\n\nWith a signed-in browser session instead of a key or token, it needs a recent \"Confirm it's you\" (`CONFIRMATION_REQUIRED` otherwise).\n\n**Scope:** `codes:write`, for API keys and OAuth tokens alike.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target_url": {
+                    "type": "string",
+                    "description": "Where QRdx posts the events"
+                  }
+                },
+                "required": ["target_url"]
+              },
+              "example": {
+                "target_url": "https://hooks.zapier.com/hooks/catch/123456/abcdef/"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Subscribed; `secret` is shown only here",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "target_url": {
+                      "type": "string",
+                      "description": "Where events are posted; only the origin unless the caller manages hooks (`codes:write`)"
+                    },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "scan.created",
+                          "scan.milestone",
+                          "code.created",
+                          "code.updated",
+                          "form.submitted"
+                        ]
+                      }
+                    },
+                    "event": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "scan.created",
+                            "scan.milestone",
+                            "code.created",
+                            "code.updated",
+                            "form.submitted"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The event, when the subscription has exactly one"
+                    },
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Created (ISO 8601, UTC)"
+                    },
+                    "secret": {
+                      "type": "string",
+                      "description": "Signing secret for the `X-QRdx-Signature` header, shown only in this response"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "target_url",
+                    "events",
+                    "event",
+                    "active",
+                    "created_at",
+                    "secret"
+                  ]
+                },
+                "examples": {
+                  "created": {
+                    "value": {
+                      "id": "cm5hook0zapier0scans00001",
+                      "target_url": "https://hooks.zapier.com/hooks/catch/123456/abcdef/",
+                      "events": ["scan.created"],
+                      "event": "scan.created",
+                      "active": true,
+                      "created_at": "2026-01-05T09:30:00.000Z",
+                      "secret": "whsec_example_replace_me"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400_ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401_Unauthorized_InvalidToken"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402_PlanRequired_LimitReached"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403_InsufficientScope_Forbidden_LimitReached_ConfirmationRequired_CodesWrite"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404_NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413_PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415_UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429_RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500_InternalError"
+          }
+        }
+      }
+    },
+    "/hooks/triggers/{trigger}/{id}": {
+      "parameters": [
+        {
+          "name": "trigger",
+          "in": "path",
+          "required": true,
+          "description": "The named trigger",
+          "schema": {
+            "type": "string",
+            "enum": ["new_scan", "new_form_response", "scan_milestone"]
+          },
+          "example": "new_scan"
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "The hook's `id`",
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "example": "cm5hook0zapier0scans00001"
+        }
+      ],
+      "delete": {
+        "operationId": "unsubscribeTrigger",
+        "summary": "Unsubscribe a named trigger",
+        "tags": ["Hooks"],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "oauth2": ["codes:write"]
+          }
+        ],
+        "description": "Unsubscribes a named Zapier or Make trigger.\n\nSame as `DELETE /hooks/{id}`: events stop at once, and the delivery log is deleted with the hook. A hook that is already gone is a `404`.\n\n**Scope:** `codes:write`, for API keys and OAuth tokens alike.",
+        "responses": {
+          "204": {
+            "description": "Unsubscribed (no body)",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400_ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401_Unauthorized_InvalidToken"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403_InsufficientScope_Forbidden_CodesWrite"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404_NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429_RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500_InternalError"
+          }
+        }
+      }
+    },
+    "/actions/{action}": {
+      "parameters": [
+        {
+          "name": "action",
+          "in": "path",
+          "required": true,
+          "description": "The action to run",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "create_dynamic_code",
+              "update_dynamic_code",
+              "generate_qr_image"
+            ]
+          },
+          "example": "create_dynamic_code"
+        }
+      ],
+      "post": {
+        "operationId": "runAction",
+        "summary": "Run a Zapier or Make action",
+        "tags": ["Actions"],
+        "security": [
+          {
+            "apiKey": []
+          },
+          {
+            "oauth2": ["codes:write"]
+          }
+        ],
+        "description": "Runs one Zapier or Make action: create a dynamic code, update one, or return a QR image URL.\n\n`create_dynamic_code` takes the same body as `POST /codes` for one code. `update_dynamic_code` takes `id` plus the fields to change. `generate_qr_image` takes `data` and optional `size` and `format`, and needs only `codes:read`.\n\n**Scope:** `codes:write`, for API keys and OAuth tokens alike.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "destinationUrl": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "data": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": ["png", "svg"]
+                  }
+                },
+                "description": "Fields for the named action"
+              },
+              "examples": {
+                "create": {
+                  "summary": "Create a dynamic code",
+                  "value": {
+                    "destinationUrl": "https://example.com/menu",
+                    "title": "Spring menu"
+                  }
+                },
+                "update": {
+                  "summary": "Update a dynamic code",
+                  "value": {
+                    "id": "cm5code0spring0menu00001",
+                    "destinationUrl": "https://example.com/summer-menu"
+                  }
+                },
+                "image": {
+                  "summary": "Generate a QR image URL",
+                  "value": {
+                    "data": "https://qrdx.dev",
+                    "size": 512,
+                    "format": "png"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated code, or a QR image URL",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/Code"
+                        }
+                      },
+                      "required": ["data"]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "image_url": {
+                              "type": "string"
+                            },
+                            "format": {
+                              "type": "string",
+                              "enum": ["png", "svg"]
+                            },
+                            "size": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": ["image_url", "format", "size"]
+                        }
+                      },
+                      "required": ["data"]
+                    }
+                  ]
+                },
+                "examples": {
+                  "updated": {
+                    "value": {
+                      "data": {
+                        "id": "cm5code0spring0menu00001",
+                        "slug": "aB3dE5f",
+                        "shortLink": "https://qrdx.dev/q/aB3dE5f",
+                        "defaultShortLink": "https://qrdx.dev/q/aB3dE5f",
+                        "nfcLink": "https://qrdx.dev/q/aB3dE5f?nfc",
+                        "domain": null,
+                        "destinationUrl": "https://example.com/menu",
+                        "title": "Spring menu",
+                        "contentType": "url",
+                        "kind": "redirect",
+                        "pageId": null,
+                        "status": "active",
+                        "style": {
+                          "fgColor": "#111827",
+                          "bgColor": "#ffffff",
+                          "bodyPattern": "circle",
+                          "cornerEyePattern": "rounded",
+                          "level": "Q"
+                        },
+                        "scanCount": 128,
+                        "lastScannedAt": "2026-01-12T18:04:11.000Z",
+                        "archivedAt": null,
+                        "createdAt": "2026-01-05T09:30:00.000Z",
+                        "updatedAt": "2026-01-05T09:30:00.000Z",
+                        "organizationId": null,
+                        "preciseLocation": false,
+                        "linkPreview": {
+                          "title": "Spring menu",
+                          "description": "Seasonal dishes, served until June",
+                          "image": "https://example.com/spring-menu.png"
+                        },
+                        "ageGate": null,
+                        "frozen": false
+                      }
+                    }
+                  },
+                  "image": {
+                    "value": {
+                      "data": {
+                        "image_url": "https://api.qrdx.dev/v1/qr?data=https%3A%2F%2Fqrdx.dev&size=512&format=png",
+                        "format": "png",
+                        "size": 512
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The created code",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Code"
+                    }
+                  },
+                  "required": ["data"]
+                },
+                "examples": {
+                  "created": {
+                    "value": {
+                      "data": {
+                        "id": "cm5code0spring0menu00001",
+                        "slug": "aB3dE5f",
+                        "shortLink": "https://qrdx.dev/q/aB3dE5f",
+                        "defaultShortLink": "https://qrdx.dev/q/aB3dE5f",
+                        "nfcLink": "https://qrdx.dev/q/aB3dE5f?nfc",
+                        "domain": null,
+                        "destinationUrl": "https://example.com/menu",
+                        "title": "Spring menu",
+                        "contentType": "url",
+                        "kind": "redirect",
+                        "pageId": null,
+                        "status": "active",
+                        "style": {
+                          "fgColor": "#111827",
+                          "bgColor": "#ffffff",
+                          "bodyPattern": "circle",
+                          "cornerEyePattern": "rounded",
+                          "level": "Q"
+                        },
+                        "scanCount": 128,
+                        "lastScannedAt": "2026-01-12T18:04:11.000Z",
+                        "archivedAt": null,
+                        "createdAt": "2026-01-05T09:30:00.000Z",
+                        "updatedAt": "2026-01-05T09:30:00.000Z",
+                        "organizationId": null,
+                        "preciseLocation": false,
+                        "linkPreview": {
+                          "title": "Spring menu",
+                          "description": "Seasonal dishes, served until June",
+                          "image": "https://example.com/spring-menu.png"
+                        },
+                        "ageGate": null,
+                        "frozen": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400_ValidationError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401_Unauthorized_InvalidToken"
+          },
+          "402": {
+            "$ref": "#/components/responses/Error402_LimitReached_PlanRequired"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403_InsufficientScope_Forbidden_LimitReached_CodesWrite"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404_NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413_PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415_UnsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429_RateLimited"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500_InternalError"
+          }
+        }
+      }
+    },
     "/me": {
       "get": {
         "operationId": "getProfile",
@@ -5695,6 +6331,34 @@
                 "value": {
                   "code": "LIMIT_REACHED",
                   "message": "The workspace has as many active dynamic codes as its plan includes (10 on Free).",
+                  "status": 402
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error402_LimitReached_PlanRequired": {
+        "description": "`LIMIT_REACHED`: The workspace has as many active dynamic codes as its plan includes (10 on Free).\n\n`PLAN_REQUIRED`: The feature isn't on the workspace's plan: bulk creation, custom back-halves and custom domains (with their path aliases) need Pro; conversions and hooks need Business.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "examples": {
+              "LIMIT_REACHED": {
+                "summary": "LIMIT_REACHED",
+                "value": {
+                  "code": "LIMIT_REACHED",
+                  "message": "The workspace has as many active dynamic codes as its plan includes (10 on Free).",
+                  "status": 402
+                }
+              },
+              "PLAN_REQUIRED": {
+                "summary": "PLAN_REQUIRED",
+                "value": {
+                  "code": "PLAN_REQUIRED",
+                  "message": "The feature isn't on the workspace's plan: bulk creation, custom back-halves and custom domains (with their path aliases) need Pro; conversions and hooks need Business.",
                   "status": 402
                 }
               }

@@ -25,7 +25,9 @@ import type {
   MailchimpAudience,
   MailchimpMergeField,
 } from "@repo/integrations/src/integrations/mailchimp/types";
+import { MARKETO_TARGETS } from "@repo/integrations/src/integrations/marketo/sink";
 import { PIPEDRIVE_TARGETS } from "@repo/integrations/src/integrations/pipedrive/sink";
+import { SALESFORCE_TARGETS } from "@repo/integrations/src/integrations/salesforce/sink";
 import { ZOHO_CRM_TARGETS } from "@repo/integrations/src/integrations/zoho-crm/sink";
 import {
   type FormMapping,
@@ -95,7 +97,14 @@ const SAMPLE_VIEW: SinkViewData = {
 };
 
 interface ResponseSinkPanelProps {
-  provider: "hubspot" | "klaviyo" | "mailchimp" | "pipedrive" | "zoho-crm";
+  provider:
+    | "hubspot"
+    | "klaviyo"
+    | "mailchimp"
+    | "marketo"
+    | "pipedrive"
+    | "salesforce"
+    | "zoho-crm";
   name: string;
 }
 
@@ -140,12 +149,17 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
     null,
   );
   const [listId, setListId] = useState("");
+  const [sendScans, setSendScans] = useState(false);
+  const [activityTypeId, setActivityTypeId] = useState("");
   const isMailchimp = provider === "mailchimp";
   const isKlaviyo = provider === "klaviyo";
   /** A consent checkbox decides who is subscribed */
   const asksConsent = isMailchimp || isKlaviyo;
   const isPipedrive = provider === "pipedrive";
   const isZoho = provider === "zoho-crm";
+  const isSalesforce = provider === "salesforce";
+  const isMarketo = provider === "marketo";
+  const hasScanAttribution = isSalesforce || isMarketo;
   // The workspace's form pages, a page at a time (most recently updated
   // first), narrowed by a title search once typing pauses.
   const [search, setSearch] = useState("");
@@ -179,8 +193,13 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
           withoutConsent?: "pending" | "skip";
           createLead?: boolean;
           listId?: string;
+          activityTypeId?: number;
         };
         setEnabled(Boolean(data.sync?.enabled));
+        setSendScans(Boolean(data.streams?.scans?.enabled));
+        setActivityTypeId(
+          settings.activityTypeId ? String(settings.activityTypeId) : "",
+        );
         setAllPages(!settings.pageIds);
         setPageIds(settings.pageIds ?? []);
         setForms(settings.forms ?? {});
@@ -266,8 +285,18 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
     if (isPipedrive) return PIPEDRIVE_TARGETS;
     if (isZoho) return ZOHO_CRM_TARGETS;
     if (isKlaviyo) return KLAVIYO_TARGETS;
+    if (isSalesforce) return SALESFORCE_TARGETS;
+    if (isMarketo) return MARKETO_TARGETS;
     return HUBSPOT_TARGETS;
-  }, [isMailchimp, isPipedrive, isZoho, isKlaviyo, mergeFields]);
+  }, [
+    isMailchimp,
+    isPipedrive,
+    isZoho,
+    isKlaviyo,
+    isSalesforce,
+    isMarketo,
+    mergeFields,
+  ]);
 
   const pages = list.items;
   /** Every page loaded so far, and the selected ones wherever they sit */
@@ -333,6 +362,10 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
           : {}),
         ...(isPipedrive ? { createLead } : {}),
         ...(isKlaviyo ? { listId } : {}),
+        ...(hasScanAttribution ? { sendScans } : {}),
+        ...(isMarketo && activityTypeId
+          ? { activityTypeId: Number(activityTypeId) }
+          : {}),
       });
       setView(next);
       emitSound("success");
@@ -434,6 +467,38 @@ export function ResponseSinkPanel({ provider, name }: ResponseSinkPanelProps) {
               <p className="text-muted-foreground text-sm text-pretty">
                 {t("zohoLastNameHelp")}
               </p>
+            )}
+
+            {hasScanAttribution && (
+              <div className="flex items-start justify-between gap-4 rounded-lg border p-4">
+                <div className="space-y-1">
+                  <Label htmlFor={`${id}-scans`}>
+                    {t("sendScansForAttribution")}
+                  </Label>
+                  <p className="text-muted-foreground text-sm text-pretty">
+                    {isMarketo ? t("marketoScanHelp") : t("salesforceScanHelp")}
+                  </p>
+                </div>
+                <Switch
+                  checked={sendScans}
+                  id={`${id}-scans`}
+                  onCheckedChange={setSendScans}
+                />
+              </div>
+            )}
+
+            {isMarketo && sendScans && (
+              <div className="space-y-2">
+                <Label htmlFor={`${id}-activity`}>
+                  {t("marketoActivityTypeId")}
+                </Label>
+                <Input
+                  id={`${id}-activity`}
+                  inputMode="numeric"
+                  onChange={(event) => setActivityTypeId(event.target.value)}
+                  value={activityTypeId}
+                />
+              </div>
             )}
 
             {isPipedrive && (

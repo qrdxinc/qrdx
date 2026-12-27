@@ -71,7 +71,24 @@ final class MockApiTest extends TestCase
             $content = OpenApi::map(OpenApi::map($api->resolve($operation['operation']['requestBody'] ?? null)['content'] ?? null)['application/json'] ?? null);
             $examples = isset($content['examples']) ? array_keys(OpenApi::map($content['examples'])) : (isset($content['example']) ? [null] : []);
             foreach ($examples as $name) {
-                $path = (string) preg_replace('/\{[A-Za-z]+\}/', 'cm5code0spring0menu00001', $operation['path']);
+                $path = $operation['path'];
+                $paths = OpenApi::map($api->document['paths'] ?? null);
+                $item = OpenApi::map($paths[$operation['path']] ?? null);
+                $parameters = [
+                    ...array_values(OpenApi::map($item['parameters'] ?? null)),
+                    ...array_values(OpenApi::map($operation['operation']['parameters'] ?? null)),
+                ];
+                foreach ($parameters as $parameter) {
+                    $parameter = $api->resolve($parameter);
+                    if (($parameter['in'] ?? null) !== 'path' || !\is_string($parameter['name'] ?? null)) {
+                        continue;
+                    }
+                    $example = OpenApi::string($parameter['example'] ?? null);
+                    if ($example === '') {
+                        $example = 'cm5code0spring0menu00001';
+                    }
+                    $path = str_replace('{' . $parameter['name'] . '}', $example, $path);
+                }
                 $request = $this->api->factory->createRequest($operation['method'], MockApi::BASE_URL . $path)
                     ->withHeader('Content-Type', 'application/json')
                     ->withBody($this->api->factory->createStream(json_encode($api->example($content, $name), JSON_THROW_ON_ERROR)));

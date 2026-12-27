@@ -85,6 +85,10 @@ public class QrdxClient private constructor(
     @get:JvmName("hooks")
     public val hooks: HooksService = HooksService(transport)
 
+    /** Zapier and Make actions. */
+    @get:JvmName("actions")
+    public val actions: ActionsService = ActionsService(transport)
+
     @get:JvmName("themes")
     public val themes: ThemesService = ThemesService(transport)
 

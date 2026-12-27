@@ -102,6 +102,82 @@ func (s *HooksService) Samples(ctx context.Context, event HookEvent) ([]WebhookE
 	return decode[[]WebhookEvent](req, resp)
 }
 
+// TriggerSamples returns sample payloads for a named Zapier or Make trigger
+// (GET /hooks/triggers/{trigger}).
+func (s *HooksService) TriggerSamples(ctx context.Context, trigger string) ([]WebhookEvent, error) {
+	escaped, err := pathID("the trigger", trigger)
+	if err != nil {
+		return nil, err
+	}
+	req := newRequest(http.MethodGet, "/hooks/triggers/"+escaped)
+	resp, err := s.c.do(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	return decode[[]WebhookEvent](req, resp)
+}
+
+// SubscribeTrigger subscribes targetURL to one named trigger
+// (POST /hooks/triggers/{trigger}). The answer's Secret is shown only once.
+func (s *HooksService) SubscribeTrigger(ctx context.Context, trigger, targetURL string) (*CreatedHook, error) {
+	escaped, err := pathID("the trigger", trigger)
+	if err != nil {
+		return nil, err
+	}
+	if targetURL == "" {
+		return nil, fmt.Errorf("qrdx: a trigger subscription needs a target URL")
+	}
+	req := newRequest(http.MethodPost, "/hooks/triggers/"+escaped)
+	req.body = struct {
+		TargetURL string `json:"target_url"`
+	}{targetURL}
+	resp, err := s.c.do(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	hook, err := decode[CreatedHook](req, resp)
+	if err != nil {
+		return nil, err
+	}
+	return &hook, nil
+}
+
+// UnsubscribeTrigger unsubscribes a named trigger
+// (DELETE /hooks/triggers/{trigger}/{id}).
+func (s *HooksService) UnsubscribeTrigger(ctx context.Context, trigger, id string) error {
+	escapedTrigger, err := pathID("the trigger", trigger)
+	if err != nil {
+		return err
+	}
+	escapedID, err := pathID("the hook id", id)
+	if err != nil {
+		return err
+	}
+	_, err = s.c.do(ctx, newRequest(http.MethodDelete, "/hooks/triggers/"+escapedTrigger+"/"+escapedID))
+	return err
+}
+
+// ActionsService runs Zapier and Make actions: client.Actions.
+type ActionsService struct{ c *Client }
+
+// Run runs one named action (POST /actions/{action}).
+func (s *ActionsService) Run(ctx context.Context, action string, body map[string]any) (map[string]any, error) {
+	escaped, err := pathID("the action", action)
+	if err != nil {
+		return nil, err
+	}
+	if body == nil {
+		return nil, fmt.Errorf("qrdx: an action needs a body")
+	}
+	req := newRequest(http.MethodPost, "/actions/"+escaped)
+	req.body = body
+	data, err := getData[map[string]any](ctx, s.c, req)
+	if err != nil {
+		return nil, err
+	}
+	return *data, nil
+}
+
 // ThemesService reads saved themes: client.Themes.
 type ThemesService struct{ c *Client }
 

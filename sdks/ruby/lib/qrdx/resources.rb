@@ -262,6 +262,29 @@ module Qrdx
     def samples(event)
       perform("GET", "/hooks/sample", Parse.array(WebhookEvent), query: { event: })
     end
+
+    # Sample payloads for a named Zapier or Make trigger.
+    def trigger_samples(trigger)
+      perform("GET", "/hooks/triggers/#{segment(trigger)}", Parse.array(WebhookEvent))
+    end
+
+    # Subscribes +target_url+ to one named trigger. The answer's +secret+ is shown only once.
+    def subscribe_trigger(trigger, target_url:)
+      perform("POST", "/hooks/triggers/#{segment(trigger)}", Parse.body(CreatedHook), body: { target_url: })
+    end
+
+    def unsubscribe_trigger(trigger, id)
+      perform("DELETE", "/hooks/triggers/#{segment(trigger)}/#{segment(id)}", Parse.nothing)
+    end
+  end
+
+  # Zapier and Make actions: +client.actions+.
+  class Actions < Resource
+    def run(action, body)
+      raise ArgumentError, "an action needs a body" unless body.is_a?(Hash)
+
+      perform("POST", "/actions/#{segment(action)}", Parse.data_json, body:)
+    end
   end
 
   # Saved themes: +client.themes+.

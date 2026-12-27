@@ -41,6 +41,7 @@ import {
   type CheckoutClient,
   type CheckoutOutcome,
   checkoutIdFrom,
+  dodoReturnFrom,
   resolveVisitOutcome,
   type SubscriptionView,
   successConversionOf,
@@ -133,12 +134,14 @@ export default async function SuccessPage({
     typeof rawSubscriptionId === "string" && rawSubscriptionId.trim()
       ? rawSubscriptionId.trim()
       : null;
+  const dodoReturn = dodoReturnFrom(params.status);
   const userId = await signedInUserId();
   // Kept for the Google Ads conversion below.
   let rows: SubscriptionView[] = [];
   const outcome = await resolveVisitOutcome({
     checkoutId,
     dodoSubscriptionId,
+    dodoReturn,
     userId,
     client: isPolarConfigured() ? (polar as CheckoutClient) : null,
     load: async (id) => {
@@ -172,11 +175,14 @@ export default async function SuccessPage({
   const t = await getAppTranslations("app.success");
   const tTrial = await getAppTranslations("nav.proPreview");
   const locale = await getAppLocale();
-  const here = checkoutId
-    ? `/success?checkout_id=${encodeURIComponent(checkoutId)}`
-    : dodoSubscriptionId
-      ? `/success?subscription_id=${encodeURIComponent(dodoSubscriptionId)}`
-      : "/success";
+  // Back here after signing in, with what the link said.
+  const query = new URLSearchParams();
+  if (checkoutId) query.set("checkout_id", checkoutId);
+  else {
+    if (dodoSubscriptionId) query.set("subscription_id", dodoSubscriptionId);
+    if (dodoReturn) query.set("status", String(params.status));
+  }
+  const here = query.size > 0 ? `/success?${query}` : "/success";
   const own = userId ? ownWorkspaceId(userId) : null;
   // Scan emails are on by default on paid plans (lib/events/types.ts
   // DEFAULT_EMAIL_EVENTS): say so, unless they turned them off. Their own

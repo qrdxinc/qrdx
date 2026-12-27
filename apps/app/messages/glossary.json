@@ -2,6 +2,7 @@
   "$comment": "Read by scripts/i18n-translate.mjs (sent with every request) and by native reviewers. keep: never translated. fixed: the approved translation per locale; a locale without one gets the model's translation, checked in review. register: tone per locale.",
   "keep": [
     "QRdx",
+    "QR Sekai",
     "Playground",
     "Logo QR",
     "Image QR",

@@ -1,0 +1,29 @@
+---
+title: Scheduled scan reports
+description: Email a weekly or monthly PDF and CSV summary of a workspace's scans to members or clients.
+---
+
+Scheduled reports send a scan summary on a timer: last week's numbers on Mondays, or last month's on the 1st (UTC). Each email can include a PDF, a CSV, or both.
+
+## Create a schedule
+
+1. In the workspace, go to **Settings** → **Scheduled reports**.
+2. Pick **Weekly** or **Monthly**.
+3. Tick **PDF**, **CSV**, or both.
+4. Choose workspace members and, if you like, other email addresses (clients who aren't members).
+5. Click **Create report**.
+
+Owners and admins can edit, pause, resume or delete a schedule. Members can see the list.
+
+The PDF and CSV list scans, unique visitors, new codes, form responses, the top codes and the top countries for that period. Bots and link previews aren't counted, the same as [scan analytics](/docs/help/dynamic-codes/scans).
+
+## When they go out
+
+`/api/cron/reports` sends due reports. On Vercel, `apps/app/vercel.json` calls it every day at 08:00 UTC. Weekly reports go out on Mondays; monthly ones on the 1st. A schedule that already went out for that period is skipped.
+
+Self-hosted servers should call the same route from their scheduler with `CRON_SECRET`. See [Self-hosting](/docs/self-hosting#scheduled-jobs).
+
+## Related
+
+- [Scan analytics](/docs/help/dynamic-codes/scans)
+- [Notifications](/docs/notifications)

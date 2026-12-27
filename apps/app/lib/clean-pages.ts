@@ -15,7 +15,6 @@ export const CLEAN_PATHS = [
   "/community",
   "/legal",
   "/mcp",
-  "/qr-scenes",
   "/report-abuse",
   "/scan",
   "/success",
@@ -40,7 +39,8 @@ export const ACCOUNT_PATHS = [
 
 /**
  * The signed-in app: the dashboard, settings, the playground's editor and
- * the admin (/admin).
+ * the admin (/admin), and QR Sekai (/sekai, its embed too) in the
+ * playground's shell.
  * Both themes, dark the default (owner, 4 Dec 2026): the theme provider
  * starts dark here unless the person picked a theme (app/providers.tsx).
  */
@@ -48,6 +48,7 @@ export const APP_PATHS = [
   "/dashboard",
   "/settings",
   "/playground",
+  "/sekai",
   "/admin",
 ] as const;
 

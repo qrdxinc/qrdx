@@ -13,7 +13,9 @@ const RESPONSE_SINKS = new Set([
   "hubspot",
   "klaviyo",
   "mailchimp",
+  "marketo",
   "pipedrive",
+  "salesforce",
   "zoho-crm",
 ]);
 

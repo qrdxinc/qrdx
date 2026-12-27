@@ -9,7 +9,7 @@
     "fix": "ultracite fix",
     "test": "turbo test",
     "typecheck": "turbo typecheck --filter=!@repo/typescript-config",
-    "typecheck:app": "cd apps/app && bun x tsc --noEmit",
+    "typecheck:app": "cd apps/app && NODE_OPTIONS=--max-old-space-size=6144 bun x tsc --noEmit",
     "typegen:app": "node scripts/typegen-app.mjs",
     "ascii:frames": "bun run --filter app ascii:frames",
     "sync:agent-plugin": "node scripts/sync-agent-plugin.mjs",

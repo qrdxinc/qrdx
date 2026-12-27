@@ -55,6 +55,10 @@ final class OperationsTest extends TestCase
             'getHook' => [static fn(Client $c) => $c->hooks->get('cm5hook0zapier0scans00001')],
             'deleteHook' => [static fn(Client $c) => $c->hooks->delete('cm5hook0zapier0scans00001')],
             'getHookSamples' => [static fn(Client $c) => $c->hooks->samples('scan.created')],
+            'getTriggerSamples' => [static fn(Client $c) => $c->hooks->triggerSamples('new_scan')],
+            'subscribeTrigger' => [static fn(Client $c) => $c->hooks->subscribeTrigger('new_scan', 'https://hooks.example.com/qrdx')],
+            'unsubscribeTrigger' => [static fn(Client $c) => $c->hooks->unsubscribeTrigger('new_scan', 'cm5hook0zapier0scans00001')],
+            'runAction' => [static fn(Client $c) => $c->actions->run('create_dynamic_code', ['destinationUrl' => 'https://example.com/menu', 'title' => 'Spring menu'])],
             'getProfile' => [static fn(Client $c) => $c->me()],
             'listThemes' => [static fn(Client $c) => $c->themes->list()],
             'getTheme' => [static fn(Client $c) => $c->themes->get('cm5theme0brand0blue00001')],
@@ -90,7 +94,7 @@ final class OperationsTest extends TestCase
         $covered = array_keys(self::operations());
         sort($covered);
 
-        self::assertCount(32, $documented, 'The document should have 32 operations');
+        self::assertCount(36, $documented, 'The document should have 36 operations');
         self::assertSame($documented, $covered);
     }
 

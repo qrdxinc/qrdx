@@ -1,0 +1,93 @@
+{
+  "name": "qrdx",
+  "label": "QRdx",
+  "description": "Watch QRdx scans, form responses and scan milestones, and create or update dynamic codes.",
+  "version": "1.0.0",
+  "baseUrl": "https://api.qrdx.dev/v1",
+  "connection": {
+    "type": "apiKey",
+    "label": "QRdx API key",
+    "parameters": [
+      {
+        "name": "apiKey",
+        "type": "password",
+        "label": "API key",
+        "required": true,
+        "help": "Create a key in QRdx under Settings → API keys & apps."
+      }
+    ],
+    "headers": {
+      "Authorization": "Bearer {{parameters.apiKey}}"
+    }
+  },
+  "webhooks": [
+    {
+      "name": "new_scan",
+      "label": "New Scan",
+      "type": "web",
+      "attach": {
+        "url": "/hooks/triggers/new_scan",
+        "method": "POST",
+        "body": { "target_url": "{{webhook.url}}" }
+      },
+      "detach": {
+        "url": "/hooks/triggers/new_scan/{{webhook.id}}",
+        "method": "DELETE"
+      },
+      "sample": { "url": "/hooks/triggers/new_scan", "method": "GET" }
+    },
+    {
+      "name": "new_form_response",
+      "label": "New Form Response",
+      "type": "web",
+      "attach": {
+        "url": "/hooks/triggers/new_form_response",
+        "method": "POST",
+        "body": { "target_url": "{{webhook.url}}" }
+      },
+      "detach": {
+        "url": "/hooks/triggers/new_form_response/{{webhook.id}}",
+        "method": "DELETE"
+      },
+      "sample": { "url": "/hooks/triggers/new_form_response", "method": "GET" }
+    },
+    {
+      "name": "scan_milestone",
+      "label": "Scan Milestone",
+      "type": "web",
+      "attach": {
+        "url": "/hooks/triggers/scan_milestone",
+        "method": "POST",
+        "body": { "target_url": "{{webhook.url}}" }
+      },
+      "detach": {
+        "url": "/hooks/triggers/scan_milestone/{{webhook.id}}",
+        "method": "DELETE"
+      },
+      "sample": { "url": "/hooks/triggers/scan_milestone", "method": "GET" }
+    }
+  ],
+  "modules": [
+    {
+      "name": "create_dynamic_code",
+      "label": "Create Dynamic Code",
+      "type": "action",
+      "url": "/actions/create_dynamic_code",
+      "method": "POST"
+    },
+    {
+      "name": "update_dynamic_code",
+      "label": "Update Dynamic Code",
+      "type": "action",
+      "url": "/actions/update_dynamic_code",
+      "method": "POST"
+    },
+    {
+      "name": "generate_qr_image",
+      "label": "Generate QR Image",
+      "type": "action",
+      "url": "/actions/generate_qr_image",
+      "method": "POST"
+    }
+  ]
+}

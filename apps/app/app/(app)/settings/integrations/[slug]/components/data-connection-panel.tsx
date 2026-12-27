@@ -22,6 +22,7 @@ import {
 } from "@/lib/data-connections/client";
 import { formatCount } from "@/lib/format-count";
 import { intlLocale } from "@/lib/i18n/intl-locale";
+import { MarketoKeyForm } from "./marketo-key-form";
 import { ResponseSinkPanel } from "./response-sink-panel";
 import { SegmentPanel } from "./segment-panel";
 import { SourceKeyForm } from "./source-key-form";
@@ -31,8 +32,9 @@ const KEY_PROVIDERS = new Set(["stripe", "calcom", "shopify"]);
 const NO_ACCOUNT = new Set(["youtube", "spotify"]);
 const PREVIEW_PROVIDERS = new Set(["stripe", "calcom", "shopify", "calendly"]);
 
-/** Stripe, Cal.com, Shopify: our own key form instead of the generic one. */
-export const usesDataKeyForm = (slug: string) => KEY_PROVIDERS.has(slug);
+/** Stripe, Cal.com, Shopify, Marketo: our own key form instead of the generic one. */
+export const usesDataKeyForm = (slug: string) =>
+  KEY_PROVIDERS.has(slug) || slug === "marketo";
 /** YouTube, Spotify: smart links that never connect. */
 export const isNoAccountIntegration = (slug: string) => NO_ACCOUNT.has(slug);
 
@@ -286,6 +288,17 @@ export function DataConnectionPanel({
     );
   }
 
+  if (slug === "marketo") {
+    return (
+      <>
+        {(!isConnected || status === "error") && (
+          <MarketoKeyForm name={name} reconnect={isConnected} />
+        )}
+        {active && <ResponseSinkPanel name={name} provider="marketo" />}
+      </>
+    );
+  }
+
   if (!active) return null;
   if (PREVIEW_PROVIDERS.has(slug))
     return <SourcePreview name={name} slug={slug} />;
@@ -297,6 +310,7 @@ export function DataConnectionPanel({
     slug === "klaviyo" ||
     slug === "mailchimp" ||
     slug === "pipedrive" ||
+    slug === "salesforce" ||
     slug === "zoho-crm"
   ) {
     return <ResponseSinkPanel name={name} provider={slug} />;
