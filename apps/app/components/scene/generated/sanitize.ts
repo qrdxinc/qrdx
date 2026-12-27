@@ -4,6 +4,7 @@ import {
   LINE_PATTERN,
   SCENE_SPEC_VERSION,
   type SceneSpec,
+  SPEC_LIGHTS,
   SPEC_LIMITS,
   type SpecPalette,
   sceneSpecSchema,
@@ -275,6 +276,9 @@ export function sanitizeSceneSpecDetailed(
         ? seededPick(plans, options.seed, `plan:${groundId}`)
         : null;
   const plan = planPick && !PLANS[planPick].own ? planPick : null;
+  // The opening light only when it isn't day (left out, it opens in day)
+  const lightingRaw = known(raw.lighting, SPEC_LIGHTS);
+  const lighting = lightingRaw && lightingRaw !== "day" ? lightingRaw : null;
   const dark = sanitizeParts(raw.dark, groundId, "dark");
   const light = sanitizeParts(raw.light, groundId, "light");
   const centreRaw = known(raw.centre, CENTRE_IDS);
@@ -304,6 +308,7 @@ export function sanitizeSceneSpecDetailed(
     surround,
     ...(shape ? { shape } : {}),
     ...(plan ? { plan } : {}),
+    ...(lighting ? { lighting } : {}),
     dark,
     light,
     eye,

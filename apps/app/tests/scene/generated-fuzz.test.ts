@@ -23,9 +23,10 @@ import {
   SCAN_LIGHTS,
   SHORT_LINK,
 } from "@/components/scene/generated/scan-check";
-import type {
-  SceneSpec,
-  SceneSpecModelOutput,
+import {
+  type SceneSpec,
+  type SceneSpecModelOutput,
+  SPEC_LIGHTS,
 } from "@/components/scene/generated/spec";
 import {
   buildFacedScene,
@@ -114,6 +115,8 @@ function randomAnswer(seed: number): SceneSpecModelOutput {
     shape: r() < 0.5 ? one(r, SHAPE_IDS) : null,
     // Any plan or none: the sanitiser drops another ground's, picks an open one
     plan: r() < 0.5 ? one(r, PLAN_IDS) : null,
+    // Any light or none: the sanitiser keeps golden and night
+    lighting: r() < 0.5 ? one(r, SPEC_LIGHTS) : null,
   };
 }
 

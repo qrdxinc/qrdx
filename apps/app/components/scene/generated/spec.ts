@@ -58,6 +58,13 @@ export const SPEC_REFUSALS = [
 ] as const;
 export type SpecRefusal = (typeof SPEC_REFUSALS)[number];
 
+/**
+ * The lights a generated scene can open in (catalog.ts `LIGHT_IDS`, which a
+ * test holds equal; this module stays free of the catalog).
+ */
+export const SPEC_LIGHTS = ["day", "golden", "night"] as const;
+export type SpecLight = (typeof SPEC_LIGHTS)[number];
+
 /** Lower-case #rrggbb. */
 export const HEX_PATTERN = /^#[0-9a-f]{6}$/;
 const hex = z.string().regex(HEX_PATTERN);
@@ -123,6 +130,12 @@ const sceneSpecShape = z.object({
   shape: z.enum(SHAPE_IDS).optional(),
   /** A plan of Generate's own for the ground (a parterre, a park round a lake); left out, the live scene's */
   plan: z.enum(PLAN_IDS).optional(),
+  /**
+   * The light the page opens it in when its link names none (the person can
+   * change it; the scan check holds every light); left out, day, so specs
+   * stored before it open as they did
+   */
+  lighting: z.enum(SPEC_LIGHTS).optional(),
   /** Dark rectangles' parts, each with a weight */
   dark: z.array(weighted).min(1).max(SPEC_LIMITS.parts),
   /** Light rectangles' parts, each with a weight */
@@ -280,6 +293,8 @@ export const sceneSpecModelSchema = z.object({
   shape: z.enum(SHAPE_IDS).nullable(),
   /** Null when the description implies none: the sanitiser picks one by the description */
   plan: z.enum(PLAN_IDS).nullable(),
+  /** Null when the description names no time of day (it opens in day) */
+  lighting: z.enum(SPEC_LIGHTS).nullable(),
   eye: z.enum(EYE_IDS),
   centre: z.enum(CENTRE_IDS).nullable(),
   festive: z.boolean(),
