@@ -61,6 +61,8 @@ export const CHECKOUT_SURFACES = [
   "code_created",
   /** After a Free user publishes a hosted page */
   "page_published",
+  /** The page editor's "Remove footer", which opens the Get Pro dialog */
+  "page_branding",
   /** After a Free user downloads or exports a QR code */
   "post_download",
   // Links that go through /pricing first (?from=<surface>)

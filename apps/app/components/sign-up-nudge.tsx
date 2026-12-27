@@ -18,6 +18,7 @@ import {
   isNudgeCapped,
   isNudgeDismissed,
   markNudgeShown,
+  nudgeRests,
   type SignUpNudge as SignUpNudgeId,
 } from "@/lib/sign-up-nudges";
 
@@ -57,7 +58,7 @@ export function useSignUpNudge(id: SignUpNudgeId, wanted: boolean) {
 
 /**
  * One quiet line offering a free account: the text, a small button that
- * opens the sign-in dialog, and a way to wave it off for good. Monochrome,
+ * opens the sign-in dialog, and a way to wave it off (for good, or for a week where it rests). Monochrome,
  * never in the way of what the visitor came to do. Render it only while
  * `useSignUpNudge(id, …).shown`.
  */
@@ -83,6 +84,7 @@ export function SignUpNudge({
   className?: string;
 }) {
   const t = useTranslations("auth.nudge");
+  const dismiss = t(nudgeRests(id) ? "notNow" : "dismiss");
   const pathname = usePathname();
   const surface = authPromptSurface(pathname);
 
@@ -118,14 +120,14 @@ export function SignUpNudge({
           {cta}
         </Button>
         <Button
-          aria-label={t("dismiss")}
+          aria-label={dismiss}
           className="text-muted-foreground hover:text-foreground size-7"
           onClick={() => {
             trackAuthPromptDismissed({ reason, surface }, "nudge");
             onDismiss();
           }}
           size="icon"
-          title={t("dismiss")}
+          title={dismiss}
           type="button"
           variant="ghost"
         >

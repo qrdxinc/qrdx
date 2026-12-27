@@ -63,3 +63,11 @@ test.each([
   );
   expect(source).toContain("useProFeatureGate()");
 });
+
+test("the page editor's Remove footer uses it, as page_branding", () => {
+  const source = readFileSync(
+    join(process.cwd(), "components/landing/editor/branding-section.tsx"),
+    "utf8",
+  );
+  expect(source).toContain('openGate("pro", { surface: "page_branding" })');
+});

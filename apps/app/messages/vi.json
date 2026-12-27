@@ -11922,7 +11922,8 @@
       "invite": "Bạn đến từ lời mời của một người bạn. Đăng ký ngay và bạn sẽ nhận thêm {count, number} mã QR động khi tạo mã đầu tiên."
     },
     "nudge": {
-      "dismiss": "Không hiện lại nữa"
+      "dismiss": "Không hiện lại nữa",
+      "notNow": "Để sau"
     },
     "ssoSignIn": {
       "signInWithSso": "Đăng nhập bằng SSO",

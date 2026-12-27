@@ -11922,7 +11922,8 @@
       "invite": "你是通过好友的邀请来到这里的。现在注册，创建第一个动态二维码后，即可额外获得 {count, number} 个动态二维码。"
     },
     "nudge": {
-      "dismiss": "不再显示此提示"
+      "dismiss": "不再显示此提示",
+      "notNow": "暂不"
     },
     "ssoSignIn": {
       "signInWithSso": "使用 SSO 登录",
