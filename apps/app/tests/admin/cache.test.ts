@@ -1,6 +1,7 @@
 // The admin memo keeps a promise per key so concurrent loads share one call.
 // Failures are kept too (a dead service isn't hammered), but a long cache
-// (/admin/growth keeps npm and Search Console for 6 hours) can keep them for
+// (the console's growth page keeps npm and Search Console for 6 hours) can
+// keep them for
 // a shorter time, so a passing outage doesn't stick for hours.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cached } from "@/app/(app)/admin/_lib/cache";

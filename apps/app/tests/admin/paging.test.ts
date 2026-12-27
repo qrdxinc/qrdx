@@ -149,12 +149,12 @@ describe("Pager", () => {
 
   it("pages its own param and leaves the other lists where they are", () => {
     const html = render({
-      basePath: "/admin/affiliates",
+      basePath: "/admin/health",
       page: 1,
       pageParam: "rejected",
       total: 30,
       params: { page: "2", rejected: "1", applications: undefined },
     });
-    expect(hrefs(html)).toEqual(["/admin/affiliates?page=2&rejected=2"]);
+    expect(hrefs(html)).toEqual(["/admin/health?page=2&rejected=2"]);
   });
 });

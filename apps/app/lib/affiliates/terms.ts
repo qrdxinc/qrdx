@@ -38,7 +38,7 @@ export const AFFILIATE_PAYOUT_CURRENCY = "usd";
 /**
  * The smallest payout, in US cents, for everything payable together:
  * commissions in other currencies count at their US-dollar value on the
- * payout date (lib/affiliates/exchange-rates.ts).
+ * payout date.
  */
 export const AFFILIATE_MIN_PAYOUT_USD = 2500;
 

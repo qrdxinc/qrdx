@@ -236,11 +236,9 @@ function Crumb({ links }: { links: AdminNavLink[] }) {
   const page =
     pathname === "/admin/search"
       ? { label: "Search", href: "/admin/search" }
-      : pathname === "/admin/confirm"
-        ? { label: "Confirm it's you", href: "/admin/confirm" }
-        : links.find(
-            (item) => item.href !== "/admin" && isActive(pathname, item),
-          );
+      : links.find(
+          (item) => item.href !== "/admin" && isActive(pathname, item),
+        );
   return (
     <nav aria-label="Breadcrumb" className="qa-crumb">
       <ol>
@@ -273,14 +271,11 @@ function Crumb({ links }: { links: AdminNavLink[] }) {
 }
 
 export function AdminFrame({
-  consoleEnabled,
   adminConsoleUrl,
   counts,
   search,
   children,
 }: {
-  /** The back-office console is proxied here (CONSOLE_ORIGIN). */
-  consoleEnabled: boolean;
   /** The console at its own address (ADMIN_CONSOLE_URL). */
   adminConsoleUrl?: string;
   /** What waits on each queue, streamed after the frame (_lib/attention.ts). */
@@ -289,7 +284,7 @@ export function AdminFrame({
   search: ReactNode;
   children: ReactNode;
 }) {
-  const links = adminNavLinks(consoleEnabled, adminConsoleUrl);
+  const links = adminNavLinks(adminConsoleUrl);
   const rail = useNarrow();
   useDarkDefault();
 

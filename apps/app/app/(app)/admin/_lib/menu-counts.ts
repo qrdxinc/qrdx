@@ -14,8 +14,6 @@ export interface Waiting {
   failedDeliveries7d: number;
   overdueDeliveries: number;
   integrationErrors: number;
-  /** Null until the affiliate tables exist. */
-  affiliates: { applications: number; withPayableBalance: number } | null;
 }
 
 const counted = (n: number, one: string, many: string) =>
@@ -33,18 +31,6 @@ export function menuCountsOf(waiting: Waiting): Record<string, MenuCount> {
     };
   };
   add("/admin/abuse", [[waiting.openReports, "open report", "open reports"]]);
-  add("/admin/affiliates", [
-    [
-      waiting.affiliates?.applications ?? 0,
-      "application waiting",
-      "applications waiting",
-    ],
-    [
-      waiting.affiliates?.withPayableBalance ?? 0,
-      "affiliate to pay",
-      "affiliates to pay",
-    ],
-  ]);
   add("/admin/integrations", [
     [waiting.integrationErrors, "broken integration", "broken integrations"],
   ]);

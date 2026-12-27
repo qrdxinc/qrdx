@@ -14,7 +14,7 @@ import {
   CONSOLE_ONLY_SECTIONS,
 } from "@repo/next-config/console-zone";
 import { describe, expect, it } from "vitest";
-import { adminNavLinks } from "@/app/(app)/admin/_lib/nav";
+import { ADMIN_NAV_ITEMS, adminNavLinks } from "@/app/(app)/admin/_lib/nav";
 import {
   ADMIN_CONSOLE_CLIENT_ID,
   adminConsoleClient,
@@ -33,11 +33,10 @@ const CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM";
 const ADMIN_DIR = path.resolve(import.meta.dirname, "../../app/(app)/admin");
 
 describe("ADMIN_CONSOLE_SECTIONS", () => {
-  it("is every section of this app's admin, once, except the old confirm page, and the console's own", () => {
+  it("is every section of this app's admin, once, and the console's own", () => {
     const folders = readdirSync(ADMIN_DIR, { withFileTypes: true })
       .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
       .map((entry) => entry.name)
-      .filter((name) => name !== "confirm")
       .sort();
     expect([...ADMIN_CONSOLE_SECTIONS].sort()).toEqual(
       [...folders, ...CONSOLE_ONLY_SECTIONS].sort(),
@@ -51,7 +50,7 @@ describe("ADMIN_CONSOLE_SECTIONS", () => {
   });
 
   it("covers every entry of the admin menu", () => {
-    for (const { href } of adminNavLinks(false)) {
+    for (const { href } of ADMIN_NAV_ITEMS) {
       expect(adminConsoleHref(href, URL_), href).not.toBeNull();
     }
   });
@@ -59,10 +58,8 @@ describe("ADMIN_CONSOLE_SECTIONS", () => {
   it("lists the console's own sections in the menu only at the console's address", () => {
     const email = (links: { href: string; crossZone: boolean }[]) =>
       links.find((link) => link.href.endsWith("/email"));
-    expect(email(adminNavLinks(false))).toBeUndefined();
-    // The proxied console (CONSOLE_ORIGIN) serves its five sections only.
-    expect(email(adminNavLinks(true))).toBeUndefined();
-    expect(email(adminNavLinks(false, URL_))).toMatchObject({
+    expect(email(adminNavLinks())).toBeUndefined();
+    expect(email(adminNavLinks(URL_))).toMatchObject({
       href: `${URL_}/email`,
       crossZone: true,
     });
@@ -75,12 +72,12 @@ describe("adminConsoleRedirects", () => {
     expect(adminConsoleRedirects("", { hosts: HOSTS })).toEqual([]);
   });
 
-  it("sends all of /admin to the console, each section to its lower-case path, for now temporarily", () => {
+  it("sends all of /admin to the console, each section to its lower-case path, permanently", () => {
     const has = [{ type: "host", value: HOSTS }];
     const rule = (source: string, destination: string) => ({
       source,
       destination,
-      permanent: false,
+      permanent: true,
       has,
     });
     expect(adminConsoleRedirects(`${URL_}/`, { hosts: HOSTS })).toEqual([
@@ -92,6 +89,8 @@ describe("adminConsoleRedirects", () => {
         "subscriptions",
         "ai-usage",
         "affiliates",
+        "email",
+        "blog-comments",
         "users",
         "themes",
         "community",
@@ -101,8 +100,6 @@ describe("adminConsoleRedirects", () => {
         "audit-log",
         "health",
         "search",
-        "email",
-        "blog-comments",
       ].flatMap((section) => [
         rule(`/admin/${section}`, `${URL_}/${section}`),
         rule(`/admin/${section}/:path+`, `${URL_}/${section}/:path+`),
@@ -127,7 +124,7 @@ describe("adminConsoleRedirects", () => {
   });
 });
 
-describe("adminConsoleAddress (what the redirects, the menu and /admin/confirm read)", () => {
+describe("adminConsoleAddress (what the redirects, the menu and /oauth/confirm read)", () => {
   it("is the console's origin only with a client secret of 32 characters or more", () => {
     expect(
       adminConsoleAddress({ adminConsoleUrl: `${URL_}/`, secret: KEY }),
@@ -148,7 +145,7 @@ describe("adminConsoleAddress (what the redirects, the menu and /admin/confirm r
 
   it("leaves the menu as before without a usable secret", () => {
     const address = adminConsoleAddress({ adminConsoleUrl: URL_, secret: "k" });
-    expect(adminNavLinks(false, address)).toEqual(adminNavLinks(false));
+    expect(adminNavLinks(address)).toEqual(adminNavLinks());
   });
 });
 
@@ -314,7 +311,7 @@ describe("adminConsoleCancelUrl (/oauth/confirm's Go back)", () => {
 
 describe("the admin menu with the console at its own address", () => {
   it("links every entry there as a new page", () => {
-    const links = adminNavLinks(false, URL_);
+    const links = adminNavLinks(URL_);
     expect(links.every((link) => link.crossZone)).toBe(true);
     expect(links.map((link) => link.href)).toEqual([
       `${URL_}/`,
@@ -337,8 +334,8 @@ describe("the admin menu with the console at its own address", () => {
   });
 
   it("is the menu as before without it", () => {
-    expect(adminNavLinks(false)).toEqual(adminNavLinks(false, undefined));
-    expect(adminNavLinks(false).some((link) => link.crossZone)).toBe(false);
+    expect(adminNavLinks()).toEqual(adminNavLinks(""));
+    expect(adminNavLinks().some((link) => link.crossZone)).toBe(false);
   });
 });
 

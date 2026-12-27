@@ -19,10 +19,6 @@ import {
   SITE_LOCALES,
   SITE_TRANSLATED_PATHS,
 } from "@repo/i18n/paths";
-import {
-  CONSOLE_ASSET_PREFIX,
-  CONSOLE_KEY_HEADER,
-} from "@repo/next-config/console-zone";
 import { CORE_PATHS, corePathSamples } from "@repo/next-config/core-paths";
 import { prerenderedPagesSource } from "@repo/next-config/csp";
 import {
@@ -67,8 +63,6 @@ import { WORKSPACE_HEADER } from "@/lib/workspace-paths";
 
 const ORIGIN = "https://qrdx-site.vercel.app";
 const KEY = "test-site-key-0123456789abcdef0123456789abcdef";
-const CONSOLE_ORIGIN = "https://qrdx-console.vercel.app";
-const CONSOLE_KEY = "test-console-key-0123456789abcdef0123456789abcdef";
 const DOCS = "https://docs.qrdx.dev";
 const HOSTS = "(?:qrdx\\.dev|localhost)";
 
@@ -908,9 +902,7 @@ describe("the groups and this app's own paths", () => {
       }
     }
     expect(SITE_ASSET_PREFIX).toMatch(/^\/[a-z-]+$/);
-    // Its own header, never the console's: each zone gets only its own key.
     expect(SITE_KEY_HEADER).toBe("x-qrdx-site-key");
-    expect(SITE_KEY_HEADER).not.toBe(CONSOLE_KEY_HEADER);
   });
 
   it("takes over none of this app's own paths", () => {
@@ -985,8 +977,6 @@ describe("next.config.ts", () => {
       "SITE_ORIGIN",
       "SITE_ZONE_KEY",
       "SITE_ZONE_GROUPS",
-      "CONSOLE_ORIGIN",
-      "CONSOLE_ZONE_KEY",
       "DOCS_ZONE_URL",
     ]) {
       delete process.env[name];
@@ -1040,8 +1030,6 @@ describe("next.config.ts", () => {
       SITE_ORIGIN: ORIGIN,
       SITE_ZONE_KEY: KEY,
       SITE_ZONE_GROUPS: "blog",
-      CONSOLE_ORIGIN: CONSOLE_ORIGIN,
-      CONSOLE_ZONE_KEY: CONSOLE_KEY,
       DOCS_ZONE_URL: DOCS,
     });
     expect(warn).not.toHaveBeenCalled();
@@ -1118,7 +1106,6 @@ describe("next.config.ts", () => {
     "/templates/url/menu",
     "/es/blog",
     "/admin/growth",
-    "/console-static/x.js",
     "/api/auth/get-session",
     "/q/x",
     "/p/x",
@@ -2109,32 +2096,26 @@ describe("next.config.ts", () => {
     );
   });
 
-  it("puts them right after the console's when every zone is on", async () => {
+  it("puts them right after the docs' when both zones are on", async () => {
     const rules = await beforeFiles(all);
     const docsCount = docsZoneRewrites(DOCS, { markdown: { has: [] } }).length;
     const zoneOf = (rule: Rule) => {
       const { origin } = new URL(rule.destination, "https://qrdx.dev");
       if (origin === DOCS) return "docs";
-      if (origin === CONSOLE_ORIGIN) return "console";
       return origin === ORIGIN ? "site" : "app";
     };
     const zones = rules.map(zoneOf).filter((zone) => zone !== "app");
     expect(zones).toEqual([
       ...Array(docsCount).fill("docs"),
-      "console",
-      "console",
       "site",
       "site",
       "site",
     ]);
     // The zones' rules, nothing else.
-    expect(rules.length - (await beforeFiles(off)).length).toBe(docsCount + 5);
+    expect(rules.length - (await beforeFiles(off)).length).toBe(docsCount + 3);
     expect(await siteTarget(all, "https://qrdx.dev/blog/x")).toBe(
       `${ORIGIN}/blog/x`,
     );
-    expect(
-      getRewrittenUrl(await resolve(all, "https://qrdx.dev/admin/growth")),
-    ).toBe(`${CONSOLE_ORIGIN}/admin/growth`);
     expect(
       getRewrittenUrl(await resolve(all, "https://qrdx.dev/docs/developers")),
     ).toBe(`${DOCS}/docs/developers`);
@@ -2334,10 +2315,7 @@ describe("next.config.ts", () => {
       prerenderedPagesSource([SITE_ASSET_PREFIX.slice(1)]),
     );
     expect(await pageRule(all)).toBe(
-      prerenderedPagesSource([
-        CONSOLE_ASSET_PREFIX.slice(1),
-        SITE_ASSET_PREFIX.slice(1),
-      ]),
+      prerenderedPagesSource([SITE_ASSET_PREFIX.slice(1)]),
     );
     const policy = async (nextConfig: NextConfig, pathname: string) =>
       (await resolve(nextConfig, `https://qrdx.dev${pathname}`)).headers.get(
@@ -2367,13 +2345,7 @@ describe("proxy.ts", () => {
   async function loadProxy(
     values: Record<string, string | undefined>,
   ): Promise<(request: NextRequest) => Promise<Response>> {
-    for (const name of [
-      "SITE_ORIGIN",
-      "SITE_ZONE_KEY",
-      "SITE_ZONE_GROUPS",
-      "CONSOLE_ORIGIN",
-      "CONSOLE_ZONE_KEY",
-    ]) {
+    for (const name of ["SITE_ORIGIN", "SITE_ZONE_KEY", "SITE_ZONE_GROUPS"]) {
       delete process.env[name];
     }
     for (const [name, value] of Object.entries(values)) {
@@ -2388,7 +2360,7 @@ describe("proxy.ts", () => {
   let on: (request: NextRequest) => Promise<Response>;
   let onWithoutKey: (request: NextRequest) => Promise<Response>;
   let off: (request: NextRequest) => Promise<Response>;
-  let both: (request: NextRequest) => Promise<Response>;
+  let onlyBlog: (request: NextRequest) => Promise<Response>;
   let home: (request: NextRequest) => Promise<Response>;
   /** Every group named, the opt-in generators-i18n included. */
   let every: (request: NextRequest) => Promise<Response>;
@@ -2406,12 +2378,10 @@ describe("proxy.ts", () => {
       SITE_ZONE_KEY: KEY,
       SITE_ZONE_GROUPS: "home",
     });
-    both = await loadProxy({
+    onlyBlog = await loadProxy({
       SITE_ORIGIN: ORIGIN,
       SITE_ZONE_KEY: KEY,
       SITE_ZONE_GROUPS: "blog",
-      CONSOLE_ORIGIN: CONSOLE_ORIGIN,
-      CONSOLE_ZONE_KEY: CONSOLE_KEY,
     });
     on = await loadProxy({ SITE_ORIGIN: ORIGIN, SITE_ZONE_KEY: KEY });
   });
@@ -2591,7 +2561,7 @@ describe("proxy.ts", () => {
     for (const [proxy, mode] of [
       [on, "on"],
       [off, "off"],
-      [both, "both"],
+      [onlyBlog, "onlyBlog"],
     ] as const) {
       for (const pathname of [
         "/blog",
@@ -2627,45 +2597,10 @@ describe("proxy.ts", () => {
       [on, "https://qrdx.dev/admin/users/u1"],
       [on, "https://qrdx.dev/oauth/consent"],
       [off, "https://qrdx.dev/blog"],
-      [both, "https://qrdx.dev/admin/growth"],
-      [both, "https://qrdx.dev/console-static/x.js"],
     ] as const) {
       const response = await proxy(request(url));
       expect(forwarded(response)(SITE_KEY_HEADER), url).toBeUndefined();
     }
-  });
-
-  it("never sends the console's key header to the site", async () => {
-    for (const pathname of ["/blog", "/blog/some-post", "/site-static/x.js"]) {
-      const response = await both(
-        request(`https://qrdx.dev${pathname}`, {
-          [CONSOLE_KEY_HEADER]: "forged",
-        }),
-      );
-      const sent = forwarded(response);
-      expect(sent(SITE_KEY_HEADER), pathname).toBe(KEY);
-      expect(sent(CONSOLE_KEY_HEADER), pathname).toBeUndefined();
-    }
-  });
-
-  it("never sends the site's key header to the console", async () => {
-    for (const pathname of ["/admin/growth", "/console-static/x.js"]) {
-      const response = await both(
-        request(`https://qrdx.dev${pathname}`, {
-          [SITE_KEY_HEADER]: "forged",
-        }),
-      );
-      const sent = forwarded(response);
-      expect(sent(CONSOLE_KEY_HEADER), pathname).toBe(CONSOLE_KEY);
-      expect(sent(SITE_KEY_HEADER), pathname).toBeUndefined();
-    }
-  });
-
-  it("tells the zones apart when both are on: each gets its own key", async () => {
-    const site = await both(request("https://qrdx.dev/blog/some-post"));
-    expect(forwarded(site)(SITE_KEY_HEADER)).toBe(KEY);
-    const console = await both(request("https://qrdx.dev/console-static/x.js"));
-    expect(forwarded(console)(CONSOLE_KEY_HEADER)).toBe(CONSOLE_KEY);
   });
 
   it.each([
@@ -2698,7 +2633,7 @@ describe("proxy.ts", () => {
 
   it("never looks up a session for the site's pages or assets", async () => {
     session.lookups = 0;
-    for (const proxy of [on, off, both]) {
+    for (const proxy of [on, off, onlyBlog]) {
       for (const path of ["/blog", "/blog/some-post", "/site-static/x.js"]) {
         expect((await proxy(request(`https://qrdx.dev${path}`))).status).toBe(
           200,
@@ -2730,7 +2665,7 @@ describe("proxy.ts", () => {
 
     it("never sends a signed-in visitor on / to the dashboard, whichever groups are on", async () => {
       session.signedIn = true;
-      for (const proxy of [home, on, both, off]) {
+      for (const proxy of [home, on, onlyBlog, off]) {
         const response = await proxy(
           request("https://qrdx.dev/", { cookie: SESSION }),
         );
@@ -2783,7 +2718,7 @@ describe("proxy.ts", () => {
 
     it("leaves / and /home to this app while the group is off", async () => {
       for (const pathname of ["/", "/home"]) {
-        const response = await both(request(`https://qrdx.dev${pathname}`));
+        const response = await onlyBlog(request(`https://qrdx.dev${pathname}`));
         expect(response.status, pathname).toBe(200);
         expect(forwarded(response)(SITE_KEY_HEADER), pathname).toBe(undefined);
       }
@@ -2821,7 +2756,7 @@ describe("proxy.ts", () => {
       ["/HOME", "/home"],
       ["/Home?ref=x", "/home?ref=x"],
     ])("sends %s to %s with a 308, in every mode", async (path, target) => {
-      for (const proxy of [home, on, both, off]) {
+      for (const proxy of [home, on, onlyBlog, off]) {
         const response = await proxy(request(`https://qrdx.dev${path}`));
         expect(response.status).toBe(308);
         expect(response.headers.get("location")).toBe(

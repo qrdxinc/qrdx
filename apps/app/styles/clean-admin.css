@@ -159,22 +159,6 @@
   gap: 40px;
 }
 
-/* A notice (the program is off, the tables aren't there yet): a hairline box, its start edge in the status colour. */
-.qad-notice {
-  padding: 14px 16px;
-  border: 1px solid var(--hc-line);
-  border-inline-start: 2px solid var(--hc-line2);
-  font: 400 14px / 21px var(--hc-sans);
-  color: var(--hc-mute);
-}
-.qad-notice[data-tone="warn"] {
-  border-inline-start-color: var(--hc-warn, #d97706);
-}
-.qad-notice code {
-  font: 400 12.5px / 1 var(--hc-mono);
-  color: var(--hc-ink);
-}
-
 /* A part's quiet line when there's nothing, or when it failed. */
 .qad-quiet {
   padding-block: 6px;
@@ -412,11 +396,6 @@ a.qad-chip:focus-visible {
   .qad-table [data-slot="table-body"] [data-slot="table-row"]:hover {
     background: var(--qa-hov);
   }
-}
-
-/* Growth's week tables: a long head wraps rather than push the numbers out of the frame. */
-.qad-weeks [data-slot="table-head"] {
-  white-space: normal;
 }
 
 /* A head that sorts: its label and an arrow; the column it sorts by in ink. */
@@ -878,12 +857,4 @@ a.qad-chip:focus-visible {
 }
 .qad .qad-sub-h:first-child {
   margin-top: 0;
-}
-
-/* Section bars: the growth page's jump row. */
-.qad-jump {
-  display: flex;
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
 }

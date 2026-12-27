@@ -30,9 +30,7 @@ import {
 } from "@/lib/affiliates/commissions";
 import {
   exportAffiliateData,
-  listAffiliatesForAdmin,
   loadAffiliateDashboard,
-  loadAffiliateForAdmin,
   recordReferralClick,
 } from "@/lib/affiliates/program";
 import { fakeDb } from "../support/fake-db";
@@ -89,12 +87,8 @@ describe("with no affiliate tables", () => {
     ).resolves.toEqual({ status: "skipped", reason: "missing_tables" });
   });
 
-  it("Settings → Affiliate program and the admin pages get 'not ready'", async () => {
+  it("Settings → Affiliate program gets 'not ready'", async () => {
     await expect(loadAffiliateDashboard(CUSTOMER.id)).resolves.toEqual({
-      ready: false,
-    });
-    await expect(listAffiliatesForAdmin()).resolves.toEqual({ ready: false });
-    await expect(loadAffiliateForAdmin("aff_1")).resolves.toEqual({
       ready: false,
     });
   });
