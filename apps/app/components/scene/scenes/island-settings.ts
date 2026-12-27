@@ -282,14 +282,15 @@ export interface Counter {
   wall: number;
 }
 
-/** The round wooden board under a dish, its edge rounded over, its handle to the right. */
-function woodBoard(
+/** The round wooden board under a dish, its edge rounded over, its handle to the right (`handle: false`, none). */
+export function woodBoard(
   k: Kit,
   { solid }: ViewFrame,
   board: number,
   counter: number,
   rb: number,
   u: number,
+  handle = true,
 ) {
   const { p } = k;
   k.solid.prism(
@@ -313,6 +314,7 @@ function woodBoard(
     p("woodBoard"),
     k.pmix(p("woodBoardSide"), p("woodBoard"), 0.5),
   );
+  if (!handle) return;
   solid.box(
     rb - 2 * u,
     counter,
@@ -354,6 +356,7 @@ export function counterSetting(
     flour: withFlour = true,
     lift,
     radius,
+    shelves: withShelves = true,
     wall: wallKind = "tiles",
   }: {
     /**
@@ -366,6 +369,8 @@ export function counterSetting(
     /** How far the dish's foot stands over the counter (the board's 2 u when left out) */
     lift?: number;
     radius: number;
+    /** The two shelves of jars high on the wall (Generate's rooms leave them off) */
+    shelves?: boolean;
     /**
      * The wall behind: `"tiles"` in a running bond (a kitchen), `"plaster"`
      * painted, its colour drifting a little (a stall's back wall), or
@@ -559,12 +564,14 @@ export function counterSetting(
     p("shelfJarIn", { pick: 2 }),
     p("shelfJarIn", { pick: 3 }),
   ];
-  for (const [x0, x1, y] of [
-    [-150 * u, -60 * u, counter + 36 * u],
-    [70 * u, 160 * u, counter + 40 * u],
-    [-120 * u, -20 * u, counter + 64 * u],
-    [20 * u, 120 * u, counter + 66 * u],
-  ] as const) {
+  for (const [x0, x1, y] of withShelves
+    ? ([
+        [-150 * u, -60 * u, counter + 36 * u],
+        [70 * u, 160 * u, counter + 40 * u],
+        [-120 * u, -20 * u, counter + 64 * u],
+        [20 * u, 120 * u, counter + 66 * u],
+      ] as const)
+    : []) {
     solid.box(x0, y - 1.6 * u, -wall, x1, y, -wall + 11 * u, {
       top: p("shelf"),
       side: p("shelfSide"),

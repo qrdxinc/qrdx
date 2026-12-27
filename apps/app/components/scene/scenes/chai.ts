@@ -1700,6 +1700,7 @@ export const chai: SceneDefinition = {
 // here changes how this scene is drawn.
 export {
   aniseHeaps,
+  bedOf,
   biscuitStacks,
   cinnamonBundle,
   cloveLine,

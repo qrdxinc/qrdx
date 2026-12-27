@@ -49,11 +49,16 @@ export interface GroundVocab {
   /** The live scene it is */
   scene: string;
   kind: WorldKind;
+  /** Where it stands with its own surroundings (its `surround`'s setting) */
   setting: WorldSetting;
+  /** What stands round it in its live scene: the surroundings a spec without `surround` gets */
+  surround: SurroundId;
   /** What a person would call it (the model reads it) */
   label: string;
   /** The live scene's three palettes, by their names in its theme */
   looks: readonly [string, string, string];
+  /** Looks of Generate's own on this ground, past the live scene's three (LOOKS) */
+  extraLooks?: readonly string[];
   /** The eye it draws with a landmark when the spec names none it can take */
   eye: EyeId;
   /** The eye it draws without a landmark when the spec names none it can take */
@@ -70,6 +75,7 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     scene: "pizza",
     kind: "food",
     setting: "counter",
+    surround: "kitchen",
     label: "a pizza on a board in a kitchen",
     looks: ["tomato", "basil", "truffle"],
     eye: "pepperoni-heap",
@@ -81,6 +87,7 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     scene: "cake",
     kind: "food",
     setting: "counter",
+    surround: "party-room",
     label: "a frosted cake on a stand at a party table",
     looks: ["chocolate", "berry", "pistachio"],
     eye: "berry-heap",
@@ -92,6 +99,7 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     scene: "chai",
     kind: "food",
     setting: "counter",
+    surround: "tea-stall",
     label: "an enamel tray of chai things at a tea stall",
     looks: ["masala", "elaichi", "kulhad"],
     eye: "tea-tray",
@@ -103,8 +111,10 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     scene: "diwali",
     kind: "place",
     setting: "town",
+    surround: "old-town",
     label: "a paved town square, an old town all round it at dusk",
     looks: ["kumkum", "peacock", "marigold"],
+    extraLooks: ["holi", "winter"],
     eye: "haveli-court",
     eyeAlone: "haveli-court",
     festive: true,
@@ -114,6 +124,7 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     scene: "flowers",
     kind: "place",
     setting: "land",
+    surround: "walled-country",
     label: "a walled flower garden in open country",
     looks: ["rose", "lilac", "sunset"],
     eye: "yew-room",
@@ -125,6 +136,7 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     scene: "village",
     kind: "place",
     setting: "valley",
+    surround: "valley",
     label: "a hill village on terraces in a green valley",
     looks: ["mixed", "terracotta", "slate"],
     eye: "stone-yard",
@@ -136,6 +148,7 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     scene: "lighthouse",
     kind: "place",
     setting: "sea",
+    surround: "open-sea",
     label: "a granite headland with a few cottages, in the open sea",
     looks: ["classic", "teal", "sunset"],
     eye: "granite-yard",
@@ -147,6 +160,7 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     scene: "bengaluru",
     kind: "place",
     setting: "city",
+    surround: "city-blocks",
     label: "a city park with the city's blocks round it",
     looks: ["raintree", "gulmohar", "jacaranda"],
     eye: "hedge-pond",
@@ -158,6 +172,7 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     scene: "rocket",
     kind: "place",
     setting: "coast",
+    surround: "launch-coast",
     label: "a launch site of pads and hangars on a coast",
     looks: ["night", "mars", "nebula"],
     eye: "blast-pit",
@@ -167,10 +182,181 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
   },
 };
 
+/** A ground's looks: the live scene's three, then Generate's own (LOOKS). */
+export function looksOf(ground: GroundId): readonly string[] {
+  const g = GROUNDS[ground];
+  return [...g.looks, ...(g.extraLooks ?? [])];
+}
+
+/**
+ * The swatches of Generate's own looks (`extraLooks`), for the page as the
+ * live looks' are (swatches.ts): a dark top, the light floor, an accent.
+ */
+export const LOOK_SWATCHES: Partial<
+  Record<GroundId, Record<string, readonly [string, string, string]>>
+> = {
+  square: {
+    holi: ["#3a163a", "#fae2dc", "#e83a8a"],
+    winter: ["#1e2634", "#f2eee4", "#d83a3a"],
+  },
+};
+
 /** Every ground's looks, as one list (the model picks one for each palette). */
-export const LOOK_IDS = [
-  ...new Set(GROUND_IDS.flatMap((g) => GROUNDS[g].looks)),
-] as [string, ...string[]];
+export const LOOK_IDS = [...new Set(GROUND_IDS.flatMap((g) => looksOf(g)))] as [
+  string,
+  ...string[],
+];
+
+// ---------------------------------------------------------------- surroundings
+
+/**
+ * What stands round the code, past its rim: a live scene's own (a pizza's
+ * kitchen, a cake's party room, the old town round a square, the open sea
+ * round a headland) or one Generate builds from the live scenes' pieces.
+ * Each is drawn in its own `home` ground's colours (world-parts.ts), and
+ * brings its `setting`: the sky, light and haze the stage draws, and how
+ * the camera frames it. A ground stands only in surroundings that list it.
+ */
+export const SURROUND_IDS = [
+  "kitchen",
+  "party-room",
+  "tea-stall",
+  "old-town",
+  "walled-country",
+  "valley",
+  "open-sea",
+  "city-blocks",
+  "launch-coast",
+  "picnic",
+  "wedding-table",
+] as const;
+export type SurroundId = (typeof SURROUND_IDS)[number];
+
+export interface SurroundVocab {
+  id: SurroundId;
+  kind: WorldKind;
+  /** The sky, light and haze it brings */
+  setting: WorldSetting;
+  /** The ground whose colours it paints with */
+  home: GroundId;
+  /** The grounds it may stand round: its home's first */
+  grounds: readonly GroundId[];
+  /** What it is, for the model */
+  label: string;
+  /** Can be dressed for a festival (garlands, strings of lights, fireworks) */
+  festive?: boolean;
+}
+
+export const SURROUNDS: Record<SurroundId, SurroundVocab> = {
+  kitchen: {
+    id: "kitchen",
+    kind: "food",
+    setting: "counter",
+    home: "dish",
+    grounds: ["dish", "cake", "tray"],
+    label:
+      "a kitchen counter by a wood oven: tomatoes, cheese, basil, dough and flour",
+  },
+  "party-room": {
+    id: "party-room",
+    kind: "food",
+    setting: "counter",
+    home: "cake",
+    grounds: ["cake", "dish", "tray"],
+    label:
+      "a birthday party table: gift boxes, balloons, party hats, bunting and lemonade",
+  },
+  "tea-stall": {
+    id: "tea-stall",
+    kind: "food",
+    setting: "counter",
+    home: "tray",
+    grounds: ["tray", "cake", "dish"],
+    label:
+      "a roadside tea stall: a kettle on a stove, glass jars, kulhads, an awning and the street",
+  },
+  "old-town": {
+    id: "old-town",
+    kind: "place",
+    setting: "town",
+    home: "square",
+    grounds: ["square", "garden", "park"],
+    festive: true,
+    label: "an old town of limewashed houses on a hill all round, at dusk",
+  },
+  "walled-country": {
+    id: "walled-country",
+    kind: "place",
+    setting: "land",
+    home: "garden",
+    grounds: ["garden", "terraces"],
+    label: "a garden wall with climbers, an orchard and a pond in open country",
+  },
+  valley: {
+    id: "valley",
+    kind: "place",
+    setting: "valley",
+    home: "terraces",
+    grounds: ["terraces", "garden", "park", "square"],
+    label: "a green valley with a river and mountains behind",
+  },
+  "open-sea": {
+    id: "open-sea",
+    kind: "place",
+    setting: "sea",
+    home: "headland",
+    grounds: ["headland", "terraces", "garden", "park", "square"],
+    label: "the open sea round a rocky shore, the coast in the distance",
+  },
+  "city-blocks": {
+    id: "city-blocks",
+    kind: "place",
+    setting: "city",
+    home: "park",
+    grounds: ["park", "garden", "square"],
+    label: "a city's roads, blocks and towers all round",
+  },
+  "launch-coast": {
+    id: "launch-coast",
+    kind: "place",
+    setting: "coast",
+    home: "site",
+    grounds: ["site"],
+    label: "a launch site's tanks, towers and roads on a flat coast",
+  },
+  picnic: {
+    id: "picnic",
+    kind: "food",
+    setting: "valley",
+    home: "cake",
+    grounds: ["cake", "dish", "tray"],
+    label:
+      "a picnic on a lawn: a gingham blanket, strawberries, lemonade, a wicker basket, trees behind",
+  },
+  "wedding-table": {
+    id: "wedding-table",
+    kind: "food",
+    setting: "counter",
+    home: "cake",
+    grounds: ["cake", "tray", "dish"],
+    label:
+      "a wedding table: a white cloth, tall candles, vases of white roses, place settings, a garland",
+  },
+};
+
+/** Whether `surround` may stand round `ground`. */
+export function surroundFits(surround: SurroundId, ground: GroundId): boolean {
+  return SURROUNDS[surround].grounds.includes(ground);
+}
+
+/** The surroundings a ground may stand in: its own first. */
+export function surroundsFor(ground: GroundId): SurroundId[] {
+  const own = GROUNDS[ground].surround;
+  return [
+    own,
+    ...SURROUND_IDS.filter((s) => s !== own && surroundFits(s, ground)),
+  ];
+}
 
 // ---------------------------------------------------------------- parts
 
@@ -223,6 +409,7 @@ export const PARTS: readonly PartVocab[] = [
   v("yellow-peppers", "dish", "light", [1, 2], "yellow pepper strips"),
   v("mozzarella", "dish", "light", ALL, "torn mozzarella"),
   v("olive-oil", "dish", "light", [1, 2], "a drizzle of oil"),
+  v("tomato-slices", "dish", "dark", ALL, "fresh tomato slices"),
   // The cake
   v("blueberries", "cake", "dark", [1, 2, 3], "blueberries"),
   v("blackberries", "cake", "dark", [1, 2, 4], "blackberries", {
@@ -266,6 +453,14 @@ export const PARTS: readonly PartVocab[] = [
     tall: true,
   }),
   v("brass-bowls", "square", "dark", [2, 4], "wide brass bowls of flowers"),
+  v(
+    "colour-powders",
+    "square",
+    "dark",
+    ALL,
+    "heaps of Holi colour powder on brass plates, splashes of it",
+    { also: ["park"] },
+  ),
   v(
     "rangoli",
     "square",
@@ -454,6 +649,7 @@ export function partsFor(
 
 export const EYE_IDS = [
   "pepperoni-heap",
+  "tomato-basil",
   "berry-heap",
   "tea-tray",
   "haveli-court",
@@ -491,6 +687,14 @@ export const EYES: Record<EyeId, EyeVocab> = {
     grounds: ["dish"],
     alone: ["dish"],
     label: "pepperoni round a cheese courtyard, olives heaped in the middle",
+  },
+  "tomato-basil": {
+    id: "tomato-basil",
+    home: "dish",
+    grounds: ["dish"],
+    alone: ["dish"],
+    label:
+      "tomato slices round a mozzarella courtyard, basil heaped on a stack of tomato in the middle",
   },
   "berry-heap": {
     id: "berry-heap",
