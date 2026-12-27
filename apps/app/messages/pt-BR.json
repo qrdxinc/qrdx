@@ -11922,7 +11922,8 @@
       "invite": "Você chegou por um convite de um amigo. Cadastre-se agora e ganhe {count, number} QR codes dinâmicos extras quando criar o seu primeiro."
     },
     "nudge": {
-      "dismiss": "Não mostrar isso de novo"
+      "dismiss": "Não mostrar isso de novo",
+      "notNow": "Agora não"
     },
     "ssoSignIn": {
       "signInWithSso": "Entrar com SSO",

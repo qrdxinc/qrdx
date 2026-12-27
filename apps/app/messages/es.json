@@ -11922,7 +11922,8 @@
       "invite": "Has llegado a través de la invitación de un amigo. Regístrate ahora y recibirás {count, number} códigos dinámicos adicionales al crear el primero."
     },
     "nudge": {
-      "dismiss": "No volver a mostrar"
+      "dismiss": "No volver a mostrar",
+      "notNow": "Ahora no"
     },
     "ssoSignIn": {
       "signInWithSso": "Iniciar sesión con SSO",

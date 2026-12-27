@@ -11922,7 +11922,8 @@
       "invite": "친구의 초대로 오셨네요. 지금 가입해서 첫 번째 코드를 만들면 동적 QR 코드를 {count, number}개 더 받아요."
     },
     "nudge": {
-      "dismiss": "다시 표시하지 않기"
+      "dismiss": "다시 표시하지 않기",
+      "notNow": "나중에"
     },
     "ssoSignIn": {
       "signInWithSso": "SSO로 로그인",

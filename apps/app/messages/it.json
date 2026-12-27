@@ -11922,7 +11922,8 @@
       "invite": "Sei arrivato tramite l’invito di un amico. Registrati ora e riceverai {count, number} QR code dinamici in più quando ne creerai il primo."
     },
     "nudge": {
-      "dismiss": "Non mostrare più questo messaggio"
+      "dismiss": "Non mostrare più questo messaggio",
+      "notNow": "Non ora"
     },
     "ssoSignIn": {
       "signInWithSso": "Accedi con SSO",

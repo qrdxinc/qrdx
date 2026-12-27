@@ -10,6 +10,7 @@ import { SettingsSection } from "@/app/(app)/settings/account/_components/settin
 import { SettingsHeader } from "@/app/(app)/settings/components/settings-header";
 import {
   PlanActions,
+  PlanCheckout,
   PlanTrialNote,
 } from "@/app/(app)/settings/usage/_components/plan-actions";
 import { UsageMeters } from "@/app/(app)/settings/usage/_components/usage-meters";
@@ -91,6 +92,14 @@ export default async function UsagePage({
     canLift: usage.canChangePlan,
     plan: upgrade?.plan,
   });
+  // Nobody pays yet and Pro is next: checkout opens from the card itself,
+  // and the footer keeps the free preview as the second choice.
+  const checkoutHere = upgrade?.plan === "pro" && subscription === null;
+  const upgradeLink = upgrade && {
+    label: intl.t("upgradeTo", { plan: PLAN_NAMES[upgrade.plan] }),
+    // Checkouts from it are recorded as Plan & usage's.
+    href: withSurface(upgrade.href, "plan_usage"),
+  };
   const previewDaysLeft =
     previewEndsAt && previewEndsAt.getTime() > Date.now()
       ? Math.ceil(
@@ -171,7 +180,9 @@ export default async function UsagePage({
           className="qs-plan"
           description={planLine}
           footer={
-            (usage.hasBillingHistory || upgrade || offerPreview) && (
+            (usage.hasBillingHistory ||
+              (upgrade && !checkoutHere) ||
+              offerPreview) && (
               <PlanActions
                 manageBilling={
                   usage.hasBillingHistory
@@ -183,15 +194,8 @@ export default async function UsagePage({
                 }
                 preview={offerPreview ? { source: previewSource } : null}
                 upgrade={
-                  upgrade
-                    ? {
-                        label: intl.t("upgradeTo", {
-                          plan: PLAN_NAMES[upgrade.plan],
-                        }),
-                        // Checkouts from it are recorded as Plan & usage's.
-                        href: withSurface(upgrade.href, "plan_usage"),
-                        primary: subscription === null,
-                      }
+                  upgradeLink && !checkoutHere
+                    ? { ...upgradeLink, primary: subscription === null }
                     : null
                 }
               />
@@ -227,6 +231,7 @@ export default async function UsagePage({
               )}
             </div>
           )}
+          {checkoutHere && upgradeLink && <PlanCheckout {...upgradeLink} />}
           <p className="text-muted-foreground py-5 text-sm">
             {t.rich("limitsOnlyStopNewThings", {
               link: (chunks) => (

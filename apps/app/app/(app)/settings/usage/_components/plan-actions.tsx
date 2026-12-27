@@ -1,8 +1,29 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import { Card as CreditCard } from "iconsax-reactjs";
+import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { ProPreviewButton } from "@/components/billing/pro-preview-button";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
+
+/**
+ * On Free, Pro in the plan card's body: monthly and yearly buttons that open
+ * checkout from here. The link to the plans where they can't (`href`).
+ */
+export function PlanCheckout({ label, href }: { label: string; href: string }) {
+  return (
+    <div className="max-w-md py-5">
+      <CheckoutButtons
+        fallback={
+          <Button asChild>
+            <Link href={href}>{label}</Link>
+          </Button>
+        }
+        plan="pro"
+        surface="plan_usage"
+      />
+    </div>
+  );
+}
 
 /**
  * The plan card's buttons on Plan & usage, at the right of its footer strip
@@ -15,7 +36,7 @@ export function PlanActions({
   upgrade,
   preview,
 }: {
-  /** "Manage billing" (the Polar portal): shown, and leading when it is the only plan action */
+  /** "Manage billing" (the billing portal): shown, and leading when it is the only plan action */
   manageBilling: { label: string; primary: boolean } | null;
   upgrade: { label: string; href: string; primary: boolean } | null;
   /** Pro's free trial is offered: what its checkout records as its source */
@@ -25,7 +46,7 @@ export function PlanActions({
     <>
       {manageBilling && (
         <Button asChild variant={manageBilling.primary ? "default" : "outline"}>
-          {/* A route handler that redirects to Polar, so no <Link>. */}
+          {/* A route handler that redirects to the billing portal, so no <Link>. */}
           <a href="/settings/portal">
             <CreditCard aria-hidden />
             {manageBilling.label}
