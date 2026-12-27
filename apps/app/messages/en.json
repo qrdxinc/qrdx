@@ -6101,6 +6101,8 @@
       "like": "Like",
       "useKit": "Use kit",
       "useTemplate": "Use template",
+      "useScene": "Use this scene",
+      "remixScene": "Remix",
       "saved": "Bookmarked",
       "open": "Open",
       "nameIsInYourPages": "\"{name}\" is in your pages as a draft, and its look in your themes.",
@@ -6122,6 +6124,7 @@
       "typeTheme": "Theme",
       "typePage": "Page",
       "typeKit": "Kit",
+      "typeScene": "QR Sekai scene",
       "typeCollection": "Collection",
       "typeCollectionCount": "Collection · {count, number}",
       "typeReadyArt": "Ready-made AI art",
@@ -6286,7 +6289,14 @@
       "handleFormat": "Use {min, number} to {max, number} lowercase letters, numbers, \"_\" or \"-\", starting with a letter or number.",
       "handleReserved": "That handle is reserved.",
       "handleTaken": "That handle is taken.",
-      "displayNameRequired": "Enter a display name."
+      "displayNameRequired": "Enter a display name.",
+      "sceneMissing": "This scene isn't there any more.",
+      "sceneNotYours": "Only people in the workspace that made this scene can publish it.",
+      "sceneLook": "Pick one of the scene's own colours, lights and backdrops.",
+      "sceneAlreadyPublished": "This scene, in this look, is already in the community.",
+      "sceneGateFailed": "This scene doesn't scan well enough in this look to publish. Try another colour or light.",
+      "sceneCheckTimeout": "Checking the scene took too long. Try again.",
+      "sceneTryAgain": "That didn't work. Try again."
     },
     "pageChanges": {
       "texts": "{count, plural, one {# text} other {# texts}} replaced with sample text",

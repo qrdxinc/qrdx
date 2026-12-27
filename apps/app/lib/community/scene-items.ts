@@ -34,6 +34,8 @@ import {
   sceneSpecSchema,
 } from "@/components/scene/generated/spec";
 import { SWATCHES } from "@/components/scene/swatches";
+import { encodeCommunityQuery, encodeSceneQuery } from "@/lib/scene-link";
+import type { CommunitySceneCard } from "./types";
 
 /** A copy's seed: 12 base62 characters, like a generated scene's public id. */
 export const SCENE_SEED_PATTERN = /^[0-9A-Za-z]{12}$/;
@@ -253,3 +255,71 @@ export const SCENE_CARD_PICTURE_MAX_BYTES = 900_000;
 
 /** The types the browser may send it in (WebP where it can make one). */
 export const SCENE_CARD_PICTURE_TYPES = ["image/webp", "image/jpeg"] as const;
+
+// ── The card: what the community pages draw ────────────────────────────────
+
+/**
+ * Where "Use this scene" opens /sekai: a built-in combination by its plain
+ * query (with `from`, a member's item, so publishing it again credits
+ * theirs), a generated copy by its item (`c`).
+ */
+export function sceneHref(
+  payload: ScenePayload,
+  slug: string,
+  official: boolean,
+): string {
+  const choice = sceneChoiceOf(payload);
+  if (payload.scene.kind === "generated") {
+    return `/sekai${encodeCommunityQuery(slug, choice)}`;
+  }
+  const query = encodeSceneQuery(choice);
+  return official ? `/sekai${query}` : `/sekai${query}&from=${slug}`;
+}
+
+/** A scene item's card view, from its payload and its stored picture's address. */
+export function sceneCardView(
+  payload: ScenePayload,
+  options: { slug: string; official: boolean; picture: string | null },
+): CommunitySceneCard {
+  const stills =
+    payload.scene.kind === "built-in" && options.official
+      ? builtInStills(payload.scene.id)
+      : null;
+  const picture = options.picture ?? stills?.card ?? null;
+  return {
+    kind: payload.scene.kind,
+    base: payload.scene.kind === "built-in" ? payload.scene.id : null,
+    colour: payload.colour,
+    light: payload.light,
+    backdrop: payload.backdrop,
+    swatch: sceneSwatch(payload),
+    paletteName: scenePaletteName(payload),
+    picture,
+    still: stills?.still ?? picture,
+    href: sceneHref(payload, options.slug, options.official),
+  };
+}
+
+// ── /sekai's view of a member's scene (app/api/sekai/community) ────────────
+
+/** A member's scene item as /sekai picks it: its look, its picture, its maker. */
+export interface CommunitySceneEntry {
+  slug: string;
+  name: string;
+  description: string | null;
+  /** "@handle", or the maker's display name */
+  by: string;
+  payload: ScenePayload;
+  swatch: [string, string, string];
+  /** The card's picture; null: the swatch stands in */
+  picture: string | null;
+  /** The item's page in the community */
+  page: string;
+  likeCount: number;
+  useCount: number;
+}
+
+/** GET /api/sekai/community */
+export interface CommunitySceneShelf {
+  items: CommunitySceneEntry[];
+}

@@ -118,6 +118,11 @@ const EMPTY: Record<
     body: "Save a look in the editor as a theme, then publish it.",
     link: { href: playgroundHref({ tab: "design" }), label: "Open the editor" },
   },
+  scene: {
+    title: "No scenes here yet",
+    body: "Open QR Sekai, pick a scene and its look, then choose Publish to community under Share.",
+    link: { href: "/sekai", label: "Open QR Sekai" },
+  },
   collection: {
     title: "No collections yet",
     body: "Group frames, themes and page templates you bookmarked or made.",
@@ -172,6 +177,25 @@ function Help({ type }: { type: GalleryType }) {
           After saving a theme, click the{" "}
           <span className="text-foreground font-medium">Publish</span> button in
           the editor to share it.
+        </HowToPublish>
+      );
+    case "scene":
+      return (
+        <HowToPublish
+          footer={
+            <Link className={LINK} href="/sekai">
+              Open QR Sekai
+            </Link>
+          }
+          title="Publish a scene"
+        >
+          On QR Sekai, pick a scene and its colour, light and backdrop, then
+          choose <span className="text-foreground font-medium">Share</span>{" "}
+          and{" "}
+          <span className="text-foreground font-medium">
+            Publish to community
+          </span>
+          . A scene you generated can go in too. It must scan to be published.
         </HowToPublish>
       );
     case "collection":

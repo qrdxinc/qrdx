@@ -6,7 +6,7 @@ import {
   findOfficialFrame,
   officialFramePreview,
 } from "@/lib/community/catalog";
-import { listFrames, listItems } from "@/lib/community/queries";
+import { listFrames, listItems, listScenes } from "@/lib/community/queries";
 import { COMMUNITY_TAG } from "@/lib/community/store";
 import {
   CARD_CACHE_KEY,
@@ -16,7 +16,7 @@ import {
 } from "@/lib/community/types";
 import { viewerId } from "@/lib/community/viewer";
 
-// One community gallery (/community/frames, /themes, /templates,
+// One community gallery (/community/frames, /themes, /sekai, /templates,
 // /collections, /kits): what its filters, sort, group and tag show. Shared by the page,
 // which draws the first page, and the server action that loads the pages
 // after it as someone scrolls (./actions.tsx).
@@ -46,6 +46,7 @@ export interface GalleryQuery {
 const GALLERY_TYPES = [
   "frame",
   "theme",
+  "scene",
   "collection",
   "page-template",
   "kit",
@@ -185,9 +186,13 @@ async function listCards(
     filter === "official" ? true : filter === "community" ? false : undefined;
   const createdBy = filter === "mine" ? (userId ?? undefined) : undefined;
   const savedBy = filter === "bookmarked" ? (userId ?? undefined) : undefined;
-  return type === "frame"
-    ? await listFrames({ official, sort, createdBy, savedBy })
-    : await listItems({ type, official, sort, createdBy, savedBy, limit: 200 });
+  if (type === "frame") {
+    return listFrames({ official, sort, createdBy, savedBy });
+  }
+  if (type === "scene") {
+    return listScenes({ official, sort, createdBy, savedBy });
+  }
+  return listItems({ type, official, sort, createdBy, savedBy, limit: 200 });
 }
 
 // The data cache keeps items up to 2 MB, and the official frames' specs

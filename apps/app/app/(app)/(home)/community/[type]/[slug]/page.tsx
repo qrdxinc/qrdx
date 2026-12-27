@@ -21,6 +21,7 @@ import {
 import { FrameInUse, ThemeInUse } from "@/components/community/item-previews";
 import { RemoveItemButton } from "@/components/community/remove-item-button";
 import { RowSection } from "@/components/community/row-section";
+import { ScenePicture } from "@/components/community/scene-picture";
 import { LightPhone } from "@/components/community/stage-mockups";
 import { TryIt } from "@/components/community/try-it";
 import { frameParts } from "@/lib/community/design-parts";
@@ -32,6 +33,7 @@ import {
 import { workspaceCanUnpublish } from "@/lib/community/publish-access";
 import { getItem, moreFromCreator, remixesOf } from "@/lib/community/queries";
 import { MIN_GATE_SCORE } from "@/lib/community/scan-samples";
+import { sceneFacts } from "@/lib/community/scene-official";
 import { isIndexedItemType } from "@/lib/community/sitemap";
 import {
   type CommunityItemDetail,
@@ -105,6 +107,8 @@ export default async function CommunityItemPage({
       : null;
   // The page stays on the server: the actions only need the item's id.
   const { page, ...actionItem } = item;
+  const scene = item.type === "scene" ? item.scene : undefined;
+  const facts = scene ? sceneFacts(scene) : null;
 
   return (
     <main className="w-full">
@@ -157,6 +161,17 @@ export default async function CommunityItemPage({
                   }
                   style={item.preview}
                 />
+              ) : scene ? (
+                // The scene at an angle on its backdrop
+                <div
+                  className={cn(
+                    "relative mx-auto aspect-square w-full max-w-[560px] overflow-hidden",
+                    STAGE,
+                  )}
+                  data-stage=""
+                >
+                  <ScenePicture large scene={scene} />
+                </div>
               ) : page ? (
                 // The whole page on a light phone, standing on the stage.
                 <div
@@ -183,6 +198,9 @@ export default async function CommunityItemPage({
                 <div className="flex flex-wrap items-center gap-2">
                   <h1>{item.name}</h1>
                   {item.isOfficial && <Badge variant="outline">Official</Badge>}
+                  {scene?.kind === "generated" && (
+                    <Badge variant="outline">Made with AI</Badge>
+                  )}
                 </div>
                 {isDesign && (
                   <p className="text-sm leading-relaxed text-pretty">
@@ -244,6 +262,23 @@ export default async function CommunityItemPage({
               {frame && <FrameContents parts={frame} />}
 
               <dl className="qx-cm-facts">
+                {facts && (
+                  <>
+                    <dt className="text-muted-foreground">Scene</dt>
+                    <dd>
+                      {facts.scene ??
+                        "Generated on QR Sekai from a description"}
+                    </dd>
+                    <dt className="text-muted-foreground">Colours</dt>
+                    <dd>{facts.colour}</dd>
+                    <dt className="text-muted-foreground">Light</dt>
+                    <dd>{facts.light}</dd>
+                    <dt className="text-muted-foreground">Backdrop</dt>
+                    <dd>{facts.backdrop}</dd>
+                    <dt className="text-muted-foreground">Exports</dt>
+                    <dd>PNG facing you or at an angle · video · embed</dd>
+                  </>
+                )}
                 {page && item.type === "page-template" && (
                   <>
                     <dt className="text-muted-foreground">Page type</dt>
@@ -338,6 +373,25 @@ export default async function CommunityItemPage({
                   : "It's copied into your workspace as a draft page. Put in your own links, details and photos."}
               </li>
               <li>Create its QR code to put the page live.</li>
+            </ol>
+            <p className="mt-3 text-xs">
+              Free under {COMMUNITY_LICENSE_NAME}: use it for anything, no
+              credit needed.
+            </p>
+          </div>
+        </section>
+      )}
+      {scene && (
+        <section className="hc-row">
+          <div className="hc-in qx-cm-howto">
+            <h2>How to use it</h2>
+            <ol className="mt-2 list-decimal space-y-1 ps-5">
+              <li>Select Use this scene. It opens on QR Sekai.</li>
+              <li>Type your link. The scene turns into its QR code.</li>
+              <li>
+                Download it facing you, at an angle or as a video, or embed
+                it. Remix changes its look, and you can publish yours.
+              </li>
             </ol>
             <p className="mt-3 text-xs">
               Free under {COMMUNITY_LICENSE_NAME}: use it for anything, no

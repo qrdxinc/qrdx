@@ -112,6 +112,13 @@ export function homeRow(id: HomeSectionId, home: CommunityHome): HomeRow {
         href: "/community/themes",
         cards: home.themes,
       });
+    case "scenes":
+      return cardsRow({
+        title: "QR Sekai",
+        sub: "3D scenes that turn to face you as your QR code",
+        href: "/community/sekai",
+        cards: home.scenes,
+      });
     case "templates":
       return cardsRow({
         title: "Page templates",

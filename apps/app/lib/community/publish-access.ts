@@ -5,6 +5,7 @@ import { lacksRequiredTwoFactor } from "@repo/auth/workspace-two-factor";
 import {
   communityItem,
   database as db,
+  generatedScene,
   landingPage,
   member,
   qrPreset,
@@ -69,8 +70,8 @@ export function canPublishFromWorkspace(
 
 /**
  * Whether `userId` may unpublish an item someone else published from a
- * shared workspace: as an owner or admin of the workspace the page or theme
- * is in (items stay on the publisher's profile; brand profiles come later),
+ * shared workspace: as an owner or admin of the workspace the page, theme
+ * or generated scene is in (items stay on the publisher's profile; brand profiles come later),
  * and only while the workspace doesn't shut them out for lacking two-step
  * verification (lib/workspaces.ts shutsOut).
  */
@@ -92,7 +93,9 @@ export async function workspaceCanUnpublish(
       ? landingPage
       : item.sourceKind === "qr_preset"
         ? qrPreset
-        : null;
+        : item.sourceKind === "generated_scene"
+          ? generatedScene
+          : null;
   if (!table) return false;
   const [source] = await db
     .select({ organizationId: table.organizationId })

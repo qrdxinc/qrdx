@@ -1,5 +1,5 @@
-// Headings and copy for /community/frames, /themes, /collections and
-// /templates, shared by the page and its Open Graph image.
+// Headings and copy for /community/frames, /themes, /sekai, /collections,
+// /templates and /kits, shared by the page and its Open Graph image.
 
 export const COPY = {
   frame: {
@@ -17,6 +17,14 @@ export const COPY = {
       "Colors, dot shapes and eyes for QR codes, from QRdx and the community. Free under CC0.",
     intro:
       "Colors, dot shapes and eyes, from QRdx and the community. Open one to see it in use, then use it in the editor.",
+  },
+  scene: {
+    heading: "QR Sekai",
+    title: "QR Sekai 3D QR code scenes",
+    description:
+      "3D scenes that turn to face you as a QR code for your link, from QRdx and the community. Free under CC0.",
+    intro:
+      "3D scenes that turn to face you as a QR code. Open one on QR Sekai in its colours, light and backdrop, and put your own link on it.",
   },
   collection: {
     heading: "Collections",

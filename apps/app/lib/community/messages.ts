@@ -45,6 +45,18 @@ export const COMMUNITY_CHECK_MESSAGES = {
   handleReserved: "That handle is reserved.",
   handleTaken: "That handle is taken.",
   displayNameRequired: "Enter a display name.",
+  sceneMissing: "This scene isn't there any more.",
+  sceneNotYours:
+    "Only people in the workspace that made this scene can publish it.",
+  sceneLook:
+    "Pick one of the scene's own colours, lights and backdrops.",
+  sceneAlreadyPublished:
+    "This scene, in this look, is already in the community.",
+  sceneGateFailed:
+    "This scene doesn't scan well enough in this look to publish. Try another colour or light.",
+  sceneCheckTimeout:
+    "Checking the scene took too long. Try again.",
+  sceneTryAgain: "That didn't work. Try again.",
 };
 
 export type CommunityCheckMessages = typeof COMMUNITY_CHECK_MESSAGES;
@@ -108,6 +120,13 @@ export function communityCheckMessages(
     handleReserved: t("handleReserved"),
     handleTaken: t("handleTaken"),
     displayNameRequired: t("displayNameRequired"),
+    sceneMissing: t("sceneMissing"),
+    sceneNotYours: t("sceneNotYours"),
+    sceneLook: t("sceneLook"),
+    sceneAlreadyPublished: t("sceneAlreadyPublished"),
+    sceneGateFailed: t("sceneGateFailed"),
+    sceneCheckTimeout: t("sceneCheckTimeout"),
+    sceneTryAgain: t("sceneTryAgain"),
   };
 }
 

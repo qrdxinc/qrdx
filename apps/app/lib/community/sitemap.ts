@@ -15,10 +15,15 @@ import { COMMUNITY_ART_HREF, type CommunityItemType, itemPath } from "./types";
  * index pages that can't rank. Member-made frames use the same page, so
  * they're as thin and go the same way. Their pages stay up and `noindex,
  * follow` (app/(app)/(home)/community/[type]/[slug]/page.tsx), out of the
- * sitemap, until they carry more text of their own. Themes, page
+ * sitemap, until they carry more text of their own. QR Sekai scenes
+ * (27 Dec 2026) go the same way: a picture, a name, a line and a look, and
+ * the scene page they open (/sekai) is the one to rank. Themes, page
  * templates, collections and kits stay listed.
  */
-export const UNINDEXED_ITEM_TYPES: readonly CommunityItemType[] = ["frame"];
+export const UNINDEXED_ITEM_TYPES: readonly CommunityItemType[] = [
+  "frame",
+  "scene",
+];
 
 /** Whether search engines may index `type`'s item pages. */
 export const isIndexedItemType = (type: CommunityItemType): boolean =>

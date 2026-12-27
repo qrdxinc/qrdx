@@ -85,7 +85,7 @@ describe("communitySitemapEntries", () => {
     ]);
   });
 
-  it("indexes every item type but frames", () => {
+  it("indexes every item type but frames and scenes", () => {
     expect(COMMUNITY_TYPES.filter(isIndexedItemType)).toEqual([
       "theme",
       "collection",

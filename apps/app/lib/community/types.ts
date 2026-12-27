@@ -94,10 +94,6 @@ export interface CommunityCreator {
 export const CARD_CACHE_KEY = "cards-v2";
 
 /**
- * One of a collection's items on the collection's card: its type, its
- * design and, for a page template, its page (server only, as on its card).
- */
-/**
  * A QR Sekai scene's card (type "scene"): what it's drawn from, its look,
  * its picture and where "Use this scene" opens /sekai.
  */
@@ -121,6 +117,10 @@ export interface CommunitySceneCard {
   href: string;
 }
 
+/**
+ * One of a collection's items on the collection's card: its type, its
+ * design and, for a page template, its page (server only, as on its card).
+ */
 export interface CommunityStackEntry {
   type: CommunityItemType;
   preview: ThemeStyles;
