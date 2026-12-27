@@ -1841,6 +1841,7 @@ export const pizza: SceneDefinition = islandScene(
   "counter",
 );
 
+export type { RoundFood };
 // Generate builds its scenes from this scene's own pieces
 // (components/scene/generated/world-parts.ts). Exported only: nothing
 // here changes how this scene is drawn.
@@ -1871,4 +1872,3 @@ export {
   theme,
   yellowPepper,
 };
-export type { RoundFood };
