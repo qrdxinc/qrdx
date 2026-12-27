@@ -605,15 +605,20 @@ export const PARTS: readonly PartVocab[] = [
   }),
   v("white-roses", "garden", "light", ALL, "white roses", {
     also: ["park", "terraces"],
+    maxShare: 0.2,
   }),
   v("cream-tulips", "garden", "light", ALL, "cream tulips", {
     also: ["park", "terraces"],
+    maxShare: 0.2,
   }),
   v("cosmos", "garden", "light", ALL, "pale cosmos", {
     also: ["park", "terraces"],
+    maxShare: 0.2,
   }),
-  v("babys-breath", "garden", "light", ALL, "clouds of baby's breath"),
-  v("beehives", "garden", "light", [1], "white beehives"),
+  v("babys-breath", "garden", "light", ALL, "clouds of baby's breath", {
+    maxShare: 0.3,
+  }),
+  v("beehives", "garden", "light", [1], "white beehives", { maxShare: 0.25 }),
   v("birdbaths", "garden", "light", [1], "stone birdbaths"),
   v("rose-standards", "garden", "light", [1], "standard roses"),
   v("garden-benches", "garden", "light", [2, 3], "garden benches"),
