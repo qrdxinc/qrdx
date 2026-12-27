@@ -52,7 +52,7 @@ export const COMMUNITY_CHECK_MESSAGES = {
   sceneAlreadyPublished:
     "This scene, in this look, is already in the community.",
   sceneGateFailed:
-    "This scene doesn't scan well enough in this look to publish. Try another colour or light.",
+    "This scene doesn't scan well enough in all its colours and lights to publish.",
   sceneCheckTimeout: "Checking the scene took too long. Try again.",
   sceneTryAgain: "That didn't work. Try again.",
 };
