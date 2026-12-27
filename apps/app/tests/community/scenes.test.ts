@@ -31,12 +31,12 @@ import {
   HERO_CHOICES,
   isReleasedScene,
   LIGHT_BACKDROPS,
+  LIGHT_IDS,
   RELEASED_SCENES,
 } from "@/components/scene/catalog";
 import type { GeneratedSceneCheck } from "@/components/scene/generated/check-types";
-import { SCAN_BARS } from "@/components/scene/generated/scan-bars";
 import { PublishError } from "@/lib/community/publish";
-import { getItem, listScenes } from "@/lib/community/queries";
+import { getItem, listScenes, sitemapItems } from "@/lib/community/queries";
 import {
   COMMUNITY_SCENE_LINE,
   isOfficialLook,
@@ -48,7 +48,6 @@ import {
   sceneHref,
 } from "@/lib/community/scene-items";
 import {
-  type BuiltInSceneCheck,
   type PublishSceneInput,
   publishScene,
   SceneAccessError,
@@ -66,8 +65,6 @@ const ROSE = {
   light: "golden",
   backdrop: LIGHT_BACKDROPS.golden,
 } as const;
-
-const passing: BuiltInSceneCheck = async () => ({ short: 100, long: 90 });
 
 /** A generated scene check that passes at `safety`, counting its calls. */
 function generatedCheck(
@@ -100,7 +97,6 @@ const builtIn = (
   details: { name: "Rose castle" },
   scope: async () => ({ organizationId: "ws-a", role: "member" }),
   check: null,
-  builtInCheck: passing,
   ...patch,
 });
 
@@ -273,40 +269,65 @@ describe("a scene item's payload", () => {
 });
 
 describe("publishing a built-in scene", () => {
-  it("goes in after its own check, in the member's look", async () => {
-    const check = vi.fn(passing);
-    const item = await publishScene(builtIn({ builtInCheck: check }));
-    expect(check).toHaveBeenCalledWith({
-      id: "castle",
-      colour: "rose",
-      light: "golden",
-    });
+  it("goes in as a released look, in the member's look, with no scan run", async () => {
+    // A generated scene's check, there to show it isn't asked
+    const check = generatedCheck();
+    const item = await publishScene(builtIn({ check }));
+    expect(check).not.toHaveBeenCalled();
     const row = fakeDb.find("communityItem", { id: item.id });
     expect(row).toMatchObject({
       type: "scene",
       name: "Rose castle",
       status: "published",
       payload: { scene: { kind: "built-in", id: "castle" }, ...ROSE },
-      facets: { scores: { short: 100, long: 90 } },
+      facets: { releasedLook: true },
+      scanScore: null,
     });
     expect(item).toMatchObject({ seed: null, safety: null });
   });
 
-  it("is refused when it doesn't reach the scene bars in its look", async () => {
-    for (const scores of [
-      { short: SCAN_BARS.short - 1, long: 90 },
-      { short: 100, long: SCAN_BARS.long - 1 },
-    ]) {
-      await expect(
-        publishScene(builtIn({ builtInCheck: async () => scores })),
-      ).rejects.toMatchObject({ code: "SCAN_GATE" });
+  it("accepts every released look of every released scene (all checked in the browser at release)", async () => {
+    let published = 0;
+    for (const id of RELEASED_SCENES) {
+      for (const colour of HERO_CHOICES[id].colours) {
+        for (const light of LIGHT_IDS) {
+          const look = { colour, light, backdrop: LIGHT_BACKDROPS[light] };
+          const attempt = publishScene(
+            builtIn({
+              source: { kind: "built-in", id },
+              look,
+              details: { name: `${id} ${colour} ${light}` },
+            }),
+          );
+          if (isOfficialLook({ scene: { kind: "built-in", id }, ...look })) {
+            // The scene's own look is its official item already
+            await expect(attempt).rejects.toMatchObject({
+              code: "ALREADY_PUBLISHED",
+            });
+          } else {
+            await expect(attempt).resolves.toMatchObject({ type: "scene" });
+            published++;
+          }
+        }
+      }
     }
-    expect(fakeDb.rows("communityItem")).toHaveLength(0);
+    expect(published).toBeGreaterThan(80);
+    // The two looks a raster in Node scores under Chrome's 92 go in too
+    const bengaluru = fakeDb
+      .rows("communityItem")
+      .map((row) => row.payload as ScenePayload)
+      .filter(
+        (payload) =>
+          payload.scene.kind === "built-in" &&
+          payload.scene.id === "bengaluru" &&
+          payload.colour === "jacaranda",
+      )
+      .map((payload) => payload.light);
+    expect(bengaluru).toEqual(expect.arrayContaining(["day", "golden"]));
   });
 
   it("is refused in the scene's own look, which is already its official item", async () => {
     const own = officialScenePayload("castle");
-    const check = vi.fn(passing);
     await expect(
       publishScene(
         builtIn({
@@ -315,28 +336,22 @@ describe("publishing a built-in scene", () => {
             light: own.light,
             backdrop: own.backdrop,
           },
-          builtInCheck: check,
         }),
       ),
     ).rejects.toMatchObject({ code: "ALREADY_PUBLISHED", slug: "castle" });
-    expect(check).not.toHaveBeenCalled();
+    expect(fakeDb.rows("communityItem")).toHaveLength(0);
   });
 
-  it("is refused twice in the same look, before any check", async () => {
+  it("is refused twice in the same look", async () => {
     const first = await publishScene(builtIn());
-    const check = vi.fn(passing);
     const again = publishScene(
-      builtIn({
-        userId: "u_bob",
-        details: { name: "My castle" },
-        builtInCheck: check,
-      }),
+      builtIn({ userId: "u_bob", details: { name: "My castle" } }),
     );
     await expect(again).rejects.toMatchObject({
       code: "ALREADY_PUBLISHED",
       slug: first.slug,
     });
-    expect(check).not.toHaveBeenCalled();
+    expect(fakeDb.rows("communityItem")).toHaveLength(1);
   });
 
   it("refuses a hidden scene, another scene's palette and a made-up light", async () => {
@@ -432,6 +447,13 @@ describe("publishing a generated scene", () => {
       line: COMMUNITY_SCENE_LINE,
       safety: 1,
     });
+  });
+
+  it("still needs the full scene check: with none on this server it isn't published", async () => {
+    await expect(
+      publishScene(generated({ check: null })),
+    ).rejects.toMatchObject({ code: "VALIDATION_ERROR" });
+    expect(fakeDb.rows("communityItem")).toHaveLength(0);
   });
 
   it("never stores or shows what the workspace wrote: its description, its line, its public id", async () => {
@@ -572,6 +594,22 @@ describe("the QR Sekai tab", () => {
       scene: { href: `/sekai${encodeSceneQuery(defaultChoice("castle"))}` },
     });
   });
+
+  it("puts members' scenes in the community's sitemap, and takes a removed one out", async () => {
+    const kept = await publishScene(builtIn());
+    const removed = await publishScene(
+      builtIn({
+        look: { ...ROSE, light: "night", backdrop: LIGHT_BACKDROPS.night },
+        details: { name: "Castle at night" },
+      }),
+    );
+    const row = fakeDb.find("communityItem", { id: removed.id });
+    if (row) row.status = "removed";
+    const listed = (await sitemapItems()).filter(
+      (entry) => entry.type === "scene",
+    );
+    expect(listed.map((entry) => entry.slug)).toEqual([kept.slug]);
+  });
 });
 
 describe("a scene's use count", () => {
@@ -657,17 +695,4 @@ describe("/sekai's reads (app/api/sekai/community)", () => {
     const body = (await response.json()) as { items: { slug: string }[] };
     expect(body.items.map((entry) => entry.slug)).toEqual([item.slug]);
   });
-});
-
-describe("the built-in scenes' own check (no GPU, on the server)", () => {
-  it("scores a released scene in a look on both test links, over the bars", async () => {
-    const { checkBuiltInScene } = await import("@/lib/community/scene-publish");
-    const scores = await checkBuiltInScene({
-      id: "castle",
-      colour: "rose",
-      light: "night",
-    });
-    expect(scores.short).toBeGreaterThanOrEqual(SCAN_BARS.short);
-    expect(scores.long).toBeGreaterThanOrEqual(SCAN_BARS.long);
-  }, 60_000);
 });

@@ -10,16 +10,8 @@ import {
 } from "@repo/database";
 import { and, eq, sql } from "drizzle-orm";
 import { revalidateTag } from "next/cache";
-import {
-  isReleasedScene,
-  type ReleasedSceneId,
-  resolveChoice,
-} from "@/components/scene/catalog";
-import type {
-  GeneratedSceneCheck,
-  SceneRasterScorer,
-} from "@/components/scene/generated/check-types";
-import { SCAN_BARS } from "@/components/scene/generated/scan-bars";
+import { isReleasedScene } from "@/components/scene/catalog";
+import type { GeneratedSceneCheck } from "@/components/scene/generated/check-types";
 import {
   isGeneratedSceneId,
   type SceneSpec,
@@ -57,10 +49,13 @@ import { authorNotBanned } from "./visibility";
 // built-in scene in a look of the publisher's, from a scene their workspace
 // generated (a copy of its spec under a seed of its own, never a link to
 // it), or again from a community copy (a remix, crediting the original).
-// The scan check runs here, on the server, before anything is written: a
-// built-in scene in its own palette and light, a copy over every palette
-// and light the page offers (the check Generate runs, components/scene/
-// generated/scan-check.ts). Duplicates (the same scene in the same look,
+// The scan check runs here, on the server, before anything is written, for
+// a generated copy: over every palette and light the page offers (the check
+// Generate runs, components/scene/generated/scan-check.ts). A built-in scene
+// passes by being a released look: the payload only takes its released
+// palettes, lights and backdrops, and each of those was checked in the
+// browser when it went live (a raster in Node scores some of them under
+// what Chrome reads). Duplicates (the same scene in the same look,
 // sceneDuplicateKey) are refused before the check, so a repeat costs nothing.
 
 /** Where a scene item is published from. */
@@ -86,18 +81,11 @@ export class SceneAccessError extends CheckError {
   }
 }
 
-/** The scores a scene item went in with: the lowest on each test link. */
+/** The scores a generated copy went in with: the lowest on each test link. */
 export interface SceneScores {
   short: number;
   long: number;
 }
-
-/** A built-in scene's check: its scores in its own palette and light. */
-export type BuiltInSceneCheck = (payload: {
-  id: ReleasedSceneId;
-  colour: string;
-  light: string;
-}) => Promise<SceneScores>;
 
 export interface PublishSceneInput extends PublishOptions {
   userId: string;
@@ -108,8 +96,6 @@ export interface PublishSceneInput extends PublishOptions {
   scope: () => Promise<Pick<ActiveScope, "organizationId" | "role">>;
   /** The generated scenes' scan check (lib/scenes/scene-check.ts); null: none here */
   check: GeneratedSceneCheck | null;
-  /** The built-in scenes' check (checkBuiltInScene below; tests pass a fake) */
-  builtInCheck?: BuiltInSceneCheck;
   /** Milliseconds since the epoch (tests) */
   now?: () => number;
 }
@@ -234,47 +220,6 @@ async function seedIsFree(seed: string): Promise<boolean> {
     return !copy;
   }, false);
 }
-
-/**
- * A built-in scene in its palette and light, faced and seen from above
- * without a GPU, scored by the engine on both test links (the bars
- * generated scenes are held to, ./scan-bars.ts). Two builds and two scores:
- * cheap next to a generated scene's check.
- */
-export const checkBuiltInScene: BuiltInSceneCheck = async ({
-  id,
-  colour,
-  light,
-}) => {
-  const [{ SCENES }, raster, { engineScore }, { SCORE_CODE_WIDTH }] =
-    await Promise.all([
-      import("@/components/scene/scenes"),
-      import("@/components/scene/generated/top-raster"),
-      import("@/components/scene/generated/scan-check"),
-      import("@/components/scene/scene-score-props"),
-    ]);
-  const { LONG_LINK, SHORT_LINK } = await import(
-    "@/components/scene/generated/scan-bars"
-  );
-  const choice = resolveChoice({ scene: id, colour, light });
-  const definition = SCENES[id];
-  const score: SceneRasterScorer = engineScore;
-  const scoreOn = async (link: string) => {
-    const { group, size } = raster.buildFacedScene(definition, link, {
-      colour: choice.colour,
-      frame: choice.frame,
-      light: choice.light,
-    });
-    return score(
-      raster.rasterTopView(group, size, { width: SCORE_CODE_WIDTH }),
-      link,
-    );
-  };
-  return { short: await scoreOn(SHORT_LINK), long: await scoreOn(LONG_LINK) };
-};
-
-const passes = (scores: SceneScores) =>
-  scores.short >= SCAN_BARS.short && scores.long >= SCAN_BARS.long;
 
 /** The payload, its credit and where it came from, checked but not yet scanned. */
 async function payloadOf(
@@ -427,17 +372,9 @@ export async function publishScene(
     );
   }
 
-  let scores: SceneScores;
-  if (payload.scene.kind === "built-in") {
-    scores = await (input.builtInCheck ?? checkBuiltInScene)({
-      id: payload.scene.id,
-      colour: payload.colour,
-      light: payload.light,
-    });
-    if (!passes(scores)) {
-      throw new PublishError("SCAN_GATE", (m) => m.sceneGateFailed);
-    }
-  } else {
+  // A built-in scene in a released look passes as it is (see the top)
+  let scores: SceneScores | null = null;
+  if (payload.scene.kind === "generated") {
     if (!input.check) {
       throw new PublishError("VALIDATION_ERROR", (m) => m.unavailable);
     }
@@ -476,8 +413,8 @@ export async function publishScene(
     tags: [],
     payload: payload as unknown as Record<string, unknown>,
     hashOf: duplicateOf,
-    gate: { passed: true, minScore: scores.short, results: [] },
-    facets: { scores },
+    gate: scores ? { passed: true, minScore: scores.short, results: [] } : null,
+    facets: scores ? { scores } : { releasedLook: true },
     remix: built.remix,
     beforeWrite: input.beforeWrite,
     ...(built.source

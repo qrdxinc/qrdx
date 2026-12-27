@@ -55,6 +55,9 @@ const { CommunityShell } = await import(
 const { HEADINGS, TABS, viewOf, visibleTabs } = await import(
   "@/components/community/community-views"
 );
+const { CommunityScanRule } = await import(
+  "@/components/community/community-scan-rule"
+);
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -351,5 +354,35 @@ describe("choosing a tab", () => {
     click("All");
     expect(container.querySelector('[aria-busy="true"]')).toBeNull();
     expect(slides()).toHaveLength(0);
+  });
+});
+
+describe("the licence line's scan rule", () => {
+  const ruleOn = (segments: string[]) => {
+    route.segments = segments;
+    act(() => root.render(<CommunityScanRule minScore={85} />));
+    return container.textContent ?? "";
+  };
+
+  it("holds scenes to QR Sekai's own bar on the QR Sekai tab, never 85", () => {
+    const rule = ruleOn(["sekai", "(gallery)"]);
+    expect(rule).toContain("as well as QR Sekai's own scenes do");
+    expect(rule).not.toContain("85");
+  });
+
+  it("names both rules where the types mix, and only Great elsewhere", () => {
+    for (const segments of [[], ["all"]]) {
+      const rule = ruleOn(segments);
+      expect(rule).toContain("Great (85+)");
+      expect(rule).toContain("QR Sekai's own scenes");
+    }
+    for (const segments of [
+      ["frames", "(gallery)"],
+      ["themes", "(gallery)"],
+    ]) {
+      expect(ruleOn(segments)).toBe(
+        "New items must scan Great (85+) to be published.",
+      );
+    }
   });
 });

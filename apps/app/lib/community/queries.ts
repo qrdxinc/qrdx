@@ -592,7 +592,10 @@ export async function sitemapItems(): Promise<SitemapItem[]> {
       )
       .leftJoin(userTable, eq(userTable.id, communityProfile.userId))
       .where(visible());
-    const grouped = (type: string) => type === "collection" || type === "kit";
+    // Listed only while their cards are (listable): a collection or kit
+    // with its items, a scene whose payload reads and that /sekai can draw
+    const grouped = (type: string) =>
+      type === "collection" || type === "kit" || type === "scene";
     const groupIds = rows.filter((row) => grouped(row.type)).map((r) => r.id);
     const listed = new Set(
       groupIds.length > 0

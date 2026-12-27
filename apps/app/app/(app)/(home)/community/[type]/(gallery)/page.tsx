@@ -194,7 +194,8 @@ function Help({ type }: { type: GalleryType }) {
           <span className="text-foreground font-medium">
             Publish to community
           </span>
-          . A scene you generated can go in too. It must scan to be published.
+          . A scene you generated can go in too, once it scans in all its
+          colours and lights as well as QR Sekai's own scenes do.
         </HowToPublish>
       );
     case "collection":
