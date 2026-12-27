@@ -227,7 +227,7 @@ Each variable switches on only its own feature. An empty value counts as unset; 
 | Analytics (Umami, cookieless) | `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, `NEXT_PUBLIC_UMAMI_SCRIPT_URL` | No visit counts |
 | Feedback widget | `NEXT_PUBLIC_FEATUREBASE_APP_ID` | The widget doesn't load |
 | Content-Security-Policy switches | `CSP_REPORT_ONLY`, `CSP_HTTPS` | The policy is enforced as is. See [Content-Security-Policy](#content-security-policy) |
-| Docs, marketing site, console and OpenAI directory | `DOCS_ZONE_URL`, `SITE_ORIGIN`, `SITE_ZONE_KEY`, `SITE_ZONE_GROUPS`, `QRDX_HOME_NUMBERS`, `CONSOLE_ORIGIN`, `CONSOLE_ZONE_KEY`, `OPENAI_APPS_CHALLENGE`, `GSC_SERVICE_ACCOUNT_JSON` | Leave unset when self-hosting. They connect qrdx.dev to its own docs site, marketing site, console and directory listings; without them docs links and the marketing pages go to qrdx.dev (see [What is different from qrdx.dev](#what-is-different-from-qrdxdev)) and the admin pages are served by the app itself |
+| Docs, marketing site, console and OpenAI directory | `DOCS_ZONE_URL`, `SITE_ORIGIN`, `SITE_ZONE_KEY`, `SITE_ZONE_GROUPS`, `QRDX_HOME_NUMBERS`, `ADMIN_CONSOLE_URL`, `CONSOLE_ZONE_KEY`, `CONSOLE_INTERNAL_SECRET`, `OPENAI_APPS_CHALLENGE` | Leave unset when self-hosting. They connect qrdx.dev to its own docs site, marketing site, console and directory listings; without them docs links and the marketing pages go to qrdx.dev (see [What is different from qrdx.dev](#what-is-different-from-qrdxdev)) and the admin pages are served by the app itself |
 
 `INTEGRATION_ENCRYPTION_KEY` must be set in production as soon as you enable an integration, because it encrypts the stored tokens. Generate it with `openssl rand -hex 32`.
 

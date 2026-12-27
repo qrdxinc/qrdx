@@ -1,22 +1,47 @@
 import * as THREE from "three";
 import type { LightId } from "../catalog";
-import { getSceneMatrix } from "../matrix";
+import { ISLAND_SETTINGS } from "../island-sky";
+import { getSceneMatrix, QUIET_ZONE } from "../matrix";
 import { partitionDark } from "../partition";
 import { createRandom, seedFrom } from "../random";
 import { QUIET } from "../scenes/tile";
-import type { SceneDefinition } from "../scenes/types";
+import type { IslandSetting, SceneDefinition } from "../scenes/types";
 
 /**
- * A pixel scene's faced view drawn without a browser or a GPU, for the
+ * A scene's faced view drawn without a browser or a GPU, for the
  * server's scan check: the scene is built as the stage builds it (same seed,
  * same blocks), turned to face you, and every mesh's triangles are drawn
- * from straight above (the stage's faced camera is orthographic) with flat
- * colours, material × instance × vertex colour, the highest surface winning.
- * No light, no shadow, no texture: it is right about which tone stands over
- * which module, which is what the score reads, and says nothing about the
- * angled view. Pure three.js, no DOM (scenes/parts.ts and scenes/tile.ts
- * leave their canvas textures blank without one).
+ * from straight above (the stage's faced camera is orthographic), the
+ * highest surface winning, in material × instance × vertex colour.
+ *
+ * By day and at golden hour those are drawn as flat colours: the faced
+ * light there is near white at exposure 1, and flat colours score as the
+ * page scores. At night an island (every generated scene) is lit as the
+ * stage lights it faced (LIT_LIGHTS): its setting's faced sun and fill
+ * overhead and its sky light (island-sky.ts), each surface shaded as
+ * three.js shades a standard material (Lambert diffuse and the GGX
+ * highlight a camera straight above catches; an unlit material's colour as
+ * it is), then the faced exposure (2.6 at night), the stage's Neutral tone
+ * mapping, sRGB and the faced picture's lift (stage.ts FACED_LIFT). Flat
+ * colours miss night's blue moonlight, and clip the pale tops a scene lifts
+ * for it (the live rocket: 85 on the short link at night, where the page
+ * scores 92).
+ *
+ * Measured against Chrome on 26 Dec (the ten live scenes and 17 generated
+ * specs, every palette, 160 pictures a link): the short link's score equal
+ * in 158, Node lower in the other 2 (85 for 92); the long link's equal in
+ * 125, one step off in the rest, never on the other side of the bar from
+ * the page's. Lit by day and at golden hour it matched less well (7 of the
+ * short link's lower), flat at night worse (the rocket's 3).
+ *
+ * No shadow (the faced sun is overhead), no texture: it is right about the
+ * tone over each module, which is what the score reads, and says nothing
+ * about the angled view. Pure three.js, no DOM (scenes/parts.ts and
+ * scenes/tile.ts leave their canvas textures blank without one).
  */
+
+/** The lights an island's faced raster is lit in (the others are drawn in flat colours). */
+export const LIT_LIGHTS: readonly LightId[] = ["night"];
 
 /** The faced code and its quiet zone as RGBA pixels (stage.ts `CodePixels` without `drawn`). */
 export interface TopViewPixels {
@@ -71,11 +96,220 @@ export function faceAndColour(
       | ((options: { colour: string; light: LightId }) => void)
       | undefined
   )?.({ colour, light });
+  // The light rasterTopView lights it in
+  group.userData.facedLight = light;
   (group.userData.onTurn as ((t: number) => void) | undefined)?.(1);
   group.updateMatrixWorld(true);
 }
 
+/** The faced picture's lift on pale display colours (stage.ts FACED_LIFT, held equal by a test). */
+export const RASTER_FACED_LIFT = 0.05;
+
+/** One overhead light: towards it, and its colour × intensity (linear). */
+interface DirectLight {
+  rgb: readonly [number, number, number];
+  x: number;
+  y: number;
+  z: number;
+}
+
+/** An island setting's light, faced (stage.ts applyIslandTurn at t = 1). */
+export interface FacedIslandLight {
+  direct: readonly DirectLight[];
+  exposure: number;
+  ground: readonly [number, number, number];
+  sky: readonly [number, number, number];
+}
+
+const linearOf = (hex: number, scale: number) => {
+  const c = new THREE.Color().setHex(hex);
+  return [c.r * scale, c.g * scale, c.b * scale] as const;
+};
+
+/**
+ * The faced light of an island in `setting` and `light`: the sun climbed to
+ * 89.4° (azimuth 0), the fill from the side away from it (which, with the
+ * sun overhead, is overhead too), the sky light's faced colours, the faced
+ * exposure.
+ */
+export function facedIslandLight(
+  setting: IslandSetting,
+  light: LightId,
+): FacedIslandLight {
+  const look = ISLAND_SETTINGS[setting].lights[light];
+  const elevation = (89.4 * Math.PI) / 180;
+  const sun = { x: 0, y: Math.sin(elevation), z: Math.cos(elevation) };
+  const fillLength = Math.hypot(sun.x, 0.6, sun.z);
+  const sky = look.hemisphere.faced?.sky ?? look.hemisphere.sky;
+  const ground = look.hemisphere.faced?.ground ?? look.hemisphere.ground;
+  const hemisphere = look.hemisphere.intensity[1];
+  return {
+    direct: [
+      { ...sun, rgb: linearOf(look.sun.colour[1], look.sun.intensity[1]) },
+      {
+        x: -sun.x / fillLength,
+        y: 0.6 / fillLength,
+        z: -sun.z / fillLength,
+        rgb: linearOf(look.fill.colour, look.fill.intensity),
+      },
+    ],
+    exposure: look.exposure[1],
+    ground: linearOf(ground, hemisphere),
+    sky: linearOf(sky, hemisphere),
+  };
+}
+
+/** three.js's GGX highlight (BRDF_GGX) for light towards (lx, ly, lz), the camera straight above. */
+function ggx(
+  roughness: number,
+  nx: number,
+  ny: number,
+  nz: number,
+  l: DirectLight,
+) {
+  const r = Math.min(1, Math.max(0.0525, roughness));
+  const alpha = r * r;
+  const a2 = alpha * alpha;
+  // The view is straight up
+  let hx = l.x;
+  let hy = l.y + 1;
+  let hz = l.z;
+  const hl = Math.hypot(hx, hy, hz);
+  hx /= hl;
+  hy /= hl;
+  hz /= hl;
+  const dotNL = Math.max(0, nx * l.x + ny * l.y + nz * l.z);
+  const dotNV = Math.max(0, ny);
+  const dotNH = Math.max(0, nx * hx + ny * hy + nz * hz);
+  const dotVH = Math.max(0, hy);
+  const fresnel = 0.04 + 0.96 * (1 - dotVH) ** 5;
+  const gv = dotNL * Math.sqrt(a2 + (1 - a2) * dotNV * dotNV);
+  const gl = dotNV * Math.sqrt(a2 + (1 - a2) * dotNL * dotNL);
+  const visibility = 0.5 / Math.max(gv + gl, 1e-6);
+  const denominator = dotNH * dotNH * (a2 - 1) + 1;
+  const distribution = a2 / (Math.PI * denominator * denominator);
+  return { dotNL, fresnel, specular: fresnel * visibility * distribution };
+}
+
+/**
+ * A surface's light out (linear, before the exposure) under `light`: `rgb`
+ * its albedo, (nx, ny, nz) its normal facing up. A standard material as
+ * three.js shades it (diffuse less what the highlight reflects, the
+ * highlight, the sky light's diffuse less the specular's share, emissive);
+ * an unlit one its colour.
+ */
+function shade(
+  out: [number, number, number],
+  rgb: readonly [number, number, number],
+  normal: readonly [number, number, number],
+  material: THREE.Material,
+  light: FacedIslandLight,
+) {
+  const standard = material as THREE.MeshStandardMaterial;
+  if (!standard.isMeshStandardMaterial) {
+    out[0] = rgb[0];
+    out[1] = rgb[1];
+    out[2] = rgb[2];
+    return;
+  }
+  const [nx, ny, nz] = normal;
+  const metal = standard.metalness ?? 0;
+  let dr = 0;
+  let dg = 0;
+  let db = 0;
+  let sr = 0;
+  let sg = 0;
+  let sb = 0;
+  for (const l of light.direct) {
+    const { dotNL, fresnel, specular } = ggx(standard.roughness, nx, ny, nz, l);
+    const diffuse = (dotNL * (1 - fresnel)) / Math.PI;
+    dr += l.rgb[0] * diffuse;
+    dg += l.rgb[1] * diffuse;
+    db += l.rgb[2] * diffuse;
+    sr += l.rgb[0] * dotNL * specular;
+    sg += l.rgb[1] * dotNL * specular;
+    sb += l.rgb[2] * dotNL * specular;
+  }
+  // The sky light (hemisphere, up), its diffuse less the specular's share
+  const w = 0.5 * ny + 0.5;
+  const indirect = 0.95 / Math.PI;
+  dr += (light.ground[0] + (light.sky[0] - light.ground[0]) * w) * indirect;
+  dg += (light.ground[1] + (light.sky[1] - light.ground[1]) * w) * indirect;
+  db += (light.ground[2] + (light.sky[2] - light.ground[2]) * w) * indirect;
+  const emissive = standard.emissive;
+  const glow = standard.emissiveIntensity ?? 1;
+  out[0] = rgb[0] * (1 - metal) * dr + sr + (emissive ? emissive.r * glow : 0);
+  out[1] = rgb[1] * (1 - metal) * dg + sg + (emissive ? emissive.g * glow : 0);
+  out[2] = rgb[2] * (1 - metal) * db + sb + (emissive ? emissive.b * glow : 0);
+}
+
+/** three.js's NeutralToneMapping, `rgb` already exposed (in place). */
+function neutralToneMap(rgb: [number, number, number]) {
+  const start = 0.8 - 0.04;
+  const desaturation = 0.15;
+  const x = Math.min(rgb[0], rgb[1], rgb[2]);
+  const offset = x < 0.08 ? x - 6.25 * x * x : 0.04;
+  rgb[0] -= offset;
+  rgb[1] -= offset;
+  rgb[2] -= offset;
+  const peak = Math.max(rgb[0], rgb[1], rgb[2]);
+  if (peak < start) return;
+  const d = 1 - start;
+  const newPeak = 1 - (d * d) / (peak + d - start);
+  const g = 1 - 1 / (desaturation * (peak - newPeak) + 1);
+  for (let c = 0; c < 3; c++) {
+    const v = ((rgb[c] as number) * newPeak) / peak;
+    rgb[c] = v + (newPeak - v) * g;
+  }
+}
+
+const smoothstep = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** A lit linear colour to display bytes: exposure, tone mapping, sRGB, the faced lift. */
+function displayOf(
+  out: [number, number, number],
+  exposure: number,
+): [number, number, number] {
+  out[0] *= exposure;
+  out[1] *= exposure;
+  out[2] *= exposure;
+  neutralToneMap(out);
+  for (let c = 0; c < 3; c++) {
+    const v = toSrgb(out[c] as number) / 255;
+    const lifted = v * (1 + RASTER_FACED_LIFT * smoothstep(0.3, 0.75, v));
+    out[c] = 255 * Math.min(1, lifted);
+  }
+  return out;
+}
+
 const corner = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+const normal: [number, number, number] = [0, 1, 0];
+const shaded: [number, number, number] = [0, 0, 0];
+
+/** A triangle's normal, turned to face up (the side the camera above sees), into `normal`. */
+function faceNormal(points: THREE.Vector3[]) {
+  const [a, b, c] = points as [THREE.Vector3, THREE.Vector3, THREE.Vector3];
+  const ux = b.x - a.x;
+  const uy = b.y - a.y;
+  const uz = b.z - a.z;
+  const vx = c.x - a.x;
+  const vy = c.y - a.y;
+  const vz = c.z - a.z;
+  let nx = uy * vz - uz * vy;
+  let ny = uz * vx - ux * vz;
+  let nz = ux * vy - uy * vx;
+  const length = Math.hypot(nx, ny, nz) || 1;
+  const sign = ny < 0 ? -1 : 1;
+  nx = (nx / length) * sign;
+  ny = (ny / length) * sign;
+  nz = (nz / length) * sign;
+  normal[0] = nx;
+  normal[1] = ny;
+  normal[2] = nz;
+}
 const instanceMatrix = new THREE.Matrix4();
 const worldMatrix = new THREE.Matrix4();
 const instanceColour = new THREE.Color();
@@ -87,10 +321,21 @@ export function rasterTopView(
   {
     width = 640,
     supersample = 2,
-  }: Pick<TopViewOptions, "width" | "supersample"> = {},
+    light = (group.userData.facedLight as LightId | undefined) ?? "day",
+  }: Pick<TopViewOptions, "width" | "supersample" | "light"> = {},
 ): TopViewPixels {
   const across = Math.round(width * supersample);
-  const half = size / 2 + QUIET;
+  // An island's quiet zone is the code's own (4 modules), a tile scene's 2,
+  // as the stage frames them (stage.ts `codePixels`)
+  const quiet = group.userData.island ? QUIET_ZONE : QUIET;
+  const setting = (
+    group.userData.island as { setting?: IslandSetting } | undefined
+  )?.setting;
+  const lit =
+    setting && LIT_LIGHTS.includes(light)
+      ? facedIslandLight(setting, light)
+      : null;
+  const half = size / 2 + quiet;
   const scale = across / (half * 2);
   const depth = new Float32Array(across * across).fill(-Infinity);
   // Linear colours; white where nothing is drawn
@@ -156,7 +401,13 @@ export function rasterTopView(
           const r = material.color.r * instanceColour.r * (useVertex ? vr : 1);
           const g = material.color.g * instanceColour.g * (useVertex ? vg : 1);
           const b = material.color.b * instanceColour.b * (useVertex ? vb : 1);
-          fill(corner, r, g, b);
+          if (lit) {
+            faceNormal(corner);
+            shade(shaded, [r, g, b], normal, material, lit);
+            fill(corner, shaded[0], shaded[1], shaded[2]);
+          } else {
+            fill(corner, r, g, b);
+          }
         }
       }
     }
@@ -196,8 +447,26 @@ export function rasterTopView(
     }
   }
 
-  // To sRGB bytes, averaged down `supersample` × `supersample` (in sRGB, as a
+  // To display bytes, averaged down `supersample` × `supersample` (in sRGB, as a
   // canvas scales an image)
+  const display = new Float32Array(across * across * 3);
+  const one: [number, number, number] = [0, 0, 0];
+  for (let at = 0; at < across * across; at++) {
+    const i = at * 3;
+    if (lit && depth[at] !== Number.NEGATIVE_INFINITY) {
+      one[0] = linear[i] as number;
+      one[1] = linear[i + 1] as number;
+      one[2] = linear[i + 2] as number;
+      displayOf(one, lit.exposure);
+      display[i] = one[0];
+      display[i + 1] = one[1];
+      display[i + 2] = one[2];
+    } else {
+      display[i] = toSrgb(linear[i] as number);
+      display[i + 1] = toSrgb(linear[i + 1] as number);
+      display[i + 2] = toSrgb(linear[i + 2] as number);
+    }
+  }
   const data = new Uint8ClampedArray(width * width * 4);
   const step = across / width;
   for (let y = 0; y < width; y++) {
@@ -213,9 +482,9 @@ export function rasterTopView(
       for (let sy = fromY; sy < toY; sy++) {
         for (let sx = fromX; sx < toX; sx++) {
           const at = (sy * across + sx) * 3;
-          r += toSrgb(linear[at] as number);
-          g += toSrgb(linear[at + 1] as number);
-          b += toSrgb(linear[at + 2] as number);
+          r += display[at] as number;
+          g += display[at + 1] as number;
+          b += display[at + 2] as number;
           n++;
         }
       }
@@ -226,7 +495,7 @@ export function rasterTopView(
       data[out + 3] = 255;
     }
   }
-  return { data, height: width, modules: size, quiet: QUIET, width };
+  return { data, height: width, modules: size, quiet, width };
 }
 
 /** The faced view of `definition` for `link` in `colour`, built and drawn. */

@@ -9,14 +9,6 @@ import {
   unbanUserAction,
 } from "../actions";
 import {
-  approveAffiliateAction,
-  markAffiliatePaidAction,
-  reinstateAffiliateAction,
-  rejectAffiliateAction,
-  suspendAffiliateAction,
-  voidCommissionAction,
-} from "../affiliates/actions";
-import {
   setDynamicCodeActiveAction,
   setDynamicCodePausedAction,
 } from "../codes/actions";
@@ -66,12 +58,6 @@ const ACTIONS = {
   setAppSuspended: setOAuthAppSuspendedAction,
   resendInvitation: resendInvitationAction,
   deleteAccount: deleteUserAccountAction,
-  approveAffiliate: approveAffiliateAction,
-  rejectAffiliate: rejectAffiliateAction,
-  suspendAffiliate: suspendAffiliateAction,
-  reinstateAffiliate: reinstateAffiliateAction,
-  markAffiliatePaid: markAffiliatePaidAction,
-  voidCommission: voidCommissionAction,
 } as const;
 
 export type AdminActionName = keyof typeof ACTIONS;

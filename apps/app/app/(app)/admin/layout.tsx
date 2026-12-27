@@ -34,7 +34,6 @@ export default async function AdminLayout({
             adminConsoleUrl: env.ADMIN_CONSOLE_URL,
             secret: env.CONSOLE_ZONE_KEY,
           })}
-          consoleEnabled={Boolean(env.CONSOLE_ORIGIN)}
           counts={getMenuCounts()}
           search={
             <Suspense fallback={<div className="qad-search-slot" />}>

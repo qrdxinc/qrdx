@@ -1239,7 +1239,15 @@ const crustInside = (k: Kit) => k.HALF * Math.SQRT2 + 0.15;
  * as big as the code's biggest slices), close together like a well-topped
  * pizza, kept off the quiet zone and inside the crust.
  */
-function pizzaRound(k: Kit) {
+function pizzaRound(
+  k: Kit,
+  /**
+   * Generate's toppings (components/scene/generated): what lies round the
+   * code instead of this scene's mix, each a name drawn here or its own
+   * `draw`. Left out, this scene's own mix.
+   */
+  foods?: readonly RoundFood[],
+) {
   const sheet = sheetOf(k);
   const on = (x: number, z: number) => sheet.at(x, z) - 0.015;
   const inside = crustInside(k);
@@ -1253,17 +1261,21 @@ function pizzaRound(k: Kit) {
       const z = k.Z0(r) + 0.5 + k.R(-0.25, 0.25);
       const h = k.hash(r * 13 + 5, c * 29 + 11);
       if (h < 0.22) continue;
-      const what = k.weighted<[string, number]>([
-        [["pepperoni", k.R(0.85, 1.2)], 5],
-        [["olives", 0.8], 2.4],
-        [["basil", k.R(0.75, 1.05)], 1.6],
-        [["mushroom", k.R(0.55, 0.75)], 2],
-        [["onion", k.R(0.5, 0.7)], 1.2],
-        [["pepper", k.R(0.5, 0.7)], 1.4],
-        [["sausage", 0.7], 1.4],
-        [["bubble", k.R(0.25, 0.4)], 1.6],
-        [["burnt", k.R(0.28, 0.4)], 0.8],
-      ]);
+      const what = foods
+        ? k.weighted<[string, number]>(
+            foods.map((f) => [[f.name, k.R(f.size[0], f.size[1])], f.weight]),
+          )
+        : k.weighted<[string, number]>([
+            [["pepperoni", k.R(0.85, 1.2)], 5],
+            [["olives", 0.8], 2.4],
+            [["basil", k.R(0.75, 1.05)], 1.6],
+            [["mushroom", k.R(0.55, 0.75)], 2],
+            [["onion", k.R(0.5, 0.7)], 1.2],
+            [["pepper", k.R(0.5, 0.7)], 1.4],
+            [["sausage", 0.7], 1.4],
+            [["bubble", k.R(0.25, 0.4)], 1.6],
+            [["burnt", k.R(0.28, 0.4)], 0.8],
+          ]);
       const [name, rad] = what;
       // Off the quiet zone, inside the crust
       if (Math.max(Math.abs(x), Math.abs(z)) - rad < k.HALF + 0.12) continue;
@@ -1274,7 +1286,9 @@ function pizzaRound(k: Kit) {
           taken.add(key(r + dr, c + dc));
       }
       const y = on(x, z);
-      if (name === "pepperoni") pepperoniSlice(k, x, z, y, rad, 0.06);
+      const own = foods?.find((f) => f.name === name)?.draw;
+      if (own) own(k, x, z, y, rad);
+      else if (name === "pepperoni") pepperoniSlice(k, x, z, y, rad, 0.06);
       else if (name === "olives") {
         const a0 = k.rand() * TAU;
         const n = k.rand() < 0.5 ? 3 : 4;
@@ -1796,6 +1810,15 @@ function kitchen(k: Kit) {
   steam(k, crustRing(k));
 }
 
+/** A topping round the code (`pizzaRound`): this scene's own by `name`, or drawn by `draw`. */
+interface RoundFood {
+  draw?: (k: Kit, x: number, z: number, y: number, size: number) => void;
+  name: string;
+  /** Its size (a slice's radius), picked between the two */
+  size: readonly [number, number];
+  weight: number;
+}
+
 /** Round the code: drawn with the cheese (`pizzaRound`), nothing a cell. */
 const sauceRound = () => undefined;
 
@@ -1817,3 +1840,35 @@ export const pizza: SceneDefinition = islandScene(
   2.2,
   "counter",
 );
+
+export type { RoundFood };
+// Generate builds its scenes from this scene's own pieces
+// (components/scene/generated/world-parts.ts). Exported only: nothing
+// here changes how this scene is drawn.
+export {
+  basil,
+  charred,
+  cheese,
+  crustInside,
+  crustRing,
+  eyeFood,
+  kitchen,
+  mozzarella,
+  mushrooms,
+  oil,
+  oliveLine,
+  olives,
+  onions,
+  pepperoni,
+  peppers,
+  pizzaRound,
+  quietCheese,
+  redOnion,
+  rosette,
+  sauceRound,
+  sausage,
+  sheetOf,
+  steam,
+  theme,
+  yellowPepper,
+};

@@ -17,9 +17,10 @@ import {
   type SQL,
   sum,
 } from "drizzle-orm";
+import { SCENE_SPEC_VERSION } from "@/components/scene/generated/spec";
 import { env } from "@/env";
 import { SCENE_GENERATE_PER_MONTH } from "@/lib/plan-allowances";
-import { getPaidPlanForScope, getPlanForScope } from "@/lib/plans";
+import { getPaidPlanForScope, getTrialPlanForScope } from "@/lib/plans";
 import type { Plan } from "@/lib/pricing";
 import {
   SCENE_CEILING_MICROS,
@@ -140,15 +141,18 @@ export function allowanceOf(
 }
 
 /**
- * The plan a trial or a Pro preview gives the workspace, which Generate
- * doesn't use until it's paid; null when nothing unpaid lifts it.
+ * The plan a running trial gives the workspace, which Generate waits for
+ * until the trial's first payment (the gate says "It starts with your first
+ * payment."); null when no trial gives more than the paid plan. A Pro
+ * preview isn't a trial: it has no payment coming, so it gets Free's gate
+ * as it is (owner, 26 Dec 2026).
  */
 export async function unpaidPlan(scope: SceneScope): Promise<Plan | null> {
-  const [plan, paid] = await Promise.all([
-    getPlanForScope(scope),
+  const [trial, paid] = await Promise.all([
+    getTrialPlanForScope(scope),
     getPaidPlanForScope(scope),
   ]);
-  return plan !== paid && sceneLimit(plan) > sceneLimit(paid) ? plan : null;
+  return sceneLimit(trial) > sceneLimit(paid) ? trial : null;
 }
 
 // ── Attempt caps ───────────────────────────────────────────────────────────
@@ -329,7 +333,9 @@ export async function reserveScene(
           status: "pending",
           prompt,
           plan,
-          // The kit that checks and draws it (the column's default is phase A's "pixel")
+          // The spec version and the kit that checks and draws it, written
+          // from their constants rather than left to the columns' defaults
+          specVersion: SCENE_SPEC_VERSION,
           kit: SCENE_KIT,
         })
         .returning({ createdAt: generatedScene.createdAt });

@@ -22,7 +22,11 @@ import {
   SCENE_MODEL_TIMEOUT_MS,
 } from "@/lib/scenes/config";
 import { screenSceneLabels } from "@/lib/scenes/content-screen";
-import { SCENE_SYSTEM, sceneRepairMessage } from "@/lib/scenes/generate-prompt";
+import {
+  SCENE_SYSTEM,
+  sceneRepairMessage,
+  sceneRequestMessage,
+} from "@/lib/scenes/generate-prompt";
 
 // The AI half of Generate: one text-model call through the gateway that
 // answers with a scene spec as structured output, then the sanitiser. When
@@ -180,11 +184,11 @@ function refusalOf(raw: unknown): SpecRefusal | null {
     : "other";
 }
 
-/** A spec, its labels screened; or why there's none. */
-function outcomeOf(raw: unknown): SpecOutcome {
+/** A spec, its labels screened; or why there's none. `prompt` seeds what the answer leaves open. */
+function outcomeOf(raw: unknown, prompt: string): SpecOutcome {
   const refused = refusalOf(raw);
   if (refused) return { kind: "refused", reason: refused };
-  const { spec, issues } = sanitizeSceneSpecDetailed(raw);
+  const { spec, issues } = sanitizeSceneSpecDetailed(raw, { seed: prompt });
   if (!spec) return { kind: "invalid", issues };
   const labels = screenSceneLabels(spec);
   if (!labels.ok) return { kind: "refused", reason: labels.reason };
@@ -193,6 +197,8 @@ function outcomeOf(raw: unknown): SpecOutcome {
 
 export interface GenerateSpecOptions {
   prompt: string;
+  /** The language of the name, line and palette names, by its English name (the page's) */
+  language: string;
   signal: AbortSignal;
   /** Milliseconds since the epoch by which the model's part must end (the check's time is kept back) */
   deadline: number;
@@ -207,12 +213,15 @@ export interface GenerateSpecOptions {
  */
 export async function generateSceneSpec({
   prompt,
+  language,
   signal,
   deadline,
   tally,
   model = gatewaySceneModel,
 }: GenerateSpecOptions): Promise<SpecOutcome> {
-  const messages: ModelMessage[] = [{ role: "user", content: prompt }];
+  const messages: ModelMessage[] = [
+    { role: "user", content: sceneRequestMessage(prompt, language) },
+  ];
   let outcome: SpecOutcome = { kind: "invalid", issues: [] };
   for (let call = 0; call < 2; call += 1) {
     const timeoutMs = Math.min(
@@ -231,7 +240,7 @@ export async function generateSceneSpec({
     tally.inputTokens += answer.inputTokens;
     tally.outputTokens += answer.outputTokens;
     tally.costMicros += answer.costMicros;
-    outcome = outcomeOf(answer.output);
+    outcome = outcomeOf(answer.output, prompt);
     if (outcome.kind !== "invalid") return outcome;
     messages.push(
       { role: "assistant", content: answer.text || "{}" },

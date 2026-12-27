@@ -525,7 +525,7 @@ export const subscription = pgTable(
   (table) => [
     index("subscription_status_idx").on(table.status),
     index("subscription_user_id_idx").on(table.userId),
-    // /admin/subscriptions, newest first a page at a time.
+    // The console's subscriptions list, newest first a page at a time.
     index("subscription_created_at_id_idx").on(
       table.createdAt.desc().nullsFirst(),
       table.id.desc().nullsFirst()
@@ -2896,10 +2896,12 @@ export const generatedScene = pgTable(
     prompt: text("prompt").notNull(),
     name: text("name"),
     spec: jsonb("spec").$type<Record<string, unknown>>(),
-    specVersion: integer("spec_version").notNull().default(1),
-    // The adapter that checked the spec (apps/app lib/scenes/config.ts
-    // SCENE_KIT, "organic"; the default is phase A's "pixel")
-    kit: text("kit").notNull().default("pixel"),
+    // The spec's version (apps/app components/scene/generated/spec.ts
+    // SCENE_SPEC_VERSION, 2), written on every insert
+    specVersion: integer("spec_version").notNull().default(2),
+    // The kit that checked the spec and draws it (apps/app
+    // lib/scenes/config.ts SCENE_KIT, "sekai"), written on every insert
+    kit: text("kit").notNull().default("sekai"),
     // The safety level the server's scan check settled on (0 to 3)
     safety: integer("safety").notNull().default(0),
     scores: jsonb("scores").$type<GeneratedSceneScores>(),

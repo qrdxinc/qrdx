@@ -280,7 +280,13 @@ describe("llms.txt", () => {
   });
 
   it("leaves out what this deployment can't offer", () => {
-    const off = new Set(["customDomains", "aiArt", "aiThemes", "conversions"]);
+    const off = new Set([
+      "customDomains",
+      "aiArt",
+      "aiThemes",
+      "conversions",
+      "sceneGenerate",
+    ]);
     const limited = buildLlmsTxt(
       fixture({
         offers: (feature) => !off.has(feature),
@@ -292,9 +298,14 @@ describe("llms.txt", () => {
     expect(limited).not.toContain(`${LOCAL.origin}/ai)`);
     expect(limited).not.toMatch(/AI art/);
     expect(limited).toContain("): Scan analytics, retargeting pixels\n");
+    expect(limited).not.toContain("build a new scene");
+    expect(limited).toContain("exactly as typed; no account, nothing stored\n");
     // All of them are there where they're offered.
     expect(text).toMatch(/custom domains/i);
     expect(text).toContain(`${LOCAL.origin}/ai/art)`);
+    expect(text).toContain(
+      "A paid workspace can also have AI build a new scene from a description",
+    );
     expect(text).toContain(
       "): Scan analytics, retargeting pixels and conversion tracking\n",
     );

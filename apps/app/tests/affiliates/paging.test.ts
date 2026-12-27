@@ -1,11 +1,10 @@
-// The affiliate pages read sums, not every row: /admin/affiliates pages its
-// three lists and gets each affiliate's sign-ups, paying customers and
-// pending / payable / paid money from SQL aggregates; the admin's affiliate
-// page and Settings → Affiliate program page the commissions table (25 a
-// page, newest payment first) while their totals still cover every
-// commission. Checked here against what the pages computed before, row by
+// Settings → Affiliate program reads sums, not every row: sign-ups, paying
+// customers and pending / payable / paid money come from SQL aggregates, and
+// the commissions table is paged (25 a page, newest payment first) while the
+// totals still cover every commission. Checked here against adding up every
 // row in JavaScript (totalsOf over every commission), on the in-memory
-// database.
+// database. The back-office console's copy of these queries is compared with
+// this one in its own tests.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock(
@@ -19,34 +18,18 @@ vi.mock(
 
 import {
   type CommissionView,
-  listAffiliatesForAdmin,
   loadAffiliateDashboard,
-  loadAffiliateForAdmin,
   type MoneyTotals,
   totalsOf,
 } from "@/lib/affiliates/program";
 import { effectiveCommissionStatus } from "@/lib/affiliates/rules";
-import { PAGE_SIZE } from "@/lib/paging";
-import { fakeDb, type Row } from "../support/fake-db";
+import { fakeDb } from "../support/fake-db";
 import { createRandom } from "../support/prng";
 import { AFFILIATE_USER, resetAffiliateDb } from "./seed";
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = new Date("2026-06-15T12:00:00Z");
 const daysFromNow = (days: number) => new Date(NOW.getTime() + days * DAY);
-
-function seedUser(id: string) {
-  fakeDb.seed("user", [
-    {
-      id,
-      email: `${id}@example.com`,
-      name: id,
-      emailVerified: true,
-      createdAt: NOW,
-      updatedAt: NOW,
-    },
-  ]);
-}
 
 function seedAffiliateRow(
   id: string,
@@ -133,7 +116,7 @@ function seedReferralRow(affiliateId: string, firstPaidAt: Date | null) {
   ]);
 }
 
-/** What the admin list showed for an affiliate before: every row, in JS. */
+/** An affiliate's figures from every row, in JS. */
 function figuresTheOldWay(affiliateId: string): {
   signUps: number;
   payingCustomers: number;
@@ -184,176 +167,46 @@ function seedRandomCommissions(affiliateId: string, seed: number) {
   }
 }
 
-const newestFirst = (rows: Row[]) =>
-  [...rows]
-    .sort(
-      (a, b) =>
-        (b.createdAt as Date).getTime() - (a.createdAt as Date).getTime() ||
-        String(b.id).localeCompare(String(a.id)),
-    )
-    .map((row) => row.id as string);
-
 beforeEach(() => {
   resetAffiliateDb();
   commissionSeq = 0;
   referralSeq = 0;
 });
 
-describe("/admin/affiliates", () => {
-  // 33 approved or suspended (two pages), 27 applications (two pages), 3
-  // rejected, and one approved affiliate whose account is gone.
-  function seedProgram() {
-    const statuses = [
-      ...Array.from({ length: 33 }, (_, i) =>
-        i % 5 === 0 ? "suspended" : "approved",
-      ),
-      ...Array.from({ length: 27 }, () => "pending"),
-      ...Array.from({ length: 3 }, () => "rejected"),
-    ];
-    statuses.forEach((status, i) => {
-      const id = `aff_${String(i).padStart(2, "0")}`;
-      seedUser(`user_${id}`);
-      // Every third one applied at the same moment as another.
-      seedAffiliateRow(id, status, daysFromNow(-100 + (i - (i % 3))));
-      seedRandomCommissions(id, 1000 + i);
-    });
-    seedAffiliateRow("aff_orphan", "approved", NOW, "user_gone");
-    seedCommission("aff_orphan", { availableAt: daysFromNow(-1) });
-    seedReferralRow("aff_orphan", NOW);
-  }
-
-  const listed = () =>
-    fakeDb
-      .rows("affiliate")
-      .filter((row) => fakeDb.find("user", { id: row.userId }));
-
-  it("shows each affiliate's figures exactly as adding up every row did", async () => {
-    seedProgram();
-    const seen: string[] = [];
-    for (const page of [1, 2]) {
-      const loaded = await listAffiliatesForAdmin(NOW, { affiliates: page });
+describe("an affiliate's figures", () => {
+  it("are exactly what adding up every row gives, in every state", async () => {
+    let everyBucket = false;
+    for (let seed = 1000; seed < 1033; seed++) {
+      resetAffiliateDb();
+      seedAffiliateRow("aff_mine", "approved", NOW, AFFILIATE_USER.id);
+      seedRandomCommissions("aff_mine", seed);
+      // Someone else's money is never counted.
+      seedRandomCommissions("aff_other", seed + 1000);
+      const loaded = await loadAffiliateDashboard(AFFILIATE_USER.id, NOW);
       if (!loaded.ready) throw new Error("not ready");
-      const { affiliates } = loaded.value;
-      expect(affiliates.total).toBe(33);
-      expect(affiliates.page).toBe(page);
-      for (const row of affiliates.rows) {
-        seen.push(row.id);
-        expect(
-          {
-            signUps: row.signUps,
-            payingCustomers: row.payingCustomers,
-            totals: row.totals,
-          },
-          row.id,
-        ).toEqual(figuresTheOldWay(row.id));
-      }
-    }
-    const active = listed().filter(
-      (row) => row.status === "approved" || row.status === "suspended",
-    );
-    expect(seen).toEqual(newestFirst(active));
-    // Some affiliate has money in every bucket, so the comparison means something.
-    const everyBucket = active.some((row) => {
-      const { totals } = figuresTheOldWay(row.id as string);
-      return Object.values(totals).every(
+      const { signUps, payingCustomers, totals } = loaded.value;
+      const expected = figuresTheOldWay("aff_mine");
+      expect({ signUps, payingCustomers, totals }, String(seed)).toEqual(
+        expected,
+      );
+      everyBucket ||= Object.values(expected.totals).every(
         (bucket) => Object.keys(bucket).length > 0,
       );
-    });
+    }
+    // Some run has money in every bucket, so the comparison means something.
     expect(everyBucket).toBe(true);
-  });
-
-  it("counts the cards over everyone listed, as before", async () => {
-    seedProgram();
-    const loaded = await listAffiliatesForAdmin(NOW);
-    if (!loaded.ready) throw new Error("not ready");
-    const rows = listed();
-    const active = rows.filter(
-      (row) => row.status === "approved" || row.status === "suspended",
-    );
-    expect(loaded.value.stats).toEqual({
-      applications: rows.filter((row) => row.status === "pending").length,
-      approved: rows.filter((row) => row.status === "approved").length,
-      withPayableBalance: active.filter(
-        (row) =>
-          Object.keys(figuresTheOldWay(row.id as string).totals.payable)
-            .length > 0,
-      ).length,
-      signUps: rows.reduce(
-        (sum, row) => sum + figuresTheOldWay(row.id as string).signUps,
-        0,
-      ),
-    });
-    expect(loaded.value.stats.applications).toBe(27);
-    expect(loaded.value.stats.withPayableBalance).toBeGreaterThan(0);
-  });
-
-  it("pages applications and rejected on their own, newest first", async () => {
-    seedProgram();
-    const pending = newestFirst(
-      listed().filter((row) => row.status === "pending"),
-    );
-    const first = await listAffiliatesForAdmin(NOW, { applications: 1 });
-    const second = await listAffiliatesForAdmin(NOW, {
-      applications: 2,
-      rejected: 1,
-    });
-    if (!(first.ready && second.ready)) throw new Error("not ready");
-    expect(first.value.applications.rows).toHaveLength(PAGE_SIZE);
-    expect(second.value.applications.page).toBe(2);
-    expect(
-      [...first.value.applications.rows, ...second.value.applications.rows].map(
-        (row) => row.id,
-      ),
-    ).toEqual(pending);
-    expect(second.value.rejected).toMatchObject({ total: 3, page: 1 });
-    expect(second.value.rejected.rows.map((row) => row.statusNote)).toEqual([
-      "Not a fit",
-      "Not a fit",
-      "Not a fit",
-    ]);
-  });
-
-  it("shows the last page for a page past the end", async () => {
-    seedProgram();
-    const loaded = await listAffiliatesForAdmin(NOW, {
-      affiliates: 40,
-      applications: 9,
-      rejected: 5,
-    });
-    if (!loaded.ready) throw new Error("not ready");
-    const { affiliates, applications, rejected } = loaded.value;
-    expect(affiliates.page).toBe(2);
-    expect(affiliates.rows).toHaveLength(8);
-    expect(applications.page).toBe(2);
-    expect(applications.rows).toHaveLength(2);
-    expect(rejected.page).toBe(1);
-    expect(rejected.rows).toHaveLength(3);
-  });
-
-  it("is empty, on page 1, with no affiliates at all", async () => {
-    const loaded = await listAffiliatesForAdmin(NOW, { affiliates: 3 });
-    expect(loaded).toEqual({
-      ready: true,
-      value: {
-        stats: {
-          applications: 0,
-          approved: 0,
-          withPayableBalance: 0,
-          signUps: 0,
-        },
-        applications: { rows: [], total: 0, page: 1 },
-        affiliates: { rows: [], total: 0, page: 1 },
-        rejected: { rows: [], total: 0, page: 1 },
-      },
-    });
   });
 });
 
 describe("an affiliate's commissions", () => {
   // 60 commissions; payments made at the same moment come in pairs.
   function seedSixty() {
-    seedUser("user_aff_big");
-    seedAffiliateRow("aff_big", "approved", daysFromNow(-200));
+    seedAffiliateRow(
+      "aff_big",
+      "approved",
+      daysFromNow(-200),
+      AFFILIATE_USER.id,
+    );
     for (let i = 0; i < 60; i++) {
       seedCommission("aff_big", {
         orderPaidAt: daysFromNow(-Math.floor(i / 2)),
@@ -384,8 +237,10 @@ describe("an affiliate's commissions", () => {
     const all = inOrder().map((row) => row.id);
     const pages = [];
     for (const page of [1, 2, 3]) {
-      const loaded = await loadAffiliateForAdmin("aff_big", NOW, { page });
-      if (!(loaded.ready && loaded.value)) throw new Error("no affiliate");
+      const loaded = await loadAffiliateDashboard(AFFILIATE_USER.id, NOW, {
+        page,
+      });
+      if (!loaded.ready) throw new Error("not ready");
       pages.push(loaded.value.commissions);
     }
     expect(pages.map((page) => [page.page, page.total])).toEqual([
@@ -410,8 +265,10 @@ describe("an affiliate's commissions", () => {
 
   it("shows the last page for a page past the end", async () => {
     seedSixty();
-    const loaded = await loadAffiliateForAdmin("aff_big", NOW, { page: 99 });
-    if (!(loaded.ready && loaded.value)) throw new Error("no affiliate");
+    const loaded = await loadAffiliateDashboard(AFFILIATE_USER.id, NOW, {
+      page: 99,
+    });
+    if (!loaded.ready) throw new Error("not ready");
     expect(loaded.value.commissions.page).toBe(3);
     expect(ids(loaded.value.commissions.rows)).toEqual(
       inOrder()
@@ -424,25 +281,26 @@ describe("an affiliate's commissions", () => {
     seedSixty();
     seedReferralRow("aff_big", NOW);
     seedReferralRow("aff_big", null);
-    const loaded = await loadAffiliateForAdmin("aff_big", NOW, { page: 2 });
-    if (!(loaded.ready && loaded.value)) throw new Error("no affiliate");
-    const { affiliate } = loaded.value;
-    expect({
-      signUps: affiliate.signUps,
-      payingCustomers: affiliate.payingCustomers,
-      totals: affiliate.totals,
-    }).toEqual(figuresTheOldWay("aff_big"));
+    const loaded = await loadAffiliateDashboard(AFFILIATE_USER.id, NOW, {
+      page: 2,
+    });
+    if (!loaded.ready) throw new Error("not ready");
+    const { signUps, payingCustomers, totals } = loaded.value;
+    expect({ signUps, payingCustomers, totals }).toEqual(
+      figuresTheOldWay("aff_big"),
+    );
     // Every fourth is paid: 15 of them, 5 in euros, all on pages 1 to 3.
-    expect(affiliate.totals.paid).toEqual({ eur: 650, usd: 1300 });
+    expect(totals.paid).toEqual({ eur: 650, usd: 1300 });
   });
 
   it("an affiliate without any is on page 1 of nothing", async () => {
-    seedUser("user_aff_new");
-    seedAffiliateRow("aff_new", "approved", NOW);
-    const loaded = await loadAffiliateForAdmin("aff_new", NOW, { page: 4 });
-    if (!(loaded.ready && loaded.value)) throw new Error("no affiliate");
+    seedAffiliateRow("aff_new", "approved", NOW, AFFILIATE_USER.id);
+    const loaded = await loadAffiliateDashboard(AFFILIATE_USER.id, NOW, {
+      page: 4,
+    });
+    if (!loaded.ready) throw new Error("not ready");
     expect(loaded.value.commissions).toEqual({ rows: [], total: 0, page: 1 });
-    expect(loaded.value.affiliate.totals).toEqual({
+    expect(loaded.value.totals).toEqual({
       pending: {},
       payable: {},
       paid: {},

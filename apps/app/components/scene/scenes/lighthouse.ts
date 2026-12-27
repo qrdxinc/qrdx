@@ -1477,3 +1477,29 @@ export const lighthouse: SceneDefinition = islandScene(
   2.2,
   "sea",
 );
+
+// Generate builds its scenes from this scene's own pieces
+// (components/scene/generated/world-parts.ts). Exported only: nothing
+// here changes how this scene is drawn.
+export {
+  boat,
+  cottages,
+  croft,
+  flags,
+  gorse,
+  heather,
+  lighthouseCentre,
+  NIGHT,
+  pots,
+  ringPath,
+  shed,
+  sheep,
+  sheepfold,
+  store,
+  theme,
+  thrift,
+  timingPiece,
+  tor,
+  washing,
+  yardEye,
+};

@@ -1,51 +1,13 @@
-// The console: QRdx's back office, a separate Next.js app. Two ways to
-// reach it, both off until their variable is set (self-hosting, and qrdx.dev
-// until the cutover):
-// - ADMIN_CONSOLE_URL: the console at its own address
-//   (https://console.qrdx.dev) with clean URLs (/users/<id>, /growth) and its
-//   own sign-in through this app's OAuth provider (lib/admin-console). It
-//   serves every admin section (ADMIN_CONSOLE_SECTIONS): the main app
-//   redirects all of /admin there, links there instead of to /admin, and
-//   confirms the console's sensitive actions on /oauth/confirm.
-// - CONSOLE_ORIGIN: five sections proxied behind /admin/<section> on
-//   qrdx.dev (the first design, CONSOLE_SECTIONS; its code stays until the
-//   clean-up).
-// Unset, nothing changes and the main app serves its own pages. Both apps
-// import these lists. Pure: next.config.ts, proxy.ts, client components and
-// tests import it.
-
-/**
- * The /admin sections the proxied console (CONSOLE_ORIGIN) serves:
- * /admin/<section> and below. The console at its own address serves all of
- * them: ADMIN_CONSOLE_SECTIONS.
- */
-export const CONSOLE_SECTIONS = [
-  "growth",
-  "numbers",
-  "subscriptions",
-  "ai-usage",
-  "affiliates",
-] as const;
-
-export type ConsoleSection = (typeof CONSOLE_SECTIONS)[number];
-
-/** The console's assetPrefix: its build assets live under it on qrdx.dev. */
-export const CONSOLE_ASSET_PREFIX = "/console-static";
-
-/**
- * The request header the main app's proxy.ts sets on console pages, from
- * CONSOLE_ZONE_KEY, after dropping any copy the browser sent. The console
- * sends requests without it to qrdx.dev. That keeps its own address out of
- * search results; the session check is what keeps people out.
- */
-export const CONSOLE_KEY_HEADER = "x-qrdx-zone-key";
-
-/** A next.config rewrite that only applies on the hosts given. */
-export interface ConsoleRewrite {
-  source: string;
-  destination: string;
-  has: { type: "host"; value: string }[];
-}
+// The console: QRdx's back office, a separate Next.js app at its own address
+// (https://console.qrdx.dev), with clean URLs (/users/<id>, /growth) and its
+// own sign-in through this app's OAuth provider (lib/admin-console). It
+// serves every admin section (ADMIN_CONSOLE_SECTIONS), some of which this app
+// has no page for (CONSOLE_ONLY_SECTIONS). ADMIN_CONSOLE_URL turns it on: the
+// main app then redirects all of /admin there, links there instead of to
+// /admin, and confirms the console's sensitive actions on /oauth/confirm.
+// Unset (self-hosting), the main app serves its own admin pages. Both apps
+// import these lists. Pure: next.config.ts, client components and tests
+// import it.
 
 export interface ConsoleZoneOptions {
   /**
@@ -68,9 +30,9 @@ function withoutTrailingSlashes(url: string): string {
 const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1"]);
 
 /**
- * Whether `value` can be CONSOLE_ORIGIN or ADMIN_CONSOLE_URL: an origin and
- * nothing else (no path, query, hash or credentials; trailing slashes are
- * fine), over https, or over http on localhost for local development.
+ * Whether `value` can be ADMIN_CONSOLE_URL: an origin and nothing else (no
+ * path, query, hash or credentials; trailing slashes are fine), over https,
+ * or over http on localhost for local development.
  */
 export function isConsoleOrigin(value: string): boolean {
   let url: URL;
@@ -85,104 +47,12 @@ export function isConsoleOrigin(value: string): boolean {
   return secure && withoutTrailingSlashes(value).toLowerCase() === url.origin;
 }
 
-/**
- * The main app's beforeFiles rewrites that send the console's sections and
- * build assets to the console at `origin` (its origin is used, so a stray
- * path or query can't end up in the destinations). None while `origin` is
- * unset or empty: the main app keeps serving its own pages.
- *
- * A section name fills a whole segment, so /admin/growthx and the other
- * /admin sections never match.
- */
-export function consoleZoneRewrites(
-  origin: string | undefined,
-  { hosts }: ConsoleZoneOptions
-): ConsoleRewrite[] {
-  if (!origin) return [];
-  const zone = new URL(origin).origin;
-  const has = [{ type: "host" as const, value: hosts }];
-  return [
-    {
-      source: `/admin/:section(${CONSOLE_SECTIONS.join("|")})/:path*`,
-      destination: `${zone}/admin/:section/:path*`,
-      has,
-    },
-    {
-      source: `${CONSOLE_ASSET_PREFIX}/:path*`,
-      destination: `${zone}${CONSOLE_ASSET_PREFIX}/:path*`,
-      has,
-    },
-  ];
-}
-
-// Next matches beforeFiles rewrites without regard to case (it never passes
-// them experimental.caseSensitiveRoutes), so these do too.
-const SECTION_PATH = new RegExp(
-  `^/admin/(${CONSOLE_SECTIONS.join("|")})(?:/|$)`,
-  "i"
-);
-const ASSET_PATH = new RegExp(`^${CONSOLE_ASSET_PREFIX}(?:/|$)`, "i");
-
-/** The console section `pathname` is in (/admin/<section> or below), or null. */
-export function consoleSection(pathname: string): ConsoleSection | null {
-  const section = SECTION_PATH.exec(pathname)?.[1];
-  return section ? (section.toLowerCase() as ConsoleSection) : null;
-}
-
-/**
- * Whether the console serves `pathname` once CONSOLE_ORIGIN is set: one of
- * its sections' pages, or its build assets.
- */
-export function isConsolePath(pathname: string): boolean {
-  return consoleSection(pathname) !== null || ASSET_PATH.test(pathname);
-}
-
-// The console's two prefixes as the first segment, in any case.
-const ZONE_PREFIX = /^\/(admin|console-static)(?=\/|$)/i;
-
-/**
- * `pathname` with its /admin or /console-static prefix lower-cased, or null
- * when the prefix already is (or there's none). The rewrites match /ADMIN/…
- * too, but proxy.ts matchers and the pages don't, so the proxy sends any
- * other casing to the lower-case path before anything reaches the console.
- */
-export function lowerCasedZonePrefix(pathname: string): string | null {
-  const prefix = ZONE_PREFIX.exec(pathname)?.[1];
-  if (!prefix || prefix === prefix.toLowerCase()) return null;
-  return `/${prefix.toLowerCase()}${pathname.slice(prefix.length + 1)}`;
-}
-
 /** A `..` or an encoded dot (%2e, %2E) anywhere in `pathname`. */
 export function hasDotSegment(pathname: string): boolean {
   return pathname.includes("..") || /%2e/i.test(pathname);
 }
 
 const RETURN_BASE = "https://return.invalid";
-
-/**
- * `next` as a path (with its query) when it's a console page on this site,
- * else null: where /admin/confirm may send an admin back to. Never another
- * host, a protocol-relative URL, a build asset or another /admin page.
- */
-export function consoleReturnPath(
-  next: string | null | undefined
-): string | null {
-  if (!next?.startsWith("/") || next.startsWith("//") || next.includes("\\")) {
-    return null;
-  }
-  let url: URL;
-  try {
-    url = new URL(next, RETURN_BASE);
-  } catch {
-    return null;
-  }
-  if (url.origin !== RETURN_BASE || consoleSection(url.pathname) === null) {
-    return null;
-  }
-  return `${url.pathname}${url.search}`;
-}
-
-// ─── The console at its own address (ADMIN_CONSOLE_URL) ─────────────────────
 
 // Its OAuth client, as both apps know it (the main app's lib/admin-console
 // defines the client from these; the console sends them).
@@ -235,23 +105,31 @@ export function adminConsoleAddress({
 }
 
 /**
- * Sections only the console has (no app/(app)/admin/<section> here): its
- * Email page sends personal notes through this app's signed endpoints
- * (/api/internal/console/emails/*), and its Blog comments page moderates
- * the comments on qrdx.dev's blog (the marketing site's; a deployment
- * without it has no blog).
+ * Sections only the console has (no app/(app)/admin/<section> here). The
+ * first five are about running qrdx.dev as a business: growth, the home
+ * page's numbers, revenue, AI usage and the affiliate program. Its Email page
+ * sends personal notes through this app's signed endpoints
+ * (/api/internal/console/emails/*), and its Blog comments page moderates the
+ * comments on qrdx.dev's blog (the marketing site's; a deployment without it
+ * has no blog).
  */
-export const CONSOLE_ONLY_SECTIONS = ["email", "blog-comments"] as const;
+export const CONSOLE_ONLY_SECTIONS = [
+  "growth",
+  "numbers",
+  "subscriptions",
+  "ai-usage",
+  "affiliates",
+  "email",
+  "blog-comments",
+] as const;
 
 /**
- * Every section the console at its own address serves at /<section>: each
- * of the main app's admin sections (app/(app)/admin/<section>), the five it
- * started with first, then CONSOLE_ONLY_SECTIONS. /admin itself is the
- * console's front page (/), and /admin/confirm isn't a section: the console
- * confirms on /oauth/confirm.
+ * Every section the console serves at /<section>: CONSOLE_ONLY_SECTIONS, then
+ * each of the main app's admin sections (app/(app)/admin/<section>). /admin
+ * itself is the console's front page (/).
  */
 export const ADMIN_CONSOLE_SECTIONS = [
-  ...CONSOLE_SECTIONS,
+  ...CONSOLE_ONLY_SECTIONS,
   "users",
   "themes",
   "community",
@@ -261,7 +139,6 @@ export const ADMIN_CONSOLE_SECTIONS = [
   "audit-log",
   "health",
   "search",
-  ...CONSOLE_ONLY_SECTIONS,
 ] as const;
 
 export type AdminConsoleSection = (typeof ADMIN_CONSOLE_SECTIONS)[number];
@@ -285,15 +162,14 @@ export const ADMIN_CONSOLE_CONFIRM_PATH = "/oauth/confirm";
  *   /admin/Users/abc lands on /users/abc, not /Users/abc. The bare section
  *   has a rule of its own because Vercel writes an empty :path* as a
  *   trailing slash (/growth/), an extra hop at the console.
- * - /admin/confirm → /oauth/confirm here (ADMIN_CONSOLE_CONFIRM_PATH): a
- *   console still sending admins to the old page reaches the new one, rather
- *   than a page the console doesn't have.
+ * - /admin/confirm → /oauth/confirm here (ADMIN_CONSOLE_CONFIRM_PATH): the
+ *   page's old address, which the console doesn't have.
  * - anything else under /admin → the same path there (the console's 404).
  * None while it's unset: this app serves its own pages.
  *
- * Temporary (307) for now, so browsers don't cache the move and a rollback
- * (unsetting ADMIN_CONSOLE_URL) takes effect at once. After the seven-day
- * watch it becomes permanent (308).
+ * Permanent (308): browsers keep it, so one that followed a redirect goes on
+ * asking the console for that page after ADMIN_CONSOLE_URL is unset, until
+ * its cache is cleared.
  */
 export function adminConsoleRedirects(
   adminConsoleUrl: string | undefined,
@@ -304,7 +180,7 @@ export function adminConsoleRedirects(
   const rule = (source: string, destination: string): ConsoleRedirect => ({
     source,
     destination,
-    permanent: false,
+    permanent: true,
     has: [{ type: "host", value: hosts }],
   });
   return [
