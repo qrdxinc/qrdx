@@ -2,7 +2,8 @@
 // puts it in Polar's metadata (tests/api/marketing-routes.test.ts covers the
 // route), Polar copies the metadata onto the subscription, the webhook
 // (app/api/webhook/polar) stores it in subscription.metadata and sends it
-// with subscription_activated, and the admin list shows it. Requests are
+// with subscription_activated, and recordedSurface reads it back (the
+// console's subscriptions list shows it). Requests are
 // signed like Polar's (Standard Webhooks, HMAC-SHA256) with a fake secret;
 // the database is the in-memory fake.
 import { createHmac } from "node:crypto";
@@ -62,7 +63,6 @@ vi.mock("@/lib/migrate/server/repo", () => ({
 }));
 vi.mock("@/lib/plans", () => ({ planForSubscriptionProduct: () => "pro" }));
 
-import { listSubscriptions } from "@/app/(app)/admin/_lib/queries";
 import { POST } from "@/app/api/webhook/polar/route";
 import {
   CHECKOUT_SURFACES,
@@ -265,16 +265,9 @@ describe("the webhook stores it", () => {
       },
     ]);
 
-    // The admin list shows it next to the buyer.
-    const { subscriptions } = await listSubscriptions({ page: 1 });
-    expect(subscriptions).toEqual([
-      expect.objectContaining({
-        id: "sub_1",
-        email: BUYER.email,
-        surface: "limit_email",
-      }),
-    ]);
-    expect(subscriptions[0]).not.toHaveProperty("metadata");
+    // What the console's subscriptions list shows next to the buyer.
+    expect(row?.userId).toBe(BUYER.id);
+    expect(recordedSurface(String(row?.metadata))).toBe("limit_email");
   });
 
   it("an unknown surface stays unknown; a subscription from before shows none", async () => {
@@ -299,10 +292,9 @@ describe("the webhook stores it", () => {
       "unknown",
     ]);
     const surfaces = Object.fromEntries(
-      (await listSubscriptions({ page: 1 })).subscriptions.map((row) => [
-        row.id,
-        row.surface,
-      ]),
+      fakeDb
+        .rows("subscription")
+        .map((row) => [row.id, recordedSurface(row.metadata as string)]),
     );
     expect(surfaces).toEqual({ sub_junk: "unknown", sub_old: null });
   });

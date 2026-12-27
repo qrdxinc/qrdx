@@ -1,6 +1,6 @@
 // The console at its own address, as next.config.ts sees it, through Next's
 // own matcher: with ADMIN_CONSOLE_URL set, every qrdx.dev/admin URL answers
-// a 307 to the console (/admin to its front page, each section to the same
+// a 308 to the console (/admin to its front page, each section to the same
 // lower-case section there, the query kept), /admin/confirm goes to
 // /oauth/confirm here, nothing outside /admin moves, no redirect leaves the
 // console's origin, and the value is inlined into server code; unset,
@@ -33,7 +33,6 @@ describe("next.config.ts", () => {
   ): Promise<NextConfig> {
     for (const name of [
       "ADMIN_CONSOLE_URL",
-      "CONSOLE_ORIGIN",
       "CONSOLE_ZONE_KEY",
       "DOCS_ZONE_URL",
     ]) {
@@ -166,11 +165,10 @@ describe("next.config.ts", () => {
   ] as const;
 
   it.each(SENT)(
-    "sends %s to the console with a 307",
+    "sends %s to the console with a 308",
     async (pathname, target) => {
       const response = await resolve(on, `https://qrdx.dev${pathname}`);
-      // Temporary until the seven-day watch, so a rollback isn't cached.
-      expect(response.status).toBe(307);
+      expect(response.status).toBe(308);
       expect(getRedirectUrl(response)).toBe(`${CONSOLE}${target}`);
     },
   );
@@ -179,7 +177,7 @@ describe("next.config.ts", () => {
     "sends %s there as the server matches it too",
     async (pathname, target) => {
       expect(await serverRedirect(on, `https://qrdx.dev${pathname}`)).toEqual({
-        status: 307,
+        status: 308,
         location: `${CONSOLE}${target}`,
       });
     },
@@ -198,7 +196,7 @@ describe("next.config.ts", () => {
     "sends %s to the lower-case section, as the server matches it",
     async (pathname, target) => {
       expect(await serverRedirect(on, `https://qrdx.dev${pathname}`)).toEqual({
-        status: 307,
+        status: 308,
         location: `${CONSOLE}${target}`,
       });
     },
@@ -216,7 +214,7 @@ describe("next.config.ts", () => {
     async (pathname, target) => {
       const response = await resolve(on, `https://qrdx.dev${pathname}`);
       if (pathname === pathname.toLowerCase()) {
-        expect(response.status).toBe(307);
+        expect(response.status).toBe(308);
         expect(
           new URL(
             getRedirectUrl(response) ?? "",
@@ -225,7 +223,7 @@ describe("next.config.ts", () => {
         ).toBe(`https://qrdx.dev${target}`);
       }
       expect(await serverRedirect(on, `https://qrdx.dev${pathname}`)).toEqual({
-        status: 307,
+        status: 308,
         location: `https://qrdx.dev${target}`,
       });
     },

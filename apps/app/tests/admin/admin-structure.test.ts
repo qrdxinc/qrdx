@@ -3,11 +3,7 @@
 // whitelists and the user page's tabs. All pure; nothing touches a database.
 import { describe, expect, it } from "vitest";
 import { waitingFirst } from "@/app/(app)/admin/_components/figures";
-import {
-  CODE_SORT,
-  SUBSCRIPTION_SORT,
-  USER_SORT,
-} from "@/app/(app)/admin/_lib/list-orders";
+import { CODE_SORT, USER_SORT } from "@/app/(app)/admin/_lib/list-orders";
 import {
   listHref,
   nextSort,
@@ -30,7 +26,7 @@ import {
 describe("the admin menu by job", () => {
   it("leaves ADMIN_NAV_ITEMS as the console reads it", () => {
     // The console builds its menu from this list and expects
-    // /admin/numbers in it for now (its tests/routes.test.ts).
+    // /admin/numbers in it (its tests/routes.test.ts).
     expect(ADMIN_NAV_ITEMS.map((item) => item.href)).toEqual([
       "/admin",
       "/admin/growth",
@@ -52,11 +48,11 @@ describe("the admin menu by job", () => {
   });
 
   it("puts every entry in exactly one group, the queues first", () => {
-    const groups = groupAdminNav(adminNavLinks(false));
+    const groups = groupAdminNav(adminNavLinks());
     const placed = groups.flatMap((group) => group.items.map((i) => i.href));
     expect(new Set(placed).size).toBe(placed.length);
     expect([...placed].sort()).toEqual(
-      adminNavLinks(false)
+      adminNavLinks()
         .map((item) => item.href)
         .sort(),
     );
@@ -64,9 +60,22 @@ describe("the admin menu by job", () => {
       null,
       "Moderation",
       "People",
+      "System",
+    ]);
+    // With a console, its own sections fill Money and Reports, and Blog comments
+    // (in no group) goes under More.
+    expect(
+      groupAdminNav(adminNavLinks("https://console.example.com")).map(
+        (group) => group.label,
+      ),
+    ).toEqual([
+      null,
+      "Moderation",
+      "People",
       "Money",
       "Reports",
       "System",
+      "More",
     ]);
     expect(groups[1]?.items.map((item) => item.label)).toEqual([
       "Abuse",
@@ -77,7 +86,7 @@ describe("the admin menu by job", () => {
   });
 
   it("keeps each entry's label, icon and href", () => {
-    for (const group of groupAdminNav(adminNavLinks(false))) {
+    for (const group of groupAdminNav(adminNavLinks())) {
       for (const item of group.items) {
         const source = ADMIN_NAV_ITEMS.find((i) => i.href === item.href);
         expect(source, item.href).toBeDefined();
@@ -88,7 +97,7 @@ describe("the admin menu by job", () => {
   });
 
   it("places entries at the console's own address by their admin path", () => {
-    const links = adminNavLinks(false, "https://console.example.com");
+    const links = adminNavLinks("https://console.example.com");
     expect(adminPathOf({ href: "https://console.example.com/growth" })).toBe(
       "/admin/growth",
     );
@@ -128,7 +137,6 @@ describe("what waits on each queue", () => {
     failedDeliveries7d: 0,
     overdueDeliveries: 0,
     integrationErrors: 0,
-    affiliates: { applications: 0, withPayableBalance: 0 },
   };
 
   it("counts nothing when nothing waits", () => {
@@ -142,14 +150,9 @@ describe("what waits on each queue", () => {
         failedDeliveries7d: 7,
         overdueDeliveries: 1,
         integrationErrors: 3,
-        affiliates: { applications: 1, withPayableBalance: 2 },
       }),
     ).toEqual({
       "/admin/abuse": { count: 1, label: "1 open report" },
-      "/admin/affiliates": {
-        count: 3,
-        label: "1 application waiting · 2 affiliates to pay",
-      },
       "/admin/integrations": { count: 3, label: "3 broken integrations" },
       "/admin/health": {
         count: 8,
@@ -158,10 +161,8 @@ describe("what waits on each queue", () => {
     });
   });
 
-  it("leaves out a part with nothing waiting, and affiliates before their tables exist", () => {
-    expect(
-      menuCountsOf({ ...nothing, overdueDeliveries: 1200, affiliates: null }),
-    ).toEqual({
+  it("leaves out a part with nothing waiting", () => {
+    expect(menuCountsOf({ ...nothing, overdueDeliveries: 1200 })).toEqual({
       "/admin/health": { count: 1200, label: "1,200 webhooks overdue" },
     });
   });
@@ -192,18 +193,13 @@ describe("sorting a list", () => {
       parseSort({ sort: "scans", dir: "up" }, CODE_SORT, "created"),
     ).toEqual({ key: "scans", dir: "desc" });
     expect(
-      parseSort(
-        { sort: ["periodEnd", "created"], dir: "desc" },
-        SUBSCRIPTION_SORT,
-        "created",
-      ),
-    ).toEqual({ key: "periodEnd", dir: "desc" });
+      parseSort({ sort: ["name", "joined"], dir: "desc" }, USER_SORT, "joined"),
+    ).toEqual({ key: "name", dir: "desc" });
   });
 
   it("whitelists only columns the queries already read", () => {
     expect(Object.keys(USER_SORT)).toEqual(["joined", "email", "name"]);
     expect(Object.keys(CODE_SORT)).toEqual(["created", "scans"]);
-    expect(Object.keys(SUBSCRIPTION_SORT)).toEqual(["created", "periodEnd"]);
   });
 
   it("turns a pressed head the other way round, or starts it its own way", () => {

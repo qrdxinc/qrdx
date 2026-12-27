@@ -191,11 +191,6 @@ export const env = validateTogether(() =>
         .regex(/^[1-9]\d{0,8}$/)
         .optional(),
 
-      // Search Console on /admin/growth: a Google service account's JSON key
-      // (one line) with read access to sc-domain:qrdx.dev. Read server-side
-      // only, never logged; the section explains the setup without it.
-      GSC_SERVICE_ACCOUNT_JSON: z.string().min(1).optional(),
-
       // Cloudflare Turnstile verification (pairs with NEXT_PUBLIC_TURNSTILE_SITE_KEY)
       TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
       // "Add to Wallet" on hosted pages (lib/wallet)
@@ -219,7 +214,7 @@ export const env = validateTogether(() =>
       CSP_HTTPS: z.enum(["0", "1"]).optional(),
 
       // "QRdx in numbers" on the home page, "1" to show it. Decided at build
-      // time: next.config.ts inlines it into server code (lib/home-numbers/flag.ts).
+      // time: next.config.ts inlines it into server code (app/zone/home-numbers.json).
       QRDX_HOME_NUMBERS: z.enum(["0", "1"]).optional(),
 
       // The docs site (apps/docs), e.g. https://docs.qrdx.dev: when set,
@@ -228,33 +223,20 @@ export const env = validateTogether(() =>
       // redirect to the same paths on qrdx.dev (self-hosting).
       DOCS_ZONE_URL: z.url().optional(),
 
-      // The back-office console (a separate app, @repo/next-config/console-zone),
-      // e.g. https://qrdx-console.vercel.app: when set, next.config.ts proxies
-      // its /admin sections there and the admin nav links to them with full
-      // page loads. Decided at build time (next.config.ts inlines it into
-      // server code), like the rewrites. Unset, this app serves its own pages.
-      // An origin only: https, or http on localhost for local development.
-      CONSOLE_ORIGIN: z
-        .url()
-        .refine(isConsoleOrigin, {
-          error:
-            "must be an origin only (https://host, or http://localhost:port), with no path or query",
-        })
-        .optional(),
-      // Sent to the console on its pages (x-qrdx-zone-key), so it can turn
-      // away requests that didn't come through this app. Same value on both.
-      // With ADMIN_CONSOLE_URL it's also the console's OAuth client secret
-      // (lib/admin-console), and then must be 32 characters or more
-      // (openssl rand -hex 32): next.config.ts fails the build otherwise.
+      // The back-office console's OAuth client secret (lib/admin-console),
+      // with ADMIN_CONSOLE_URL: the same value on both, 32 characters or more
+      // (openssl rand -hex 32), or next.config.ts fails the build.
       CONSOLE_ZONE_KEY: z.string().min(1).optional(),
-      // The console at its own address, e.g. https://console.qrdx.dev: when
-      // set (it needs CONSOLE_ZONE_KEY, above, or the build fails), every
-      // /admin URL redirects there (/admin/<section>… to /<section>…), the
-      // user menu's Admin link points there, the console confirms sensitive
-      // actions on /oauth/confirm, and it signs admins in through this app's
-      // OAuth provider as a first-party client (lib/admin-console).
-      // Decided at build time like CONSOLE_ORIGIN (next.config.ts inlines
-      // it). An origin only: https, or http on localhost for development.
+      // The back-office console (a separate app, @repo/next-config/console-zone),
+      // e.g. https://console.qrdx.dev: when set (it needs CONSOLE_ZONE_KEY,
+      // above, or the build fails), every /admin URL redirects there
+      // (/admin/<section>… to /<section>…), the user menu's Admin link points
+      // there, the console confirms sensitive actions on /oauth/confirm, and
+      // it signs admins in through this app's OAuth provider as a first-party
+      // client (lib/admin-console).
+      // Decided at build time (next.config.ts inlines it into server code),
+      // like the redirects. Unset, this app serves its own admin pages. An
+      // origin only: https, or http on localhost for development.
       ADMIN_CONSOLE_URL: z
         .url()
         .refine(isConsoleOrigin, {
@@ -402,7 +384,6 @@ export const env = validateTogether(() =>
       SAFETY_YOUNG_ACCOUNT_DYNAMIC_PER_HOUR:
         process.env.SAFETY_YOUNG_ACCOUNT_DYNAMIC_PER_HOUR,
       SAFETY_RECHECK_BATCH: process.env.SAFETY_RECHECK_BATCH,
-      GSC_SERVICE_ACCOUNT_JSON: process.env.GSC_SERVICE_ACCOUNT_JSON,
       TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY,
       APPLE_WALLET_PASS_TYPE_ID: process.env.APPLE_WALLET_PASS_TYPE_ID,
       APPLE_WALLET_TEAM_ID: process.env.APPLE_WALLET_TEAM_ID,
@@ -419,7 +400,6 @@ export const env = validateTogether(() =>
       CSP_HTTPS: process.env.CSP_HTTPS,
       QRDX_HOME_NUMBERS: process.env.QRDX_HOME_NUMBERS,
       DOCS_ZONE_URL: process.env.DOCS_ZONE_URL,
-      CONSOLE_ORIGIN: process.env.CONSOLE_ORIGIN,
       CONSOLE_ZONE_KEY: process.env.CONSOLE_ZONE_KEY,
       SITE_ORIGIN: process.env.SITE_ORIGIN,
       SITE_ZONE_KEY: process.env.SITE_ZONE_KEY,

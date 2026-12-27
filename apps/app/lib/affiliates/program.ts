@@ -6,13 +6,11 @@ import {
   affiliatePayout,
   affiliateReferral,
   database as db,
-  user,
 } from "@repo/database";
 import cuid from "cuid";
 import {
   and,
   count,
-  countDistinct,
   desc,
   eq,
   inArray,
@@ -25,30 +23,22 @@ import {
   sql,
   sum,
 } from "drizzle-orm";
-import {
-  clampPage,
-  loadPage,
-  offsetOf,
-  PAGE_SIZE,
-  type Paged,
-} from "@/lib/paging";
+import { loadPage, offsetOf, PAGE_SIZE, type Paged } from "@/lib/paging";
 import { isMissingTableError, noteMissingTables } from "./missing-table";
 import {
-  type AffiliateStatus,
   type ChosenCodeProblem,
   checkChosenCode,
   type EffectiveCommissionStatus,
   effectiveCommissionStatus,
-  isPayable,
   parseReferralCode,
   randomReferralCode,
-  sumByCurrency,
 } from "./rules";
 import { AFFILIATE_TERMS_VERSION } from "./terms";
 
 // Reads and writes for the affiliate pages (/affiliates, Settings →
-// Affiliate program, /admin/affiliates). The webhook's side is
-// ./commissions.ts and sign-up's is ./attribution.ts.
+// Affiliate program). The webhook's side is ./commissions.ts and sign-up's is
+// ./attribution.ts. Reviewing applications and paying affiliates happen in
+// the back-office console, which has its own queries for them.
 //
 // Until the affiliate tables exist, every read here hits a missing table:
 // loaders return { ready: false } and
@@ -547,232 +537,6 @@ export async function loadAffiliateDashboard(
   });
 }
 
-// ─── Admin ──────────────────────────────────────────────────────────────────
-
-/** An affiliate as the admin lists show them. */
-export interface AdminAffiliateSummary {
-  id: string;
-  userId: string;
-  email: string;
-  name: string;
-  status: AffiliateStatus;
-  code: string;
-  previousCode: string | null;
-  paypalEmail: string | null;
-  paypalEmailChangedAt: Date | null;
-  application: Record<string, string> | null;
-  clickCount: number;
-  createdAt: Date;
-  approvedAt: Date | null;
-  statusNote: string | null;
-}
-
-/** With their referrals and what they're owed. */
-export interface AdminAffiliateRow extends AdminAffiliateSummary {
-  signUps: number;
-  payingCustomers: number;
-  totals: MoneyTotals;
-}
-
-const adminAffiliateColumns = {
-  id: affiliate.id,
-  userId: affiliate.userId,
-  email: user.email,
-  name: user.name,
-  status: affiliate.status,
-  code: affiliate.code,
-  previousCode: affiliate.previousCode,
-  paypalEmail: affiliate.paypalEmail,
-  paypalEmailChangedAt: affiliate.paypalEmailChangedAt,
-  application: affiliate.application,
-  clickCount: affiliate.clickCount,
-  createdAt: affiliate.createdAt,
-  approvedAt: affiliate.approvedAt,
-  statusNote: affiliate.statusNote,
-};
-
-/** Approved and suspended: the affiliates table, with its money columns. */
-const ACTIVE_STATUSES: AffiliateStatus[] = ["approved", "suspended"];
-
-export interface AdminAffiliateList {
-  stats: {
-    /** Applications waiting (pending). */
-    applications: number;
-    approved: number;
-    /** Approved or suspended, with something past its hold and unpaid. */
-    withPayableBalance: number;
-    /** Sign-ups referred by every affiliate listed. */
-    signUps: number;
-  };
-  applications: Paged<AdminAffiliateSummary>;
-  /** Approved and suspended, with their figures. */
-  affiliates: Paged<AdminAffiliateRow>;
-  rejected: Paged<AdminAffiliateSummary>;
-}
-
-/**
- * /admin/affiliates: applications, affiliates and rejected applications,
- * each newest first and paged on its own. The counts and money come from
- * SQL aggregates, for the affiliates on the page only.
- */
-export async function listAffiliatesForAdmin(
-  now = new Date(),
-  pages: { applications?: number; affiliates?: number; rejected?: number } = {},
-): Promise<Loaded<AdminAffiliateList>> {
-  return whenReady(async () => {
-    const [byStatus, [payable], [referred]] = await Promise.all([
-      db
-        .select({ status: affiliate.status, total: count() })
-        .from(affiliate)
-        .innerJoin(user, eq(user.id, affiliate.userId))
-        .groupBy(affiliate.status),
-      db
-        .select({ total: countDistinct(affiliateCommission.affiliateId) })
-        .from(affiliateCommission)
-        .innerJoin(affiliate, eq(affiliate.id, affiliateCommission.affiliateId))
-        .innerJoin(user, eq(user.id, affiliate.userId))
-        .where(
-          and(
-            inArray(affiliate.status, ACTIVE_STATUSES),
-            commissionBuckets(now).payable,
-          ),
-        ),
-      db
-        .select({ total: count() })
-        .from(affiliateReferral)
-        .innerJoin(affiliate, eq(affiliate.id, affiliateReferral.affiliateId))
-        .innerJoin(user, eq(user.id, affiliate.userId)),
-    ]);
-    const statusTotal = (statuses: readonly string[]) =>
-      byStatus
-        .filter((row) => statuses.includes(row.status))
-        .reduce((total, row) => total + Number(row.total), 0);
-
-    // The same FROM, join and status filter as the counts above, so a page
-    // past the end is clamped to the last one that has rows.
-    const section = async (
-      statuses: AffiliateStatus[],
-      requested = 1,
-    ): Promise<Paged<AdminAffiliateSummary>> => {
-      const total = statusTotal(statuses);
-      const page = clampPage(requested, total);
-      if (total === 0) return { rows: [], total, page };
-      const rows = await db
-        .select(adminAffiliateColumns)
-        .from(affiliate)
-        .innerJoin(user, eq(user.id, affiliate.userId))
-        .where(inArray(affiliate.status, statuses))
-        .orderBy(desc(affiliate.createdAt), desc(affiliate.id))
-        .limit(PAGE_SIZE)
-        .offset(offsetOf(page));
-      return {
-        rows: rows.map((row) => ({
-          ...row,
-          status: row.status as AffiliateStatus,
-        })),
-        total,
-        page,
-      };
-    };
-
-    const [applications, active, rejected] = await Promise.all([
-      section(["pending"], pages.applications),
-      section(ACTIVE_STATUSES, pages.affiliates),
-      section(["rejected"], pages.rejected),
-    ]);
-    const figuresOf = await affiliateFigures(
-      active.rows.map((row) => row.id),
-      now,
-    );
-    return {
-      stats: {
-        applications: applications.total,
-        approved: statusTotal(["approved"]),
-        withPayableBalance: Number(payable?.total ?? 0),
-        signUps: Number(referred?.total ?? 0),
-      },
-      applications,
-      affiliates: {
-        ...active,
-        rows: active.rows.map((row) => ({ ...row, ...figuresOf(row.id) })),
-      },
-      rejected,
-    };
-  });
-}
-
-/**
- * What waits on /admin/affiliates, for the admin menu and the overview:
- * applications waiting, and affiliates with something past its hold and
- * unpaid. The same counts listAffiliatesForAdmin's stats give, without
- * loading its lists.
- */
-export function countAffiliateQueue(
-  now = new Date(),
-): Promise<Loaded<{ applications: number; withPayableBalance: number }>> {
-  return whenReady(async () => {
-    const [[pending], [payable]] = await Promise.all([
-      db
-        .select({ total: count() })
-        .from(affiliate)
-        .innerJoin(user, eq(user.id, affiliate.userId))
-        .where(eq(affiliate.status, "pending")),
-      db
-        .select({ total: countDistinct(affiliateCommission.affiliateId) })
-        .from(affiliateCommission)
-        .innerJoin(affiliate, eq(affiliate.id, affiliateCommission.affiliateId))
-        .innerJoin(user, eq(user.id, affiliate.userId))
-        .where(
-          and(
-            inArray(affiliate.status, ACTIVE_STATUSES),
-            commissionBuckets(now).payable,
-          ),
-        ),
-    ]);
-    return {
-      applications: Number(pending?.total ?? 0),
-      withPayableBalance: Number(payable?.total ?? 0),
-    };
-  });
-}
-
-export interface AdminAffiliateDetail {
-  affiliate: AdminAffiliateRow;
-  /** One page; the totals on `affiliate` cover every commission. */
-  commissions: Paged<CommissionView>;
-  payouts: PayoutRow[];
-}
-
-export async function loadAffiliateForAdmin(
-  affiliateId: string,
-  now = new Date(),
-  { page = 1 }: { page?: number } = {},
-): Promise<Loaded<AdminAffiliateDetail | null>> {
-  return whenReady(async () => {
-    const [row] = await db
-      .select(adminAffiliateColumns)
-      .from(affiliate)
-      .innerJoin(user, eq(user.id, affiliate.userId))
-      .where(eq(affiliate.id, affiliateId))
-      .limit(1);
-    if (!row) return null;
-    const [figures, commissions, payouts] = await Promise.all([
-      affiliateFigures([row.id], now),
-      commissionPage(row.id, page, now),
-      payoutsOf(row.id),
-    ]);
-    return {
-      affiliate: {
-        ...row,
-        status: row.status as AffiliateStatus,
-        ...figures(row.id),
-      },
-      commissions,
-      payouts,
-    };
-  });
-}
-
 // ─── Data export ────────────────────────────────────────────────────────────
 
 /**
@@ -845,42 +609,6 @@ export async function exportAffiliateData(userId: string) {
     if (noteMissingTables(error)) return null;
     throw error;
   }
-}
-
-/**
- * What a payout made now would cover: every commission payable at `cutoff`
- * (past its hold by then, not voided, not paid), in every currency. The
- * admin page passes the moment it was shown, so marking it paid covers
- * exactly what the page listed, not commissions that became payable since.
- */
-export async function payableCommissions(
-  affiliateId: string,
-  cutoff: Date,
-): Promise<{
-  ids: string[];
-  byCurrency: Record<string, number>;
-  /** Each one's stored status, to put back if the payout is undone. */
-  statuses: Record<string, "pending" | "approved">;
-}> {
-  const rows = await db
-    .select(commissionColumns)
-    .from(affiliateCommission)
-    .where(
-      and(
-        eq(affiliateCommission.affiliateId, affiliateId),
-        inArray(affiliateCommission.status, ["pending", "approved"]),
-        isNull(affiliateCommission.payoutId),
-        lte(affiliateCommission.availableAt, cutoff),
-      ),
-    );
-  const due = rows.filter((row) => isPayable(row, cutoff));
-  return {
-    ids: due.map((row) => row.id),
-    byCurrency: sumByCurrency(due),
-    statuses: Object.fromEntries(
-      due.map((row) => [row.id, row.status as "pending" | "approved"]),
-    ),
-  };
 }
 
 /**

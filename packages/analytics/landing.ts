@@ -194,7 +194,7 @@ export const VISIT_PARAM = "visit";
  * terms end the visit there), files, and the zones' assets.
  */
 const NOT_CARRIED =
-  /^\/(?:api|q|p|r|m|gs1|og|zone|portal|oauth|invite|join|stats|admin|docs|sign-out|success|sample-codes|_next|site-static|console-static)(?:\/|$)/;
+  /^\/(?:api|q|p|r|m|gs1|og|zone|portal|oauth|invite|join|stats|admin|docs|sign-out|success|sample-codes|_next|site-static)(?:\/|$)/;
 const FILE_PATH = /\/[^/]*\.[^/]*$/;
 
 /**

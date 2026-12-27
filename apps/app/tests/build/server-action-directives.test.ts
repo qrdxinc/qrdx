@@ -95,7 +95,6 @@ describe("server action modules", () => {
         "app/(app)/admin/users/support-actions.ts",
         "app/(app)/admin/codes/actions.ts",
         "app/(app)/admin/abuse/actions.ts",
-        "app/(app)/admin/affiliates/actions.ts",
       ]),
     );
   });

@@ -1,11 +1,5 @@
-import { withoutAuthCookies } from "@repo/auth/auth-cookies";
 import { workspaceSlugFromPath } from "@repo/availability/workspace-pattern";
-import {
-  CONSOLE_KEY_HEADER,
-  hasDotSegment,
-  isConsolePath,
-  lowerCasedZonePrefix,
-} from "@repo/next-config/console-zone";
+import { hasDotSegment } from "@repo/next-config/console-zone";
 import {
   appCsp,
   createNonce,
@@ -54,48 +48,9 @@ const cspOptions = cspOptionsFromEnv();
 const CSP_HEADER = cspHeaderName();
 const REPORTING_ENDPOINTS = reportingEndpoints(cspOptions);
 
-// The back-office console serves some /admin sections once CONSOLE_ORIGIN is
-// set: next.config.ts proxies them there, on QRdx's own hosts only
-// (@repo/next-config/console-zone). Unset, every /admin page is this app's
-// own and nothing below changes.
-const CONSOLE_ON = Boolean(env.CONSOLE_ORIGIN);
 const onPlatformHost = hostMatcher(
   platformHostsPattern(env.NEXT_PUBLIC_APP_URL),
 );
-
-/** Whether next.config.ts sends this request on to the console. */
-const forConsole = (request: NextRequest) =>
-  CONSOLE_ON &&
-  isConsolePath(request.nextUrl.pathname) &&
-  onPlatformHost(request.headers.get("host"));
-
-/**
- * A console page: it sets its own policy with its own nonce, so this app
- * adds none (one policy per page), and it gets the zone key, so it can tell
- * requests that came through this app. Any copy the browser sent is dropped.
- * `signedOut`: passed on without the session (Better Auth's cookies), so the
- * console sees no one signed in.
- */
-function toConsole(
-  request: NextRequest,
-  { signedOut = false }: { signedOut?: boolean } = {},
-): NextResponse {
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.delete(CONSOLE_KEY_HEADER);
-  // Never the site's key on a console request.
-  requestHeaders.delete(SITE_KEY_HEADER);
-  requestHeaders.delete(WORKSPACE_HEADER);
-  if (env.CONSOLE_ZONE_KEY) {
-    requestHeaders.set(CONSOLE_KEY_HEADER, env.CONSOLE_ZONE_KEY);
-  }
-  if (signedOut) {
-    const cookie = withoutAuthCookies(requestHeaders.get("cookie") ?? "");
-    if (cookie) requestHeaders.set("cookie", cookie);
-    else requestHeaders.delete("cookie");
-    requestHeaders.delete("authorization");
-  }
-  return NextResponse.next({ request: { headers: requestHeaders } });
-}
 
 // The marketing site serves groups of public pages (the blog first) once
 // SITE_ORIGIN is set: next.config.ts proxies them there, on QRdx's own hosts
@@ -138,7 +93,7 @@ const COUNTRY_CODE = /^(?!XX$)[A-Z]{2}$/;
  * set here (its pages keep this app's prerendered-page rules from
  * next.config.ts, as the docs' do). It gets the site's key, so the site can
  * tell requests that came through this app; any copy the browser sent is
- * dropped, and so are the console's key header and the workspace header.
+ * dropped, and so is the workspace header.
  * It also gets the visitor's country from this request's geo headers
  * (lib/region.ts, as /pricing reads them here), for the site's currency;
  * a copy the browser sent is dropped.
@@ -147,8 +102,6 @@ function toSite(request: NextRequest): NextResponse {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.delete(SITE_KEY_HEADER);
   requestHeaders.delete(SITE_COUNTRY_HEADER);
-  // Never the console's key on a site request.
-  requestHeaders.delete(CONSOLE_KEY_HEADER);
   requestHeaders.delete(WORKSPACE_HEADER);
   if (env.SITE_ZONE_KEY) {
     requestHeaders.set(SITE_KEY_HEADER, env.SITE_ZONE_KEY);
@@ -171,9 +124,6 @@ function toSite(request: NextRequest): NextResponse {
  * from the request's policy and puts on every script it renders.
  */
 function next(request: NextRequest): NextResponse {
-  if (forConsole(request)) {
-    return toConsole(request);
-  }
   if (forSite(request)) {
     return toSite(request);
   }
@@ -215,24 +165,20 @@ export default async function proxy(request: NextRequest) {
   if (customDomainResponse) {
     return customDomainResponse;
   }
-  // Next's rewrites match /ADMIN/growth as /admin/growth, but this proxy's
-  // matchers and the pages are case-sensitive: any other casing of /admin,
-  // /console-static, or the site's prefixes (/blog, /site-static) goes to
-  // the lower-case path first (it was a 404 before), so nothing reaches
-  // another zone without passing through here.
-  const lowerCased =
-    lowerCasedZonePrefix(request.nextUrl.pathname) ??
-    lowerCasedSitePrefix(request.nextUrl.pathname);
+  // Next's rewrites match /BLOG/x as /blog/x, but this app's pages are
+  // case-sensitive: any other casing of the site's prefixes (/blog,
+  // /site-static) goes to the lower-case path first (it was a 404 before),
+  // so nothing reaches the site without passing through here.
+  const lowerCased = lowerCasedSitePrefix(request.nextUrl.pathname);
   if (lowerCased) {
     const url = request.nextUrl.clone();
     url.pathname = lowerCased;
     return NextResponse.redirect(url, 308);
   }
-  // No dot segments into or out of the zones' paths (their assets come here
+  // No dot segments into or out of the site's paths (its assets come here
   // for this check alone: no session lookup).
   if (
-    (isConsolePath(request.nextUrl.pathname) ||
-      isSitePath(request.nextUrl.pathname)) &&
+    isSitePath(request.nextUrl.pathname) &&
     hasDotSegment(request.nextUrl.pathname)
   ) {
     return new NextResponse("Not found", { status: 404 });
@@ -283,17 +229,11 @@ export default async function proxy(request: NextRequest) {
   // Used from a different country and browser than where it signed in: the
   // check page asks "Confirm it's you" before any page here renders. Server
   // actions posted here go on: their own session reads see no session (and
-  // the gated ones answer CONFIRMATION_REQUIRED). The console can't tell a
-  // held session (its own session lookup comes from its servers, not the
-  // visitor's country), so a server action headed there is checked here and
-  // sent on without the session: it sees no one signed in, as this app's
-  // own actions do.
-  const action = request.headers.has("next-action");
+  // the gated ones answer CONFIRMATION_REQUIRED).
   if (
-    (!action || forConsole(request)) &&
+    !request.headers.has("next-action") &&
     (await isSessionHeld(session.session, requestHeaders))
   ) {
-    if (action) return toConsole(request, { signedOut: true });
     return NextResponse.redirect(
       new URL(sessionCheckPath(pathname + request.nextUrl.search), request.url),
     );
@@ -319,14 +259,11 @@ export const config = {
     // Nonce routes without a sign-in redirect (@repo/next-config/csp NONCE_ROUTE).
     "/admin",
     "/admin/:path*",
-    // The console's prefixes in any casing (its assets too): next.config's
-    // rewrites match them all, so each passes through here first.
-    "/:prefix([aA][dD][mM][iI][nN])/:path*",
-    "/:prefix([cC][oO][nN][sS][oO][lL][eE]-[sS][tT][aA][tT][iI][cC])/:path*",
-    // The site's prefixes likewise (@repo/next-config/site-zone SITE_GROUPS
-    // and its assets): one literal entry per prefix, since Next reads this
-    // list without running it. tests/lib/site-zone.test.ts checks they
-    // cover every prefix.
+    // The site's prefixes in any casing (@repo/next-config/site-zone
+    // SITE_GROUPS and its assets): next.config's rewrites match them all, so
+    // each passes through here first. One literal entry per prefix, since
+    // Next reads this list without running it. tests/lib/site-zone.test.ts
+    // checks they cover every prefix.
     "/:prefix([bB][lL][oO][gG])/:path*",
     "/:prefix([cC][oO][mM][pP][aA][rR][eE])/:path*",
     "/:prefix([qQ][rR]-[cC][oO][dD][eE][sS]-[fF][oO][rR])/:path*",

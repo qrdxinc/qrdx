@@ -17,9 +17,3 @@ export const CODE_SORT: SortKeys<CodeSortKey> = {
   created: "desc",
   scans: "desc",
 };
-
-export type SubscriptionSortKey = "created" | "periodEnd";
-export const SUBSCRIPTION_SORT: SortKeys<SubscriptionSortKey> = {
-  created: "desc",
-  periodEnd: "asc",
-};

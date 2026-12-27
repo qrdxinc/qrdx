@@ -17,7 +17,7 @@
 // and /index.md, so with SITE_ORIGIN set any other group that's off is a 404
 // here.
 //
-// Unlike the console, these pages are public: no session check, and the
+// These pages are public: no session check, and the
 // main app adds no cache rules of its own, so the zone's own Cache-Control
 // decides what the CDN keeps (as with the docs zone). What the zone gets
 // from the proxy is the zone key, so it can turn away requests that didn't
@@ -294,10 +294,7 @@ export const SITE_ASSET_PREFIX = "/site-static";
 
 /**
  * The request header the main app's proxy.ts sets on the site's pages and
- * assets, from SITE_ZONE_KEY, after dropping any copy the browser sent. A
- * header of its own, never the console's (x-qrdx-zone-key): a site request
- * never carries the console's key, and a console request never carries the
- * site's. The site answers requests without it however it sees fit (a
+ * assets, from SITE_ZONE_KEY, after dropping any copy the browser sent. The site answers requests without it however it sees fit (a
  * redirect to qrdx.dev keeps its own address out of search results).
  */
 export const SITE_KEY_HEADER = "x-qrdx-site-key";
