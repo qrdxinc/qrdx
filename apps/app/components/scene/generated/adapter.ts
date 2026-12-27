@@ -12,9 +12,9 @@ import type { SceneSpec } from "./spec";
 // local check before a new scene shows, the video), the embed and the
 // server's scan check (./scan-check.ts) all call `generatedScene`, so they
 // draw the same picture for the same spec, safety level and link. The kit
-// adapter behind it (./kit-adapter.ts) draws in the organic look
-// (./organic-adapter.ts); were it ever null again, this would throw and
-// Generate would not be offered anywhere.
+// adapter behind it (./kit-adapter.ts) draws a QR Sekai island from the live
+// scenes' parts (./world-adapter.ts); were it ever null again, this would
+// throw and Generate would not be offered anywhere.
 
 /** Thrown when no kit adapter is set (./kit-adapter.ts). */
 export class GeneratedSceneNotBuiltError extends Error {

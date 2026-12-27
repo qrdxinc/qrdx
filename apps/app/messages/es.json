@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Genera una escena",
       "label": "Describe tu escena",
-      "placeholder": "Por ejemplo: un arce en otoño",
+      "placeholder": "Por ejemplo: un puerto pesquero con un faro",
       "examples": {
-        "a": "Un abeto nevado con bolas rojas",
-        "b": "Una tarta de cumpleaños de fresa de tres pisos",
-        "c": "Una pizza margarita recién salida del horno"
+        "a": "Un puerto pesquero con un faro",
+        "b": "Una tarta Selva Negra",
+        "c": "Un parque con jacarandas, un quiosco de música y carritos de cocos"
       },
       "submit": "Generar",
       "generating": "Creando tu escena…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "No podemos crear eso. Las escenas no pueden mostrar figuras religiosas ni lugares de culto, banderas, logotipos ni marcas, texto, personas reales, mapas o calaveras. No se ha descontado nada de tu cupo.",
-        "cantDraw": "Todavía no podemos dibujar eso. Prueba con un árbol, un abeto, una tarta, una pizza o un pastel, un parterre, setos o un campo de calabazas. No se ha descontado nada de tu cupo.",
+        "cantDraw": "Todavía no podemos dibujar eso. Prueba con una pizza, una tarta, una bandeja de chai, una plaza de pueblo, un jardín de flores amurallado, un pueblo en una colina, un cabo junto al mar, un parque urbano o el lanzamiento de un cohete. No se ha descontado nada de tu cupo.",
         "notScannable": "Este no ha salido bien, así que no se ha guardado. No se ha descontado nada de tu cupo. Inténtalo de nuevo o descríbelo de otra forma.",
         "failed": "Este no ha salido bien, así que no se ha guardado. No se ha descontado nada de tu cupo. Inténtalo de nuevo o descríbelo de otra forma.",
         "timeout": "Ha tardado demasiado, así que no se ha guardado. No se ha descontado nada de tu cupo. Inténtalo de nuevo o descríbelo de otra forma.",

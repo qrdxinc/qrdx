@@ -723,18 +723,25 @@ export const sceneDrawKey = (choice: SceneChoice): string =>
   choice.gen ? generatedSceneKey(choice.gen, choice.safety ?? 0) : choice.scene;
 
 /**
- * A generated scene's choice: its palette (`p0`…), a backdrop, the safety
- * level; one light (Day), no sky from the stage and the kit's one frame (a
- * generated scene is calm, like the organic scenes: it brings its own air,
- * with motion on only). `scene` is the built-in scene the page falls back to.
+ * A generated scene's choice: its palette (`p0`…), a light (day, golden or
+ * night, as the islands offer; the server's scan check holds every one), a
+ * backdrop and the safety level; no sky from the stage and the kit's one
+ * frame (a generated scene brings its own air, with motion on only).
+ * `scene` is the built-in scene the page falls back to.
  */
 export function generatedChoice(
   publicId: string,
   {
     backdrop,
     colour = "p0",
+    light = "day",
     safety = 0,
-  }: { backdrop?: BackdropId; colour?: string; safety?: SafetyLevel } = {},
+  }: {
+    backdrop?: BackdropId;
+    colour?: string;
+    light?: string;
+    safety?: SafetyLevel;
+  } = {},
 ): SceneChoice {
   const base = defaultChoice(DEFAULT_HERO);
   return {
@@ -743,7 +750,9 @@ export function generatedChoice(
     colour: isGeneratedColour(colour) ? colour : "p0",
     frame: "fine",
     gen: publicId,
-    light: "day",
+    light: (LIGHT_IDS as readonly string[]).includes(light)
+      ? (light as LightId)
+      : "day",
     safety,
     sky: "none",
   };

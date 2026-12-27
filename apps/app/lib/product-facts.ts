@@ -52,6 +52,7 @@ import { CORNER_EYE_DOT_PATTERNS } from "../../../packages/qrdx/types/corner-dot
 import { CORNER_EYE_PATTERNS } from "../../../packages/qrdx/types/corner-eye";
 import { FRAME_STYLES } from "../../../packages/qrdx/types/frame";
 import { BODY_PATTERN } from "../../../packages/qrdx/types/image-pattern";
+import { RELEASED_SCENES } from "../components/scene/catalog";
 import { AI_ART_PRESET_COUNT } from "../components/sections/ai-art/preset-meta";
 import {
   AUDIT_EXPORT_MAX_ROWS,
@@ -97,6 +98,7 @@ import {
 } from "./pricing";
 import { scanDistanceForModule } from "./print-size";
 import { FREE_SCAN_HISTORY_MONTHS } from "./scan-history";
+import { SCENE_DAILY_ATTEMPTS, SCENE_PROMPT_MAX } from "./scenes/config";
 
 const MB = 1024 * 1024;
 
@@ -278,6 +280,14 @@ export const PRODUCT_FACTS = {
   /** Generated 3D scenes a month (lib/plan-allowances.ts): Pro "5", Business "20". */
   proScenesGeneratedPerMonth: SCENE_GENERATE_PER_MONTH.pro,
   businessScenesGeneratedPerMonth: SCENE_GENERATE_PER_MONTH.business,
+  // QR Sekai, the 3D scenes page (components/scene/catalog.ts,
+  // lib/scenes/config.ts), for the docs page on 3D scenes
+  /** Scenes on the page in this release (RELEASED_SCENES): "10". */
+  sekaiScenes: RELEASED_SCENES.length,
+  /** Longest description Generate takes, in characters: "200". */
+  scenePromptMax: SCENE_PROMPT_MAX,
+  /** Generate tries one person can make a UTC day, whatever comes of them: "10". */
+  sceneDailyAttempts: SCENE_DAILY_ATTEMPTS,
   /** File storage per workspace (lib/plan-allowances.ts): "50 MB", "5 GB", "50 GB". */
   freeStorage: formatSize(FILE_STORAGE_BYTES.free),
   proStorage: formatSize(FILE_STORAGE_BYTES.pro),

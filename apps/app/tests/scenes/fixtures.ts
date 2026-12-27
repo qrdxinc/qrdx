@@ -8,41 +8,51 @@ import type {
 import { SCENE_EXAMPLES } from "@/lib/scenes/generate-prompt";
 import { fakeDb } from "../support/fake-db";
 
-/** What Postgres fills in on insert (packages/database/schema.ts, generatedScene). */
-export function useSceneTable() {
-  fakeDb.defaults("generatedScene", () => ({
-    userId: null,
-    status: "pending",
-    name: null,
-    spec: null,
-    specVersion: 1,
-    kit: "pixel",
-    safety: 0,
-    scores: null,
-    failure: null,
-    plan: null,
-    modelId: null,
-    inputTokens: 0,
-    outputTokens: 0,
-    costMicros: 0,
-    createdAt: new Date(),
-    finishedAt: null,
-  }));
+/**
+ * What Postgres fills in on insert (packages/database/schema.ts,
+ * generatedScene; generated-scene-schema.test.ts holds them equal).
+ */
+export const sceneDefaults = (): Record<string, unknown> => ({
+  userId: null,
+  status: "pending",
+  name: null,
+  spec: null,
+  specVersion: 2,
+  kit: "sekai",
+  safety: 0,
+  scores: null,
+  failure: null,
+  plan: null,
+  modelId: null,
+  inputTokens: 0,
+  outputTokens: 0,
+  costMicros: 0,
+  createdAt: new Date(),
+  finishedAt: null,
+});
+
+/** The fake generated_scene table: `defaults` (sceneDefaults) and the unique public id. */
+export function useSceneTable(defaults = sceneDefaults) {
+  fakeDb.defaults("generatedScene", defaults);
   fakeDb.unique("generatedScene", "publicId");
 }
 
 /** A model answer the sanitiser keeps as it is: the first of the prompt's examples. */
-export const FIR_ANSWER: SceneSpecModelOutput = SCENE_EXAMPLES[0]!.answer;
+export const EXAMPLE_ANSWER: SceneSpecModelOutput = SCENE_EXAMPLES[0]!.answer;
 
-export const FIR_SPEC: SceneSpec = (() => {
-  const spec = sanitizeSceneSpec(FIR_ANSWER);
-  if (!spec) throw new Error("The fir example no longer sanitises");
+export const EXAMPLE_SPEC: SceneSpec = (() => {
+  // Seeded by the description the route tests send, as the route seeds it
+  // (the example leaves its surroundings to the description)
+  const spec = sanitizeSceneSpec(EXAMPLE_ANSWER, {
+    seed: "a pepperoni pizza with mushrooms and olives",
+  });
+  if (!spec) throw new Error("The pizza example no longer sanitises");
   return spec;
 })();
 
 let seq = 0;
 
-/** A generated_scene row (a ready Snowy Fir in ws-a by u1, made now) with `patch` over it. */
+/** A generated_scene row (a ready example pizza in ws-a by u1, made now) with `patch` over it. */
 export function sceneRow(patch: Record<string, unknown> = {}) {
   seq += 1;
   return {
@@ -51,9 +61,9 @@ export function sceneRow(patch: Record<string, unknown> = {}) {
     organizationId: "ws-a",
     userId: "u1",
     status: "ready",
-    prompt: "a snowy fir tree with red baubles",
-    name: FIR_SPEC.name,
-    spec: FIR_SPEC,
+    prompt: "a pepperoni pizza with mushrooms and olives",
+    name: EXAMPLE_SPEC.name,
+    spec: EXAMPLE_SPEC,
     safety: 1,
     scores: { short: [100, 100], long: [92, 90] },
     plan: "pro",
