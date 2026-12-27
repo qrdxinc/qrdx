@@ -148,7 +148,7 @@ describe("what the model is told", () => {
 
   it("sends playful and fantasy places to can't build, unless a ground fits", () => {
     expect(SCENE_SYSTEM).toContain(
-      "a playful or fantasy place (a candy or gingerbread town, a toy town, a fairy-tale or cartoon village, a castle in the clouds), unless it really is one of the grounds above",
+      "a playful or fantasy place (a candy or gingerbread town, a toy town, a fairy-tale or cartoon village, a castle in the clouds, toys or animals at a party or a picnic), unless it really is one of the grounds above",
     );
   });
 
@@ -190,7 +190,25 @@ describe("what the model is told", () => {
       "Holi is by day, so a Holi square is festive false with the holi look and colour-powders leading.",
     );
     expect(SCENE_SYSTEM).toContain(
-      "a winter or snow-season market takes winter, never marigold",
+      "a winter market takes winter, never marigold",
+    );
+  });
+
+  it("says the ground is what the place is and the surroundings where it stands", () => {
+    expect(SCENE_SYSTEM).toContain(
+      "a paved square stays the square by the sea or among towers",
+    );
+  });
+
+  it("names a place of worship's garden as a place of worship, and puts squares and gardens in a city", () => {
+    expect(SCENE_SYSTEM).toContain(
+      "places of worship (a temple, a church, a mosque or a shrine, and its garden or courtyard)",
+    );
+    expect(SCENE_SYSTEM).toContain(
+      "a town or market square (in a town, by the sea, in a valley or among a city's towers)",
+    );
+    expect(SCENE_SYSTEM).toContain(
+      "flower, herb and cottage gardens (in open country, a valley, a city or by the sea)",
     );
   });
 
@@ -206,7 +224,9 @@ describe("what the model is told", () => {
   });
 
   it("sends snow, indoor places and sports grounds to can't build", () => {
-    expect(SCENE_SYSTEM).toContain("(a snowy cabin or a ski slope is snow)");
+    expect(SCENE_SYSTEM).toContain(
+      "(a snowy cabin, a snowy mountain or a ski slope is snow, even when a village or a cabin would fit a ground)",
+    );
     expect(SCENE_SYSTEM).toContain(
       "indoor places (any hall, shop, café, restaurant or room); sports grounds and stadiums;",
     );

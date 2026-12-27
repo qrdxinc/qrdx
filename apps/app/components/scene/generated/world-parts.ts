@@ -84,11 +84,12 @@ const none = () => undefined;
 /**
  * How far a generated square's town reaches, in spans of the code and its
  * quiet zone (the live diwali's is 2.4): the houses far off in the haze go,
- * so a square with its parts stays under 2.5 M triangles at the angle
- * (Chrome on Metal, long link: 2.89 M at 2.4, 2.40 M at 1.5; 27 Dec). The
- * town still climbs the hill to the haze.
+ * so a square with its heaviest parts stays under 2.5 M triangles at the
+ * angle (Chrome on Metal, long link, 27 Dec: a festival square 2.89 M at
+ * 2.4, 2.40 M at 1.5, 2.26 M at 1.3; the heaviest mix of parts 2.41 M at
+ * 1.3). The town still fills the view to the haze.
  */
-export const TOWN_REACH = 1.5;
+export const TOWN_REACH = 1.3;
 
 export const GROUND_DRAWS: Record<GroundId, GroundDraw> = {
   dish: {
@@ -438,9 +439,12 @@ export const SURROUND_DRAWS: Record<
   SurroundId,
   (k: Kit, on: SurroundOn) => void
 > = {
+  // The rooms round food are drawn with the food (world-food.ts FOOD_ROOMS)
   kitchen: () => undefined,
   "party-room": () => undefined,
   "tea-stall": () => undefined,
+  picnic: () => undefined,
+  "wedding-table": () => undefined,
   "old-town": (k, on) => {
     townSetting(k, {
       rim: on.theme.rim,
