@@ -1,8 +1,5 @@
 import { Bot } from "@repo/design-system/components/icons";
-import {
-  adminConsoleHref,
-  isConsolePath,
-} from "@repo/next-config/console-zone";
+import { adminConsoleHref } from "@repo/next-config/console-zone";
 import {
   People as Community,
   Card as CreditCard,
@@ -27,10 +24,9 @@ import {
 
 /**
  * Which app has the page: "core" pages are in this app, on every
- * deployment; "console" pages only exist in the console, so they're listed
- * only where a console serves them: the proxied one (CONSOLE_ORIGIN) its
- * five sections, the one at its own address (ADMIN_CONSOLE_URL) every
- * section, CONSOLE_ONLY_SECTIONS included.
+ * deployment; "console" pages only exist in the console
+ * (CONSOLE_ONLY_SECTIONS), so they're listed only where a console serves
+ * them (ADMIN_CONSOLE_URL).
  */
 export type AdminZone = "core" | "console";
 
@@ -41,11 +37,9 @@ export interface AdminNavItem {
   zone: AdminZone;
 }
 
-// The console's five sections stay "core" while this app still has its own
-// copies of them; they become "console" when those copies are removed.
 export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, zone: "core" },
-  { href: "/admin/growth", label: "Growth", icon: Growth, zone: "core" },
+  { href: "/admin/growth", label: "Growth", icon: Growth, zone: "console" },
   { href: "/admin/users", label: "Users", icon: Users, zone: "core" },
   { href: "/admin/themes", label: "Themes", icon: Palette, zone: "core" },
   {
@@ -56,24 +50,24 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   },
   { href: "/admin/codes", label: "QR Codes", icon: QrCode, zone: "core" },
   { href: "/admin/abuse", label: "Abuse", icon: ShieldAlert, zone: "core" },
-  { href: "/admin/ai-usage", label: "AI Usage", icon: Bot, zone: "core" },
+  { href: "/admin/ai-usage", label: "AI Usage", icon: Bot, zone: "console" },
   {
     href: "/admin/subscriptions",
     label: "Subscriptions",
     icon: CreditCard,
-    zone: "core",
+    zone: "console",
   },
   {
     href: "/admin/numbers",
     label: "Home numbers",
     icon: TrendingUp,
-    zone: "core",
+    zone: "console",
   },
   {
     href: "/admin/affiliates",
     label: "Affiliates",
     icon: Payouts,
-    zone: "core",
+    zone: "console",
   },
   {
     href: "/admin/integrations",
@@ -108,26 +102,21 @@ export interface AdminNavLink extends AdminNavItem {
 }
 
 /**
- * The menu as this app shows it. With the console on, its sections are
- * served there whichever app has a copy, so their links load a new page:
- * at the same path (proxied, `consoleEnabled`, its five sections), or at
- * the console's own address (`adminConsoleUrl`, ADMIN_CONSOLE_URL, every
- * entry), where the href becomes https://console.qrdx.dev/growth and the
- * like. (With ADMIN_CONSOLE_URL set, /admin itself redirects there too.)
+ * The menu as this app shows it. With the console on (`adminConsoleUrl`,
+ * ADMIN_CONSOLE_URL) it serves every entry, so each link loads a new page at
+ * the console's address: https://console.qrdx.dev/growth and the like. (With
+ * ADMIN_CONSOLE_URL set, /admin itself redirects there too.) Without it, the
+ * menu lists this app's own pages.
  */
-export function adminNavLinks(
-  consoleEnabled: boolean,
-  adminConsoleUrl?: string,
-): AdminNavLink[] {
+export function adminNavLinks(adminConsoleUrl?: string): AdminNavLink[] {
   return ADMIN_NAV_ITEMS.flatMap((item) => {
     const ownAddress = adminConsoleHref(item.href, adminConsoleUrl);
-    const proxied = consoleEnabled && isConsolePath(item.href);
-    if (item.zone === "console" && ownAddress === null && !proxied) return [];
+    if (item.zone === "console" && ownAddress === null) return [];
     return [
       {
         ...item,
         href: ownAddress ?? item.href,
-        crossZone: ownAddress !== null || proxied,
+        crossZone: ownAddress !== null,
       },
     ];
   });

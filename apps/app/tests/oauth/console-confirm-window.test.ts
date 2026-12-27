@@ -59,7 +59,7 @@ vi.mock("@/lib/account/confirmation-server", async (importOriginal) => ({
 }));
 
 const { checkStrongConfirmationAction } = await import(
-  "@/app/(app)/admin/confirm/actions"
+  "@/app/(app)/oauth/confirm/actions"
 );
 const { recordConfirmation } = await import(
   "@/lib/account/confirmation-server"

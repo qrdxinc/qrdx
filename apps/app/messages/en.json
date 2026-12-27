@@ -12552,7 +12552,8 @@
       "invite": "You came through a friend's invite. Sign up now and you'll get {count, number} extra dynamic codes when you make your first one."
     },
     "nudge": {
-      "dismiss": "Don't show this again"
+      "dismiss": "Don't show this again",
+      "notNow": "Not now"
     },
     "ssoSignIn": {
       "signInWithSso": "Sign in with SSO",

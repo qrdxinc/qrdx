@@ -1,7 +1,6 @@
 import {
   adminConsoleAddress,
   adminConsoleHref,
-  isConsolePath,
 } from "@repo/next-config/console-zone";
 import { cache, type ReactNode, Suspense } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
@@ -35,7 +34,7 @@ export default async function AdminOverviewPage() {
     <div>
       <PageHeader
         title="Overview"
-        description="Live counts from the database. Times are UTC. Every number opens the list behind it."
+        description="Live counts from the database. Times are UTC. Most numbers open the list behind them."
       />
       <div className="qad-stackpage">
         <Part name="attention" skeleton={<AttentionSkeleton />}>
@@ -75,21 +74,18 @@ function Part({
   );
 }
 
-// With the back-office console on, it serves some of the lists behind these
-// numbers: those links load a new page, at the same path (proxied,
-// CONSOLE_ORIGIN) or at the console's own address (ADMIN_CONSOLE_URL).
-function consoleLink(href: string) {
-  const consoleAddress = adminConsoleAddress({
-    adminConsoleUrl: env.ADMIN_CONSOLE_URL,
-    secret: env.CONSOLE_ZONE_KEY,
-  });
-  const ownAddress = adminConsoleHref(href, consoleAddress);
-  return {
-    href: ownAddress ?? href,
-    crossZone:
-      ownAddress !== null ||
-      (Boolean(env.CONSOLE_ORIGIN) && isConsolePath(href)),
-  };
+// The subscriptions and AI usage lists are only in the back-office console:
+// their numbers link to it where one is set up (ADMIN_CONSOLE_URL), with a
+// full page load, and are plain figures otherwise.
+function consoleLink(path: string): { href?: string; crossZone?: boolean } {
+  const href = adminConsoleHref(
+    path,
+    adminConsoleAddress({
+      adminConsoleUrl: env.ADMIN_CONSOLE_URL,
+      secret: env.CONSOLE_ZONE_KEY,
+    }),
+  );
+  return href ? { href, crossZone: true } : {};
 }
 
 interface AttentionView {
@@ -97,7 +93,6 @@ interface AttentionView {
   failedDeliveries7d: number;
   overdueDeliveries: number;
   integrationErrors: number;
-  affiliates: { applications: number; withPayableBalance: number } | null;
 }
 
 /** What waits for an admin, most urgent first; each row opens where it's done. */
@@ -120,23 +115,6 @@ function AttentionView({ attention }: { attention: AttentionView }) {
       value: attention.openReports,
       href: "/admin/abuse",
     },
-    // Null until the affiliate tables exist: no rows for them then.
-    ...(attention.affiliates
-      ? [
-          {
-            label: "Affiliate applications",
-            value: attention.affiliates.applications,
-            hint: "Waiting for you to approve or reject",
-            href: "/admin/affiliates#applications",
-          },
-          {
-            label: "Affiliates to pay",
-            value: attention.affiliates.withPayableBalance,
-            hint: "Past the hold, not yet paid",
-            href: "/admin/affiliates#affiliates",
-          },
-        ]
-      : []),
     {
       label: "Broken integrations",
       value: attention.integrationErrors,
@@ -363,7 +341,6 @@ function AttentionSkeleton() {
         failedDeliveries7d: 7,
         overdueDeliveries: 0,
         integrationErrors: 3,
-        affiliates: { applications: 3, withPayableBalance: 5 },
       }}
     />
   );

@@ -3,8 +3,8 @@
 import { Button } from "@repo/design-system/components/ui/button";
 import { Diamonds as Gem } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
+import { useProFeatureGate } from "@/components/limits/use-pro-feature-gate";
 import { WhiteLabelRow, WhiteLabelUpgrade } from "@/ee/white-label/editor";
-import { useGetProDialogStore } from "@/store/get-pro-dialog-store";
 import { BrandingRow } from "./branding-row";
 
 /**
@@ -25,9 +25,7 @@ export function BrandingSection({
   whiteLabel: boolean;
 }) {
   const t = useTranslations("app.dashboard.pages.brandingSection");
-  const openUpgradeDialog = useGetProDialogStore(
-    (state) => state.openUpgradeDialog,
-  );
+  const openGate = useProFeatureGate();
 
   let hint = t("footerHintOff");
   if (badge) {
@@ -45,7 +43,7 @@ export function BrandingSection({
       </ul>
       {badge ? (
         <Button
-          onClick={() => openUpgradeDialog("pro")}
+          onClick={() => openGate("pro", { surface: "page_branding" })}
           size="sm"
           type="button"
           variant="outline"

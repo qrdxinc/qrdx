@@ -23,7 +23,6 @@ import {
   listAuditLog,
   listDynamicCodes,
   listIntegrations,
-  listSubscriptions,
   listThemes,
   listUsers,
 } from "@/app/(app)/admin/_lib/queries";
@@ -117,22 +116,8 @@ describe("rows that share a timestamp", () => {
     expect(pages.flat()).toEqual([...descending(ids), OWNER.id]);
   });
 
-  it("subscriptions, integrations and audit log entries", async () => {
+  it("integrations and audit log entries", async () => {
     const ids = shuffled(30).map((i) => id("row", i));
-    fakeDb.seed(
-      "subscription",
-      ids.map((rowId) => ({
-        id: rowId,
-        status: "active",
-        amount: 900,
-        currency: "usd",
-        recurringInterval: "month",
-        currentPeriodEnd: SAME_MOMENT,
-        cancelAtPeriodEnd: false,
-        createdAt: SAME_MOMENT,
-        userId: OWNER.id,
-      })),
-    );
     fakeDb.seed(
       "integration",
       ids.map((rowId) => ({
@@ -157,11 +142,6 @@ describe("rows that share a timestamp", () => {
       })),
     );
 
-    const subscriptions = await allPages(30, async (page) =>
-      (await listSubscriptions({ page })).subscriptions.map((row) => ({
-        id: row.id,
-      })),
-    );
     const integrations = await allPages(
       30,
       async (page) => (await listIntegrations({ page })).integrations,
@@ -170,7 +150,7 @@ describe("rows that share a timestamp", () => {
       30,
       async (page) => (await listAuditLog({ page })).entries,
     );
-    for (const pages of [subscriptions, integrations, entries]) {
+    for (const pages of [integrations, entries]) {
       expect(pages.flat()).toEqual(descending(ids));
     }
   });

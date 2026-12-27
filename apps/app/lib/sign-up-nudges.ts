@@ -99,6 +99,9 @@ function readRests(storage: StorageLike | null): Record<string, Rest> {
 const restOf = (id: SignUpNudge, storage: StorageLike | null): Rest =>
   readRests(storage)[id] ?? restingHere.get(id) ?? NEVER_RESTED;
 
+/** Whether "Not now" only rests this one, so its button mustn't say "never". */
+export const nudgeRests = (id: SignUpNudge): boolean => RESTING_NUDGES.has(id);
+
 /** Whether the line stays away: for good, or for the week after "Not now". */
 export function isNudgeDismissed(
   id: SignUpNudge,

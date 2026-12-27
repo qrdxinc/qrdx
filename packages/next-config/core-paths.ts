@@ -1,6 +1,6 @@
 // The main app's own paths: no other zone's rewrites may take one over. The
-// console zone's guard (apps/app/tests/lib/console-zone.test.ts) checks
-// these, and the marketing zone's guard will read the same list. Pure.
+// marketing zone's guard (apps/app/tests/lib/site-zone.test.ts) checks these.
+// Pure.
 
 /**
  * A path and everything under it, or (ending in /*) only what's under it:

@@ -11922,7 +11922,8 @@
       "invite": "Bir arkadaşınızın davetiyle geldiniz. Şimdi kaydolun, ilk dinamik QR kodunuzu oluşturduğunuzda {count, number} ek dinamik QR kod kazanın."
     },
     "nudge": {
-      "dismiss": "Bunu bir daha gösterme"
+      "dismiss": "Bunu bir daha gösterme",
+      "notNow": "Şimdi değil"
     },
     "ssoSignIn": {
       "signInWithSso": "SSO ile giriş yapın",
