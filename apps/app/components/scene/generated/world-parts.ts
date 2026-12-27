@@ -30,6 +30,7 @@ import * as V from "../scenes/village";
 import { valley } from "../scenes/village-valley";
 import { haveliCourt } from "./haveli-court";
 import { gulal, tomatoBasilEye, tomatoSlices } from "./world-own";
+import { ashokaEye, parterreEye } from "./world-plans";
 import {
   type CentreId,
   type EyeId,
@@ -409,6 +410,8 @@ export const EYE_DRAWS: Record<EyeId, (k: Kit, eye: EyeSlot) => void> = {
   "granite-yard": L.yardEye,
   "hedge-pond": B.eyeOf,
   "blast-pit": R.eyeOf,
+  "parterre-yew": parterreEye,
+  "ashoka-ring": ashokaEye,
 };
 
 export const CENTRE_DRAWS: Record<

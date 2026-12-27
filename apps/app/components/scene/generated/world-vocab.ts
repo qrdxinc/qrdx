@@ -244,6 +244,72 @@ export function shapesFor(ground: GroundId): readonly ShapeId[] {
   return GROUNDS[ground].shapes ?? [];
 }
 
+// ---------------------------------------------------------------- plans
+
+/**
+ * How a place ground lays out round its code: the live scene's own plan,
+ * or a second one of Generate's own (world-plans.ts), so two gardens or two
+ * parks needn't share one layout. A plan of Generate's own brings its own
+ * corner squares (its `eye`, drawn when no landmark stands in the middle),
+ * its walk round the code and its edge; the code's parts, timing and
+ * alignment stay the ground's. A spec without `plan` has the live scene's.
+ */
+export const PLAN_IDS = ["rooms", "parterre", "lawns", "lake"] as const;
+export type PlanId = (typeof PLAN_IDS)[number];
+
+export interface PlanVocab {
+  id: PlanId;
+  ground: GroundId;
+  /** The live scene's own plan (a spec leaves it out) */
+  own: boolean;
+  /** The eye it always draws with no landmark (a plan of Generate's own) */
+  eye?: EyeId;
+  /** What it is, for the model */
+  label: string;
+}
+
+export const PLANS: Record<PlanId, PlanVocab> = {
+  rooms: {
+    id: "rooms",
+    ground: "garden",
+    own: true,
+    label:
+      "the walled garden's own: tall crenellated yew garden rooms with spiral topiaries, a flagged walk with benches and sundials, a striped lawn and a deep border",
+  },
+  parterre: {
+    id: "parterre",
+    ground: "garden",
+    own: false,
+    eye: "parterre-yew",
+    label:
+      "a formal parterre: low yew hedges round gravel courts with tall yews clipped in tiers, a gravel walk with stone urns, a line of clipped yew cones and a gravel path round it",
+  },
+  lawns: {
+    id: "lawns",
+    ground: "park",
+    own: true,
+    label:
+      "the city park's own: a granite promenade under pink and lilac trees, a clipped hedge and bougainvillea at its edge",
+  },
+  lake: {
+    id: "lake",
+    ground: "park",
+    own: false,
+    eye: "ashoka-ring",
+    label:
+      "a park round a lake: low hedges round granite courts with a tall ashoka tree in each, a lakeside walk with a white railing and lamps, water with lily pads and rowing boats all round",
+  },
+};
+
+/** A ground's plans, its own first; empty where there's only the live scene's. */
+export function plansFor(ground: GroundId): PlanId[] {
+  const plans = PLAN_IDS.filter((p) => PLANS[p].ground === ground);
+  return [
+    ...plans.filter((p) => PLANS[p].own),
+    ...plans.filter((p) => !PLANS[p].own),
+  ];
+}
+
 // ---------------------------------------------------------------- surroundings
 
 /**
@@ -661,13 +727,19 @@ export function partVocab(id: string): PartVocab | undefined {
   return PARTS_BY_ID.get(id);
 }
 
-/** Whether an eye may be drawn on a ground, with or without a landmark. */
+/**
+ * Whether an eye may be drawn on a ground, with or without a landmark, on
+ * a plan (a plan's own eye only on that plan; null or left out, the
+ * ground's live plan).
+ */
 export function eyeFits(
   eye: EyeId,
   ground: GroundId,
   landmark: boolean,
+  plan?: PlanId | null,
 ): boolean {
   const vocab = EYES[eye];
+  if (vocab.plan !== undefined && vocab.plan !== (plan ?? null)) return false;
   return landmark
     ? vocab.grounds.includes(ground)
     : vocab.alone.includes(ground);
@@ -699,6 +771,8 @@ export const EYE_IDS = [
   "granite-yard",
   "hedge-pond",
   "blast-pit",
+  "parterre-yew",
+  "ashoka-ring",
 ] as const;
 export type EyeId = (typeof EYE_IDS)[number];
 
@@ -717,6 +791,8 @@ export interface EyeVocab {
    * generated-world.test.ts). A low eye (a pond, a pit) needs the landmark.
    */
   alone: readonly GroundId[];
+  /** A plan of Generate's own it belongs to: drawn only with that plan, which always draws it with no landmark */
+  plan?: PlanId;
   label: string;
 }
 
@@ -798,6 +874,24 @@ export const EYES: Record<EyeId, EyeVocab> = {
     alone: [],
     label:
       "a scorched concrete wall round a pale pad, a dark grate in the middle",
+  },
+  "parterre-yew": {
+    id: "parterre-yew",
+    home: "garden",
+    grounds: [],
+    alone: ["garden"],
+    plan: "parterre",
+    label:
+      "a low yew hedge round a gravel court, yew cones on its corners, a tall yew clipped in tiers in the middle",
+  },
+  "ashoka-ring": {
+    id: "ashoka-ring",
+    home: "park",
+    grounds: [],
+    alone: ["park"],
+    plan: "lake",
+    label:
+      "a low hedge round a pale granite court, a tall ashoka tree in the middle",
   },
 };
 

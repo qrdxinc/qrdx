@@ -201,6 +201,7 @@ describe("the world adapter's safety ladder", () => {
       ground: "site",
       surround: "launch-coast",
       shape: null,
+      plan: null,
       dark: [{ part: "fuel-tanks", weight: 1 }],
       light: [{ part: "launch-pad", weight: 1 }],
       eye: "blast-pit",
@@ -232,6 +233,7 @@ describe("the world adapter's setting and turn", () => {
         ground,
         surround: vocab.surround,
         shape: null,
+        plan: null,
         dark: dark.slice(0, 2).map((p) => ({ part: p.id, weight: 1 })),
         light: light.slice(0, 2).map((p) => ({ part: p.id, weight: 1 })),
         eye: vocab.eyeAlone ?? vocab.eye,
@@ -355,6 +357,7 @@ describe("the world adapter's triangle budget", () => {
       ground: "tray",
       surround: "tea-stall",
       shape: null,
+      plan: null,
       dark: [
         { part: "tea-glasses", weight: 4 },
         { part: "cloves", weight: 2 },

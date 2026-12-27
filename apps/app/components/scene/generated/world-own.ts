@@ -247,6 +247,13 @@ export const OWN_KEYS: Partial<Record<GroundId, IslandPalette>> = {
     gulal: [0x8a_0a_5a, 0x4a_1a_8a, 0x0e_5a_2a, 0x9a_0a_2a, 0x12_32_8a],
     gulalSide: [0xff_3a_a8, 0x9a_4a_ff, 0x3a_d0_5a, 0xff_3a_4a, 0x3a_8a_ff],
   },
+  // The lake round a park laid out as one (world-plans.ts): still blue-green
+  // water a little paler where the wind ruffles it, a boat's red stripe
+  park: {
+    lakeWater: [0x3e_86_9e, 0x42_8a_a2, 0x3a_82_9a],
+    lakeRipple: 0x7c_b6_c8,
+    boatStripe: 0xc8_3a_2e,
+  },
 };
 
 /**

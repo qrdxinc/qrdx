@@ -15,7 +15,10 @@
 //   SURROUNDS: the other live scenes' and Generate's picnic and wedding
 //   table) passes the same checks on both links, its setting theirs;
 // - every shape of Generate's own (SHAPES: a round cake, a tart) does too,
-//   on its round island, in every surroundings its ground stands in.
+//   on its round island, in every surroundings its ground stands in;
+// - every plan of Generate's own (PLANS: the garden's parterre, the park
+//   round a lake), with its own eye, in every surroundings its ground
+//   stands in, and with the ground's landmark where it has one.
 import { beforeAll, describe, expect, it } from "vitest";
 import { generatedScene } from "@/components/scene/generated/adapter";
 import {
@@ -27,6 +30,7 @@ import type { SceneSpec } from "@/components/scene/generated/spec";
 import {
   CENTRE_IDS,
   CENTRES,
+  type CentreId,
   EYE_IDS,
   EYES,
   type EyeId,
@@ -35,7 +39,11 @@ import {
   type GroundId,
   looksOf,
   type PartVocab,
+  PLAN_IDS,
+  PLANS,
+  type PlanId,
   partsFor,
+  plansFor,
   SHAPES,
   type ShapeId,
   SURROUNDS,
@@ -72,6 +80,7 @@ function specOf(
     centre,
     surround = GROUNDS[ground].surround,
     shape = null,
+    plan = null,
     looks = GROUNDS[ground].looks,
   }: {
     centre: (typeof CENTRE_IDS)[number] | null;
@@ -79,6 +88,7 @@ function specOf(
     eye: EyeId;
     light?: readonly PartVocab[];
     looks?: readonly string[];
+    plan?: PlanId | null;
     shape?: ShapeId | null;
     surround?: SurroundId;
   },
@@ -91,6 +101,7 @@ function specOf(
     ground,
     surround,
     shape,
+    plan,
     dark: weighted(dark),
     light: weighted(light),
     eye,
@@ -153,7 +164,9 @@ describe("every eye, on every ground it may stand on", () => {
 
   for (const [ground, eye, centre] of EYE_CASES) {
     it(`${eye} on the ${ground}${centre ? ` with the ${centre}` : ", alone"}: reads as an eye on both links`, () => {
-      const spec = specOf(ground, { eye, centre });
+      // A plan's own eye on its plan
+      const spec = specOf(ground, { eye, centre, plan: EYES[eye].plan });
+      expect(spec.eye).toBe(eye);
       for (const link of [SHORT_LINK, LONG_LINK]) {
         const { missing, problems } = check(spec, link, SCAN_LIGHTS);
         expect(problems, `${link.length} chars`).toEqual([]);
@@ -260,6 +273,62 @@ describe("every ground, in every surroundings it may stand in", () => {
       expect(spec.setting).toBe(SURROUNDS[surround].setting);
       const definition = generatedScene("World0000000", spec, 0);
       expect(definition.island?.setting).toBe(SURROUNDS[surround].setting);
+      for (const link of [SHORT_LINK, LONG_LINK]) {
+        const { missing, problems } = check(spec, link, SCAN_LIGHTS);
+        expect(problems, `${link.length} chars`).toEqual([]);
+        expect(missing, `${link.length} chars`).toBe(0);
+      }
+    }, 300_000);
+  }
+});
+
+/** Every plan of Generate's own, in every surroundings its ground stands in, alone and with the ground's landmark. */
+const PLAN_CASES: [GroundId, PlanId, SurroundId, CentreId | null][] =
+  GROUND_IDS.flatMap((ground) =>
+    plansFor(ground)
+      .filter((plan) => !PLANS[plan].own)
+      .flatMap((plan) => {
+        const centre =
+          CENTRE_IDS.find((c) => CENTRES[c].ground === ground) ?? null;
+        return surroundsFor(ground).flatMap((surround) => [
+          [ground, plan, surround, null] as [
+            GroundId,
+            PlanId,
+            SurroundId,
+            CentreId | null,
+          ],
+          ...(centre && surround === GROUNDS[ground].surround
+            ? [
+                [ground, plan, surround, centre] as [
+                  GroundId,
+                  PlanId,
+                  SurroundId,
+                  CentreId | null,
+                ],
+              ]
+            : []),
+        ]);
+      }),
+  );
+
+describe("every plan of Generate's own, in all its ground's surroundings", () => {
+  it("covers every plan, the gardens and the parks", () => {
+    expect(new Set(PLAN_CASES.map(([, plan]) => plan))).toEqual(
+      new Set(PLAN_IDS.filter((p) => !PLANS[p].own)),
+    );
+  });
+
+  for (const [ground, plan, surround, centre] of PLAN_CASES) {
+    it(`the ${ground} laid out as ${plan} in the ${surround}${centre ? ` with the ${centre}` : ""}: passes the kit's checks on both links`, () => {
+      const vocab = GROUNDS[ground];
+      const spec = specOf(ground, {
+        eye: centre ? vocab.eye : (PLANS[plan].eye ?? vocab.eye),
+        centre,
+        plan,
+        surround,
+      });
+      expect(spec.plan).toBe(plan);
+      expect(spec.eye).toBe(centre ? vocab.eye : PLANS[plan].eye);
       for (const link of [SHORT_LINK, LONG_LINK]) {
         const { missing, problems } = check(spec, link, SCAN_LIGHTS);
         expect(problems, `${link.length} chars`).toEqual([]);

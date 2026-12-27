@@ -45,8 +45,11 @@ import {
   LOOK_SWATCHES,
   looksOf,
   PARTS,
+  PLAN_IDS,
+  PLANS,
   partFits,
   partsFor,
+  plansFor,
   SHAPE_IDS,
   SHAPES,
   SURROUND_IDS,
@@ -179,6 +182,25 @@ describe("what the model is told", () => {
       "give it the look whose colours fit this description best rather than the ground's first look",
     );
     expect(SCENE_SYSTEM).toContain("never copy their parts, weights or looks");
+  });
+
+  it("offers the garden and the park their plans, and keeps the plans' eyes off the eye lists", () => {
+    for (const ground of GROUND_IDS) {
+      const plans = plansFor(ground);
+      expect(SCENE_SYSTEM, ground).toContain(
+        plans.length > 0
+          ? `Plans (plan), its own first; null when the description implies none: ${plans.join(", ")}.`
+          : "Plan: null (its own only).",
+      );
+    }
+    for (const plan of PLAN_IDS) {
+      expect(SCENE_SYSTEM).toContain(
+        `- ${plan} (the ${PLANS[plan].ground}): ${PLANS[plan].label}`,
+      );
+    }
+    expect(SCENE_SYSTEM).toContain("The description picks the plan:");
+    expect(SCENE_SYSTEM).not.toContain("- parterre-yew:");
+    expect(SCENE_SYSTEM).not.toContain("- ashoka-ring:");
   });
 
   it("offers every ground its surroundings, its own first, and says which descriptions pick which", () => {
@@ -388,6 +410,7 @@ describe("what the model may write", () => {
         "name",
         "line",
         "palettes",
+        "plan",
         "refusal",
         "refused",
         "shape",
@@ -425,6 +448,41 @@ describe("sceneSpecSchema", () => {
     expect(sceneSpecSchema.safeParse({ ...spec, ...patch }).success).toBe(
       false,
     );
+
+  it("refuses another ground's plan, the ground's own written out, and a plan's eye off its plan", () => {
+    const garden = seeded({
+      refused: false,
+      refusal: null,
+      name: "Parterre",
+      line: "A formal parterre of clipped yews round the code.",
+      ground: "garden",
+      surround: "walled-country",
+      shape: null,
+      plan: "parterre",
+      dark: own("garden", "dark").slice(0, 3),
+      light: own("garden", "light").slice(0, 3),
+      eye: "yew-room",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Rose", look: "rose" }],
+    });
+    expect(garden).toMatchObject({ plan: "parterre", eye: "parterre-yew" });
+    const no = (patch: Partial<SceneSpec>) =>
+      expect(
+        sceneSpecSchema.safeParse({ ...garden, ...patch }).success,
+        JSON.stringify(patch),
+      ).toBe(false);
+    no({ plan: "lake" });
+    no({ plan: "rooms", eye: "yew-room" });
+    no({ eye: "yew-room" });
+    const { plan: _plan, ...live } = garden;
+    expect(
+      sceneSpecSchema.safeParse({ ...live, eye: "yew-room" }).success,
+    ).toBe(true);
+    expect(
+      sceneSpecSchema.safeParse({ ...live, eye: "parterre-yew" }).success,
+    ).toBe(false);
+  });
 
   it("refuses a kind or a setting that isn't the ground's, and the sky", () => {
     refuses({ kind: "place" });
@@ -741,6 +799,91 @@ describe("sanitizeSceneSpec", () => {
       counts[pick] = (counts[pick] ?? 0) + 1;
     }
     for (const count of counts) expect(count).toBeGreaterThan(150);
+  });
+
+  it("keeps a plan of the ground's, leaves its own out, drops another's, and draws the plan's eye alone", () => {
+    const garden = (plan: unknown, extra: Record<string, unknown> = {}) =>
+      seeded(
+        answer({
+          ground: "garden",
+          surround: "walled-country",
+          plan,
+          dark: own("garden", "dark").slice(0, 3),
+          light: own("garden", "light").slice(0, 3),
+          eye: "yew-room",
+          palettes: [{ name: "Rose", look: "rose" }],
+          ...extra,
+        }),
+      );
+    expect(garden("parterre")).toMatchObject({
+      plan: "parterre",
+      eye: PLANS.parterre.eye,
+    });
+    expect(garden("rooms").plan).toBeUndefined();
+    expect(garden("rooms").eye).toBe("yew-room");
+    expect(garden("lake").plan).toBeUndefined();
+    expect(garden("a maze").plan).toBeUndefined();
+    // A plan's eye without its plan becomes the ground's
+    expect(garden(null, { eye: "parterre-yew" }).eye).toBe(
+      GROUNDS.garden.eyeAlone,
+    );
+    const park = (plan: unknown, centre: unknown) =>
+      seeded(
+        answer({
+          ground: "park",
+          surround: "city-blocks",
+          plan,
+          centre,
+          dark: own("park", "dark").slice(0, 3),
+          light: own("park", "light").slice(0, 3),
+          eye: "hedge-pond",
+          palettes: [{ name: "Raintree", look: "raintree" }],
+        }),
+      );
+    expect(park("lake", null)).toMatchObject({
+      plan: "lake",
+      eye: "ashoka-ring",
+    });
+    // With the glasshouse in the middle the eyes stay low, the plan stays
+    expect(park("lake", "glasshouse")).toMatchObject({
+      plan: "lake",
+      eye: "hedge-pond",
+      centre: "glasshouse",
+    });
+    expect(park("parterre", null).plan).toBeUndefined();
+  });
+
+  it("picks an open plan by the description, the ground's own among them", () => {
+    const garden = (seed: string) =>
+      seeded(
+        answer({
+          ground: "garden",
+          surround: "walled-country",
+          plan: null,
+          dark: own("garden", "dark").slice(0, 3),
+          light: own("garden", "light").slice(0, 3),
+          eye: "yew-room",
+          palettes: [{ name: "Rose", look: "rose" }],
+        }),
+        seed,
+      );
+    const plans = Array.from(
+      { length: 30 },
+      (_, i) => garden(`a garden of flowers ${i}`).plan ?? "rooms",
+    );
+    expect(new Set(plans)).toEqual(new Set(plansFor("garden")));
+    for (let i = 0; i < 30; i++) {
+      const spec = garden(`a garden of flowers ${i}`);
+      expect(spec.eye).toBe(spec.plan ? PLANS[spec.plan].eye : "yew-room");
+      expect(garden(`A garden of  flowers ${i}`).plan).toBe(spec.plan);
+    }
+    expect(plansFor("garden")).toEqual(["rooms", "parterre"]);
+    expect(plansFor("park")).toEqual(["lawns", "lake"]);
+    for (const ground of GROUND_IDS) {
+      if (ground !== "garden" && ground !== "park") {
+        expect(plansFor(ground), ground).toEqual([]);
+      }
+    }
   });
 
   it("keeps a shape only on a ground that can take it", () => {

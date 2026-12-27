@@ -39,6 +39,7 @@ import {
   GROUNDS,
   LOOK_IDS,
   PART_IDS,
+  PLAN_IDS,
   partsFor,
   SHAPE_IDS,
   SURROUND_IDS,
@@ -111,6 +112,8 @@ function randomAnswer(seed: number): SceneSpecModelOutput {
           : one(r, SURROUND_IDS),
     // Any shape on any ground: the sanitiser drops one the ground can't take
     shape: r() < 0.5 ? one(r, SHAPE_IDS) : null,
+    // Any plan or none: the sanitiser drops another ground's, picks an open one
+    plan: r() < 0.5 ? one(r, PLAN_IDS) : null,
   };
 }
 
