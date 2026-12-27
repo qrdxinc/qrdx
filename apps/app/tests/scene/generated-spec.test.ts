@@ -18,8 +18,11 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import {
+  descriptionSeed,
+  openSurrounds,
   sanitizeSceneSpec,
   sanitizeSceneSpecDetailed,
+  seededPick,
 } from "@/components/scene/generated/sanitize";
 import {
   isGeneratedSceneId,
@@ -48,6 +51,7 @@ import {
   SHAPES,
   SURROUND_IDS,
   SURROUNDS,
+  type SurroundId,
   shapesFor,
   surroundsFor,
   WORLD_SETTINGS,
@@ -81,6 +85,18 @@ const kept = (raw: unknown): SceneSpec => {
   return spec;
 };
 
+/** The answer as a strict spec, what it leaves open picked by `seed`. */
+const seeded = (raw: unknown, seed?: string): SceneSpec => {
+  const result = sanitizeSceneSpecDetailed(
+    raw,
+    seed === undefined ? {} : { seed },
+  );
+  if (!result.spec) {
+    throw new Error(`expected a spec: ${result.issues.join("; ")}`);
+  }
+  return result.spec;
+};
+
 /** A ground's own parts on one side, as weighted entries. */
 const own = (ground: (typeof GROUND_IDS)[number], side: "dark" | "light") =>
   PARTS.filter((p) => p.home === ground && p.side === side).map((p) => ({
@@ -104,9 +120,11 @@ describe("the prompt's examples and the hand-written specs", () => {
       expect(spec.name).toBe(a.name);
       expect(spec.line).toBe(a.line);
       expect(spec.ground).toBe(a.ground);
-      expect(spec.surround).toBe(a.surround);
+      // Left open, with no description to seed it: the ground's own
+      const surround = a.surround ?? GROUNDS[a.ground].surround;
+      expect(spec.surround).toBe(surround);
       expect(spec.shape).toBe(a.shape ?? undefined);
-      expect(spec.setting).toBe(SURROUNDS[a.surround].setting);
+      expect(spec.setting).toBe(SURROUNDS[surround].setting);
       expect(spec.dark).toEqual(a.dark);
       expect(spec.light).toEqual(a.light);
       expect(spec.eye).toBe(a.eye);
@@ -165,7 +183,7 @@ describe("what the model is told", () => {
 
   it("offers every ground its surroundings, its own first, and says which descriptions pick which", () => {
     for (const ground of GROUND_IDS) {
-      const line = `Surroundings (surround), its own first: ${surroundsFor(ground).join(", ")}`;
+      const line = `Surroundings (surround), its own first; null when the description implies none: ${surroundsFor(ground).join(", ")}`;
       expect(SCENE_SYSTEM, ground).toContain(line);
     }
     for (const surround of SURROUND_IDS) {
@@ -179,6 +197,9 @@ describe("what the model is told", () => {
     );
     expect(SCENE_SYSTEM).toContain(
       "Two descriptions on the same ground that imply different settings get different surroundings.",
+    );
+    expect(SCENE_SYSTEM).toContain(
+      "When the description implies none, give null: the program then picks one of the ground's surroundings for it",
     );
   });
 
@@ -640,6 +661,86 @@ describe("sanitizeSceneSpec", () => {
         setting: GROUNDS.dish.setting,
       });
     }
+  });
+
+  it("picks open surroundings by the description: the same words the same pick, the ground's own among them", () => {
+    const garden = (surround: unknown, seed?: string) =>
+      seeded(
+        answer({
+          ground: "garden",
+          surround,
+          dark: own("garden", "dark").slice(0, 3),
+          light: own("garden", "light").slice(0, 3),
+          eye: "yew-room",
+          palettes: [{ name: "Rose", look: "rose" }],
+        }),
+        seed,
+      );
+    const words = Array.from(
+      { length: 60 },
+      (_, i) =>
+        `a garden of flowers number ${String.fromCharCode(97 + (i % 26))}${i}`,
+    );
+    const picks = words.map((w) => garden(null, w).surround);
+    // Every pick is one the garden stands in, the setting theirs
+    for (const [i, pick] of picks.entries()) {
+      expect(surroundsFor("garden")).toContain(pick);
+      expect(garden(null, words[i]).setting).toBe(
+        SURROUNDS[pick as SurroundId].setting,
+      );
+    }
+    // Spread over all of them, its own included
+    expect(new Set(picks)).toEqual(new Set(surroundsFor("garden")));
+    // Stable: the same words, whatever their case and spacing
+    expect(garden(null, "A Rose  garden ").surround).toBe(
+      garden(null, "a rose garden").surround,
+    );
+    expect(garden(undefined, "a rose garden").surround).toBe(
+      garden(null, "a rose garden").surround,
+    );
+    // Named surroundings are kept, unfit ones become its own, and with no
+    // description an open choice is its own
+    expect(garden("open-sea", "a rose garden").surround).toBe("open-sea");
+    expect(garden("party-room", "a rose garden").surround).toBe(
+      GROUNDS.garden.surround,
+    );
+    expect(garden(null).surround).toBe(GROUNDS.garden.surround);
+  });
+
+  it("keeps a festival square in the old town when its surroundings are open", () => {
+    for (let i = 0; i < 20; i++) {
+      const spec = seeded(
+        answer({
+          ground: "square",
+          surround: null,
+          festive: true,
+          dark: own("square", "dark").slice(0, 3),
+          light: own("square", "light").slice(0, 3),
+          eye: "haveli-court",
+          palettes: [{ name: "Kumkum", look: "kumkum" }],
+        }),
+        `a festival of lights ${i}`,
+      );
+      expect(spec).toMatchObject({ surround: "old-town", festive: true });
+    }
+    expect(openSurrounds("square", true)).toEqual(["old-town"]);
+    expect(openSurrounds("square", false)).toEqual(surroundsFor("square"));
+    expect(openSurrounds("site", false)).toEqual(["launch-coast"]);
+  });
+
+  it("seeds each pick apart and spreads small pools evenly", () => {
+    expect(descriptionSeed("a rose garden", "surround:garden")).toBe(
+      descriptionSeed("  A ROSE garden", "surround:garden"),
+    );
+    expect(descriptionSeed("a rose garden", "surround:garden")).not.toBe(
+      descriptionSeed("a rose garden", "plan:garden"),
+    );
+    const counts = [0, 0, 0, 0, 0];
+    for (let i = 0; i < 1000; i++) {
+      const pick = seededPick([0, 1, 2, 3, 4], `description ${i}`, "test");
+      counts[pick] = (counts[pick] ?? 0) + 1;
+    }
+    for (const count of counts) expect(count).toBeGreaterThan(150);
   });
 
   it("keeps a shape only on a ground that can take it", () => {

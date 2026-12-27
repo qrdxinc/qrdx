@@ -100,9 +100,15 @@ function randomAnswer(seed: number): SceneSpecModelOutput {
           ? one(r, GROUNDS[ground].looks)
           : (one(r, LOOK_IDS) as (typeof LOOK_IDS)[number]),
     })),
-    // Mostly surroundings the ground stands in; the sanitiser gives it its
+    // Mostly surroundings the ground stands in; some left open (the
+    // sanitiser picks them by the description); it gives the ground its
     // own for any other
-    surround: r() < 0.7 ? one(r, surroundsFor(ground)) : one(r, SURROUND_IDS),
+    surround:
+      r() < 0.6
+        ? one(r, surroundsFor(ground))
+        : r() < 0.5
+          ? null
+          : one(r, SURROUND_IDS),
     // Any shape on any ground: the sanitiser drops one the ground can't take
     shape: r() < 0.5 ? one(r, SHAPE_IDS) : null,
   };
@@ -112,7 +118,9 @@ function randomAnswer(seed: number): SceneSpecModelOutput {
 function sanitisedSpecs(): { seed: number; spec: SceneSpec }[] {
   const specs: { seed: number; spec: SceneSpec }[] = [];
   for (let seed = 1; specs.length < SPECS && seed < SPECS * 4; seed++) {
-    const spec = sanitizeSceneSpec(randomAnswer(seed));
+    const spec = sanitizeSceneSpec(randomAnswer(seed), {
+      seed: `a random answer ${seed}`,
+    });
     if (spec) specs.push({ seed, spec });
   }
   return specs;

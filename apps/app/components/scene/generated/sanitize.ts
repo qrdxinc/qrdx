@@ -28,6 +28,7 @@ import {
   type SurroundId,
   shapesFor,
   surroundFits,
+  surroundsFor,
 } from "./world-vocab";
 
 // The model's answer made into a strict scene spec (./spec.ts), the way the
@@ -46,7 +47,12 @@ import {
 // model once more with the issues (lib/scenes/generate-model.ts); a palette
 // name that won't do becomes its look's.
 //
-// Pure: client- and server-safe, no randomness.
+// When the answer leaves the surroundings open (null: the description
+// implies none), they're picked among those the ground may stand in, its own
+// included, seeded from the description: the same words always get the same
+// pick, and descriptions with no setting don't all stand in one place.
+//
+// Pure: client- and server-safe, no randomness (a pick is the description's hash).
 
 type Loose = Record<string, unknown>;
 
@@ -160,12 +166,66 @@ export type SanitizeResult =
   | { spec: SceneSpec; issues: [] }
   | { spec: null; issues: string[] };
 
+export interface SanitizeOptions {
+  /**
+   * The description the answer is for: seeds what the answer leaves open
+   * (null surroundings). Without it, an open choice is the ground's own.
+   */
+  seed?: string;
+}
+
+/**
+ * A stable number from a description and what it picks (FNV-1a, then a
+ * final mix so the low bits spread): the same words, whatever their case or
+ * spacing, always give the same number.
+ */
+export function descriptionSeed(description: string, what: string): number {
+  const text = `${what}|${description.normalize("NFC").trim().toLowerCase().replace(/\s+/gu, " ")}`;
+  let h = 0x81_1c_9d_c5;
+  for (const char of text) {
+    h ^= char.codePointAt(0) ?? 0;
+    h = Math.imul(h, 0x01_00_01_93);
+  }
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85_eb_ca_6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2_b2_ae_35);
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
+/** One of `pool`, picked by the description (`what` keeps one pick apart from another). */
+export function seededPick<T>(
+  pool: readonly T[],
+  description: string,
+  what: string,
+): T {
+  return pool[descriptionSeed(description, what) % pool.length] as T;
+}
+
+/**
+ * The surroundings a description that implies none may get: every one the
+ * ground stands in, its own included; a square dressed for a festival keeps
+ * to those that can be (the old town).
+ */
+export function openSurrounds(
+  ground: GroundId,
+  festive: boolean,
+): SurroundId[] {
+  const all = surroundsFor(ground);
+  const pool = festive ? all.filter((s) => SURROUNDS[s].festive) : all;
+  return pool.length > 0 ? pool : [GROUNDS[ground].surround];
+}
+
 /**
  * The model's answer as a strict spec, with `issues` (paths and messages, for
  * the repair call) when it can't be made one. `refused` and `refusal` are the
  * caller's to read; they are not part of a spec.
  */
-export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
+export function sanitizeSceneSpecDetailed(
+  raw: unknown,
+  options: SanitizeOptions = {},
+): SanitizeResult {
   if (!isObject(raw)) {
     return { spec: null, issues: ["The answer is not a JSON object"] };
   }
@@ -177,12 +237,21 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
     };
   }
   const ground = GROUNDS[groundId];
-  // Surroundings that don't stand round this ground become its own
+  const festiveAsked = raw.festive === true && ground.festive;
+  // Surroundings that don't stand round this ground become its own; left
+  // open (null), they're picked by the description among those it may have
   const surroundRaw = known(raw.surround, SURROUND_IDS);
+  const open = raw.surround === null || raw.surround === undefined;
   const surround: SurroundId =
     surroundRaw && surroundFits(surroundRaw, groundId)
       ? surroundRaw
-      : ground.surround;
+      : open && options.seed
+        ? seededPick(
+            openSurrounds(groundId, festiveAsked),
+            options.seed,
+            `surround:${groundId}`,
+          )
+        : ground.surround;
   // A shape the ground can't take is dropped (the live scene's)
   const shapeRaw = known(raw.shape, SHAPE_IDS);
   const shape =
@@ -217,10 +286,7 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
     light,
     eye,
     centre,
-    festive:
-      raw.festive === true &&
-      ground.festive &&
-      SURROUNDS[surround].festive === true,
+    festive: festiveAsked && SURROUNDS[surround].festive === true,
     palettes: sanitizePalettes(raw.palettes, groundId),
     safety: 0,
   };
@@ -264,6 +330,9 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
 }
 
 /** The model's answer as a strict spec, or null when it can't be made one. */
-export function sanitizeSceneSpec(raw: unknown): SceneSpec | null {
-  return sanitizeSceneSpecDetailed(raw).spec;
+export function sanitizeSceneSpec(
+  raw: unknown,
+  options: SanitizeOptions = {},
+): SceneSpec | null {
+  return sanitizeSceneSpecDetailed(raw, options).spec;
 }
