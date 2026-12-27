@@ -1,5 +1,6 @@
 // What the community pages show, shared by the server queries and the
 // client components. Safe to import anywhere.
+import type { BackdropId, LightId } from "@/components/scene/catalog";
 import type { LandingPageContent } from "@/types/landing";
 import type { ThemeStyles } from "@/types/theme";
 
@@ -8,7 +9,9 @@ export type CommunityItemType =
   | "theme"
   | "collection"
   | "page-template"
-  | "kit";
+  | "kit"
+  // A QR Sekai scene with its look (lib/community/scene-items.ts)
+  | "scene";
 
 export const COMMUNITY_TYPES: CommunityItemType[] = [
   "frame",
@@ -16,7 +19,29 @@ export const COMMUNITY_TYPES: CommunityItemType[] = [
   "collection",
   "page-template",
   "kit",
+  "scene",
 ];
+
+/**
+ * The types the REST API, the MCP tools, the OpenAPI document and the SDKs
+ * know (lib/community/api.ts). QR Sekai scenes stay out of them: a new value
+ * in the API's type enum would break the SDKs' builds, and Generate isn't
+ * offered there yet.
+ */
+export type ApiCommunityItemType = Exclude<CommunityItemType, "scene">;
+
+export const API_COMMUNITY_TYPES: ApiCommunityItemType[] = [
+  "frame",
+  "theme",
+  "collection",
+  "page-template",
+  "kit",
+];
+
+export const isApiCommunityType = (
+  type: CommunityItemType,
+): type is ApiCommunityItemType =>
+  (API_COMMUNITY_TYPES as CommunityItemType[]).includes(type);
 
 /** URL segment of each type: /community/frames/<slug> */
 export const TYPE_SEGMENTS: Record<CommunityItemType, string> = {
@@ -25,6 +50,7 @@ export const TYPE_SEGMENTS: Record<CommunityItemType, string> = {
   collection: "collections",
   "page-template": "templates",
   kit: "kits",
+  scene: "sekai",
 };
 
 export const TYPE_LABELS: Record<
@@ -36,6 +62,7 @@ export const TYPE_LABELS: Record<
   collection: { one: "Collection", many: "Collections" },
   "page-template": { one: "Page template", many: "Page templates" },
   kit: { one: "Kit", many: "Kits" },
+  scene: { one: "Scene", many: "Scenes" },
 };
 
 export function typeFromSegment(segment: string): CommunityItemType | null {
@@ -70,6 +97,30 @@ export const CARD_CACHE_KEY = "cards-v2";
  * One of a collection's items on the collection's card: its type, its
  * design and, for a page template, its page (server only, as on its card).
  */
+/**
+ * A QR Sekai scene's card (type "scene"): what it's drawn from, its look,
+ * its picture and where "Use this scene" opens /sekai.
+ */
+export interface CommunitySceneCard {
+  /** A built-in scene in a look, or a copy of a generated one */
+  kind: "built-in" | "generated";
+  /** The built-in scene's id (built-in only) */
+  base: string | null;
+  colour: string;
+  light: LightId;
+  backdrop: BackdropId;
+  /** The palette's three colours: a dark top, the light floor, an accent */
+  swatch: [string, string, string];
+  /** A generated copy's palette name (the scene's own word) */
+  paletteName: string | null;
+  /** A still at an angle for the card; null: the card shows the swatch */
+  picture: string | null;
+  /** A larger still for the item page (the official scenes'), else the card's */
+  still: string | null;
+  /** /sekai with this scene on its stage */
+  href: string;
+}
+
 export interface CommunityStackEntry {
   type: CommunityItemType;
   preview: ThemeStyles;
@@ -107,6 +158,8 @@ export interface CommunityItemCard {
    * published. Server only: rendered as a preview, never sent to browsers.
    */
   page?: { type: string; content: LandingPageContent };
+  /** QR Sekai scenes: what the card draws and where it opens */
+  scene?: CommunitySceneCard;
 }
 
 export interface CommunityItemDetail extends CommunityItemCard {
