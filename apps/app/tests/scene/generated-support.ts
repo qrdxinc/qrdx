@@ -41,6 +41,7 @@ export const HAND_ANSWERS: readonly (readonly [
       surround: "kitchen",
       shape: null,
       plan: null,
+      lighting: null,
       dark: [
         { part: "tomato-slices", weight: 3 },
         { part: "basil-leaves", weight: 3 },
@@ -69,6 +70,7 @@ export const HAND_ANSWERS: readonly (readonly [
       surround: "picnic",
       shape: "tart",
       plan: null,
+      lighting: null,
       dark: [
         { part: "blueberries", weight: 3 },
         { part: "blackberries", weight: 2 },
@@ -98,6 +100,7 @@ export const HAND_ANSWERS: readonly (readonly [
       surround: "old-town",
       shape: null,
       plan: null,
+      lighting: null,
       dark: [
         { part: "clay-lamps", weight: 4 },
         { part: "brass-bowls", weight: 2 },
@@ -127,6 +130,7 @@ export const HAND_ANSWERS: readonly (readonly [
       surround: "old-town",
       shape: null,
       plan: null,
+      lighting: null,
       dark: [
         { part: "colour-powders", weight: 4 },
         { part: "neem-trees", weight: 1 },
@@ -155,6 +159,7 @@ export const HAND_ANSWERS: readonly (readonly [
       surround: "walled-country",
       shape: null,
       plan: null,
+      lighting: null,
       dark: [
         { part: "rose-beds", weight: 3 },
         { part: "tulip-beds", weight: 2 },
@@ -185,6 +190,7 @@ export const HAND_ANSWERS: readonly (readonly [
       surround: "open-sea",
       shape: null,
       plan: null,
+      lighting: null,
       dark: [
         { part: "heather", weight: 2 },
         { part: "granite-tors", weight: 2 },
@@ -216,6 +222,7 @@ export const HAND_ANSWERS: readonly (readonly [
       surround: "valley",
       shape: null,
       plan: null,
+      lighting: null,
       dark: [
         { part: "cottages", weight: 2 },
         { part: "orchard", weight: 2 },
@@ -247,6 +254,7 @@ export const HAND_ANSWERS: readonly (readonly [
       surround: "city-blocks",
       shape: null,
       plan: null,
+      lighting: null,
       dark: [
         { part: "rain-trees", weight: 3 },
         { part: "lily-ponds", weight: 2 },

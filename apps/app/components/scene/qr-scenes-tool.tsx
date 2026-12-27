@@ -302,6 +302,8 @@ export function QrScenesTool({ heading }: { heading: string }) {
    * page's local check settled. Another one is checked before it's trusted.
    */
   const settled = useRef<string | null>(null);
+  /** A generated scene whose link names no light: it opens in its spec's */
+  const lightFromSpec = useRef<string | null>(null);
 
   useEffect(() => {
     setWebgl(hasWebGL() ? "yes" : "no");
@@ -316,6 +318,8 @@ export function QrScenesTool({ heading }: { heading: string }) {
       const shared = decodeSceneHash(window.location.hash);
       const params = new URLSearchParams(window.location.search);
       const hasQuery = params.has("scene") || Boolean(fromQuery.gen);
+      lightFromSpec.current =
+        fromQuery.gen && !params.has("light") ? fromQuery.gen : null;
       if (fromQuery.gen) {
         settled.current = checkKey(
           fromQuery.gen,
@@ -488,8 +492,9 @@ export function QrScenesTool({ heading }: { heading: string }) {
   const showGenerated = useCallback(
     async (scene: { id: string; spec: SceneSpec }, signal?: AbortSignal) => {
       const { choice: before, drawnLink: forLink } = latest.current;
-      // Checked in the light it will be drawn in: the stage's
-      const forLight = before.light;
+      // Checked in the light it will be drawn in: its spec's opening
+      // light, else the stage's
+      const forLight = scene.spec.lighting ?? before.light;
       const { safety } = await checkSceneLocally({
         colour: "p0",
         from: toSafetyLevel(scene.spec.safety),
@@ -554,6 +559,19 @@ export function QrScenesTool({ heading }: { heading: string }) {
         : current,
     );
   }, [choice.gen, generated?.status, g]);
+
+  // A link that names no light opens the generated scene in its spec's
+  // (left out, day: as the link reads)
+  useEffect(() => {
+    const gen = lightFromSpec.current;
+    if (!(gen && genScene && choice.gen === gen)) return;
+    lightFromSpec.current = null;
+    const light = genScene.spec.lighting;
+    if (!light) return;
+    setChoice((current) =>
+      current.gen === gen ? { ...current, light } : current,
+    );
+  }, [choice.gen, genScene]);
 
   // A generated scene on another link, palette or light than the one
   // checked: the local check again (no AI), from the server's safety level up

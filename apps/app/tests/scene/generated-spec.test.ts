@@ -17,6 +17,7 @@
 // names what the content rules refuse.
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
+import { LIGHT_IDS } from "@/components/scene/catalog";
 import {
   descriptionSeed,
   openSurrounds,
@@ -24,11 +25,13 @@ import {
   sanitizeSceneSpecDetailed,
   seededPick,
 } from "@/components/scene/generated/sanitize";
+import { SCAN_LIGHTS } from "@/components/scene/generated/scan-bars";
 import {
   isGeneratedSceneId,
   SCENE_SPEC_VERSION,
   type SceneSpec,
   type SceneSpecModelOutput,
+  SPEC_LIGHTS,
   SPEC_LIMITS,
   sceneSpecModelSchema,
   sceneSpecSchema,
@@ -255,6 +258,22 @@ describe("what the model is told", () => {
     );
   });
 
+  it("picks the opening light only from a time of day the description names", () => {
+    expect(SCENE_SYSTEM).toContain(
+      "The description picks the opening light (lighting)",
+    );
+    expect(SCENE_SYSTEM).toContain("give null (it opens in day)");
+    const lights = SCENE_EXAMPLES.map(
+      ({ description, answer }) => [description, answer.lighting] as const,
+    );
+    expect(lights).toEqual([
+      ["a pepperoni pizza with mushrooms", null],
+      ["a night market lit with lanterns for a festival", "night"],
+      ["a fishing village on the coast with a lighthouse", null],
+      ["a strawberry cake for a summer picnic", null],
+    ]);
+  });
+
   it("offers the cake its shapes and says which descriptions pick which", () => {
     expect(SCENE_SYSTEM).toContain(
       `Shapes (shape), null for its own: ${shapesFor("cake").join(", ")}.`,
@@ -411,6 +430,7 @@ describe("what the model may write", () => {
         "line",
         "palettes",
         "plan",
+        "lighting",
         "refusal",
         "refused",
         "shape",
@@ -565,6 +585,18 @@ describe("sceneSpecSchema", () => {
         festive: false,
       }).success,
     ).toBe(true);
+  });
+
+  it("takes an opening light the page offers, or none", () => {
+    expect(SPEC_LIGHTS).toEqual(LIGHT_IDS);
+    expect(SPEC_LIGHTS).toEqual(SCAN_LIGHTS);
+    for (const lighting of SPEC_LIGHTS) {
+      expect(sceneSpecSchema.safeParse({ ...spec, lighting }).success).toBe(
+        true,
+      );
+    }
+    expect("lighting" in spec).toBe(false);
+    refuses({ lighting: "dusk" as never });
   });
 
   it("refuses a shape the ground can't take", () => {
@@ -860,6 +892,7 @@ describe("sanitizeSceneSpec", () => {
           ground: "garden",
           surround: "walled-country",
           plan: null,
+          lighting: null,
           dark: own("garden", "dark").slice(0, 3),
           light: own("garden", "light").slice(0, 3),
           eye: "yew-room",
@@ -884,6 +917,19 @@ describe("sanitizeSceneSpec", () => {
         expect(plansFor(ground), ground).toEqual([]);
       }
     }
+  });
+
+  it("keeps golden and night as the opening light, and leaves day and anything else out", () => {
+    const pizza = (lighting: unknown) =>
+      seeded({ ...PIZZA.answer, lighting }, PIZZA.description);
+    expect(pizza("night").lighting).toBe("night");
+    expect(pizza("golden").lighting).toBe("golden");
+    for (const lighting of ["day", null, undefined, "dusk", 3]) {
+      expect("lighting" in pizza(lighting), String(lighting)).toBe(false);
+    }
+    // The light never changes what's drawn
+    const { lighting: _lighting, ...asDay } = pizza("night");
+    expect(asDay).toEqual(pizza(null));
   });
 
   it("keeps a shape only on a ground that can take it", () => {
