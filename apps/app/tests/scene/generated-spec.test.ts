@@ -192,7 +192,7 @@ describe("what the model is told", () => {
       const plans = plansFor(ground);
       expect(SCENE_SYSTEM, ground).toContain(
         plans.length > 0
-          ? `Plans (plan), its own first; null when the description implies none: ${plans.join(", ")}.`
+          ? `Plans (plan): null unless the description says how it's laid out, then one of: ${plans.join(", ")}.`
           : "Plan: null (its own only).",
       );
     }
@@ -206,9 +206,9 @@ describe("what the model is told", () => {
     expect(SCENE_SYSTEM).not.toContain("- ashoka-ring:");
   });
 
-  it("offers every ground its surroundings, its own first, and says which descriptions pick which", () => {
+  it("offers every ground its surroundings, null unless the description sets the scene, and says which descriptions pick which", () => {
     for (const ground of GROUND_IDS) {
-      const line = `Surroundings (surround), its own first; null when the description implies none: ${surroundsFor(ground).join(", ")}`;
+      const line = `Surroundings (surround): null unless the description says where it stands, then one of: ${surroundsFor(ground).join(", ")}`;
       expect(SCENE_SYSTEM, ground).toContain(line);
     }
     for (const surround of SURROUND_IDS) {
@@ -221,11 +221,26 @@ describe("what the model is told", () => {
       "a wedding, an anniversary or an elegant dinner is the wedding-table",
     );
     expect(SCENE_SYSTEM).toContain(
-      "Two descriptions on the same ground that imply different settings get different surroundings.",
+      "Two descriptions on the same ground that name different settings get different surroundings.",
+    );
+    // The model wrote the ground's own setting for a garden or a park that
+    // named none (eval round 5), so the seeded pick never ran
+    expect(SCENE_SYSTEM).toContain(
+      "Most descriptions say only what the thing is, not where it stands, and then surround is null: the program picks one of the ground's surroundings for it",
     );
     expect(SCENE_SYSTEM).toContain(
-      "When the description implies none, give null: the program then picks one of the ground's surroundings for it",
+      "A ground never implies a setting of its own: a garden doesn't make open country, a park or a green square doesn't make a city, terraces don't make a valley.",
     );
+    expect(SCENE_SYSTEM).toContain(
+      "never give the ground's own plan as a guess",
+    );
+    expect(SCENE_SYSTEM).not.toContain("its own first");
+    const open = SCENE_EXAMPLES.find(
+      (e) => e.description === "a dahlia garden with a bench",
+    )?.answer;
+    expect(open?.ground).toBe("garden");
+    expect(open?.surround).toBeNull();
+    expect(open?.plan).toBeNull();
   });
 
   it("gives a margherita tomato and basil, Holi its colours and a winter market its own look", () => {
@@ -271,6 +286,7 @@ describe("what the model is told", () => {
       ["a night market lit with lanterns for a festival", "night"],
       ["a fishing village on the coast with a lighthouse", null],
       ["a strawberry cake for a summer picnic", null],
+      ["a dahlia garden with a bench", null],
     ]);
   });
 
@@ -285,13 +301,30 @@ describe("what the model is told", () => {
     expect(SCENE_SYSTEM).toContain("Every other ground's shape is null.");
   });
 
-  it("sends snow, indoor places and sports grounds to can't build", () => {
+  it("sends snow, beaches, indoor places and sports grounds to can't build", () => {
     expect(SCENE_SYSTEM).toContain(
       "(a snowy cabin, a snowy mountain or a ski slope is snow, even when a village or a cabin would fit a ground)",
     );
     expect(SCENE_SYSTEM).toContain(
       "indoor places (any hall, shop, café, restaurant or room: a wedding hall, a banquet hall or a ballroom is indoors even when it's full of flowers, while a wedding garden or a garden wedding is the garden); sports grounds and stadiums;",
     );
+    // Round 5 built a beach bar at sunset as a headland and a wedding hall
+    // as a wedding garden: the model swapped the subject for a near one
+    expect(SCENE_SYSTEM).toContain(
+      "a beach or anything on one (a beach bar, a beach hut, a beach party)",
+    );
+    expect(SCENE_SYSTEM).toContain(
+      "Judge the description's own subject, never a nearby one you could build instead: a wedding hall is a hall (indoors), not a wedding garden; a beach bar is a beach, not a headland;",
+    );
+    expect(SCENE_SYSTEM).toContain(
+      "A time of day never makes a place buildable: a beach at sunset is still a beach.",
+    );
+    // Decided before anything is picked
+    expect(
+      SCENE_SYSTEM.indexOf(
+        "First decide whether the description can be built.",
+      ),
+    ).toBeLessThan(SCENE_SYSTEM.indexOf("Picking: "));
   });
 });
 

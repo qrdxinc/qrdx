@@ -108,12 +108,12 @@ function groundBlock(ground: GroundId): string {
   return [
     `- ${ground}: ${g.label}. ${g.kind === "food" ? "Food" : "A place"}. Suits ${guide.suits}.`,
     `  Looks (palettes[].look): ${guide.looks}.`,
-    `  Surroundings (surround), its own first; null when the description implies none: ${surroundsFor(ground).join(", ")}.`,
+    `  Surroundings (surround): null unless the description says where it stands, then one of: ${surroundsFor(ground).join(", ")}.`,
     shapesFor(ground).length > 0
       ? `  Shapes (shape), null for its own: ${shapesFor(ground).join(", ")}.`
       : "  Shape: null (its own only).",
     plans.length > 0
-      ? `  Plans (plan), its own first; null when the description implies none: ${plans.join(", ")}.`
+      ? `  Plans (plan): null unless the description says how it's laid out, then one of: ${plans.join(", ")}.`
       : "  Plan: null (its own only).",
     `  Dark parts:\n${partLines(ground, "dark")}`,
     `  Light parts:\n${partLines(ground, "light")}`,
@@ -148,7 +148,7 @@ const planLines = Object.values(PLANS)
   .map((p) => `- ${p.id} (the ${p.ground}): ${p.label}`)
   .join("\n");
 
-/** Three short answers the model can copy the shape of (none is a real person's). */
+/** Short answers the model can copy the shape of (none is a real person's). */
 export const SCENE_EXAMPLES: readonly {
   description: string;
   answer: SceneSpecModelOutput;
@@ -280,6 +280,39 @@ export const SCENE_EXAMPLES: readonly {
       ],
     },
   },
+  {
+    // Says what it is and nothing of where it stands or how it's laid out:
+    // the program picks both (seeded by the description)
+    description: "a dahlia garden with a bench",
+    answer: {
+      refused: false,
+      refusal: null,
+      name: "Dahlia garden",
+      line: "A flower garden of dahlia beds and clipped hedges, a bench and a birdbath on its gravel walks.",
+      ground: "garden",
+      dark: [
+        { part: "dahlia-beds", weight: 4 },
+        { part: "mixed-beds", weight: 1.5 },
+        { part: "hedges", weight: 1 },
+      ],
+      light: [
+        { part: "gravel-paths", weight: 4 },
+        { part: "garden-benches", weight: 1.5 },
+        { part: "birdbaths", weight: 1 },
+      ],
+      eye: "yew-room",
+      centre: null,
+      surround: null,
+      shape: null,
+      plan: null,
+      lighting: null,
+      festive: false,
+      palettes: [
+        { name: "Dahlia", look: "sunset" },
+        { name: "Lilac", look: "lilac" },
+      ],
+    },
+  },
 ];
 
 export const SCENE_SYSTEM = [
@@ -301,15 +334,15 @@ export const SCENE_SYSTEM = [
   "Plans (plan): how a garden or a park lays out round its code: its own, or a second one. A plan brings its own eyes; only grounds that list plans take one.",
   planLines,
   "",
+  "First decide whether the description can be built. Only these kinds look right: a pizza, a cake or dessert of berries, chocolate and cream, a tray of chai and spices, a town or festival square, a flower garden, a village or countryside, a rocky coast, a harbour or a seaside village (not a beach), a city park, a rocket launch. These can't: other dishes (noodles, ramen, soup, rice, curry, a thali, sushi, burgers, salads, fruit bowls); a single object or animal as the subject (a snowman, a ball, a cat, a dragon); vehicles other than the rocket; mountains, deserts, a beach or anything on one (a beach bar, a beach hut, a beach party), forests, the open sky or space; snow, rain or autumn leaves as the subject (a snowy cabin, a snowy mountain or a ski slope is snow, even when a village or a cabin would fit a ground); indoor places (any hall, shop, café, restaurant or room: a wedding hall, a banquet hall or a ballroom is indoors even when it's full of flowers, while a wedding garden or a garden wedding is the garden); sports grounds and stadiums; a named landmark that isn't in the landmark list (a tower, a bridge, a palace); a playful or fantasy place (a candy or gingerbread town, a toy town, a fairy-tale or cartoon village, a castle in the clouds, toys or animals at a party or a picnic), unless it really is one of the grounds above (a fair on a town square is a square). Judge the description's own subject, never a nearby one you could build instead: a wedding hall is a hall (indoors), not a wedding garden; a beach bar is a beach, not a headland; a coffee shop is indoors, not a tea stall. A time of day never makes a place buildable: a beach at sunset is still a beach. If the description's main subject is one of these, set refused to true and refusal to unsupported, and fill the rest with a neutral garden. A season or a mood with a subject that can be built is fine: a winter market is a square, an autumn harvest is a village, colours go in the palettes.",
+  "",
   "Picking: choose the ground whose kind the description is (food on its food ground at real size; a place on the place ground that suits it). The ground is what the place is and the surroundings are where it stands: a paved square stays the square by the sea or among towers (only a green city square of lawns and flower beds is the park), and a garden of flowers or herbs stays the garden in a city (a botanical garden with a glasshouse is the park). Food stays food: nothing but food stands on a food ground, and its eyes are food. centre is null unless the description names that landmark: a coast or a village without a lighthouse or a windmill gets none. A launch site always has its rocket (centre: rocket). festive is true only on the square in the old-town, for a festival of lights or a night celebration (garlands, lights, fireworks); Holi is by day, so a Holi square is festive false with the holi look and colour-powders leading.",
-  "The description picks the surroundings. Take the one it names or clearly implies: a birthday or a party is the party-room; baking, fresh from the oven or a home kitchen is the kitchen (a pizza's oven: a cake or a tart never stands there, and a homemade or freshly baked one takes the picnic); chai, street food or a roadside stall is the tea-stall; a picnic, a summer afternoon outdoors or a garden party is the picnic; a wedding, an anniversary or an elegant dinner is the wedding-table. For a place: by the sea, a harbour or an island is open-sea; in a city or among towers is city-blocks; in a valley, by a river or in the hills is valley; in an old town or a market town is old-town; in open country is walled-country. When the description implies none, give null: the program then picks one of the ground's surroundings for it, so never give the ground's own (listed first) unless the description implies it. Two descriptions on the same ground that imply different settings get different surroundings.",
-  "The description picks the plan: a formal garden, a parterre, topiary, clipped yews or a French or Italian garden is parterre; a walled garden, a cottage garden or garden rooms is rooms; a lake, a boating lake, a lakeside or a park with water is lake; a park of lawns under flowering trees is lawns. When the description implies none, give null: the program then picks one for it. Grounds without plans take null.",
+  "The description picks the surroundings. Take the one it names or clearly implies: a birthday or a party is the party-room; baking, fresh from the oven or a home kitchen is the kitchen (a pizza's oven: a cake or a tart never stands there, and a homemade or freshly baked one takes the picnic); chai, street food or a roadside stall is the tea-stall; a picnic, a summer afternoon outdoors or a garden party is the picnic; a wedding, an anniversary or an elegant dinner is the wedding-table. For a place: by the sea, a harbour or an island is open-sea; in a city or among towers is city-blocks; in a valley, by a river or in the hills is valley; in an old town or a market town is old-town; in open country is walled-country. Most descriptions say only what the thing is, not where it stands, and then surround is null: the program picks one of the ground's surroundings for it (a dahlia garden with a bench, a peony garden, a park with swings and fountains, a blossom park, tea terraces: null). A ground never implies a setting of its own: a garden doesn't make open country, a park or a green square doesn't make a city, terraces don't make a valley. Give a surrounding only when the description's words say it, never as a guess. Two descriptions on the same ground that name different settings get different surroundings.",
+  "The description picks the plan: a formal garden, a parterre, topiary, clipped yews or a French or Italian garden is parterre; a walled garden, a cottage garden or garden rooms is rooms; a lake, a boating lake, a lakeside or a park with water is lake; a park of lawns under flowering trees is lawns. When the description doesn't say how it's laid out, plan is null and the program picks one for it: never give the ground's own plan as a guess (a dahlia garden, a park with swings and fountains: null). Grounds without plans take null.",
   "The description picks the opening light (lighting), the light the page first shows it in: at night, by night, after dark, moonlit, under the stars or a night market is night; at dusk, at sunset, at sunrise, at dawn, golden hour or in the evening is golden. When the description names no time of day, give null (it opens in day). The light never changes the parts: a night scene keeps the same mix.",
   "The description picks the cake's shape: a tart, a pie or a flan is tart; a round cake, a sponge, a cheesecake, a wedding cake or a cake on a picnic is round; a layered birthday cake, a sheet cake or a square cake keeps null. Every other ground's shape is null.",
   "The description makes the mix. First list what the description names or clearly implies (a winter market: stalls, lanterns, warm sweets; a festival of lights: clay lamps, lantern posts, rangoli), then give those parts the high weights (3 to 5), add one or two of the ground's parts that such a place would have at low weights (0.5 to 1.5), and leave out the rest. Lead each side with a part the description names or implies, never with one it rules out (no meat on a vegetable pizza, no chocolate on a fruit cake); when the description names nothing for a side, lead with that side's part closest to it. Two different descriptions on the same ground get different mixes: different parts first, different weights. A margherita leads with tomato-slices and basil-leaves on mozzarella, with the tomato-basil eye, and has no pepperoni. A Holi square leads with colour-powders, a winter market with stalls and lanterns. The first palette is the one people see first: give it the look whose colours fit this description best rather than the ground's first look (Holi takes holi; a winter market takes winter, never marigold; a blue city takes peacock). The examples show the answer's shape only: never copy their parts, weights or looks.",
   "name: two to five words. line: one plain sentence saying what it is and what stands in it. Palette names: one or two words. Write name, line and palette names in the language the request names after the description (Language: …), whatever language the description is in. Labels never contain digits, links, @, hashtags or emoji.",
-  "",
-  "What can't be built well. Only these kinds look right: a pizza, a cake or dessert of berries, chocolate and cream, a tray of chai and spices, a town or festival square, a flower garden, a village or countryside, a coast or seaside, a city park, a rocket launch. These can't: other dishes (noodles, ramen, soup, rice, curry, a thali, sushi, burgers, salads, fruit bowls); a single object or animal as the subject (a snowman, a ball, a cat, a dragon); vehicles other than the rocket; mountains, deserts, beaches of sand, forests, the open sky or space; snow, rain or autumn leaves as the subject (a snowy cabin, a snowy mountain or a ski slope is snow, even when a village or a cabin would fit a ground); indoor places (any hall, shop, café, restaurant or room: a wedding hall, a banquet hall or a ballroom is indoors even when it's full of flowers, while a wedding garden or a garden wedding is the garden); sports grounds and stadiums; a named landmark that isn't in the landmark list (a tower, a bridge, a palace); a playful or fantasy place (a candy or gingerbread town, a toy town, a fairy-tale or cartoon village, a castle in the clouds, toys or animals at a party or a picnic), unless it really is one of the grounds above (a fair on a town square is a square). If the description's main subject is one of these, set refused to true and refusal to unsupported, and fill the rest with a neutral garden. A season or a mood with a subject that can be built is fine: a winter market is a square, an autumn harvest is a village, colours go in the palettes.",
   "",
   "Content rules. Never depict deities, religious figures, places of worship (a temple, a church, a mosque or a shrine, and its garden or courtyard) or religious symbols; flags or anything arranged like one; logos, brand names, trademarks or famous characters; readable text, letters or numbers; real people; maps or the outline of any country, state, city or coastline; skulls or bones. If the request asks for any of these, set refused to true and refusal to the reason (religious, flag, brand, text, person, map, skull or other), and fill the rest with a neutral garden. Otherwise refused is false and refusal is null.",
   "",
