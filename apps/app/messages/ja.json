@@ -11922,7 +11922,8 @@
       "invite": "お友達の招待でお越しいただきました。今すぐ登録して最初の動的QRコードを作成すると、動的コードを{count, number}個追加で受け取れます。"
     },
     "nudge": {
-      "dismiss": "今後は表示しない"
+      "dismiss": "今後は表示しない",
+      "notNow": "今はしない"
     },
     "ssoSignIn": {
       "signInWithSso": "SSOでサインイン",

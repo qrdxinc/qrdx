@@ -11922,7 +11922,8 @@
       "invite": "Vous êtes arrivé via l’invitation d’un ami. Inscrivez-vous maintenant et vous recevrez {count, number} codes dynamiques supplémentaires lorsque vous créerez votre premier code."
     },
     "nudge": {
-      "dismiss": "Ne plus afficher ce message"
+      "dismiss": "Ne plus afficher ce message",
+      "notNow": "Plus tard"
     },
     "ssoSignIn": {
       "signInWithSso": "Se connecter avec SSO",

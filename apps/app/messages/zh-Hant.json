@@ -11922,7 +11922,8 @@
       "invite": "你是透過朋友的邀請來到這裡。現在註冊，建立第一個動態 QR 碼時就能多獲得 {count, number} 個動態 QR 碼。"
     },
     "nudge": {
-      "dismiss": "不再顯示此訊息"
+      "dismiss": "不再顯示此訊息",
+      "notNow": "暫時不要"
     },
     "ssoSignIn": {
       "signInWithSso": "使用 SSO 登入",

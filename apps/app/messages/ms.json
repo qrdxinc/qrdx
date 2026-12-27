@@ -11922,7 +11922,8 @@
       "invite": "Anda datang melalui jemputan rakan. Daftar sekarang dan anda akan mendapat {count, number} kod dinamik tambahan apabila anda membuat kod pertama anda."
     },
     "nudge": {
-      "dismiss": "Jangan tunjuk ini lagi"
+      "dismiss": "Jangan tunjuk ini lagi",
+      "notNow": "Bukan sekarang"
     },
     "ssoSignIn": {
       "signInWithSso": "Log masuk dengan SSO",
