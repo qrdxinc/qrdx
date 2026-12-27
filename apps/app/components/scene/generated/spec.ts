@@ -13,8 +13,10 @@ import {
   PART_IDS,
   partFits,
   partVocab,
+  SHAPE_IDS,
   SURROUND_IDS,
   SURROUNDS,
+  shapesFor,
   surroundFits,
   WORLD_KINDS,
   WORLD_SETTINGS,
@@ -115,6 +117,8 @@ const sceneSpecShape = z.object({
    * scene's). Specs stored before surroundings could be chosen have none
    */
   surround: z.enum(SURROUND_IDS).optional(),
+  /** A shape of Generate's own the ground can take (a round cake, a tart); left out, the live scene's */
+  shape: z.enum(SHAPE_IDS).optional(),
   /** Dark rectangles' parts, each with a weight */
   dark: z.array(weighted).min(1).max(SPEC_LIMITS.parts),
   /** Light rectangles' parts, each with a weight */
@@ -154,6 +158,13 @@ export const sceneSpecSchema = sceneSpecShape.superRefine((spec, ctx) => {
       code: "custom",
       path: ["setting"],
       message: `the ${surround} is a ${SURROUNDS[surround].setting} setting`,
+    });
+  }
+  if (spec.shape && !shapesFor(spec.ground).includes(spec.shape)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["shape"],
+      message: `the ${spec.ground} can't be ${spec.shape}`,
     });
   }
   for (const side of ["dark", "light"] as const) {
@@ -244,6 +255,7 @@ export const sceneSpecModelSchema = z.object({
     z.object({ part: z.enum(LIGHT_PART_IDS), weight: z.number() }),
   ),
   surround: z.enum(SURROUND_IDS),
+  shape: z.enum(SHAPE_IDS).nullable(),
   eye: z.enum(EYE_IDS),
   centre: z.enum(CENTRE_IDS).nullable(),
   festive: z.boolean(),

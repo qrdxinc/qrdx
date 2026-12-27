@@ -130,6 +130,8 @@ describe("the world adapter's safety ladder", () => {
       name: "Other",
       line: "The same ground with other parts.",
       ground: spec.ground,
+      surround: spec.surround ?? ground.surround,
+      shape: spec.shape ?? null,
       dark: parts("dark"),
       light: parts("light"),
       eye: ground.eyeAlone ?? ground.eye,
@@ -197,6 +199,8 @@ describe("the world adapter's safety ladder", () => {
       name: "Launch day",
       line: "A launch site on the coast, its rocket on the pad.",
       ground: "site",
+      surround: "launch-coast",
+      shape: null,
       dark: [{ part: "fuel-tanks", weight: 1 }],
       light: [{ part: "launch-pad", weight: 1 }],
       eye: "blast-pit",
@@ -226,6 +230,8 @@ describe("the world adapter's setting and turn", () => {
         name: "Setting",
         line: "Where the ground stands.",
         ground,
+        surround: vocab.surround,
+        shape: null,
         dark: dark.slice(0, 2).map((p) => ({ part: p.id, weight: 1 })),
         light: light.slice(0, 2).map((p) => ({ part: p.id, weight: 1 })),
         eye: vocab.eyeAlone ?? vocab.eye,
@@ -311,5 +317,66 @@ describe("the world adapter's triangle budget", () => {
     expect(triangles(build(onlyHeavy, 0, LONG_LINK).group)).toBeLessThan(
       600_000,
     );
+  }, 120_000);
+
+  // A square draws diwali's town only to TOWN_REACH (world-parts.ts): Chrome
+  // on Metal counted 2.40 M at the angle on the long link for an eval
+  // square whose count here is 652k (27 Dec; 2.89 M with the live town).
+  it("keeps a square under the budget in its lighter town, heaps of colour powder included", () => {
+    const square = HAND_SPECS.find(([id]) => id === "holi-square")?.[1];
+    if (!square) throw new Error("no holi-square hand spec");
+    const heavy: SceneSpec = {
+      ...square,
+      dark: [
+        { part: "colour-powders", weight: 5 },
+        { part: "clay-lamps", weight: 5 },
+        { part: "brass-bowls", weight: 5 },
+      ],
+      light: [
+        { part: "pale-lamps", weight: 5 },
+        { part: "sweets", weight: 5 },
+        { part: "rangoli", weight: 5 },
+      ],
+    };
+    expect(triangles(build(heavy, 0, LONG_LINK).group)).toBeLessThan(690_000);
+    expect(triangles(build(square, 0, LONG_LINK).group)).toBeLessThan(600_000);
+  }, 120_000);
+
+  // Chrome on Metal counted 2.33 M at the angle on the long link for this
+  // tray (an eval answer) at the tea stall, whose count here is 614k, and
+  // 2.30 M in the party room (27 Dec; 2.88 M there before cloves, star
+  // anise, biscuits and milk cups had their shares).
+  it("keeps a tray of chai under the budget: its heavy parts fill at most their share", () => {
+    const tray = strict({
+      refused: false,
+      refusal: null,
+      name: "Masala chai tray",
+      line: "A tea tray of masala chai, cardamom and crisp biscuits.",
+      ground: "tray",
+      surround: "tea-stall",
+      shape: null,
+      dark: [
+        { part: "tea-glasses", weight: 4 },
+        { part: "cloves", weight: 2 },
+        { part: "jaggery", weight: 1.5 },
+        { part: "cinnamon", weight: 1.5 },
+      ],
+      light: [
+        { part: "biscuits", weight: 3.5 },
+        { part: "bare-enamel", weight: 2 },
+        { part: "sugar-cubes", weight: 2 },
+        { part: "milk-cups", weight: 1.5 },
+      ],
+      eye: "tea-tray",
+      centre: null,
+      festive: false,
+      palettes: [{ name: "Elaichi", look: "elaichi" }],
+    });
+    for (const surround of ["tea-stall", "party-room"] as const) {
+      const spec = { ...tray, surround };
+      expect(triangles(build(spec, 0, LONG_LINK).group), surround).toBeLessThan(
+        630_000,
+      );
+    }
   }, 120_000);
 });

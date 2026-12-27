@@ -20,9 +20,15 @@ import {
   trayEdge,
   traySide,
 } from "../scenes/chai-stall";
-import type { Geo, IslandPalette, Kit } from "../scenes/island-kit";
+import type {
+  Geo,
+  IslandPalette,
+  IslandTheme,
+  Kit,
+} from "../scenes/island-kit";
 import {
   counterSetting,
+  quadToward,
   viewFrame,
   woodBoard,
 } from "../scenes/island-settings";
@@ -31,7 +37,7 @@ import { lathe, orb, pizzaKitchen } from "../scenes/pizza-kitchen";
 import type { SceneSpec } from "./spec";
 import { ripeSlice } from "./world-own";
 import { guestKit } from "./world-parts";
-import type { GroundId, SurroundId } from "./world-vocab";
+import type { GroundId, ShapeId, SurroundId } from "./world-vocab";
 
 // The food grounds in rooms (world-vocab.ts SURROUNDS of kind food): each
 // food's body round its code (a pizza's crust and toppings, a cake's edge
@@ -45,6 +51,8 @@ import type { GroundId, SurroundId } from "./world-vocab";
 
 const DEG = Math.PI / 180;
 const TAU = Math.PI * 2;
+
+type V3 = readonly [number, number, number];
 
 export const FOOD_GROUNDS = ["dish", "cake", "tray"] as const;
 export type FoodGround = (typeof FOOD_GROUNDS)[number];
@@ -65,12 +73,16 @@ export interface Stand {
   party: number;
   /** The stand itself, from the table up to the island's foot */
   draw: (k: Kit) => void;
+  /** The live scene's own food on its own stand: its room draws as the live scene does */
+  own?: boolean;
 }
 
 interface FoodBody {
   /** The food round its code: its edge, its sides, what lies on it past the code */
   body: (k: Kit, spec: SceneSpec) => void;
   stand: (k: Kit) => Stand;
+  /** What it changes in its ground's island (a round shape, a lower foot) */
+  theme?: Partial<IslandTheme>;
 }
 
 /** The pizza's own radius (pizza.ts kitchen): the island's round edge at its widest. */
@@ -124,6 +136,7 @@ export const FOOD_BODIES: Record<FoodGround, FoodBody> = {
       const u = radius / 23;
       const rb = radius + 1.8 * u;
       return {
+        own: true,
         print: { corner: rb, floor: rb, outside: rb, top: 0 },
         lift: 2 * u,
         kitchen: radius,
@@ -155,6 +168,7 @@ export const FOOD_BODIES: Record<FoodGround, FoodBody> = {
       const h = edge + BOARD.reach * u;
       const lift = BOARD.thick * u;
       return {
+        own: true,
         print: { corner: 0.6, floor: h, outside: h, top: 0 },
         lift,
         kitchen: (23 * h * Math.SQRT2) / 30,
@@ -169,6 +183,7 @@ export const FOOD_BODIES: Record<FoodGround, FoodBody> = {
     stand: (k) => {
       const tray = trayEdge(k);
       return {
+        own: true,
         print: tray,
         lift: 0,
         kitchen: (23 * tray.outside * Math.SQRT2) / 30,
@@ -176,6 +191,216 @@ export const FOOD_BODIES: Record<FoodGround, FoodBody> = {
         draw: (gk) => traySide(gk, tray),
       };
     },
+  },
+};
+
+// ---------------------------------------------------------------- shapes
+
+/** A kit whose paint keys are read as others: a piece drawn in another's colours. */
+function renamed(k: Kit, keys: Readonly<Record<string, string>>): Kit {
+  const p: Kit["p"] = (key, options) => k.p(keys[key] ?? key, options);
+  return new Proxy(k, {
+    get: (target, prop, receiver) =>
+      prop === "p" ? p : Reflect.get(target, prop, receiver),
+  });
+}
+
+/** How far a pizza's crust reaches on this island (pizza.ts crustRing: past every cell's corner). */
+function ringOutside(k: Kit) {
+  const inside = P.crustInside(k);
+  let far = inside + 1;
+  for (let r = -k.Q - 12; r < k.N + k.Q + 12; r++) {
+    for (let c = -k.Q - 12; c < k.N + k.Q + 12; c++) {
+      if (!k.inIsland(r, c)) continue;
+      const x0 = k.X0(c);
+      const z0 = k.Z0(r);
+      for (const [x, z] of [
+        [x0, z0],
+        [x0 + 1, z0],
+        [x0, z0 + 1],
+        [x0 + 1, z0 + 1],
+      ] as const) {
+        far = Math.max(far, Math.hypot(x, z));
+      }
+    }
+  }
+  return Math.max(far + 0.3, inside + 2.4);
+}
+
+/** A soft waver round a side, -1 to 1 (cake-party.ts cakeSides' own). */
+const waver = (seed: number, t: number) =>
+  0.6 * Math.sin(t * 0.55 + seed * 2.3) + 0.4 * Math.sin(t * 1.37 + seed * 5.1);
+
+/**
+ * A round cake's side down to its board, the square cake's layers
+ * (cake-party.ts cakeSides) bent round: ganache, cream, sponge, cream and
+ * jam, sponge, their lines wavering a little, the cream and the jam proud.
+ * All of it is past the quiet zone.
+ */
+function roundSides(k: Kit, radius: number, height: number) {
+  const ganache = k.p("choc", { pick: 0 });
+  const frost = k.p("frostSide");
+  const spongeIds = [0, 1, 2].map((i) => k.p("sponge", { pick: i }));
+  const filling = k.p("filling");
+  const jam = k.p("jam");
+  const jamSide = k.p("jamSide");
+  const bands = [
+    ["ganache", 0.1, 0.02, 0.1],
+    ["frost", 0.15, 0.03, 0.06],
+    ["sponge", 0.37, 0.12, 0.02],
+    ["filling", 0.43, 0.1, 0.14],
+    ["jam", 0.47, 0.08, 0.1],
+    ["sponge", 0.71, 0.12, 0.02],
+    ["filling", 0.77, 0.1, 0.14],
+    ["jam", 0.81, 0.08, 0.1],
+    ["sponge", 1, 0, 0.02],
+  ] as const;
+  const total = height + 0.05;
+  const lineAt = (b: number, t: number) => {
+    if (b < 0) return 0.05;
+    const [, share, wave] = bands[b] as (typeof bands)[number];
+    if (share >= 1) return -height;
+    return 0.05 - share * total + wave * waver(b, t);
+  };
+  const n = Math.ceil((TAU * radius) / 0.7);
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * TAU;
+    const a1 = ((i + 1) / n) * TAU;
+    const am = (a0 + a1) / 2;
+    const t0 = a0 * radius;
+    const t1 = a1 * radius;
+    const at = (a: number, y: number, d: number): V3 => [
+      Math.cos(a) * d,
+      y,
+      Math.sin(a) * d,
+    ];
+    const normal: V3 = [Math.cos(am), 0, Math.sin(am)];
+    for (const [b, [kind, , , proud]] of bands.entries()) {
+      const top0 = lineAt(b - 1, t0);
+      const top1 = lineAt(b - 1, t1);
+      const low0 = lineAt(b, t0);
+      const low1 = lineAt(b, t1);
+      const d = radius + proud;
+      const paint =
+        kind === "ganache"
+          ? ganache
+          : kind === "frost"
+            ? frost
+            : kind === "filling"
+              ? filling
+              : kind === "jam"
+                ? jam
+                : (spongeIds[(b >> 2) % 3] as number);
+      quadToward(
+        k.solid,
+        [at(a0, low0, d), at(a1, low1, d), at(a1, top1, d), at(a0, top0, d)],
+        normal,
+        [paint, paint, paint, paint],
+      );
+      if (proud > 0.05) {
+        const lip = kind === "jam" ? jamSide : paint;
+        for (const [y0, y1, facing] of [
+          [top0, top1, [0, 1, 0]],
+          [low0, low1, [0, -1, 0]],
+        ] as const) {
+          quadToward(
+            k.solid,
+            [
+              at(a0, y0, radius),
+              at(a1, y1, radius),
+              at(a1, y1, d),
+              at(a0, y0, d),
+            ],
+            facing,
+            [lip, lip, lip, lip],
+          );
+        }
+      }
+    }
+  }
+}
+
+/** A round cake board: a drum in the cake's foil, a ribbon round its edge. */
+function roundBoard(
+  k: Kit,
+  board: number,
+  counter: number,
+  rb: number,
+  u: number,
+) {
+  k.solid.prism(
+    0,
+    0,
+    counter,
+    board,
+    rb,
+    64,
+    k.p("cakeBoard", { pick: 0 }),
+    k.p("cakeBoardSide"),
+  );
+  const ribbon = k.p("cakeBoardRibbon");
+  k.solid.prism(
+    0,
+    0,
+    counter + 0.35 * u,
+    board - 0.35 * u,
+    rb + 0.06 * u,
+    64,
+    ribbon,
+    ribbon,
+  );
+}
+
+/** A round food's stand: its round board, sized as the pizza's. */
+function roundStand(k: Kit): Stand {
+  const radius = ringOutside(k);
+  const u = radius / 23;
+  const rb = radius + 1.8 * u;
+  const lift = BOARD.thick * u;
+  return {
+    print: { corner: rb, floor: rb, outside: rb, top: 0 },
+    lift,
+    kitchen: radius,
+    party: (21.5 * rb) / 29,
+    draw: (gk) => roundBoard(gk, -gk.foot, -gk.foot - lift, rb, u),
+  };
+}
+
+/** A round cake's piped border: the pizza's crust ring in the cake's cream. */
+const ICED: Readonly<Record<string, string>> = {
+  crustLip: "frost",
+  crustGold: "frost",
+  crustBrown: "frostSide",
+  crustFoot: "frostSide",
+  char: "frost",
+};
+
+/** How deep a tart's pastry case is, under its filling. */
+const TART_FOOT = 2.4;
+
+/**
+ * Shapes of Generate's own (world-vocab.ts SHAPES), on the cake's island
+ * made round: its frosting over the round top, and round it a round cake's
+ * piped border and layered sides, or a tart's golden pastry case (the
+ * pizza's crust ring in the tart's pastry, OWN_KEYS), on a round board.
+ */
+export const SHAPE_BODIES: Record<ShapeId, FoodBody> = {
+  round: {
+    theme: { shape: "round" },
+    body: (k) => {
+      C.frostingOf(k).draw();
+      const ring = P.crustRing(renamed(k, ICED));
+      roundSides(k, ring.outside, C.HEIGHT);
+    },
+    stand: roundStand,
+  },
+  tart: {
+    theme: { shape: "round", foot: TART_FOOT },
+    body: (k) => {
+      C.frostingOf(k).draw();
+      P.crustRing(k);
+    },
+    stand: roundStand,
   },
 };
 
@@ -381,15 +606,22 @@ const picnic: Room = (k, ground, stand) => {
   const y = top + 0.06 * u;
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < n; j++) {
-      const both = i % 2 === 1 && j % 2 === 1;
-      const one = i % 2 === 1 || j % 2 === 1;
-      const paint = both
-        ? pk.p("check", { pick: 0 })
-        : one
-          ? pk.p("check", { pick: 1 })
-          : pk.p("check", { pick: 2 });
       const x0 = -half + i * cell;
       const z0 = -half + j * cell;
+      // Under the food the cloth's pale squares only: it shows through a
+      // tray's handles over the quiet zone
+      const under =
+        Math.max(Math.abs(x0 + cell / 2), Math.abs(z0 + cell / 2)) - cell / 2 <
+        stand.print.outside;
+      const both = i % 2 === 1 && j % 2 === 1;
+      const one = i % 2 === 1 || j % 2 === 1;
+      const paint = under
+        ? pk.p("check", { pick: 2 })
+        : both
+          ? pk.p("check", { pick: 0 })
+          : one
+            ? pk.p("check", { pick: 1 })
+            : pk.p("check", { pick: 2 });
       k.solid.box(x0, top, z0, x0 + cell, y, z0 + cell, {
         top: paint,
         side: pk.p("checkSide"),
@@ -431,11 +663,17 @@ const picnic: Room = (k, ground, stand) => {
   apples(
     pk,
     geo,
-    [
-      [bx + 10 * u, bz + 7 * u],
-      [bx + 13.5 * u, bz + 5 * u],
-      [bx + 7 * u, bz + 11 * u],
-    ],
+    (
+      [
+        [bx + 10 * u, bz + 7 * u],
+        [bx + 13.5 * u, bz + 5 * u],
+        [bx + 7 * u, bz + 11 * u],
+      ] as const
+    ).filter(([x, z]) => {
+      // Never over the food (a tray's side is low enough to roll onto)
+      const [ix, iz] = toIsland(x, z);
+      return offTray(stand.print, ix, iz) > 3.4 * u;
+    }),
     top,
     u,
   );
@@ -729,7 +967,7 @@ function vase(k: Kit, geo: Geo, x: number, z: number, y: number, u: number) {
 /** Every food room's drawing: the live scenes' (their own food as they draw it) and Generate's. */
 export const FOOD_ROOMS: Partial<Record<SurroundId, Room>> = {
   kitchen: (k, ground, stand) => {
-    if (ground === "dish") {
+    if (ground === "dish" && stand.own) {
       pizzaKitchen(k, stand.kitchen);
       return;
     }
@@ -740,7 +978,7 @@ export const FOOD_ROOMS: Partial<Record<SurroundId, Room>> = {
     stand.draw(k);
   },
   "party-room": (k, ground, stand) => {
-    if (ground === "cake") {
+    if (ground === "cake" && stand.own) {
       cakeParty(k, stand.party, C.HEIGHT);
       return;
     }
@@ -753,7 +991,7 @@ export const FOOD_ROOMS: Partial<Record<SurroundId, Room>> = {
     stand.draw(k);
   },
   "tea-stall": (k, ground, stand) => {
-    if (ground === "tray") {
+    if (ground === "tray" && stand.own) {
       chaiSteam(k, chaiStall(k, stand.print));
       return;
     }

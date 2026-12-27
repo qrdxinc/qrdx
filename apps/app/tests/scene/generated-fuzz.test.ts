@@ -1,7 +1,7 @@
 // Generated scenes from answers nobody wrote: a seeded stream of random
-// model answers (any ground, any part, eye, landmark and look ids whether
-// they fit or not, weights past their bounds and not numbers, festival
-// dressing anywhere) made strict by the sanitiser, each drawn by the world
+// model answers (any ground, any part, eye, landmark, surroundings, shape
+// and look ids whether they fit or not, weights past their bounds and not numbers,
+// festival dressing anywhere) made strict by the sanitiser, each drawn by the world
 // adapter in Node. Every one, as specified and at the plainest, passes the
 // island kit's own picture checks (tests/scene/island.test.ts) on both
 // links in every palette and light, with no colour missing; and at level 3,
@@ -40,6 +40,9 @@ import {
   LOOK_IDS,
   PART_IDS,
   partsFor,
+  SHAPE_IDS,
+  SURROUND_IDS,
+  surroundsFor,
 } from "@/components/scene/generated/world-vocab";
 import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
@@ -97,6 +100,11 @@ function randomAnswer(seed: number): SceneSpecModelOutput {
           ? one(r, GROUNDS[ground].looks)
           : (one(r, LOOK_IDS) as (typeof LOOK_IDS)[number]),
     })),
+    // Mostly surroundings the ground stands in; the sanitiser gives it its
+    // own for any other
+    surround: r() < 0.7 ? one(r, surroundsFor(ground)) : one(r, SURROUND_IDS),
+    // Any shape on any ground: the sanitiser drops one the ground can't take
+    shape: r() < 0.5 ? one(r, SHAPE_IDS) : null,
   };
 }
 

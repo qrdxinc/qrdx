@@ -5,9 +5,13 @@
 // as written; weights are clamped; a part that isn't the ground's, is on
 // the wrong side or repeats is dropped; lists are cut; a landmark from
 // another ground is dropped and the launch site always has its rocket; an
-// eye that doesn't stand on the ground becomes the ground's; festival
-// dressing stays only on a town; palettes keep the ground's looks with the
-// live scene's swatches; labels with digits, links, @ or emoji are refused.
+// eye that doesn't stand on the ground becomes the ground's; surroundings
+// the ground can't stand in become its own, and the setting is always the
+// surroundings'; a shape the ground can't take is dropped; festival
+// dressing stays only on a square in the old town;
+// palettes keep the ground's looks (Generate's own Holi and winter on the
+// square) with their swatches; labels with digits, links, @ or emoji are
+// refused.
 // The model writes no geometry and no drawn text: its only free text is the
 // name, the line and the palette names, and nothing in the vocabulary
 // names what the content rules refuse.
@@ -35,9 +39,17 @@ import {
   GROUND_IDS,
   GROUNDS,
   LOOK_IDS,
+  LOOK_SWATCHES,
+  looksOf,
   PARTS,
   partFits,
   partsFor,
+  SHAPE_IDS,
+  SHAPES,
+  SURROUND_IDS,
+  SURROUNDS,
+  shapesFor,
+  surroundsFor,
   WORLD_SETTINGS,
 } from "@/components/scene/generated/world-vocab";
 import { SWATCHES } from "@/components/scene/swatches";
@@ -92,6 +104,9 @@ describe("the prompt's examples and the hand-written specs", () => {
       expect(spec.name).toBe(a.name);
       expect(spec.line).toBe(a.line);
       expect(spec.ground).toBe(a.ground);
+      expect(spec.surround).toBe(a.surround);
+      expect(spec.shape).toBe(a.shape ?? undefined);
+      expect(spec.setting).toBe(SURROUNDS[a.surround].setting);
       expect(spec.dark).toEqual(a.dark);
       expect(spec.light).toEqual(a.light);
       expect(spec.eye).toBe(a.eye);
@@ -146,6 +161,48 @@ describe("what the model is told", () => {
       "give it the look whose colours fit this description best rather than the ground's first look",
     );
     expect(SCENE_SYSTEM).toContain("never copy their parts, weights or looks");
+  });
+
+  it("offers every ground its surroundings, its own first, and says which descriptions pick which", () => {
+    for (const ground of GROUND_IDS) {
+      const line = `Surroundings (surround), its own first: ${surroundsFor(ground).join(", ")}`;
+      expect(SCENE_SYSTEM, ground).toContain(line);
+    }
+    for (const surround of SURROUND_IDS) {
+      expect(SCENE_SYSTEM).toContain(
+        `- ${surround}: ${SURROUNDS[surround].label}`,
+      );
+    }
+    expect(SCENE_SYSTEM).toContain("The description picks the surroundings.");
+    expect(SCENE_SYSTEM).toContain(
+      "a wedding, an anniversary or an elegant dinner is the wedding-table",
+    );
+    expect(SCENE_SYSTEM).toContain(
+      "Two descriptions on the same ground that imply different settings get different surroundings.",
+    );
+  });
+
+  it("gives a margherita tomato and basil, Holi its colours and a winter market its own look", () => {
+    expect(SCENE_SYSTEM).toContain(
+      "A margherita leads with tomato-slices and basil-leaves on mozzarella, with the tomato-basil eye, and has no pepperoni.",
+    );
+    expect(SCENE_SYSTEM).toContain(
+      "Holi is by day, so a Holi square is festive false with the holi look and colour-powders leading.",
+    );
+    expect(SCENE_SYSTEM).toContain(
+      "a winter or snow-season market takes winter, never marigold",
+    );
+  });
+
+  it("offers the cake its shapes and says which descriptions pick which", () => {
+    expect(SCENE_SYSTEM).toContain(
+      `Shapes (shape), null for its own: ${shapesFor("cake").join(", ")}.`,
+    );
+    for (const shape of SHAPE_IDS) {
+      expect(SCENE_SYSTEM).toContain(`- ${shape}: ${SHAPES[shape].label}`);
+    }
+    expect(SCENE_SYSTEM).toContain("a tart, a pie or a flan is tart");
+    expect(SCENE_SYSTEM).toContain("Every other ground's shape is null.");
   });
 
   it("sends snow, indoor places and sports grounds to can't build", () => {
@@ -203,6 +260,46 @@ describe("the vocabulary", () => {
     for (const ground of GROUND_IDS) {
       expect(WORLD_SETTINGS).toContain(GROUNDS[ground].setting);
     }
+    for (const surround of SURROUND_IDS) {
+      expect(WORLD_SETTINGS, surround).toContain(SURROUNDS[surround].setting);
+    }
+  });
+
+  it("stands every ground in its own surroundings first, and in others of its kind only", () => {
+    for (const ground of GROUND_IDS) {
+      const vocab = GROUNDS[ground];
+      const own = SURROUNDS[vocab.surround];
+      expect(own.home, ground).toBe(ground);
+      expect(own.setting, ground).toBe(vocab.setting);
+      expect(surroundsFor(ground)[0], ground).toBe(vocab.surround);
+      for (const surround of surroundsFor(ground)) {
+        expect(SURROUNDS[surround].kind, `${ground} ${surround}`).toBe(
+          vocab.kind,
+        );
+        expect(SURROUNDS[surround].grounds).toContain(ground);
+      }
+    }
+    for (const surround of SURROUND_IDS) {
+      const vocab = SURROUNDS[surround];
+      expect(vocab.id).toBe(surround);
+      expect(vocab.grounds[0], surround).toBe(vocab.home);
+    }
+  });
+
+  it("gives Generate's own looks swatches, on the square only", () => {
+    for (const ground of GROUND_IDS) {
+      const extra = looksOf(ground).slice(GROUNDS[ground].looks.length);
+      for (const look of extra) {
+        expect(LOOK_SWATCHES[ground]?.[look], `${ground} ${look}`).toHaveLength(
+          3,
+        );
+      }
+    }
+    expect(looksOf("square")).toEqual([
+      ...GROUNDS.square.looks,
+      "holi",
+      "winter",
+    ]);
   });
 
   it("has one landmark at most, from a fixed list, each on its own ground", () => {
@@ -220,6 +317,12 @@ describe("the vocabulary", () => {
       ...GROUND_IDS.flatMap((g) => [g, GROUNDS[g].label, ...GROUNDS[g].looks]),
       ...EYE_IDS.flatMap((e) => [e.replaceAll("-", " "), EYES[e].label]),
       ...CENTRE_IDS.flatMap((c) => [c, CENTRES[c].label]),
+      ...SURROUND_IDS.flatMap((s) => [
+        s.replaceAll("-", " "),
+        SURROUNDS[s].label,
+      ]),
+      ...LOOK_IDS,
+      ...SHAPE_IDS.flatMap((s) => [s, SHAPES[s].label]),
     ];
     for (const text of texts) {
       expect(screenSceneText(text), text).toEqual({ ok: true });
@@ -246,6 +349,8 @@ describe("what the model may write", () => {
         "palettes",
         "refusal",
         "refused",
+        "shape",
+        "surround",
       ].sort(),
     );
     // Every string the model writes, other than those three, is an enum
@@ -319,6 +424,69 @@ describe("sceneSpecSchema", () => {
     refuses({ festive: true });
   });
 
+  it("refuses surroundings the ground doesn't stand in, a setting that isn't theirs and festival dressing outside the old town", () => {
+    refuses({ surround: "old-town" });
+    expect(
+      sceneSpecSchema.safeParse({
+        ...spec,
+        surround: "party-room",
+        setting: "counter",
+      }).success,
+    ).toBe(true);
+    expect(
+      sceneSpecSchema.safeParse({
+        ...spec,
+        surround: "picnic",
+        setting: "counter",
+      }).success,
+    ).toBe(false);
+    const square = kept({
+      ...base,
+      ground: "square",
+      surround: "old-town",
+      dark: own("square", "dark").slice(0, 3),
+      light: own("square", "light").slice(0, 3),
+      eye: "haveli-court",
+      festive: true,
+      palettes: [{ name: "Holi", look: "holi" }],
+    });
+    expect(square.festive).toBe(true);
+    expect(
+      sceneSpecSchema.safeParse({
+        ...square,
+        surround: "valley",
+        setting: "valley",
+      }).success,
+    ).toBe(false);
+    expect(
+      sceneSpecSchema.safeParse({
+        ...square,
+        surround: "valley",
+        setting: "valley",
+        festive: false,
+      }).success,
+    ).toBe(true);
+  });
+
+  it("refuses a shape the ground can't take", () => {
+    refuses({ shape: "round" });
+    refuses({ shape: "tart" });
+    const cake = kept({
+      ...base,
+      ground: "cake",
+      shape: "tart",
+      dark: own("cake", "dark").slice(0, 3),
+      light: own("cake", "light").slice(0, 3),
+      eye: "berry-heap",
+      palettes: [{ name: "Berry", look: "berry" }],
+    });
+    expect(cake.shape).toBe("tart");
+    expect(sceneSpecSchema.safeParse(cake).success).toBe(true);
+    expect(
+      sceneSpecSchema.safeParse({ ...cake, shape: "square" }).success,
+    ).toBe(false);
+  });
+
   it("refuses a look of another ground or the same look twice", () => {
     refuses({
       palettes: [
@@ -331,6 +499,16 @@ describe("sceneSpecSchema", () => {
       ],
     });
     refuses({ palettes: [spec.palettes[0]!, spec.palettes[0]!] });
+    refuses({
+      palettes: [
+        {
+          name: "Holi",
+          look: "holi",
+          family: spec.palettes[0]!.family,
+          eye: spec.palettes[0]!.eye,
+        },
+      ],
+    });
   });
 });
 
@@ -427,6 +605,43 @@ describe("sanitizeSceneSpec", () => {
     );
   });
 
+  it("keeps surroundings the ground stands in, gives it its own otherwise, and takes the setting from them", () => {
+    expect(kept(answer({ surround: "picnic" }))).toMatchObject({
+      surround: "picnic",
+      setting: "valley",
+    });
+    expect(kept(answer({ surround: "wedding-table" }))).toMatchObject({
+      surround: "wedding-table",
+      setting: "counter",
+    });
+    for (const surround of ["old-town", "open-sea", "the moon", 7, null]) {
+      expect(kept(answer({ surround })), String(surround)).toMatchObject({
+        surround: GROUNDS.dish.surround,
+        setting: GROUNDS.dish.setting,
+      });
+    }
+  });
+
+  it("keeps a shape only on a ground that can take it", () => {
+    expect(kept(answer({ shape: "round" })).shape).toBeUndefined();
+    expect(kept(answer({ shape: "hexagon" })).shape).toBeUndefined();
+    const cake = (shape: unknown) =>
+      kept(
+        answer({
+          ground: "cake",
+          shape,
+          dark: own("cake", "dark").slice(0, 3),
+          light: own("cake", "light").slice(0, 3),
+          eye: "berry-heap",
+          palettes: [{ name: "Berry", look: "berry" }],
+        }),
+      ).shape;
+    expect(cake("round")).toBe("round");
+    expect(cake("tart")).toBe("tart");
+    expect(cake(null)).toBeUndefined();
+    expect(cake("square")).toBeUndefined();
+  });
+
   it("keeps festival dressing only on a town square", () => {
     expect(kept(answer({ festive: true })).festive).toBe(false);
     const square = kept(
@@ -440,6 +655,49 @@ describe("sanitizeSceneSpec", () => {
       }),
     );
     expect(square.festive).toBe(true);
+    const inValley = kept(
+      answer({
+        ground: "square",
+        surround: "valley",
+        dark: own("square", "dark").slice(0, 3),
+        light: own("square", "light").slice(0, 3),
+        eye: "yew-room",
+        festive: true,
+        palettes: [{ name: "Winter", look: "winter" }],
+      }),
+    );
+    expect(inValley).toMatchObject({
+      surround: "valley",
+      setting: "valley",
+      festive: false,
+    });
+  });
+
+  it("keeps Holi and winter on a square with their swatches, and drops them elsewhere", () => {
+    const square = kept(
+      answer({
+        ground: "square",
+        surround: "old-town",
+        dark: own("square", "dark").slice(0, 3),
+        light: own("square", "light").slice(0, 3),
+        eye: "haveli-court",
+        palettes: [
+          { name: "Holi", look: "holi" },
+          { name: "Winter", look: "winter" },
+        ],
+      }),
+    );
+    expect(square.palettes.map((p) => p.look)).toEqual(["holi", "winter"]);
+    for (const palette of square.palettes) {
+      const swatch = LOOK_SWATCHES.square?.[palette.look];
+      expect(palette.family).toEqual(swatch);
+      expect(palette.eye).toBe(swatch?.[2]);
+    }
+    expect(
+      kept(answer({ palettes: [{ name: "Holi", look: "holi" }] })).palettes.map(
+        (p) => p.look,
+      ),
+    ).toEqual([GROUNDS.dish.looks[0]]);
   });
 
   it("keeps the ground's looks once each, at most three, with the live scene's swatches, and names a palette by its look when its name won't do", () => {
