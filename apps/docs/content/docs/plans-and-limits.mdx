@@ -20,7 +20,7 @@ In the EU and EEA, Pro is {facts.proMonthlyPriceEur}/month or {facts.proYearlyPr
 
 </IfAvailable>
 
-Visitors from India pay in rupees and everyone else in US dollars. Checkout is handled by [Polar](https://polar.sh), which adds local taxes where they apply. Your first payment for a paid plan comes with a {facts.moneyBackDays}-day money-back guarantee: see [Refunds & Cancellations](/legal/refunds).
+Visitors from India pay in rupees and everyone else in US dollars. Checkout is handled by [Dodo Payments](https://dodopayments.com), which adds local taxes where they apply. Subscriptions started with [Polar](https://polar.sh) before 26 December 2026 stay there. Your first payment for a paid plan comes with a {facts.moneyBackDays}-day money-back guarantee: see [Refunds & Cancellations](/legal/refunds).
 
 <IfAvailable feature="invoiceRequests">
 
@@ -38,13 +38,13 @@ Registered non-profits and charities get {facts.nonprofitDiscountPercent}% off P
 
 An account that has never had a subscription or a Pro preview can try Pro free for {facts.proPreviewDays} days, once, without entering a credit card. Press **Try Pro free** in **Settings** → **Plan & usage**, in the upgrade dialog, or on any Free limit notice. It starts the [Pro preview](#pro-preview-without-a-card) immediately, with no checkout and nothing charged when it ends.
 
-When the trial ends, the card is charged Pro's price for the billing period you picked, and Pro renews from then like any subscription. To not be charged, cancel under **Settings** → **Plan & usage** → **Manage billing** before the trial ends. Polar emails you a reminder {facts.proTrialReminderDays} days before it ends. The first payment after a trial comes with the [money-back guarantee](/legal/refunds#money-back-guarantee).
+A trial that was started with a card is different: when it ends, the card is charged Pro's price for the billing period you picked, and Pro renews from then like any subscription. To not be charged, cancel under **Settings** → **Plan & usage** → **Manage billing** before the trial ends. You get a reminder email before it ends. The first payment after a trial comes with the [money-back guarantee](/legal/refunds#money-back-guarantee).
 
 During the trial, your account and the workspaces you own or pay for get Pro's limits and features. AI art and AI chat stay at Free's allowance until the first payment. If you cancel, your account moves to Free: your codes keep redirecting and your pages stay live, and new codes, pages and other things count against Free's limits again. A trial you cancel counts the same as a paid plan ending: see [Going over a limit, downgrading and canceling](#going-over-a-limit-downgrading-and-canceling).
 
 ### Pro preview, without a card
 
-**Try Pro free** starts a {facts.proPreviewDays}-day Pro preview across **Settings** → **Plan & usage**, the upgrade dialog, and Free limit notices. It needs no card, opens no checkout, and nothing is charged when it ends. While it runs, a banner in the dashboard shows your countdown and links directly to Polar checkout on **Plan & usage** so you can upgrade to Pro whenever you're ready.
+**Try Pro free** starts a {facts.proPreviewDays}-day Pro preview across **Settings** → **Plan & usage**, the upgrade dialog, and Free limit notices. It needs no card, opens no checkout, and nothing is charged when it ends. While it runs, a banner in the dashboard shows your countdown and links directly to checkout on **Plan & usage** so you can upgrade to Pro whenever you're ready.
 
 The preview lasts {facts.proPreviewDays} days. While it runs, your account and the workspaces you own or pay for get Pro's limits and features, so you can make more dynamic codes. AI art and AI chat stay at Free's allowance. You get an email a day or two before it ends. When it ends, your account moves to Free: every code keeps redirecting and recording scans, your pages stay live, and new codes, pages and other things count against Free's limits again. Codes over Free's limit are then frozen until you upgrade, archive down to the limit or choose which to keep, the same as when a paid plan ends: see [Going over a limit, downgrading and canceling](#going-over-a-limit-downgrading-and-canceling). To keep Pro, buy it before or after the preview ends.
 
@@ -126,13 +126,13 @@ Codes that end for a reason you chose, such as an expiry date, a pause or a scan
 
 ## Billing
 
-Upgrade from the [pricing page](/pricing). To change plans, switch between monthly and yearly, update your card or cancel, open **Settings** → **Plan & usage** in your workspace and click **Manage billing** (the pricing page's **Manage subscription** goes to the same place). Both open the Polar billing portal. One subscription covers your account, so while you have one, plan changes go through the portal instead of a new checkout.
+Upgrade from the [pricing page](/pricing). To change plans, switch between monthly and yearly, update your card or cancel, open **Settings** → **Plan & usage** in your workspace and click **Manage billing** (the pricing page's **Manage subscription** goes to the same place). Both open the billing portal of the company that sold you the subscription, Dodo Payments or Polar. One subscription covers your account, so while you have one, plan changes go through the portal instead of a new checkout.
 
 <Shot id="plan-usage" />
 
 ## Self-hosting
 
-A [self-hosted](/docs/self-hosting) instance uses the same plans. The limits are defined in one file, `apps/app/lib/plans.ts`, which you can change for your instance. That file also decides who can create more workspaces, how many members a workspace can have and whether it can require two-step verification. Without Polar configured, upgrades are unavailable and every account uses the Free limits, so raise Free's limits there to use teams. With a valid license key from QRdx (`QRDX_EE_LICENSE`) and no Polar, every workspace on a server with its own domain also has the `ee/` features its key covers: single sign-on, the audit log, the client portal and client reports, white-label pages with custom CSS, and conversion tracking. Without the key those features are off on every plan. See [Plans and limits](/docs/self-hosting#plans-and-limits). Without Upstash Redis, the daily API allowance isn't counted and the `X-RateLimit-*` headers aren't sent.
+A [self-hosted](/docs/self-hosting) instance uses the same plans. The limits are defined in one file, `apps/app/lib/plans.ts`, which you can change for your instance. That file also decides who can create more workspaces, how many members a workspace can have and whether it can require two-step verification. Without payments configured, upgrades are unavailable and every account uses the Free limits, so raise Free's limits there to use teams. With a valid license key from QRdx (`QRDX_EE_LICENSE`) and no payments set up, every workspace on a server with its own domain also has the `ee/` features its key covers: single sign-on, the audit log, the client portal and client reports, white-label pages with custom CSS, and conversion tracking. Without the key those features are off on every plan. See [Plans and limits](/docs/self-hosting#plans-and-limits). Without Upstash Redis, the daily API allowance isn't counted and the `X-RateLimit-*` headers aren't sent.
 
 ## Related
 
