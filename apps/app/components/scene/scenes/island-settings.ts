@@ -690,6 +690,12 @@ export interface TownLook {
    * its windows still lit.
    */
   festival?: boolean;
+  /**
+   * How far the town reaches, in spans of the code and its quiet zone
+   * (2.4 when left out). Generate draws a lighter town for its squares
+   * (components/scene/generated): fewer houses far off in the haze.
+   */
+  reach?: number;
 }
 
 /** A face of a house the angled view sees: its +x or +z side. */
@@ -1431,7 +1437,7 @@ export function townSetting(k: Kit, look: TownLook) {
   const edge = k.HALF + look.rim;
   const street = 2.6;
   const first = edge + street;
-  const reach = S * 2.4;
+  const reach = S * (look.reach ?? 2.4);
   // All round as far as a facing view's frame reaches (wide frames too); past it, only what the angle sees
   const allRound = k.HALF * 3 + 2;
   const ground = (x: number, z: number) => Math.min(6, k.groundAt(x, z));

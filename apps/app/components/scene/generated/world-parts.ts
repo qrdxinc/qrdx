@@ -81,6 +81,15 @@ export interface GroundDraw {
 
 const none = () => undefined;
 
+/**
+ * How far a generated square's town reaches, in spans of the code and its
+ * quiet zone (the live diwali's is 2.4): the houses far off in the haze go,
+ * so a square with its parts stays under 2.5 M triangles at the angle
+ * (Chrome on Metal, long link: 2.89 M at 2.4, 2.40 M at 1.5; 27 Dec). The
+ * town still climbs the hill to the haze.
+ */
+export const TOWN_REACH = 1.5;
+
 export const GROUND_DRAWS: Record<GroundId, GroundDraw> = {
   dish: {
     theme: P.theme,
@@ -147,6 +156,7 @@ export const GROUND_DRAWS: Record<GroundId, GroundDraw> = {
         windows: [0.6, 1.4, 2.2],
         lights: [0.9, 1.4, 2.2],
         festival: festive,
+        reach: TOWN_REACH,
       });
       if (festive) D.fireworks(k);
     },
@@ -437,6 +447,7 @@ export const SURROUND_DRAWS: Record<
       windows: [0.6, 1.4, 2.2],
       lights: [0.9, 1.4, 2.2],
       festival: on.festive,
+      reach: TOWN_REACH,
     });
     if (on.festive) D.fireworks(k);
   },

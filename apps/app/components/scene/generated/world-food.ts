@@ -298,12 +298,12 @@ function basket(k: Kit, geo: Geo, x: number, z: number, y: number, u: number) {
   );
   // The handle: an arch over the lids
   const handle = { top: k.p("basketHandle"), side: k.p("basketHandle") };
-  const steps = 9;
+  const steps = 16;
   for (let i = 0; i < steps; i++) {
     const a = (i / (steps - 1)) * Math.PI;
     const hx = x - Math.cos(a) * w * 0.4;
     const hy = y + h + 1 * u + Math.sin(a) * 7 * u;
-    geo.cbox(hx, z, 1.6 * u, 1.2 * u, hy - 0.6 * u, hy + 0.6 * u, handle);
+    geo.cbox(hx, z, 1.8 * u, 1.4 * u, hy - 0.8 * u, hy + 0.8 * u, handle);
   }
   // A cloth tucked in under one lid
   const cloth = k.p("check", { pick: 0 });

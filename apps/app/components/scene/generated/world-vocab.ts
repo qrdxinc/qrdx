@@ -432,15 +432,19 @@ export const PARTS: readonly PartVocab[] = [
   v("macarons", "cake", "light", [4], "pale macarons"),
   // The chai tray
   v("tea-glasses", "tray", "dark", ALL, "glasses of dark chai"),
-  v("cloves", "tray", "dark", [1, 2], "piles of cloves"),
+  v("cloves", "tray", "dark", [1, 2], "piles of cloves", { maxShare: 0.15 }),
   v("tea-leaves", "tray", "dark", ALL, "heaps of tea leaves"),
   v("jaggery", "tray", "dark", ALL, "jaggery lumps"),
-  v("star-anise", "tray", "dark", [1], "star anise"),
+  v("star-anise", "tray", "dark", [1], "star anise", { maxShare: 0.15 }),
   v("cinnamon", "tray", "dark", [2, 3, 4], "cinnamon sticks"),
   v("sugar-cubes", "tray", "light", ALL, "sugar cubes"),
   v("bare-enamel", "tray", "light", [1, 2, 3], "the bare enamel tray"),
-  v("milk-cups", "tray", "light", [1, 2, 4], "cups of milk"),
-  v("biscuits", "tray", "light", [1, 2, 3], "stacked biscuits"),
+  v("milk-cups", "tray", "light", [1, 2, 4], "cups of milk", {
+    maxShare: 0.3,
+  }),
+  v("biscuits", "tray", "light", [1, 2, 3], "stacked biscuits", {
+    maxShare: 0.2,
+  }),
   v("sugar-bowls", "tray", "light", [1, 4], "bowls of sugar"),
   v("rusks", "tray", "light", [2, 3, 4], "rusks"),
   // The town square
