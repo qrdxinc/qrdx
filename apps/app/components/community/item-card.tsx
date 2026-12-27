@@ -35,6 +35,7 @@ import { CreatorLine } from "./creator-line";
 import { LazyDesignQr } from "./design-qr";
 import numeral from "./rank-numeral.module.css";
 import { RowSection } from "./row-section";
+import { ScenePicture } from "./scene-picture";
 import stage from "./stage.module.css";
 import { LightPhone } from "./stage-mockups";
 import { ThemeSwatch } from "./theme-swatch";
@@ -170,6 +171,7 @@ const TYPE_KEYS = {
   "page-template": "typePage",
   kit: "typeKit",
   collection: "typeCollection",
+  scene: "typeScene",
 } as const;
 
 /** What a card shows on its stage, by its type. */
@@ -212,6 +214,11 @@ function CardPicture({
       return <KitPicture card={card} eager={eager} />;
     case "collection":
       return <CollectionPicture eager={eager} stack={card.stack ?? []} />;
+    case "scene":
+      // The scene at an angle on its backdrop, its palette as chips.
+      return card.scene ? (
+        <ScenePicture eager={eager} scene={card.scene} />
+      ) : null;
     default:
       return null;
   }

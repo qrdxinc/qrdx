@@ -20,6 +20,7 @@ import {
   isReleasedScene,
   RELEASED_SCENES,
   resolveChoice,
+  type SafetyLevel,
   type SceneChoice,
   toSafetyLevel,
 } from "@/components/scene/catalog";
@@ -116,9 +117,16 @@ export function decodeSceneHash(hash: string): {
 /**
  * The query naming a combination: `?scene=cake&colour=berry&light=night&frame=ribbon&sky=petals&backdrop=night`,
  * or a generated scene's: `?gen=<id>&s=<safety>&colour=p<k>&backdrop=<id>`
- * (no scene, light, frame or sky: a generated scene is calm).
+ * (no scene, light, frame or sky: a generated scene is calm). A community
+ * scene copied from a generated one (`community`, its item's slug) goes by
+ * its item instead: `?c=<slug>&s=<safety>&colour=p<k>&light=…&backdrop=…`
+ * (encodeCommunityQuery); the page loads the copy from the community.
  */
-export function encodeSceneQuery(choice: SceneChoice): string {
+export function encodeSceneQuery(
+  choice: SceneChoice,
+  community?: string | null,
+): string {
+  if (choice.gen && community) return encodeCommunityQuery(community, choice);
   if (choice.gen) {
     const params = new URLSearchParams({
       gen: choice.gen,
@@ -174,4 +182,79 @@ export function decodeSceneQuery(search: string): SceneChoice {
     sky: params.get("sky"),
     backdrop: params.get("backdrop"),
   });
+}
+
+// ── Community scenes (lib/community/scene-items.ts) ───────────────────────
+//
+// A community item made from a built-in scene opens as that combination's
+// plain query (it can't go missing), with `from=<slug>` when it came from a
+// member's item, so publishing it again credits theirs. One copied from a
+// generated scene opens by its item: `?c=<slug>`, its safety level and its
+// look. When the item has been taken out of the community the page says so
+// and shows the built-in castle, as for a deleted generated scene.
+
+/** An item's slug, as the community writes them (lib/community/publish.ts itemSlug). */
+const COMMUNITY_SLUG = /^[a-z0-9][a-z0-9-]{0,95}$/;
+
+/** Whether `value` can be a community item's slug. */
+export const isCommunitySlug = (value: unknown): value is string =>
+  typeof value === "string" && COMMUNITY_SLUG.test(value);
+
+/** A community copy's query: `?c=<slug>&s=<safety>&colour=p<k>&light=…&backdrop=…`. */
+export function encodeCommunityQuery(
+  slug: string,
+  choice: Pick<SceneChoice, "backdrop" | "colour" | "light" | "safety">,
+): string {
+  const params = new URLSearchParams({
+    c: slug,
+    s: String(choice.safety ?? 0),
+    colour: choice.colour,
+    light: choice.light,
+    backdrop: choice.backdrop,
+  });
+  return `?${params.toString()}`;
+}
+
+/** What a community copy's query names: its item, and the look to show it in. */
+export interface CommunitySceneRef {
+  slug: string;
+  safety: SafetyLevel;
+  colour?: string;
+  light?: string;
+  backdrop?: BackdropId;
+}
+
+/**
+ * The community copy a query names (`c`), or null. The look's values are
+ * passed on as they are; generatedChoice keeps only those that fit, as for
+ * `gen`. Read only while Generate is released, like `gen`.
+ */
+export function decodeCommunityQuery(search: string): CommunitySceneRef | null {
+  if (!SCENE_GENERATE_RELEASED) return null;
+  const params = new URLSearchParams(search.replace(/^\?/, ""));
+  const slug = params.get("c");
+  if (!isCommunitySlug(slug)) return null;
+  const s = params.get("s");
+  const backdrop = params.get("backdrop");
+  return {
+    slug,
+    safety: s !== null && /^[0-3]$/.test(s) ? toSafetyLevel(Number(s)) : 0,
+    colour: params.get("colour") ?? undefined,
+    light: params.get("light") ?? undefined,
+    backdrop: (BACKDROP_IDS as readonly (string | null)[]).includes(backdrop)
+      ? (backdrop as BackdropId)
+      : undefined,
+  };
+}
+
+/** The member's item a built-in combination was opened from (`from`), or null. */
+export function decodeSceneOrigin(search: string): string | null {
+  const from = new URLSearchParams(search.replace(/^\?/, "")).get("from");
+  return isCommunitySlug(from) ? from : null;
+}
+
+/** The panel tab a link opens on (`tab`: the community's Remix opens Style), or null. */
+export function decodeSceneTab(search: string): "scene" | "style" | null {
+  const tab = new URLSearchParams(search.replace(/^\?/, "")).get("tab");
+  return tab === "scene" || tab === "style" ? tab : null;
 }

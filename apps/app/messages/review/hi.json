@@ -7311,6 +7311,146 @@
     "source": "f5c9bd131486",
     "status": "machine"
   },
+  "qrScenes.generate.yours.publish": {
+    "source": "94b019246ca5",
+    "status": "machine"
+  },
+  "qrScenes.community.title": {
+    "source": "e40f81313b41",
+    "status": "machine"
+  },
+  "qrScenes.community.empty": {
+    "source": "de5a151d0e9e",
+    "status": "machine"
+  },
+  "qrScenes.community.by": {
+    "source": "b229487d5be1",
+    "status": "machine"
+  },
+  "qrScenes.community.seeAll": {
+    "source": "9a3e72eb8352",
+    "status": "machine"
+  },
+  "qrScenes.community.missing": {
+    "source": "d50a80863491",
+    "status": "machine"
+  },
+  "qrScenes.community.cantShow": {
+    "source": "031b86341dea",
+    "status": "machine"
+  },
+  "qrScenes.community.entry": {
+    "source": "94b019246ca5",
+    "status": "machine"
+  },
+  "qrScenes.community.entryNote": {
+    "source": "64bf76387057",
+    "status": "machine"
+  },
+  "qrScenes.community.entryAction": {
+    "source": "859390eb495b",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.title": {
+    "source": "7b1d2b5a8d4a",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.intro": {
+    "source": "ed136045bbe4",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.picture": {
+    "source": "0294cc46fdce",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.pictureAlt": {
+    "source": "cabbebb62953",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.pictureFailed": {
+    "source": "c39c3dd2a1eb",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.ownLook": {
+    "source": "afad0577cdf8",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.name": {
+    "source": "dcd1d5223f73",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.description": {
+    "source": "526e0087cc3f",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.descriptionPlaceholder": {
+    "source": "220e3f35af9c",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.checkBuiltIn": {
+    "source": "307ede5cc583",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.checkGenerated": {
+    "source": "e8e9cf690eba",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.madeWithAi": {
+    "source": "df1845c02f9c",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.cancel": {
+    "source": "19766ed6ccb2",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.publish": {
+    "source": "859390eb495b",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.publishing": {
+    "source": "f0fb033affca",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.failed": {
+    "source": "d010a8621f33",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.signIn": {
+    "source": "bfd402b2f6f3",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.seeIt": {
+    "source": "90eb7554daf5",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.publishedTitle": {
+    "source": "2ef42ec21d93",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.published": {
+    "source": "2a6666f42379",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.itemLink": {
+    "source": "93358f910b5e",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.copyLink": {
+    "source": "dbf362d4f210",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.copied": {
+    "source": "8d525e5f158b",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.done": {
+    "source": "11a6767d5674",
+    "status": "machine"
+  },
+  "qrScenes.community.publish.viewIt": {
+    "source": "57e5c0af4521",
+    "status": "machine"
+  },
   "ai.metaTitle": {
     "source": "92de12b2c95a",
     "status": "machine"
@@ -7679,6 +7819,22 @@
     "source": "25c0bd2c7542",
     "status": "machine"
   },
+  "aiArt.aiArtResult.afterDownload.staticNote": {
+    "source": "9a2fca12e5a8",
+    "status": "machine"
+  },
+  "aiArt.aiArtResult.afterDownload.makeDynamic": {
+    "source": "10603b2672ba",
+    "status": "machine"
+  },
+  "aiArt.aiArtResult.afterDownload.pro": {
+    "source": "eb5b9f308074",
+    "status": "machine"
+  },
+  "aiArt.aiArtResult.afterDownload.dismiss": {
+    "source": "48845bff334a",
+    "status": "machine"
+  },
   "aiArt.aiArtStudio.linkOrText": {
     "source": "862570702426",
     "status": "machine"
@@ -7857,6 +8013,10 @@
   },
   "aiArt.aiArtStudio.generateVariations": {
     "source": "ce25a29da4a6",
+    "status": "machine"
+  },
+  "aiArt.aiArtStudio.proAllowance": {
+    "source": "d1e9351a7146",
     "status": "machine"
   },
   "aiArt.artModes.mode": {
@@ -8161,6 +8321,34 @@
   },
   "editor.actionBar.downloadDialog.openPrintStudio": {
     "source": "00db4609843b",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.dynamicTitle": {
+    "source": "38f5e15ceedc",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.dynamicBody": {
+    "source": "00ffcbb59a11",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.dynamicCta": {
+    "source": "fe6b60f3ca57",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.saveTitle": {
+    "source": "b57877b4aba7",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.saveBody": {
+    "source": "9cd5e6a7367c",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.saveCta": {
+    "source": "039de9dce407",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.afterDownload.notNow": {
+    "source": "a0e63d7c7125",
     "status": "machine"
   },
   "editor.actionBar.downloadDialog.scannedFromAbout": {
@@ -9905,6 +10093,10 @@
   },
   "editor.art.aiArtPanel.generateVariations": {
     "source": "ce25a29da4a6",
+    "status": "machine"
+  },
+  "editor.art.aiArtPanel.proAllowance": {
+    "source": "d1e9351a7146",
     "status": "machine"
   },
   "editor.art.artCanvas.downloadPng": {
@@ -16983,6 +17175,14 @@
     "source": "351dd54e5327",
     "status": "machine"
   },
+  "community.itemActions.useScene": {
+    "source": "bc03a03e0047",
+    "status": "machine"
+  },
+  "community.itemActions.remixScene": {
+    "source": "f84ed4375595",
+    "status": "machine"
+  },
   "community.itemActions.saved": {
     "source": "aa69cfa701a6",
     "status": "machine"
@@ -17057,6 +17257,10 @@
   },
   "community.itemCard.typeKit": {
     "source": "875d60ed20f4",
+    "status": "machine"
+  },
+  "community.itemCard.typeScene": {
+    "source": "d29dd5c346c0",
     "status": "machine"
   },
   "community.itemCard.typeCollection": {
@@ -17581,6 +17785,34 @@
   },
   "communityActions.checks.displayNameRequired": {
     "source": "c9b317208890",
+    "status": "machine"
+  },
+  "communityActions.checks.sceneMissing": {
+    "source": "a2b97a8c235c",
+    "status": "machine"
+  },
+  "communityActions.checks.sceneNotYours": {
+    "source": "61984e9308fe",
+    "status": "machine"
+  },
+  "communityActions.checks.sceneLook": {
+    "source": "50ca0cc12e41",
+    "status": "machine"
+  },
+  "communityActions.checks.sceneAlreadyPublished": {
+    "source": "8fb412c5476b",
+    "status": "machine"
+  },
+  "communityActions.checks.sceneGateFailed": {
+    "source": "f242f9e11136",
+    "status": "machine"
+  },
+  "communityActions.checks.sceneCheckTimeout": {
+    "source": "0403ef34e482",
+    "status": "machine"
+  },
+  "communityActions.checks.sceneTryAgain": {
+    "source": "d010a8621f33",
     "status": "machine"
   },
   "communityActions.pageChanges.texts": {
@@ -41065,58 +41297,6 @@
   },
   "mockups.subjects.postcard.alt": {
     "source": "08b7189e75bb",
-    "status": "machine"
-  },
-  "aiArt.aiArtResult.afterDownload.staticNote": {
-    "source": "9a2fca12e5a8",
-    "status": "machine"
-  },
-  "aiArt.aiArtResult.afterDownload.makeDynamic": {
-    "source": "10603b2672ba",
-    "status": "machine"
-  },
-  "aiArt.aiArtResult.afterDownload.pro": {
-    "source": "eb5b9f308074",
-    "status": "machine"
-  },
-  "aiArt.aiArtResult.afterDownload.dismiss": {
-    "source": "48845bff334a",
-    "status": "machine"
-  },
-  "aiArt.aiArtStudio.proAllowance": {
-    "source": "d1e9351a7146",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.afterDownload.dynamicTitle": {
-    "source": "38f5e15ceedc",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.afterDownload.dynamicBody": {
-    "source": "00ffcbb59a11",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.afterDownload.dynamicCta": {
-    "source": "fe6b60f3ca57",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.afterDownload.saveTitle": {
-    "source": "b57877b4aba7",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.afterDownload.saveBody": {
-    "source": "9cd5e6a7367c",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.afterDownload.saveCta": {
-    "source": "039de9dce407",
-    "status": "machine"
-  },
-  "editor.actionBar.downloadDialog.afterDownload.notNow": {
-    "source": "a0e63d7c7125",
-    "status": "machine"
-  },
-  "editor.art.aiArtPanel.proAllowance": {
-    "source": "d1e9351a7146",
     "status": "machine"
   }
 }

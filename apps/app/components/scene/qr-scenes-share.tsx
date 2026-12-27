@@ -15,6 +15,7 @@ import {
   Copy,
   Import,
   Link21,
+  People,
   Share,
   TickCircle,
   Video,
@@ -60,6 +61,7 @@ export function ShareSheet({
   embedCode,
   onCopy,
   onOpenChange,
+  onPublish,
   onShare,
   open,
   view,
@@ -72,12 +74,15 @@ export function ShareSheet({
   embedCode: string | null;
   onCopy: () => void;
   onOpenChange: (open: boolean) => void;
+  /** "Publish to community": the scene in its look, never the link */
+  onPublish?: () => void;
   onShare: () => void;
   open: boolean;
   view: RefObject<SceneViewHandle | null>;
 }) {
   const t = useTranslations("qrScenes.tool");
   const s = useTranslations("qrScenes.share");
+  const c = useTranslations("qrScenes.community");
   const [faced, setFaced] = useState<string | null>(null);
   const [angled, setAngled] = useState<string | null>(null);
   const [code, setCode] = useState<string | null>(null);
@@ -401,6 +406,27 @@ export function ShareSheet({
               <code className="bg-muted text-muted-foreground block w-full overflow-x-auto px-2.5 py-2 font-mono text-[11px] leading-relaxed break-all whitespace-pre-wrap">
                 {embedCode}
               </code>
+            </li>
+          )}
+          {onPublish && (
+            <li className={row} data-share-publish="">
+              <span aria-hidden className={thumb}>
+                <People />
+              </span>
+              <div className={what}>
+                <p className="text-sm font-medium">{c("entry")}</p>
+                <span className={note}>{c("entryNote")}</span>
+              </div>
+              <div className={actions}>
+                <Button
+                  onClick={onPublish}
+                  size="sm"
+                  type="button"
+                  variant="outline"
+                >
+                  {c("entryAction")}
+                </Button>
+              </div>
             </li>
           )}
         </ul>

@@ -1,6 +1,7 @@
 // The community's sitemap (/community/sitemap.xml): its indexed item pages
 // and the profiles with any item, as lib/community/sitemap.ts builds it.
-// Frames' pages are left out (owner decision, 25 Nov 2026: tiered indexing).
+// Frames' pages are left out (owner decision, 25 Nov 2026: tiered indexing);
+// QR Sekai scenes are listed like themes.
 
 import { describe, expect, it } from "vitest";
 import {
@@ -91,6 +92,25 @@ describe("communitySitemapEntries", () => {
       "collection",
       "page-template",
       "kit",
+      "scene",
+    ]);
+  });
+
+  it("lists QR Sekai scenes like themes: members' with their dates, the released ones from code without", () => {
+    const entries = communitySitemapEntries({
+      items: [item({ type: "scene", slug: "rose-castle-x8ew", handle: "ana" })],
+      officialFrameSlugs: [],
+      officialSceneSlugs: ["castle", "pizza"],
+    });
+    expect(entries).toEqual([
+      { path: "/community/sekai/castle" },
+      { path: "/community/sekai/pizza" },
+      {
+        path: "/community/sekai/rose-castle-x8ew",
+        lastModified: "2026-11-10T08:00:00.000Z",
+      },
+      { path: "/community/@ana", lastModified: "2026-11-10T08:00:00.000Z" },
+      { path: "/community/@qrdx" },
     ]);
   });
 

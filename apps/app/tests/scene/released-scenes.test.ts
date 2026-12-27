@@ -118,9 +118,11 @@ describe("the released scenes", () => {
     );
     expect(scenes.length).toBeGreaterThan(0);
     for (const url of scenes) {
-      // QR Sekai's one page (/sekai), never its embed or an old address
+      // QR Sekai's one page (/sekai), never its embed or an old address;
+      // and the community's QR Sekai tab (/community/sekai), whose items
+      // stay out of the sitemap (lib/community/sitemap.ts)
       expect(url.pathname, url.href).toMatch(
-        /^(\/[a-z]{2}(-[A-Za-z]+)?)?\/sekai$/,
+        /^((\/[a-z]{2}(-[A-Za-z]+)?)?\/sekai|\/community\/sekai)$/,
       );
       expect(url.search, url.href).toBe("");
     }

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { unstable_cache } from "next/cache";
 import { OFFICIAL_FRAMES } from "qrdx";
+import { RELEASED_SCENES } from "@/components/scene/catalog";
 import { sitemapItems } from "@/lib/community/queries";
 import {
   communityReadyArtFacets,
@@ -28,6 +29,7 @@ const cachedEntries = unstable_cache(
     return communitySitemapEntries({
       items,
       officialFrameSlugs: OFFICIAL_FRAMES.map((frame) => frame.id),
+      officialSceneSlugs: RELEASED_SCENES,
       aiArt: art.total > 0 ? { lastModified: newest?.createdAt } : null,
     });
   },

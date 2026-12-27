@@ -13,16 +13,25 @@ import {
   COMMUNITY_SEARCH_POOL,
 } from "./limits";
 import { presetLogoIcon } from "./public-style";
-import { getItem, listFrames, listItems, searchItemsFullText } from "./queries";
+import {
+  getItem,
+  listFrames,
+  listItems,
+  listScenes,
+  searchItemsFullText,
+} from "./queries";
 import { fullTextSearchAvailable, searchWords, toPrefixQuery } from "./search";
 import { COMMUNITY_TAG } from "./store";
 import { untrustedText } from "./text";
 import {
+  API_COMMUNITY_TYPES,
+  type ApiCommunityItemType,
   CARD_CACHE_KEY,
   COMMUNITY_TYPES,
   type CommunityItemCard,
   type CommunityItemDetail,
   type CommunityItemType,
+  isApiCommunityType,
   itemPath,
 } from "./types";
 
@@ -30,6 +39,10 @@ import {
 // MCP tools (search_community, get_community_item). Every read goes through
 // lib/community/queries (published items by active, unbanned creators, the
 // official frames included), cached for a few minutes.
+//
+// Those see only API_COMMUNITY_TYPES: QR Sekai scenes stay on QRdx's own
+// pages (searchCommunityCards with every type), out of the API, the MCP
+// tools, the OpenAPI document and the SDKs.
 //
 export {
   COMMUNITY_API_TTL,
@@ -81,7 +94,8 @@ export interface CommunityApiCreator {
 
 export interface CommunityApiItem {
   id: string;
-  type: CommunityItemType;
+  /** Never "scene": QR Sekai scenes stay out of the API (searchCommunity) */
+  type: ApiCommunityItemType;
   name: string;
   description: string | null;
   creator: CommunityApiCreator;
@@ -128,7 +142,7 @@ function toApiItem(card: CommunityItemCard): CommunityApiItem {
   const description = untrustedText(card.description, DESCRIPTION_MAX);
   return {
     id: communityItemId(card.type, card.slug),
-    type: card.type,
+    type: card.type as ApiCommunityItemType,
     name: untrustedText(card.name, NAME_MAX) || "Untitled",
     description: description || null,
     creator: {
@@ -219,7 +233,9 @@ const cachedCards = unstable_cache(
   async (type: CommunityItemType): Promise<CommunityItemCard[]> =>
     type === "frame"
       ? listFrames()
-      : listItems({ type, limit: COMMUNITY_SEARCH_POOL }),
+      : type === "scene"
+        ? listScenes({ limit: COMMUNITY_SEARCH_POOL })
+        : listItems({ type, limit: COMMUNITY_SEARCH_POOL }),
   ["api-community-cards", CARD_CACHE_KEY],
   { revalidate: COMMUNITY_API_TTL, tags: [COMMUNITY_TAG] },
 );
@@ -266,19 +282,32 @@ function matches(card: CommunityItemCard, words: string[]): boolean {
 export async function searchCommunity(
   search: CommunitySearch,
 ): Promise<{ items: CommunityApiItem[]; total: number }> {
-  const { cards, total } = await searchCommunityCards(search);
+  const { cards, total } = await searchCommunityCards(
+    search,
+    API_COMMUNITY_TYPES,
+  );
   return { items: cards.map(toApiItem), total };
 }
 
-/** searchCommunity's results as cards, for the community's own pages. */
+/**
+ * searchCommunity's results as cards, for the community's own pages, of
+ * `types` (every type unless said; the API passes its own).
+ */
 export async function searchCommunityCards(
   search: CommunitySearch,
+  types: readonly CommunityItemType[] = COMMUNITY_TYPES,
 ): Promise<{ cards: CommunityItemCard[]; total: number }> {
+  if (search.type && !types.includes(search.type)) {
+    return { cards: [], total: 0 };
+  }
   const limit = Math.min(
     search.limit ?? COMMUNITY_PAGE_DEFAULT,
     COMMUNITY_PAGE_MAX,
   );
   const offset = search.offset ?? 0;
+  // Every type: no filter. Some of them: those (search.type narrows further).
+  const only =
+    search.type || types.length === COMMUNITY_TYPES.length ? {} : { types };
   // Postgres full-text search once its index exists; until then
   // (or if it fails) the in-memory search below.
   const query = toPrefixQuery(search.q ?? "");
@@ -288,6 +317,7 @@ export async function searchCommunityCards(
         query,
         words: searchWords(search.q ?? ""),
         type: search.type,
+        ...only,
         tag: search.tag?.trim().toLowerCase() || undefined,
         limit,
         offset,
@@ -296,17 +326,19 @@ export async function searchCommunityCards(
       logError(error as Error, { action: "community full-text search" });
     }
   }
-  return searchInMemory(search, limit, offset);
+  return searchInMemory(search, types, limit, offset);
 }
 
 /** Today's search: every word in a cached pool of the most popular items. */
 async function searchInMemory(
   search: CommunitySearch,
+  types: readonly CommunityItemType[],
   limit: number,
   offset: number,
 ): Promise<{ cards: CommunityItemCard[]; total: number }> {
-  const types = search.type ? [search.type] : COMMUNITY_TYPES;
-  const lists = await Promise.all(types.map((type) => cachedCards(type)));
+  const lists = await Promise.all(
+    (search.type ? [search.type] : types).map((type) => cachedCards(type)),
+  );
   const words = normalize(search.q ?? "")
     .split(/\s+/)
     .filter(Boolean)
@@ -338,7 +370,7 @@ export async function getCommunityItem(
   id: string,
 ): Promise<CommunityApiItemDetail | null> {
   const ref = parseCommunityItemId(id);
-  if (!ref) return null;
+  if (!(ref && isApiCommunityType(ref.type))) return null;
   const item = await cachedDetail(ref.type, ref.slug);
   return item ? toApiDetail(item) : null;
 }
@@ -364,7 +396,7 @@ export async function communityItemStyle(id: string): Promise<{
   style: ThemeStyles;
 }> {
   const ref = parseCommunityItemId(id);
-  if (!ref) {
+  if (!(ref && isApiCommunityType(ref.type))) {
     throw new CommunityItemError(
       "invalid",
       'Not a community item id: use the "id" from search_community or /v1/community/items, such as frame:wifi-table-card.',

@@ -31,6 +31,7 @@ vi.mock("@/lib/plans", async (importOriginal) => ({
 
 import { ownWorkspaceId } from "@repo/auth/own-workspace-id";
 import { getOfficialFrame, OFFICIAL_FRAMES } from "qrdx";
+import { RELEASED_SCENES } from "@/components/scene/catalog";
 import { CopyRefusedError, copyItemToWorkspace } from "@/lib/community/copies";
 import { framePreviewStyle } from "@/lib/community/payloads";
 import {
@@ -756,6 +757,9 @@ describe("profiles and handles", () => {
     });
     const official = await getProfileByHandle("qrdx");
     expect(official?.creator).toMatchObject({ official: true, verified: true });
-    expect(official?.itemCount).toBe(OFFICIAL_FRAMES.length);
+    // The official frames and the released QR Sekai scenes, both from code
+    expect(official?.itemCount).toBe(
+      OFFICIAL_FRAMES.length + RELEASED_SCENES.length,
+    );
   });
 });

@@ -21,6 +21,10 @@ import { organizationId, organizationSchema } from "@/lib/seo-schema";
 // and /qr-scenes, redirect here with their query (lib/moved-pages.ts); the
 // link rides in the hash.
 
+// The page's server actions get this long: publishing a generated scene to
+// the community runs its scan check (up to 25 s; actions/community-scenes.ts).
+export const maxDuration = 60;
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requireLocale();
   const t = await getTranslations({ locale, namespace: "qrScenes" });

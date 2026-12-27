@@ -124,6 +124,14 @@ async function openSceneTab() {
   });
 }
 
+/**
+ * What the page asked for besides "From the community" in the Scene tab
+ * (/api/sekai/community: members' looks of the released scenes, the only
+ * ones it lists while Generate is off).
+ */
+const generateFetches = () =>
+  fetches.filter((url) => url !== "/api/sekai/community");
+
 const picker = () =>
   [...host.querySelectorAll("button[aria-pressed]")].map(
     (button) => button.textContent ?? "",
@@ -140,7 +148,7 @@ describe("the scenes page with Generate off", () => {
     await openPage("/sekai");
     expect(fetches).toEqual([]);
     await openSceneTab();
-    expect(fetches).toEqual([]);
+    expect(generateFetches()).toEqual([]);
     const text = host.textContent ?? "";
     expect(text).not.toMatch(/generat/i);
     expect(picker()).toEqual(
@@ -155,7 +163,7 @@ describe("the scenes page with Generate off", () => {
   it("opens the default scene for a hidden scene's link or a generated scene's, asking nothing", async () => {
     await openPage("/sekai?scene=bonsai&gen=a1B2c3D4e5F6&s=2");
     await openSceneTab();
-    expect(fetches).toEqual([]);
+    expect(generateFetches()).toEqual([]);
     const pressed = [...host.querySelectorAll("button[aria-pressed='true']")];
     expect(pressed.map((button) => button.textContent)).toEqual([
       expect.stringContaining(SCENE_NAMES.castle?.name ?? "castle"),

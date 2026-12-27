@@ -37,7 +37,7 @@ import {
 import { ensurePublishingProfile } from "./profiles";
 import { toPublicStyle } from "./public-style-server";
 import { workspaceCanUnpublish } from "./publish-access";
-import { remixSourceOf } from "./remix";
+import { type RemixSource, remixSourceOf } from "./remix";
 import { checkScanGate, gateFailureMessage, type ScanGate } from "./scan-gate";
 import { COMMUNITY_TAG, guarded, guardedRead } from "./store";
 import { cleanText, slugify, textProblem } from "./text";
@@ -132,6 +132,13 @@ interface NewItem {
   /** Collections and kits: the items they point at, in order */
   entries?: string[];
   /**
+   * What duplicates are found by, when not the whole payload (a scene's
+   * copy: what's drawn, not its seed or words; lib/community/scene-items.ts)
+   */
+  hashOf?: unknown;
+  /** The item this remixes, when the publisher found it (scenes); else from the source */
+  remix?: RemixSource | null;
+  /**
    * Runs once every check has passed (duplicates included), right before
    * the write: the daily publish limit is counted here, so a refused
    * publish never uses it up.
@@ -144,28 +151,39 @@ export interface PublishOptions {
   beforeWrite?: () => Promise<void>;
 }
 
-/** Writes a checked item, version 1 and its tags (one batch). */
-export async function insertItem(
-  item: NewItem,
-): Promise<{ id: string; slug: string; type: CommunityItemType }> {
+/** The slug of a published item of `type` with this payload hash, or null. */
+export async function findPublishedDuplicate(
+  type: CommunityItemType,
+  hash: string,
+): Promise<string | null> {
   return guarded(async () => {
-    const hash = payloadHash(item.payload);
     const [duplicate] = await db
       .select({ slug: communityItem.slug })
       .from(communityItem)
       .where(
         and(
-          eq(communityItem.type, item.type),
+          eq(communityItem.type, type),
           eq(communityItem.payloadHash, hash),
           eq(communityItem.status, "published"),
         ),
       )
       .limit(1);
+    return duplicate?.slug ?? null;
+  });
+}
+
+/** Writes a checked item, version 1 and its tags (one batch). */
+export async function insertItem(
+  item: NewItem,
+): Promise<{ id: string; slug: string; type: CommunityItemType }> {
+  return guarded(async () => {
+    const hash = payloadHash(item.hashOf ?? item.payload);
+    const duplicate = await findPublishedDuplicate(item.type, hash);
     if (duplicate) {
       throw new PublishError(
         "ALREADY_PUBLISHED",
         (m) => m.alreadyPublished,
-        duplicate.slug,
+        duplicate,
         item.type,
       );
     }
@@ -174,10 +192,13 @@ export async function insertItem(
     const profile = await ensurePublishingProfile(item.userId);
     // A saved theme copied from a community item: this is a remix of it.
     const remix =
-      (item.sourceKind === "qr_preset" || item.sourceKind === "landing_page") &&
-      item.sourceId
-        ? await remixSourceOf(item.sourceId)
-        : null;
+      item.remix !== undefined
+        ? item.remix
+        : (item.sourceKind === "qr_preset" ||
+              item.sourceKind === "landing_page") &&
+            item.sourceId
+          ? await remixSourceOf(item.sourceId)
+          : null;
     const id = cuid();
     const slug = itemSlug(item.name, id, item.type);
     const now = new Date();

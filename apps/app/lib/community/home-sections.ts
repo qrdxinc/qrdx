@@ -68,6 +68,8 @@ export type HomeSectionId =
   | "fresh"
   | "official"
   | "themes"
+  // QR Sekai's scenes: members' looks, then the released scenes
+  | "scenes"
   | "templates"
   | "collections"
   | "makers";
@@ -84,6 +86,7 @@ export const SECTION_MIN: Record<HomeSectionId, number> = {
   fresh: 1,
   official: 1,
   themes: 1,
+  scenes: 1,
   templates: 1,
   collections: 1,
   makers: 3,
@@ -98,6 +101,7 @@ export const SECTION_PRIORITY: HomeSectionId[] = [
   "art",
   "fresh",
   "official",
+  "scenes",
   "templates",
   "themes",
   "trending",
@@ -123,6 +127,7 @@ export const SECTION_ORDER: HomeSectionId[] = [
   "fresh",
   "official",
   "themes",
+  "scenes",
   "templates",
   "collections",
   "makers",
@@ -130,9 +135,10 @@ export const SECTION_ORDER: HomeSectionId[] = [
 
 /**
  * The most rows the overview draws; one more with the AI art row, so it
- * takes no other row's place.
+ * takes no other row's place, and one for QR Sekai's (27 Dec 2026), which
+ * always has the released scenes.
  */
-export const MAX_SECTIONS = ART_ROW ? 8 : 7;
+export const MAX_SECTIONS = (ART_ROW ? 8 : 7) + 1;
 
 /**
  * The rows to draw, in drawing order: those with enough items, at most
