@@ -15,12 +15,21 @@ import {
 import type { SceneDefinition } from "../scenes/types";
 import type { SceneSpec } from "./spec";
 import {
+  FOOD_BODIES,
+  FOOD_ROOMS,
+  type FoodGround,
+  isFood,
+  ROOM_KEYS,
+} from "./world-food";
+import { OWN_KEYS, OWN_LOOKS } from "./world-own";
+import {
   CENTRE_DRAWS,
   EYE_DRAWS,
   GROUND_DRAWS,
   type GroundDraw,
   guestKit,
   partDraw,
+  SURROUND_DRAWS,
 } from "./world-parts";
 import {
   EYES,
@@ -29,6 +38,8 @@ import {
   type GroundId,
   partVocab,
   type Size,
+  SURROUNDS,
+  type SurroundId,
 } from "./world-vocab";
 
 // A generated scene drawn as a QR Sekai scene (./kit-adapter.ts points here):
@@ -165,7 +176,7 @@ function plainTable(
 }
 
 /** Every key of `palette` prefixed `home:`. */
-function prefixed(home: GroundId, palette: IslandPalette): IslandPalette {
+function prefixed(home: string, palette: IslandPalette): IslandPalette {
   const out: IslandPalette = {};
   for (const [key, value] of Object.entries(palette)) {
     out[`${home}:${key}`] = value;
@@ -173,11 +184,12 @@ function prefixed(home: GroundId, palette: IslandPalette): IslandPalette {
   return out;
 }
 
-/** The grounds whose parts or eye the scene borrows, at a safety level. */
+/** The grounds whose parts, eye or surroundings the scene borrows, at a safety level. */
 function guestsOf(
   spec: SceneSpec,
   safety: SafetyLevel,
   eyeId: EyeId,
+  surround: SurroundId,
 ): GroundId[] {
   const homes = new Set<GroundId>();
   const sides: ("dark" | "light")[] = [];
@@ -191,7 +203,32 @@ function guestsOf(
   }
   const eyeHome = EYES[eyeId].home;
   if (eyeHome !== spec.ground) homes.add(eyeHome);
+  const surroundHome = SURROUNDS[surround].home;
+  if (surroundHome !== spec.ground) homes.add(surroundHome);
   return [...homes];
+}
+
+/** The ground's backdrops, with the borrowed grounds' own (a borrowed room's walls follow the backdrop too). */
+function backdropsOf(
+  draw: GroundDraw,
+  guests: readonly GroundId[],
+): IslandTheme["backdrops"] {
+  const own = draw.theme.backdrops;
+  const out: NonNullable<IslandTheme["backdrops"]> = { ...own };
+  let any = own !== undefined;
+  for (const home of guests) {
+    const theirs = GROUND_DRAWS[home].theme.backdrops;
+    if (!theirs) continue;
+    any = true;
+    for (const [id, palette] of Object.entries(theirs)) {
+      const key = id as keyof typeof out;
+      out[key] = {
+        ...out[key],
+        ...prefixed(home, palette as IslandPalette),
+      };
+    }
+  }
+  return any ? out : undefined;
 }
 
 /** The generated palettes `p0`… : the ground's looks, with the borrowed parts' own colours. */
@@ -199,9 +236,14 @@ function palettesOf(
   spec: SceneSpec,
   draw: GroundDraw,
   guests: readonly GroundId[],
+  surround: SurroundId,
 ): IslandTheme["palettes"] {
   const theme = draw.theme;
-  const base = theme.palettes[theme.base] as IslandPalette;
+  // Generate's own parts' keys (world-own.ts) with the ground's base
+  const base = {
+    ...(theme.palettes[theme.base] as IslandPalette),
+    ...OWN_KEYS[spec.ground],
+  };
   let borrowed: IslandPalette = {};
   for (const home of guests) {
     const own = GROUND_DRAWS[home].theme;
@@ -210,14 +252,24 @@ function palettesOf(
       ...prefixed(home, {
         ...ISLAND_PALETTE,
         ...(own.palettes[own.base] as IslandPalette),
+        ...OWN_KEYS[home],
       }),
+    };
+  }
+  // A room of Generate's own paints with keys of its own (world-food.ts)
+  const room = ROOM_KEYS[surround];
+  if (room) {
+    borrowed = {
+      ...borrowed,
+      ...prefixed(surround, { ...ISLAND_PALETTE, ...room }),
     };
   }
   const palettes: IslandTheme["palettes"] = {};
   for (const [index, palette] of spec.palettes.entries()) {
     palettes[`p${index}`] = {
       ...base,
-      ...(theme.palettes[palette.look] as IslandPalette),
+      ...((theme.palettes[palette.look] ??
+        OWN_LOOKS[spec.ground]?.[palette.look]) as IslandPalette),
       ...borrowed,
     };
   }
@@ -240,7 +292,9 @@ export function worldScene(
       : ground.eye
     : spec.eye;
   const festive = !plainest && spec.festive;
-  const guests = guestsOf(spec, safety, eyeId);
+  const surroundId = spec.surround ?? ground.surround;
+  const surround = SURROUNDS[surroundId];
+  const guests = guestsOf(spec, safety, eyeId, surroundId);
 
   // Without a landmark, tall parts give way near the eyes
   const guard =
@@ -260,10 +314,13 @@ export function worldScene(
       ? plainTable(draw.calmLight, "light", guard)
       : tableOf(spec, "light", draw.plainLight, guard);
 
+  const backdrops = backdropsOf(draw, guests);
   const theme: IslandTheme = {
     ...draw.theme,
     base: "p0",
-    palettes: palettesOf(spec, draw, guests),
+    palettes: palettesOf(spec, draw, guests, surroundId),
+    setting: surround.setting,
+    ...(backdrops ? { backdrops } : {}),
     ...(centreId === null && EYE_RISE[spec.ground] !== undefined
       ? { eyeRise: EYE_RISE[spec.ground] }
       : {}),
@@ -285,10 +342,27 @@ export function worldScene(
         eye,
         ...(centreId === null ? {} : { centre: CENTRE_DRAWS[centreId] }),
         ...draw.hooks,
-        props: (k) => draw.props(k, festive),
+        props: isFood(spec.ground)
+          ? (k) => {
+              const food = spec.ground as FoodGround;
+              const body = FOOD_BODIES[food];
+              body.body(k, spec);
+              FOOD_ROOMS[surroundId]?.(k, food, body.stand(k));
+            }
+          : surroundId === ground.surround
+            ? (k) => draw.props(k, festive)
+            : (k) => {
+                draw.body?.(k);
+                SURROUND_DRAWS[surroundId](
+                  surround.home === spec.ground
+                    ? k
+                    : guestKit(k, surround.home),
+                  { festive, theme: draw.theme },
+                );
+              },
       }),
     2.2,
-    ground.setting,
+    surround.setting,
   );
   return draw.view && scene.island
     ? { ...scene, island: { ...scene.island, view: draw.view } }

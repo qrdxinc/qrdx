@@ -1320,6 +1320,8 @@ export {
   party,
   pearls,
   plainRim,
+  frostingOf,
+  HEIGHT,
   quietFrost,
   rosettes,
   squares,

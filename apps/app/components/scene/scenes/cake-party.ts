@@ -569,13 +569,17 @@ export function cakeSides(k: Kit, edge: number, height: number) {
 // ------------------------------------------------------------------ the board
 
 /** How far the cake board reaches past the cake, and how thick it is, in u. */
-const BOARD = { reach: 3.2, thick: 1.4 } as const;
+export const BOARD = { reach: 3.2, thick: 1.4 } as const;
 
 /**
  * The cake board: a square drum under the cake, a little wider than it,
  * covered in gold foil, a satin ribbon round its edge.
  */
-function cakeBoard(k: Kit, room: Counter, edge: number) {
+export function cakeBoard(
+  k: Kit,
+  room: Pick<Counter, "board" | "counter" | "u">,
+  edge: number,
+) {
   const { u, counter, board } = room;
   const h = edge + BOARD.reach * u;
   const top = k.p("cakeBoard", { pick: 0 });
@@ -1296,19 +1300,29 @@ function balloons(k: Kit, room: Counter, anchor: V3) {
  * outside the code and its quiet zone, in the frame turned to the angled
  * view (x across the view, z towards the camera).
  */
-export function cakeParty(k: Kit, edge: number, height: number) {
+export function cakeParty(
+  k: Kit,
+  edge: number,
+  height: number,
+  /**
+   * Generate stands other food here (components/scene/generated): no cake
+   * board (`stand: false`), the food's foot `lift` over the table, the
+   * confetti kept `reach` from the middle. Left out, the cake's stand.
+   */
+  food: { lift?: number; reach?: number; stand?: boolean } = {},
+) {
   const u = edge / 21.5;
   const room = counterSetting(k, {
     radius: 23 * u,
     board: false,
     flour: false,
-    lift: BOARD.thick * u,
+    lift: food.lift ?? BOARD.thick * u,
     wall: "stripes",
   });
   const { frame, counter } = room;
   const geo = frame.solid;
-  cakeBoard(k, room, edge);
-  const keepOut = (edge + BOARD.reach * u) * Math.SQRT2 + 1 * u;
+  if (food.stand !== false) cakeBoard(k, room, edge);
+  const keepOut = food.reach ?? (edge + BOARD.reach * u) * Math.SQRT2 + 1 * u;
   confetti(k, geo, counter, u, keepOut);
   // Back left: gifts, the balloons tied to them
   gift(k, geo, -46 * u, -44 * u, counter, 17 * u, 13 * u, 15 * u, 0.25, 0, u);
@@ -1341,3 +1355,8 @@ export function cakeParty(k: Kit, edge: number, height: number) {
   balloons(k, room, [-45 * u, counter + 21 * u, -44 * u]);
   return room;
 }
+
+// Generate stands other food in its own rooms with this scene's things
+// (components/scene/generated). Exported only: nothing here changes how
+// this scene is drawn.
+export { candle, fork, lemonade, plate, strawberry };

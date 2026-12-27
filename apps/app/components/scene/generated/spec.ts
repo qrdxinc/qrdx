@@ -9,9 +9,13 @@ import {
   GROUNDS,
   LIGHT_PART_IDS,
   LOOK_IDS,
+  looksOf,
   PART_IDS,
   partFits,
   partVocab,
+  SURROUND_IDS,
+  SURROUNDS,
+  surroundFits,
   WORLD_KINDS,
   WORLD_SETTINGS,
 } from "./world-vocab";
@@ -104,8 +108,13 @@ const sceneSpecShape = z.object({
   ground: z.enum(GROUND_IDS),
   /** The ground's: food or a place */
   kind: z.enum(WORLD_KINDS),
-  /** The ground's: where it stands (never the sky) */
+  /** Where it stands (never the sky): its surroundings' setting */
   setting: z.enum(WORLD_SETTINGS),
+  /**
+   * What stands round the code; left out, the ground's own (the live
+   * scene's). Specs stored before surroundings could be chosen have none
+   */
+  surround: z.enum(SURROUND_IDS).optional(),
   /** Dark rectangles' parts, each with a weight */
   dark: z.array(weighted).min(1).max(SPEC_LIMITS.parts),
   /** Light rectangles' parts, each with a weight */
@@ -132,11 +141,19 @@ export const sceneSpecSchema = sceneSpecShape.superRefine((spec, ctx) => {
       message: `the ${spec.ground} is ${ground.kind}`,
     });
   }
-  if (spec.setting !== ground.setting) {
+  const surround = spec.surround ?? ground.surround;
+  if (!surroundFits(surround, spec.ground)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["surround"],
+      message: `the ${spec.ground} doesn't stand in the ${surround}`,
+    });
+  }
+  if (spec.setting !== SURROUNDS[surround].setting) {
     ctx.addIssue({
       code: "custom",
       path: ["setting"],
-      message: `the ${spec.ground} stands in a ${ground.setting} setting`,
+      message: `the ${surround} is a ${SURROUNDS[surround].setting} setting`,
     });
   }
   for (const side of ["dark", "light"] as const) {
@@ -181,16 +198,16 @@ export const sceneSpecSchema = sceneSpecShape.superRefine((spec, ctx) => {
       message: `the ${spec.ground} always carries its ${ground.needs}`,
     });
   }
-  if (spec.festive && !ground.festive) {
+  if (spec.festive && !(ground.festive && SURROUNDS[surround].festive)) {
     ctx.addIssue({
       code: "custom",
       path: ["festive"],
-      message: `the ${spec.ground} isn't dressed for festivals`,
+      message: `the ${spec.ground} in the ${surround} isn't dressed for festivals`,
     });
   }
   const looks = new Set<string>();
   for (const [index, palette] of spec.palettes.entries()) {
-    if (!(ground.looks as readonly string[]).includes(palette.look)) {
+    if (!looksOf(spec.ground).includes(palette.look)) {
       ctx.addIssue({
         code: "custom",
         path: ["palettes", index, "look"],
@@ -226,6 +243,7 @@ export const sceneSpecModelSchema = z.object({
   light: z.array(
     z.object({ part: z.enum(LIGHT_PART_IDS), weight: z.number() }),
   ),
+  surround: z.enum(SURROUND_IDS),
   eye: z.enum(EYE_IDS),
   centre: z.enum(CENTRE_IDS).nullable(),
   festive: z.boolean(),

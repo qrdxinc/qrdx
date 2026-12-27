@@ -29,7 +29,14 @@ import type { SceneDefinition } from "../scenes/types";
 import * as V from "../scenes/village";
 import { valley } from "../scenes/village-valley";
 import { haveliCourt } from "./haveli-court";
-import { type CentreId, type EyeId, type GroundId, PARTS } from "./world-vocab";
+import { gulal, tomatoBasilEye, tomatoSlices } from "./world-own";
+import {
+  type CentreId,
+  type EyeId,
+  type GroundId,
+  PARTS,
+  type SurroundId,
+} from "./world-vocab";
 
 // What draws Generate's vocabulary (./world-vocab.ts): every id to the live
 // scene's own code. The grounds are the live scenes' islands exactly as
@@ -47,8 +54,18 @@ type Four<T> = readonly [T, T, T, T];
 export interface GroundDraw {
   theme: IslandTheme;
   hooks: Hooks;
-  /** What stands round the code; `festive` dresses a town for a festival */
+  /**
+   * What stands round the code in the live scene, exactly as it draws it
+   * (with the ground's own surroundings); `festive` dresses a town for a
+   * festival
+   */
   props: (k: Kit, festive: boolean) => void;
+  /**
+   * The ground's own body round the code, for other surroundings: a food's
+   * edge and sides (a pizza's crust, a cake's sides); a place's edge is its
+   * apron, so it has none
+   */
+  body?: (k: Kit) => void;
   /** The live scene's own angled view, where it has one */
   view?: NonNullable<SceneDefinition["island"]>["view"];
   /** The live scene's most-used dark part at each size: the fallback, and the ladder's plain dark */
@@ -233,6 +250,7 @@ const PART_DRAWS: Record<string, Part> = {
   pepperoni: P.pepperoni,
   "black-olives": P.olives,
   "basil-leaves": P.basil,
+  "tomato-slices": tomatoSlices,
   sausage: P.sausage,
   "green-peppers": P.peppers,
   "red-onion": P.redOnion,
@@ -277,6 +295,7 @@ const PART_DRAWS: Record<string, Part> = {
   "lantern-posts": D.lanternPost,
   "town-houses": darkHouse,
   "brass-bowls": D.urli,
+  "colour-powders": gulal,
   rangoli: D.rangoli,
   "pale-lamps": D.paleDiyas,
   sweets: D.sweets,
@@ -370,6 +389,7 @@ export function unmatchedParts(): string[] {
 
 export const EYE_DRAWS: Record<EyeId, (k: Kit, eye: EyeSlot) => void> = {
   "pepperoni-heap": P.eyeFood,
+  "tomato-basil": tomatoBasilEye,
   "berry-heap": C.eyeFood,
   "tea-tray": T.eyeTray,
   "haveli-court": haveliCourt,
@@ -390,17 +410,55 @@ export const CENTRE_DRAWS: Record<
   rocket: R.launchPad,
 };
 
+// ---------------------------------------------------------------- surroundings
+
+/** What a surroundings' drawing is told about the ground it stands round. */
+export interface SurroundOn {
+  /** Dresses a town for a festival */
+  festive: boolean;
+  /** The ground's theme: its rim and its hill */
+  theme: IslandTheme;
+}
+
+/**
+ * Every surroundings id's drawing (world-vocab.ts SURROUNDS), with the kit
+ * as its home ground's pieces see it (guestKit): the live scenes' own.
+ */
+export const SURROUND_DRAWS: Record<
+  SurroundId,
+  (k: Kit, on: SurroundOn) => void
+> = {
+  kitchen: () => undefined,
+  "party-room": () => undefined,
+  "tea-stall": () => undefined,
+  "old-town": (k, on) => {
+    townSetting(k, {
+      rim: on.theme.rim,
+      windows: [0.6, 1.4, 2.2],
+      lights: [0.9, 1.4, 2.2],
+      festival: on.festive,
+    });
+    if (on.festive) D.fireworks(k);
+  },
+  "walled-country": (k, on) => flowersGarden.props(k, on.theme),
+  valley: (k, on) => valley.props(k, on.theme),
+  "open-sea": (k) => sea.props(k),
+  "city-blocks": (k, on) => bengaluruCity(k, { rim: on.theme.rim }),
+  "launch-coast": (k, on) => rocketSite(k, { rim: on.theme.rim }),
+};
+
 // ---------------------------------------------------------------- borrowed parts
 
-const guests = new WeakMap<Kit, Map<GroundId, Kit>>();
+const guests = new WeakMap<Kit, Map<string, Kit>>();
 
 /**
  * The kit as a piece from `home` sees it on another ground: the same kit,
  * every paint key prefixed `home:` (its own colours, which the generated
- * palettes carry). One per kit and ground, so a piece that keeps something
+ * palettes carry). `home` is a ground, or a room of Generate's own with
+ * keys of its own (world-food.ts ROOM_KEYS). One per kit and ground, so a piece that keeps something
  * per kit finds it again.
  */
-export function guestKit(k: Kit, home: GroundId): Kit {
+export function guestKit(k: Kit, home: string): Kit {
   let byHome = guests.get(k);
   if (!byHome) {
     byHome = new Map();

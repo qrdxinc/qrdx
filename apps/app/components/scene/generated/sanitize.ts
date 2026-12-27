@@ -18,8 +18,14 @@ import {
   GROUND_IDS,
   GROUNDS,
   type GroundId,
+  LOOK_SWATCHES,
+  looksOf,
   partFits,
   partVocab,
+  SURROUND_IDS,
+  SURROUNDS,
+  type SurroundId,
+  surroundFits,
 } from "./world-vocab";
 
 // The model's answer made into a strict scene spec (./spec.ts), the way the
@@ -83,8 +89,12 @@ const lookName = (look: string) => look.charAt(0).toUpperCase() + look.slice(1);
 
 /** A ground's palettes, looks of its own, each with the live scene's swatch. */
 function sanitizePalettes(raw: unknown, ground: GroundId): SpecPalette[] {
-  const { looks, scene } = GROUNDS[ground];
-  const swatches = SWATCHES[scene as keyof typeof SWATCHES];
+  const { scene } = GROUNDS[ground];
+  const looks = looksOf(ground);
+  const swatches: Record<string, readonly string[]> | undefined = {
+    ...SWATCHES[scene as keyof typeof SWATCHES],
+    ...LOOK_SWATCHES[ground],
+  };
   const seen = new Set<string>();
   const out: SpecPalette[] = [];
   for (const item of list(raw)) {
@@ -163,6 +173,12 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
     };
   }
   const ground = GROUNDS[groundId];
+  // Surroundings that don't stand round this ground become its own
+  const surroundRaw = known(raw.surround, SURROUND_IDS);
+  const surround: SurroundId =
+    surroundRaw && surroundFits(surroundRaw, groundId)
+      ? surroundRaw
+      : ground.surround;
   const dark = sanitizeParts(raw.dark, groundId, "dark");
   const light = sanitizeParts(raw.light, groundId, "light");
   const centreRaw = known(raw.centre, CENTRE_IDS);
@@ -186,12 +202,16 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
     line: fitText(raw.line, SPEC_LIMITS.lineMax),
     ground: groundId,
     kind: ground.kind,
-    setting: ground.setting,
+    setting: SURROUNDS[surround].setting,
+    surround,
     dark,
     light,
     eye,
     centre,
-    festive: raw.festive === true && ground.festive,
+    festive:
+      raw.festive === true &&
+      ground.festive &&
+      SURROUNDS[surround].festive === true,
     palettes: sanitizePalettes(raw.palettes, groundId),
     safety: 0,
   };
