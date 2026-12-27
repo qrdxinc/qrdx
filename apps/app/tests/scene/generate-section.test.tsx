@@ -4,6 +4,7 @@
 // GET /api/scenes/allowance and POST /api/scenes/generate through the
 // page's own controller (use-generate.ts), and the page's local check
 // (local-check.ts) with stand-in tools. No network, no AI, no WebGL.
+import type { Locale } from "@repo/i18n/config";
 import { NextIntlClientProvider } from "next-intl";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -20,8 +21,8 @@ import en from "@/messages/en.json";
 const sounds = vi.hoisted(() => [] as string[]);
 
 // Generate as built, with its release switch on (packages/availability/
-// releases.ts SCENE_GENERATE_RELEASED; off in this release, which
-// tests/scenes/generate-off.test.ts holds)
+// releases.ts SCENE_GENERATE_RELEASED, on since its release), forced so these
+// tests hold either way; tests/scenes/generate-off.test.ts holds it off
 vi.mock("@repo/availability/releases", () => ({
   SCENE_GENERATE_RELEASED: true,
 }));
@@ -42,9 +43,13 @@ const { GenerateSection } = await import(
 const { PROMPT_STORAGE_KEY, generateErrorFor, useGenerate } = await import(
   "@/components/scene/generate/use-generate"
 );
-const { checkSceneLocally, LOCAL_SCORE_BAR } = await import(
+const { checkSceneLocally, localScanBar } = await import(
   "@/components/scene/generate/local-check"
 );
+const { LONG_LINK, SCAN_BARS, SHORT_LINK } = await import(
+  "@/components/scene/generated/scan-bars"
+);
+const { getSceneMatrix } = await import("@/components/scene/matrix");
 const { useAuthStore } = await import("@/store/auth-store");
 
 (
@@ -143,11 +148,11 @@ const flush = async () => {
   }
 };
 
-async function show(next: SceneAllowanceResponse) {
+async function show(next: SceneAllowanceResponse, locale: Locale = "en") {
   server.allowance = next;
   act(() => {
     root.render(
-      <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+      <NextIntlClientProvider locale={locale} messages={en} timeZone="UTC">
         <Harness />
       </NextIntlClientProvider>,
     );
@@ -267,6 +272,9 @@ describe("the Generate section's states", () => {
     const sample = preview.querySelector("textarea") as HTMLTextAreaElement;
     expect(sample.disabled).toBe(true);
     expect(sample.value).toBe(en.qrScenes.generate.examples.a);
+    // No Generate button in the picture: faded behind the copy, its blue
+    // showed through next to the gate's own button
+    expect(preview.querySelector("button[type=submit]")).toBeNull();
     expect(container.querySelector("[data-figure='Prompt']")).not.toBeNull();
   });
 
@@ -289,7 +297,7 @@ describe("the Generate section's states", () => {
     useAuthStore.setState({ openAuthDialog: real });
   });
 
-  it("Free: the faded gate, no trial line", async () => {
+  it("Free, and a Pro preview (no payment coming, so the same answer): the faded gate, no trial line", async () => {
     await show(
       answer({
         allowance: allowance({ plan: "free", limit: 0, used: 0, remaining: 0 }),
@@ -303,7 +311,7 @@ describe("the Generate section's states", () => {
     expect(text()).not.toContain("Sign in");
   });
 
-  it("a trial or a Pro preview: the gate says it starts with the first payment", async () => {
+  it("a trial: the gate says it starts with the first payment", async () => {
     await show(
       answer({
         allowance: allowance({
@@ -391,7 +399,10 @@ describe("a try", () => {
       return pending.promise;
     });
     await submit();
-    expect(server.posts[0]?.body).toEqual({ prompt: "A lantern on a pier" });
+    expect(server.posts[0]?.body).toEqual({
+      locale: "en",
+      prompt: "A lantern on a pier",
+    });
     expect(state()).toBe("generating");
     expect(box()?.readOnly).toBe(true);
     expect(text()).toContain("Building your scene…");
@@ -404,6 +415,17 @@ describe("a try", () => {
     expect(box()?.value).toBe("A lantern on a pier");
     expect(server.allowanceAsks).toBeGreaterThan(asked);
     expect(sounds).not.toContain("error");
+  });
+
+  it("sends the page's language, so the scene's labels are written in it", async () => {
+    await show(answer(), "fr");
+    await type("A lantern on a pier");
+    server.generate.push(async () => json({ code: "SCENE_NOT_DRAWABLE" }, 422));
+    await submit();
+    expect(server.posts[0]?.body).toEqual({
+      locale: "fr",
+      prompt: "A lantern on a pier",
+    });
   });
 
   it.each([
@@ -510,43 +532,101 @@ describe("generateErrorFor", () => {
 });
 
 describe("the page's local check", () => {
-  const tools = (scoreAt: (safety: number, colour: string) => number) => {
+  // Modules across each link's code: the short reference link's size, and
+  // the person's link a bigger code (the long bar) unless a test says so
+  const SHORT_MODULES = 29;
+  const tools = (
+    scoreAt: (safety: number, colour: string, light: string) => number,
+    modulesOf: (link: string) => number = (link) =>
+      link === SHORT_LINK ? SHORT_MODULES : 41,
+  ) => {
     const built: number[] = [];
-    // The stub's "pixels" are only the palette and the level's key
-    const stub = (pixels: unknown) => pixels as { colour: string; key: string };
+    const lights: string[] = [];
+    // The stub's "pixels" are only the palette, the light and the level's key
+    const stub = (pixels: unknown) =>
+      pixels as { colour: string; key: string; light: string };
     const t: LocalCheckTools = {
       build: (_id, _spec, safety) => {
         built.push(safety);
         return { id: "gen:x", key: `s${safety}` } as never;
       },
-      pixels: (definition, _link, colour) =>
-        ({ colour, key: definition.key }) as never,
+      modules: modulesOf,
+      pixels: (definition, _link, colour, light) => {
+        lights.push(light);
+        return { colour, key: definition.key, light } as never;
+      },
       score: async (pixels) =>
-        scoreAt(Number(stub(pixels).key.slice(1)), stub(pixels).colour),
+        scoreAt(
+          Number(stub(pixels).key.slice(1)),
+          stub(pixels).colour,
+          stub(pixels).light,
+        ),
     };
-    return { built, tools: t };
+    return { built, lights, tools: t };
   };
   const base = {
     colour: "p0",
     from: 0 as const,
     id: "Gen0Scene001",
-    link: "https://example.com/menu",
+    light: "day" as const,
+    link: "https://example.com/menu?table=12",
     spec: SPEC,
   };
 
+  it("holds the person's link to the server's own bars", () => {
+    expect(SCAN_BARS).toEqual({ short: 92, long: 65 });
+    expect(localScanBar(SHORT_MODULES, SHORT_MODULES)).toBe(SCAN_BARS.short);
+    expect(localScanBar(SHORT_MODULES - 4, SHORT_MODULES)).toBe(
+      SCAN_BARS.short,
+    );
+    expect(localScanBar(SHORT_MODULES + 4, SHORT_MODULES)).toBe(SCAN_BARS.long);
+    // The real codes: the long reference link is the bigger code
+    const short = getSceneMatrix(SHORT_LINK).size;
+    expect(localScanBar(short, short)).toBe(SCAN_BARS.short);
+    expect(localScanBar(getSceneMatrix(LONG_LINK).size, short)).toBe(
+      SCAN_BARS.long,
+    );
+  });
+
   it("keeps the server's level when the person's link scores the bar", async () => {
-    const { built, tools: t } = tools(() => LOCAL_SCORE_BAR);
+    const { built, tools: t } = tools(() => SCAN_BARS.long);
     expect(await checkSceneLocally(base, t)).toEqual({
+      bar: SCAN_BARS.long,
       passed: true,
       safety: 0,
-      score: LOCAL_SCORE_BAR,
+      score: SCAN_BARS.long,
     });
     expect(built).toEqual([0]);
+  });
+
+  it("passes a long link the server would keep (no 75 line of its own)", async () => {
+    const { built, tools: t } = tools((safety) => (safety === 0 ? 70 : 100));
+    expect(await checkSceneLocally(base, t)).toMatchObject({
+      passed: true,
+      safety: 0,
+      score: 70,
+    });
+    expect(built).toEqual([0]);
+  });
+
+  it("holds a link as small as the short one to the short bar", async () => {
+    const { built, tools: t } = tools(
+      (safety) => (safety === 0 ? SCAN_BARS.short - 1 : SCAN_BARS.short),
+      () => SHORT_MODULES,
+    );
+    expect(await checkSceneLocally(base, t)).toEqual({
+      bar: SCAN_BARS.short,
+      passed: true,
+      safety: 1,
+      score: SCAN_BARS.short,
+    });
+    expect(built).toEqual([0, 1]);
   });
 
   it("raises s by one while the score is low, from the server's level", async () => {
     const { built, tools: t } = tools((safety) => (safety < 2 ? 60 : 90));
     expect(await checkSceneLocally({ ...base, from: 1 }, t)).toEqual({
+      bar: SCAN_BARS.long,
       passed: true,
       safety: 2,
       score: 90,
@@ -557,6 +637,7 @@ describe("the page's local check", () => {
   it("stops at level 3 and says it didn't pass", async () => {
     const { built, tools: t } = tools(() => 30);
     expect(await checkSceneLocally(base, t)).toEqual({
+      bar: SCAN_BARS.long,
       passed: false,
       safety: 3,
       score: 30,
@@ -569,6 +650,22 @@ describe("the page's local check", () => {
     expect((await checkSceneLocally({ ...base, colour: "p2" }, t)).safety).toBe(
       0,
     );
+  });
+
+  it("scores the light on the stage", async () => {
+    const { lights, tools: t } = tools((_, __, light) =>
+      light === "night" ? 100 : 0,
+    );
+    expect(
+      await checkSceneLocally({ ...base, light: "night" }, t),
+    ).toMatchObject({ passed: true, safety: 0 });
+    expect(lights).toEqual(["night"]);
+    const day = tools((_, __, light) => (light === "night" ? 100 : 0));
+    expect(await checkSceneLocally(base, day.tools)).toMatchObject({
+      passed: false,
+      safety: 3,
+    });
+    expect(day.lights).toEqual(["day", "day", "day", "day"]);
   });
 
   it("stops on its signal", async () => {

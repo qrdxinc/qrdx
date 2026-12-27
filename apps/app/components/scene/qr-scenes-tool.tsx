@@ -201,9 +201,9 @@ const sameChoice = (a: SceneChoice, b: SceneChoice) =>
   a.sky === b.sky &&
   a.backdrop === b.backdrop;
 
-/** A generated scene, a link and a palette: what the page's local check scores. */
-const checkKey = (gen: string, link: string, colour: string) =>
-  `${gen}\u0000${link}\u0000${colour}`;
+/** A generated scene, a link, a palette and a light: what the page's local check scores. */
+const checkKey = (gen: string, link: string, colour: string, light: string) =>
+  `${gen}\u0000${link}\u0000${colour}\u0000${light}`;
 
 const sameRect = (a: FrameRect | null, b: FrameRect) =>
   a !== null &&
@@ -302,6 +302,8 @@ export function QrScenesTool({ heading }: { heading: string }) {
    * page's local check settled. Another one is checked before it's trusted.
    */
   const settled = useRef<string | null>(null);
+  /** A generated scene whose link names no light: it opens in its spec's */
+  const lightFromSpec = useRef<string | null>(null);
 
   useEffect(() => {
     setWebgl(hasWebGL() ? "yes" : "no");
@@ -316,11 +318,14 @@ export function QrScenesTool({ heading }: { heading: string }) {
       const shared = decodeSceneHash(window.location.hash);
       const params = new URLSearchParams(window.location.search);
       const hasQuery = params.has("scene") || Boolean(fromQuery.gen);
+      lightFromSpec.current =
+        fromQuery.gen && !params.has("light") ? fromQuery.gen : null;
       if (fromQuery.gen) {
         settled.current = checkKey(
           fromQuery.gen,
           shared.link ?? CANONICAL_ORIGIN,
           fromQuery.colour,
+          fromQuery.light,
         );
       }
       setChoice(
@@ -486,21 +491,26 @@ export function QrScenesTool({ heading }: { heading: string }) {
    */
   const showGenerated = useCallback(
     async (scene: { id: string; spec: SceneSpec }, signal?: AbortSignal) => {
-      const { drawnLink: forLink } = latest.current;
+      const { choice: before, drawnLink: forLink } = latest.current;
+      // Checked in the light it will be drawn in: its spec's opening
+      // light, else the stage's
+      const forLight = scene.spec.lighting ?? before.light;
       const { safety } = await checkSceneLocally({
         colour: "p0",
         from: toSafetyLevel(scene.spec.safety),
         id: scene.id,
+        light: forLight,
         link: forLink,
         signal,
         spec: scene.spec,
       });
-      settled.current = checkKey(scene.id, forLink, "p0");
+      settled.current = checkKey(scene.id, forLink, "p0", forLight);
       const now = latest.current;
       now.commit(
         generatedChoice(scene.id, {
           backdrop: now.choice.backdrop,
           colour: "p0",
+          light: forLight,
           safety,
         }),
       );
@@ -550,19 +560,34 @@ export function QrScenesTool({ heading }: { heading: string }) {
     );
   }, [choice.gen, generated?.status, g]);
 
-  // A generated scene on another link or palette than the one checked:
-  // the local check again (no AI), from the server's safety level up
+  // A link that names no light opens the generated scene in its spec's
+  // (left out, day: as the link reads)
+  useEffect(() => {
+    const gen = lightFromSpec.current;
+    if (!(gen && genScene && choice.gen === gen)) return;
+    lightFromSpec.current = null;
+    const light = genScene.spec.lighting;
+    if (!light) return;
+    setChoice((current) =>
+      current.gen === gen ? { ...current, light } : current,
+    );
+  }, [choice.gen, genScene]);
+
+  // A generated scene on another link, palette or light than the one
+  // checked: the local check again (no AI), from the server's safety level up
   useEffect(() => {
     const gen = choice.gen;
     if (!(gen && genScene)) return;
     const colour = choice.colour;
-    const key = checkKey(gen, drawnLink, colour);
+    const light = choice.light;
+    const key = checkKey(gen, drawnLink, colour, light);
     if (settled.current === key) return;
     const controller = new AbortController();
     checkSceneLocally({
       colour,
       from: toSafetyLevel(genScene.spec.safety),
       id: gen,
+      light,
       link: drawnLink,
       signal: controller.signal,
       spec: genScene.spec,
@@ -570,7 +595,9 @@ export function QrScenesTool({ heading }: { heading: string }) {
       ({ safety }) => {
         settled.current = key;
         setChoice((current) =>
-          current.gen === gen && current.colour === colour
+          current.gen === gen &&
+          current.colour === colour &&
+          current.light === light
             ? { ...current, safety }
             : current,
         );
@@ -582,7 +609,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
       },
     );
     return () => controller.abort();
-  }, [choice.gen, choice.colour, drawnLink, genScene]);
+  }, [choice.gen, choice.colour, choice.light, drawnLink, genScene]);
 
   const shareUrl = () =>
     `${window.location.origin}${window.location.pathname}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}`;
@@ -626,11 +653,10 @@ export function QrScenesTool({ heading }: { heading: string }) {
     }
   }, [drawnLink]);
   const { colours, frames } = HERO_CHOICES[choice.scene];
-  // A generated scene is calm: its palettes and a backdrop, no light, frame or sky
+  // A generated scene offers its palettes, the light and a backdrop (no frame
+  // or sky); the server's scan check held every light before it was kept
   const plain =
-    Boolean(choice.gen) ||
-    isPlainHero(choice.scene) ||
-    hasOwnWeather(choice.scene);
+    !choice.gen && (isPlainHero(choice.scene) || hasOwnWeather(choice.scene));
   const genPalettes = genScene?.spec.palettes ?? [];
   // A sky island offers the light, and draws its own sky
   const island = !choice.gen && isIslandHero(choice.scene);
@@ -935,7 +961,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
               )}
             </section>
           )}
-          {plain || island ? null : (
+          {plain || island || choice.gen ? null : (
             <section className="px-4 py-4">
               <GroupLabel id={ids.sky}>{e("sky")}</GroupLabel>
               {segment<SkyId>(

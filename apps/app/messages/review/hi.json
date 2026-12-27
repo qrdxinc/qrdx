@@ -7160,19 +7160,19 @@
     "status": "machine"
   },
   "qrScenes.generate.placeholder": {
-    "source": "76dc026fc408",
+    "source": "ca86152cbad1",
     "status": "machine"
   },
   "qrScenes.generate.examples.a": {
-    "source": "a436ef3821f9",
+    "source": "08731f410277",
     "status": "machine"
   },
   "qrScenes.generate.examples.b": {
-    "source": "6d3b5ea62143",
+    "source": "27f32e7eda8d",
     "status": "machine"
   },
   "qrScenes.generate.examples.c": {
-    "source": "dd7a9e1220fb",
+    "source": "51a81d5ff76d",
     "status": "machine"
   },
   "qrScenes.generate.submit": {
@@ -7244,7 +7244,7 @@
     "status": "machine"
   },
   "qrScenes.generate.errors.cantDraw": {
-    "source": "ff9dfde66650",
+    "source": "c3c0231bc1ba",
     "status": "machine"
   },
   "qrScenes.generate.errors.notScannable": {

@@ -17,21 +17,23 @@ vi.mock(
 type Plan = "free" | "pro" | "business";
 const plans = vi.hoisted(() => ({
   paid: new Map<string, Plan>(),
-  /** What a trial or a Pro preview gives (getPlanForScope) */
-  any: new Map<string, Plan>(),
+  /** What a running trial gives (getTrialPlanForScope); a Pro preview gives nothing here */
+  trial: new Map<string, Plan>(),
 }));
 vi.mock("@/lib/plans", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/plans")>()),
-  getPlanForScope: async (scope: { organizationId: string }) =>
-    plans.any.get(scope.organizationId) ??
-    plans.paid.get(scope.organizationId) ??
-    "free",
+  getTrialPlanForScope: async (scope: { organizationId: string }) =>
+    plans.trial.get(scope.organizationId) ?? "free",
   getPaidPlanForScope: async (scope: { organizationId: string }) =>
     plans.paid.get(scope.organizationId) ?? "free",
 }));
 
 const { fakeDb } = await import("../support/fake-db");
-const { useSceneTable } = await import("./fixtures");
+const { SCENE_SPEC_VERSION } = await import(
+  "@/components/scene/generated/spec"
+);
+const { SCENE_KIT } = await import("@/lib/scenes/config");
+const { sceneDefaults, useSceneTable } = await import("./fixtures");
 const {
   attemptCapReached,
   getSceneAllowance,
@@ -73,7 +75,7 @@ beforeEach(() => {
   vi.setSystemTime(NOW);
   fakeDb.resetAll();
   plans.paid.clear();
-  plans.any.clear();
+  plans.trial.clear();
   seq = 0;
   useSceneTable();
 });
@@ -102,9 +104,10 @@ describe("getSceneAllowance", () => {
     });
   });
 
-  it("gives Free, a Pro trial and a Pro preview nothing, and says which plan the trial would give", async () => {
-    plans.any.set("ws-trial", "pro");
-    plans.any.set("ws-preview", "pro");
+  it("gives Free, a Pro trial and a Pro preview nothing, and says which plan only a trial would give", async () => {
+    // A trial has a payment coming; a Pro preview has none (lib/plans.ts
+    // getTrialPlanForScope counts it as Free)
+    plans.trial.set("ws-trial", "pro");
     for (const workspace of ["ws-free", "ws-trial", "ws-preview"]) {
       expect(await getSceneAllowance(scope("u1", workspace))).toMatchObject({
         plan: "free",
@@ -114,7 +117,9 @@ describe("getSceneAllowance", () => {
     }
     expect(await unpaidPlan(scope("u1", "ws-free"))).toBeNull();
     expect(await unpaidPlan(scope("u1", "ws-trial"))).toBe("pro");
+    expect(await unpaidPlan(scope("u1", "ws-preview"))).toBeNull();
     plans.paid.set("ws-paid", "pro");
+    plans.trial.set("ws-paid", "pro");
     expect(await unpaidPlan(scope("u1", "ws-paid"))).toBeNull();
   });
 
@@ -207,7 +212,7 @@ describe("reserveScene", () => {
     const fresh = rows().filter((row) => row.prompt === "a fir");
     expect(fresh.filter((row) => row.status === "pending")).toHaveLength(1);
     // Every try names the kit that draws it
-    expect(fresh.every((row) => row.kit === "organic")).toBe(true);
+    expect(fresh.every((row) => row.kit === "sekai")).toBe(true);
     expect(
       fresh.filter(
         (row) => row.status === "failed" && row.failure === "allowance",
@@ -219,8 +224,13 @@ describe("reserveScene", () => {
     });
   });
 
-  it("writes a pending row with a 12-character public id and the plan", async () => {
+  it("writes a pending row with a 12-character public id, the plan, the spec version and the kit", async () => {
     plans.paid.set("ws-a", "business");
+    // No column defaults for the two: the insert must write them itself
+    useSceneTable(() => {
+      const { specVersion: _version, kit: _kit, ...rest } = sceneDefaults();
+      return rest;
+    });
     const outcome = await reserveScene(scope("u1", "ws-a"), {
       prompt: "a lotus pond",
       plan: "business",
@@ -236,8 +246,12 @@ describe("reserveScene", () => {
         status: "pending",
         prompt: "a lotus pond",
         plan: "business",
+        specVersion: SCENE_SPEC_VERSION,
+        kit: SCENE_KIT,
       }),
     ]);
+    // What they are today: spec v2, drawn by the QR Sekai kit
+    expect([SCENE_SPEC_VERSION, SCENE_KIT]).toEqual([2, "sekai"]);
   });
 
   it("refuses a try past the month's spend cap and marks it paused, not an attempt", async () => {

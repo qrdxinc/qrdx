@@ -10,6 +10,7 @@ import {
   AI_ART_PER_MONTH,
   CUSTOM_DOMAINS,
   READY_ART_ALLOWANCE,
+  SCENE_GENERATE_PER_MONTH,
 } from "@/lib/plan-allowances";
 import { PLAN_LIMITS } from "@/lib/plans";
 import { SHORT_LINK_BASE } from "@/lib/short-links";
@@ -36,6 +37,8 @@ function english(options?: Parameters<typeof buildUpgradeHighlights>[0]) {
           return t("pro.aiArt", { aiArt: line.aiArt });
         case "readyArt":
           return t("pro.readyArt", { readyArt: line.readyArt });
+        case "sceneGenerate":
+          return t("pro.sceneGenerate", { scenes: line.scenes });
         default:
           return t(`pro.${line.key}`);
       }
@@ -54,15 +57,25 @@ const host = new URL(SHORT_LINK_BASE).host;
 
 describe("Pro's list", () => {
   it("leads with what a printed code gets, in the set order", () => {
-    expect(english().pro).toEqual([
+    expect(english({ sceneGenerate: true }).pro).toEqual([
       `Your own domain on the short link (${CUSTOM_DOMAINS.pro} custom domains)`,
       `A back-half you choose instead of a random one [${host}/q/spring-menu]`,
       "An email at each scan milestone, plus a weekly summary",
       "Passwords, start and end dates, and scan limits",
       `${AI_ART_PER_MONTH.pro} AI art images a month`,
       `${READY_ART_ALLOWANCE.pro.count} ready-made designs a month from the AI art gallery`,
+      `${SCENE_GENERATE_PER_MONTH.pro} 3D scenes a month that AI builds from your description`,
       "Unlimited dynamic codes, hosted pages and scan history",
     ]);
+  });
+
+  it("lists Generate's scenes only where the deployment offers it (released, with its AI key)", () => {
+    const on = english({ sceneGenerate: true }).pro;
+    for (const off of [english({ sceneGenerate: false }).pro, english().pro]) {
+      expect(off).not.toContainEqual(expect.stringContaining("3D scene"));
+      // The rest stays as it was.
+      expect(off).toEqual(on.filter((line) => !line.includes("3D scene")));
+    }
   });
 
   it("drops the ready-made designs where the deployment says so", () => {
@@ -79,6 +92,11 @@ describe("Pro's list", () => {
     expect(pro.emailAlerts).toBe(true);
     expect(pro.linkControls).toBe(true);
     expect(pro.aiArtPerMonth).toBe(AI_ART_PER_MONTH.pro);
+    // Generate's allowance isn't in PLAN_LIMITS: lib/scenes/allowance.ts
+    // reads SCENE_GENERATE_PER_MONTH, which Free has none of.
+    expect(SCENE_GENERATE_PER_MONTH.pro).toBeGreaterThan(
+      SCENE_GENERATE_PER_MONTH.free,
+    );
     expect(pro.dynamicCodes).toBe(Number.POSITIVE_INFINITY);
     expect(pro.landingPages).toBe(Number.POSITIVE_INFINITY);
     expect(pro.analyticsRetentionDays).toBe(Number.POSITIVE_INFINITY);
@@ -89,6 +107,7 @@ describe("Pro's list", () => {
       customDomains: false,
       email: false,
       aiArt: false,
+      sceneGenerate: false,
     }).pro;
     expect(lines).toEqual([
       `A back-half you choose instead of a random one [${host}/q/spring-menu]`,

@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Gerar uma cena",
       "label": "Descreva sua cena",
-      "placeholder": "Por exemplo: uma bordo no outono",
+      "placeholder": "Por exemplo: um porto de pesca com um farol",
       "examples": {
-        "a": "Um pinheiro nevado com bolas vermelhas",
-        "b": "Um bolo de aniversário de morango com três andares",
-        "c": "Uma pizza margherita saindo do forno"
+        "a": "Um porto de pesca com um farol",
+        "b": "Um bolo Floresta Negra",
+        "c": "Um parque com jacarandás, um coreto e carrinhos de coco"
       },
       "submit": "Gerar",
       "generating": "Montando sua cena…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "Não conseguimos criar isso. As cenas não podem mostrar figuras religiosas ou locais de culto, bandeiras, logos ou nomes de marcas, textos, pessoas reais, mapas ou caveiras. Nada foi descontado do seu limite.",
-        "cantDraw": "Ainda não conseguimos desenhar isso. Tente uma árvore, um pinheiro, um bolo, uma pizza ou uma torta, um canteiro de flores, cercas vivas ou um campo de abóboras. Nada foi descontado do seu limite.",
+        "cantDraw": "Ainda não conseguimos desenhar isso. Tente uma pizza, um bolo, uma bandeja de chai, uma praça de cidade, um jardim de flores murado, um vilarejo na colina, um promontório à beira-mar, um parque urbano ou o lançamento de um foguete. Nada foi descontado do seu limite.",
         "notScannable": "Esta não ficou boa, então não foi guardada. Nada foi descontado do seu limite. Tente de novo ou descreva de outro jeito.",
         "failed": "Esta não ficou boa, então não foi guardada. Nada foi descontado do seu limite. Tente de novo ou descreva de outro jeito.",
         "timeout": "Demorou demais, então não foi guardada. Nada foi descontado do seu limite. Tente de novo ou descreva de outro jeito.",

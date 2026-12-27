@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Scène genereren",
       "label": "Beschrijf je scène",
-      "placeholder": "Bijvoorbeeld: een esdoorn in de herfst",
+      "placeholder": "Bijvoorbeeld: een vissershaven met een vuurtoren",
       "examples": {
-        "a": "Een besneeuwde spar met rode kerstballen",
-        "b": "Een aardbeienverjaardagstaart met drie lagen",
-        "c": "Een pizza margherita vers uit de oven"
+        "a": "Een vissershaven met een vuurtoren",
+        "b": "Een Zwarte Woudtaart",
+        "c": "Een park met jacarandabomen, een muziekkoepel en kokoskarretjes"
       },
       "submit": "Genereren",
       "generating": "Je scène wordt gebouwd…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "Dit kunnen we niet bouwen. Scènes kunnen geen religieuze figuren of gebedshuizen, vlaggen, logo’s of merknamen, tekst, echte mensen, kaarten of schedels tonen. Er is niets van je tegoed gebruikt.",
-        "cantDraw": "Dit kunnen we nog niet tekenen. Probeer een boom, een spar, een taart, een pizza of een pie, een bloemenperk, heggen of een pompoenveld. Er is niets van je tegoed gebruikt.",
+        "cantDraw": "Dat kunnen we nog niet tekenen. Probeer een pizza, een taart, een dienblad chai, een stadsplein, een ommuurde bloementuin, een bergdorp, een kaap aan zee, een stadspark of een raketlancering. Er is niets van je tegoed gebruikt.",
         "notScannable": "Dit is niet goed gelukt, dus het is niet bewaard. Er is niets van je tegoed gebruikt. Probeer het opnieuw of beschrijf het anders.",
         "failed": "Dit is niet goed gelukt, dus het is niet bewaard. Er is niets van je tegoed gebruikt. Probeer het opnieuw of beschrijf het anders.",
         "timeout": "Het duurde te lang, dus het is niet bewaard. Er is niets van je tegoed gebruikt. Probeer het opnieuw of beschrijf het anders.",

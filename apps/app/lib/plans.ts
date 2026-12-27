@@ -514,6 +514,36 @@ export function getPaidPlanForScope(scope: {
     : getAiPlan(scope.userId);
 }
 
+/**
+ * The plan a user's running trial gives (an entitled subscription still
+ * "trialing", Polar's or Dodo's): what their AI allowances become with its
+ * first payment (liftsAiAllowance). Free without one.
+ */
+const getTrialPlan = cache(async (userId: string): Promise<Plan> => {
+  const subscription = await activeSubscriptionOf(userId);
+  return subscription && !liftsAiAllowance(subscription)
+    ? planForSubscription(subscription)
+    : "free";
+});
+
+/**
+ * getPaidPlanForScope's counterpart for trials: the best plan a running
+ * trial of the scope's payers gives, which AI allowances wait for until its
+ * first payment. A Pro preview isn't a trial (it has no payment coming), so
+ * it counts as Free here.
+ */
+export async function getTrialPlanForScope(scope: {
+  userId: string;
+  organizationId: string | null;
+}): Promise<Plan> {
+  if (!scope.organizationId) return getTrialPlan(scope.userId);
+  return highestPlan(
+    await Promise.all(
+      (await payersOf(scope.organizationId)).map((id) => getTrialPlan(id)),
+    ),
+  );
+}
+
 export interface HostedPageFooter {
   /** Hosted pages show the "Made with QRdx" footer */
   badge: boolean;

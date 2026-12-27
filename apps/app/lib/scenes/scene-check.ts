@@ -9,7 +9,7 @@ import type { GeneratedSceneCheck } from "@/components/scene/generated/check-typ
 // when asked for, so no route that doesn't need it bundles three.js.
 //
 // Were no kit adapter set (components/scene/generated/kit-adapter.ts; the
-// organic one is) there would be no check, so Generate would not be offered
+// QR Sekai one is) there would be no check, so Generate would not be offered
 // (lib/scenes/availability.ts): a scene nobody checked must never be kept.
 
 /** The scan check, or null while this deployment has none. */

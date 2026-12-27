@@ -2502,11 +2502,11 @@
     "generate": {
       "title": "Szene generieren",
       "label": "Beschreibe deine Szene",
-      "placeholder": "Zum Beispiel: ein Ahornbaum im Herbst",
+      "placeholder": "Zum Beispiel: ein Fischerhafen mit Leuchtturm",
       "examples": {
-        "a": "Ein verschneiter Tannenbaum mit roten Weihnachtskugeln",
-        "b": "Eine dreistöckige Erdbeer-Geburtstagstorte",
-        "c": "Eine Pizza Margherita frisch aus dem Ofen"
+        "a": "Ein Fischerhafen mit Leuchtturm",
+        "b": "Eine Schwarzwälder Kirschtorte",
+        "c": "Ein Park mit Jacaranda-Bäumen, einem Musikpavillon und Kokosnusswagen"
       },
       "submit": "Erstellen",
       "generating": "Deine Szene entsteht…",
@@ -2528,7 +2528,7 @@
       },
       "errors": {
         "content": "Das können wir nicht erstellen. Szenen dürfen keine religiösen Figuren oder Gotteshäuser, Flaggen, Logos oder Markennamen, Text, echte Personen, Karten oder Totenköpfe zeigen. Von deinem Kontingent wurde nichts verbraucht.",
-        "cantDraw": "Das können wir noch nicht zeichnen. Probier es mit einem Baum, einer Tanne, einem Kuchen, einer Pizza oder einer Torte, einem Blumenbeet, Hecken oder einem Kürbisfeld. Von deinem Kontingent wurde nichts verbraucht.",
+        "cantDraw": "Das können wir noch nicht zeichnen. Probier es mit einer Pizza, einem Kuchen, einem Tablett Chai, einem Stadtplatz, einem ummauerten Blumengarten, einem Bergdorf, einer Landzunge am Meer, einem Stadtpark oder einem Raketenstart. Von deinem Kontingent wurde nichts verbraucht.",
         "notScannable": "Das Ergebnis war nicht gut genug und wurde deshalb nicht behalten. Von deinem Kontingent wurde nichts verbraucht. Versuch es noch einmal oder beschreibe es anders.",
         "failed": "Das Ergebnis war nicht gut genug und wurde deshalb nicht behalten. Von deinem Kontingent wurde nichts verbraucht. Versuch es noch einmal oder beschreibe es anders.",
         "timeout": "Es hat zu lange gedauert und wurde deshalb nicht behalten. Von deinem Kontingent wurde nichts verbraucht. Versuch es noch einmal oder beschreibe es anders.",
