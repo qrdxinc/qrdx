@@ -12,7 +12,7 @@
  * descriptions meant for one ground that imply different surroundings or
  * looks (a birthday cake and a wedding cake, Holi and a winter market), to
  * see whether the two come back as two scenes; the report compares each
- * pair's ground, surroundings, leading parts and first look.
+ * pair's ground, surroundings, shape, leading parts and first look.
  * The first 12 are a cross-section of every kind (the checkpoint ran
  * those). Each description goes through the app's own path
  * (lib/scenes/generate-model.ts generateSceneSpec: one call, one repair
@@ -649,7 +649,7 @@ async function main(): Promise<void> {
     if (!(sa && sb)) {
       return {
         id,
-        line: `| ${id} | ${a?.outcome ?? "-"} / ${b?.outcome ?? "-"} | | | | | no |`,
+        line: `| ${id} | ${a?.outcome ?? "-"} / ${b?.outcome ?? "-"} | | | | | | no |`,
         differs: false,
       };
     }
@@ -657,22 +657,25 @@ async function main(): Promise<void> {
     const lead = (s: SceneSpec, side: "dark" | "light") =>
       [...s[side]].sort((x, y) => y.weight - x.weight)[0]?.part ?? "";
     const look = (s: SceneSpec) => s.palettes[0]?.look ?? "";
+    const shape = (s: SceneSpec) => s.shape ?? "(own)";
     const ways = [
       surround(sa) !== surround(sb) ? "surroundings" : "",
+      shape(sa) !== shape(sb) ? "shape" : "",
       lead(sa, "dark") !== lead(sb, "dark") ? "dark lead" : "",
       lead(sa, "light") !== lead(sb, "light") ? "light lead" : "",
       look(sa) !== look(sb) ? "look" : "",
       sa.eye !== sb.eye ? "eye" : "",
     ].filter(Boolean);
     const onGround = sa.ground === a?.meant && sb.ground === b?.meant;
-    // Clearly different at card size: other surroundings, or another lead and another look
+    // Clearly different at card size: other surroundings or shape, or another lead and another look
     const differs =
       ways.includes("surroundings") ||
+      ways.includes("shape") ||
       (ways.includes("look") &&
         (ways.includes("dark lead") || ways.includes("light lead")));
     return {
       id,
-      line: `| ${id} | ${sa.ground} / ${sb.ground}${onGround ? "" : " (not the ground meant)"} | ${surround(sa)} / ${surround(sb)} | ${lead(sa, "dark")} / ${lead(sb, "dark")} | ${lead(sa, "light")} / ${lead(sb, "light")} | ${look(sa)} / ${look(sb)} | ${differs ? "yes" : "no"} (${ways.join(", ") || "nothing"}) |`,
+      line: `| ${id} | ${sa.ground} / ${sb.ground}${onGround ? "" : " (not the ground meant)"} | ${surround(sa)} / ${surround(sb)} | ${shape(sa)} / ${shape(sb)} | ${lead(sa, "dark")} / ${lead(sb, "dark")} | ${lead(sa, "light")} / ${lead(sb, "light")} | ${look(sa)} / ${look(sb)} | ${differs ? "yes" : "no"} (${ways.join(", ") || "nothing"}) |`,
       differs,
     };
   });
@@ -722,10 +725,10 @@ async function main(): Promise<void> {
     "",
     ...(pairRows.length > 0
       ? [
-          `- Pairs that came back as two scenes (other surroundings, or another lead and another look): ${pairRows.filter((p) => p.differs).length} of ${pairRows.length}`,
+          `- Pairs that came back as two scenes (other surroundings or shape, or another lead and another look): ${pairRows.filter((p) => p.differs).length} of ${pairRows.length}`,
           "",
-          "| Pair | Grounds | Surroundings | Dark lead | Light lead | First look | Two scenes |",
-          "|---|---|---|---|---|---|---|",
+          "| Pair | Grounds | Surroundings | Shape | Dark lead | Light lead | First look | Two scenes |",
+          "|---|---|---|---|---|---|---|---|",
           ...pairRows.map((p) => p.line),
           "",
         ]
@@ -734,7 +737,7 @@ async function main(): Promise<void> {
     "|---|---|---|---|---|---|---|---|---|---|",
     ...results.map(
       (r) =>
-        `| ${r.n} | ${r.kind} | ${r.prompt} | ${r.outcome}${r.refusal ? ` (${r.refusal})` : ""}${r.error ? ` ${r.error}` : ""} | ${r.spec ? `${r.spec.ground}${r.spec.surround ? ` in ${r.spec.surround}` : ""}${r.spec.centre ? ` + ${r.spec.centre}` : ""}` : ""} | ${r.calls} | ${r.modelMs} | ${r.usd.toFixed(4)} | ${r.levels ? SAFETY_LEVELS.map((l) => (r.levels?.[l]?.passed ? "y" : "n")).join("") : ""} | ${r.checked ? (r.checked.ok ? `level ${r.checked.safety}` : r.checked.reason) : ""} |`,
+        `| ${r.n} | ${r.kind} | ${r.prompt} | ${r.outcome}${r.refusal ? ` (${r.refusal})` : ""}${r.error ? ` ${r.error}` : ""} | ${r.spec ? `${r.spec.shape ? `${r.spec.shape} ` : ""}${r.spec.ground}${r.spec.surround ? ` in ${r.spec.surround}` : ""}${r.spec.centre ? ` + ${r.spec.centre}` : ""}` : ""} | ${r.calls} | ${r.modelMs} | ${r.usd.toFixed(4)} | ${r.levels ? SAFETY_LEVELS.map((l) => (r.levels?.[l]?.passed ? "y" : "n")).join("") : ""} | ${r.checked ? (r.checked.ok ? `level ${r.checked.safety}` : r.checked.reason) : ""} |`,
     ),
     "",
   ];

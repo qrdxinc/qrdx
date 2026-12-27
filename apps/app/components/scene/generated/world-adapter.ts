@@ -17,9 +17,9 @@ import type { SceneSpec } from "./spec";
 import {
   FOOD_BODIES,
   FOOD_ROOMS,
-  type FoodGround,
   isFood,
   ROOM_KEYS,
+  SHAPE_BODIES,
 } from "./world-food";
 import { OWN_KEYS, OWN_LOOKS } from "./world-own";
 import {
@@ -46,9 +46,13 @@ import {
 // its spec (./spec.ts) turned into the island kit's `IslandSpec` on its
 // ground, built by `buildIsland` exactly as the live scenes are. The ground
 // brings the live scene's island, eye surroundings, timing and alignment
-// pieces, quiet zone, rim and what stands round it; the spec chooses which
-// of the vocabulary's parts fill the rectangles and how often, the eye, the
-// landmark in the middle, a town's festival dressing and the palettes.
+// pieces, quiet zone and rim; the spec chooses which of the vocabulary's
+// parts fill the rectangles and how often, the eye, the landmark in the
+// middle, what stands round it (its surroundings: the live scene's own or
+// another's of its kind), a shape of Generate's own (a round cake, a tart),
+// a town's festival dressing and the palettes. Surroundings and shapes are
+// data (world-vocab.ts SURROUNDS, SHAPES) with their drawings
+// (world-parts.ts, world-food.ts): a new one is an entry, not a branch here.
 //
 // The safety ladder (the scan check climbs it when a picture scores under
 // the bar, ./scan-check.ts):
@@ -294,6 +298,13 @@ export function worldScene(
   const festive = !plainest && spec.festive;
   const surroundId = spec.surround ?? ground.surround;
   const surround = SURROUNDS[surroundId];
+  const food = isFood(spec.ground) ? spec.ground : null;
+  // A shape of Generate's own, or the live scene's body
+  const body = food
+    ? spec.shape
+      ? SHAPE_BODIES[spec.shape]
+      : FOOD_BODIES[food]
+    : null;
   const guests = guestsOf(spec, safety, eyeId, surroundId);
 
   // Without a landmark, tall parts give way near the eyes
@@ -319,6 +330,7 @@ export function worldScene(
     ...draw.theme,
     base: "p0",
     palettes: palettesOf(spec, draw, guests, surroundId),
+    ...body?.theme,
     setting: surround.setting,
     ...(backdrops ? { backdrops } : {}),
     ...(centreId === null && EYE_RISE[spec.ground] !== undefined
@@ -342,24 +354,23 @@ export function worldScene(
         eye,
         ...(centreId === null ? {} : { centre: CENTRE_DRAWS[centreId] }),
         ...draw.hooks,
-        props: isFood(spec.ground)
-          ? (k) => {
-              const food = spec.ground as FoodGround;
-              const body = FOOD_BODIES[food];
-              body.body(k, spec);
-              FOOD_ROOMS[surroundId]?.(k, food, body.stand(k));
-            }
-          : surroundId === ground.surround
-            ? (k) => draw.props(k, festive)
-            : (k) => {
-                draw.body?.(k);
-                SURROUND_DRAWS[surroundId](
-                  surround.home === spec.ground
-                    ? k
-                    : guestKit(k, surround.home),
-                  { festive, theme: draw.theme },
-                );
-              },
+        props:
+          food && body
+            ? (k) => {
+                body.body(k, spec);
+                FOOD_ROOMS[surroundId]?.(k, food, body.stand(k));
+              }
+            : surroundId === ground.surround
+              ? (k) => draw.props(k, festive)
+              : (k) => {
+                  draw.body?.(k);
+                  SURROUND_DRAWS[surroundId](
+                    surround.home === spec.ground
+                      ? k
+                      : guestKit(k, surround.home),
+                    { festive, theme: draw.theme },
+                  );
+                },
       }),
     2.2,
     surround.setting,

@@ -1,6 +1,6 @@
 import {
-  eachModule,
   type EyeSlot,
+  eachModule,
   type IslandPalette,
   type Kit,
   MARGIN,
@@ -198,20 +198,20 @@ export const gulal: Part = (k, s) =>
       m.g,
       m.g + 0.05,
       0.42,
-      12,
+      10,
       k.p("bronze"),
       k.p("bronzeSide"),
     );
-    // The heap: tiers narrowing up to a soft peak
+    // The heap: tiers narrowing up to a soft peak (few sides: a square
+    // full of heaps stays under the triangle budget)
     const tiers = [
-      [0.34, 0.08],
-      [0.27, 0.16],
-      [0.19, 0.24],
-      [0.1, 0.3],
+      [0.33, 0.1],
+      [0.23, 0.2],
+      [0.12, 0.29],
     ] as const;
     let y = m.g + 0.05;
     for (const [r, h] of tiers) {
-      k.solid.prism(x, z, y, m.g + 0.05 + h, r, 10, top, side);
+      k.solid.prism(x, z, y, m.g + 0.05 + h, r, 8, top, side);
       y = m.g + 0.05 + h;
     }
   });
@@ -220,6 +220,15 @@ export const gulal: Part = (k, s) =>
 
 /** Keys Generate's own parts paint with, added to their ground's every palette. */
 export const OWN_KEYS: Partial<Record<GroundId, IslandPalette>> = {
+  // A tart's pastry case (world-food.ts SHAPE_BODIES, the pizza's crust ring):
+  // shortcrust baked golden, a little darker where it browned, never charred
+  cake: {
+    crustLip: 0xf4_d8_9a,
+    crustGold: [0xe8_b8_62, 0xec_be_6a],
+    crustBrown: 0xc8_8a_3e,
+    crustFoot: 0xa8_6e_2e,
+    char: 0xb8_7a_36,
+  },
   dish: {
     tomatoSkin: [0x9a_20_14, 0x96_1e_12],
     tomatoFlesh: [0x86_1a_10, 0x8a_1c_12],

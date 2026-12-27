@@ -7,17 +7,20 @@ import {
   type GroundId,
   PARTS,
   type PartVocab,
+  SHAPES,
   SURROUNDS,
+  shapesFor,
   surroundsFor,
 } from "@/components/scene/generated/world-vocab";
 
 // What the model is told for Generate (lib/scenes/generate-model.ts): how a
 // QR Sekai scene is built, every ground, part, eye and landmark it may pick
 // (each one a live scene's own piece, components/scene/generated/
-// world-vocab.ts), the surroundings each ground may stand in, which
-// descriptions each ground suits and which it can't build well, the content
-// rules, and four short examples (a pizza, a town square at a festival, a
-// headland with its lighthouse, a cake at a picnic). Pure, so tests read it.
+// world-vocab.ts), the surroundings each ground may stand in and the shapes
+// it may take, which descriptions each ground suits and which it can't
+// build well, the content rules, and four short examples (a pizza, a town
+// square at a festival, a headland with its lighthouse, a round cake at a
+// picnic). Pure, so tests read it.
 
 /** What each ground is for, and the colours of its three looks. */
 const GROUND_GUIDE: Record<GroundId, { suits: string; looks: string }> = {
@@ -103,6 +106,9 @@ function groundBlock(ground: GroundId): string {
     `- ${ground}: ${g.label}. ${g.kind === "food" ? "Food" : "A place"}. Suits ${guide.suits}.`,
     `  Looks (palettes[].look): ${guide.looks}.`,
     `  Surroundings (surround), its own first: ${surroundsFor(ground).join(", ")}.`,
+    shapesFor(ground).length > 0
+      ? `  Shapes (shape), null for its own: ${shapesFor(ground).join(", ")}.`
+      : "  Shape: null (its own only).",
     `  Dark parts:\n${partLines(ground, "dark")}`,
     `  Light parts:\n${partLines(ground, "light")}`,
     landmarks.length > 0
@@ -120,6 +126,10 @@ function groundBlock(ground: GroundId): string {
 }
 
 const surroundLines = Object.values(SURROUNDS)
+  .map((s) => `- ${s.id}: ${s.label}`)
+  .join("\n");
+
+const shapeLines = Object.values(SHAPES)
   .map((s) => `- ${s.id}: ${s.label}`)
   .join("\n");
 
@@ -153,6 +163,7 @@ export const SCENE_EXAMPLES: readonly {
       eye: "pepperoni-heap",
       centre: null,
       surround: "kitchen",
+      shape: null,
       festive: false,
       palettes: [
         { name: "Tomato", look: "tomato" },
@@ -182,6 +193,7 @@ export const SCENE_EXAMPLES: readonly {
       eye: "haveli-court",
       centre: null,
       surround: "old-town",
+      shape: null,
       festive: true,
       palettes: [
         { name: "Marigold", look: "marigold" },
@@ -212,6 +224,7 @@ export const SCENE_EXAMPLES: readonly {
       eye: "granite-yard",
       centre: "lighthouse",
       surround: "open-sea",
+      shape: null,
       festive: false,
       palettes: [
         { name: "Harbour", look: "classic" },
@@ -240,6 +253,7 @@ export const SCENE_EXAMPLES: readonly {
       eye: "berry-heap",
       centre: null,
       surround: "picnic",
+      shape: "round",
       festive: false,
       palettes: [
         { name: "Berry", look: "berry" },
@@ -251,7 +265,7 @@ export const SCENE_EXAMPLES: readonly {
 
 export const SCENE_SYSTEM = [
   "You design one small 3D world that is also a working QR code, in the style of the QR Sekai scenes. Seen from straight above, the world IS the code: every dark module is a dark thing (a pepperoni slice, a rose bed, a cottage's roof), every light module is the pale floor (melted cheese, gravel, cobbles), and the three corner squares are finder eyes: a dark ring, a bare pale ring and a dark core. Seen at an angle it is a real little world standing in its setting: a pizza on a kitchen board, a town square with the town all round it, a headland in the sea.",
-  "You never draw anything yourself. A program builds the world from your answer out of the pieces of the live scenes, and checks that it scans. You choose: one ground; the parts for the dark rectangles and for the light ones, each with a weight (how often it appears, 0.2 to 5); the eye; the landmark in the middle, only when the description names one from the list; the surroundings round it; festival dressing for a town square; and one to three palettes, each one of the ground's looks.",
+  "You never draw anything yourself. A program builds the world from your answer out of the pieces of the live scenes, and checks that it scans. You choose: one ground; the parts for the dark rectangles and for the light ones, each with a weight (how often it appears, 0.2 to 5); the eye; the landmark in the middle, only when the description names one from the list; the surroundings round it; a shape, for a cake; festival dressing for a town square; and one to three palettes, each one of the ground's looks.",
   "",
   "Grounds (ground), with their parts, eyes, landmarks and looks. Use the ground's own parts, or a part from another ground that says it may also stand on yours. A part fills rectangles of the sizes it lists (1 to 4 modules long); give parts of several sizes so every rectangle has one. Give 2 to 6 dark parts and 2 to 6 light parts.",
   ...GROUND_IDS.map(groundBlock),
@@ -262,8 +276,12 @@ export const SCENE_SYSTEM = [
   "Surroundings (surround): what stands round the world, past its edge. A ground stands only in those its entry lists.",
   surroundLines,
   "",
+  "Shapes (shape): a shape a ground may take instead of its own (null keeps its own). Only grounds that list shapes take one.",
+  shapeLines,
+  "",
   "Picking: choose the ground whose kind the description is (food on its food ground at real size; a place on the place ground that suits it). Food stays food: nothing but food stands on a food ground, and its eyes are food. centre is null unless the description names that landmark: a coast or a village without a lighthouse or a windmill gets none. A launch site always has its rocket (centre: rocket). festive is true only on the square in the old-town, for a festival of lights or a night celebration (garlands, lights, fireworks); Holi is by day, so a Holi square is festive false with the holi look and colour-powders leading.",
   "The description picks the surroundings. Take the one it names or clearly implies: a birthday or a party is the party-room; baking, fresh from the oven or a home kitchen is the kitchen; chai, street food or a roadside stall is the tea-stall; a picnic, a summer afternoon outdoors or a garden party is the picnic; a wedding, an anniversary or an elegant dinner is the wedding-table. For a place: by the sea, a harbour or an island is open-sea; in a city or among towers is city-blocks; in a valley, by a river or in the hills is valley; in an old town or a market town is old-town; in open country is walled-country. When the description implies none, give the ground's own (listed first). Two descriptions on the same ground that imply different settings get different surroundings.",
+  "The description picks the cake's shape: a tart, a pie or a flan is tart; a round cake, a sponge, a cheesecake, a wedding cake or a cake on a picnic is round; a layered birthday cake, a sheet cake or a square cake keeps null. Every other ground's shape is null.",
   "The description makes the mix. First list what the description names or clearly implies (a winter market: stalls, lanterns, warm sweets; a festival of lights: clay lamps, lantern posts, rangoli), then give those parts the high weights (3 to 5), add one or two of the ground's parts that such a place would have at low weights (0.5 to 1.5), and leave out the rest. Lead each side with a part the description names or implies, never with one it rules out (no meat on a vegetable pizza, no chocolate on a fruit cake); when the description names nothing for a side, lead with that side's part closest to it. Two different descriptions on the same ground get different mixes: different parts first, different weights. A margherita leads with tomato-slices and basil-leaves on mozzarella, with the tomato-basil eye, and has no pepperoni. A Holi square leads with colour-powders, a winter market with stalls and lanterns. The first palette is the one people see first: give it the look whose colours fit this description best rather than the ground's first look (Holi takes holi; a winter or snow-season market takes winter, never marigold; a blue city takes peacock). The examples show the answer's shape only: never copy their parts, weights or looks.",
   "name: two to five words. line: one plain sentence saying what it is and what stands in it. Palette names: one or two words. Write name, line and palette names in the language the request names after the description (Language: …), whatever language the description is in. Labels never contain digits, links, @, hashtags or emoji.",
   "",

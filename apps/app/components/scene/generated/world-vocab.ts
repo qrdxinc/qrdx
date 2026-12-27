@@ -59,6 +59,8 @@ export interface GroundVocab {
   looks: readonly [string, string, string];
   /** Looks of Generate's own on this ground, past the live scene's three (LOOKS) */
   extraLooks?: readonly string[];
+  /** Shapes of Generate's own it can take instead of its live scene's (SHAPES) */
+  shapes?: readonly ShapeId[];
   /** The eye it draws with a landmark when the spec names none it can take */
   eye: EyeId;
   /** The eye it draws without a landmark when the spec names none it can take */
@@ -88,8 +90,9 @@ export const GROUNDS: Record<GroundId, GroundVocab> = {
     kind: "food",
     setting: "counter",
     surround: "party-room",
-    label: "a frosted cake on a stand at a party table",
+    label: "a square layered cake on a board at a party table",
     looks: ["chocolate", "berry", "pistachio"],
+    shapes: ["round", "tart"],
     eye: "berry-heap",
     eyeAlone: "berry-heap",
     festive: false,
@@ -206,6 +209,40 @@ export const LOOK_IDS = [...new Set(GROUND_IDS.flatMap((g) => looksOf(g)))] as [
   string,
   ...string[],
 ];
+
+// ---------------------------------------------------------------- shapes
+
+/**
+ * Shapes a ground can take besides its live scene's (a cake's square
+ * layers): drawn by Generate from the live scenes' pieces (world-food.ts
+ * SHAPE_BODIES). A spec without `shape` keeps the live scene's.
+ */
+export const SHAPE_IDS = ["round", "tart"] as const;
+export type ShapeId = (typeof SHAPE_IDS)[number];
+
+export interface ShapeVocab {
+  id: ShapeId;
+  /** What it is, for the model */
+  label: string;
+}
+
+export const SHAPES: Record<ShapeId, ShapeVocab> = {
+  round: {
+    id: "round",
+    label:
+      "a round cake: piped cream round its edge, its sides layered, on a round board",
+  },
+  tart: {
+    id: "tart",
+    label:
+      "a round tart: a low golden pastry case round its filling, on a round board",
+  },
+};
+
+/** The shapes a ground can take besides its own. */
+export function shapesFor(ground: GroundId): readonly ShapeId[] {
+  return GROUNDS[ground].shapes ?? [];
+}
 
 // ---------------------------------------------------------------- surroundings
 

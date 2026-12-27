@@ -22,9 +22,11 @@ import {
   looksOf,
   partFits,
   partVocab,
+  SHAPE_IDS,
   SURROUND_IDS,
   SURROUNDS,
   type SurroundId,
+  shapesFor,
   surroundFits,
 } from "./world-vocab";
 
@@ -34,9 +36,11 @@ import {
 // or repeats) is dropped (a default would draw something nobody asked for),
 // lists are cut to their maximums, a landmark from another ground is
 // dropped (a launch site always has its rocket), an eye that doesn't stand
-// on the ground with or without its landmark becomes the ground's, festival
-// dressing stays only on a town, and each palette keeps a look of the
-// ground's, its swatch filled in from the live scene's. Labels are never
+// on the ground with or without its landmark becomes the ground's,
+// surroundings it can't stand in become its own (the setting is always
+// theirs), a shape it can't take is dropped, festival dressing stays only
+// on a square in the old town, and each palette keeps a look of the
+// ground's, its swatch filled in from the live scene's (or Generate's own). Labels are never
 // rewritten beyond spaces and length: a name or line with digits, a link, @
 // or an emoji makes the whole answer unfixable, and the caller asks the
 // model once more with the issues (lib/scenes/generate-model.ts); a palette
@@ -179,6 +183,10 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
     surroundRaw && surroundFits(surroundRaw, groundId)
       ? surroundRaw
       : ground.surround;
+  // A shape the ground can't take is dropped (the live scene's)
+  const shapeRaw = known(raw.shape, SHAPE_IDS);
+  const shape =
+    shapeRaw && shapesFor(groundId).includes(shapeRaw) ? shapeRaw : null;
   const dark = sanitizeParts(raw.dark, groundId, "dark");
   const light = sanitizeParts(raw.light, groundId, "light");
   const centreRaw = known(raw.centre, CENTRE_IDS);
@@ -204,6 +212,7 @@ export function sanitizeSceneSpecDetailed(raw: unknown): SanitizeResult {
     kind: ground.kind,
     setting: SURROUNDS[surround].setting,
     surround,
+    ...(shape ? { shape } : {}),
     dark,
     light,
     eye,
