@@ -368,6 +368,33 @@ describe("the vocabulary", () => {
     }
   });
 
+  it("keeps the cake out of the pizza kitchen, in its party, picnic, wedding and tea rooms", () => {
+    expect(surroundsFor("cake")).toEqual([
+      "party-room",
+      "tea-stall",
+      "picnic",
+      "wedding-table",
+    ]);
+    expect(surroundsFor("dish")).toContain("kitchen");
+    expect(surroundsFor("tray")).toContain("kitchen");
+    // A cake or a tart asked for in the kitchen stands in its own room
+    const tart = seeded(
+      answer({
+        ground: "cake",
+        surround: "kitchen",
+        shape: "tart",
+        dark: own("cake", "dark").slice(0, 3),
+        light: own("cake", "light").slice(0, 3),
+        palettes: [{ name: "Berry", look: looksOf("cake")[0] }],
+      }),
+      "a fruit tart fresh from the oven",
+    );
+    expect(tart).toMatchObject({ surround: "party-room", shape: "tart" });
+    expect(SCENE_SYSTEM).toContain(
+      "a cake or a tart never stands there, and a homemade or freshly baked one takes the picnic",
+    );
+  });
+
   it("gives Generate's own looks swatches, on the square only", () => {
     for (const ground of GROUND_IDS) {
       const extra = looksOf(ground).slice(GROUNDS[ground].looks.length);

@@ -356,7 +356,9 @@ export const SURROUNDS: Record<SurroundId, SurroundVocab> = {
     kind: "food",
     setting: "counter",
     home: "dish",
-    grounds: ["dish", "cake", "tray"],
+    // Not the cake's: in front of the wood-fired pizza oven a tart or a
+    // cake read as a pizza (27 Dec)
+    grounds: ["dish", "tray"],
     label:
       "a kitchen counter by a wood oven: tomatoes, cheese, basil, dough and flour",
   },
