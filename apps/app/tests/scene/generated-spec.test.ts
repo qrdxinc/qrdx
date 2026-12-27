@@ -290,7 +290,7 @@ describe("what the model is told", () => {
       "(a snowy cabin, a snowy mountain or a ski slope is snow, even when a village or a cabin would fit a ground)",
     );
     expect(SCENE_SYSTEM).toContain(
-      "indoor places (any hall, shop, café, restaurant or room); sports grounds and stadiums;",
+      "indoor places (any hall, shop, café, restaurant or room: a wedding hall, a banquet hall or a ballroom is indoors even when it's full of flowers, while a wedding garden or a garden wedding is the garden); sports grounds and stadiums;",
     );
   });
 });
