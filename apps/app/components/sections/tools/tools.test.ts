@@ -117,6 +117,25 @@ describe("bulk helpers", () => {
     assert.equal(allocate("menu", "png"), "menu-3.png");
   });
 
+  it("shortens a name without cutting an emoji in half", () => {
+    const a = (length: number) => "a".repeat(length);
+    assert.equal(sanitizeFilename(`${a(99)}😀`), a(99));
+    assert.equal(sanitizeFilename(`${a(98)}😀b`), `${a(98)}😀`);
+    assert.equal(sanitizeFilename(a(101)), a(100));
+  });
+
+  it("renames Windows' device names, with or without an extension", () => {
+    for (const name of [
+      ...["CON", "prn", "Aux", "NUL", "COM1", "com9", "LPT1", "lpt9"],
+      ...["CONIN$", "CONOUT$", "nul.v2", "con .txt", "COM¹"],
+    ]) {
+      assert.equal(sanitizeFilename(name), `_${name.normalize("NFKC")}`);
+    }
+    for (const name of ["console", "Menu CON", "com", "COM10", "nul-2"]) {
+      assert.equal(sanitizeFilename(name), name);
+    }
+  });
+
   it("decodes base64 and URI-encoded data URLs", () => {
     assert.deepEqual(
       Array.from(dataUrlToBytes("data:image/png;base64,AQID")),
