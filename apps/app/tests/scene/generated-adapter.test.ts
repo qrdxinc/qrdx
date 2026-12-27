@@ -17,6 +17,7 @@ import {
   type TopViewPixels,
   topViewPixels,
 } from "@/components/scene/generated/top-raster";
+import { partDraw } from "@/components/scene/generated/world-parts";
 import {
   GROUND_IDS,
   GROUNDS,
@@ -25,6 +26,7 @@ import {
 import { getSceneMatrix } from "@/components/scene/matrix";
 import { partitionDark } from "@/components/scene/partition";
 import { createRandom, seedFrom } from "@/components/scene/random";
+import * as T from "@/components/scene/scenes/chai";
 import type { IslandData } from "@/components/scene/scenes/island-kit";
 import { HAND_SPECS, missingColours, strict } from "./generated-support";
 import { islandProblems } from "./island-checks";
@@ -347,10 +349,14 @@ describe("the world adapter's triangle budget", () => {
   }, 120_000);
 
   // Chrome on Metal counted 2.33 M at the angle on the long link for this
-  // tray (an eval answer) at the tea stall, whose count here is 614k, and
+  // tray (an eval answer) at the tea stall, whose count here was 614k, and
   // 2.30 M in the party room (27 Dec; 2.88 M there before cloves, star
-  // anise, biscuits and milk cups had their shares).
-  it("keeps a tray of chai under the budget: its heavy parts fill at most their share", () => {
+  // anise, biscuits and milk cups had their shares). Generate draws the
+  // chai's pieces lean (chai.ts `lean`: fewer sides, cracks, holes, cloves
+  // and star-anise seeds), so its heaviest mix, 2.98 M at the tea stall
+  // with the live pieces, counted 2.12 M (540k here) and 2.10 M in the
+  // party room (27 Dec).
+  it("keeps a tray of chai under the budget: its heavy parts fill at most their share, in lean pieces", () => {
     const tray = strict({
       refused: false,
       refusal: null,
@@ -378,11 +384,49 @@ describe("the world adapter's triangle budget", () => {
       festive: false,
       palettes: [{ name: "Elaichi", look: "elaichi" }],
     });
+    const heaviest: SceneSpec = {
+      ...tray,
+      dark: [
+        { part: "cloves", weight: 3 },
+        { part: "star-anise", weight: 3 },
+        { part: "tea-glasses", weight: 2 },
+      ],
+      light: [
+        { part: "biscuits", weight: 3 },
+        { part: "milk-cups", weight: 3 },
+      ],
+    };
     for (const surround of ["tea-stall", "party-room"] as const) {
       const spec = { ...tray, surround };
       expect(triangles(build(spec, 0, LONG_LINK).group), surround).toBeLessThan(
-        630_000,
+        520_000,
       );
+      expect(
+        triangles(build({ ...heaviest, surround }, 0, LONG_LINK).group),
+        `the heaviest mix in the ${surround}`,
+      ).toBeLessThan(600_000);
     }
   }, 120_000);
+
+  it("draws Generate's tray in the chai's lean pieces, never the live scene's", () => {
+    expect(partDraw("tea-glasses")).toBe(T.lean.tumblers);
+    expect(partDraw("cloves")).toBe(T.lean.clovePiles);
+    expect(partDraw("star-anise")).toBe(T.lean.aniseHeaps);
+    expect(partDraw("sugar-cubes")).toBe(T.lean.sugarStacks);
+    expect(partDraw("milk-cups")).toBe(T.lean.milkCups);
+    expect(partDraw("biscuits")).toBe(T.lean.biscuitStacks);
+    expect(partDraw("sugar-bowls")).toBe(T.lean.sugarBowls);
+    expect(partDraw("rusks")).toBe(T.lean.ruskStacks);
+    const live = new Set<unknown>([
+      T.tumblers,
+      T.clovePiles,
+      T.aniseHeaps,
+      T.sugarStacks,
+      T.milkCups,
+      T.biscuitStacks,
+      T.sugarBowls,
+      T.ruskStacks,
+    ]);
+    for (const { id } of PARTS) expect(live.has(partDraw(id)), id).toBe(false);
+  });
 });
