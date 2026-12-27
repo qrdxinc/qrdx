@@ -134,6 +134,8 @@ describe("the world adapter's safety ladder", () => {
       ground: spec.ground,
       surround: spec.surround ?? ground.surround,
       shape: spec.shape ?? null,
+      plan: null,
+      lighting: null,
       dark: parts("dark"),
       light: parts("light"),
       eye: ground.eyeAlone ?? ground.eye,

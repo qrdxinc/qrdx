@@ -102,6 +102,7 @@ function specOf(
     surround,
     shape,
     plan,
+    lighting: null,
     dark: weighted(dark),
     light: weighted(light),
     eye,
