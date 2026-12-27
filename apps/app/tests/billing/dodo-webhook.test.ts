@@ -228,6 +228,53 @@ describe("dodoAffiliateEvent", () => {
     });
   });
 
+  it.each(["dispute.lost", "dispute.accepted", "dispute.expired"])(
+    "turns %s into a chargeback refund dated when it was opened",
+    (type) => {
+      const event = dodoAffiliateEvent({
+        type,
+        timestamp: NOW,
+        data: {
+          dispute_id: "dis_1",
+          payment_id: "pay_1",
+          amount: "5.90",
+          currency: "USD",
+          created_at: "2026-12-20T00:00:00Z",
+          dispute_status: type.replace(".", "_"),
+        },
+      });
+      expect(event?.type).toBe("refund.created");
+      expect(event?.data).toMatchObject({
+        id: "dis_1",
+        order_id: "pay_1",
+        status: "succeeded",
+        created_at: "2026-12-20T00:00:00Z",
+        amount: expect.any(Number),
+        dispute: { id: "dis_1" },
+      });
+    },
+  );
+
+  it.each([
+    "dispute.opened",
+    "dispute.challenged",
+    "dispute.cancelled",
+    "dispute.won",
+  ])("ignores %s: the money stays with us", (type) => {
+    expect(
+      dodoAffiliateEvent({
+        type,
+        data: { dispute_id: "dis_1", payment_id: "pay_1" },
+      }),
+    ).toBeNull();
+  });
+
+  it("ignores a dispute without its payment", () => {
+    expect(
+      dodoAffiliateEvent({ type: "dispute.lost", data: { dispute_id: "d" } }),
+    ).toBeNull();
+  });
+
   it("ignores events that earn no commission", () => {
     expect(dodoAffiliateEvent({ type: "subscription.active" })).toBeNull();
   });
