@@ -1,7 +1,7 @@
 ---
 title: Refunds & Cancellations
-description: How to cancel a subscription or a free trial, the money-back guarantee on your first payment, what happens to your codes, and refunds through Polar, our merchant of record.
-lastUpdated: 2026-12-17
+description: How to cancel a subscription or a free trial, the money-back guarantee on your first payment, what happens to your codes, and how refunds are paid.
+lastUpdated: 2026-12-28
 ---
 
 <Callout title="Summary">
@@ -12,14 +12,14 @@ lastUpdated: 2026-12-17
 - On a free trial, cancel under **Manage billing** before it ends and nothing is charged. If you don't, the first payment after the trial comes with the same money-back guarantee.
 - Your dynamic codes keep redirecting after you cancel or get a refund, on every plan. See the [Never-Hostage Guarantee](/guarantee), including what changes for codes over a Free limit.
 - Other refund requests, such as for a renewal, we look at case by case.
-- Payments are handled by Polar, our merchant of record, and refunds go back to your original payment method.
+- Payments are handled by a merchant of record: Dodo Payments for subscriptions started from 26 December 2026, and Polar for those started before. Refunds go back to your original payment method.
 
 </Callout>
 
 ## Cancelling
 
-1. Open **Manage billing** in your settings. It takes you to the Polar billing portal.
-2. Cancel the subscription there. You can also change plan, switch between monthly and yearly, and update your card.
+1. Open **Manage billing** in your settings. It takes you to the billing portal of the company that sold you the subscription, Dodo Payments or Polar.
+2. Cancel the subscription there, at the end of the billing period. You can also change plan, switch between monthly and yearly, and update your card.
 
 After you cancel:
 
@@ -27,11 +27,11 @@ After you cancel:
 - Then your account moves to Free. Every dynamic code keeps redirecting. Analytics show the last {facts.freeScanHistoryMonths} months; older scans need an upgrade to view and are never deleted, and the account export always includes every scan of your codes.
 - If you're over a Free limit, you can't create more until you're back under it. You can archive and export codes. From {facts.freezeFromDate}, as many of your active codes as Free includes for your workspace stay editable (the ones you choose, else the most scanned) and the rest are frozen: they keep redirecting and recording scans, but can't be changed and their analytics need an upgrade to view (you can still pause, resume, archive, download and delete them), until you upgrade, archive down to the limit or choose which codes to keep. A code can be kept once another is dropped, and you can drop at most as many codes as Free includes every {facts.keptCooldownDays} days. If your plan ended before that date, every code you had then stays editable, for good; codes made after that date follow the limit.
 
-Deleting your QRdx account also asks Polar to delete your customer record. Cancel any subscription first.
+Deleting your QRdx account also ends your subscription right away, so if you want to use the time you paid for, cancel first and delete the account later. The [Privacy Policy](/legal/privacy-policy#how-long-we-keep-it) says what Dodo Payments and Polar keep after that.
 
 ### During a free trial
 
-Pro's free trial needs a card, and the card is charged when the trial ends. If you cancel under **Manage billing** before the trial ends, nothing is charged and your account moves to Free, with the same rules for your codes as above. Polar emails you a reminder {facts.proTrialReminderDays} days before the trial ends.
+Pro's free trial needs a card, and the card is charged when the trial ends. If you cancel under **Manage billing** before the trial ends, nothing is charged and your account moves to Free, with the same rules for your codes as above. You get a reminder email before the trial ends.
 
 ### During a Pro preview
 
@@ -46,7 +46,7 @@ If a paid plan isn't right for you, you can have your first payment back.
 - **Moving from another QR code provider.** If you import codes from another QR code provider into your workspace with the importer (from a connected account or an export file), before your first payment or within {facts.moneyBackDays} days after it, you have {facts.switcherMoneyBackDays} days instead of {facts.moneyBackDays} to ask for that first payment back. Ask the same way, and tell us which provider you moved from. Everything else in this section applies as usual, including once per customer and what the guarantee doesn't cover. This is an offer that started on 18 November 2026, for first payments made from that date, and it may end. If it ends, we'll update this page, and a first payment made before the end keeps the {facts.switcherMoneyBackDays} days.
 - **Once per customer.** The guarantee applies to one payment per person or organization, also if you have several accounts or workspaces.
 - **What it doesn't cover.** Renewals and any later payment, including the amount charged when you move to a bigger plan or from monthly to yearly. Those are looked at case by case, below.
-- **What happens next.** We refund the payment in full through Polar to your original payment method and end the subscription at the same time, so you aren't charged again. Your account moves to Free straight away, and every dynamic code keeps redirecting, with the same rules for codes over a Free limit as after a cancellation. How long the money takes to reach you depends on your bank or card provider.
+- **What happens next.** We refund the payment in full to your original payment method, through whichever of Dodo Payments or Polar took it, and end the subscription at the same time, so you aren't charged again. Your account moves to Free straight away, and every dynamic code keeps redirecting, with the same rules for codes over a Free limit as after a cancellation. How long the money takes to reach you depends on your bank or card provider.
 
 The guarantee doesn't apply to an account we closed for breaking our [Acceptable Use Policy](/legal/acceptable-use-policy).
 
@@ -54,7 +54,7 @@ The guarantee doesn't apply to an account we closed for breaking our [Acceptable
 
 Subscriptions are paid in advance for each month or year. Outside the money-back guarantee, we look at refund requests case by case, for example if you were charged after forgetting to cancel, were charged twice, or couldn't use the plan because of a problem on our side.
 
-To ask, email [support@qrdx.dev](mailto:support@qrdx.dev) from the email address on your account with the date of the charge and the reason. If we agree, the refund is issued through Polar to your original payment method.
+To ask, email [support@qrdx.dev](mailto:support@qrdx.dev) from the email address on your account with the date of the charge and the reason. If we agree, the refund goes to your original payment method, through whichever of Dodo Payments or Polar took the payment.
 
 AI art credits aren't money and can't be refunded, but credits for failed generations are returned to your monthly allowance automatically.
 
@@ -64,10 +64,17 @@ This policy doesn't limit any right your local consumer law gives you. If you're
 
 ## Merchant of record
 
-[Polar](https://polar.sh) sells QRdx subscriptions as merchant of record. It processes payments, charges sales tax or VAT, issues invoices and handles chargebacks under its own [terms](https://polar.sh/legal/terms). If you have a billing problem, please contact us before disputing a charge with your bank, so we can sort it out quickly.
+A merchant of record sells you the subscription, processes the payment, charges sales tax or VAT, issues the invoice and handles chargebacks. Which one you have depends on when you subscribed:
+
+- **From 26 December 2026:** [Dodo Payments](https://dodopayments.com), under its [buyer terms](https://dodopayments.com/legal/buyer-terms).
+- **Before that, with Polar:** [Polar](https://polar.sh), under its [terms](https://polar.sh/legal/terms). Your subscription stays with Polar and renews there. You don't need to do anything.
+
+The money-back guarantee on this page is ours, and it applies the same way with both. Ask us for it, not them.
+
+If you have a billing problem, please contact us before disputing a charge with your bank, so we can sort it out quickly.
 
 Related pages: [Terms of Service](/legal/terms-of-service#plans-billing-and-refunds), [Pricing](/pricing), [Plans and limits](/docs/plans-and-limits).
 
 ---
 
-**Changes:** 19 December 2026. Opened the no-card Pro preview to every eligible upgrade surface, not only the dynamic-code limit. 17 December 2026. Added the Pro preview: no card, never charged, nothing to cancel or refund, and the same rules for codes when it ends. 13 December 2026. Codes over a Free limit now keep recording scans, and their analytics need an upgrade to view. Free now shows {facts.freeScanHistoryMonths} months of scan history instead of a year; older scans need an upgrade to view and aren't deleted. Earlier the same day: added free trials: cancelling during one means nothing is charged, and the money-back guarantee covers the first payment after a trial. 29 November 2026. Said what happens, from {facts.freezeFromDate}, to codes over the Free limit after a cancellation or refund: as many as Free includes stay editable and measured, the rest are frozen and keep redirecting. 18 November 2026. Added a longer money-back window for customers moving from another QR code provider, as an offer that may end. 13 November 2026. Added the money-back guarantee on the first payment for a paid plan. 1 November 2026. First version, setting out the cancellation process and the existing case-by-case refund approach in one place.
+**Changes:** 28 December 2026. Dodo Payments has been the merchant of record for new subscriptions since 26 December 2026, before this page said so; subscriptions started with Polar stay with Polar. Also corrected what happens to a subscription when you delete your account. The money-back guarantee is unchanged. 19 December 2026. Opened the no-card Pro preview to every eligible upgrade surface, not only the dynamic-code limit. 17 December 2026. Added the Pro preview: no card, never charged, nothing to cancel or refund, and the same rules for codes when it ends. 13 December 2026. Codes over a Free limit now keep recording scans, and their analytics need an upgrade to view. Free now shows {facts.freeScanHistoryMonths} months of scan history instead of a year; older scans need an upgrade to view and aren't deleted. Earlier the same day: added free trials: cancelling during one means nothing is charged, and the money-back guarantee covers the first payment after a trial. 29 November 2026. Said what happens, from {facts.freezeFromDate}, to codes over the Free limit after a cancellation or refund: as many as Free includes stay editable and measured, the rest are frozen and keep redirecting. 18 November 2026. Added a longer money-back window for customers moving from another QR code provider, as an offer that may end. 13 November 2026. Added the money-back guarantee on the first payment for a paid plan. 1 November 2026. First version, setting out the cancellation process and the existing case-by-case refund approach in one place.
