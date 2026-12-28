@@ -49,7 +49,8 @@ import { AFFILIATE_COMMISSION_BPS } from "./terms";
 //   order.paid then records the commission void.
 //
 // Polar sends no webhook for a dispute itself; a chargeback that ends
-// without a refund event is voided by hand in the admin area.
+// without a refund event is voided by hand in the admin area. Dodo does send
+// one: lib/dodo-affiliates.ts turns a lost dispute into a refund here.
 //
 // Self-referral is checked again here (people can join a workspace after
 // sign-up): such an order gets a void commission with the reason
