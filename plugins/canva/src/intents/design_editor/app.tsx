@@ -256,9 +256,9 @@ export const App = () => {
     logoError = intl.formatMessage(
       {
         defaultMessage:
-          "Enter an image address that starts with https://, like {example}.",
+          "Enter a URL that starts with https://, like {example}.",
         description:
-          "Error under the Logo URL field when what the user typed isn't a web address starting with https:// (the only kind Canva can load). {example} is a sample image address (not translated).",
+          "Error under the Logo URL field when what the user typed isn't a URL starting with https:// (the only kind Canva can load). {example} is a sample image URL (not translated). Use the same word for 'URL' as in the field's label.",
       },
       { example: LOGO_URL_EXAMPLE }
     );
@@ -266,9 +266,9 @@ export const App = () => {
     logoError = intl.formatMessage(
       {
         defaultMessage:
-          "Couldn't use the image at this address. Check the link, or leave the field empty to use the {brand} logo.",
+          "Couldn't use the image at this URL. Check the URL, or leave the field empty to use the {brand} logo.",
         description:
-          "Error under the Logo URL field when the image at the address doesn't load, or its website doesn't allow other sites to use it. {brand} is the product name QRdx, which is not translated.",
+          "Error under the Logo URL field when the image at the URL doesn't load, or its website doesn't allow other sites to use it. Use the same word for 'URL' as in the field's label. {brand} is the product name QRdx, which is not translated.",
       },
       { brand: BRAND }
     );
@@ -657,13 +657,13 @@ export const App = () => {
                 ? intl.formatMessage({
                     defaultMessage: "Checking the image…",
                     description:
-                      "Help text under the Logo URL field while the app loads the image at the address the user typed, to check that it can be used.",
+                      "Help text under the Logo URL field while the app loads the image at the URL the user typed, to check that it can be used.",
                   })
                 : intl.formatMessage(
                     {
                       defaultMessage: "Leave empty to use the {brand} logo.",
                       description:
-                        "Help text under the Logo URL field. If the user doesn't enter an image address, the app's own logo goes in the middle of the QR code. {brand} is the product name QRdx, which is not translated.",
+                        "Help text under the Logo URL field. If the user doesn't enter a URL, the app's own logo goes in the middle of the QR code. {brand} is the product name QRdx, which is not translated.",
                     },
                     { brand: BRAND }
                   )
@@ -672,7 +672,7 @@ export const App = () => {
             label={
               <FormattedMessage
                 defaultMessage="Logo URL"
-                description="Label for the text field where the user enters the web address of an image to use as the logo in the middle of the QR code."
+                description="Label for the text field where the user enters the URL of an image to use as the logo in the middle of the QR code."
               />
             }
           />

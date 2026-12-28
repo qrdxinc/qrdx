@@ -151,7 +151,7 @@ npx @qrdx/cli generate "https://qrdx.dev" -o qr.png --body circle --eye rounded 
 
 - [shadcn/ui components](https://qrdx.dev/docs/developers/shadcn): `npx shadcn@latest add @qrdx/qr-code` adds a QR code with PNG and SVG downloads, and `@qrdx/qr-code-scanner` adds a scanner. Older versions of the CLI take the full URL instead, such as `https://qrdx.dev/r/qr-code.json`.
 - [Agent skills](skills): `generate-qr` teaches coding agents to make QR codes with the CLI, and the others cover barcodes, dynamic codes, brand styles, scan checks, print files, bulk runs, AI art and 3D.
-- Plugins: the browser extension is in the [Chrome Web Store](https://chromewebstore.google.com/detail/bpepiomjdoicpmbihlohodghdglkhicc) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/qrdx-qr-code-for-this-page/), and the [Raycast extension](https://www.raycast.com/ritesh_bucha/qrdx-raycast) is in the Raycast Store. The [Figma](plugins/figma) and [Canva](plugins/canva) plugins and the [Adobe Express](plugins/adobe-express) add-on install from source.
+- Plugins: the browser extension is in the [Chrome Web Store](https://chromewebstore.google.com/detail/bpepiomjdoicpmbihlohodghdglkhicc) and [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/qrdx-qr-code-for-this-page/), the [Raycast extension](https://www.raycast.com/ritesh_bucha/qrdx-raycast) is in the Raycast Store, and the [Figma plugin](https://www.figma.com/community/plugin/1706676658479492903/qrdx-qr-code-generator) is in Figma Community. The [Canva](plugins/canva) plugin and the [Adobe Express](plugins/adobe-express) add-on install from source.
 
 ## Self-hosting
 
