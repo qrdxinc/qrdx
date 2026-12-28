@@ -197,6 +197,17 @@
     "getProCta": {
       "getPro": "Obtener Pro"
     },
+    "postDownloadUpgrade": {
+      "title": "Tu descarga está lista",
+      "saleBadge": "{code} · {percent, number}% de descuento en el primer ciclo",
+      "saleBody": "Pro y Business tienen un {percent, number}% de descuento en el primer ciclo con {code}: Pro cuesta {saleMonth} al mes o {saleYear} al año (después, {month} al mes o {year} al año).",
+      "body": "Pro cuesta {month} al mes o {year} al año.",
+      "unlimitedDynamic": "Códigos QR dinámicos ilimitados que puedes editar después de imprimir",
+      "fullAnalytics": "Analíticas de escaneo completas, no solo las de {months, plural, one {el último mes} other {los últimos # meses}}",
+      "saleCta": "Ver planes con {code}",
+      "cta": "Ver planes Pro",
+      "dismiss": "Descartar"
+    },
     "getProDialog": {
       "upgradeToValue": "Mejorar a {value}",
       "unlocksThis": "Desbloquea esto",
@@ -215,6 +226,7 @@
           "linkControls": "Contraseñas, fechas de inicio y fin, y límites de escaneos",
           "aiArt": "{aiArt, plural, one {# imagen de arte con IA} other {# imágenes de arte con IA}} al mes",
           "readyArt": "{readyArt, plural, one {# diseño listo para usar} other {# diseños listos para usar}} al mes de la galería de arte con IA",
+          "sceneGenerate": "{scenes, plural, one {# escena 3D} other {# escenas 3D}} al mes que la IA crea a partir de tu descripción",
           "unlimited": "Códigos dinámicos, páginas alojadas e historial de escaneos sin límite"
         },
         "business": {
