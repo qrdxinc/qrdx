@@ -729,6 +729,11 @@ class QrSegment:
 		elif QrSegment.is_alphanumeric(text):
 			return [QrSegment.make_alphanumeric(text)]
 		else:
+			# Modified by QRdx: half a surrogate pair becomes U+FFFD, as the engine
+			# encodes it; UTF-8 has no form for one. Through UTF-16, so two halves
+			# that belong together are the character they make.
+			units = text.encode("utf-16-le", "surrogatepass")
+			text = units.decode("utf-16-le", "replace")
 			return [QrSegment.make_bytes(text.encode("UTF-8"))]
 	
 	

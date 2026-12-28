@@ -189,6 +189,22 @@ def test_value_must_be_text() -> None:
         qrdx.QR(b"bytes")  # type: ignore[arg-type]
 
 
+@pytest.mark.parametrize(
+    ("value", "drawn"),
+    [
+        ("hi \ud83d", "hi \ufffd"),
+        ("\ude00 hi", "\ufffd hi"),
+        ("\ud83dx", "\ufffdx"),
+        ("\ude00\ud83d", "\ufffd\ufffd"),
+        ("\ud83d😀\ude00", "\ufffd😀\ufffd"),
+        # Both halves as two code points are the emoji, as in JavaScript
+        ("\ud83d\ude00", "😀"),
+    ],
+)
+def test_half_a_surrogate_pair_is_drawn_as_u_fffd(value: str, drawn: str) -> None:
+    assert qrdx.QR(value).matrix == qrdx.QR(drawn).matrix
+
+
 def test_data_too_long() -> None:
     with pytest.raises(qrdx.DataTooLongError):
         qrdx.QR("x" * 3000, level="H", exact_level=True)

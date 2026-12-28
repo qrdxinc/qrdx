@@ -79,9 +79,42 @@ describe("CSV parsing", () => {
       ["Menu", "menu", "Menu", "menu-2"].map((n) => allocate(n, "svg"))
     ).toEqual(["Menu.svg", "menu-2.svg", "Menu-3.svg", "menu-2-2.svg"]);
   });
+
+  it("shortens a name without cutting an emoji in half", () => {
+    const a = (length: number) => "a".repeat(length);
+    expect(sanitizeFilename(`${a(99)}😀`)).toBe(a(99));
+    expect(sanitizeFilename(`${a(98)}😀b`)).toBe(`${a(98)}😀`);
+    expect(sanitizeFilename(a(101))).toBe(a(100));
+  });
+
+  it("renames Windows' device names, with or without an extension", () => {
+    for (const name of [
+      ...["CON", "prn", "Aux", "NUL", "COM1", "com9", "LPT1", "lpt9"],
+      ...["CONIN$", "CONOUT$", "nul.v2", "con .txt", "COM¹"],
+    ]) {
+      expect(sanitizeFilename(name)).toBe(`_${name.normalize("NFKC")}`);
+    }
+    for (const name of ["console", "Menu CON", "com", "COM10", "nul-2"]) {
+      expect(sanitizeFilename(name)).toBe(name);
+    }
+  });
 });
 
 describe("qrdx batch", () => {
+  it("saves whole-character names Windows can open", () => {
+    const dir = tempDir();
+    const file = join(dir, "codes.csv");
+    const long = "a".repeat(99);
+    writeFileSync(
+      file,
+      `name,url\nCON,https://qrdx.dev/1\n${long}😀,https://qrdx.dev/2\n`
+    );
+    const out = join(dir, "out");
+    const { exitCode } = runCli(["batch", file, "--out", out]);
+    expect(exitCode).toBe(0);
+    expect(readdirSync(out).sort()).toEqual(["_CON.svg", `${long}.svg`]);
+  });
+
   it("writes a code for every row of a 10,000-row CSV, and errors.csv for the rest", () => {
     const dir = tempDir();
     const csv = join(dir, "codes.csv");

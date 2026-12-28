@@ -18,7 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/design-system/components/ui/dropdown-menu";
-import { More, Trash } from "iconsax-reactjs";
+import { More, People, Trash } from "iconsax-reactjs";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import type { SceneListItem } from "@/lib/scenes/types";
@@ -26,7 +26,8 @@ import type { SceneListItem } from "@/lib/scenes/types";
 // "Your scenes" (generate spec, section 1): the active workspace's generated
 // scenes under Generate, newest first, each a card with its name and its
 // first palette as three colours (no pictures are made or stored). A card
-// shows its scene; its menu deletes it, after asking.
+// shows its scene; its menu publishes it to the community (the scene goes on
+// the stage first, components/scene/community) or deletes it, after asking.
 
 export function YourScenes({
   canDelete,
@@ -36,6 +37,7 @@ export function YourScenes({
   onDeleted,
   onLoadMore,
   onPick,
+  onPublish,
   remove,
 }: {
   /** The role may delete (owners, admins and members) */
@@ -46,6 +48,8 @@ export function YourScenes({
   onDeleted: (id: string) => void;
   onLoadMore: () => void;
   onPick: (id: string) => void;
+  /** "Publish to community" (the same roles as delete) */
+  onPublish?: (id: string) => void;
   remove: (id: string) => Promise<boolean>;
 }) {
   const t = useTranslations("qrScenes.generate.yours");
@@ -100,6 +104,12 @@ export function YourScenes({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
+                  {onPublish && (
+                    <DropdownMenuItem onSelect={() => onPublish(item.id)}>
+                      <People className="size-4" />
+                      {t("publish")}
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem
                     onSelect={() => setConfirm(item)}
                     variant="destructive"

@@ -23,6 +23,7 @@ import {
 } from "./queries";
 import { newestReadyArt } from "./ready-art";
 import { checkScanGate, type ScanGate } from "./scan-gate";
+import { officialSceneCards } from "./scene-official";
 import { COMMUNITY_TAG, communityState } from "./store";
 import {
   CARD_CACHE_KEY,
@@ -48,6 +49,8 @@ export interface CommunityHome {
   /** QRdx's own frames */
   official: CommunityItemCard[];
   themes: CommunityItemCard[];
+  /** QR Sekai: members' most liked scenes, then the released ones */
+  scenes: CommunityItemCard[];
   /** The newest page templates */
   templates: CommunityItemCard[];
   collections: CommunityItemCard[];
@@ -82,6 +85,7 @@ async function loadHome(): Promise<CommunityHome> {
     fresh,
     official,
     themes,
+    memberScenes,
     templates,
     collections,
     makers,
@@ -98,6 +102,7 @@ async function loadHome(): Promise<CommunityHome> {
     state.themes === "items"
       ? listItems({ type: "theme", sort: "popular", limit: ROW_SIZE })
       : legacyThemeCards(ROW_SIZE),
+    listItems({ type: "scene", official: false, limit: ROW_SIZE }),
     listItems({ type: "page-template", sort: "newest", limit: 8 }),
     listItems({ type: "collection", limit: 8 }),
     topMakers(12),
@@ -118,6 +123,7 @@ async function loadHome(): Promise<CommunityHome> {
     fresh: freshRow(fresh, now),
     official: official.slice(0, ROW_SIZE),
     themes,
+    scenes: [...memberScenes, ...officialSceneCards()].slice(0, ROW_SIZE),
     templates,
     collections,
     makers,
@@ -128,8 +134,8 @@ async function loadHome(): Promise<CommunityHome> {
 /** Everything the /community overview shows (cached for a minute). */
 export const getCommunityHome = unstable_cache(
   loadHome,
-  // home-v2: the AI art row's designs (16 Dec 2026)
-  ["community-home", CARD_CACHE_KEY, "home-v2"],
+  // home-v3: QR Sekai's row (27 Dec 2026)
+  ["community-home", CARD_CACHE_KEY, "home-v3"],
   {
     revalidate: 60,
     tags: [COMMUNITY_TAG, "community-themes"],
@@ -146,6 +152,7 @@ export const homeSizes = (
   fresh: home.fresh.cards.length,
   official: home.official.length,
   themes: home.themes.length,
+  scenes: home.scenes.length,
   templates: home.templates.length,
   collections: home.collections.length,
   makers: home.makers.length,

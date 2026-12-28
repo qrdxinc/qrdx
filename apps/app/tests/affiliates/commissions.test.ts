@@ -24,6 +24,7 @@ import {
   handleAffiliateWebhook,
   releaseHeldCommissions,
 } from "@/lib/affiliates/commissions";
+import { dodoAffiliateEvent } from "@/lib/dodo-affiliates";
 import { fakeDb } from "../support/fake-db";
 import {
   AFFILIATE_USER,
@@ -391,6 +392,41 @@ describe("refunds and chargebacks", () => {
       data: refund({ amount: 500 }),
     });
     expect(commissions()[0]?.status).toBe("void");
+  });
+
+  describe("a chargeback lost on Dodo", () => {
+    const lose = (openedAt: string, decidedAt: string) => {
+      const event = dodoAffiliateEvent({
+        type: "dispute.lost",
+        timestamp: decidedAt,
+        data: {
+          dispute_id: "dis_1",
+          payment_id: "order_1",
+          amount: "15.00",
+          created_at: openedAt,
+        },
+      });
+      if (!event) throw new Error("no affiliate event");
+      return handleAffiliateWebhook(event, { now: new Date(decidedAt) });
+    };
+
+    it("voids the commission, also when the bank decides after the 45 days", async () => {
+      await paid();
+      const result = await lose("2026-02-20T00:00:00Z", "2026-04-20T00:00:00Z");
+      expect(result).toEqual({ status: "voided", reason: "chargeback" });
+      expect(commissions()[0]).toMatchObject({
+        status: "void",
+        voidReason: "chargeback",
+        voidRefundId: "dis_1",
+      });
+    });
+
+    it("leaves it when the customer opened the dispute after the 45 days", async () => {
+      await paid();
+      const result = await lose("2026-04-01T00:00:00Z", "2026-04-20T00:00:00Z");
+      expect(result).toEqual({ status: "skipped", reason: "after_hold" });
+      expect(commissions()[0]?.status).toBe("pending");
+    });
   });
 
   it("a refund Polar made to head off a dispute counts as a chargeback", async () => {

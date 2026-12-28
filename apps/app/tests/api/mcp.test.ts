@@ -188,6 +188,22 @@ describe("MCP over Streamable HTTP", () => {
     }
   });
 
+  it("generate_qr_code draws text cut in the middle of an emoji", async () => {
+    const { message } = await call("generate_qr_code", {
+      data: "hello \ud83d",
+      include_svg: true,
+    });
+    expect(message?.result.isError).toBeFalsy();
+    const svg = message?.result.content.at(-1)?.text ?? "";
+    expect(decodeQR(rasterizeSvg(svg, { width: 360, pad: 24 }))).toBe(
+      "hello \ufffd",
+    );
+    // The image URL it hands out draws the same text.
+    const summary: string = message?.result.content[0]?.text ?? "";
+    const url = new URL(/SVG URL: (\S+)/.exec(summary)?.[1] ?? "");
+    expect(url.searchParams.get("data")).toBe("hello \ufffd");
+  });
+
   it("generate_qr_code returns image URLs and a scannable SVG", async () => {
     const { message } = await call("generate_qr_code", {
       data: "https://qrdx.dev/?from=mcp",

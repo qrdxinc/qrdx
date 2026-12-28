@@ -17,6 +17,7 @@ export type CommunityTab =
   | "ai-art"
   | "frames"
   | "themes"
+  | "sekai"
   | "collections"
   | "templates"
   | "kits";
@@ -35,6 +36,8 @@ export const TABS: readonly TabSpec[] = [
   { id: "ai-art", label: "AI art", href: COMMUNITY_ART_HREF },
   { id: "frames", label: "Frames", href: "/community/frames" },
   { id: "themes", label: "Themes", href: "/community/themes" },
+  // QR Sekai's 3D scenes: the released ones (QRdx's) and members' looks
+  { id: "sekai", label: "QR Sekai", href: "/community/sekai" },
   { id: "collections", label: "Collections", href: "/community/collections" },
   { id: "templates", label: "Page templates", href: "/community/templates" },
   { id: "kits", label: "Kits", href: "/community/kits" },
@@ -44,6 +47,7 @@ export const TABS: readonly TabSpec[] = [
 export const TAB_OF = {
   frame: "frames",
   theme: "themes",
+  scene: "sekai",
   collection: "collections",
   "page-template": "templates",
   kit: "kits",
@@ -95,6 +99,7 @@ export function viewOf(segments: readonly string[]): CommunityTab | null {
 const GALLERY_TYPE = {
   frames: "frame",
   themes: "theme",
+  sekai: "scene",
   collections: "collection",
   templates: "page-template",
   kits: "kit",
@@ -125,10 +130,11 @@ export const HEADINGS: Record<CommunityTab, { title: string; lede: string }> = {
   },
   all: {
     title: "Everything",
-    lede: "Frames, themes, collections and page templates in one list. Rank them by bookmarks, see what's new, or search.",
+    lede: "Frames, themes, scenes, collections and page templates in one list. Rank them by bookmarks, see what's new, or search.",
   },
   frames: { title: COPY.frame.heading, lede: COPY.frame.intro },
   themes: { title: COPY.theme.heading, lede: COPY.theme.intro },
+  sekai: { title: COPY.scene.heading, lede: COPY.scene.intro },
   collections: {
     title: COPY.collection.heading,
     lede: COPY.collection.intro,

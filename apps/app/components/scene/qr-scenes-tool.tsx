@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@repo/auth/client";
 import { CANONICAL_HOST, CANONICAL_ORIGIN } from "@repo/config";
 import { toast } from "@repo/design-system";
 import { QrdxLogo } from "@repo/design-system/components/brand/qrdx-logo";
@@ -46,11 +47,15 @@ import {
 } from "react";
 import { toggleTileClass } from "@/components/editor/control-sections/toggle-tile";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
+import type { CommunitySceneEntry } from "@/lib/community/scene-items";
 import { useLocalizeHref } from "@/lib/i18n/use-localize-href";
 import { playgroundHref } from "@/lib/playground-links";
 import {
+  decodeCommunityQuery,
   decodeSceneHash,
+  decodeSceneOrigin,
   decodeSceneQuery,
+  decodeSceneTab,
   encodeSceneHash,
   encodeSceneQuery,
   parseSceneLink,
@@ -58,6 +63,7 @@ import {
   type SceneLinkError,
 } from "@/lib/scene-link";
 import { soundEvent } from "@/lib/sound/emit";
+import { useAuthStore } from "@/store/auth-store";
 import { BACKDROP_LOOKS } from "./backdrops";
 import {
   BACKDROP_IDS,
@@ -80,6 +86,14 @@ import {
   shuffleChoice,
   toSafetyLevel,
 } from "./catalog";
+import {
+  communityChoice,
+  communitySlugOf,
+  countCommunityUse,
+  keepCommunityScene,
+  loadCommunityScene,
+} from "./community/community-scenes";
+import { CommunityShelf } from "./community/community-shelf";
 import {
   loadGeneratedScene,
   useGeneratedScene,
@@ -111,6 +125,15 @@ import { SWATCHES } from "./swatches";
 // the server offers it, so a deployment without it carries none of its code
 const GenerateSection = dynamic(
   () => import("./generate/generate-section").then((m) => m.GenerateSection),
+  { ssr: false },
+);
+
+// "Publish to community" (Share, and a "Your scenes" card): loaded once asked for
+const PublishSceneDialog = dynamic(
+  () =>
+    import("./community/publish-scene-dialog").then(
+      (m) => m.PublishSceneDialog,
+    ),
   { ssr: false },
 );
 
@@ -251,7 +274,10 @@ export function QrScenesTool({ heading }: { heading: string }) {
       scenesCopy(`generate.${key}`),
     [scenesCopy],
   );
+  const cs = useTranslations("qrScenes.community");
   const u = useTranslations("editor.actionBar.undoRedoButtons");
+  const { data: session } = authClient.useSession();
+  const openAuthDialog = useAuthStore((state) => state.openAuthDialog);
   const localize = useLocalizeHref();
   const ids = {
     input: useId(),
@@ -277,6 +303,14 @@ export function QrScenesTool({ heading }: { heading: string }) {
   const [frame, setFrame] = useState<FrameRect | null>(null);
   const [facedFrame, setFacedFrame] = useState<FrameRect | null>(null);
   const [shown, setShown] = useState(0);
+  // A member's built-in combination the stage came from (`from`, or the
+  // shelf): publishing it again credits theirs
+  const [origin, setOrigin] = useState<string | null>(null);
+  // A share link's community scene (`c`) being loaded: the address waits
+  const [pendingCommunity, setPendingCommunity] = useState<string | null>(null);
+  // A shelf item whose scan check is running
+  const [shelfBusy, setShelfBusy] = useState<string | null>(null);
+  const [publishOpen, setPublishOpen] = useState(false);
   const [history, setHistory] = useState<{
     future: SceneChoice[];
     past: SceneChoice[];
@@ -311,13 +345,71 @@ export function QrScenesTool({ heading }: { heading: string }) {
     return () => clearTimeout(copiedTimer.current);
   }, []);
 
-  // A share link opens on its combination (query) and link (hash)
+  // A share link opens on its combination (query) and link (hash). A
+  // community scene's (`c`) loads its item first: one taken out of the
+  // community says so and shows the castle, same link
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reads the address once, then on hash changes
   useEffect(() => {
+    let first = true;
+    let cancelled = false;
+    const openCommunity = (
+      ref: NonNullable<ReturnType<typeof decodeCommunityQuery>>,
+      link: string,
+    ) => {
+      setPendingCommunity(ref.slug);
+      loadCommunityScene(ref.slug).then((loaded) => {
+        if (cancelled) return;
+        setPendingCommunity(null);
+        if (loaded.status !== "ready") {
+          toast.error(
+            loaded.status === "missing" ? cs("missing") : cs("cantShow"),
+          );
+          setChoice({
+            ...defaultChoice(),
+            backdrop: ref.backdrop ?? defaultChoice().backdrop,
+          });
+          return;
+        }
+        keepCommunityScene(loaded.entry);
+        const next = communityChoice(loaded.entry, ref);
+        if (next.gen) {
+          settled.current = checkKey(next.gen, link, next.colour, next.light);
+        } else {
+          setOrigin(loaded.entry.slug);
+        }
+        setChoice(next);
+        countCommunityUse(loaded.entry.slug);
+      });
+    };
     const read = () => {
-      const fromQuery = decodeSceneQuery(window.location.search);
+      const search = window.location.search;
+      const fromQuery = decodeSceneQuery(search);
       const shared = decodeSceneHash(window.location.hash);
-      const params = new URLSearchParams(window.location.search);
+      const params = new URLSearchParams(search);
       const hasQuery = params.has("scene") || Boolean(fromQuery.gen);
+      if (first) {
+        first = false;
+        const tab = decodeSceneTab(search);
+        if (tab) setTab(tab);
+        // A member's built-in combination ("Use this scene" on its page)
+        const from = decodeSceneOrigin(search);
+        if (from && params.has("scene") && !fromQuery.gen) {
+          setOrigin(from);
+          countCommunityUse(from);
+        }
+      }
+      if (shared.link) {
+        setLink(shared.link);
+        setInput(shared.link);
+        setError(null);
+      }
+      const community = decodeCommunityQuery(search);
+      if (community) {
+        // A community scene names its own light
+        lightFromSpec.current = null;
+        openCommunity(community, shared.link ?? CANONICAL_ORIGIN);
+        return;
+      }
       lightFromSpec.current =
         fromQuery.gen && !params.has("light") ? fromQuery.gen : null;
       if (fromQuery.gen) {
@@ -335,30 +427,28 @@ export function QrScenesTool({ heading }: { heading: string }) {
             ? defaultChoice(shared.scene)
             : fromQuery,
       );
-      if (shared.link) {
-        setLink(shared.link);
-        setInput(shared.link);
-        setError(null);
-      }
     };
     read();
     setReady(true);
     window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("hashchange", read);
+    };
   }, []);
 
   // The address keeps the combination and the link, so it can be shared as
   // it is: history.replaceState, no navigation, nothing re-rendered by the router
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || pendingCommunity) return;
     const { pathname } = window.location;
-    const next = `${pathname}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}`;
+    const next = `${pathname}${encodeSceneQuery(choice, communitySlugOf(choice.gen))}${encodeSceneHash({ link: link ?? undefined })}`;
     if (
       `${pathname}${window.location.search}${window.location.hash}` !== next
     ) {
       window.history.replaceState(window.history.state, "", next);
     }
-  }, [ready, choice, link]);
+  }, [ready, pendingCommunity, choice, link]);
 
   // The link applies on its own once it's a valid one (a short pause after typing)
   useEffect(() => {
@@ -444,6 +534,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
     pick({ light, backdrop: LIGHT_BACKDROPS[light] });
   const pickScene = (scene: HeroId) => {
     if (!choice.gen && choice.scene === scene) return;
+    setOrigin(null);
     commit({
       ...defaultChoice(scene),
       light: choice.light,
@@ -521,9 +612,9 @@ export function QrScenesTool({ heading }: { heading: string }) {
   );
   const generate = useGenerate({ reveal: showGenerated });
 
-  /** A scene from "Your scenes" */
-  const pickGenerated = async (id: string) => {
-    if (choice.gen === id) return;
+  /** A scene from "Your scenes"; false when it couldn't be shown */
+  const pickGenerated = async (id: string): Promise<boolean> => {
+    if (choice.gen === id) return true;
     const loaded = await loadGeneratedScene(id);
     if (loaded.status !== "ready") {
       toast.error(
@@ -531,14 +622,75 @@ export function QrScenesTool({ heading }: { heading: string }) {
           ? g("errors.missing")
           : g("errors.cantShow"),
       );
-      return;
+      return false;
     }
     try {
       await showGenerated(loaded.scene);
+      setOrigin(null);
+      return true;
     } catch (error) {
       console.error("qr-scenes: the generated scene can't be shown", error);
       toast.error(g("errors.cantShow"));
+      return false;
     }
+  };
+
+  /**
+   * A member's scene from the shelf, in its colours, light and backdrop
+   * with the person's link: a built-in combination at once, a copy of a
+   * generated scene once the page's local check has scored it on the link
+   * (from its stored safety level up), as "Your scenes" does. Counts a use.
+   */
+  const pickCommunity = async (entry: CommunitySceneEntry) => {
+    keepCommunityScene(entry);
+    const next = communityChoice(entry);
+    if (!next.gen) {
+      commit(next);
+      setOrigin(entry.slug);
+      countCommunityUse(entry.slug);
+      return;
+    }
+    if (entry.payload.scene.kind !== "generated") return;
+    const { spec } = entry.payload.scene;
+    setShelfBusy(entry.slug);
+    try {
+      const { drawnLink: forLink } = latest.current;
+      const { safety } = await checkSceneLocally({
+        colour: next.colour,
+        from: toSafetyLevel(entry.payload.scene.safety),
+        id: next.gen,
+        light: next.light,
+        link: forLink,
+        spec,
+      });
+      settled.current = checkKey(next.gen, forLink, next.colour, next.light);
+      latest.current.commit({ ...next, safety });
+      setOrigin(null);
+      countCommunityUse(entry.slug);
+    } catch (error) {
+      console.error("qr-scenes: the community scene can't be shown", error);
+      toast.error(cs("cantShow"));
+    } finally {
+      setShelfBusy(null);
+    }
+  };
+
+  // "Publish to community": signed out, the sign-in prompt first
+  const signIn = () =>
+    openAuthDialog("nav", {
+      callbackURL: `${window.location.pathname}${window.location.search}${window.location.hash}`,
+    });
+  const openPublish = () => {
+    setSheet(false);
+    if (!session?.user) {
+      signIn();
+      return;
+    }
+    setPublishOpen(true);
+  };
+  /** From a "Your scenes" card: the scene goes on the stage, then the dialog */
+  const publishFromYours = async (id: string) => {
+    if (await pickGenerated(id)) openPublish();
   };
 
   // A generated scene that can't be shown (deleted, or not drawable here):
@@ -611,8 +763,10 @@ export function QrScenesTool({ heading }: { heading: string }) {
     return () => controller.abort();
   }, [choice.gen, choice.colour, choice.light, drawnLink, genScene]);
 
+  // A community copy goes by its item (`c`), so the link opens it anywhere
+  const sceneQuery = encodeSceneQuery(choice, communitySlugOf(choice.gen));
   const shareUrl = () =>
-    `${window.location.origin}${window.location.pathname}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}`;
+    `${window.location.origin}${window.location.pathname}${sceneQuery}${encodeSceneHash({ link: link ?? undefined })}`;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(shareUrl());
@@ -665,7 +819,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
   const embedCode =
     typeof window === "undefined"
       ? null
-      : `<iframe src="${window.location.origin}${localize("/sekai/embed")}${encodeSceneQuery(choice)}${encodeSceneHash({ link: link ?? undefined })}" width="600" height="600" title="${s("embedTitle")}" style="border:0" loading="lazy"></iframe>`;
+      : `<iframe src="${window.location.origin}${localize("/sekai/embed")}${sceneQuery}${encodeSceneHash({ link: link ?? undefined })}" width="600" height="600" title="${s("embedTitle")}" style="border:0" loading="lazy"></iframe>`;
   // Back to the editor with this link in it (the playground reads #url=)
   const editorHref = link ? playgroundHref({ url: link }) : "/playground";
   const segment = <T extends string>(
@@ -792,6 +946,7 @@ export function QrScenesTool({ heading }: { heading: string }) {
                 toast.success(g("yours.deleted"));
               }}
               onPick={pickGenerated}
+              onPublish={publishFromYours}
             />
           )}
           <section className="grid grid-cols-2 gap-2 px-4 py-4">
@@ -825,6 +980,13 @@ export function QrScenesTool({ heading }: { heading: string }) {
               </button>
             ))}
           </section>
+          <CommunityShelf
+            busy={shelfBusy}
+            current={
+              communitySlugOf(choice.gen) ?? (choice.gen ? null : origin)
+            }
+            onPick={pickCommunity}
+          />
         </ScrollArea>
       </TabsContent>
 
@@ -1083,7 +1245,9 @@ export function QrScenesTool({ heading }: { heading: string }) {
                   sceneName={sceneName}
                 />
               </div>
-            ) : live && !(choice.gen && !genScene && shown === 0) ? (
+            ) : live &&
+              !(choice.gen && !genScene && shown === 0) &&
+              !(pendingCommunity && shown === 0) ? (
               <SceneView
                 choice={choice}
                 faced={facedFrame}
@@ -1189,10 +1353,25 @@ export function QrScenesTool({ heading }: { heading: string }) {
         embedCode={embedCode}
         onCopy={copy}
         onOpenChange={setSheet}
+        onPublish={openPublish}
         onShare={share}
         open={sheet}
         view={view}
       />
+      {publishOpen && (
+        <PublishSceneDialog
+          choice={choice}
+          onOpenChange={setPublishOpen}
+          onSignIn={() => {
+            setPublishOpen(false);
+            signIn();
+          }}
+          open={publishOpen}
+          origin={origin}
+          sceneName={sceneName}
+          spec={genScene?.spec ?? null}
+        />
+      )}
       <span aria-live="polite" className="sr-only">
         {copied ? t("copied") : ""}
       </span>

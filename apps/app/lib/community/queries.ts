@@ -1,5 +1,6 @@
 import "server-only";
 
+import { SCENE_GENERATE_RELEASED } from "@repo/availability/releases";
 import {
   communityCollectionEntry,
   communityItem,
@@ -55,6 +56,14 @@ import { OFFICIAL_HANDLE } from "./handles";
 import { readPageTemplate } from "./page-template";
 import { framePreviewStyle } from "./payloads";
 import { publicStyleFromSaved, toPublicStyle } from "./public-style-server";
+import {
+  type CommunitySceneEntry,
+  readScenePayload,
+  sceneCardView,
+  sceneSwatch,
+} from "./scene-items";
+import { findOfficialScene, officialSceneCards } from "./scene-official";
+import { pictureOf, scenePictureUrl } from "./scene-pictures";
 import { SEARCH_DOCUMENT } from "./search";
 import type { SitemapItem } from "./sitemap";
 import { guardedRead } from "./store";
@@ -66,6 +75,7 @@ import {
   type CommunityItemType,
   type CommunityMaker,
   type CommunityProfileView,
+  itemPath,
   type RankedCard,
 } from "./types";
 import { authorNotBanned } from "./visibility";
@@ -218,9 +228,22 @@ function previewOf(row: ItemRow): ThemeStyles {
   return applyStyleOf(row) ?? {};
 }
 
+/** A scene item's card view; null when its payload no longer reads. */
+function sceneOfRow(row: ItemRow): CommunityItemCard["scene"] | null {
+  const payload = readScenePayload(row.payload);
+  if (!payload) return null;
+  const stored = pictureOf(row.facets);
+  return sceneCardView(payload, {
+    slug: row.slug,
+    official: row.isOfficial,
+    picture: stored ? scenePictureUrl(row.id, stored.key) : null,
+  });
+}
+
 function toCard(row: ItemRow, tags: string[] = []): CommunityItemCard {
   const page =
     row.type === "page-template" ? readPageTemplate(row.payload)?.page : null;
+  const scene = row.type === "scene" ? sceneOfRow(row) : null;
   return {
     id: row.id,
     type: row.type as CommunityItemType,
@@ -239,6 +262,7 @@ function toCard(row: ItemRow, tags: string[] = []): CommunityItemCard {
       : null,
     preview: previewOf(row),
     ...(page ? { page } : {}),
+    ...(scene ? { scene } : {}),
   };
 }
 
@@ -286,14 +310,19 @@ async function entriesFor(
 
 /**
  * Whether a card may be listed: a kit needs its page template and a
- * collection at least 2 visible items, once removed items stop showing.
+ * collection at least 2 visible items, once removed items stop showing; a
+ * scene a payload that reads, and a copy of a generated scene needs
+ * Generate released (/sekai draws copies only then).
  */
 const listable = (card: CommunityItemCard) =>
   card.type === "kit"
     ? Boolean(card.page)
     : card.type === "collection"
       ? (card.itemCount ?? 0) >= 2
-      : true;
+      : card.type === "scene"
+        ? Boolean(card.scene) &&
+          (card.scene?.kind === "built-in" || SCENE_GENERATE_RELEASED)
+        : true;
 
 async function toCards(rows: ItemRow[]): Promise<CommunityItemCard[]> {
   return (await buildCards(rows)).filter(listable);
@@ -459,6 +488,85 @@ export async function listFrames(
   return [...official, ...missing, ...others];
 }
 
+/**
+ * QR Sekai scenes: the released scenes as @qrdx's items, from code, then
+ * the members' (lib/community/scene-official.ts).
+ */
+export async function listScenes(
+  options: Omit<ListOptions, "type"> = {},
+): Promise<CommunityItemCard[]> {
+  if (
+    options.official === false ||
+    options.featured ||
+    options.profileId ||
+    options.createdBy ||
+    options.savedBy ||
+    options.since
+  ) {
+    return listItems({
+      ...options,
+      type: "scene",
+      limit: options.limit ?? 200,
+    });
+  }
+  const members = options.official
+    ? []
+    : await listItems({
+        ...options,
+        type: "scene",
+        official: false,
+        limit: options.limit ?? 200,
+      });
+  return [...officialSceneCards(), ...members];
+}
+
+/**
+ * Members' scenes as /sekai picks them (app/api/sekai/community): most
+ * liked, then most used, then newest; or the one with `slug`. Each with its
+ * payload (a copy's spec is public: it's in the community under CC0). Copies
+ * of generated scenes only while Generate is released.
+ */
+export async function memberSceneEntries(options: {
+  slug?: string;
+  limit: number;
+}): Promise<CommunitySceneEntry[]> {
+  return guardedRead(async () => {
+    const rows = (await itemsQuery()
+      .where(
+        and(
+          visible(),
+          eq(communityItem.type, "scene"),
+          eq(communityItem.isOfficial, false),
+          ...(options.slug ? [eq(communityItem.slug, options.slug)] : []),
+        ),
+      )
+      .orderBy(...orderOf({ sort: "popular" }))
+      .limit(options.limit)) as ItemRow[];
+    return rows.flatMap((row) => {
+      const payload = readScenePayload(row.payload);
+      if (!payload) return [];
+      if (payload.scene.kind === "generated" && !SCENE_GENERATE_RELEASED) {
+        return [];
+      }
+      const stored = pictureOf(row.facets);
+      return [
+        {
+          slug: row.slug,
+          name: row.name,
+          description: row.description,
+          by: row.handle ? `@${row.handle}` : row.displayName,
+          payload,
+          swatch: sceneSwatch(payload),
+          picture: stored ? scenePictureUrl(row.id, stored.key) : null,
+          page: itemPath("scene", row.slug),
+          likeCount: Number(row.likeCount),
+          useCount: Number(row.useCount),
+        },
+      ];
+    });
+  }, []);
+}
+
 // ─── Sitemap (app/(app)/(home)/community/sitemap.ts) ───────────────────────
 
 /**
@@ -484,7 +592,10 @@ export async function sitemapItems(): Promise<SitemapItem[]> {
       )
       .leftJoin(userTable, eq(userTable.id, communityProfile.userId))
       .where(visible());
-    const grouped = (type: string) => type === "collection" || type === "kit";
+    // Listed only while their cards are (listable): a collection or kit
+    // with its items, a scene whose payload reads and that /sekai can draw
+    const grouped = (type: string) =>
+      type === "collection" || type === "kit" || type === "scene";
     const groupIds = rows.filter((row) => grouped(row.type)).map((r) => r.id);
     const listed = new Set(
       groupIds.length > 0
@@ -916,6 +1027,7 @@ export async function getItem(
     const official = findOfficialFrame(slug);
     if (official) return officialFrameDetail(official);
   }
+  if (type === "scene") return findOfficialScene(slug);
   return null;
 }
 
@@ -956,12 +1068,12 @@ export async function moreFromCreator(
     });
     return cards.filter((card) => card.slug !== item.slug).slice(0, limit);
   }
-  return officialFrameCards()
+  return (item.type === "scene" ? officialSceneCards() : officialFrameCards())
     .filter((card) => card.slug !== item.slug)
     .slice(0, limit);
 }
 
-/** A public profile by handle; @qrdx works without its row (frames only). */
+/** A public profile by handle; @qrdx works without its row (official frames and scenes). */
 export async function getProfileByHandle(
   handle: string,
 ): Promise<CommunityProfileView | null> {
@@ -994,12 +1106,15 @@ export async function getProfileByHandle(
       "collection",
       "page-template",
       "kit",
+      "scene",
     ];
     const lists = await Promise.all(
       types.map((type) =>
         type === "frame" && official
           ? listFrames({ official: true })
-          : listItems({ type, profileId: profile.id, limit: 200 }),
+          : type === "scene" && official
+            ? Promise.resolve(officialSceneCards())
+            : listItems({ type, profileId: profile.id, limit: 200 }),
       ),
     );
     const items = lists.flat();
@@ -1022,7 +1137,7 @@ export async function getProfileByHandle(
   }, null);
   if (found) return found;
   if (handle !== OFFICIAL_HANDLE) return null;
-  const items = officialFrameCards();
+  const items = [...officialFrameCards(), ...officialSceneCards()];
   return {
     creator: items[0]?.creator ?? {
       profileId: null,
@@ -1394,6 +1509,8 @@ export interface FullTextSearch {
   query: string;
   words: string[];
   type?: CommunityItemType;
+  /** Without `type`: only these types (the API's), else every type */
+  types?: readonly CommunityItemType[];
   tag?: string;
   limit: number;
   offset: number;
@@ -1417,6 +1534,9 @@ export function fullTextSearchQueries(options: FullTextSearch) {
   const where = and(
     visible(),
     ...(options.type ? [eq(communityItem.type, options.type)] : []),
+    ...(!options.type && options.types
+      ? [inArray(communityItem.type, [...options.types])]
+      : []),
     ...(options.tag ? [tagged(options.tag)] : []),
     or(
       sql`${SEARCH_DOCUMENT} @@ ${tsquery}`,
