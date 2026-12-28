@@ -110,7 +110,7 @@ const NOTE = t("nav.proPreview.note", {
   interval: "month",
   reminderDays: 3,
 });
-const WHEN_IT_ENDS = t("nav.proPreview.whenItEnds");
+const WHEN_IT_ENDS = t("nav.proPreview.whenItEnds", { scenes: "yes" });
 
 describe("the Free plan card on Plan & usage (1)", () => {
   // As the page composes it for a Free workspace that may start a preview:

@@ -263,7 +263,7 @@
       "start": "Try Pro free for {days, number} days",
       "note": "A card is needed. After the trial, Pro is {interval, select, year {{price} a year} other {{price} a month}} unless you cancel in Manage billing before it ends, and you get a reminder email {reminderDays, number} days before.",
       "noteNoPrice": "A card is needed. After the trial, Pro's price is charged unless you cancel in Manage billing before it ends, and you get a reminder email {reminderDays, number} days before.",
-      "whenItEnds": "AI art and AI chat stay at Free's allowance during the trial. If you cancel, you move to Free and your codes keep redirecting; codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade.",
+      "whenItEnds": "AI art and AI chat stay at Free's allowance during the trial{scenes, select, yes {, and generated 3D scenes start with your first payment} other {}}. If you cancel, you move to Free and your codes keep redirecting; codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade.",
       "started": "Your Pro trial runs until {date}. Then {interval, select, year {{price} a year} other {{price} a month}}, unless you cancel in Manage billing before then.",
       "errors": {
         "alreadyUsed": "This account has had a free trial, a Pro preview or a subscription before, so it can't start a trial. You can still upgrade to Pro.",
@@ -281,7 +281,7 @@
       "preview": {
         "note": "No card needed, and nothing is charged when it ends. If you stay on Pro after that, it's {month} a month or {year} a year.",
         "noteNoPrice": "No card needed, and nothing is charged when it ends. If you stay on Pro after that, it's $7 a month or $69 a year.",
-        "whenItEnds": "When the preview ends you move to Free and your codes keep redirecting; codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the preview.",
+        "whenItEnds": "When the preview ends you move to Free and your codes keep redirecting; codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the preview{scenes, select, yes {, and generated 3D scenes come with your first payment} other {}}.",
         "started": "Your Pro preview is on until {date}.",
         "errors": {
           "alreadyUsed": "You've already used your Pro preview.",
@@ -10684,7 +10684,7 @@
             "proPreview": {
               "title": "Pro trial",
               "endsOn": "Ends on {date}.",
-              "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. If you have more active codes than Free includes when it ends, only that many stay editable, with their analytics, and the rest are frozen, as when a paid plan ends: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the trial.",
+              "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. If you have more active codes than Free includes when it ends, only that many stay editable, with their analytics, and the rest are frozen, as when a paid plan ends: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the trial{scenes, select, yes {, and generated 3D scenes come with your first payment} other {}}.",
               "buyToKeep": "To keep Pro after that, buy it here.",
               "endsInDays": "{days, plural, one {# day} other {# days}} left — ends on {date}."
             },
