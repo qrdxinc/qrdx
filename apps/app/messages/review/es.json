@@ -435,6 +435,42 @@
     "source": "12657108fe56",
     "status": "machine"
   },
+  "nav.postDownloadUpgrade.title": {
+    "source": "2a4ec9de81c2",
+    "status": "machine"
+  },
+  "nav.postDownloadUpgrade.saleBadge": {
+    "source": "732407c00138",
+    "status": "machine"
+  },
+  "nav.postDownloadUpgrade.saleBody": {
+    "source": "122b7d2d3567",
+    "status": "machine"
+  },
+  "nav.postDownloadUpgrade.body": {
+    "source": "26725fb33933",
+    "status": "machine"
+  },
+  "nav.postDownloadUpgrade.unlimitedDynamic": {
+    "source": "510ec33b5cd6",
+    "status": "machine"
+  },
+  "nav.postDownloadUpgrade.fullAnalytics": {
+    "source": "1dae64918ed5",
+    "status": "machine"
+  },
+  "nav.postDownloadUpgrade.saleCta": {
+    "source": "116149878f32",
+    "status": "machine"
+  },
+  "nav.postDownloadUpgrade.cta": {
+    "source": "5006e45ef9b3",
+    "status": "machine"
+  },
+  "nav.postDownloadUpgrade.dismiss": {
+    "source": "48845bff334a",
+    "status": "machine"
+  },
   "nav.getProDialog.upgradeToValue": {
     "source": "0cad1cf6201f",
     "status": "machine"
@@ -493,6 +529,10 @@
   },
   "nav.getProDialog.highlights.pro.readyArt": {
     "source": "de0d277d776f",
+    "status": "machine"
+  },
+  "nav.getProDialog.highlights.pro.sceneGenerate": {
+    "source": "ad47669e4f23",
     "status": "machine"
   },
   "nav.getProDialog.highlights.pro.unlimited": {
@@ -3917,6 +3957,58 @@
   },
   "scanPages.hosted.consent.cookieSettings": {
     "source": "df9b9219f0e5",
+    "status": "machine"
+  },
+  "scanPages.hosted.wallet.apple": {
+    "source": "321d74d11f1f",
+    "status": "machine"
+  },
+  "scanPages.hosted.wallet.google": {
+    "source": "a03c447b6015",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.button": {
+    "source": "58e6fe76b6f9",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.title": {
+    "source": "2ff6375ff4c2",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.titleNoName": {
+    "source": "58e6fe76b6f9",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.note": {
+    "source": "40ad1a538a85",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.thanks": {
+    "source": "c8fb4d346f48",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.close": {
+    "source": "7d9eb7acb13e",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.fields.name": {
+    "source": "dcd1d5223f73",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.fields.email": {
+    "source": "969ccbd3cf63",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.fields.phone": {
+    "source": "63dceb8800b2",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.fields.company": {
+    "source": "de4743c87973",
+    "status": "machine"
+  },
+  "scanPages.hosted.exchange.fields.note": {
+    "source": "d8da2c49df39",
     "status": "machine"
   },
   "barcodeTool.pickColor": {
@@ -8569,6 +8661,86 @@
   },
   "editor.actionBar.downloadDialog.finishedSizeOnPage": {
     "source": "af4705c86c34",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animated": {
+    "source": "d1d632796f8a",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animationSummary": {
+    "source": "75d3a389c2c9",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.preset": {
+    "source": "1dd10f244a62",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.format": {
+    "source": "50009ce1da4d",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.scanSafe": {
+    "source": "9ad1ee97f066",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.previewFailed": {
+    "source": "12fda4363ee0",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.presets.cta-pulse": {
+    "source": "4a36afd20482",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.presets.frame-entrance": {
+    "source": "ef4f159bcbd2",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.presets.gradient-shimmer": {
+    "source": "49c696a251da",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.presets.module-wave": {
+    "source": "8e71f0c39f99",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.presets.tv-lower-third": {
+    "source": "b9e89d020b39",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.presetHints.cta-pulse": {
+    "source": "f7b9af853abe",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.presetHints.frame-entrance": {
+    "source": "a555a253d3aa",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.presetHints.gradient-shimmer": {
+    "source": "0ac725e13ba8",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.presetHints.module-wave": {
+    "source": "ce77f756254a",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.presetHints.tv-lower-third": {
+    "source": "e569588401aa",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.formatHints.gif": {
+    "source": "9f2ba3de146c",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.formatHints.webm": {
+    "source": "abbacc83fee8",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.formatHints.mp4": {
+    "source": "b6516d92c75e",
+    "status": "machine"
+  },
+  "editor.actionBar.downloadDialog.animation.formatHints.lottie": {
+    "source": "25a01432de7a",
     "status": "machine"
   },
   "editor.actionBar.downloadDialog.threeD.tile": {
@@ -13787,6 +13959,14 @@
     "source": "f1ad58e5b03b",
     "status": "machine"
   },
+  "editor.controlSections.logoControls.workspaceLogos": {
+    "source": "787ea530d9fa",
+    "status": "machine"
+  },
+  "editor.controlSections.logoControls.useWorkspaceLogo": {
+    "source": "a622e464b086",
+    "status": "machine"
+  },
   "editor.controlSections.logoCropControls.shape": {
     "source": "e0e492707f85",
     "status": "machine"
@@ -16689,6 +16869,18 @@
   },
   "editor.playground.stage.scan.map": {
     "source": "8d9946928692",
+    "status": "machine"
+  },
+  "editor.brandKit.locked": {
+    "source": "dd6eb6d2b2c9",
+    "status": "machine"
+  },
+  "editor.brandKit.scoreBlocked": {
+    "source": "65c1ee5548df",
+    "status": "machine"
+  },
+  "editor.brandKit.scoreWarn": {
+    "source": "80fc6848f92c",
     "status": "machine"
   },
   "playground.heading": {
@@ -32335,6 +32527,126 @@
     "source": "06c71b63da3e",
     "status": "machine"
   },
+  "app.dashboard.settings.brand.page.title": {
+    "source": "b10fee6e04dd",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.description": {
+    "source": "774d8657238c",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.sectionHelp": {
+    "source": "07bf36a96b58",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.loading": {
+    "source": "b02e1e6a5c3f",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.foreground": {
+    "source": "ce1deb4c8080",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.background": {
+    "source": "43fbc2359d71",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.accent": {
+    "source": "dc48afd2e277",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.addColor": {
+    "source": "34b3a7bb427a",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.remove": {
+    "source": "c3812fc4acb8",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.logos": {
+    "source": "2de382b9aa9d",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.addLogo": {
+    "source": "502b7ebeac95",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.logoName": {
+    "source": "d707dc2f1936",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.fonts": {
+    "source": "ba789671319a",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.frames": {
+    "source": "86eae6105403",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.defaultFrame": {
+    "source": "39954fc2204b",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.none": {
+    "source": "dc937b598926",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.lockDesign": {
+    "source": "029841dec618",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.lockHelp": {
+    "source": "7bff94c9d4d3",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.minScanScore": {
+    "source": "b6a2fd21af49",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.minScanScoreHelp": {
+    "source": "2beda6b678db",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.scanScoreMode": {
+    "source": "c9bc14451c8a",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.block": {
+    "source": "bfb3cb0c8e7a",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.warn": {
+    "source": "8b1e0416d993",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.save": {
+    "source": "494380ad4e41",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.saved": {
+    "source": "ff91decd78ec",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.readOnly": {
+    "source": "790a4f4df199",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.invalidColor": {
+    "source": "7a343ced6040",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.tooManyColors": {
+    "source": "af70393f2d92",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.tooManyLogos": {
+    "source": "bbcd191748f7",
+    "status": "machine"
+  },
+  "app.dashboard.settings.brand.page.logoTooLarge": {
+    "source": "dc6edbdbc42c",
+    "status": "machine"
+  },
   "app.dashboard.themes.page.newTheme": {
     "source": "56ce19dd51f4",
     "status": "machine"
@@ -35129,6 +35441,10 @@
   },
   "app.pageTitles.clientPortal": {
     "source": "a26687bd738a",
+    "status": "machine"
+  },
+  "app.pageTitles.brandKit": {
+    "source": "b10fee6e04dd",
     "status": "machine"
   },
   "app.publicStats.qrdxHome": {
