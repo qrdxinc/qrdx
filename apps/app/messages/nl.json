@@ -251,7 +251,7 @@
       "start": "Probeer Pro {days, number} dagen gratis",
       "note": "Een kaart is nodig. Na de proefperiode kost Pro {interval, select, year {{price} per jaar} other {{price} per maand}}, tenzij je opzegt via Manage billing voordat de proefperiode eindigt. Je krijgt {reminderDays, number} dagen van tevoren een herinneringsmail.",
       "noteNoPrice": "Een kaart is nodig. Na de proefperiode wordt de prijs van Pro in rekening gebracht, tenzij je opzegt via Manage billing voordat de proefperiode eindigt. Je krijgt {reminderDays, number} dagen van tevoren een herinneringsmail.",
-      "whenItEnds": "AI-kunst en AI-chat blijven tijdens de proefperiode op de limiet van Gratis. Als je opzegt, ga je terug naar Gratis en blijven je codes doorsturen; codes boven de limiet van Gratis zijn bevroren totdat je upgradet of kiest welke je houdt: ze blijven scans registreren, en om die scans te bekijken heb je een upgrade nodig.",
+      "whenItEnds": "AI-kunst en AI-chat blijven tijdens de proefperiode binnen de limiet van Gratis{scenes, select, yes {, en gegenereerde 3D-scènes starten met je eerste betaling} other {}}. Als je opzegt, ga je terug naar Gratis en blijven je codes doorsturen; codes boven de limiet van Gratis zijn bevroren tot je upgradet of kiest welke je houdt: ze blijven scans registreren, maar om die scans te zien heb je een upgrade nodig.",
       "started": "Je Pro-proefperiode loopt tot {date}. Daarna betaal je {interval, select, year {{price} per jaar} other {{price} per maand}}, tenzij je eerder opzegt via Manage billing.",
       "errors": {
         "alreadyUsed": "Dit account heeft al eens een gratis proefperiode, een Pro-preview of een abonnement gehad, dus je kunt geen proefperiode starten. Je kunt nog wel upgraden naar Pro.",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "Geen creditcard nodig en er wordt niets afgeschreven als de proefperiode afloopt. Blijf je daarna op Pro, dan betaal je {month} per maand of {year} per jaar.",
         "noteNoPrice": "Geen creditcard nodig en er wordt niets afgeschreven als de proefperiode afloopt. Blijf je daarna op Pro, dan betaal je $7 per maand of $69 per jaar.",
-        "whenItEnds": "Als de preview afloopt, ga je terug naar Gratis en blijven je codes doorsturen; codes boven de limiet van Gratis zijn bevroren totdat je upgradet of kiest welke je houdt: ze blijven scans registreren, en om die scans te bekijken heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de preview op de limiet van Gratis.",
+        "whenItEnds": "Als de preview afloopt, ga je terug naar Gratis en blijven je codes doorsturen; codes boven de limiet van Gratis zijn bevroren tot je upgradet of kiest welke je houdt: ze blijven scans registreren, maar om die scans te zien heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de preview binnen de limiet van Gratis{scenes, select, yes {, en gegenereerde 3D-scènes komen met je eerste betaling} other {}}.",
         "started": "Je Pro-preview loopt tot {date}.",
         "errors": {
           "alreadyUsed": "Je hebt je Pro-preview al gebruikt.",
@@ -10149,7 +10149,7 @@
             "proPreview": {
               "title": "Pro-proefperiode",
               "endsOn": "Eindigt op {date}.",
-              "whenItEnds": "Als het afloopt, blijven je codes doorverwijzen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Heb je dan meer actieve codes dan Gratis bevat, dan blijven alleen zoveel codes bewerkbaar, met hun analytics, en wordt de rest bevroren, net als wanneer een betaald abonnement afloopt: ze blijven scans registreren, maar om die scans te zien heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de proefperiode binnen het tegoed van Gratis.",
+              "whenItEnds": "Als het afloopt, blijven je codes doorsturen en tellen nieuwe dingen weer mee voor de limieten van Gratis. Als je dan meer actieve codes hebt dan Gratis bevat, blijven alleen zoveel codes bewerkbaar, met hun analytics, en wordt de rest bevroren, net als wanneer een betaald abonnement eindigt: ze blijven scans registreren, en om die scans te zien heb je een upgrade nodig. AI-kunst en AI-chat blijven tijdens de proefperiode op het tegoed van Gratis{scenes, select, yes {, en gegenereerde 3D-scènes komen erbij met je eerste betaling} other {}}.",
               "buyToKeep": "Wil je Pro daarna houden? Koop het hier.",
               "endsInDays": "Nog {days, plural, one {# dag} other {# dagen}} — eindigt op {date}."
             },

@@ -251,7 +251,7 @@
       "start": "Essayez Pro gratuitement pendant {days, number} jours",
       "note": "Une carte est nécessaire. Après l’essai, Pro est facturé {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant la fin de l’essai. Vous recevez un e-mail de rappel {reminderDays, number} jours avant.",
       "noteNoPrice": "Une carte est nécessaire. Après l’essai, le prix de Pro est facturé, sauf si vous résiliez dans Gérer la facturation avant la fin de l’essai. Vous recevez un e-mail de rappel {reminderDays, number} jours avant.",
-      "whenItEnds": "L’art IA et le chat IA restent limités au quota du plan Gratuit pendant l’essai. Si vous annulez, vous passez au plan Gratuit et vos codes continuent de rediriger ; les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, et pour voir ces scans, il faut passer à un plan supérieur.",
+      "whenItEnds": "L’art IA et le chat IA restent au quota du plan Gratuit pendant l’essai{scenes, select, yes {, et les scènes 3D générées commencent avec votre premier paiement} other {}}. Si vous annulez, vous passez au plan Gratuit et vos codes continuent de rediriger ; les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, mais pour les consulter, il faut passer à un plan supérieur.",
       "started": "Votre essai de Pro court jusqu’au {date}. Ensuite, {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant cette date.",
       "errors": {
         "alreadyUsed": "Ce compte a déjà bénéficié d’un essai gratuit, d’un aperçu de Pro ou d’un abonnement, il ne peut donc pas démarrer d’essai. Vous pouvez toujours passer à Pro.",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "Aucune carte bancaire requise, et rien n’est facturé à la fin de l’essai. Si vous restez sur Pro ensuite, le tarif est de {month} par mois ou {year} par an.",
         "noteNoPrice": "Aucune carte bancaire requise, et rien n’est facturé à la fin de l’essai. Si vous restez sur Pro ensuite, le tarif est de 7 $ par mois ou 69 $ par an.",
-        "whenItEnds": "À la fin de l’aperçu, vous passez au plan Gratuit et vos codes continuent de rediriger ; les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, et pour voir ces scans, il faut passer à un plan supérieur. L’art IA et le chat IA restent limités au quota du plan Gratuit pendant l’aperçu.",
+        "whenItEnds": "À la fin de l’aperçu, vous passez au plan Gratuit et vos codes continuent de rediriger ; les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, mais pour les consulter, il faut passer à un plan supérieur. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’aperçu{scenes, select, yes {, et les scènes 3D générées arrivent avec votre premier paiement} other {}}.",
         "started": "Votre aperçu Pro est actif jusqu’au {date}.",
         "errors": {
           "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
@@ -10149,7 +10149,7 @@
             "proPreview": {
               "title": "Essai Pro",
               "endsOn": "Se termine le {date}.",
-              "whenItEnds": "À la fin, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites du plan Gratuit. Si vous avez alors plus de codes actifs que le plan Gratuit n’en inclut, seuls ce nombre de codes restent modifiables, avec leurs statistiques, et les autres sont gelés, comme à la fin d’un plan payant : ils continuent d’enregistrer les scans, mais pour consulter ces scans, il faut passer à un plan supérieur. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’essai.",
+              "whenItEnds": "À la fin de l’essai, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites du forfait Gratuit. Si vous avez plus de codes actifs que ce que le forfait Gratuit inclut à ce moment-là, seul ce nombre reste modifiable, avec leurs statistiques, et les autres sont gelés, comme à la fin d’un forfait payant : ils continuent d’enregistrer les scans, mais pour les consulter, il faut passer à un forfait supérieur. L’art IA et le chat IA restent au quota du forfait Gratuit pendant l’essai{scenes, select, yes {, et les scènes 3D générées sont incluses avec votre premier paiement} other {}}.",
               "buyToKeep": "Pour conserver Pro ensuite, achetez-le ici.",
               "endsInDays": "{days, plural, one {# jour restant} other {# jours restants}} — se termine le {date}."
             },

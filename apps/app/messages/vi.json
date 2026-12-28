@@ -251,7 +251,7 @@
       "start": "Dùng thử Pro miễn phí {days, number} ngày",
       "note": "Bạn cần thêm thẻ. Sau thời gian dùng thử, Pro sẽ là {interval, select, year {{price} một năm} other {{price} một tháng}} trừ khi bạn hủy trong Manage billing trước khi hết hạn dùng thử, và bạn sẽ nhận email nhắc nhở {reminderDays, number} ngày trước đó.",
       "noteNoPrice": "Bạn cần thêm thẻ. Sau thời gian dùng thử, giá của Pro sẽ được tính phí trừ khi bạn hủy trong Manage billing trước khi hết hạn dùng thử, và bạn sẽ nhận email nhắc nhở {reminderDays, number} ngày trước đó.",
-      "whenItEnds": "Tính năng nghệ thuật AI và trò chuyện AI giữ nguyên hạn mức của gói Miễn phí trong thời gian dùng thử. Nếu bạn hủy, bạn sẽ chuyển sang gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã muốn giữ: các mã này vẫn tiếp tục ghi nhận lượt quét, và để xem các lượt quét đó bạn cần nâng cấp.",
+      "whenItEnds": "Nghệ thuật AI và trò chuyện AI giữ ở mức cho phép của gói Miễn phí trong thời gian dùng thử{scenes, select, yes {, còn cảnh 3D được tạo sẽ bắt đầu từ lần thanh toán đầu tiên của bạn} other {}}. Nếu bạn hủy, bạn sẽ chuyển về gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ: chúng vẫn ghi lại lượt quét, nhưng để xem các lượt quét đó bạn cần nâng cấp.",
       "started": "Bản dùng thử Pro của bạn kéo dài đến {date}. Sau đó là {interval, select, year {{price} một năm} other {{price} một tháng}}, trừ khi bạn hủy trong Manage billing trước thời điểm đó.",
       "errors": {
         "alreadyUsed": "Tài khoản này đã từng dùng thử miễn phí, xem trước Pro hoặc có gói đăng ký, nên không thể bắt đầu dùng thử. Bạn vẫn có thể nâng cấp lên Pro.",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "Không cần thẻ và sẽ không bị tính phí khi kết thúc dùng thử. Nếu bạn tiếp tục dùng Pro, giá là {month} một tháng hoặc {year} một năm.",
         "noteNoPrice": "Không cần thẻ và sẽ không bị tính phí khi kết thúc dùng thử. Nếu bạn tiếp tục dùng Pro, giá là $7 một tháng hoặc $69 một năm.",
-        "whenItEnds": "Khi bản xem trước kết thúc, bạn sẽ chuyển sang gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã muốn giữ: các mã này vẫn tiếp tục ghi nhận lượt quét, và để xem các lượt quét đó bạn cần nâng cấp. Tính năng nghệ thuật AI và trò chuyện AI giữ nguyên hạn mức của gói Miễn phí trong thời gian xem trước.",
+        "whenItEnds": "Khi bản dùng thử kết thúc, bạn sẽ chuyển về gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ: chúng vẫn ghi lại lượt quét, nhưng để xem các lượt quét đó bạn cần nâng cấp. Nghệ thuật AI và trò chuyện AI giữ ở mức cho phép của gói Miễn phí trong thời gian dùng thử{scenes, select, yes {, còn cảnh 3D được tạo sẽ có cùng với lần thanh toán đầu tiên của bạn} other {}}.",
         "started": "Bạn đang dùng thử Pro đến {date}.",
         "errors": {
           "alreadyUsed": "Bạn đã dùng thử Pro rồi.",
@@ -10149,7 +10149,7 @@
             "proPreview": {
               "title": "Dùng thử Pro",
               "endsOn": "Kết thúc vào {date}.",
-              "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những thứ mới sẽ lại được tính vào giới hạn của gói Miễn phí. Nếu khi đó bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, chỉ đúng số mã đó vẫn có thể chỉnh sửa, cùng với dữ liệu phân tích của chúng, còn các mã còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc: chúng vẫn ghi nhận lượt quét, nhưng muốn xem các lượt quét đó thì cần nâng cấp. Tranh AI và trò chuyện AI vẫn ở mức cho phép của gói Miễn phí trong thời gian dùng thử.",
+              "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những nội dung mới sẽ lại được tính vào giới hạn của gói Miễn phí. Nếu khi đó bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, chỉ số mã tương ứng vẫn có thể chỉnh sửa, cùng với dữ liệu phân tích của chúng, còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc: chúng vẫn ghi lại lượt quét, nhưng để xem các lượt quét đó bạn cần nâng cấp. Ảnh nghệ thuật AI và trò chuyện AI giữ nguyên hạn mức của gói Miễn phí trong thời gian dùng thử{scenes, select, yes {, và các cảnh 3D được tạo sẽ có cùng với lần thanh toán đầu tiên của bạn} other {}}.",
               "buyToKeep": "Để tiếp tục dùng Pro sau đó, hãy mua tại đây.",
               "endsInDays": "Còn {days, plural, other {# ngày}} — kết thúc vào {date}."
             },

@@ -124,6 +124,9 @@ const { PlanLimitsProvider } = await import(
 const { ProPreviewButton } = await import(
   "@/components/billing/pro-preview-button"
 );
+const { AvailabilityProvider } = await import(
+  "@/components/availability-provider"
+);
 const { PlaygroundLimitCard } = await import(
   "@/components/editor/dynamic-link-toggle"
 );
@@ -330,11 +333,36 @@ describe("the preview button's events", () => {
       `reminder email ${PRO_TRIAL_REMINDER_DAYS} days before`,
     );
     expect(second).toContain("AI art and AI chat stay at Free's allowance");
+    // Generate has no allowance until the first payment
+    // (lib/scenes/allowance.ts).
+    expect(second).toContain(
+      "AI art and AI chat stay at Free's allowance during the trial, and generated 3D scenes start with your first payment.",
+    );
     expect(second).toContain("If you cancel, you move to Free");
     expect(second).toContain("codes keep redirecting");
     expect(second).not.toMatch(/from \d+ December/);
     expect(`${first} ${second}`).not.toMatch(/no card|nothing is charged/i);
     expect(lines[1]?.classList.contains("text-muted-foreground/80")).toBe(true);
+  });
+
+  it("names generated 3D scenes only where Generate is offered", async () => {
+    for (const offer of ["trial", "preview"] as const) {
+      await render(
+        <AvailabilityProvider
+          value={{
+            unavailable: ["sceneGenerate"],
+            hiddenPaths: [],
+            hiddenIntegrations: [],
+          }}
+        >
+          <ProPreviewButton offer={offer} source="limit_dialog" />
+        </AvailabilityProvider>,
+      );
+      expect(container.textContent).toContain(
+        `AI art and AI chat stay at Free's allowance during the ${offer}.`,
+      );
+      expect(container.textContent).not.toMatch(/3D scene/);
+    }
   });
 
   it("prices it in the currency checkout charges, as the upgrade buttons do", async () => {
@@ -375,7 +403,7 @@ describe("the button at the wall (the no-card preview)", () => {
       "codes over Free's limit are frozen until you upgrade or choose which to keep",
     );
     expect(container.textContent).toContain(
-      "AI art and AI chat stay at Free's allowance during the preview.",
+      "AI art and AI chat stay at Free's allowance during the preview, and generated 3D scenes come with your first payment.",
     );
     expect(container.textContent).not.toContain("A card is needed");
     expect(container.textContent).toContain("$7");

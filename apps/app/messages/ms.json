@@ -251,7 +251,7 @@
       "start": "Cuba Pro percuma selama {days, number} hari",
       "note": "Kad diperlukan. Selepas percubaan, Pro berharga {interval, select, year {{price} setahun} other {{price} sebulan}} melainkan anda membatalkannya dalam Manage billing sebelum percubaan tamat, dan anda akan menerima e-mel peringatan {reminderDays, number} hari sebelumnya.",
       "noteNoPrice": "Kad diperlukan. Selepas percubaan, harga Pro akan dicaj melainkan anda membatalkannya dalam Manage billing sebelum percubaan tamat, dan anda akan menerima e-mel peringatan {reminderDays, number} hari sebelumnya.",
-      "whenItEnds": "Seni AI dan sembang AI kekal pada peruntukan Percuma semasa percubaan. Jika anda membatalkan, anda beralih ke Percuma dan kod anda terus mengubah hala; kod yang melebihi had Percuma dibekukan sehingga anda menaik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu menaik taraf.",
+      "whenItEnds": "Seni AI dan sembang AI kekal pada peruntukan Percuma semasa percubaan{scenes, select, yes {, dan babak 3D yang dijana bermula dengan bayaran pertama anda} other {}}. Jika anda membatalkan, anda akan beralih ke Percuma dan kod anda terus mengubah hala; kod yang melebihi had Percuma dibekukan sehingga anda naik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu naik taraf.",
       "started": "Percubaan Pro anda berjalan sehingga {date}. Selepas itu {interval, select, year {{price} setahun} other {{price} sebulan}}, melainkan anda membatalkannya dalam Manage billing sebelum itu.",
       "errors": {
         "alreadyUsed": "Akaun ini pernah mendapat percubaan percuma, pratonton Pro atau langganan sebelum ini, jadi tidak boleh memulakan percubaan. Anda masih boleh naik taraf ke Pro.",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "Tanpa kad, dan tiada caj dikenakan apabila tempoh ini tamat. Jika anda kekal dengan Pro selepas itu, harganya {month} sebulan atau {year} setahun.",
         "noteNoPrice": "Tanpa kad, dan tiada caj dikenakan apabila tempoh ini tamat. Jika anda kekal dengan Pro selepas itu, harganya $7 sebulan atau $69 setahun.",
-        "whenItEnds": "Apabila pratonton tamat, anda beralih ke Percuma dan kod anda terus mengubah hala; kod yang melebihi had Percuma dibekukan sehingga anda menaik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu menaik taraf. Seni AI dan sembang AI kekal pada peruntukan Percuma semasa pratonton.",
+        "whenItEnds": "Apabila pratonton tamat, anda beralih ke Percuma dan kod anda terus mengubah hala; kod yang melebihi had Percuma dibekukan sehingga anda naik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu naik taraf. Seni AI dan sembang AI kekal pada peruntukan Percuma semasa pratonton{scenes, select, yes {, dan babak 3D yang dijana disertakan bersama bayaran pertama anda} other {}}.",
         "started": "Pratonton Pro anda aktif sehingga {date}.",
         "errors": {
           "alreadyUsed": "Anda sudah menggunakan pratonton Pro anda.",
@@ -10149,7 +10149,7 @@
             "proPreview": {
               "title": "Percubaan Pro",
               "endsOn": "Tamat pada {date}.",
-              "whenItEnds": "Apabila tamat, kod anda terus mengubah hala dan item baharu dikira semula dalam had pelan Percuma. Jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma pada ketika itu, hanya sejumlah itu kekal boleh diedit, bersama analitiknya, dan selebihnya dibekukan, seperti apabila pelan berbayar tamat: kod tersebut terus merekod imbasan, dan untuk melihat imbasan itu anda perlu naik taraf. Seni AI dan sembang AI kekal pada peruntukan pelan Percuma sepanjang percubaan.",
+              "whenItEnds": "Apabila ia tamat, kod anda terus mengubah hala dan perkara baharu dikira semula dalam had Percuma. Jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam Percuma apabila ia tamat, hanya sebanyak itu kekal boleh disunting, bersama analitiknya, dan selebihnya dibekukan, seperti apabila pelan berbayar tamat: kod itu terus merekod imbasan, dan untuk melihat imbasan tersebut anda perlu naik taraf. Seni AI dan sembang AI kekal pada peruntukan Percuma sepanjang percubaan{scenes, select, yes {, dan babak 3D yang dijana disertakan dengan pembayaran pertama anda} other {}}.",
               "buyToKeep": "Untuk terus menggunakan Pro selepas itu, beli di sini.",
               "endsInDays": "{days, plural, one {# hari} other {# hari}} lagi — tamat pada {date}."
             },
