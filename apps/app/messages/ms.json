@@ -251,7 +251,7 @@
       "start": "Cuba Pro percuma selama {days, number} hari",
       "note": "Kad diperlukan. Selepas percubaan, Pro berharga {interval, select, year {{price} setahun} other {{price} sebulan}} melainkan anda membatalkannya dalam Manage billing sebelum percubaan tamat, dan anda akan menerima e-mel peringatan {reminderDays, number} hari sebelumnya.",
       "noteNoPrice": "Kad diperlukan. Selepas percubaan, harga Pro akan dicaj melainkan anda membatalkannya dalam Manage billing sebelum percubaan tamat, dan anda akan menerima e-mel peringatan {reminderDays, number} hari sebelumnya.",
-      "whenItEnds": "Seni AI dan sembang AI kekal pada peruntukan Percuma semasa percubaan. Jika anda membatalkan, anda beralih ke Percuma dan kod anda terus mengubah hala; kod yang melebihi had Percuma dibekukan sehingga anda menaik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu menaik taraf.",
+      "whenItEnds": "Seni AI dan sembang AI kekal pada peruntukan Percuma semasa percubaan{scenes, select, yes {, dan babak 3D yang dijana bermula dengan bayaran pertama anda} other {}}. Jika anda membatalkan, anda akan beralih ke Percuma dan kod anda terus mengubah hala; kod yang melebihi had Percuma dibekukan sehingga anda naik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu naik taraf.",
       "started": "Percubaan Pro anda berjalan sehingga {date}. Selepas itu {interval, select, year {{price} setahun} other {{price} sebulan}}, melainkan anda membatalkannya dalam Manage billing sebelum itu.",
       "errors": {
         "alreadyUsed": "Akaun ini pernah mendapat percubaan percuma, pratonton Pro atau langganan sebelum ini, jadi tidak boleh memulakan percubaan. Anda masih boleh naik taraf ke Pro.",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "Tanpa kad, dan tiada caj dikenakan apabila tempoh ini tamat. Jika anda kekal dengan Pro selepas itu, harganya {month} sebulan atau {year} setahun.",
         "noteNoPrice": "Tanpa kad, dan tiada caj dikenakan apabila tempoh ini tamat. Jika anda kekal dengan Pro selepas itu, harganya $7 sebulan atau $69 setahun.",
-        "whenItEnds": "Apabila pratonton tamat, anda beralih ke Percuma dan kod anda terus mengubah hala; kod yang melebihi had Percuma dibekukan sehingga anda menaik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu menaik taraf. Seni AI dan sembang AI kekal pada peruntukan Percuma semasa pratonton.",
+        "whenItEnds": "Apabila pratonton tamat, anda beralih ke Percuma dan kod anda terus mengubah hala; kod yang melebihi had Percuma dibekukan sehingga anda naik taraf atau memilih kod yang ingin dikekalkan: kod itu terus merekodkan imbasan, dan untuk melihat imbasan tersebut anda perlu naik taraf. Seni AI dan sembang AI kekal pada peruntukan Percuma semasa pratonton{scenes, select, yes {, dan babak 3D yang dijana disertakan bersama bayaran pertama anda} other {}}.",
         "started": "Pratonton Pro anda aktif sehingga {date}.",
         "errors": {
           "alreadyUsed": "Anda sudah menggunakan pratonton Pro anda.",
@@ -2546,7 +2546,46 @@
         "keep": "Kekalkan",
         "deleted": "Adegan ini telah dipadam.",
         "deleteFailed": "Adegan tidak dipadam. Cuba lagi.",
-        "more": "Tunjuk lagi"
+        "more": "Tunjuk lagi",
+        "publish": "Terbitkan ke komuniti"
+      }
+    },
+    "community": {
+      "title": "Daripada komuniti",
+      "empty": "Belum ada babak daripada komuniti. Terbitkan babak anda daripada Kongsi.",
+      "by": "oleh {by}",
+      "seeAll": "Lihat semua dalam komuniti",
+      "missing": "Babak ini tiada lagi dalam komuniti, jadi inilah istana dengan pautan anda.",
+      "cantShow": "Babak daripada komuniti ini tidak dapat dipaparkan di sini, jadi inilah istana dengan pautan anda.",
+      "entry": "Terbitkan ke komuniti",
+      "entryNote": "Babak dalam rupa ini, untuk digunakan sesiapa sahaja dengan pautan mereka sendiri. Pautan anda tidak dikongsi.",
+      "entryAction": "Terbitkan",
+      "publish": {
+        "title": "Terbitkan ke komuniti",
+        "intro": "Sesiapa sahaja boleh menemuinya di tab QR Sekai komuniti dan menggunakannya dengan pautan mereka sendiri. Pautan anda tidak dikongsi.",
+        "picture": "Gambar kadnya: babak dari sudut serong, dengan alamat QRdx dalam kod.",
+        "pictureAlt": "Babak dari sudut serong",
+        "pictureFailed": "Pelayar ini tidak dapat mengambil gambar kad. Kad akan memaparkan warna babak sebagai ganti.",
+        "ownLook": "{scene} dalam rupa ini sudah ada dalam komuniti. Ubah warna, cahaya atau latarnya untuk menerbitkan versi anda sendiri.",
+        "name": "Nama",
+        "description": "Penerangan",
+        "descriptionPlaceholder": "Pilihan: sesuai untuk apa",
+        "checkBuiltIn": "Babak ini boleh diimbas dalam setiap warna dan cahaya yang ditawarkan QR Sekai: setiap satu telah disemak semasa ia disiarkan.",
+        "checkGenerated": "Ia mesti boleh diimbas dalam semua warna dan cahayanya. Kami menyemak semasa anda menerbitkan, yang mungkin mengambil masa setengah minit.",
+        "madeWithAi": "Kadnya menyatakan ia dibuat dengan AI. Penerangan yang anda berikan kepada Jana kekal peribadi.",
+        "cancel": "Batal",
+        "publish": "Terbitkan",
+        "publishing": "Menyemak dan menerbitkan",
+        "failed": "Tidak berjaya. Sila cuba lagi.",
+        "signIn": "Log masuk",
+        "seeIt": "Lihat",
+        "publishedTitle": "Diterbitkan",
+        "published": "“{name}” kini ada dalam komuniti. Sesiapa sahaja boleh menggunakannya dengan pautan mereka sendiri.",
+        "itemLink": "Halaman babak dalam komuniti",
+        "copyLink": "Salin pautan",
+        "copied": "Disalin",
+        "done": "Selesai",
+        "viewIt": "Lihat"
       }
     }
   },
@@ -5604,6 +5643,8 @@
       "like": "Suka",
       "useKit": "Guna kit",
       "useTemplate": "Guna templat",
+      "useScene": "Guna babak ini",
+      "remixScene": "Remix",
       "saved": "Ditanda",
       "open": "Buka",
       "nameIsInYourPages": "\"{name}\" ada dalam halaman anda sebagai draf, dan rupanya ada dalam tema anda.",
@@ -5625,6 +5666,7 @@
       "typeTheme": "Tema",
       "typePage": "Halaman",
       "typeKit": "Kit",
+      "typeScene": "Babak QR Sekai",
       "typeCollection": "Koleksi",
       "typeCollectionCount": "Koleksi · {count, number}",
       "typeReadyArt": "Seni AI sedia dibuat",
@@ -5789,7 +5831,14 @@
       "handleFormat": "Gunakan {min, number} hingga {max, number} huruf kecil, nombor, \"_\" atau \"-\", bermula dengan huruf atau nombor.",
       "handleReserved": "Pengendali itu telah dikhaskan.",
       "handleTaken": "Pengendali itu sudah digunakan.",
-      "displayNameRequired": "Masukkan nama paparan."
+      "displayNameRequired": "Masukkan nama paparan.",
+      "sceneMissing": "Babak ini sudah tiada.",
+      "sceneNotYours": "Hanya orang dalam ruang kerja yang mencipta babak ini boleh menerbitkannya.",
+      "sceneLook": "Pilih salah satu warna, pencahayaan dan latar belakang milik babak ini.",
+      "sceneAlreadyPublished": "Babak ini, dengan rupa ini, sudah ada dalam komuniti.",
+      "sceneGateFailed": "Babak ini tidak cukup mudah diimbas dalam semua warna dan pencahayaannya untuk diterbitkan.",
+      "sceneCheckTimeout": "Pemeriksaan babak mengambil masa terlalu lama. Cuba lagi.",
+      "sceneTryAgain": "Tidak berjaya. Cuba lagi."
     },
     "pageChanges": {
       "texts": "{count, plural, other {# teks}} diganti dengan teks sampel",
@@ -10100,7 +10149,7 @@
             "proPreview": {
               "title": "Percubaan Pro",
               "endsOn": "Tamat pada {date}.",
-              "whenItEnds": "Apabila tamat, kod anda terus mengubah hala dan item baharu dikira semula dalam had pelan Percuma. Jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam pelan Percuma pada ketika itu, hanya sejumlah itu kekal boleh diedit, bersama analitiknya, dan selebihnya dibekukan, seperti apabila pelan berbayar tamat: kod tersebut terus merekod imbasan, dan untuk melihat imbasan itu anda perlu naik taraf. Seni AI dan sembang AI kekal pada peruntukan pelan Percuma sepanjang percubaan.",
+              "whenItEnds": "Apabila ia tamat, kod anda terus mengubah hala dan perkara baharu dikira semula dalam had Percuma. Jika anda mempunyai lebih banyak kod aktif daripada yang disertakan dalam Percuma apabila ia tamat, hanya sebanyak itu kekal boleh disunting, bersama analitiknya, dan selebihnya dibekukan, seperti apabila pelan berbayar tamat: kod itu terus merekod imbasan, dan untuk melihat imbasan tersebut anda perlu naik taraf. Seni AI dan sembang AI kekal pada peruntukan Percuma sepanjang percubaan{scenes, select, yes {, dan babak 3D yang dijana disertakan dengan pembayaran pertama anda} other {}}.",
               "buyToKeep": "Untuk terus menggunakan Pro selepas itu, beli di sini.",
               "endsInDays": "{days, plural, one {# hari} other {# hari}} lagi — tamat pada {date}."
             },

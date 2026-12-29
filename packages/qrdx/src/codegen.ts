@@ -6,6 +6,8 @@
 
 "use strict";
 
+import { wellFormed } from "./utils/well-formed";
+
 namespace qrcodegen {
   type bit = number;
   type byte = number;
@@ -953,7 +955,8 @@ namespace qrcodegen {
 
     // Returns a new array of bytes representing the given string encoded in UTF-8.
     private static toUtf8ByteArray(str: string): Array<byte> {
-      str = encodeURI(str);
+      // Modified: half a surrogate pair becomes U+FFFD; encodeURI throws on one
+      str = encodeURI(wellFormed(str));
       let result: Array<byte> = [];
       for (let i = 0; i < str.length; i++) {
         if (str.charAt(i) != "%") result.push(str.charCodeAt(i));

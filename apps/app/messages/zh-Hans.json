@@ -251,7 +251,7 @@
       "start": "免费试用 Pro {days, number} 天",
       "note": "需要绑定银行卡。试用结束后，Pro 将按{interval, select, year {每年 {price}} other {每月 {price}}}收费，除非您在试用结束前于“Manage billing”中取消；到期前 {reminderDays, number} 天，您会收到一封提醒邮件。",
       "noteNoPrice": "需要绑定银行卡。试用结束后，将收取 Pro 的费用，除非您在试用结束前于“Manage billing”中取消；到期前 {reminderDays, number} 天，您会收到一封提醒邮件。",
-      "whenItEnds": "试用期间，AI 绘图和 AI 对话保持免费版额度。如果你取消，将转为免费版，你的二维码会继续跳转；超出免费版上限的二维码会被冻结，直到你升级或选择保留哪些二维码：它们仍会记录扫描，但查看这些扫描记录需要升级。",
+      "whenItEnds": "试用期间，AI 绘图和 AI 对话的额度与免费版相同{scenes, select, yes {，生成的 3D 场景从你首次付款后开始提供} other {}}。如果你取消，将转为免费版，你的二维码仍会继续跳转；超出免费版上限的二维码会被冻结，直至你升级或选择保留哪些：它们仍会记录扫描，但查看这些扫描数据需要升级。",
       "started": "您的 Pro 试用将持续到 {date}。之后按{interval, select, year {每年 {price}} other {每月 {price}}}收费，除非您在此之前于“Manage billing”中取消。",
       "errors": {
         "alreadyUsed": "此账户已使用过免费试用、Pro 预览或订阅，因此无法开始试用。您仍可以升级到 Pro。",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "无需绑定银行卡，试用结束时不会扣费。如果之后继续使用 Pro，价格为每月 {month} 或每年 {year}。",
         "noteNoPrice": "无需绑定银行卡，试用结束时不会扣费。如果之后继续使用 Pro，价格为每月 $7 或每年 $69。",
-        "whenItEnds": "预览结束后，你将转为免费版，你的二维码会继续跳转；超出免费版上限的二维码会被冻结，直到你升级或选择保留哪些二维码：它们仍会记录扫描，但查看这些扫描记录需要升级。预览期间，AI 绘图和 AI 对话保持免费版额度。",
+        "whenItEnds": "预览结束后，你将转为免费版，你的二维码仍会继续跳转；超出免费版上限的二维码会被冻结，直至你升级或选择保留哪些：它们仍会记录扫描，但查看这些扫描数据需要升级。预览期间，AI 绘图和 AI 对话的额度与免费版相同{scenes, select, yes {，生成的 3D 场景随你的首次付款提供} other {}}。",
         "started": "你的 Pro 试用有效期至 {date}。",
         "errors": {
           "alreadyUsed": "你已经使用过 Pro 试用。",
@@ -2546,7 +2546,46 @@
         "keep": "保留",
         "deleted": "此场景已删除。",
         "deleteFailed": "场景未能删除，请重试。",
-        "more": "显示更多"
+        "more": "显示更多",
+        "publish": "发布到社区"
+      }
+    },
+    "community": {
+      "title": "来自社区",
+      "empty": "社区里还没有场景。你可以在“分享”中发布自己的场景。",
+      "by": "作者：{by}",
+      "seeAll": "查看社区中的全部场景",
+      "missing": "这个场景已不在社区中，所以这里显示的是带有你链接的城堡。",
+      "cantShow": "社区中的这个场景无法在此显示，所以这里显示的是带有你链接的城堡。",
+      "entry": "发布到社区",
+      "entryNote": "这个样式下的场景，任何人都可以搭配自己的链接使用。你的链接不会被分享。",
+      "entryAction": "发布",
+      "publish": {
+        "title": "发布到社区",
+        "intro": "任何人都可以在社区的 QR Sekai 标签页中找到它，并搭配自己的链接使用。你的链接不会被分享。",
+        "picture": "卡片的图片：倾斜角度的场景，二维码中是 QRdx 的地址。",
+        "pictureAlt": "倾斜角度的场景",
+        "pictureFailed": "此浏览器无法生成卡片的图片。卡片将改为显示场景的颜色。",
+        "ownLook": "社区中已有这个样式下的{scene}。请更改颜色、光线或背景，再发布你自己的版本。",
+        "name": "名称",
+        "description": "描述",
+        "descriptionPlaceholder": "选填：适合什么用途",
+        "checkBuiltIn": "这个场景在 QR Sekai 提供的每种颜色和光线下都可以扫描：每一种在上线时都已检查过。",
+        "checkGenerated": "它必须在所有颜色和光线下都能扫描。我们会在你发布时检查，可能需要半分钟。",
+        "madeWithAi": "它的卡片会注明由 AI 制作。你在生成时输入的描述仍保持私密。",
+        "cancel": "取消",
+        "publish": "发布",
+        "publishing": "正在检查并发布",
+        "failed": "操作未成功，请重试。",
+        "signIn": "登录",
+        "seeIt": "查看",
+        "publishedTitle": "已发布",
+        "published": "“{name}”已进入社区。任何人都可以搭配自己的链接使用。",
+        "itemLink": "该场景在社区中的页面",
+        "copyLink": "复制链接",
+        "copied": "已复制",
+        "done": "完成",
+        "viewIt": "查看"
       }
     }
   },
@@ -5604,6 +5643,8 @@
       "like": "点赞",
       "useKit": "使用套件",
       "useTemplate": "使用模板",
+      "useScene": "使用此场景",
+      "remixScene": "二次创作",
       "saved": "已收藏",
       "open": "打开",
       "nameIsInYourPages": "“{name}”已作为草稿加入你的页面，其外观已加入你的主题。",
@@ -5625,6 +5666,7 @@
       "typeTheme": "主题",
       "typePage": "页面",
       "typeKit": "套件",
+      "typeScene": "QR Sekai 场景",
       "typeCollection": "合集",
       "typeCollectionCount": "合集 · {count, number}",
       "typeReadyArt": "现成的 AI 艺术图",
@@ -5789,7 +5831,14 @@
       "handleFormat": "请使用 {min, number} 到 {max, number} 个小写字母、数字、“_”或“-”，且以字母或数字开头。",
       "handleReserved": "该用户名为保留名称。",
       "handleTaken": "该用户名已被占用。",
-      "displayNameRequired": "请输入显示名称。"
+      "displayNameRequired": "请输入显示名称。",
+      "sceneMissing": "此场景已不存在。",
+      "sceneNotYours": "只有创建此场景的工作区成员才能发布它。",
+      "sceneLook": "请从该场景自带的颜色、灯光和背景中选择。",
+      "sceneAlreadyPublished": "此场景的这一外观已在社区中发布。",
+      "sceneGateFailed": "此场景在所有颜色和灯光下的扫描效果都不够好，无法发布。",
+      "sceneCheckTimeout": "检查场景耗时过长，请重试。",
+      "sceneTryAgain": "操作未成功，请重试。"
     },
     "pageChanges": {
       "texts": "{count, plural, other {# 段文字}}已替换为示例文字",
@@ -10100,7 +10149,7 @@
             "proPreview": {
               "title": "Pro 试用",
               "endsOn": "结束于 {date}。",
-              "whenItEnds": "试用结束后，你的二维码会继续跳转，新建的内容将重新计入免费版的限额。如果试用结束时你的活跃二维码数量超过免费版包含的数量，则只有对应数量的二维码仍可编辑并保留其分析数据，其余的会被冻结，与付费方案到期时一样：它们仍会记录扫描，但查看这些扫描数据需要升级。试用期间，AI 绘图和 AI 对话的额度与免费版相同。",
+              "whenItEnds": "试用结束后，您的二维码会继续重定向，新建的内容将重新计入免费版的限额。如果试用结束时您的活跃二维码数量超过免费版包含的数量，则只有对应数量的二维码仍可编辑并保留其分析数据，其余的会被冻结，与付费方案到期时一样：它们仍会记录扫描，但查看这些扫描记录需要升级。试用期间，AI 绘图和 AI 聊天仍按免费版的额度提供{scenes, select, yes {，生成的 3D 场景将在您首次付款后提供} other {}}。",
               "buyToKeep": "如需在试用结束后继续使用 Pro，请在此购买。",
               "endsInDays": "还剩 {days, plural, other {# 天}}，将于 {date} 结束。"
             },

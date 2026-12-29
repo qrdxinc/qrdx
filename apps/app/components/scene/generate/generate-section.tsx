@@ -144,6 +144,7 @@ export function GenerateSection({
   currentId,
   onDeleted,
   onPick,
+  onPublish,
 }: {
   controller: GenerateController;
   /** The generated scene on the stage: its name shows under the box */
@@ -154,6 +155,8 @@ export function GenerateSection({
   onDeleted: (id: string) => void;
   /** A scene picked from "Your scenes" */
   onPick: (id: string) => void;
+  /** "Publish to community" from a "Your scenes" card */
+  onPublish?: (id: string) => void;
 }) {
   const t = useTranslations("qrScenes.generate");
   const format = useFormatter();
@@ -377,6 +380,7 @@ export function GenerateSection({
         onDeleted={onDeleted}
         onLoadMore={controller.loadMore}
         onPick={onPick}
+        onPublish={onPublish}
         remove={controller.remove}
       />
     </>

@@ -201,6 +201,7 @@ describe("pickSections", () => {
     fresh: 10,
     official: 10,
     themes: 10,
+    scenes: 6,
     templates: 8,
     collections: 8,
     makers: 6,
@@ -215,6 +216,7 @@ describe("pickSections", () => {
       "fresh",
       "official",
       "themes",
+      "scenes",
       "templates",
       "makers",
     ]);
@@ -241,7 +243,7 @@ describe("pickSections", () => {
 
   it("leaves the AI art row out while it's switched off (owner, 16 Dec)", () => {
     expect(ART_ROW).toBe(false);
-    expect(MAX_SECTIONS).toBe(7);
+    expect(MAX_SECTIONS).toBe(8);
     expect(pickSections({ ...sizes, art: 10 })).not.toContain("art");
     expect(pickSections({ ...sizes, art: 10 })).toEqual(
       pickSections({ ...sizes, art: 0 }),

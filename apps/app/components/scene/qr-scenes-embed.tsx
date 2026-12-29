@@ -5,12 +5,19 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useLocalizeHref } from "@/lib/i18n/use-localize-href";
 import {
+  decodeCommunityQuery,
   decodeSceneHash,
   decodeSceneQuery,
   encodeSceneHash,
   encodeSceneQuery,
 } from "@/lib/scene-link";
 import { defaultChoice, type SceneChoice } from "./catalog";
+import {
+  communityChoice,
+  communitySlugOf,
+  keepCommunityScene,
+  loadCommunityScene,
+} from "./community/community-scenes";
 import { useGeneratedScene } from "./generate/generated-scenes";
 import {
   SceneView,
@@ -22,7 +29,8 @@ import type { FrameRect } from "./stage";
 // The framed scene (app/[lang]/(stage)/sekai/embed): the stage filling the
 // frame, a click or Space turns it, and a small link back to the editor. A
 // generated scene that's gone (deleted) or can't be drawn here shows the
-// plain code of the link instead: the frame still scans.
+// plain code of the link instead: the frame still scans. So does a
+// community scene (`c`) that's been taken out of the community.
 
 /** The link's plain code, centred in the frame */
 function EmbedPlainCode({ label, link }: { label: string; link: string }) {
@@ -67,14 +75,30 @@ export function SceneEmbed() {
   const [phase, setPhase] = useState<TurnPhase>("angle");
   const [frame, setFrame] = useState<FrameRect | null>(null);
   const [reduced, setReduced] = useState(false);
+  // A community scene (`c`): loading, or gone (the plain code)
+  const [community, setCommunity] = useState<"loading" | "gone" | null>(null);
   const view = useRef<SceneViewHandle | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const read = () => {
-      setChoice(decodeSceneQuery(window.location.search));
       const shared = decodeSceneHash(window.location.hash);
       if (shared.link) setLink(shared.link);
+      const ref = decodeCommunityQuery(window.location.search);
+      if (ref) {
+        setCommunity("loading");
+        loadCommunityScene(ref.slug).then((loaded) => {
+          if (loaded.status !== "ready") {
+            setCommunity("gone");
+            return;
+          }
+          keepCommunityScene(loaded.entry);
+          setChoice(communityChoice(loaded.entry, ref));
+          setCommunity(null);
+        });
+      } else {
+        setChoice(decodeSceneQuery(window.location.search));
+      }
       setReady(true);
     };
     read();
@@ -112,9 +136,10 @@ export function SceneEmbed() {
 
   const generated = useGeneratedScene(choice.gen, choice.safety ?? 0);
   const plainOnly =
-    generated !== null &&
-    generated.status !== "loading" &&
-    generated.status !== "ready";
+    community === "gone" ||
+    (generated !== null &&
+      generated.status !== "loading" &&
+      generated.status !== "ready");
   const sceneName = choice.gen
     ? generated?.status === "ready"
       ? generated.scene.name
@@ -122,14 +147,14 @@ export function SceneEmbed() {
     : names(`${choice.scene}.name`);
   const onUnavailable = useCallback(() => undefined, []);
   // Back to QR Sekai, in the embed's language
-  const editor = `${CANONICAL_ORIGIN}${localize("/sekai")}${encodeSceneQuery(choice)}${encodeSceneHash({ link })}`;
+  const editor = `${CANONICAL_ORIGIN}${localize("/sekai")}${encodeSceneQuery(choice, communitySlugOf(choice.gen))}${encodeSceneHash({ link })}`;
 
   return (
     <div className="qs-embed" data-turn-phase={phase} ref={stageRef}>
       {ready && plainOnly ? (
         <EmbedPlainCode label={t("fallbackCode")} link={link} />
       ) : null}
-      {ready && !plainOnly && (
+      {ready && !plainOnly && community !== "loading" && (
         <SceneView
           choice={choice}
           faced={frame}

@@ -26,6 +26,7 @@ import { CheckoutButtons } from "@/components/billing/checkout-buttons";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { knownCheckoutSurface, withSurface } from "@/lib/checkout-surface";
+import { isFeatureAvailable } from "@/lib/feature-availability";
 import { FREEZE_EFFECTIVE_AT } from "@/lib/freeze/rule";
 import { readFreezeStatus } from "@/lib/freeze/server";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
@@ -53,6 +54,9 @@ export default async function UsagePage({
   const locale = await getAppLocale();
   const t = await getAppTranslations("app.dashboard.settings.usage.page");
   const tPreview = await getAppTranslations("nav.proPreview");
+  // The trial notes name generated 3D scenes (none until the first payment,
+  // lib/scenes/allowance.ts) only where Generate is offered.
+  const scenes = isFeatureAvailable("sceneGenerate") ? "yes" : "no";
   const intl = await getMeterIntl();
   const scope = await requireDashboardScope();
   // Codes frozen over a Free limit (lib/freeze) are brought in line first,
@@ -206,7 +210,7 @@ export default async function UsagePage({
             offerPreview && (
               <PlanTrialNote
                 note={tPreview("preview.noteNoPrice")}
-                whenItEnds={tPreview("preview.whenItEnds")}
+                whenItEnds={tPreview("preview.whenItEnds", { scenes })}
               />
             )
           }
@@ -219,7 +223,7 @@ export default async function UsagePage({
           {previewEnds && (
             <div className="space-y-3 py-5 text-sm">
               <p className="text-muted-foreground text-pretty">
-                {t("proPreview.whenItEnds")}
+                {t("proPreview.whenItEnds", { scenes })}
               </p>
               {usage.checkoutOpen.pro && (
                 <>

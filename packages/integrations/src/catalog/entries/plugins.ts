@@ -9,6 +9,9 @@ export const CHROME_WEB_STORE_URL =
 /** The same extension's Firefox Add-ons (AMO) listing (live since 16 Dec 2026). */
 export const FIREFOX_ADD_ONS_URL =
   "https://addons.mozilla.org/en-US/firefox/addon/qrdx-qr-code-for-this-page/";
+/** The plugin's Figma Community listing (live since Dec 2026). */
+export const FIGMA_COMMUNITY_URL =
+  "https://www.figma.com/community/plugin/1706676658479492903/qrdx-qr-code-generator";
 /** The extension's Raycast Store listing (live since 30 Nov 2026). */
 export const RAYCAST_STORE_URL =
   "https://www.raycast.com/ritesh_bucha/qrdx-raycast";
@@ -108,28 +111,19 @@ export const plugins: IntegrationCatalogEntry[] = [
     plan: "no-account",
     builtBy: "QRdx",
     website: "https://www.figma.com",
-    note: "Not in Figma Community yet. Import it from source.",
     primaryAction: {
       type: "link",
-      label: "View source",
-      href: `${REPO}/tree/main/plugins/figma`,
+      label: "Open in Figma Community",
+      href: FIGMA_COMMUNITY_URL,
     },
     steps: [
       {
-        title: "Build the plugin",
-        snippet: {
-          label: "Terminal",
-          language: "bash",
-          code: `${CLONE}\nbun run --filter @qrdx/figma-plugin build`,
-        },
+        title: "Open it from Figma Community",
+        body: "Open the QRdx listing in Figma Community and open the plugin in a design file. It's free and needs no QRdx account.",
       },
       {
-        title: "Import it in the Figma desktop app",
-        body: "Open a design file, then Plugins → Development → Import plugin from manifest… and select plugins/figma/manifest.json.",
-      },
-      {
-        title: "Run it",
-        body: "Plugins → Development → QRdx.",
+        title: "Insert a code",
+        body: "Enter a URL or text, pick a style and click Insert QR code.",
       },
     ],
     capabilities: [

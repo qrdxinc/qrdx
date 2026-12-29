@@ -251,7 +251,7 @@
       "start": "Pro {days, number} Tage kostenlos testen",
       "note": "Eine Karte ist erforderlich. Nach der Testphase kostet Pro {interval, select, year {{price} pro Jahr} other {{price} pro Monat}}, es sei denn, du kündigst vor dem Ende unter „Abrechnung verwalten“. {reminderDays, number} Tage vorher bekommst du eine Erinnerungs-E-Mail.",
       "noteNoPrice": "Eine Karte ist erforderlich. Nach der Testphase wird der Preis für Pro abgebucht, es sei denn, du kündigst vor dem Ende unter „Abrechnung verwalten“. {reminderDays, number} Tage vorher bekommst du eine Erinnerungs-E-Mail.",
-      "whenItEnds": "KI-Kunst und KI-Chat bleiben während der Testphase im Kontingent von Kostenlos. Wenn du kündigst, wechselst du zu Kostenlos und deine Codes leiten weiterhin weiter; Codes über dem Limit von Kostenlos sind eingefroren, bis du upgradest oder auswählst, welche du behalten möchtest: Sie erfassen weiterhin Scans, und um diese Scans zu sehen, brauchst du ein Upgrade.",
+      "whenItEnds": "KI-Kunst und KI-Chat bleiben während der Testphase im Kontingent von Kostenlos{scenes, select, yes {, und generierte 3D-Szenen starten mit deiner ersten Zahlung} other {}}. Wenn du kündigst, wechselst du zu Kostenlos und deine Codes leiten weiter; Codes über dem Limit von Kostenlos sind eingefroren, bis du ein Upgrade machst oder auswählst, welche du behalten willst: Sie zeichnen weiterhin Scans auf, und um diese Scans zu sehen, brauchst du ein Upgrade.",
       "started": "Deine Pro-Testphase läuft bis zum {date}. Danach kostet es {interval, select, year {{price} pro Jahr} other {{price} pro Monat}}, es sei denn, du kündigst vorher unter „Abrechnung verwalten“.",
       "errors": {
         "alreadyUsed": "Dieses Konto hatte bereits eine kostenlose Testphase, eine Pro-Vorschau oder ein Abo und kann daher keine Testphase starten. Du kannst aber weiterhin auf Pro upgraden.",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "Keine Karte nötig, und am Ende wird nichts abgebucht. Wenn du danach bei Pro bleibst, zahlst du {month} pro Monat oder {year} pro Jahr.",
         "noteNoPrice": "Keine Karte nötig, und am Ende wird nichts abgebucht. Wenn du danach bei Pro bleibst, zahlst du 7 $ pro Monat oder 69 $ pro Jahr.",
-        "whenItEnds": "Wenn die Vorschau endet, wechselst du zu Kostenlos und deine Codes leiten weiterhin weiter; Codes über dem Limit von Kostenlos sind eingefroren, bis du upgradest oder auswählst, welche du behalten möchtest: Sie erfassen weiterhin Scans, und um diese Scans zu sehen, brauchst du ein Upgrade. KI-Kunst und KI-Chat bleiben während der Vorschau im Kontingent von Kostenlos.",
+        "whenItEnds": "Wenn die Vorschau endet, wechselst du zu Kostenlos und deine Codes leiten weiter; Codes über dem Limit von Kostenlos sind eingefroren, bis du ein Upgrade machst oder auswählst, welche du behalten willst: Sie zeichnen weiterhin Scans auf, und um diese Scans zu sehen, brauchst du ein Upgrade. KI-Kunst und KI-Chat bleiben während der Vorschau im Kontingent von Kostenlos{scenes, select, yes {, und generierte 3D-Szenen gehören zu deiner ersten Zahlung} other {}}.",
         "started": "Deine Pro-Vorschau läuft bis {date}.",
         "errors": {
           "alreadyUsed": "Du hast deine Pro-Vorschau schon genutzt.",
@@ -2546,7 +2546,46 @@
         "keep": "Behalten",
         "deleted": "Diese Szene wurde gelöscht.",
         "deleteFailed": "Die Szene wurde nicht gelöscht. Versuch es erneut.",
-        "more": "Mehr anzeigen"
+        "more": "Mehr anzeigen",
+        "publish": "In der Community veröffentlichen"
+      }
+    },
+    "community": {
+      "title": "Aus der Community",
+      "empty": "Noch keine Szenen aus der Community. Veröffentliche deine über Teilen.",
+      "by": "von {by}",
+      "seeAll": "Alle in der Community ansehen",
+      "missing": "Diese Szene ist nicht mehr in der Community, deshalb siehst du hier das Schloss mit deinem Link.",
+      "cantShow": "Diese Szene aus der Community kann hier nicht angezeigt werden, deshalb siehst du hier das Schloss mit deinem Link.",
+      "entry": "In der Community veröffentlichen",
+      "entryNote": "Die Szene in diesem Look, für alle nutzbar mit dem eigenen Link. Dein Link wird nicht geteilt.",
+      "entryAction": "Veröffentlichen",
+      "publish": {
+        "title": "In der Community veröffentlichen",
+        "intro": "Alle können sie im QR Sekai-Tab der Community finden und mit ihrem eigenen Link nutzen. Dein Link wird nicht geteilt.",
+        "picture": "Das Bild der Karte: die Szene schräg von der Seite, mit der Adresse von QRdx im Code.",
+        "pictureAlt": "Die Szene schräg von der Seite",
+        "pictureFailed": "Dieser Browser konnte das Bild der Karte nicht aufnehmen. Die Karte zeigt stattdessen die Farben der Szene.",
+        "ownLook": "{scene} in diesem Look ist schon in der Community. Ändere Farbe, Licht oder Hintergrund, um deine eigene zu veröffentlichen.",
+        "name": "Name",
+        "description": "Beschreibung",
+        "descriptionPlaceholder": "Optional: wofür sie passt",
+        "checkBuiltIn": "Diese Szene lässt sich in allen Farben und Lichtern scannen, die QR Sekai bietet: Jede wurde beim Livegang geprüft.",
+        "checkGenerated": "Sie muss sich in allen ihren Farben und Lichtern scannen lassen. Wir prüfen das beim Veröffentlichen, das kann eine halbe Minute dauern.",
+        "madeWithAi": "Auf ihrer Karte steht, dass sie mit KI erstellt wurde. Die Beschreibung, die du Generate gegeben hast, bleibt privat.",
+        "cancel": "Abbrechen",
+        "publish": "Veröffentlichen",
+        "publishing": "Prüfen und veröffentlichen",
+        "failed": "Das hat nicht geklappt. Versuche es noch einmal.",
+        "signIn": "Anmelden",
+        "seeIt": "Ansehen",
+        "publishedTitle": "Veröffentlicht",
+        "published": "„{name}“ ist in der Community. Alle können sie mit ihrem eigenen Link nutzen.",
+        "itemLink": "Die Seite der Szene in der Community",
+        "copyLink": "Link kopieren",
+        "copied": "Kopiert",
+        "done": "Fertig",
+        "viewIt": "Ansehen"
       }
     }
   },
@@ -5604,6 +5643,8 @@
       "like": "Liken",
       "useKit": "Kit nutzen",
       "useTemplate": "Vorlage nutzen",
+      "useScene": "Szene verwenden",
+      "remixScene": "Remixen",
       "saved": "Gemerkt",
       "open": "Öffnen",
       "nameIsInYourPages": "„{name}“ liegt als Entwurf in deinen Seiten, das Aussehen in deinen Themes.",
@@ -5625,6 +5666,7 @@
       "typeTheme": "Theme",
       "typePage": "Seite",
       "typeKit": "Kit",
+      "typeScene": "QR Sekai Szene",
       "typeCollection": "Sammlung",
       "typeCollectionCount": "Sammlung · {count, number}",
       "typeReadyArt": "Fertige KI-Kunst",
@@ -5789,7 +5831,14 @@
       "handleFormat": "Verwende {min, number} bis {max, number} Kleinbuchstaben, Ziffern, „_“ oder „-“, beginnend mit einem Buchstaben oder einer Ziffer.",
       "handleReserved": "Dieser Handle ist reserviert.",
       "handleTaken": "Dieser Handle ist vergeben.",
-      "displayNameRequired": "Gib einen Anzeigenamen ein."
+      "displayNameRequired": "Gib einen Anzeigenamen ein.",
+      "sceneMissing": "Diese Szene gibt es nicht mehr.",
+      "sceneNotYours": "Nur Personen aus dem Workspace, der diese Szene erstellt hat, können sie veröffentlichen.",
+      "sceneLook": "Wähle eine der szeneneigenen Farben, Lichter und Hintergründe aus.",
+      "sceneAlreadyPublished": "Diese Szene ist in diesem Look bereits in der Community.",
+      "sceneGateFailed": "Diese Szene lässt sich nicht in allen Farben und Lichtern gut genug scannen, um sie zu veröffentlichen.",
+      "sceneCheckTimeout": "Die Prüfung der Szene hat zu lange gedauert. Versuch es noch einmal.",
+      "sceneTryAgain": "Das hat nicht geklappt. Versuch es erneut."
     },
     "pageChanges": {
       "texts": "{count, plural, one {# Text} other {# Texte}} durch Beispieltext ersetzt",
@@ -10100,7 +10149,7 @@
             "proPreview": {
               "title": "Pro-Test",
               "endsOn": "Endet am {date}.",
-              "whenItEnds": "Wenn sie endet, leiten deine Codes weiter und neue Inhalte zählen wieder auf die Limits von Kostenlos. Hast du dann mehr aktive Codes, als Kostenlos enthält, bleiben nur so viele bearbeitbar, samt ihrer Analytics, und die übrigen sind eingefroren, wie wenn ein bezahlter Plan endet: Sie erfassen weiterhin Scans, aber um diese Scans zu sehen, brauchst du ein Upgrade. KI-Kunst und KI-Chat bleiben während der Testphase beim Kontingent von Kostenlos.",
+              "whenItEnds": "Wenn die Testphase endet, leiten deine Codes weiter und neue Inhalte zählen wieder auf die Limits von Kostenlos. Hast du dann mehr aktive Codes, als Kostenlos enthält, bleiben nur so viele bearbeitbar, samt ihrer Analytics. Die übrigen sind eingefroren, wie wenn ein bezahlter Tarif endet: Sie zeichnen weiterhin Scans auf, aber um diese Scans zu sehen, brauchst du ein Upgrade. KI-Kunst und KI-Chat bleiben während der Testphase beim Kontingent von Kostenlos{scenes, select, yes {, und generierte 3D-Szenen gibt es mit deiner ersten Zahlung} other {}}.",
               "buyToKeep": "Um Pro danach zu behalten, kaufe es hier.",
               "endsInDays": "Noch {days, plural, one {# Tag} other {# Tage}} – endet am {date}."
             },

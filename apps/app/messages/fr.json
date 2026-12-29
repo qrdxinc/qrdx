@@ -251,7 +251,7 @@
       "start": "Essayez Pro gratuitement pendant {days, number} jours",
       "note": "Une carte est nécessaire. Après l’essai, Pro est facturé {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant la fin de l’essai. Vous recevez un e-mail de rappel {reminderDays, number} jours avant.",
       "noteNoPrice": "Une carte est nécessaire. Après l’essai, le prix de Pro est facturé, sauf si vous résiliez dans Gérer la facturation avant la fin de l’essai. Vous recevez un e-mail de rappel {reminderDays, number} jours avant.",
-      "whenItEnds": "L’art IA et le chat IA restent limités au quota du plan Gratuit pendant l’essai. Si vous annulez, vous passez au plan Gratuit et vos codes continuent de rediriger ; les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, et pour voir ces scans, il faut passer à un plan supérieur.",
+      "whenItEnds": "L’art IA et le chat IA restent au quota du plan Gratuit pendant l’essai{scenes, select, yes {, et les scènes 3D générées commencent avec votre premier paiement} other {}}. Si vous annulez, vous passez au plan Gratuit et vos codes continuent de rediriger ; les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, mais pour les consulter, il faut passer à un plan supérieur.",
       "started": "Votre essai de Pro court jusqu’au {date}. Ensuite, {interval, select, year {{price} par an} other {{price} par mois}}, sauf si vous résiliez dans Gérer la facturation avant cette date.",
       "errors": {
         "alreadyUsed": "Ce compte a déjà bénéficié d’un essai gratuit, d’un aperçu de Pro ou d’un abonnement, il ne peut donc pas démarrer d’essai. Vous pouvez toujours passer à Pro.",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "Aucune carte bancaire requise, et rien n’est facturé à la fin de l’essai. Si vous restez sur Pro ensuite, le tarif est de {month} par mois ou {year} par an.",
         "noteNoPrice": "Aucune carte bancaire requise, et rien n’est facturé à la fin de l’essai. Si vous restez sur Pro ensuite, le tarif est de 7 $ par mois ou 69 $ par an.",
-        "whenItEnds": "À la fin de l’aperçu, vous passez au plan Gratuit et vos codes continuent de rediriger ; les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, et pour voir ces scans, il faut passer à un plan supérieur. L’art IA et le chat IA restent limités au quota du plan Gratuit pendant l’aperçu.",
+        "whenItEnds": "À la fin de l’aperçu, vous passez au plan Gratuit et vos codes continuent de rediriger ; les codes au-delà de la limite du plan Gratuit sont gelés jusqu’à ce que vous passiez à un plan supérieur ou choisissiez lesquels conserver : ils continuent d’enregistrer les scans, mais pour les consulter, il faut passer à un plan supérieur. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’aperçu{scenes, select, yes {, et les scènes 3D générées arrivent avec votre premier paiement} other {}}.",
         "started": "Votre aperçu Pro est actif jusqu’au {date}.",
         "errors": {
           "alreadyUsed": "Vous avez déjà utilisé votre aperçu Pro.​",
@@ -2546,7 +2546,46 @@
         "keep": "Conserver",
         "deleted": "Cette scène a été supprimée.",
         "deleteFailed": "La scène n’a pas été supprimée. Réessayez.",
-        "more": "Afficher plus"
+        "more": "Afficher plus",
+        "publish": "Publier dans la communauté"
+      }
+    },
+    "community": {
+      "title": "Venu de la communauté",
+      "empty": "Aucune scène de la communauté pour le moment. Publiez la vôtre depuis Partager.",
+      "by": "par {by}",
+      "seeAll": "Tout voir dans la communauté",
+      "missing": "Cette scène n’est plus dans la communauté, voici donc le château avec votre lien.",
+      "cantShow": "Cette scène de la communauté ne peut pas être affichée ici, voici donc le château avec votre lien.",
+      "entry": "Publier dans la communauté",
+      "entryNote": "La scène avec ce style, que chacun peut utiliser avec son propre lien. Votre lien n’est pas partagé.",
+      "entryAction": "Publier",
+      "publish": {
+        "title": "Publier dans la communauté",
+        "intro": "Chacun peut la trouver dans l’onglet QR Sekai de la communauté et l’utiliser avec son propre lien. Votre lien n’est pas partagé.",
+        "picture": "L’image de sa carte : la scène en perspective, avec l’adresse de QRdx dans le code.",
+        "pictureAlt": "La scène en perspective",
+        "pictureFailed": "Ce navigateur n’a pas pu créer l’image de la carte. La carte affichera à la place les couleurs de la scène.",
+        "ownLook": "{scene} avec ce style est déjà dans la communauté. Modifiez sa couleur, sa lumière ou son arrière-plan pour publier la vôtre.",
+        "name": "Nom",
+        "description": "Description",
+        "descriptionPlaceholder": "Facultatif : à quoi elle convient",
+        "checkBuiltIn": "Cette scène se scanne dans toutes les couleurs et lumières proposées par QR Sekai : chacune a été vérifiée avant sa mise en ligne.",
+        "checkGenerated": "Elle doit se scanner dans toutes ses couleurs et lumières. Nous vérifions lors de la publication, ce qui peut prendre une demi-minute.",
+        "madeWithAi": "Sa carte indique qu’elle a été créée avec l’IA. La description que vous avez donnée à Générer reste privée.",
+        "cancel": "Annuler",
+        "publish": "Publier",
+        "publishing": "Vérification et publication",
+        "failed": "Cela n’a pas fonctionné. Réessayez.",
+        "signIn": "Se connecter",
+        "seeIt": "Voir",
+        "publishedTitle": "Publiée",
+        "published": "« {name} » est dans la communauté. Chacun peut l’utiliser avec son propre lien.",
+        "itemLink": "La page de la scène dans la communauté",
+        "copyLink": "Copier le lien",
+        "copied": "Copié",
+        "done": "Terminé",
+        "viewIt": "Voir la page"
       }
     }
   },
@@ -5604,6 +5643,8 @@
       "like": "J’aime",
       "useKit": "Utiliser le kit",
       "useTemplate": "Utiliser le modèle",
+      "useScene": "Utiliser cette scène",
+      "remixScene": "Remixer",
       "saved": "En favori",
       "open": "Ouvrir",
       "nameIsInYourPages": "« {name} » est dans vos pages en brouillon, et son style dans vos thèmes.",
@@ -5625,6 +5666,7 @@
       "typeTheme": "Thème",
       "typePage": "Page",
       "typeKit": "Kit",
+      "typeScene": "Scène QR Sekai",
       "typeCollection": "Collection",
       "typeCollectionCount": "Collection · {count, number}",
       "typeReadyArt": "Art IA prêt à l’emploi",
@@ -5789,7 +5831,14 @@
       "handleFormat": "Utilisez de {min, number} à {max, number} lettres minuscules, chiffres, « _ » ou « - », en commençant par une lettre ou un chiffre.",
       "handleReserved": "Cet identifiant est réservé.",
       "handleTaken": "Cet identifiant est déjà pris.",
-      "displayNameRequired": "Saisissez un nom d’affichage."
+      "displayNameRequired": "Saisissez un nom d’affichage.",
+      "sceneMissing": "Cette scène n’existe plus.",
+      "sceneNotYours": "Seules les personnes de l’espace de travail qui a créé cette scène peuvent la publier.",
+      "sceneLook": "Choisissez parmi les couleurs, les lumières et les arrière-plans propres à la scène.",
+      "sceneAlreadyPublished": "Cette scène, avec ce rendu, est déjà dans la communauté.",
+      "sceneGateFailed": "Cette scène ne se scanne pas assez bien dans toutes ses couleurs et lumières pour être publiée.",
+      "sceneCheckTimeout": "La vérification de la scène a pris trop de temps. Réessayez.",
+      "sceneTryAgain": "Cela n’a pas fonctionné. Réessayez."
     },
     "pageChanges": {
       "texts": "{count, plural, one {# texte remplacé} other {# textes remplacés}} par du texte d’exemple",
@@ -10100,7 +10149,7 @@
             "proPreview": {
               "title": "Essai Pro",
               "endsOn": "Se termine le {date}.",
-              "whenItEnds": "À la fin, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites du plan Gratuit. Si vous avez alors plus de codes actifs que le plan Gratuit n’en inclut, seuls ce nombre de codes restent modifiables, avec leurs statistiques, et les autres sont gelés, comme à la fin d’un plan payant : ils continuent d’enregistrer les scans, mais pour consulter ces scans, il faut passer à un plan supérieur. L’art IA et le chat IA restent au quota du plan Gratuit pendant l’essai.",
+              "whenItEnds": "À la fin de l’essai, vos codes continuent de rediriger et les nouveaux éléments comptent de nouveau dans les limites du forfait Gratuit. Si vous avez plus de codes actifs que ce que le forfait Gratuit inclut à ce moment-là, seul ce nombre reste modifiable, avec leurs statistiques, et les autres sont gelés, comme à la fin d’un forfait payant : ils continuent d’enregistrer les scans, mais pour les consulter, il faut passer à un forfait supérieur. L’art IA et le chat IA restent au quota du forfait Gratuit pendant l’essai{scenes, select, yes {, et les scènes 3D générées sont incluses avec votre premier paiement} other {}}.",
               "buyToKeep": "Pour conserver Pro ensuite, achetez-le ici.",
               "endsInDays": "{days, plural, one {# jour restant} other {# jours restants}} — se termine le {date}."
             },

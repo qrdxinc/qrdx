@@ -8,6 +8,7 @@
 import { GITHUB_REPO_URL } from "@repo/config";
 import {
   CHROME_WEB_STORE_URL,
+  FIGMA_COMMUNITY_URL,
   GOOGLE_WORKSPACE_MARKETPLACE_URL,
   RAYCAST_STORE_URL,
 } from "@repo/integrations/src/catalog/entries/plugins";
@@ -100,6 +101,7 @@ export const PLUGINS: PluginInfo[] = [
     kind: "Figma plugin",
     platforms: ["Figma Design", "Desktop app for macOS and Windows"],
     store: "Figma Community",
+    storeUrl: FIGMA_COMMUNITY_URL,
     installUrl: `${REPO}/tree/main/plugins/figma#import-for-development`,
     sourceUrl: `${REPO}/tree/main/plugins/figma`,
     shots: [

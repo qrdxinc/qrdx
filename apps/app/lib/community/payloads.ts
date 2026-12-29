@@ -11,8 +11,9 @@ import { type ThemeStyles, themeStylePropsSchema } from "@/types/theme";
 import { OFFICIAL_FRAME_TAGS } from "../../../../packages/qrdx/src/frames/catalogue/tags";
 import { toPublishableStyle } from "./public-style";
 
-export const NAME_MAX_LENGTH = 60;
-export const DESCRIPTION_MAX_LENGTH = 500;
+// An item's name and description limits live in ./limits (light enough for
+// /sekai's publish dialog)
+export { DESCRIPTION_MAX_LENGTH, NAME_MAX_LENGTH } from "./limits";
 export const MAX_ITEM_TAGS = 5;
 export const COLLECTION_MAX_ITEMS = 48;
 

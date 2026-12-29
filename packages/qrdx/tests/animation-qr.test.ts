@@ -30,6 +30,25 @@ afterEach(() => {
   uninstall();
 });
 
+describe("assertAnimationScans", () => {
+  it("reads text cut in the middle of an emoji as it's encoded", async () => {
+    const props = { ...PROPS, value: "hi \ud83d" };
+    const rendered = await renderAnimationFrames(props, {
+      preset: ANIMATION_PRESETS[0],
+      size: 192,
+      fps: 8,
+      durationMs: 800,
+    });
+    await expect(assertAnimationScans(props, rendered)).resolves.toBe(
+      undefined
+    );
+    // Still a check: other text isn't what these frames hold.
+    await expect(
+      assertAnimationScans({ ...PROPS, value: "hi !" }, rendered)
+    ).rejects.toThrow("no longer scans");
+  });
+});
+
 describe("renderAnimationFrames", () => {
   it.each(ANIMATION_PRESETS)(
     "keeps finders locked and the code readable for %s",

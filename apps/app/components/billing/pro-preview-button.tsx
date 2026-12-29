@@ -13,6 +13,7 @@ import { cn } from "@repo/design-system/lib/utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { type ComponentProps, useEffect, useState } from "react";
+import { useAvailability } from "@/components/availability-provider";
 import { useLocaleRouter } from "@/components/i18n/locale-link";
 import type { KnownCheckoutSurface } from "@/lib/checkout-surface";
 import {
@@ -232,6 +233,9 @@ const QUIET_LINE_CLASS =
  * then, quieter, how it ends (codes over Free's limit keep redirecting but
  * are frozen until the person upgrades or chooses which to keep) and AI at
  * Free's allowance.
+ *
+ * Both say generated 3D scenes come with the first payment where Generate
+ * is offered (lib/scenes/allowance.ts: a trial or a preview has none).
  */
 export function ProPreviewNote({
   className,
@@ -251,8 +255,14 @@ export function ProPreviewNote({
   );
 }
 
+/** The notes' `scenes` argument: "yes" where Generate is offered. */
+function useScenesArg(): "yes" | "no" {
+  return useAvailability().has("sceneGenerate") ? "yes" : "no";
+}
+
 function PreviewNote({ className }: { className?: string }) {
   const t = useTranslations("nav.proPreview.preview");
+  const scenes = useScenesArg();
   const month = useTrialPrice("month");
   const year = useTrialPrice("year");
   return (
@@ -260,7 +270,7 @@ function PreviewNote({ className }: { className?: string }) {
       <p className="text-muted-foreground text-xs">
         {month && year ? t("note", { month, year }) : t("noteNoPrice")}
       </p>
-      <p className={QUIET_LINE_CLASS}>{t("whenItEnds")}</p>
+      <p className={QUIET_LINE_CLASS}>{t("whenItEnds", { scenes })}</p>
     </div>
   );
 }
@@ -275,6 +285,7 @@ function TrialNote({
   price?: string;
 }) {
   const t = useTranslations("nav.proPreview");
+  const scenes = useScenesArg();
   const read = useTrialPrice(interval);
   const shown = price ?? read;
   return (
@@ -288,7 +299,7 @@ function TrialNote({
             })
           : t("noteNoPrice", { reminderDays: PRO_TRIAL_REMINDER_DAYS })}
       </p>
-      <p className={QUIET_LINE_CLASS}>{t("whenItEnds")}</p>
+      <p className={QUIET_LINE_CLASS}>{t("whenItEnds", { scenes })}</p>
     </div>
   );
 }

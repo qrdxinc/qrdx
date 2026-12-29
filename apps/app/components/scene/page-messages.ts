@@ -48,6 +48,10 @@ export const SCENES_PAGE_MESSAGES: readonly string[] = [
   ...RELEASED_SCENE_MESSAGES,
   ...EDITOR_MESSAGES,
   "qrScenes.share",
+  // Members' scenes: the shelf, the share link's fallback and publishing
+  // (components/scene/community), with the community's CC0 box
+  "qrScenes.community",
+  "community.licenceConfirm",
   "editor.scanScore",
   "editor.actionBar.undoRedoButtons",
   ...(SCENE_GENERATE_RELEASED

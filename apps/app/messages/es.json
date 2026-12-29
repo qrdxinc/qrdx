@@ -197,6 +197,17 @@
     "getProCta": {
       "getPro": "Obtener Pro"
     },
+    "postDownloadUpgrade": {
+      "title": "Tu descarga está lista",
+      "saleBadge": "{code} · {percent, number}% de descuento en el primer ciclo",
+      "saleBody": "Pro y Business tienen un {percent, number}% de descuento en el primer ciclo con {code}: Pro cuesta {saleMonth} al mes o {saleYear} al año (después, {month} al mes o {year} al año).",
+      "body": "Pro cuesta {month} al mes o {year} al año.",
+      "unlimitedDynamic": "Códigos QR dinámicos ilimitados que puedes editar después de imprimir",
+      "fullAnalytics": "Analíticas de escaneo completas, no solo las de {months, plural, one {el último mes} other {los últimos # meses}}",
+      "saleCta": "Ver planes con {code}",
+      "cta": "Ver planes Pro",
+      "dismiss": "Descartar"
+    },
     "getProDialog": {
       "upgradeToValue": "Mejorar a {value}",
       "unlocksThis": "Desbloquea esto",
@@ -215,6 +226,7 @@
           "linkControls": "Contraseñas, fechas de inicio y fin, y límites de escaneos",
           "aiArt": "{aiArt, plural, one {# imagen de arte con IA} other {# imágenes de arte con IA}} al mes",
           "readyArt": "{readyArt, plural, one {# diseño listo para usar} other {# diseños listos para usar}} al mes de la galería de arte con IA",
+          "sceneGenerate": "{scenes, plural, one {# escena 3D} other {# escenas 3D}} al mes que la IA crea a partir de tu descripción",
           "unlimited": "Códigos dinámicos, páginas alojadas e historial de escaneos sin límite"
         },
         "business": {
@@ -251,7 +263,7 @@
       "start": "Prueba Pro gratis durante {days, number} días",
       "note": "Se necesita una tarjeta. Después de la prueba, Pro cuesta {interval, select, year {{price} al año} other {{price} al mes}} salvo que canceles en Manage billing antes de que termine, y recibirás un correo de recordatorio {reminderDays, number} días antes.",
       "noteNoPrice": "Se necesita una tarjeta. Después de la prueba, se cobra el precio de Pro salvo que canceles en Manage billing antes de que termine, y recibirás un correo de recordatorio {reminderDays, number} días antes.",
-      "whenItEnds": "El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba. Si cancelas, pasas a Gratis y tus códigos siguen redirigiendo; los códigos que superen el límite de Gratis quedan congelados hasta que actualices o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas actualizar.",
+      "whenItEnds": "El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba{scenes, select, yes {, y las escenas 3D generadas empiezan con tu primer pago} other {}}. Si cancelas, pasas a Gratis y tus códigos siguen redirigiendo; los códigos que superen el límite de Gratis quedan congelados hasta que mejores tu plan o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas mejorar tu plan.",
       "started": "Tu prueba de Pro dura hasta el {date}. Después, {interval, select, year {{price} al año} other {{price} al mes}}, salvo que canceles en Manage billing antes.",
       "errors": {
         "alreadyUsed": "Esta cuenta ya ha tenido una prueba gratuita, una vista previa de Pro o una suscripción, así que no puede iniciar una prueba. Aún puedes mejorar a Pro.",
@@ -269,7 +281,7 @@
       "preview": {
         "note": "No necesitas tarjeta y no se cobra nada cuando termine. Si después continúas con Pro, son {month} al mes o {year} al año.",
         "noteNoPrice": "No necesitas tarjeta y no se cobra nada cuando termine. Si después continúas con Pro, son $7 al mes o $69 al año.",
-        "whenItEnds": "Cuando termine la vista previa pasarás a Gratis y tus códigos seguirán redirigiendo; los códigos que superen el límite de Gratis quedan congelados hasta que actualices o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas actualizar. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la vista previa.",
+        "whenItEnds": "Cuando termine la vista previa, pasas a Gratis y tus códigos siguen redirigiendo; los códigos que superen el límite de Gratis quedan congelados hasta que mejores tu plan o elijas cuáles conservar: siguen registrando escaneos, y para ver esos escaneos necesitas mejorar tu plan. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la vista previa{scenes, select, yes {, y las escenas 3D generadas llegan con tu primer pago} other {}}.",
         "started": "Tu prueba de Pro está activa hasta el {date}.",
         "errors": {
           "alreadyUsed": "Ya usaste tu prueba de Pro.",
@@ -2546,7 +2558,46 @@
         "keep": "Conservar",
         "deleted": "Se eliminó esta escena.",
         "deleteFailed": "No se eliminó la escena. Inténtalo de nuevo.",
-        "more": "Mostrar más"
+        "more": "Mostrar más",
+        "publish": "Publicar en la comunidad"
+      }
+    },
+    "community": {
+      "title": "De la comunidad",
+      "empty": "Aún no hay escenas de la comunidad. Publica la tuya desde Compartir.",
+      "by": "por {by}",
+      "seeAll": "Ver todo en la comunidad",
+      "missing": "Esta escena ya no está en la comunidad, así que aquí tienes el castillo con tu enlace.",
+      "cantShow": "Esta escena de la comunidad no se puede mostrar aquí, así que aquí tienes el castillo con tu enlace.",
+      "entry": "Publicar en la comunidad",
+      "entryNote": "La escena con este aspecto, para que cualquiera la use con su propio enlace. Tu enlace no se comparte.",
+      "entryAction": "Publicar",
+      "publish": {
+        "title": "Publicar en la comunidad",
+        "intro": "Cualquiera puede encontrarla en la pestaña QR Sekai de la comunidad y usarla con su propio enlace. Tu enlace no se comparte.",
+        "picture": "La imagen de su tarjeta: la escena en perspectiva, con la dirección de QRdx en el código.",
+        "pictureAlt": "La escena en perspectiva",
+        "pictureFailed": "Este navegador no pudo tomar la imagen de la tarjeta. La tarjeta mostrará los colores de la escena.",
+        "ownLook": "{scene} con este aspecto ya está en la comunidad. Cambia su color, su luz o su fondo para publicar la tuya.",
+        "name": "Nombre",
+        "description": "Descripción",
+        "descriptionPlaceholder": "Opcional: para qué sirve",
+        "checkBuiltIn": "Esta escena se escanea en todos los colores y luces que ofrece QR Sekai: cada uno se comprobó al publicarse.",
+        "checkGenerated": "Debe escanearse en todos sus colores y luces. Lo comprobamos al publicar, y puede tardar medio minuto.",
+        "madeWithAi": "Su tarjeta indica que se hizo con IA. La descripción que le diste a Generate sigue siendo privada.",
+        "cancel": "Cancelar",
+        "publish": "Publicar",
+        "publishing": "Comprobando y publicando",
+        "failed": "No ha funcionado. Inténtalo de nuevo.",
+        "signIn": "Iniciar sesión",
+        "seeIt": "Verla",
+        "publishedTitle": "Publicada",
+        "published": "“{name}” ya está en la comunidad. Cualquiera puede usarla con su propio enlace.",
+        "itemLink": "La página de la escena en la comunidad",
+        "copyLink": "Copiar enlace",
+        "copied": "Copiado",
+        "done": "Listo",
+        "viewIt": "Verla"
       }
     }
   },
@@ -5604,6 +5655,8 @@
       "like": "Me gusta",
       "useKit": "Usar kit",
       "useTemplate": "Usar plantilla",
+      "useScene": "Usar esta escena",
+      "remixScene": "Remezclar",
       "saved": "En marcadores",
       "open": "Abrir",
       "nameIsInYourPages": "\"{name}\" está en tus páginas como borrador y su aspecto en tus temas.",
@@ -5625,6 +5678,7 @@
       "typeTheme": "Tema",
       "typePage": "Página",
       "typeKit": "Kit",
+      "typeScene": "Escena de QR Sekai",
       "typeCollection": "Colección",
       "typeCollectionCount": "Colección · {count, number}",
       "typeReadyArt": "Arte con IA listo para usar",
@@ -5789,7 +5843,14 @@
       "handleFormat": "Usa de {min, number} a {max, number} letras minúsculas, números, \"_\" o \"-\", empezando por una letra o un número.",
       "handleReserved": "Ese identificador está reservado.",
       "handleTaken": "Ese identificador ya está en uso.",
-      "displayNameRequired": "Escribe un nombre para mostrar."
+      "displayNameRequired": "Escribe un nombre para mostrar.",
+      "sceneMissing": "Esta escena ya no existe.",
+      "sceneNotYours": "Solo las personas del espacio de trabajo que creó esta escena pueden publicarla.",
+      "sceneLook": "Elige uno de los colores, luces y fondos propios de la escena.",
+      "sceneAlreadyPublished": "Esta escena, con este aspecto, ya está en la comunidad.",
+      "sceneGateFailed": "Esta escena no se escanea lo bastante bien en todos sus colores y luces para publicarla.",
+      "sceneCheckTimeout": "La comprobación de la escena tardó demasiado. Inténtalo de nuevo.",
+      "sceneTryAgain": "No ha funcionado. Inténtalo de nuevo."
     },
     "pageChanges": {
       "texts": "{count, plural, one {# texto sustituido} other {# textos sustituidos}} por texto de ejemplo",
@@ -10100,7 +10161,7 @@
             "proPreview": {
               "title": "Prueba Pro",
               "endsOn": "Termina el {date}.",
-              "whenItEnds": "Cuando termine, tus códigos seguirán redirigiendo y lo nuevo volverá a contar para los límites del plan Gratis. Si al terminar tienes más códigos activos de los que incluye Gratis, solo ese número seguirá siendo editable, con sus analíticas, y el resto quedará congelado, como cuando termina un plan de pago: seguirán registrando escaneos, y para ver esos escaneos hace falta mejorar de plan. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba.",
+              "whenItEnds": "Cuando termine, tus códigos siguen redirigiendo y lo nuevo que crees vuelve a contar para los límites de Gratis. Si al terminar tienes más códigos activos de los que incluye Gratis, solo esa cantidad sigue editable, con sus analíticas, y el resto queda congelado, igual que cuando termina un plan de pago: siguen registrando escaneos, y para ver esos escaneos hace falta mejorar de plan. El arte con IA y el chat con IA se mantienen en el límite de Gratis durante la prueba{scenes, select, yes {, y las escenas 3D generadas llegan con tu primer pago} other {}}.",
               "buyToKeep": "Para conservar Pro después, cómpralo aquí.",
               "endsInDays": "{days, plural, one {Queda # día} other {Quedan # días}}: termina el {date}."
             },

@@ -251,7 +251,7 @@
       "start": "Wypróbuj Pro za darmo przez {days, number} dni",
       "note": "Wymagana jest karta. Po okresie próbnym Pro kosztuje {interval, select, year {{price} rocznie} other {{price} miesięcznie}}, chyba że anulujesz w Manage billing przed jego końcem. {reminderDays, number} dni przed końcem dostaniesz e-mail z przypomnieniem.",
       "noteNoPrice": "Wymagana jest karta. Po okresie próbnym zostanie pobrana opłata za Pro, chyba że anulujesz w Manage billing przed jego końcem. {reminderDays, number} dni przed końcem dostaniesz e-mail z przypomnieniem.",
-      "whenItEnds": "Podczas okresu próbnego sztuczna inteligencja do grafik i czat z AI mają limit planu Darmowy. Jeśli anulujesz, przejdziesz na plan Darmowy, a Twoje kody nadal będą przekierowywać; kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan lub nie wybierzesz, które zachować: nadal zapisują skany, a ich podgląd wymaga wyższego planu.",
+      "whenItEnds": "Podczas okresu próbnego grafika AI i czat AI pozostają w limicie planu Darmowy{scenes, select, yes {, a wygenerowane sceny 3D zaczynają się od pierwszej płatności} other {}}. Jeśli anulujesz, przechodzisz na plan Darmowy, a twoje kody nadal przekierowują; kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan albo nie wybierzesz, które zachować: nadal rejestrują skany, a żeby je zobaczyć, trzeba przejść na wyższy plan.",
       "started": "Twój okres próbny Pro trwa do {date}. Potem {interval, select, year {{price} rocznie} other {{price} miesięcznie}}, chyba że wcześniej anulujesz w Manage billing.",
       "errors": {
         "alreadyUsed": "To konto korzystało już z darmowego okresu próbnego, podglądu Pro lub subskrypcji, więc nie może rozpocząć okresu próbnego. Nadal możesz przejść na Pro.",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "Karta nie jest potrzebna, a po zakończeniu okresu próbnego nic nie zostanie pobrane. Jeśli zostaniesz przy Pro, zapłacisz {month} miesięcznie lub {year} rocznie.",
         "noteNoPrice": "Karta nie jest potrzebna, a po zakończeniu okresu próbnego nic nie zostanie pobrane. Jeśli zostaniesz przy Pro, zapłacisz $7 miesięcznie lub $69 rocznie.",
-        "whenItEnds": "Gdy podgląd się skończy, przejdziesz na plan Darmowy, a Twoje kody nadal będą przekierowywać; kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan lub nie wybierzesz, które zachować: nadal zapisują skany, a ich podgląd wymaga wyższego planu. Podczas podglądu sztuczna inteligencja do grafik i czat z AI mają limit planu Darmowy.",
+        "whenItEnds": "Gdy podgląd się skończy, przechodzisz na plan Darmowy, a twoje kody nadal przekierowują; kody ponad limit planu Darmowy są zamrożone, dopóki nie przejdziesz na wyższy plan albo nie wybierzesz, które zachować: nadal rejestrują skany, a żeby je zobaczyć, trzeba przejść na wyższy plan. Grafika AI i czat AI pozostają w limicie planu Darmowy na czas podglądu{scenes, select, yes {, a wygenerowane sceny 3D są dostępne od pierwszej płatności} other {}}.",
         "started": "Twój podgląd Pro jest aktywny do {date}.",
         "errors": {
           "alreadyUsed": "Podgląd Pro został już przez Ciebie wykorzystany.",
@@ -2546,7 +2546,46 @@
         "keep": "Zostaw",
         "deleted": "Ta scena została usunięta.",
         "deleteFailed": "Nie udało się usunąć sceny. Spróbuj ponownie.",
-        "more": "Pokaż więcej"
+        "more": "Pokaż więcej",
+        "publish": "Opublikuj w społeczności"
+      }
+    },
+    "community": {
+      "title": "Od społeczności",
+      "empty": "Nie ma jeszcze scen od społeczności. Opublikuj swoją w sekcji Udostępnij.",
+      "by": "autor: {by}",
+      "seeAll": "Zobacz wszystkie w społeczności",
+      "missing": "Tej sceny nie ma już w społeczności, więc oto zamek z Twoim linkiem.",
+      "cantShow": "Tej sceny od społeczności nie można tu pokazać, więc oto zamek z Twoim linkiem.",
+      "entry": "Opublikuj w społeczności",
+      "entryNote": "Scena w tym wyglądzie, do użycia dla każdego z jego własnym linkiem. Twój link nie jest udostępniany.",
+      "entryAction": "Opublikuj",
+      "publish": {
+        "title": "Opublikuj w społeczności",
+        "intro": "Każdy znajdzie ją w karcie QR Sekai w społeczności i użyje z własnym linkiem. Twój link nie jest udostępniany.",
+        "picture": "Obrazek na jej karcie: scena pod kątem, z adresem QRdx w kodzie.",
+        "pictureAlt": "Scena pod kątem",
+        "pictureFailed": "Ta przeglądarka nie mogła zrobić obrazka karty. Karta pokaże zamiast niego kolory sceny.",
+        "ownLook": "{scene} w tym wyglądzie jest już w społeczności. Zmień jej kolor, światło lub tło, aby opublikować własną wersję.",
+        "name": "Nazwa",
+        "description": "Opis",
+        "descriptionPlaceholder": "Opcjonalnie: do czego pasuje",
+        "checkBuiltIn": "Ta scena daje się skanować w każdym kolorze i świetle, które oferuje QR Sekai: każde sprawdzono przed udostępnieniem.",
+        "checkGenerated": "Musi dać się skanować we wszystkich swoich kolorach i światłach. Sprawdzamy to przy publikacji, co może potrwać pół minuty.",
+        "madeWithAi": "Na jej karcie będzie informacja, że powstała z pomocą AI. Opis, który podałeś w Generate, pozostaje prywatny.",
+        "cancel": "Anuluj",
+        "publish": "Opublikuj",
+        "publishing": "Sprawdzanie i publikowanie",
+        "failed": "Nie udało się. Spróbuj ponownie.",
+        "signIn": "Zaloguj się",
+        "seeIt": "Zobacz",
+        "publishedTitle": "Opublikowano",
+        "published": "„{name}” jest w społeczności. Każdy może jej użyć z własnym linkiem.",
+        "itemLink": "Strona sceny w społeczności",
+        "copyLink": "Kopiuj link",
+        "copied": "Skopiowano",
+        "done": "Gotowe",
+        "viewIt": "Zobacz"
       }
     }
   },
@@ -5604,6 +5643,8 @@
       "like": "Lubię",
       "useKit": "Użyj zestawu",
       "useTemplate": "Użyj szablonu",
+      "useScene": "Użyj tej sceny",
+      "remixScene": "Zremiksuj",
       "saved": "W zakładkach",
       "open": "Otwórz",
       "nameIsInYourPages": "„{name}” jest w Twoich stronach jako szkic, a jego wygląd w Twoich motywach.",
@@ -5625,6 +5666,7 @@
       "typeTheme": "Motyw",
       "typePage": "Strona",
       "typeKit": "Zestaw",
+      "typeScene": "Scena QR Sekai",
       "typeCollection": "Kolekcja",
       "typeCollectionCount": "Kolekcja · {count, number}",
       "typeReadyArt": "Gotowa grafika AI",
@@ -5789,7 +5831,14 @@
       "handleFormat": "Użyj od {min, number} do {max, number} małych liter, cyfr, znaków „_” lub „-”, zaczynając od litery lub cyfry.",
       "handleReserved": "Ta nazwa jest zastrzeżona.",
       "handleTaken": "Ta nazwa jest zajęta.",
-      "displayNameRequired": "Wpisz nazwę wyświetlaną."
+      "displayNameRequired": "Wpisz nazwę wyświetlaną.",
+      "sceneMissing": "Tej sceny już tu nie ma.",
+      "sceneNotYours": "Tylko osoby z przestrzeni roboczej, która stworzyła tę scenę, mogą ją opublikować.",
+      "sceneLook": "Wybierz jeden z własnych kolorów, świateł i teł tej sceny.",
+      "sceneAlreadyPublished": "Ta scena w tym wyglądzie jest już w społeczności.",
+      "sceneGateFailed": "Ta scena nie skanuje się wystarczająco dobrze we wszystkich swoich kolorach i oświetleniach, aby ją opublikować.",
+      "sceneCheckTimeout": "Sprawdzanie sceny trwało zbyt długo. Spróbuj ponownie.",
+      "sceneTryAgain": "Nie udało się. Spróbuj ponownie."
     },
     "pageChanges": {
       "texts": "Zastąpiono tekstem przykładowym: {count, plural, one {# tekst} few {# teksty} many {# tekstów} other {# tekstu}}",
@@ -10100,7 +10149,7 @@
             "proPreview": {
               "title": "Wersja próbna Pro",
               "endsOn": "Kończy się {date}.",
-              "whenItEnds": "Gdy się skończy, Twoje kody nadal będą przekierowywać, a nowe elementy znów będą wliczane do limitów planu Darmowy. Jeśli w chwili zakończenia będziesz mieć więcej aktywnych kodów, niż obejmuje plan Darmowy, edytowalnych pozostanie tylko tyle kodów, wraz z ich analityką, a pozostałe zostaną zamrożone, tak jak po zakończeniu płatnego planu: nadal będą rejestrować skany, ale żeby zobaczyć te skany, trzeba przejść na wyższy plan. Grafika AI i czat AI mają w okresie próbnym limit planu Darmowy.",
+              "whenItEnds": "Gdy okres próbny się skończy, twoje kody nadal będą przekierowywać, a nowe elementy znów będą wliczać się do limitów planu Darmowy. Jeśli po jego zakończeniu masz więcej aktywnych kodów, niż obejmuje plan Darmowy, edytowalna pozostanie tylko tyle kodów, wraz z ich analityką, a reszta zostanie zamrożona, tak jak po zakończeniu płatnego planu: nadal będą rejestrować skany, ale ich podgląd wymaga przejścia na wyższy plan. Grafika AI i czat AI w trakcie okresu próbnego zostają w limicie planu Darmowy{scenes, select, yes {, a wygenerowane sceny 3D otrzymasz wraz z pierwszą płatnością} other {}}.",
               "buyToKeep": "Aby zachować Pro po tym terminie, kup go tutaj.",
               "endsInDays": "Pozostało: {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} — kończy się {date}."
             },

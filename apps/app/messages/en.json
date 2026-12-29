@@ -263,7 +263,7 @@
       "start": "Try Pro free for {days, number} days",
       "note": "A card is needed. After the trial, Pro is {interval, select, year {{price} a year} other {{price} a month}} unless you cancel in Manage billing before it ends, and you get a reminder email {reminderDays, number} days before.",
       "noteNoPrice": "A card is needed. After the trial, Pro's price is charged unless you cancel in Manage billing before it ends, and you get a reminder email {reminderDays, number} days before.",
-      "whenItEnds": "AI art and AI chat stay at Free's allowance during the trial. If you cancel, you move to Free and your codes keep redirecting; codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade.",
+      "whenItEnds": "AI art and AI chat stay at Free's allowance during the trial{scenes, select, yes {, and generated 3D scenes start with your first payment} other {}}. If you cancel, you move to Free and your codes keep redirecting; codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade.",
       "started": "Your Pro trial runs until {date}. Then {interval, select, year {{price} a year} other {{price} a month}}, unless you cancel in Manage billing before then.",
       "errors": {
         "alreadyUsed": "This account has had a free trial, a Pro preview or a subscription before, so it can't start a trial. You can still upgrade to Pro.",
@@ -281,7 +281,7 @@
       "preview": {
         "note": "No card needed, and nothing is charged when it ends. If you stay on Pro after that, it's {month} a month or {year} a year.",
         "noteNoPrice": "No card needed, and nothing is charged when it ends. If you stay on Pro after that, it's $7 a month or $69 a year.",
-        "whenItEnds": "When the preview ends you move to Free and your codes keep redirecting; codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the preview.",
+        "whenItEnds": "When the preview ends you move to Free and your codes keep redirecting; codes over Free's limit are frozen until you upgrade or choose which to keep: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the preview{scenes, select, yes {, and generated 3D scenes come with your first payment} other {}}.",
         "started": "Your Pro preview is on until {date}.",
         "errors": {
           "alreadyUsed": "You've already used your Pro preview.",
@@ -2958,7 +2958,46 @@
         "keep": "Keep it",
         "deleted": "This scene was deleted.",
         "deleteFailed": "The scene wasn't deleted. Try again.",
-        "more": "Show more"
+        "more": "Show more",
+        "publish": "Publish to community"
+      }
+    },
+    "community": {
+      "title": "From the community",
+      "empty": "No scenes from the community yet. Publish yours from Share.",
+      "by": "by {by}",
+      "seeAll": "See all in the community",
+      "missing": "This scene isn't in the community any more, so here's the castle with your link.",
+      "cantShow": "This scene from the community can't be shown here, so here's the castle with your link.",
+      "entry": "Publish to community",
+      "entryNote": "The scene in this look, for anyone to use with their own link. Your link isn't shared.",
+      "entryAction": "Publish",
+      "publish": {
+        "title": "Publish to the community",
+        "intro": "Anyone can find it on the community's QR Sekai tab and use it with their own link. Your link isn't shared.",
+        "picture": "Its card's picture: the scene at an angle, with QRdx's address in the code.",
+        "pictureAlt": "The scene at an angle",
+        "pictureFailed": "This browser couldn't take the card's picture. The card will show the scene's colours instead.",
+        "ownLook": "{scene} in this look is already in the community. Change its colour, light or backdrop to publish your own.",
+        "name": "Name",
+        "description": "Description",
+        "descriptionPlaceholder": "Optional: what it suits",
+        "checkBuiltIn": "This scene scans in every colour and light QR Sekai offers: each was checked when it went live.",
+        "checkGenerated": "It must scan in all its colours and lights. We check when you publish, which can take half a minute.",
+        "madeWithAi": "Its card says it was made with AI. The description you gave Generate stays private.",
+        "cancel": "Cancel",
+        "publish": "Publish",
+        "publishing": "Checking and publishing",
+        "failed": "That didn't work. Try again.",
+        "signIn": "Sign in",
+        "seeIt": "See it",
+        "publishedTitle": "Published",
+        "published": "“{name}” is in the community. Anyone can use it with their own link.",
+        "itemLink": "The scene's page in the community",
+        "copyLink": "Copy link",
+        "copied": "Copied",
+        "done": "Done",
+        "viewIt": "View it"
       }
     }
   },
@@ -6101,6 +6140,8 @@
       "like": "Like",
       "useKit": "Use kit",
       "useTemplate": "Use template",
+      "useScene": "Use this scene",
+      "remixScene": "Remix",
       "saved": "Bookmarked",
       "open": "Open",
       "nameIsInYourPages": "\"{name}\" is in your pages as a draft, and its look in your themes.",
@@ -6122,6 +6163,7 @@
       "typeTheme": "Theme",
       "typePage": "Page",
       "typeKit": "Kit",
+      "typeScene": "QR Sekai scene",
       "typeCollection": "Collection",
       "typeCollectionCount": "Collection · {count, number}",
       "typeReadyArt": "Ready-made AI art",
@@ -6286,7 +6328,14 @@
       "handleFormat": "Use {min, number} to {max, number} lowercase letters, numbers, \"_\" or \"-\", starting with a letter or number.",
       "handleReserved": "That handle is reserved.",
       "handleTaken": "That handle is taken.",
-      "displayNameRequired": "Enter a display name."
+      "displayNameRequired": "Enter a display name.",
+      "sceneMissing": "This scene isn't there any more.",
+      "sceneNotYours": "Only people in the workspace that made this scene can publish it.",
+      "sceneLook": "Pick one of the scene's own colours, lights and backdrops.",
+      "sceneAlreadyPublished": "This scene, in this look, is already in the community.",
+      "sceneGateFailed": "This scene doesn't scan well enough in all its colours and lights to publish.",
+      "sceneCheckTimeout": "Checking the scene took too long. Try again.",
+      "sceneTryAgain": "That didn't work. Try again."
     },
     "pageChanges": {
       "texts": "{count, plural, one {# text} other {# texts}} replaced with sample text",
@@ -10635,7 +10684,7 @@
             "proPreview": {
               "title": "Pro trial",
               "endsOn": "Ends on {date}.",
-              "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. If you have more active codes than Free includes when it ends, only that many stay editable, with their analytics, and the rest are frozen, as when a paid plan ends: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the trial.",
+              "whenItEnds": "When it ends, your codes keep redirecting and new things count against Free's limits again. If you have more active codes than Free includes when it ends, only that many stay editable, with their analytics, and the rest are frozen, as when a paid plan ends: they keep recording scans, and seeing those scans needs an upgrade. AI art and AI chat stay at Free's allowance during the trial{scenes, select, yes {, and generated 3D scenes come with your first payment} other {}}.",
               "buyToKeep": "To keep Pro after that, buy it here.",
               "endsInDays": "{days, plural, one {# day} other {# days}} left — ends on {date}."
             },

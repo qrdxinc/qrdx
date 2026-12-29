@@ -251,7 +251,7 @@
       "start": "免費試用 Pro {days, number} 天",
       "note": "需要提供信用卡。試用結束後，Pro 將以{interval, select, year {每年 {price}} other {每月 {price}}}計費，除非你在試用結束前於「管理帳單」取消；結束前 {reminderDays, number} 天，你會收到提醒電子郵件。",
       "noteNoPrice": "需要提供信用卡。試用結束後，除非你在試用結束前於「管理帳單」取消，否則將收取 Pro 的費用；結束前 {reminderDays, number} 天，你會收到提醒電子郵件。",
-      "whenItEnds": "試用期間，AI 藝術與 AI 對話的用量維持在免費版的額度。若你取消，會轉為免費版，你的 QR 碼仍會持續重新導向；超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些：這些 QR 碼仍會持續記錄掃描，但要查看這些掃描資料需要升級。",
+      "whenItEnds": "試用期間，AI 藝術圖與 AI 對話維持在免費版的額度{scenes, select, yes {，且生成的 3D 場景會從你首次付款後開始提供} other {}}。若你取消，將轉為免費版，你的 QR 碼仍會持續重新導向；超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些：這些 QR 碼仍會記錄掃描，但若要查看這些掃描紀錄，需要升級。",
       "started": "你的 Pro 試用將持續到 {date}。之後為{interval, select, year {每年 {price}} other {每月 {price}}}，除非你在此之前於「管理帳單」取消。",
       "errors": {
         "alreadyUsed": "此帳號先前已使用過免費試用、Pro 預覽或訂閱，因此無法開始試用。你仍可升級至 Pro。",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "無需信用卡，試用結束時也不會扣款。若之後繼續使用 Pro，費用為每月 {month} 或每年 {year}。",
         "noteNoPrice": "無需信用卡，試用結束時也不會扣款。若之後繼續使用 Pro，費用為每月 $7 或每年 $69。",
-        "whenItEnds": "預覽結束後，你會轉為免費版，你的 QR 碼仍會持續重新導向；超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些：這些 QR 碼仍會持續記錄掃描，但要查看這些掃描資料需要升級。預覽期間，AI 藝術與 AI 對話的用量維持在免費版的額度。",
+        "whenItEnds": "預覽結束後，你會轉為免費版，你的 QR 碼仍會持續重新導向；超出免費版上限的 QR 碼會被凍結，直到你升級或選擇要保留哪些：這些 QR 碼仍會記錄掃描，但若要查看這些掃描紀錄，需要升級。預覽期間，AI 藝術圖與 AI 對話維持在免費版的額度{scenes, select, yes {，且生成的 3D 場景會隨你的首次付款提供} other {}}。",
         "started": "你的 Pro 試用期至 {date}。",
         "errors": {
           "alreadyUsed": "你已經使用過 Pro 試用。",
@@ -2546,7 +2546,46 @@
         "keep": "保留",
         "deleted": "這個場景已刪除。",
         "deleteFailed": "場景未能刪除，請再試一次。",
-        "more": "顯示更多"
+        "more": "顯示更多",
+        "publish": "發佈到社群"
+      }
+    },
+    "community": {
+      "title": "來自社群",
+      "empty": "社群中還沒有場景。可從「分享」發佈你的場景。",
+      "by": "作者：{by}",
+      "seeAll": "在社群中查看全部",
+      "missing": "這個場景已不在社群中，所以改為顯示帶有你連結的城堡。",
+      "cantShow": "這個來自社群的場景無法在此顯示，所以改為顯示帶有你連結的城堡。",
+      "entry": "發佈到社群",
+      "entryNote": "此外觀下的場景，任何人都能搭配自己的連結使用。你的連結不會被分享。",
+      "entryAction": "發佈",
+      "publish": {
+        "title": "發佈到社群",
+        "intro": "任何人都能在社群的 QR Sekai 分頁找到它，並搭配自己的連結使用。你的連結不會被分享。",
+        "picture": "卡片的圖片：斜角呈現的場景，QR 碼中是 QRdx 的網址。",
+        "pictureAlt": "斜角呈現的場景",
+        "pictureFailed": "此瀏覽器無法擷取卡片的圖片。卡片會改為顯示場景的色彩。",
+        "ownLook": "社群中已有此外觀的「{scene}」。請更改它的顏色、光線或背景，再發佈你自己的版本。",
+        "name": "名稱",
+        "description": "說明",
+        "descriptionPlaceholder": "選填：適合的用途",
+        "checkBuiltIn": "此場景在 QR Sekai 提供的所有顏色和光線下都能掃描：每一種在上線時都已檢查過。",
+        "checkGenerated": "它必須在所有顏色和光線下都能掃描。我們會在你發佈時檢查，可能需要半分鐘。",
+        "madeWithAi": "它的卡片會標示為使用 AI 製作。你在「生成」中輸入的描述會保持私密。",
+        "cancel": "取消",
+        "publish": "發佈",
+        "publishing": "正在檢查並發佈",
+        "failed": "操作失敗，請再試一次。",
+        "signIn": "登入",
+        "seeIt": "查看",
+        "publishedTitle": "已發佈",
+        "published": "「{name}」已在社群中。任何人都能搭配自己的連結使用。",
+        "itemLink": "此場景在社群中的頁面",
+        "copyLink": "複製連結",
+        "copied": "已複製",
+        "done": "完成",
+        "viewIt": "查看"
       }
     }
   },
@@ -5604,6 +5643,8 @@
       "like": "按讚",
       "useKit": "使用套組",
       "useTemplate": "使用範本",
+      "useScene": "使用此場景",
+      "remixScene": "改編",
       "saved": "已收藏",
       "open": "開啟",
       "nameIsInYourPages": "「{name}」已以草稿形式加入你的頁面，其外觀也已加入你的主題。",
@@ -5625,6 +5666,7 @@
       "typeTheme": "主題",
       "typePage": "頁面",
       "typeKit": "套組",
+      "typeScene": "QR Sekai 場景",
       "typeCollection": "合集",
       "typeCollectionCount": "合集 · {count, number}",
       "typeReadyArt": "現成的 AI 藝術圖",
@@ -5789,7 +5831,14 @@
       "handleFormat": "請使用 {min, number} 到 {max, number} 個小寫字母、數字、「_」或「-」，並以字母或數字開頭。",
       "handleReserved": "此帳號代稱已被保留。",
       "handleTaken": "此帳號代稱已被使用。",
-      "displayNameRequired": "請輸入顯示名稱。"
+      "displayNameRequired": "請輸入顯示名稱。",
+      "sceneMissing": "這個場景已不存在。",
+      "sceneNotYours": "只有建立此場景的工作區成員才能發布。",
+      "sceneLook": "請從場景本身的顏色、光線與背景中擇一。",
+      "sceneAlreadyPublished": "此場景的這個外觀已在社群中發布。",
+      "sceneGateFailed": "此場景在所有顏色與光線下的掃描表現都不足以發布。",
+      "sceneCheckTimeout": "檢查場景耗時過長，請再試一次。",
+      "sceneTryAgain": "操作未成功，請再試一次。"
     },
     "pageChanges": {
       "texts": "{count, plural, other {# 段文字}}已替換為範例文字",
@@ -10100,7 +10149,7 @@
             "proPreview": {
               "title": "Pro 試用",
               "endsOn": "結束於 {date}。",
-              "whenItEnds": "試用結束後，你的 QR 碼仍會持續重新導向，新建立的項目也會再次計入免費版的限制。若結束時你的啟用中 QR 碼數量超過免費版所含的數量，只有該數量的 QR 碼可繼續編輯並保留分析資料，其餘會被凍結，如同付費方案結束時一樣：它們仍會記錄掃描，但要查看這些掃描需要升級。試用期間，AI 藝術與 AI 聊天維持免費版的額度。",
+              "whenItEnds": "試用結束後，你的 QR 碼仍會持續重新導向，新建立的內容也會再次計入免費版的限制。若結束時你的啟用中 QR 碼數量超過免費版的額度，只有額度內的數量可繼續編輯並保留分析資料，其餘的會被凍結，就像付費方案結束時一樣：它們仍會記錄掃描，但要查看這些掃描需要升級。試用期間，AI 藝術與 AI 對話維持免費版的額度{scenes, select, yes {，生成的 3D 場景則會在你首次付款後提供} other {}}。",
               "buyToKeep": "想在之後繼續使用 Pro，請在這裡購買。",
               "endsInDays": "剩餘 {days, plural, one {# 天} other {# 天}}，將於 {date} 結束。"
             },

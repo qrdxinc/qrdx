@@ -251,7 +251,7 @@
       "start": "Coba Pro gratis selama {days, number} hari",
       "note": "Diperlukan kartu. Setelah masa uji coba, Pro dikenai biaya {interval, select, year {{price} per tahun} other {{price} per bulan}} kecuali Anda membatalkannya di Manage billing sebelum masa uji coba berakhir, dan Anda akan menerima email pengingat {reminderDays, number} hari sebelumnya.",
       "noteNoPrice": "Diperlukan kartu. Setelah masa uji coba, harga Pro akan ditagihkan kecuali Anda membatalkannya di Manage billing sebelum masa uji coba berakhir, dan Anda akan menerima email pengingat {reminderDays, number} hari sebelumnya.",
-      "whenItEnds": "Seni AI dan obrolan AI tetap pada jatah paket Gratis selama masa uji coba. Jika Anda membatalkan, Anda beralih ke Gratis dan kode Anda tetap dialihkan; kode yang melebihi batas Gratis dibekukan sampai Anda meningkatkan paket atau memilih kode yang dipertahankan: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu Anda perlu meningkatkan paket.",
+      "whenItEnds": "Seni AI dan obrolan AI tetap pada jatah paket Gratis selama masa uji coba{scenes, select, yes {, dan adegan 3D yang dihasilkan mulai tersedia sejak pembayaran pertama Anda} other {}}. Jika Anda membatalkan, Anda beralih ke paket Gratis dan kode Anda tetap mengalihkan; kode yang melebihi batas paket Gratis dibekukan sampai Anda meningkatkan paket atau memilih kode mana yang dipertahankan: kode tersebut tetap mencatat pemindaian, dan untuk melihat pemindaian itu Anda perlu meningkatkan paket.",
       "started": "Uji coba Pro Anda berlaku hingga {date}. Setelah itu {interval, select, year {{price} per tahun} other {{price} per bulan}}, kecuali Anda membatalkannya di Manage billing sebelum itu.",
       "errors": {
         "alreadyUsed": "Akun ini pernah memakai uji coba gratis, pratinjau Pro, atau langganan, sehingga tidak dapat memulai uji coba. Anda tetap dapat upgrade ke Pro.",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "Tanpa kartu, dan tidak ada biaya saat masa percobaan berakhir. Jika Anda tetap memakai Pro setelahnya, biayanya {month} per bulan atau {year} per tahun.",
         "noteNoPrice": "Tanpa kartu, dan tidak ada biaya saat masa percobaan berakhir. Jika Anda tetap memakai Pro setelahnya, biayanya $7 per bulan atau $69 per tahun.",
-        "whenItEnds": "Saat masa pratinjau berakhir, Anda beralih ke Gratis dan kode Anda tetap dialihkan; kode yang melebihi batas Gratis dibekukan sampai Anda meningkatkan paket atau memilih kode yang dipertahankan: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu Anda perlu meningkatkan paket. Seni AI dan obrolan AI tetap pada jatah paket Gratis selama masa pratinjau.",
+        "whenItEnds": "Saat masa pratinjau berakhir, Anda beralih ke paket Gratis dan kode Anda tetap mengalihkan; kode yang melebihi batas paket Gratis dibekukan sampai Anda meningkatkan paket atau memilih kode mana yang dipertahankan: kode tersebut tetap mencatat pemindaian, dan untuk melihat pemindaian itu Anda perlu meningkatkan paket. Seni AI dan obrolan AI tetap pada jatah paket Gratis selama masa pratinjau{scenes, select, yes {, dan adegan 3D yang dihasilkan tersedia bersama pembayaran pertama Anda} other {}}.",
         "started": "Pratinjau Pro Anda aktif hingga {date}.",
         "errors": {
           "alreadyUsed": "Anda sudah memakai pratinjau Pro.",
@@ -2546,7 +2546,46 @@
         "keep": "Simpan saja",
         "deleted": "Scene ini telah dihapus.",
         "deleteFailed": "Scene tidak terhapus. Coba lagi.",
-        "more": "Tampilkan lagi"
+        "more": "Tampilkan lagi",
+        "publish": "Publikasikan ke komunitas"
+      }
+    },
+    "community": {
+      "title": "Dari komunitas",
+      "empty": "Belum ada scene dari komunitas. Publikasikan scene Anda dari Bagikan.",
+      "by": "oleh {by}",
+      "seeAll": "Lihat semua di komunitas",
+      "missing": "Scene ini sudah tidak ada di komunitas, jadi ini kastil dengan tautan Anda.",
+      "cantShow": "Scene dari komunitas ini tidak dapat ditampilkan di sini, jadi ini kastil dengan tautan Anda.",
+      "entry": "Publikasikan ke komunitas",
+      "entryNote": "Scene dengan tampilan ini, untuk dipakai siapa saja dengan tautan mereka sendiri. Tautan Anda tidak dibagikan.",
+      "entryAction": "Publikasikan",
+      "publish": {
+        "title": "Publikasikan ke komunitas",
+        "intro": "Siapa saja dapat menemukannya di tab QR Sekai komunitas dan memakainya dengan tautan mereka sendiri. Tautan Anda tidak dibagikan.",
+        "picture": "Gambar kartunya: scene dari sudut miring, dengan alamat QRdx di dalam kode.",
+        "pictureAlt": "Scene dari sudut miring",
+        "pictureFailed": "Browser ini tidak dapat mengambil gambar kartu. Kartu akan menampilkan warna scene sebagai gantinya.",
+        "ownLook": "{scene} dengan tampilan ini sudah ada di komunitas. Ubah warna, cahaya, atau latarnya untuk mempublikasikan versi Anda sendiri.",
+        "name": "Nama",
+        "description": "Deskripsi",
+        "descriptionPlaceholder": "Opsional: cocok untuk apa",
+        "checkBuiltIn": "Scene ini dapat dipindai di setiap warna dan cahaya yang ditawarkan QR Sekai: masing-masing sudah diperiksa saat dirilis.",
+        "checkGenerated": "Scene ini harus dapat dipindai di semua warna dan cahayanya. Kami memeriksanya saat Anda mempublikasikan, yang bisa memakan waktu setengah menit.",
+        "madeWithAi": "Kartunya menyebutkan bahwa scene ini dibuat dengan AI. Deskripsi yang Anda berikan ke Generate tetap privat.",
+        "cancel": "Batal",
+        "publish": "Publikasikan",
+        "publishing": "Memeriksa dan memublikasikan",
+        "failed": "Gagal. Silakan coba lagi.",
+        "signIn": "Masuk",
+        "seeIt": "Lihat",
+        "publishedTitle": "Dipublikasikan",
+        "published": "“{name}” sudah ada di komunitas. Siapa saja dapat memakainya dengan tautan mereka sendiri.",
+        "itemLink": "Halaman scene di komunitas",
+        "copyLink": "Salin tautan",
+        "copied": "Disalin",
+        "done": "Selesai",
+        "viewIt": "Lihat"
       }
     }
   },
@@ -5604,6 +5643,8 @@
       "like": "Suka",
       "useKit": "Gunakan kit",
       "useTemplate": "Gunakan templat",
+      "useScene": "Gunakan scene ini",
+      "remixScene": "Remix",
       "saved": "Di-bookmark",
       "open": "Buka",
       "nameIsInYourPages": "\"{name}\" ada di halaman Anda sebagai draf, dan tampilannya ada di tema Anda.",
@@ -5625,6 +5666,7 @@
       "typeTheme": "Tema",
       "typePage": "Halaman",
       "typeKit": "Kit",
+      "typeScene": "Scene QR Sekai",
       "typeCollection": "Koleksi",
       "typeCollectionCount": "Koleksi · {count, number}",
       "typeReadyArt": "Seni AI siap pakai",
@@ -5789,7 +5831,14 @@
       "handleFormat": "Gunakan {min, number} hingga {max, number} huruf kecil, angka, \"_\" atau \"-\", diawali huruf atau angka.",
       "handleReserved": "Handle itu sudah dicadangkan.",
       "handleTaken": "Handle itu sudah dipakai.",
-      "displayNameRequired": "Masukkan nama tampilan."
+      "displayNameRequired": "Masukkan nama tampilan.",
+      "sceneMissing": "Scene ini sudah tidak ada.",
+      "sceneNotYours": "Hanya anggota workspace yang membuat scene ini yang dapat memublikasikannya.",
+      "sceneLook": "Pilih salah satu warna, pencahayaan, dan latar milik scene ini.",
+      "sceneAlreadyPublished": "Scene ini dengan tampilan ini sudah ada di komunitas.",
+      "sceneGateFailed": "Scene ini tidak cukup mudah dipindai di semua warna dan pencahayaannya untuk dipublikasikan.",
+      "sceneCheckTimeout": "Pemeriksaan scene memakan waktu terlalu lama. Coba lagi.",
+      "sceneTryAgain": "Tidak berhasil. Coba lagi."
     },
     "pageChanges": {
       "texts": "{count, plural, other {# teks}} diganti dengan teks contoh",
@@ -10100,7 +10149,7 @@
             "proPreview": {
               "title": "Uji coba Pro",
               "endsOn": "Berakhir pada {date}.",
-              "whenItEnds": "Setelah berakhir, kode Anda tetap mengalihkan dan hal-hal baru kembali dihitung terhadap batas paket Gratis. Jika saat itu Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis, hanya sejumlah itu yang tetap dapat diedit, lengkap dengan analitiknya, dan sisanya dibekukan, seperti saat paket berbayar berakhir: kode tersebut tetap merekam pemindaian, tetapi untuk melihat pemindaian itu Anda perlu upgrade. Seni AI dan obrolan AI tetap mengikuti jatah paket Gratis selama masa uji coba.",
+              "whenItEnds": "Setelah berakhir, kode Anda tetap mengarahkan ulang dan hal-hal baru kembali dihitung dalam batas paket Gratis. Jika saat berakhir Anda memiliki lebih banyak kode aktif daripada yang disertakan paket Gratis, hanya sejumlah itu yang tetap dapat diedit beserta analitiknya, dan sisanya dibekukan, seperti saat paket berbayar berakhir: kode tersebut tetap merekam pemindaian, dan untuk melihat pemindaian itu diperlukan upgrade. Seni AI dan chat AI tetap pada jatah paket Gratis selama masa uji coba{scenes, select, yes {, dan scene 3D yang dihasilkan ikut tersedia setelah pembayaran pertama Anda} other {}}.",
               "buyToKeep": "Untuk tetap menggunakan Pro setelah itu, beli di sini.",
               "endsInDays": "Sisa {days, plural, other {# hari}} — berakhir pada {date}."
             },

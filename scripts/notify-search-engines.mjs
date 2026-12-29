@@ -213,7 +213,7 @@ export const TRANSLATED_SEGMENTS = [
  * (/community/@<handle>). The galleries aren't items.
  */
 const COMMUNITY_ITEM =
-  /^\/community\/(?:@[^/]+|(?:frames|themes|templates|collections|kits)\/[^/]+)$/;
+  /^\/community\/(?:@[^/]+|(?:frames|themes|templates|collections|kits|sekai)\/[^/]+)$/;
 
 /** How many days apart the backlog sends each priority page to Bing. */
 export const PRIORITY_RESEND_DAYS = 7;

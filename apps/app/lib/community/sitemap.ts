@@ -16,7 +16,7 @@ import { COMMUNITY_ART_HREF, type CommunityItemType, itemPath } from "./types";
  * they're as thin and go the same way. Their pages stay up and `noindex,
  * follow` (app/(app)/(home)/community/[type]/[slug]/page.tsx), out of the
  * sitemap, until they carry more text of their own. Themes, page
- * templates, collections and kits stay listed.
+ * templates, collections, kits and QR Sekai scenes stay listed.
  */
 export const UNINDEXED_ITEM_TYPES: readonly CommunityItemType[] = ["frame"];
 
@@ -49,18 +49,22 @@ const later = (a: string | undefined, b: string | undefined) =>
  * its newest; then the indexed item pages (isIndexedItemType), then the
  * profiles with any item, frames included: a profile is a gallery of its
  * creator's work. A profile's date is its latest item's. The engine's
- * official frames have pages whether or not the database holds them
- * (queries.ts, getItem), so @qrdx is listed whenever there are any, and
- * keeps the database's date when it holds items of its own. The designs'
- * own pages are in the ready-made gallery's sitemap (app/ready-art).
+ * official frames and the released QR Sekai scenes have pages whether or
+ * not the database holds them (queries.ts, getItem): the scenes' are
+ * listed, with no date, and @qrdx whenever there are any, keeping the
+ * database's date when it holds items of its own. The designs' own pages
+ * are in the ready-made gallery's sitemap (app/ready-art).
  */
 export function communitySitemapEntries({
   items,
   officialFrameSlugs,
+  officialSceneSlugs = [],
   aiArt = null,
 }: {
   items: readonly SitemapItem[];
   officialFrameSlugs: readonly string[];
+  /** The released QR Sekai scenes: official items from code, like the frames */
+  officialSceneSlugs?: readonly string[];
   /** The ready-made designs: null when there are none to show */
   aiArt?: { lastModified?: string } | null;
 }): CommunitySitemapEntry[] {
@@ -78,13 +82,20 @@ export function communitySitemapEntries({
       );
     }
   }
-  if (isIndexedItemType("frame")) {
-    for (const slug of officialFrameSlugs) {
-      const path = itemPath("frame", slug);
+  for (const [type, slugs] of [
+    ["frame", officialFrameSlugs],
+    ["scene", officialSceneSlugs],
+  ] as const) {
+    if (!isIndexedItemType(type)) continue;
+    for (const slug of slugs) {
+      const path = itemPath(type, slug);
       if (!pages.has(path)) pages.set(path, undefined);
     }
   }
-  if (officialFrameSlugs.length > 0 && !profiles.has(OFFICIAL_HANDLE)) {
+  if (
+    (officialFrameSlugs.length > 0 || officialSceneSlugs.length > 0) &&
+    !profiles.has(OFFICIAL_HANDLE)
+  ) {
     profiles.set(OFFICIAL_HANDLE, undefined);
   }
   const list = (entries: [string, string | undefined][]) =>

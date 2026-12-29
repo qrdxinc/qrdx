@@ -251,7 +251,7 @@
       "start": "Dùng thử Pro miễn phí {days, number} ngày",
       "note": "Bạn cần thêm thẻ. Sau thời gian dùng thử, Pro sẽ là {interval, select, year {{price} một năm} other {{price} một tháng}} trừ khi bạn hủy trong Manage billing trước khi hết hạn dùng thử, và bạn sẽ nhận email nhắc nhở {reminderDays, number} ngày trước đó.",
       "noteNoPrice": "Bạn cần thêm thẻ. Sau thời gian dùng thử, giá của Pro sẽ được tính phí trừ khi bạn hủy trong Manage billing trước khi hết hạn dùng thử, và bạn sẽ nhận email nhắc nhở {reminderDays, number} ngày trước đó.",
-      "whenItEnds": "Tính năng nghệ thuật AI và trò chuyện AI giữ nguyên hạn mức của gói Miễn phí trong thời gian dùng thử. Nếu bạn hủy, bạn sẽ chuyển sang gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã muốn giữ: các mã này vẫn tiếp tục ghi nhận lượt quét, và để xem các lượt quét đó bạn cần nâng cấp.",
+      "whenItEnds": "Nghệ thuật AI và trò chuyện AI giữ ở mức cho phép của gói Miễn phí trong thời gian dùng thử{scenes, select, yes {, còn cảnh 3D được tạo sẽ bắt đầu từ lần thanh toán đầu tiên của bạn} other {}}. Nếu bạn hủy, bạn sẽ chuyển về gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ: chúng vẫn ghi lại lượt quét, nhưng để xem các lượt quét đó bạn cần nâng cấp.",
       "started": "Bản dùng thử Pro của bạn kéo dài đến {date}. Sau đó là {interval, select, year {{price} một năm} other {{price} một tháng}}, trừ khi bạn hủy trong Manage billing trước thời điểm đó.",
       "errors": {
         "alreadyUsed": "Tài khoản này đã từng dùng thử miễn phí, xem trước Pro hoặc có gói đăng ký, nên không thể bắt đầu dùng thử. Bạn vẫn có thể nâng cấp lên Pro.",
@@ -269,7 +269,7 @@
       "preview": {
         "note": "Không cần thẻ và sẽ không bị tính phí khi kết thúc dùng thử. Nếu bạn tiếp tục dùng Pro, giá là {month} một tháng hoặc {year} một năm.",
         "noteNoPrice": "Không cần thẻ và sẽ không bị tính phí khi kết thúc dùng thử. Nếu bạn tiếp tục dùng Pro, giá là $7 một tháng hoặc $69 một năm.",
-        "whenItEnds": "Khi bản xem trước kết thúc, bạn sẽ chuyển sang gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã muốn giữ: các mã này vẫn tiếp tục ghi nhận lượt quét, và để xem các lượt quét đó bạn cần nâng cấp. Tính năng nghệ thuật AI và trò chuyện AI giữ nguyên hạn mức của gói Miễn phí trong thời gian xem trước.",
+        "whenItEnds": "Khi bản dùng thử kết thúc, bạn sẽ chuyển về gói Miễn phí và các mã của bạn vẫn tiếp tục chuyển hướng; các mã vượt quá giới hạn của gói Miễn phí sẽ bị đóng băng cho đến khi bạn nâng cấp hoặc chọn mã cần giữ: chúng vẫn ghi lại lượt quét, nhưng để xem các lượt quét đó bạn cần nâng cấp. Nghệ thuật AI và trò chuyện AI giữ ở mức cho phép của gói Miễn phí trong thời gian dùng thử{scenes, select, yes {, còn cảnh 3D được tạo sẽ có cùng với lần thanh toán đầu tiên của bạn} other {}}.",
         "started": "Bạn đang dùng thử Pro đến {date}.",
         "errors": {
           "alreadyUsed": "Bạn đã dùng thử Pro rồi.",
@@ -2546,7 +2546,46 @@
         "keep": "Giữ lại",
         "deleted": "Cảnh này đã bị xóa.",
         "deleteFailed": "Chưa xóa được cảnh. Vui lòng thử lại.",
-        "more": "Xem thêm"
+        "more": "Xem thêm",
+        "publish": "Đăng lên cộng đồng"
+      }
+    },
+    "community": {
+      "title": "Từ cộng đồng",
+      "empty": "Chưa có cảnh nào từ cộng đồng. Hãy đăng cảnh của bạn từ mục Chia sẻ.",
+      "by": "bởi {by}",
+      "seeAll": "Xem tất cả trong cộng đồng",
+      "missing": "Cảnh này không còn trong cộng đồng nữa, nên đây là lâu đài với liên kết của bạn.",
+      "cantShow": "Không thể hiển thị cảnh này từ cộng đồng ở đây, nên đây là lâu đài với liên kết của bạn.",
+      "entry": "Đăng lên cộng đồng",
+      "entryNote": "Cảnh với kiểu dáng này, để mọi người dùng với liên kết riêng của họ. Liên kết của bạn không được chia sẻ.",
+      "entryAction": "Đăng",
+      "publish": {
+        "title": "Đăng lên cộng đồng",
+        "intro": "Mọi người có thể tìm thấy cảnh này trong tab QR Sekai của cộng đồng và dùng với liên kết riêng của họ. Liên kết của bạn không được chia sẻ.",
+        "picture": "Ảnh trên thẻ: cảnh nhìn nghiêng, với địa chỉ của QRdx trong mã.",
+        "pictureAlt": "Cảnh nhìn nghiêng",
+        "pictureFailed": "Trình duyệt này không thể chụp ảnh cho thẻ. Thẻ sẽ hiển thị màu sắc của cảnh thay thế.",
+        "ownLook": "{scene} với kiểu dáng này đã có trong cộng đồng. Hãy đổi màu, ánh sáng hoặc phông nền để đăng bản của riêng bạn.",
+        "name": "Tên",
+        "description": "Mô tả",
+        "descriptionPlaceholder": "Không bắt buộc: phù hợp với gì",
+        "checkBuiltIn": "Cảnh này quét được ở mọi màu sắc và ánh sáng mà QR Sekai cung cấp: từng loại đã được kiểm tra khi ra mắt.",
+        "checkGenerated": "Cảnh phải quét được ở mọi màu sắc và ánh sáng của nó. Chúng tôi kiểm tra khi bạn đăng, có thể mất nửa phút.",
+        "madeWithAi": "Thẻ của cảnh ghi rằng nó được tạo bằng AI. Mô tả bạn đã nhập cho Generate vẫn được giữ riêng tư.",
+        "cancel": "Hủy",
+        "publish": "Đăng",
+        "publishing": "Đang kiểm tra và đăng",
+        "failed": "Không thành công. Hãy thử lại.",
+        "signIn": "Đăng nhập",
+        "seeIt": "Xem",
+        "publishedTitle": "Đã đăng",
+        "published": "“{name}” đã có trong cộng đồng. Mọi người có thể dùng với liên kết riêng của họ.",
+        "itemLink": "Trang của cảnh trong cộng đồng",
+        "copyLink": "Sao chép liên kết",
+        "copied": "Đã sao chép",
+        "done": "Xong",
+        "viewIt": "Xem ngay"
       }
     }
   },
@@ -5604,6 +5643,8 @@
       "like": "Thích",
       "useKit": "Dùng bộ",
       "useTemplate": "Dùng mẫu",
+      "useScene": "Dùng cảnh này",
+      "remixScene": "Phối lại",
       "saved": "Đã đặt dấu trang",
       "open": "Mở",
       "nameIsInYourPages": "\"{name}\" đã có trong các trang của bạn dưới dạng bản nháp, còn giao diện của nó nằm trong các chủ đề của bạn.",
@@ -5625,6 +5666,7 @@
       "typeTheme": "Giao diện",
       "typePage": "Trang",
       "typeKit": "Bộ",
+      "typeScene": "Cảnh QR Sekai",
       "typeCollection": "Bộ sưu tập",
       "typeCollectionCount": "Bộ sưu tập · {count, number}",
       "typeReadyArt": "Nghệ thuật AI dựng sẵn",
@@ -5789,7 +5831,14 @@
       "handleFormat": "Dùng từ {min, number} đến {max, number} chữ cái thường, chữ số, \"_\" hoặc \"-\", bắt đầu bằng chữ cái hoặc chữ số.",
       "handleReserved": "Tên người dùng này đã được dành riêng.",
       "handleTaken": "Tên người dùng này đã có người dùng.",
-      "displayNameRequired": "Hãy nhập tên hiển thị."
+      "displayNameRequired": "Hãy nhập tên hiển thị.",
+      "sceneMissing": "Cảnh này không còn nữa.",
+      "sceneNotYours": "Chỉ những người trong không gian làm việc đã tạo cảnh này mới có thể đăng công khai.",
+      "sceneLook": "Hãy chọn một trong các màu sắc, ánh sáng và phông nền của chính cảnh này.",
+      "sceneAlreadyPublished": "Cảnh này, với diện mạo này, đã có trong cộng đồng.",
+      "sceneGateFailed": "Cảnh này chưa đủ khả năng quét tốt ở mọi màu sắc và ánh sáng nên chưa thể đăng công khai.",
+      "sceneCheckTimeout": "Việc kiểm tra cảnh mất quá nhiều thời gian. Bạn hãy thử lại.",
+      "sceneTryAgain": "Chưa thành công. Bạn hãy thử lại."
     },
     "pageChanges": {
       "texts": "{count, plural, other {# văn bản}} đã được thay bằng văn bản mẫu",
@@ -10100,7 +10149,7 @@
             "proPreview": {
               "title": "Dùng thử Pro",
               "endsOn": "Kết thúc vào {date}.",
-              "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những thứ mới sẽ lại được tính vào giới hạn của gói Miễn phí. Nếu khi đó bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, chỉ đúng số mã đó vẫn có thể chỉnh sửa, cùng với dữ liệu phân tích của chúng, còn các mã còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc: chúng vẫn ghi nhận lượt quét, nhưng muốn xem các lượt quét đó thì cần nâng cấp. Tranh AI và trò chuyện AI vẫn ở mức cho phép của gói Miễn phí trong thời gian dùng thử.",
+              "whenItEnds": "Khi kết thúc, các mã của bạn vẫn tiếp tục chuyển hướng và những nội dung mới sẽ lại được tính vào giới hạn của gói Miễn phí. Nếu khi đó bạn có nhiều mã đang hoạt động hơn mức gói Miễn phí cho phép, chỉ số mã tương ứng vẫn có thể chỉnh sửa, cùng với dữ liệu phân tích của chúng, còn lại sẽ bị đóng băng, giống như khi một gói trả phí kết thúc: chúng vẫn ghi lại lượt quét, nhưng để xem các lượt quét đó bạn cần nâng cấp. Ảnh nghệ thuật AI và trò chuyện AI giữ nguyên hạn mức của gói Miễn phí trong thời gian dùng thử{scenes, select, yes {, và các cảnh 3D được tạo sẽ có cùng với lần thanh toán đầu tiên của bạn} other {}}.",
               "buyToKeep": "Để tiếp tục dùng Pro sau đó, hãy mua tại đây.",
               "endsInDays": "Còn {days, plural, other {# ngày}} — kết thúc vào {date}."
             },

@@ -745,6 +745,8 @@ export const COMMUNITY_ITEM_TYPES = [
   "collection",
   "page-template",
   "kit",
+  // A QR Sekai scene with its look (apps/app lib/community/scene-items.ts)
+  "scene",
 ] as const;
 
 /** A public creator: a person (handle opt-in) or the official QRdx profile. */

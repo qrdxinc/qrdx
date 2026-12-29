@@ -7,7 +7,14 @@ import {
   TooltipTrigger,
 } from "@repo/design-system/components/ui/tooltip";
 import { cn } from "@repo/design-system/lib/utils";
-import { Box, Brush2, Folder2, MagicStar, Scan } from "iconsax-reactjs";
+import {
+  Box,
+  Brush2,
+  Folder2,
+  I3DRotate,
+  MagicStar,
+  Scan,
+} from "iconsax-reactjs";
 import Link from "next/link";
 import type { CommunityItemType } from "@/lib/community/types";
 import { TYPE_CHIP } from "./card-layout";
@@ -23,6 +30,8 @@ const TYPE_ICONS = {
   "page-template": Phone,
   kit: Box,
   collection: Folder2,
+  // A QR Sekai scene: it turns to face you
+  scene: I3DRotate,
   // A ready-made AI art design (./ready-art-card.tsx)
   "ready-art": MagicStar,
 } as const satisfies Record<CardMarkType, unknown>;

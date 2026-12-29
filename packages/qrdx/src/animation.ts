@@ -20,6 +20,7 @@ import {
 } from "./scan-score";
 import { encodeSymbol } from "./symbol";
 import { resolveErrorLevel } from "./utils";
+import { wellFormed } from "./utils/well-formed";
 
 /** Curated scan-safe animation presets. */
 export const ANIMATION_PRESETS = [
@@ -871,7 +872,8 @@ const decodeQr = async (
     pixels.height,
     { inversionAttempts: "dontInvert" }
   );
-  return found?.data === expected;
+  // The code holds the text as it was encoded
+  return found?.data === wellFormed(expected);
 };
 
 /**

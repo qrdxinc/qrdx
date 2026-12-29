@@ -160,6 +160,14 @@ export function guessFilenameColumn(
   );
 }
 
+/**
+ * Names Windows keeps for devices, whatever extension follows ("NUL.txt" is
+ * NUL): learn.microsoft.com/windows/win32/fileio/naming-a-file. NFKC has
+ * already turned COM¹ into COM1.
+ */
+const DEVICE_NAME =
+  /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9]|conin\$|conout\$)(?=\s*(?:\.|$))/i;
+
 /** Keeps names portable across Windows, macOS and Linux zip tools. */
 export function sanitizeFilename(raw: string): string {
   return (
@@ -170,7 +178,10 @@ export function sanitizeFilename(raw: string): string {
       .replace(/\s+/g, " ")
       .trim()
       .replace(/^[.\-\s]+|[.\s]+$/g, "")
+      .replace(DEVICE_NAME, "_$&")
       .slice(0, 100)
+      // The first half of an emoji the cut went through
+      .replace(/[\ud800-\udbff]$/, "")
   );
 }
 

@@ -21,7 +21,9 @@ import {
   DocumentCopy,
   FolderAdd,
   Heart,
+  I3DRotate,
 } from "iconsax-reactjs";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -88,6 +90,9 @@ export function ItemActions({
   const copyable = item.type === "frame" || item.type === "theme";
   const template =
     (item.type === "page-template" || item.type === "kit") && !item.unavailable;
+  // A scene opens on QR Sekai: as it is, or on its Style tab to change its
+  // look and publish it again (crediting this one).
+  const scene = item.type === "scene" ? item.scene : undefined;
 
   // A page template becomes a draft page in the open workspace.
   const copyTemplate = async () => {
@@ -221,6 +226,14 @@ export function ItemActions({
 
   return (
     <div className="space-y-2">
+      {scene && (
+        <Button asChild className="w-full" size="lg">
+          <Link href={scene.href}>
+            <I3DRotate aria-hidden className="size-4" />
+            {t("useScene")}
+          </Link>
+        </Button>
+      )}
       {copyable && (
         <Button className="w-full" onClick={() => apply(item)} size="lg">
           <Brush2 aria-hidden className="size-4" />
@@ -274,6 +287,14 @@ export function ItemActions({
               <Heart className="size-4" variant={liked ? "Bold" : "Linear"} />
             )}
             {likes > 0 ? likes : t("like")}
+          </Button>
+        )}
+        {scene && (
+          <Button asChild size="sm" variant="outline">
+            <Link href={`${scene.href}&tab=style`}>
+              <Brush2 aria-hidden className="size-4" />
+              {t("remixScene")}
+            </Link>
           </Button>
         )}
         {copyable && (

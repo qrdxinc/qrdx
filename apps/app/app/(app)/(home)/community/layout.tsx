@@ -9,6 +9,7 @@ import {
 import { ArrowDown2, Brush2, FolderAdd } from "iconsax-reactjs";
 import Link from "next/link";
 import { SkeletonProvider } from "@/components/clean/skeleton";
+import { CommunityScanRule } from "@/components/community/community-scan-rule";
 import { CommunityShell } from "@/components/community/community-shell";
 import { visibleTabs } from "@/components/community/community-views";
 import { fieldRows, qrModules } from "@/components/community/header-field";
@@ -123,8 +124,8 @@ export default async function CommunityLayout({
               >
                 {COMMUNITY_LICENSE_NAME}
               </a>
-              : use {aiArt ? "them" : "it"} for anything, no credit needed. New
-              items must scan Great ({MIN_GATE_SCORE}+) to be published.
+              : use {aiArt ? "them" : "it"} for anything, no credit needed.{" "}
+              <CommunityScanRule minScore={MIN_GATE_SCORE} />
               {aiArt &&
                 " Ready-made AI art isn't under CC0: each design goes to the one workspace that claims it."}
             </p>
