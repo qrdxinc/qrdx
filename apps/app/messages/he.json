@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "לקבל Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "שדרוג ל-Pro עם {code}",
+      "cta": "שדרוג ל-Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "צריכים יותר מקום ב-Free?",
+      "saleBadge": "{code} · {percent, number}% הנחה למחזור הראשון",
+      "saleBody": "Free כולל {codes, plural, one {קוד דינמי אחד} other {# קודים דינמיים}} ו-{pages, plural, one {דף מתארח אחד} other {# דפים מתארחים}}. קודי QR סטטיים נשארים ללא הגבלה. עם {code}, Pro עולה {saleMonth} לחודש או {saleYear} לשנה במחזור הראשון, ואחר כך {month} לחודש או {year} לשנה.",
+      "body": "Free כולל {codes, plural, one {קוד דינמי אחד} other {# קודים דינמיים}} ו-{pages, plural, one {דף מתארח אחד} other {# דפים מתארחים}}. קודי QR סטטיים נשארים ללא הגבלה. Pro עולה {month} לחודש או {year} לשנה.",
+      "saleCta": "שדרוג ל-Pro עם {code}",
+      "cta": "שדרוג ל-Pro",
+      "comparePlans": "השוואת תוכניות",
+      "dismiss": "סגירה"
+    },
     "getProDialog": {
       "upgradeToValue": "שדרוג ל-{value}",
       "unlocksThis": "פותח את זה",

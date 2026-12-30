@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Получить Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "Перейти на Pro с {code}",
+      "cta": "Перейти на Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "На Free не хватает места?",
+      "saleBadge": "{code} · скидка {percent, number}% на первый период",
+      "saleBody": "Free включает {codes, plural, one {# динамический код} few {# динамических кода} many {# динамических кодов} other {# динамического кода}} и {pages, plural, one {# размещённую страницу} few {# размещённые страницы} many {# размещённых страниц} other {# размещённой страницы}}. Статические QR-коды остаются без ограничений. С {code} Pro стоит {saleMonth} в месяц или {saleYear} в год за первый период, затем {month} в месяц или {year} в год.",
+      "body": "Free включает {codes, plural, one {# динамический код} few {# динамических кода} many {# динамических кодов} other {# динамического кода}} и {pages, plural, one {# размещённую страницу} few {# размещённые страницы} many {# размещённых страниц} other {# размещённой страницы}}. Статические QR-коды остаются без ограничений. Pro стоит {month} в месяц или {year} в год.",
+      "saleCta": "Перейти на Pro с {code}",
+      "cta": "Перейти на Pro",
+      "comparePlans": "Сравнить тарифы",
+      "dismiss": "Закрыть"
+    },
     "getProDialog": {
       "upgradeToValue": "Перейти на {value}",
       "unlocksThis": "Открывает доступ",

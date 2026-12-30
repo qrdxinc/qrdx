@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "获取 Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "使用 {code} 升级到 Pro",
+      "cta": "升级到 Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Free 的额度不够用？",
+      "saleBadge": "{code} · 首个周期 {percent, number}% 优惠",
+      "saleBody": "Free 包含 {codes, plural, one {# 个动态码} other {# 个动态码}}和 {pages, plural, one {# 个托管页面} other {# 个托管页面}}。静态二维码仍然不限量。使用 {code} 时，Pro 首个周期为每月 {saleMonth} 或每年 {saleYear}，之后为每月 {month} 或每年 {year}。",
+      "body": "Free 包含 {codes, plural, one {# 个动态码} other {# 个动态码}}和 {pages, plural, one {# 个托管页面} other {# 个托管页面}}。静态二维码仍然不限量。Pro 为每月 {month} 或每年 {year}。",
+      "saleCta": "使用 {code} 升级到 Pro",
+      "cta": "升级到 Pro",
+      "comparePlans": "比较方案",
+      "dismiss": "关闭"
+    },
     "getProDialog": {
       "upgradeToValue": "升级到 {value}",
       "unlocksThis": "解锁此功能",

@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Neem Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "Upgraden naar Pro met {code}",
+      "cta": "Upgraden naar Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Meer ruimte nodig op Free?",
+      "saleBadge": "{code} · {percent, number}% korting op de eerste periode",
+      "saleBody": "Free bevat {codes, plural, one {# dynamische code} other {# dynamische codes}} en {pages, plural, one {# gehoste pagina} other {# gehoste pagina's}}. Statische QR-codes blijven onbeperkt. Met {code} kost Pro {saleMonth} per maand of {saleYear} per jaar voor de eerste periode, daarna {month} per maand of {year} per jaar.",
+      "body": "Free bevat {codes, plural, one {# dynamische code} other {# dynamische codes}} en {pages, plural, one {# gehoste pagina} other {# gehoste pagina's}}. Statische QR-codes blijven onbeperkt. Pro kost {month} per maand of {year} per jaar.",
+      "saleCta": "Upgraden naar Pro met {code}",
+      "cta": "Upgraden naar Pro",
+      "comparePlans": "Abonnementen vergelijken",
+      "dismiss": "Sluiten"
+    },
     "getProDialog": {
       "upgradeToValue": "Upgrade naar {value}",
       "unlocksThis": "Ontgrendelt dit",

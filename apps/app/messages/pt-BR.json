@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Assinar o Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "Assinar o Pro com {code}",
+      "cta": "Assinar o Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Precisa de mais espaço no Free?",
+      "saleBadge": "{code} · {percent, number}% de desconto no primeiro ciclo",
+      "saleBody": "O Free inclui {codes, plural, one {# código dinâmico} other {# códigos dinâmicos}} e {pages, plural, one {# página hospedada} other {# páginas hospedadas}}. Os QR codes estáticos continuam ilimitados. Com {code}, o Pro sai por {saleMonth} ao mês ou {saleYear} ao ano no primeiro ciclo; depois, {month} ao mês ou {year} ao ano.",
+      "body": "O Free inclui {codes, plural, one {# código dinâmico} other {# códigos dinâmicos}} e {pages, plural, one {# página hospedada} other {# páginas hospedadas}}. Os QR codes estáticos continuam ilimitados. O Pro custa {month} ao mês ou {year} ao ano.",
+      "saleCta": "Assinar o Pro com {code}",
+      "cta": "Assinar o Pro",
+      "comparePlans": "Comparar planos",
+      "dismiss": "Dispensar"
+    },
     "getProDialog": {
       "upgradeToValue": "Fazer upgrade para {value}",
       "unlocksThis": "Libera este recurso",

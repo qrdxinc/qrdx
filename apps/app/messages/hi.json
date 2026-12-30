@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Pro लें"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "{code} के साथ Pro पर जाएँ",
+      "cta": "Pro पर जाएँ"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Free पर और जगह चाहिए?",
+      "saleBadge": "{code} · पहले चक्र पर {percent, number}% छूट",
+      "saleBody": "Free में {codes, plural, one {# डायनेमिक कोड} other {# डायनेमिक कोड}} और {pages, plural, one {# होस्ट किया गया पेज} other {# होस्ट किए गए पेज}} शामिल हैं। स्टैटिक QR कोड असीमित रहते हैं। {code} के साथ पहले चक्र में Pro {saleMonth} प्रति माह या {saleYear} प्रति वर्ष है, उसके बाद {month} प्रति माह या {year} प्रति वर्ष।",
+      "body": "Free में {codes, plural, one {# डायनेमिक कोड} other {# डायनेमिक कोड}} और {pages, plural, one {# होस्ट किया गया पेज} other {# होस्ट किए गए पेज}} शामिल हैं। स्टैटिक QR कोड असीमित रहते हैं। Pro {month} प्रति माह या {year} प्रति वर्ष है।",
+      "saleCta": "{code} के साथ Pro पर जाएँ",
+      "cta": "Pro पर जाएँ",
+      "comparePlans": "प्लान की तुलना करें",
+      "dismiss": "बंद करें"
+    },
     "getProDialog": {
       "upgradeToValue": "{value} में अपग्रेड करें",
       "unlocksThis": "यह फ़ीचर खुलेगा",

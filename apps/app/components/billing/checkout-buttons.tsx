@@ -108,6 +108,7 @@ export function CheckoutButtons({
   surface,
   fallback = null,
   onNavigate,
+  onClick,
   size,
   className,
   waiting: held = false,
@@ -118,6 +119,8 @@ export function CheckoutButtons({
   fallback?: ReactNode;
   /** Called before leaving for checkout or the portal (close a dialog). */
   onNavigate?: () => void;
+  /** Called when a checkout button is pressed, before checkout starts. */
+  onClick?: () => void;
   size?: ComponentProps<typeof Button>["size"];
   className?: string;
   /** Shown but not clickable yet: the caller is still confirming they may buy. */
@@ -156,6 +159,7 @@ export function CheckoutButtons({
   }
 
   const start = async (interval: BillingInterval) => {
+    onClick?.();
     track("upgrade_clicked", { plan, surface });
     setPending(interval);
     try {

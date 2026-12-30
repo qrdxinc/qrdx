@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "รับ Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "อัปเกรดเป็น Pro ด้วย {code}",
+      "cta": "อัปเกรดเป็น Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "ต้องการพื้นที่เพิ่มบน Free หรือไม่",
+      "saleBadge": "{code} · ลด {percent, number}% ในรอบแรก",
+      "saleBody": "Free รวมโค้ดไดนามิก {codes, plural, one {# รายการ} other {# รายการ}} และหน้าโฮสต์ {pages, plural, one {# หน้า} other {# หน้า}} โค้ด QR แบบคงที่ยังไม่จำกัด เมื่อใช้ {code} รอบแรกของ Pro คือ {saleMonth} ต่อเดือน หรือ {saleYear} ต่อปี จากนั้น {month} ต่อเดือน หรือ {year} ต่อปี",
+      "body": "Free รวมโค้ดไดนามิก {codes, plural, one {# รายการ} other {# รายการ}} และหน้าโฮสต์ {pages, plural, one {# หน้า} other {# หน้า}} โค้ด QR แบบคงที่ยังไม่จำกัด Pro ราคา {month} ต่อเดือน หรือ {year} ต่อปี",
+      "saleCta": "อัปเกรดเป็น Pro ด้วย {code}",
+      "cta": "อัปเกรดเป็น Pro",
+      "comparePlans": "เปรียบเทียบแพ็กเกจ",
+      "dismiss": "ปิด"
+    },
     "getProDialog": {
       "upgradeToValue": "อัปเกรดเป็น {value}",
       "unlocksThis": "ปลดล็อกสิ่งนี้",
