@@ -48,7 +48,10 @@ const bodySchema = z.object({
 });
 
 // Per network: generous for a venue full of people behind one IP.
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(60, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(60, "60 s"),
+  instance: true,
+});
 // Per scan: one answer, plus a retry or two.
 const tokenLimiter = createRateLimiter({ limiter: slidingWindow(3, "15 m") });
 

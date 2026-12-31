@@ -8,7 +8,10 @@ import { enforceRateLimits, getClientIp } from "@/lib/request-guards";
 // limit, and caching a little shorter than the server's own cache so a
 // takedown reaches readers within minutes.
 
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(120, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(120, "60 s"),
+  instance: true,
+});
 
 export const COMMUNITY_CORS = {
   "Access-Control-Allow-Origin": "*",

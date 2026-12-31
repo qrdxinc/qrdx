@@ -15,6 +15,7 @@ import { getActiveScope } from "@/lib/scope";
 
 const publicLimiter = createRateLimiter({
   limiter: slidingWindow(SCENE_PUBLIC_PER_MINUTE, "60 s"),
+  instance: true,
 });
 
 const notFound = () =>

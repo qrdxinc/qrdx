@@ -122,6 +122,7 @@ vi.mock("@/lib/health/scheduled", () => ({
 const { GET } = await import("@/app/api/cron/webhooks/route");
 const { WORKER_DUE_KEY, forgetScheduledRunsForTests, scheduleWorkerRun } =
   await import("@/lib/events/worker-due");
+const { resetRedisIssueStateForTests } = await import("@/lib/redis-issue");
 
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
@@ -153,6 +154,7 @@ beforeEach(() => {
   vi.spyOn(console, "error").mockImplementation(() => undefined);
   redis().reset();
   forgetScheduledRunsForTests();
+  resetRedisIssueStateForTests();
   state.live = true;
   state.dbCalls = [];
   state.nextDeliveryDueAt = null;

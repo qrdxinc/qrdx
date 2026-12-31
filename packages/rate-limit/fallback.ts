@@ -115,12 +115,30 @@ export interface BreakerOptions {
   failureThreshold?: number;
   /** How long it stays open before one request probes Upstash again */
   cooldownMs?: number;
+  /**
+   * Cooldown after a quota error ("max requests limit exceeded"). Longer
+   * than `cooldownMs`: probing every 30 s while the month's quota is gone
+   * only spends more failed commands.
+   */
+  quotaCooldownMs?: number;
   now?: () => number;
   log?: (message: string) => void;
 }
 
 export const DEFAULT_FAILURE_THRESHOLD = 3;
 export const DEFAULT_COOLDOWN_MS = 30_000;
+export const DEFAULT_QUOTA_COOLDOWN_MS = 15 * 60_000;
+
+/** Upstash refuses every command once the plan's request quota is used up. */
+export function isQuotaError(detail: unknown): boolean {
+  const message =
+    detail instanceof Error
+      ? detail.message
+      : typeof detail === "string"
+        ? detail
+        : "";
+  return /max requests limit exceeded/i.test(message);
+}
 
 /**
  * closed: every check goes to Upstash; `failureThreshold` failures in a row
@@ -132,6 +150,7 @@ export const DEFAULT_COOLDOWN_MS = 30_000;
 export function createCircuitBreaker({
   failureThreshold = DEFAULT_FAILURE_THRESHOLD,
   cooldownMs = DEFAULT_COOLDOWN_MS,
+  quotaCooldownMs = DEFAULT_QUOTA_COOLDOWN_MS,
   now = () => Date.now(),
   log = (message) => console.error(message),
 }: BreakerOptions = {}) {
@@ -139,10 +158,11 @@ export function createCircuitBreaker({
   let failures = 0;
   let openedAt = 0;
   let probing = false;
+  let openForMs = cooldownMs;
 
   return {
     get state(): BreakerState {
-      if (state === "open" && now() - openedAt >= cooldownMs) {
+      if (state === "open" && now() - openedAt >= openForMs) {
         return "half-open";
       }
       return state;
@@ -154,7 +174,7 @@ export function createCircuitBreaker({
     tryAcquire(): boolean {
       if (state === "closed") return true;
       if (state === "open") {
-        if (now() - openedAt < cooldownMs) return false;
+        if (now() - openedAt < openForMs) return false;
         state = "half-open";
       }
       if (probing) return false;
@@ -168,9 +188,25 @@ export function createCircuitBreaker({
       state = "closed";
       failures = 0;
       probing = false;
+      openForMs = cooldownMs;
     },
     onFailure(detail?: string) {
       probing = false;
+      if (isQuotaError(detail)) {
+        // Quota is gone for the rest of the billing window: open at once
+        // and wait longer before the next probe.
+        const wasClosed = state === "closed";
+        state = "open";
+        openedAt = now();
+        openForMs = quotaCooldownMs;
+        failures = failureThreshold;
+        if (wasClosed) {
+          log(
+            `[rate-limit] Upstash quota is exhausted${detail ? ` (${detail})` : ""}; using in-memory limits per instance, retrying in ${Math.round(quotaCooldownMs / 1000)} s.`
+          );
+        }
+        return;
+      }
       if (state === "half-open") {
         // Still down: stay on memory for another cooldown, without a new log.
         state = "open";
@@ -181,6 +217,7 @@ export function createCircuitBreaker({
       if (state === "closed" && failures >= failureThreshold) {
         state = "open";
         openedAt = now();
+        openForMs = cooldownMs;
         log(
           `[rate-limit] Upstash failed ${failures} times in a row${detail ? ` (${detail})` : ""}; using in-memory limits per instance, retrying in ${Math.round(cooldownMs / 1000)} s.`
         );

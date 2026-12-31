@@ -185,6 +185,36 @@ describe("createCircuitBreaker", () => {
     expect(log.mock.calls[1]?.[0]).toMatch(/reachable again/);
     expect(breaker.tryAcquire()).toBe(true);
   });
+
+  it("opens at once on a quota error and waits the longer cooldown", () => {
+    const time = clock();
+    const log = vi.fn();
+    const breaker = createCircuitBreaker({
+      failureThreshold: 3,
+      cooldownMs: 30_000,
+      quotaCooldownMs: 15 * 60_000,
+      now: time.now,
+      log,
+    });
+    breaker.onFailure(
+      "ERR max requests limit exceeded. Limit: 500000, Usage: 500003",
+    );
+    expect(breaker.state).toBe("open");
+    expect(breaker.tryAcquire()).toBe(false);
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(log.mock.calls[0]?.[0]).toMatch(/quota is exhausted/);
+
+    time.advance(30_000);
+    expect(breaker.state).toBe("open");
+    time.advance(15 * 60_000);
+    expect(breaker.state).toBe("half-open");
+    expect(breaker.tryAcquire()).toBe(true);
+    breaker.onFailure(
+      "ERR max requests limit exceeded. Limit: 500000, Usage: 500003",
+    );
+    expect(breaker.state).toBe("open");
+    expect(log).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("withFallback", () => {

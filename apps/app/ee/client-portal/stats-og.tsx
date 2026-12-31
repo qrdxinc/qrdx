@@ -22,7 +22,10 @@ import { getClientIp } from "@/lib/request-guards";
 // logo URL someone typed. Plain pages, and every page on a server without
 // the licence key, have no preview image (404).
 
-const limiter = createRateLimiter({ limiter: slidingWindow(30, "60 s") });
+const limiter = createRateLimiter({
+  limiter: slidingWindow(30, "60 s"),
+  instance: true,
+});
 
 function truncate(text: string, max: number): string {
   return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;

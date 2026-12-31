@@ -1,6 +1,7 @@
 import "server-only";
 
 import { redis } from "@repo/rate-limit";
+import { noteRedisIssue, redisQuotaBlocked } from "@/lib/redis-issue";
 
 // When is the webhook worker (/api/cron/webhooks) next needed? Its frequent
 // callers (an Upstash QStash schedule with the header X-QRdx-Cron: frequent
@@ -32,12 +33,7 @@ const RESEED_AFTER_MS = 24 * 60 * MINUTE_MS;
 const TTL_SECONDS = 3 * 24 * 60 * 60;
 
 function log(event: string, error: unknown) {
-  console.error(
-    JSON.stringify({
-      event,
-      error: error instanceof Error ? error.message : String(error),
-    }),
-  );
+  noteRedisIssue(event, error);
 }
 
 /**
@@ -57,6 +53,7 @@ export function forgetScheduledRunsForTests() {
  */
 export async function scheduleWorkerRun(at: Date | number): Promise<void> {
   if (!redis) return;
+  if (redisQuotaBlocked()) return;
   const time = typeof at === "number" ? at : at.getTime();
   if (!Number.isFinite(time)) return;
   const minute = Math.ceil(Math.max(time, Date.now()) / MINUTE_MS);
@@ -85,6 +82,7 @@ export async function checkWorkerDue(
   now: number = Date.now(),
 ): Promise<WorkerDue> {
   if (!redis) return { due: true, reason: "no-redis" };
+  if (redisQuotaBlocked()) return { due: true, reason: "redis-error" };
   try {
     const [seeded, first] = (await redis
       .pipeline()
@@ -115,6 +113,7 @@ export async function reseedWorkerDue(
   nextDueAt: number | null,
 ): Promise<void> {
   if (!redis) return;
+  if (redisQuotaBlocked()) return;
   try {
     // One transaction: a reader never sees the set half-updated.
     const tx = redis.multi();
