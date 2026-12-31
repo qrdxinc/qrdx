@@ -55,6 +55,7 @@ const keylessHandler = handlerFor({ keyed: false });
 // five of the minute's requests.
 const ipRateLimiter = createRateLimiter({
   limiter: slidingWindow(120, "60 s"),
+  instance: true,
 });
 
 /** The MCP SDK's own cap on a request body; it answers 413 above it. */

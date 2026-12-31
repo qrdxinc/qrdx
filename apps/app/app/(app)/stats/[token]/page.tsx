@@ -38,7 +38,10 @@ type Props = {
 };
 
 // Plenty for people reading a shared page; it stops scraping by token.
-const viewLimiter = createRateLimiter({ limiter: slidingWindow(60, "60 s") });
+const viewLimiter = createRateLimiter({
+  limiter: slidingWindow(60, "60 s"),
+  instance: true,
+});
 
 // On a customer's verified domain (proxy.ts tags those requests) only the
 // shares assigned to that domain are served, and only on Business.

@@ -14,6 +14,7 @@ import { keys } from "./keys";
 export {
   createCircuitBreaker,
   createMemoryLimiter,
+  isQuotaError,
   parseDuration,
   RateLimitUnavailableError,
   withFallback,
@@ -59,7 +60,12 @@ export const redis = credentials
 let warnedNoopInProduction = false;
 
 // One breaker per instance: every limiter talks to the same Upstash.
-const breaker = createCircuitBreaker();
+// Production waits longer than the 30 s test default before probing again,
+// so a down or quota-blocked Upstash isn't retried on every request.
+const breaker = createCircuitBreaker({
+  cooldownMs: 5 * 60_000,
+  quotaCooldownMs: 15 * 60_000,
+});
 
 type Limiter = NonNullable<RatelimitConfig["limiter"]>;
 
@@ -117,12 +123,42 @@ export type CreateRateLimiterOptions = Omit<RatelimitConfig, "redis"> & {
    * Upstash can't judge the request. The caller refuses the request.
    */
   failClosed?: boolean;
+  /**
+   * Judge in this instance's memory and never call Redis. For high-volume
+   * public flood limits (MCP, image APIs, scan redirects, CSP reports)
+   * where a global counter would spend several Upstash commands per
+   * request. Sensitive limits (sign-in, checkout, API keys) stay shared.
+   */
+  instance?: boolean;
 };
+
+function memoryOnlyLimiter(limiter: Limiter | undefined): RateLimiter {
+  const memory = createMemoryLimiter(
+    windows.get(limiter ?? slidingWindow(DEFAULT_TOKENS, DEFAULT_WINDOW)) ?? {
+      tokens: DEFAULT_TOKENS,
+      windowMs: parseDuration(DEFAULT_WINDOW),
+    }
+  );
+  return {
+    limit: async (identifier, rate) =>
+      memory.limit(identifier, rate ?? 1) as RateLimitResponse,
+  };
+}
 
 export const createRateLimiter = ({
   failClosed = false,
+  instance = false,
   ...props
 }: CreateRateLimiterOptions): RateLimiter => {
+  const limiter =
+    props.limiter ?? slidingWindow(DEFAULT_TOKENS, DEFAULT_WINDOW);
+
+  // Public flood limits stay in memory even when Redis is configured, so
+  // crawlers and image embeds don't burn the monthly command quota.
+  if (instance && !failClosed) {
+    return memoryOnlyLimiter(limiter);
+  }
+
   if (!redis) {
     if (failClosed) {
       return unavailableRateLimiter;
@@ -136,8 +172,6 @@ export const createRateLimiter = ({
     return noopRateLimiter;
   }
 
-  const limiter =
-    props.limiter ?? slidingWindow(DEFAULT_TOKENS, DEFAULT_WINDOW);
   const ratelimit = new Ratelimit({
     redis,
     limiter,

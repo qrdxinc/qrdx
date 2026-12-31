@@ -64,11 +64,15 @@ const eventSchema = z
     message: "pageId or slug is required",
   });
 
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(120, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(120, "60 s"),
+  instance: true,
+});
 /** One view per visitor and page per 30 minutes */
 const viewLimiter = createRateLimiter({ limiter: slidingWindow(1, "30 m") });
 const interactionLimiter = createRateLimiter({
   limiter: slidingWindow(20, "60 s"),
+  instance: true,
 });
 /**
  * Per IP and page, whatever the user agent: generous enough for a shared
@@ -77,9 +81,11 @@ const interactionLimiter = createRateLimiter({
  */
 const ipPageViewLimiter = createRateLimiter({
   limiter: slidingWindow(20, "30 m"),
+  instance: true,
 });
 const ipPageInteractionLimiter = createRateLimiter({
   limiter: slidingWindow(60, "10 m"),
+  instance: true,
 });
 
 function reply(status: number): Response {

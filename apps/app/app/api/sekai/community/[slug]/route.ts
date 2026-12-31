@@ -17,7 +17,10 @@ import { enforceRateLimits, getClientIp } from "@/lib/request-guards";
 // seed and safety level. A 404 once it's out of the community: the page
 // says so and shows the built-in castle.
 
-const limiter = createRateLimiter({ limiter: slidingWindow(120, "60 s") });
+const limiter = createRateLimiter({
+  limiter: slidingWindow(120, "60 s"),
+  instance: true,
+});
 
 const entry = unstable_cache(
   async (slug: string): Promise<CommunitySceneEntry | null> =>

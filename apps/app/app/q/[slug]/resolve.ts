@@ -119,7 +119,10 @@ async function unclaimedDesignHref(slug: string): Promise<string | null> {
 }
 
 // Generous enough for a venue full of people behind one IP; stops slug enumeration.
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(120, "10 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(120, "10 s"),
+  instance: true,
+});
 
 async function isRateLimited(request: NextRequest): Promise<boolean> {
   const ip = getClientIp(request);

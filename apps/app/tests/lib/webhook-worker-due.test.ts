@@ -59,6 +59,7 @@ const {
   reseedWorkerDue,
   scheduleWorkerRun,
 } = await import("@/lib/events/worker-due");
+const { resetRedisIssueStateForTests } = await import("@/lib/redis-issue");
 
 const MINUTE = 60_000;
 const T0 = Date.parse("2026-11-01T10:00:30Z");
@@ -87,6 +88,7 @@ beforeEach(async () => {
   fakeDb.reset();
   redis().reset();
   forgetScheduledRunsForTests();
+  resetRedisIssueStateForTests();
   state.stub = null;
   // A full run seeded the marker with nothing pending.
   await reseedWorkerDue(T0, null);

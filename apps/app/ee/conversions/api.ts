@@ -44,9 +44,15 @@ const CORS_HEADERS = {
 };
 
 const MAX_BODY_BYTES = 8 * 1024;
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(60, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(60, "60 s"),
+  instance: true,
+});
 const scanLimiter = createRateLimiter({ limiter: slidingWindow(10, "60 m") });
-const codeLimiter = createRateLimiter({ limiter: slidingWindow(600, "60 s") });
+const codeLimiter = createRateLimiter({
+  limiter: slidingWindow(600, "60 s"),
+  instance: true,
+});
 
 function withCors(response: Response): Response {
   const headers = new Headers(response.headers);

@@ -94,9 +94,18 @@ const limiters = {
   edit: createRateLimiter({ limiter: slidingWindow(30, "1 h") }),
   remove: createRateLimiter({ limiter: slidingWindow(30, "1 h") }),
   report: createRateLimiter({ limiter: slidingWindow(20, "1 d") }),
-  read: createRateLimiter({ limiter: slidingWindow(120, "60 s") }),
-  viewIp: createRateLimiter({ limiter: slidingWindow(60, "10 m") }),
-  viewIpPost: createRateLimiter({ limiter: slidingWindow(20, "30 m") }),
+  read: createRateLimiter({
+    limiter: slidingWindow(120, "60 s"),
+    instance: true,
+  }),
+  viewIp: createRateLimiter({
+    limiter: slidingWindow(60, "10 m"),
+    instance: true,
+  }),
+  viewIpPost: createRateLimiter({
+    limiter: slidingWindow(20, "30 m"),
+    instance: true,
+  }),
 };
 
 /** The client's IP as a limiter key: a hash under today's salt, never the address. */

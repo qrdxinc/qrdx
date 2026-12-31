@@ -27,7 +27,10 @@ export const dynamic = "force-dynamic";
 
 type Context = { params: Promise<{ slug: string }> };
 
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(30, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(30, "60 s"),
+  instance: true,
+});
 
 const notFound = () =>
   new Response("Event not found.", {

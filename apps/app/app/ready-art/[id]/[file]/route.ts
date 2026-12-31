@@ -15,7 +15,10 @@ import { isStorageConfigured, presignDownload } from "@/lib/storage/r2";
 // workspace that claimed it. A redirect to a short-lived signed URL, or
 // in development the bytes from READY_ART_LOCAL_DIR.
 
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(300, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(300, "60 s"),
+  instance: true,
+});
 const SIGNED_URL_SECONDS = 60 * 60;
 const FILES = new Set(["full", "display", "thumb"]);
 const MIME: Record<string, string> = {

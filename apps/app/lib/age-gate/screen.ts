@@ -64,9 +64,11 @@ const MAX_FORM_BYTES = 2048;
 // behind one IP (a venue's Wi-Fi): it stops scripted counting, not people.
 const answerCodeLimiter = createRateLimiter({
   limiter: slidingWindow(60, "60 s"),
+  instance: true,
 });
 const answerIpLimiter = createRateLimiter({
   limiter: slidingWindow(240, "60 s"),
+  instance: true,
 });
 
 async function isAnswerRateLimited(
