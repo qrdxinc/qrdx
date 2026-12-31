@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Dùng Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "Nâng cấp lên Pro với {code}",
+      "cta": "Nâng cấp lên Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Cần thêm chỗ trên Free?",
+      "saleBadge": "{code} · giảm {percent, number}% cho chu kỳ đầu",
+      "saleBody": "Free gồm {codes, plural, one {# mã động} other {# mã động}} và {pages, plural, one {# trang được lưu trữ} other {# trang được lưu trữ}}. Mã QR tĩnh vẫn không giới hạn. Với {code}, Pro có giá {saleMonth} mỗi tháng hoặc {saleYear} mỗi năm cho chu kỳ đầu, sau đó {month} mỗi tháng hoặc {year} mỗi năm.",
+      "body": "Free gồm {codes, plural, one {# mã động} other {# mã động}} và {pages, plural, one {# trang được lưu trữ} other {# trang được lưu trữ}}. Mã QR tĩnh vẫn không giới hạn. Pro có giá {month} mỗi tháng hoặc {year} mỗi năm.",
+      "saleCta": "Nâng cấp lên Pro với {code}",
+      "cta": "Nâng cấp lên Pro",
+      "comparePlans": "So sánh gói",
+      "dismiss": "Đóng"
+    },
     "getProDialog": {
       "upgradeToValue": "Nâng cấp lên {value}",
       "unlocksThis": "Mở khóa tính năng này",

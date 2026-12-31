@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Pro ਲਵੋ"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "{code} ਨਾਲ Pro ਤੇ ਜਾਓ",
+      "cta": "Pro ਤੇ ਜਾਓ"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Free ਉੱਤੇ ਹੋਰ ਥਾਂ ਚਾਹੀਦੀ ਹੈ?",
+      "saleBadge": "{code} · ਪਹਿਲੇ ਚੱਕਰ ਉੱਤੇ {percent, number}% ਛੋਟ",
+      "saleBody": "Free ਵਿੱਚ {codes, plural, one {# ਡਾਇਨਾਮਿਕ ਕੋਡ} other {# ਡਾਇਨਾਮਿਕ ਕੋਡ}} ਅਤੇ {pages, plural, one {# ਹੋਸਟ ਕੀਤਾ ਪੇਜ} other {# ਹੋਸਟ ਕੀਤੇ ਪੇਜ}} ਸ਼ਾਮਲ ਹਨ। ਸਥਿਰ QR ਕੋਡ ਅਸੀਮਤ ਰਹਿੰਦੇ ਹਨ। {code} ਨਾਲ ਪਹਿਲੇ ਚੱਕਰ ਵਿੱਚ Pro {saleMonth} ਪ੍ਰਤੀ ਮਹੀਨਾ ਜਾਂ {saleYear} ਪ੍ਰਤੀ ਸਾਲ ਹੈ, ਉਸ ਤੋਂ ਬਾਅਦ {month} ਪ੍ਰਤੀ ਮਹੀਨਾ ਜਾਂ {year} ਪ੍ਰਤੀ ਸਾਲ।",
+      "body": "Free ਵਿੱਚ {codes, plural, one {# ਡਾਇਨਾਮਿਕ ਕੋਡ} other {# ਡਾਇਨਾਮਿਕ ਕੋਡ}} ਅਤੇ {pages, plural, one {# ਹੋਸਟ ਕੀਤਾ ਪੇਜ} other {# ਹੋਸਟ ਕੀਤੇ ਪੇਜ}} ਸ਼ਾਮਲ ਹਨ। ਸਥਿਰ QR ਕੋਡ ਅਸੀਮਤ ਰਹਿੰਦੇ ਹਨ। Pro {month} ਪ੍ਰਤੀ ਮਹੀਨਾ ਜਾਂ {year} ਪ੍ਰਤੀ ਸਾਲ ਹੈ।",
+      "saleCta": "{code} ਨਾਲ Pro ਤੇ ਜਾਓ",
+      "cta": "Pro ਤੇ ਜਾਓ",
+      "comparePlans": "ਪਲਾਨਾਂ ਦੀ ਤੁਲਨਾ ਕਰੋ",
+      "dismiss": "ਬੰਦ ਕਰੋ"
+    },
     "getProDialog": {
       "upgradeToValue": "{value} 'ਤੇ ਅੱਪਗ੍ਰੇਡ ਕਰੋ",
       "unlocksThis": "ਇਸਨੂੰ ਖੋਲ੍ਹਦਾ ਹੈ",

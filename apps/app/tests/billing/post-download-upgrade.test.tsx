@@ -158,7 +158,7 @@ describe("PostDownloadUpgrade where checkout can't open", () => {
     expect(text).not.toContain("WINTER30");
     expect(text).toContain("$7");
     expect(text).toContain("$69");
-    expect(text).toContain("See Pro plans");
+    expect(text).toContain("Upgrade to Pro");
   });
 
   it("records pricing_opened when the plans link is clicked", () => {
@@ -206,7 +206,7 @@ describe("PostDownloadUpgradeHost", () => {
       usePostDownloadUpgradeStore.getState().offer();
     });
     const text = container.textContent ?? "";
-    expect(text).toContain("See Pro plans");
+    expect(text).toContain("Upgrade to Pro");
     expect(text).not.toContain("WINTER30");
   });
 

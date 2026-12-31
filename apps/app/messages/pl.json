@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Wybierz Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "Przejdź na Pro z {code}",
+      "cta": "Przejdź na Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Potrzebujesz więcej miejsca w Free?",
+      "saleBadge": "{code} · {percent, number}% zniżki na pierwszy okres",
+      "saleBody": "Free obejmuje {codes, plural, one {# kod dynamiczny} few {# kody dynamiczne} many {# kodów dynamicznych} other {# kodu dynamicznego}} i {pages, plural, one {# hostowaną stronę} few {# hostowane strony} many {# hostowanych stron} other {# hostowanej strony}}. Statyczne kody QR pozostają bez limitu. Z {code} Pro kosztuje {saleMonth} miesięcznie lub {saleYear} rocznie w pierwszym okresie, potem {month} miesięcznie lub {year} rocznie.",
+      "body": "Free obejmuje {codes, plural, one {# kod dynamiczny} few {# kody dynamiczne} many {# kodów dynamicznych} other {# kodu dynamicznego}} i {pages, plural, one {# hostowaną stronę} few {# hostowane strony} many {# hostowanych stron} other {# hostowanej strony}}. Statyczne kody QR pozostają bez limitu. Pro kosztuje {month} miesięcznie lub {year} rocznie.",
+      "saleCta": "Przejdź na Pro z {code}",
+      "cta": "Przejdź na Pro",
+      "comparePlans": "Porównaj plany",
+      "dismiss": "Zamknij"
+    },
     "getProDialog": {
       "upgradeToValue": "Przejdź na {value}",
       "unlocksThis": "Odblokowuje to",

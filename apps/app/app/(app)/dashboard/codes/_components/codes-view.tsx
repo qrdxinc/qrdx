@@ -39,6 +39,7 @@ import {
   requireDashboardScope,
 } from "@/app/(app)/dashboard/codes/_lib/qr-codes";
 import { getDomainOptions } from "@/app/(app)/dashboard/domains/_lib/domains";
+import { DashboardUpgradeOfferHost } from "@/components/billing/dashboard-upgrade-offer";
 import { readFreezeStatus } from "@/lib/freeze/server";
 import { getAppLocale, getAppTranslations } from "@/lib/i18n/app-locale";
 import { loadPage } from "@/lib/paging";
@@ -178,6 +179,13 @@ export async function CodesView({
               total={total}
             />
             <UsageMeter usage={usage} />
+            {usage.plan === "free" && can(scope.role, "billing.manage") ? (
+              <DashboardUpgradeOfferHost
+                canUpgrade
+                placement="codes"
+                plan={usage.plan}
+              />
+            ) : null}
           </div>
           <FrozenNotice
             chooseHref={`${basePath}/keep`}

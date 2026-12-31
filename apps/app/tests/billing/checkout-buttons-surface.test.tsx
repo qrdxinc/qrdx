@@ -329,6 +329,18 @@ describe("the main buttons and links name their own surface", () => {
       "components/billing/post-download-upgrade.tsx",
       "pricingHref(POST_DOWNLOAD_SURFACE)",
     ],
+    [
+      "components/billing/dashboard-upgrade-offer.tsx",
+      "checkoutSurfaceForPlacement(placement)",
+    ],
+    [
+      "app/(app)/dashboard/codes/_components/codes-view.tsx",
+      'placement="codes"',
+    ],
+    [
+      "app/(app)/dashboard/[workspace]/settings/usage/page.tsx",
+      'placement="usage"',
+    ],
   ])("%s: %s", (file, needle) => {
     expect(read(file)).toContain(needle);
   });
@@ -350,6 +362,7 @@ describe("pricing_opened and upgrade_clicked", () => {
     ["components/get-pro-dialog.tsx", ""],
     ["components/limits/upgrade-button.tsx", ""],
     ["components/billing/post-download-upgrade.tsx", "POST_DOWNLOAD_SURFACE"],
+    ["components/billing/dashboard-upgrade-offer.tsx", ""],
   ])("a link to /pricing sends pricing_opened: %s", (file, surface) => {
     const source = read(file);
     expect(source).toMatch(

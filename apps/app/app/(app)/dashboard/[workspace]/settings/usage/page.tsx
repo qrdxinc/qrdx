@@ -23,6 +23,7 @@ import {
 import { getPlanUsage } from "@/app/(app)/settings/usage/_lib/plan-usage";
 import { PageSection } from "@/components/app-shell/page-section";
 import { CheckoutButtons } from "@/components/billing/checkout-buttons";
+import { DashboardUpgradeOfferHost } from "@/components/billing/dashboard-upgrade-offer";
 import { offersProPreview } from "@/components/billing/pro-preview-offer";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { knownCheckoutSurface, withSurface } from "@/lib/checkout-surface";
@@ -265,6 +266,15 @@ export default async function UsagePage({
           id="usage"
           title={t("usage")}
         >
+          {usage.plan === "free" && usage.canChangePlan ? (
+            <div className="mb-6">
+              <DashboardUpgradeOfferHost
+                canUpgrade={usage.canChangePlan}
+                placement="usage"
+                plan={usage.plan}
+              />
+            </div>
+          ) : null}
           <UsageMeters
             context={{
               plan: usage.plan,

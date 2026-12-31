@@ -435,6 +435,46 @@
     "source": "12657108fe56",
     "status": "machine"
   },
+  "nav.postDownloadUpgrade.saleCta": {
+    "source": "335b98b7dccc",
+    "status": "machine"
+  },
+  "nav.postDownloadUpgrade.cta": {
+    "source": "acb320d7f3e3",
+    "status": "machine"
+  },
+  "nav.dashboardUpgradeOffer.title": {
+    "source": "d6076b83a702",
+    "status": "machine"
+  },
+  "nav.dashboardUpgradeOffer.saleBadge": {
+    "source": "732407c00138",
+    "status": "machine"
+  },
+  "nav.dashboardUpgradeOffer.saleBody": {
+    "source": "fdbdf6840f13",
+    "status": "machine"
+  },
+  "nav.dashboardUpgradeOffer.body": {
+    "source": "993126b51780",
+    "status": "machine"
+  },
+  "nav.dashboardUpgradeOffer.saleCta": {
+    "source": "335b98b7dccc",
+    "status": "machine"
+  },
+  "nav.dashboardUpgradeOffer.cta": {
+    "source": "acb320d7f3e3",
+    "status": "machine"
+  },
+  "nav.dashboardUpgradeOffer.comparePlans": {
+    "source": "30d9abfd7c7a",
+    "status": "machine"
+  },
+  "nav.dashboardUpgradeOffer.dismiss": {
+    "source": "48845bff334a",
+    "status": "machine"
+  },
   "nav.getProDialog.upgradeToValue": {
     "source": "0cad1cf6201f",
     "status": "machine"

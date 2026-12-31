@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Pro 시작하기"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "{code}로 Pro 업그레이드",
+      "cta": "Pro로 업그레이드"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Free 한도가 부족한가요?",
+      "saleBadge": "{code} · 첫 결제 {percent, number}% 할인",
+      "saleBody": "Free에는 동적 코드 {codes, plural, one {#개} other {#개}}와 호스팅 페이지 {pages, plural, one {#개} other {#개}}가 포함됩니다. 정적 QR 코드는 무제한입니다. {code}를 쓰면 첫 결제 주기에 Pro는 월 {saleMonth} 또는 연 {saleYear}이고, 이후에는 월 {month} 또는 연 {year}입니다.",
+      "body": "Free에는 동적 코드 {codes, plural, one {#개} other {#개}}와 호스팅 페이지 {pages, plural, one {#개} other {#개}}가 포함됩니다. 정적 QR 코드는 무제한입니다. Pro는 월 {month} 또는 연 {year}입니다.",
+      "saleCta": "{code}로 Pro 업그레이드",
+      "cta": "Pro로 업그레이드",
+      "comparePlans": "요금제 비교",
+      "dismiss": "닫기"
+    },
     "getProDialog": {
       "upgradeToValue": "{value}(으)로 업그레이드",
       "unlocksThis": "이 기능이 열려요",

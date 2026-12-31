@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Proを始める"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "{code} で Pro にアップグレード",
+      "cta": "Pro にアップグレード"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Free の上限が足りませんか？",
+      "saleBadge": "{code} · 初回 {percent, number}% オフ",
+      "saleBody": "Free ではダイナミックコード {codes, plural, one {# 件} other {# 件}} とホストページ {pages, plural, one {# 件} other {# 件}} まで使えます。静的 QR コードは無制限です。{code} を使うと、初回は Pro が月額 {saleMonth} または年額 {saleYear}、その後は月額 {month} または年額 {year} です。",
+      "body": "Free ではダイナミックコード {codes, plural, one {# 件} other {# 件}} とホストページ {pages, plural, one {# 件} other {# 件}} まで使えます。静的 QR コードは無制限です。Pro は月額 {month} または年額 {year} です。",
+      "saleCta": "{code} で Pro にアップグレード",
+      "cta": "Pro にアップグレード",
+      "comparePlans": "プランを比較",
+      "dismiss": "閉じる"
+    },
     "getProDialog": {
       "upgradeToValue": "{value}にアップグレード",
       "unlocksThis": "これで利用可能になります",
