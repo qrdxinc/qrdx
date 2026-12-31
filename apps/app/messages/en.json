@@ -204,8 +204,18 @@
       "body": "Pro is {month} a month or {year} a year.",
       "unlimitedDynamic": "Unlimited dynamic QR codes you can edit after printing",
       "fullAnalytics": "Full scan analytics, not only the last {months, plural, one {month} other {# months}}",
-      "saleCta": "See plans with {code}",
-      "cta": "See Pro plans",
+      "saleCta": "Upgrade to Pro with {code}",
+      "cta": "Upgrade to Pro",
+      "dismiss": "Dismiss"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Need more room on Free?",
+      "saleBadge": "{code} · {percent, number}% off first cycle",
+      "saleBody": "Free includes {codes, plural, one {# dynamic code} other {# dynamic codes}} and {pages, plural, one {# hosted page} other {# hosted pages}}. Static QR codes stay unlimited. With {code}, Pro is {saleMonth} a month or {saleYear} a year for the first cycle, then {month} a month or {year} a year.",
+      "body": "Free includes {codes, plural, one {# dynamic code} other {# dynamic codes}} and {pages, plural, one {# hosted page} other {# hosted pages}}. Static QR codes stay unlimited. Pro is {month} a month or {year} a year.",
+      "saleCta": "Upgrade to Pro with {code}",
+      "cta": "Upgrade to Pro",
+      "comparePlans": "Compare plans",
       "dismiss": "Dismiss"
     },
     "getProDialog": {

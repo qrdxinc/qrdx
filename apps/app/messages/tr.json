@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Pro'ya geçin"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "{code} ile Pro'ya geç",
+      "cta": "Pro'ya geç"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Free'de daha fazla alana mı ihtiyacınız var?",
+      "saleBadge": "{code} · ilk dönemde %{percent, number} indirim",
+      "saleBody": "Free, {codes, plural, one {# dinamik kod} other {# dinamik kod}} ve {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} içerir. Statik QR kodları sınırsız kalır. {code} ile Pro ilk dönemde ayda {saleMonth} veya yılda {saleYear}, sonrasında ayda {month} veya yılda {year}.",
+      "body": "Free, {codes, plural, one {# dinamik kod} other {# dinamik kod}} ve {pages, plural, one {# barındırılan sayfa} other {# barındırılan sayfa}} içerir. Statik QR kodları sınırsız kalır. Pro ayda {month} veya yılda {year}.",
+      "saleCta": "{code} ile Pro'ya geç",
+      "cta": "Pro'ya geç",
+      "comparePlans": "Planları karşılaştır",
+      "dismiss": "Kapat"
+    },
     "getProDialog": {
       "upgradeToValue": "{value} planına yükseltin",
       "unlocksThis": "Bunun kilidini açar",

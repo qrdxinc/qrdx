@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "取得 Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "使用 {code} 升級至 Pro",
+      "cta": "升級至 Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Free 的額度不夠用？",
+      "saleBadge": "{code} · 首個週期 {percent, number}% 優惠",
+      "saleBody": "Free 包含 {codes, plural, one {# 個動態碼} other {# 個動態碼}}和 {pages, plural, one {# 個託管頁面} other {# 個託管頁面}}。靜態 QR 碼仍然不限量。使用 {code} 時，Pro 首個週期為每月 {saleMonth} 或每年 {saleYear}，之後為每月 {month} 或每年 {year}。",
+      "body": "Free 包含 {codes, plural, one {# 個動態碼} other {# 個動態碼}}和 {pages, plural, one {# 個託管頁面} other {# 個託管頁面}}。靜態 QR 碼仍然不限量。Pro 為每月 {month} 或每年 {year}。",
+      "saleCta": "使用 {code} 升級至 Pro",
+      "cta": "升級至 Pro",
+      "comparePlans": "比較方案",
+      "dismiss": "關閉"
+    },
     "getProDialog": {
       "upgradeToValue": "升級至 {value}",
       "unlocksThis": "可解鎖此功能",

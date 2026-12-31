@@ -348,6 +348,18 @@ export interface AnalyticsEvents {
    */
   post_download_upgrade_shown: { surface: string };
   /**
+   * A signed-in Free account saw the dashboard upgrade offer: next to the
+   * codes meter ("codes") or on Plan & usage ("usage").
+   */
+  upgrade_offer_shown: { placement: "codes" | "usage" };
+  /**
+   * The dashboard upgrade offer's checkout, plans link or Compare plans
+   * was pressed: which placement.
+   */
+  upgrade_offer_clicked: { placement: "codes" | "usage" };
+  /** The dashboard upgrade offer was waved off: which placement. */
+  upgrade_offer_dismissed: { placement: "codes" | "usage" };
+  /**
    * "Make it dynamic" beside a finished AI art image on /ai/art: the style
    * preset's id, if one was used. Never the content.
    */

@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "احصل على Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "الترقية إلى Pro باستخدام {code}",
+      "cta": "الترقية إلى Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "هل تحتاج مساحة أكبر في Free؟",
+      "saleBadge": "{code} · خصم {percent, number}% على الدورة الأولى",
+      "saleBody": "تتضمن Free عدد {codes, plural, one {رمز ديناميكي واحد} other {# رموز ديناميكية}} و{pages, plural, one {صفحة مستضافة واحدة} other {# صفحات مستضافة}}. تبقى رموز QR الثابتة بلا حد. مع {code} تكون Pro بسعر {saleMonth} شهريًا أو {saleYear} سنويًا في الدورة الأولى، ثم {month} شهريًا أو {year} سنويًا.",
+      "body": "تتضمن Free عدد {codes, plural, one {رمز ديناميكي واحد} other {# رموز ديناميكية}} و{pages, plural, one {صفحة مستضافة واحدة} other {# صفحات مستضافة}}. تبقى رموز QR الثابتة بلا حد. سعر Pro هو {month} شهريًا أو {year} سنويًا.",
+      "saleCta": "الترقية إلى Pro باستخدام {code}",
+      "cta": "الترقية إلى Pro",
+      "comparePlans": "مقارنة الخطط",
+      "dismiss": "إغلاق"
+    },
     "getProDialog": {
       "upgradeToValue": "الترقية إلى {value}",
       "unlocksThis": "يتيح لك هذا",

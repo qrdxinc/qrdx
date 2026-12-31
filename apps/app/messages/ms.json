@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Dapatkan Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "Naik taraf kepada Pro dengan {code}",
+      "cta": "Naik taraf kepada Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Perlukan lebih ruang pada Free?",
+      "saleBadge": "{code} · diskaun {percent, number}% untuk kitaran pertama",
+      "saleBody": "Free merangkumi {codes, plural, one {# kod dinamik} other {# kod dinamik}} dan {pages, plural, one {# halaman dihoskan} other {# halaman dihoskan}}. Kod QR statik kekal tanpa had. Dengan {code}, Pro berharga {saleMonth} sebulan atau {saleYear} setahun untuk kitaran pertama, kemudian {month} sebulan atau {year} setahun.",
+      "body": "Free merangkumi {codes, plural, one {# kod dinamik} other {# kod dinamik}} dan {pages, plural, one {# halaman dihoskan} other {# halaman dihoskan}}. Kod QR statik kekal tanpa had. Pro berharga {month} sebulan atau {year} setahun.",
+      "saleCta": "Naik taraf kepada Pro dengan {code}",
+      "cta": "Naik taraf kepada Pro",
+      "comparePlans": "Bandingkan pelan",
+      "dismiss": "Tutup"
+    },
     "getProDialog": {
       "upgradeToValue": "Naik taraf ke {value}",
       "unlocksThis": "Membuka ciri ini",

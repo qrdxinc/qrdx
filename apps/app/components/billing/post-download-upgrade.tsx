@@ -98,7 +98,7 @@ export function PostDownloadUpgrade({
           </ul>
           <CheckoutButtons
             fallback={
-              <Button asChild size="sm">
+              <Button asChild>
                 <Link
                   href={pricingHref(POST_DOWNLOAD_SURFACE)}
                   onClick={() => {
@@ -113,7 +113,6 @@ export function PostDownloadUpgrade({
               </Button>
             }
             onNavigate={onCta}
-            size="sm"
             surface={POST_DOWNLOAD_SURFACE}
           />
         </div>

@@ -197,6 +197,20 @@
     "getProCta": {
       "getPro": "Passer à Pro"
     },
+    "postDownloadUpgrade": {
+      "saleCta": "Passer à Pro avec {code}",
+      "cta": "Passer à Pro"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "Besoin de plus de marge sur Free ?",
+      "saleBadge": "{code} · {percent, number} % de réduction sur le premier cycle",
+      "saleBody": "Free comprend {codes, plural, one {# code dynamique} other {# codes dynamiques}} et {pages, plural, one {# page hébergée} other {# pages hébergées}}. Les QR codes statiques restent illimités. Avec {code}, Pro coûte {saleMonth} par mois ou {saleYear} par an pour le premier cycle, puis {month} par mois ou {year} par an.",
+      "body": "Free comprend {codes, plural, one {# code dynamique} other {# codes dynamiques}} et {pages, plural, one {# page hébergée} other {# pages hébergées}}. Les QR codes statiques restent illimités. Pro coûte {month} par mois ou {year} par an.",
+      "saleCta": "Passer à Pro avec {code}",
+      "cta": "Passer à Pro",
+      "comparePlans": "Comparer les offres",
+      "dismiss": "Fermer"
+    },
     "getProDialog": {
       "upgradeToValue": "Passer à {value}",
       "unlocksThis": "Débloque ceci",

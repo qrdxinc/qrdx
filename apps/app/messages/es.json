@@ -204,8 +204,18 @@
       "body": "Pro cuesta {month} al mes o {year} al año.",
       "unlimitedDynamic": "Códigos QR dinámicos ilimitados que puedes editar después de imprimir",
       "fullAnalytics": "Analíticas de escaneo completas, no solo las de {months, plural, one {el último mes} other {los últimos # meses}}",
-      "saleCta": "Ver planes con {code}",
-      "cta": "Ver planes Pro",
+      "saleCta": "Mejorar a Pro con {code}",
+      "cta": "Mejorar a Pro",
+      "dismiss": "Descartar"
+    },
+    "dashboardUpgradeOffer": {
+      "title": "¿Necesitas más margen en Free?",
+      "saleBadge": "{code} · {percent, number}% de descuento en el primer ciclo",
+      "saleBody": "Free incluye {codes, plural, one {# código dinámico} other {# códigos dinámicos}} y {pages, plural, one {# página alojada} other {# páginas alojadas}}. Los códigos QR estáticos siguen siendo ilimitados. Con {code}, Pro cuesta {saleMonth} al mes o {saleYear} al año en el primer ciclo; después, {month} al mes o {year} al año.",
+      "body": "Free incluye {codes, plural, one {# código dinámico} other {# códigos dinámicos}} y {pages, plural, one {# página alojada} other {# páginas alojadas}}. Los códigos QR estáticos siguen siendo ilimitados. Pro cuesta {month} al mes o {year} al año.",
+      "saleCta": "Mejorar a Pro con {code}",
+      "cta": "Mejorar a Pro",
+      "comparePlans": "Comparar planes",
       "dismiss": "Descartar"
     },
     "getProDialog": {
