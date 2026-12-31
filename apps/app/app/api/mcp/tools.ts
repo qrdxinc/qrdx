@@ -189,6 +189,7 @@ function toolError(error: unknown) {
 // tighter per-IP limit on top of the endpoint's.
 const designLimiter = createRateLimiter({
   limiter: slidingWindow(20, "60 s"),
+  instance: true,
 });
 
 /** The request an MCP tool call came in on (headers carry the API key). */

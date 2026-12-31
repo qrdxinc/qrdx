@@ -25,8 +25,14 @@ export const maxDuration = 20;
 
 // A person scanning by hand never gets near these; they stop the endpoint
 // from being used as a free redirect resolver.
-const minuteLimiter = createRateLimiter({ limiter: slidingWindow(20, "60 s") });
-const dayLimiter = createRateLimiter({ limiter: slidingWindow(300, "1 d") });
+const minuteLimiter = createRateLimiter({
+  limiter: slidingWindow(20, "60 s"),
+  instance: true,
+});
+const dayLimiter = createRateLimiter({
+  limiter: slidingWindow(300, "1 d"),
+  instance: true,
+});
 
 const bodySchema = z.object({
   url: z.string().trim().min(1).max(2048),

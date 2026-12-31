@@ -13,7 +13,10 @@ import { isWorkspaceLogoKey } from "@/lib/workspace-logo";
 // like profile pictures (/api/avatars). Keys are unguessable per upload, so
 // a replaced logo's old link dies with its object.
 
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(300, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(300, "60 s"),
+  instance: true,
+});
 
 const SIGNED_URL_SECONDS = 60 * 60;
 

@@ -16,7 +16,10 @@ export const dynamic = "force-dynamic";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
-const limiter = createRateLimiter({ limiter: slidingWindow(30, "60 s") });
+const limiter = createRateLimiter({
+  limiter: slidingWindow(30, "60 s"),
+  instance: true,
+});
 
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request);

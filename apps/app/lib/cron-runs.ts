@@ -1,6 +1,7 @@
 import "server-only";
 
 import { redis } from "@repo/rate-limit";
+import { noteRedisIssue, redisQuotaBlocked } from "@/lib/redis-issue";
 
 /**
  * Last run of each cron job, kept in Upstash for the admin health page
@@ -38,16 +39,11 @@ const TTL_SECONDS = 30 * 24 * 60 * 60;
 
 async function write(job: CronJob, name: string, value: string) {
   if (!redis) return;
+  if (redisQuotaBlocked()) return;
   try {
     await redis.set(name, value, { ex: TTL_SECONDS });
   } catch (error) {
-    console.error(
-      JSON.stringify({
-        event: "cron.record_failed",
-        job,
-        error: error instanceof Error ? error.message : String(error),
-      }),
-    );
+    noteRedisIssue(`cron.record_failed:${job}`, error);
   }
 }
 
@@ -69,25 +65,35 @@ export function recordCronCheck(job: CronJob): Promise<void> {
   return write(job, checkKey(job), new Date().toISOString());
 }
 
-export async function getCronRuns(): Promise<Record<CronJob, CronStatus>> {
-  const status = Object.fromEntries(
+function emptyCronStatus(): Record<CronJob, CronStatus> {
+  return Object.fromEntries(
     CRON_JOBS.map((job) => [job, { run: null, lastCheckAt: null }]),
   ) as Record<CronJob, CronStatus>;
+}
+
+export async function getCronRuns(): Promise<Record<CronJob, CronStatus>> {
+  const status = emptyCronStatus();
   if (!redis) return status;
-  const values = await redis.mget<(CronRun | string | null)[]>(
-    ...CRON_JOBS.map(key),
-    ...CRON_JOBS.map(checkKey),
-  );
-  for (const [index, job] of CRON_JOBS.entries()) {
-    const value = values[index];
-    // Upstash parses JSON values itself; older clients return the string.
-    const run =
-      typeof value === "string" ? (JSON.parse(value) as CronRun) : value;
-    const check = values[CRON_JOBS.length + index];
-    status[job] = {
-      run: run && typeof run.at === "string" ? run : null,
-      lastCheckAt: typeof check === "string" ? check : null,
-    };
+  if (redisQuotaBlocked()) return status;
+  try {
+    const values = await redis.mget<(CronRun | string | null)[]>(
+      ...CRON_JOBS.map(key),
+      ...CRON_JOBS.map(checkKey),
+    );
+    for (const [index, job] of CRON_JOBS.entries()) {
+      const value = values[index];
+      // Upstash parses JSON values itself; older clients return the string.
+      const run =
+        typeof value === "string" ? (JSON.parse(value) as CronRun) : value;
+      const check = values[CRON_JOBS.length + index];
+      status[job] = {
+        run: run && typeof run.at === "string" ? run : null,
+        lastCheckAt: typeof check === "string" ? check : null,
+      };
+    }
+    return status;
+  } catch (error) {
+    noteRedisIssue("cron.read_failed", error);
+    return emptyCronStatus();
   }
-  return status;
 }

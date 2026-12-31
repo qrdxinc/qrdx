@@ -19,7 +19,10 @@ import { googleWalletSaveUrl } from "@/lib/wallet/google";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(20, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(20, "60 s"),
+  instance: true,
+});
 
 function text(status: number, message: string) {
   return new Response(message, {

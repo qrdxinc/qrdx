@@ -18,7 +18,10 @@ import { isStorageConfigured } from "@/lib/storage/r2";
 // URL, or in development the bytes from READY_ART_LOCAL_DIR. Pages use the
 // bucket's public URL instead when it has one.
 
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(300, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(300, "60 s"),
+  instance: true,
+});
 const SIGNED_URL_SECONDS = 60 * 60;
 
 const notFound = () => new Response("Not found", { status: 404 });

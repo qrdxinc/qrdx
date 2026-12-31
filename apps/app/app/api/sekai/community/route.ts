@@ -16,7 +16,10 @@ import { enforceRateLimits, getClientIp } from "@/lib/request-guards";
 /** How many scenes the shelf shows. */
 const SHELF_SIZE = 6;
 
-const limiter = createRateLimiter({ limiter: slidingWindow(120, "60 s") });
+const limiter = createRateLimiter({
+  limiter: slidingWindow(120, "60 s"),
+  instance: true,
+});
 
 const shelf = unstable_cache(
   async (): Promise<CommunitySceneShelf> => ({

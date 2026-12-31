@@ -26,6 +26,7 @@ import { ValidationError } from "@/types/errors";
 
 const ipRateLimiter = createRateLimiter({
   limiter: slidingWindow(300, "60 s"),
+  instance: true,
 });
 
 const CORS_HEADERS = {

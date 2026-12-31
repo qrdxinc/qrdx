@@ -13,7 +13,10 @@ import {
 // Keys are unguessable per upload, so a replaced picture's old link dies
 // with its object.
 
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(300, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(300, "60 s"),
+  instance: true,
+});
 
 const SIGNED_URL_SECONDS = 60 * 60;
 

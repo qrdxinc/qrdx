@@ -16,7 +16,10 @@ import { buildVCard, type VCardPhoto, vcardFilename } from "./vcard";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(30, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(30, "60 s"),
+  instance: true,
+});
 
 const MAX_PHOTO_BYTES = 1024 * 1024;
 const PHOTO_TYPES: Record<string, "JPEG" | "PNG" | "GIF" | "WEBP"> = {

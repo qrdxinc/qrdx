@@ -23,7 +23,10 @@ import { FILE_ID_PATTERN } from "./types";
  * left its public URL (quarantine, lib/files/admin.ts).
  */
 
-const ipLimiter = createRateLimiter({ limiter: slidingWindow(600, "60 s") });
+const ipLimiter = createRateLimiter({
+  limiter: slidingWindow(600, "60 s"),
+  instance: true,
+});
 
 // Short, so a replaced or blocked file takes effect within a minute.
 const REDIRECT_CACHE = "public, max-age=60, s-maxage=60";

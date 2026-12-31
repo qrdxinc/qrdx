@@ -23,6 +23,7 @@ async function notFound(req: NextRequest, { params }: Context) {
 // client looping on a wrong path doesn't cost a write per request.
 const countLimiter = createRateLimiter({
   limiter: slidingWindow(30, "60 s"),
+  instance: true,
 });
 
 async function withinCountLimit(req: NextRequest): Promise<boolean> {

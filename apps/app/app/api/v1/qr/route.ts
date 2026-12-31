@@ -43,6 +43,7 @@ import { qrImageQuerySchema, STYLED_PARAMS } from "./_lib/query";
 
 const ipRateLimiter = createRateLimiter({
   limiter: slidingWindow(300, "60 s"),
+  instance: true,
 });
 
 const CORS_HEADERS = {
